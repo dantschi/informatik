@@ -1,0 +1,39 @@
+// pruefe_labor01.c – Selbsttest für Labor 1. Diese Datei bitte nicht verändern.
+//
+// Aufruf aus dem Ordner starter/ (Windows: .\pruefe.exe statt ./pruefe):
+//   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor01.c student_control.c -o pruefe -lm
+//   ./pruefe
+//
+// Ausgabe (eine Zeile JSON): {"tests": 2, "failures": [...], "errors": []}
+// "failures" nennt die nicht bestandenen Tests. Rückgabewert 0: alles bestanden.
+//
+// Die Engine wird hier direkt eingebunden, damit der Test die Simulation ohne
+// Animation aufrufen kann. Ihr main() wird dafür umbenannt.
+#define main engine_main
+#include "mars_lander_engine.c"
+#undef main
+
+int main(void) {
+    const char *failures[2];
+    int count = 0;
+
+    // test_wertebereich: Für den Startzustand liegen die Stellwerte im zulässigen Bereich.
+    int power = -1, angle = -999;
+    student_control_logic(2500.0, 2700.0, 0.0, 0.0, 1500, &power, &angle);
+    if (power < 0 || power > 5 || angle < -90 || angle > 90) {
+        failures[count++] = "test_wertebereich";
+    }
+
+    // test_kein_absturz: Der Flug vom Startzustand endet nicht mit einem Absturz.
+    SimState end;
+    if (run_simulation(0, &end) == RESULT_CRASHED) {
+        failures[count++] = "test_kein_absturz";
+    }
+
+    printf("{\"tests\": 2, \"failures\": [");
+    for (int i = 0; i < count; i++) {
+        printf("%s\"%s\"", i > 0 ? ", " : "", failures[i]);
+    }
+    printf("], \"errors\": []}\n");
+    return count == 0 ? 0 : 1;
+}

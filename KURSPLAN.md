@@ -7,13 +7,14 @@ Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite fasst Kursra
 | Quelle bzw. Entscheidung | Inhalt | Status |
 |--------------------------|--------|--------|
 | Modulhandbuch T4EIT1002 „Informatik I“ (Computer Science I), Studienbereich Technik, Elektrotechnik und Informationstechnik, Studienrichtung Elektronik, DHBW Stuttgart | 1. Studienjahr, Moduldauer ein Semester; Lehrformen Vorlesung, Übung, Labor; kombinierte Prüfung (Entwurf 60 % und Klausur 40 %, benotet, Prüfungsumfang laut Prüfungsordnung); Workload 150 h (5 ECTS), davon Präsenz 60 h und Selbststudium 90 h; Qualifikationsziele, Inhalte, Laborbeschreibung, Literatur; Voraussetzungen: keine | Verbindliche Vorgabe; Fassung bzw. Stand im vorliegenden Auszug nicht angegeben |
-| Angaben des Lehrenden | Von 60 Unterrichtseinheiten (UE) à 45 min entfallen 36 UE auf Vorlesung mit Übungsaufgaben und 24 UE auf das Labor mit praktischen Programmieraufgaben. Von der Gliederung des Vorjahres wird nicht abgewichen. | Verbindliche Vorgabe für diesen Kurs |
+| Angaben des Lehrenden | Von 60 Unterrichtseinheiten (UE) à 45 min entfallen 36 UE auf Vorlesung mit Übungsaufgaben und 24 UE auf das Labor mit praktischen Programmieraufgaben. Von der Gliederung des Vorjahres wird nicht abgewichen. Klausur: 60 min ohne Hilfsmittel. Das Labortestat (Entwurf, 60 % der Modulnote) ist eine Einzelleistung. Die Vorschläge zu den offenen Punkten der ersten Planungsfassung sind bestätigt (01.12.2026). | Verbindliche Vorgabe für diesen Kurs |
+| Unterlagen des Vorjahres | Folien und Übungsaufgaben WS 25/26, Laboranweisung 1, häufige Fehlerquellen, Starter-Kit (`mars_lander.h`, `mars_lander_engine.c`, `student_control.c`) | Grundlage der Ausarbeitung; Inhalte aus Lehrbüchern für die Veröffentlichung als OER neu formuliert, Abbildungen neu erstellt |
 | Gliederung des Vorjahres (Vorlesungsplan Informatik, Tabelle mit drei Blättern) | Blatt „Vorlesung“: 11 Termine „(3h)“ mit Themen, Inhalten, Bezug zum Projekt „Mars Lander“ und Kapiteln in Herold u. a. Blatt „Labor“: 10 Labortermine mit Aufgaben und didaktischem Ziel. Blatt „Labor_mit_Testat“: 10 Labortermine mit Projektphase und Testat. | Verbindliche Struktur; Themen, Inhalte und Reihenfolge unverändert übernommen |
 | Zeitaufteilung, Wochenraster, Lernziele, Einstiegsfragen, Übungen, Selbststudium, Prüfungsbezug | Ausarbeitung in diesem Dokument | Didaktische Planung, anpassbar |
 
-### Entscheidungen zur Umsetzung der Gliederung
+### Entscheidungen zur Umsetzung der Gliederung (bestätigt)
 
-1. **Vorlesung:** Die Gliederung sieht 3 UE je Thema vor. Die elf Themen belegen damit unverändert 33 UE. Die verbleibenden 3 UE bilden Termin 12 „Wiederholung & Klausurvorbereitung“, weil die Klausur 40 % der Modulnote ausmacht. Dieser Termin ergänzt die Gliederung, ohne ihre Themen oder deren Reihenfolge zu verändern (Alternative: [Offene Punkte](#offene-punkte-und-nötige-entscheidungen), Nr. 3).
+1. **Vorlesung:** Die Gliederung sieht 3 UE je Thema vor. Die elf Themen belegen damit unverändert 33 UE. Die verbleibenden 3 UE bilden Termin 12 „Wiederholung & Klausurvorbereitung“, weil die Klausur 40 % der Modulnote ausmacht. Dieser Termin ergänzt die Gliederung, ohne ihre Themen oder deren Reihenfolge zu verändern.
 2. **Labor:** Grundlage ist das Blatt „Labor_mit_Testat“. Seine Projektphase mit Testat passt zur Prüfungsleistung „Entwurf“ (60 %). Die ausführlicheren Aufgabenbeschreibungen des Blatts „Labor“ werden übernommen, wo beide Blätter dieselbe Aufgabe beschreiben (Labor 1 bis 6). Die Zeigeraufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“ dient als Einstieg in Zeiger im zweiten Teil von Labor 6, den „Labor_mit_Testat“ als „Start Pointer-Intro“ vorsieht.
 3. **Datenkorrektur:** Im Blatt „Vorlesung“ sind die Spalten von Termin 10 verschoben, vermutlich durch einen senkrechten Strich im Originaltext. Rekonstruiert: Inhalte „Bit-Manipulation (`|`, `&`, `<<`), Testen & Debugging, Präprozessor (`#define`)“, Projektbezug „Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank?“. Eine Kapitelangabe fehlt für diesen Termin.
 
@@ -29,7 +30,7 @@ Die 60 UE Präsenz verteilen sich wie folgt:
 
 ### Wochenraster
 
-Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; innerhalb einer Woche liegt das Labor nach der Vorlesung. Unter dieser Annahme ergibt sich die Laborverteilung zwingend aus den inhaltlichen Voraussetzungen. Labor 7 benötigt Strukturen aus Vorlesungstermin 8 und kann daher frühestens in Woche 8 stattfinden. Labor 6 erhält deshalb zwei Wochen: Arrays nach Termin 6 und den Einstieg in Zeiger nach Termin 7. Die Projektwerkstatt (Labor 9) erhält ebenfalls zwei Wochen, weil die horizontale Steuerung laut Gliederung anspruchsvoll ist und betreute Gruppenarbeit benötigt.
+Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; innerhalb einer Woche liegt das Labor nach der Vorlesung. Unter dieser Annahme ergibt sich die Laborverteilung zwingend aus den inhaltlichen Voraussetzungen. Labor 7 benötigt Strukturen aus Vorlesungstermin 8 und kann daher frühestens in Woche 8 stattfinden. Labor 6 erhält deshalb zwei Wochen: Arrays nach Termin 6 und den Einstieg in Zeiger nach Termin 7. Die Projektwerkstatt (Labor 9) erhält ebenfalls zwei Wochen, weil die horizontale Steuerung laut Gliederung anspruchsvoll ist und betreute Arbeitszeit benötigt.
 
 | Woche | Vorlesung mit Übungen (3 UE) | Labor (2 UE) | Labor setzt voraus |
 |------:|------------------------------|--------------|--------------------|
@@ -54,12 +55,12 @@ Jeder Vorlesungstermin umfasst 3 UE = 135 min reine Lehrzeit; Pausen sind nicht 
 
 | Phase | Dauer | Inhalt |
 |-------|------:|--------|
-| Wiederholungsquiz | 10 min | 3–5 Quizfragen zum vorherigen Termin, etwa in QuizAcademy (Vorschlag), mit kurzer Besprechung häufiger Fehler. In Termin 1 stattdessen Kursorganisation. |
+| Wiederholungsquiz | 10 min | Quizfragen in QuizAcademy zum vorherigen Termin (Datei `quizacademy/termin_NN.csv` des vorherigen Termins), mit kurzer Besprechung häufiger Fehler. In Termin 1 stattdessen Kursorganisation. |
 | Einstiegsfrage | 10 min | Aktivierende Frage nach den [Folienregeln](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung); Vermutungen mit Begründung sammeln, Auflösung im Verlauf oder im Abschluss |
 | Theorie mit eingestreuten Übungen | 105 min | Zwei bis drei Blöcke aus Theorie und unmittelbar folgender Übungsaufgabe mit Besprechung |
 | Abschluss | 10 min | Rückgriff auf die Einstiegsfrage, Zusammenfassung, Hinweis auf Übungsblatt und kommendes Labor |
 
-Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur vor und werden ohne Rechner bearbeitet: Ausdrücke auswerten, Programmabläufe in Wertetabellen verfolgen, Speicherbilder zeichnen, kurze Funktionen schreiben und Fehler finden. Das Labor übernimmt die Arbeit an Rechner und Werkzeugen.
+Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilfsmittel) vor und werden ohne Rechner bearbeitet: Ausdrücke auswerten, Programmabläufe in Wertetabellen verfolgen, Speicherbilder zeichnen, kurze Funktionen schreiben und Fehler finden. Das Labor übernimmt die Arbeit an Rechner und Werkzeugen.
 
 | Nr. | Thema | Quiz bzw. Organisation | Einstieg | Theorie | Übungen | Abschluss | Summe (min) |
 |----:|-------|-----------------------:|---------:|--------:|--------:|----------:|------------:|
@@ -81,14 +82,14 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur vor und werden ohn
 
 ## Ablauf eines Labortermins
 
-Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betreute Bearbeitung 70 min, Ergebnissicherung 10 min (kurze Vorführung, offene Punkte für das Selbststudium). Labor 6 und 9 umfassen je zwei solche Einheiten in aufeinanderfolgenden Wochen. Alle Labortermine arbeiten am selben Projekt: Die Studierenden erweitern die Steuerung in `student.c`, die Simulation in `engine.c` bleibt unverändert.
+Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betreute Bearbeitung 70 min, Ergebnissicherung 10 min (kurze Vorführung, offene Punkte für das Selbststudium). Labor 6 und 9 umfassen je zwei solche Einheiten in aufeinanderfolgenden Wochen. Alle Labortermine arbeiten am selben Projekt: Die Studierenden erweitern die Steuerung in `student_control.c`; die Simulation in `mars_lander_engine.c` und die Schnittstelle `mars_lander.h` bleiben unverändert. In den Laboren 1–7 ist Pair Programming erlaubt; da das Testat eine Einzelleistung ist, arbeitet ab Labor 8 jede Person an ihrem eigenen Entwurf (Austausch über Ideen erlaubt).
 
 ## Abdeckung des Modulhandbuchs
 
 | Inhalt laut Modulhandbuch | Termin(e) bzw. Labor | Hinweis |
 |---------------------------|----------------------|---------|
 | Begrifflichkeiten, Ziele; Einführung in Rechnersysteme | T1 | |
-| Software/Hardware, Betriebssystem, Netzwerk | T1 | Hardware/Software-Schnittstelle laut Gliederung; Betriebssystem und Netzwerk nicht ausdrücklich in der Gliederung |
+| Software/Hardware, Betriebssystem, Netzwerk | T1 | Hardware/Software-Schnittstelle laut Gliederung; Betriebssystem und Netzwerk als kurzer Abschnitt in Termin 1 (bestätigter Vorschlag) |
 | Grundprinzipien von Sprachen (Compiler/Interpreter), Beispiele | T1, L1 | |
 | Datentypen, einfache Datenstrukturen | T2, T6, T8 | |
 | Entwurfsmethodik, Spezifikation | T5, T8, L8–L10 | Spezifikation von Funktionen, Zustandsautomat als Entwurfsmodell |
@@ -96,37 +97,39 @@ Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betre
 | Ein- und Ausgabe (Konsole) | T2, L2 | |
 | Programmkonstruktion – strukturierte Programmierung | T3–T5, L5 | |
 | Einfache Algorithmen | T4, T9 | |
-| Stapel, Queue, Sortier- und Suchalgorithmen | T5, T9 | Suchen und Sortieren in T9; Stapel nur als Aufrufstapel (Stack-Frame) in T5; Queue nicht in der Gliederung |
+| Stapel, Queue, Sortier- und Suchalgorithmen | T5, T9 | Suchen und Sortieren in T9; Stapel als Aufrufstapel (Stack-Frame) in T5; Stapel und Queue als Array-Beispiel auf dem Übungsblatt zu Termin 9 (bestätigter Vorschlag) |
 | Bibliotheken, Schnittstellen | T2, T5 | Standardbibliothek (`stdio.h`), Header-Dateien als Schnittstelle |
 | Objektorientierung | T11 | Ausblick |
-| Einfache Modellierung (Flussdiagramme, Struktogramme) | — | Nicht in der Gliederung; Zustandsautomat in T8 und L8 als Modell |
+| Einfache Modellierung (Flussdiagramme, Struktogramme) | T3, T4, T8 | Struktogramme als Darstellungsform in den Übungen zu Termin 3 und 4 (bestätigter Vorschlag); Zustandsautomat in T8 und L8 als Modell |
 | Entwicklungsumgebung (SDK/IDE) | L1 | VS Code und GCC |
 | Test, Debugging | T10, L2, L10 | Debugging durch Ausgaben in L2, Randwertanalyse in T10, Integrationstest in L10 |
 | Hochsprache C und/oder C++ | gesamter Kurs | C; C++ im Ausblick T11 |
 | Labor: Entwicklungsumgebung und Werkzeuge, einfache Problemstellungen mit 10–50 Codezeilen | L1–L10 | Die Laboraufgaben erweitern die Steuerung jeweils um kleine Abschnitte dieses Umfangs. |
 
-Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweise vor: Flussdiagramme und Struktogramme, die Queue sowie Betriebssystem und Netzwerk. Da die Gliederung nicht verändert werden soll, sind sie hier nicht eingeplant. Lösungsvorschläge ohne zusätzlichen Zeitbedarf stehen unter [Offene Punkte](#offene-punkte-und-nötige-entscheidungen), Nr. 5.
+Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweise vor: Flussdiagramme und Struktogramme, die Queue sowie Betriebssystem und Netzwerk. Sie werden ohne zusätzliche Präsenzzeit innerhalb bestehender Termine behandelt, wie in der Tabelle angegeben; Themen und Reihenfolge der Gliederung bleiben unverändert.
 
 ## Literatur, Werkzeuge und Sprachannahmen
 
 ### Literatur
 
-- Herold, Helmut; Lurz, Bruno; Wohlrab, Jürgen: *Grundlagen der Informatik.* München: Pearson Studium. Zentrale Literatur laut Modulhandbuch; die Gliederung verweist je Termin auf Kapitel dieses Buchs. In Bibliothekskatalogen ist eine Ausgabe von 2017 verzeichnet, die zusätzlich Matthias Hopf als Autor nennt. Auflage und Inhaltsverzeichnis wurden noch nicht geprüft, weil die Katalog- und Verlagsseiten aus der Arbeitsumgebung nicht erreichbar waren. Ein Auszug aus einem Inhaltsverzeichnis unbekannter Auflage nennt als Kapitel 2 „Die Historie und die Teilgebiete der Informatik“, die Gliederung dagegen „Kap. 2: Rechnerarchitektur (Von-Neumann)“. Die Kapitelangaben der Gliederung werden deshalb unten unverändert, aber als ungeprüft geführt.
+- Herold, Helmut; Lurz, Bruno; Wohlrab, Jürgen; Hopf, Matthias: *Grundlagen der Informatik.* 4. Auflage. Pearson, 2023 (Angabe laut Folien des Vorjahres). Zentrale Literatur laut Modulhandbuch; die Gliederung verweist je Termin auf Kapitel dieses Buchs. Die Kapitelnummern der Gliederung sind noch nicht gegen das Inhaltsverzeichnis der 4. Auflage geprüft; ein Auszug aus einem Inhaltsverzeichnis unbekannter Auflage nennt als Kapitel 2 „Die Historie und die Teilgebiete der Informatik“, die Gliederung dagegen „Kap. 2: Rechnerarchitektur (Von-Neumann)“. Die Kapitelangaben werden deshalb unten unverändert, aber als ungeprüft geführt. Folien, Übungen und Notizen übernehmen keine Texte oder Abbildungen aus dem Buch.
 - Kernighan, Brian W.; Ritchie, Dennis M.: *Programmieren in C.* München: Hanser (laut Modulhandbuch; Ausgabe offen). Die verbreitete 2. Ausgabe beschreibt ANSI C (C89/C90); neuere Sprachmittel wie `<stdint.h>` oder `snprintf` (beide seit C99) sind dort nicht enthalten.
 - Stroustrup, Bjarne: *Einführung in die Programmierung mit C++.* München: Pearson Studium (laut Modulhandbuch; Ausgabe offen) für den Ausblick in Termin 11.
 - Weitere Literatur laut Modulhandbuch: Broy, *Informatik – eine grundlegende Einführung* (Springer); Kueveler/Schwoch, *Informatik für Ingenieure und Naturwissenschaftler 1* (Vieweg+Teubner); Levi/Rembold, *Einführung in die Informatik für Naturwissenschaftler und Ingenieure* (Hanser); Wirth, *Algorithmen und Datenstrukturen* (Teubner).
 
 ### Werkzeuge
 
-- GCC als Compiler und Linker, Visual Studio Code als Editor und Entwicklungsumgebung; Installation laut Gliederung in Labor 1. Versionen, Bezugsquelle unter Windows und gegebenenfalls ein Debugger sind noch festzulegen.
-- Starter-Kit „Mars Lander“ (lokale Simulation): `engine.c` mit der Simulation, `student.c` mit der zu entwickelnden Steuerung, Übersetzen laut Gliederung mit `gcc engine.c student.c`. Das Starter-Kit liegt noch nicht im Repository.
-- Wiederholungsquiz zu Beginn der Vorlesungstermine, etwa mit QuizAcademy (Vorschlag analog zum Digitaltechnik-Kurs).
+- GCC als Compiler und Linker mit `-std=c17 -Wall -Wextra`, Visual Studio Code mit der Erweiterung „C/C++“ als Editor; Installation vor Labor 1 nach der Anleitung im Laborblatt 1 (Windows: w64devkit, macOS: Command Line Tools, Linux: Paket `gcc`). Die Programmierprojekte werden beim Build mit GCC 13 unter Ubuntu 24.04 geprüft (`scripts/setup.sh --system-deps` installiert `gcc`); ein Debugger wird in Termin 10 festgelegt.
+- Starter-Kit „Mars Lander“ unter `code/labs/lab_01_hello_mars/`: `mars_lander_engine.c` (Simulation v1.2), `mars_lander.h` (Schnittstelle), `student_control.c` (Steuerung der Studierenden), `hello.c` und ein Selbsttest. Übersetzen mit `gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`. Die Engine v1.2 korrigiert gegenüber dem Vorjahr die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt (Geländehöhe statt $y = 0$), den Treibstoffverbrauch (Schubstufe $p$ entspricht $p$ Liter pro Sekunde statt pro 0,1-s-Schritt) und die Übersetzbarkeit mit `-std=c17`; die Änderungen stehen im Dateikopf.
+- Schubstufen laut Schnittstelle 0 bis 5 (5 = Vollgas), Winkel $-90^\circ$ bis $+90^\circ$. Die Gliederung nennt in Labor 3 noch Vollgas als Stufe 4; maßgeblich ist die Schnittstelle.
+- Wiederholungsquiz zu Beginn jedes Vorlesungstermins ab Termin 2 mit QuizAcademy (`quizacademy/termin_NN.csv`).
+- Dateikonvention: Übungsblätter zur Vorlesung unter `labs/uebungen/lab_NN_<thema>.qmd` (NN = Vorlesungstermin), Laboranleitungen direkt unter `labs/lab_NN_<thema>.qmd` (NN = Labortermin) mit Startcode unter `code/labs/lab_NN_<thema>/`.
 
 ### Sprach- und Plattformannahmen
 
-Diese Festlegungen setzen die [Fachregeln Informatik](FACHREGELN.md#informatik) für den Kurs um und sind zu bestätigen:
+Diese Festlegungen setzen die [Fachregeln Informatik](FACHREGELN.md#informatik) für den Kurs um (bestätigt):
 
-- **Sprache und Standard:** C nach ISO/IEC 9899; Vorschlag C17, übersetzt mit `gcc -std=c17 -Wall -Wextra`. Den Standard ausdrücklich anzugeben ist wichtig, weil GCC ab Version 15 ohne Angabe den Dialekt `gnu23` verwendet, in dem sich etwa die Bedeutung einer leeren Parameterliste `()` ändert. C++ nur im Ausblick, Standard dort ebenfalls angeben.
+- **Sprache und Standard:** C nach ISO/IEC 9899 in der Fassung C17, übersetzt mit `gcc -std=c17 -Wall -Wextra`. Den Standard ausdrücklich anzugeben ist wichtig, weil GCC ab Version 15 ohne Angabe den Dialekt `gnu23` verwendet, in dem sich etwa die Bedeutung einer leeren Parameterliste `()` ändert. C++ nur im Ausblick, Standard dort ebenfalls angeben.
 - **Plattform:** 64-Bit-Desktop-Systeme der Studierenden (Windows, macOS oder Linux). Die Breite von `int` ist implementierungsabhängig (mindestens 16 Bit, auf diesen Plattformen üblicherweise 32 Bit). Aufgaben, deren Ergebnis von Wortbreiten abhängt, nennen diese ausdrücklich; für Bitmanipulation in Termin 10 werden Typen fester Breite aus `<stdint.h>` verwendet, etwa `uint8_t`.
 - **Gleitkommazahlen:** `double` als IEEE-754-Binärformat mit 64 Bit auf den genannten Plattformen (Annahme). Beispiele vermeiden Vergleiche auf exakte Gleichheit.
 - **Undefiniertes Verhalten:** Für Indexüberschreitungen, Dereferenzieren ungültiger Zeiger, Überlauf vorzeichenbehafteter Ganzzahlen, falsche Formatangaben in `printf` oder mehrfache Änderung derselben Variablen in einem Ausdruck wie `i = i++` wird keine Ausgabe als „richtig“ angegeben. Beobachtete Compilerergebnisse gelten nicht als Semantiknachweis.
@@ -138,22 +141,27 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 1 – Einführung & Architektur
 
-- **Ablauf:** Kursorganisation 15 · Einstiegsfrage 10 · Theorie 65 · Übungen 35 · Abschluss 10 min
-- **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker)
+- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (48 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
+- **Ablauf:** Einstiegsfrage 10 · Kursorganisation mit KI-Regeln 15 · Theorie 65 · Übungen 35 · Abschluss 10 min. Die Einstiegsfrage ist die erste Inhaltsfolie; die Organisation folgt danach.
+- **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker); zusätzlich kurz Betriebssystem und Netzwerk (bestätigter Vorschlag) und Programmierparadigmen (aus den Folien des Vorjahres)
 - **Projektbezug:** Setup & Toolchain: verstehen, warum es `.c`- und `.h`-Dateien gibt und wie der Compiler (`gcc`) daraus ein Programm baut
 - **Lernziele:** Die Studierenden können
   - den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und angeben, wo Programm und Daten während der Ausführung liegen;
-  - die Schritte Präprozessor, Compiler und Linker beim Übersetzen eines Programms aus mehreren Quelldateien beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen;
+  - die Ausführung eines kurzen Programms auf einem Modellrechner Befehl für Befehl verfolgen;
+  - die Schritte Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen;
   - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist.
-- **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Prüfung (Entwurf 60 %, Klausur 40 %), Projekt „Mars Lander“, Installation von GCC und VS Code bis Labor 1.
-- **Einstiegsfrage:** Ein Kommilitone schickt Ihnen sein fertig übersetztes Programm `lander.exe` für Windows auf einem üblichen Laptop. Läuft es auf einem Raspberry Pi mit Raspberry Pi OS? Was müsste er Ihnen stattdessen geben?
-  - Auflösung: Nein. Die Datei enthält Maschinenbefehle für den Prozessor des Laptops (x86-64) in einem Windows-spezifischen Dateiformat; der Raspberry Pi hat einen ARM-Prozessor und ein Linux-System. Weitergegeben werden muss der Quelltext, der für das Zielsystem neu übersetzt wird. Annahme: kein Emulator.
-  - Typische Fehlvorstellung: Ein Programm sei eine vom Rechner unabhängige Datei; allein die Dateiendung entscheide.
+- **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Projekt „Mars Lander“, Prüfung (Entwurf 60 % als Einzelleistung mit Testat in Labor 10, Klausur 40 % mit 60 min ohne Hilfsmittel), KI-Regeln aus dem Vorjahr (Phasen, acht Regeln, zwei Studien), Installation bis Labor 1.
+- **Einstiegsfrage:** Ein Kommilitone schickt Ihnen sein auf dem Windows-Laptop übersetztes Programm `lander.exe`. Läuft es auf einem Raspberry Pi mit Raspberry Pi OS? Was müsste er Ihnen stattdessen schicken?
+  - Auflösung in zwei Schritten: (1/2) nach dem Abschnitt „Hardware und Software“ – anderer Befehlssatz (x86-64 bzw. ARM), anderes Dateiformat (PE bzw. ELF), andere Bibliotheken; (2/2) am Ende von „Vom Quelltext zum Programm“ – Quelltext weitergeben und auf dem Zielsystem oder mit einem Cross-Compiler übersetzen; die Engine wählt mit `#ifdef _WIN32` betriebssystemspezifischen Code. Annahme: kein Emulator.
+  - Typische Fehlvorstellung: Ein Programm sei eine rechnerunabhängige Datei; allein die Dateiendung entscheide.
 - **Theorie mit eingestreuten Übungen:**
-  1. Begriffe und Ziele der Informatik, Von-Neumann-Architektur, Programm und Daten im Speicher, Hardware/Software-Schnittstelle (35 min) → Übung A: Für eine kurze Folge von Anweisungen angeben, welche Daten zwischen Speicher und Prozessor übertragen werden (15 min)
-  2. Vom Quelltext zur ausführbaren Datei: Präprozessor, Compiler, Linker; Compiler und Interpreter; Auflösung der Einstiegsfrage (30 min) → Übung B: Fehlermeldungen von `gcc` (Syntaxfehler, nicht deklarierte Funktion, fehlende Definition beim Binden) dem Übersetzungsschritt zuordnen und die Ursache benennen; angeben, welche Dateien nach einer Änderung in `student.c` neu übersetzt werden (20 min)
-- **Literatur (Gliederung):** Kap. 1 Einführung (Begriffe), Kap. 2 Rechnerarchitektur (Von-Neumann), Kap. 5 Programmiersprachen (Compiler/Interpreter-Prinzip)
-- **Prüfungsbezug:** Kurzfragen zu Übersetzungsschritten und Fehlerarten; Fehlermeldungen zuordnen.
+  1. Was ist Informatik (Teilgebiete, Kurzfrage Labyrinth, Algorithmus) und Aufbau eines Rechners (EVA, gespeichertes Programm, Von-Neumann-Architektur, Speicher, Register, Befehlszyklus, Modellrechner mit Beispiel) → Übung A, Aufgabe 1: Befehlszyklus von Hand, Speicherzugriffe zählen, Befehl oder Datum (15 min einschließlich Besprechung); danach Von-Neumann-Flaschenhals und Harvard-Architektur
+  2. Hardware und Software: Schichtenmodell, Befehlssatz, Betriebssystem und Dateiformate, Netzwerk, Auflösung (1/2)
+  3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC-Meldungen zuordnen, getrennte Übersetzung (20 min einschließlich Besprechung); Auflösung (2/2)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 3–8, etwa 2,5 h (Flaschenhals im Zeitmodell, Schichten, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren, Vertiefung Modellrechner programmieren); Installation und Hello World vor Labor 1 (etwa 45 min)
+- **Fachliche Festlegungen:** Modellrechner didaktisch erdacht (8 Bit, Adressen 00–0F, LOAD/ADD/STORE/HALT, PC wird beim Holen erhöht). Zahlen zu Präprozessor- und Assemblerausgabe, Dateigrößen und Maschinenbefehlen wurden mit GCC 13.3 unter Ubuntu 24.04 (x86-64) bzw. dem Cross-Compiler GCC 13.3 für AArch64 tatsächlich erzeugt und als systemabhängig gekennzeichnet.
+- **Literatur (Gliederung):** Kap. 1 Einführung (Begriffe), Kap. 2 Rechnerarchitektur (Von-Neumann), Kap. 5 Programmiersprachen (Compiler/Interpreter-Prinzip); Schichtenmodell angelehnt an Tanenbaum/Austin, *Structured Computer Organization*, 6th ed., 2013
+- **Prüfungsbezug:** Befehlszyklus verfolgen und Fehlermeldungen zuordnen als Klausuraufgaben; Kurzfragen zu Übersetzungsschritten.
 
 ### Termin 2 – Daten & Operatoren
 
@@ -367,15 +375,17 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ## Labortermine im Detail
 
-Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ und „Labor“ der Gliederung. Voraussetzungen, Ergebnisse und Hinweise sind ergänzende Planung. Die Laboraufgaben werden am Rechner mit GCC bearbeitet; jedes Labor erweitert die Steuerung in `student.c`.
+Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ und „Labor“ der Gliederung. Voraussetzungen, Ergebnisse und Hinweise sind ergänzende Planung. Die Laboraufgaben werden am Rechner mit GCC bearbeitet; jedes Labor erweitert die Steuerung in `student_control.c`.
 
 ### Labor 1 – „Hello Mars“ & Toolchain (Woche 1, 2 UE)
 
-- **Voraussetzung:** Termin 1; Installation von GCC und VS Code nach Anleitung möglichst vorab im Selbststudium
-- **Aufgabe:** Einrichten der Werkzeuge; Übersetzen des Starter-Kits (`gcc engine.c student.c`); erste Änderung: `*out_power = 4` fest setzen und beobachten, wie die Sonde nach oben beschleunigt
+- **Materialien:** [Laborblatt 1](labs/lab_01_hello_mars.qmd) mit Installationsanleitung, Hello World und Musterlösung; Startcode [code/labs/lab_01_hello_mars/](code/labs/lab_01_hello_mars/README.md)
+- **Voraussetzung:** Termin 1; Installation von GCC und VS Code mit Hello World vorab im Selbststudium
+- **Aufgabe:** Teil A Projekt vorbereiten; Teil B übersetzen und binden (`gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`), Absturz beobachten, Linker- und Compilerfehler bewusst erzeugen; Teil C `*out_power = 5` setzen (Vollgas), Selbsttest; Teil D Zusatzaufgaben (Schwebeflug, Fallschirm mit `if`, Schwerkraft ändern, Telemetrie)
 - **Didaktisches Ziel:** Die Werkzeugkette beherrschen; verstehen, dass mehrere Dateien zu einem Programm gebunden werden (Modularisierung)
-- **Ergebnis:** Lauffähige Werkzeugkette; Erklärung, welche Datei die Simulation und welche die Steuerung enthält
-- **Hinweis:** Die Zeile `*out_power = 4` wird hier als Vorgabe verwendet; ihre Bedeutung wird in Termin 7 und Labor 6 erarbeitet.
+- **Arbeitsweise:** Teil A und B jede Person am eigenen Rechner, Teil C und D im Pair Programming; Übernahme auf den eigenen Rechner
+- **Ergebnis:** Lauffähige Werkzeugkette; Absturz verhindert, Selbsttest ohne `failures`; Erklärung, warum beide Quelldateien im Befehl stehen müssen
+- **Hinweis:** Die Zeile `*out_power = 4` aus dem Vorjahreskommentar ist durch Vollgas 5 ersetzt (laut Laboranweisung des Vorjahres). Die Windows-Übersetzung wurde mit MinGW-GCC 13 geprüft, aber nicht ausgeführt.
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
 
@@ -387,7 +397,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 3 – Der Fallschirm (Woche 3, 2 UE)
 
 - **Voraussetzung:** Termin 3
-- **Aufgabe:** Zweipunktregler: „Wenn die Fallgeschwindigkeit $-40\,\mathrm{m/s}$ unterschreitet, Vollgas (4), sonst 0“; Verhalten beobachten (harte Landung oder Schweben) und Flattern mit zwei Schwellwerten (Hysterese) vermeiden
+- **Aufgabe:** Zweipunktregler: „Wenn die Fallgeschwindigkeit $-40\,\mathrm{m/s}$ unterschreitet, Vollgas (Stufe 5; die Gliederung nennt 4), sonst 0“; Verhalten beobachten (mit Engine v1.2 harte Landung mit etwa $40\,\mathrm{m/s}$) und Flattern mit zwei Schwellwerten (Hysterese) vermeiden
 - **Didaktisches Ziel:** Erste einfache Regelungstechnik; Flattern eines Zweipunktreglers ohne Hysterese erkennen
 - **Ergebnis:** Regler mit Hysterese; Vergleich des Verhaltens mit und ohne Hysterese
 
@@ -401,7 +411,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 5 – Refactoring: Der Flugcomputer (Woche 5, 2 UE)
 
 - **Voraussetzung:** Termin 5
-- **Aufgabe:** Die Logik in `student.c` wird unübersichtlich. Hilfsfunktionen auslagern, etwa `double get_braking_distance(double v)`, `int should_panic(double h)`, `get_acceleration()`, `check_safety()`
+- **Aufgabe:** Die Logik in `student_control.c` wird unübersichtlich. Hilfsfunktionen auslagern, etwa `double get_braking_distance(double v)`, `int should_panic(double h)`, `get_acceleration()`, `check_safety()`
 - **Didaktisches Ziel:** Clean Code und Modularisierung; physikalische Formeln in Funktionen kapseln
 - **Ergebnis:** Gleiches Verhalten wie zuvor bei übersichtlicherer Struktur; jede Funktion mit kurzer Spezifikation
 - **Hinweis:** Physikalische Formeln mit Einheiten dokumentieren und auf Dimensionskonsistenz prüfen.
@@ -433,8 +443,8 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 9 – Projektwerkstatt (Wochen 10 und 11, 4 UE)
 
 - **Voraussetzung:** Termine 8 und 9; Landezone aus Labor 6
-- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `x = 5000`); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); Zeit für Gruppenarbeit und Feinabstimmung
-- **Didaktisches Ziel:** Problemlösung und Teamarbeit; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
+- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `x = 5000`); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
+- **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
 - **Ergebnis:** Steuerung landet von mehreren Startpositionen; eigene Testfälle mit Randbedingungen
 - **Hinweis:** Teil 2 nach Termin 10 für systematische Tests mit Randwerten nutzen.
 
@@ -443,7 +453,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Voraussetzung:** alle vorherigen Labortermine
 - **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden passen dazu `main` an); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
-- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Code-Erklärung je Team. Bei zwölf Teams bleiben rund 6 min je Team (Annahme). Bei mehr Teams beginnen die Testatgespräche bereits in Teil 2 der Projektwerkstatt.
+- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Bestätigt ist, dass die Gespräche bereits in Teil 2 der Projektwerkstatt (Woche 11) beginnen; damit stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
 ## Selbststudium (90 h)
 
@@ -459,10 +469,10 @@ Die Aufteilung ist eine Planungsannahme und anhand tatsächlicher Bearbeitungsze
 
 ## Prüfungsbezug
 
-Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (60 %) und Klausur (40 %) benotet; der Prüfungsumfang richtet sich nach der Prüfungsordnung. Klausurdauer, Hilfsmittel sowie Form und Bewertung des Entwurfs sind noch nicht dokumentiert. Die folgende Zuordnung beruht auf diesen Annahmen:
+Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (60 %) und Klausur (40 %) benotet. Festgelegt sind: Klausur 60 min ohne Hilfsmittel; Entwurf als Einzelleistung mit Testat in Labor 10. Die Bewertungskriterien des Entwurfs sind ein bestätigter Vorschlag:
 
-- **Entwurf (60 %):** Steuerung für das Projekt „Mars Lander“ (Labor 8–10) mit Testat in Labor 10. Vorschlag für Bewertungskriterien: Funktion unter verschiedenen Startbedingungen, Struktur (Funktionen, Strukturen, Zustandsautomat), Tests und Codequalität, Code-Erklärung im Testat als individuell bewertbarer Anteil.
-- **Klausur (40 %):** schriftlich ohne Rechner (Annahme). Offene Aufgaben überwiegen: Ausdrücke auswerten, Abläufe verfolgen, kurze Funktionen schreiben, Fehler finden.
+- **Entwurf (60 %, Einzelleistung):** Steuerung für das Projekt „Mars Lander“ (Labor 8–10) mit Testat in Labor 10. Bewertungskriterien: Funktion unter verschiedenen Startbedingungen, Struktur (Funktionen, Strukturen, Zustandsautomat), Tests und Codequalität, Code-Erklärung und kleine Änderung im Testatgespräch; KI-Nutzung nach den Kursregeln mit Protokoll.
+- **Klausur (40 %):** 60 min, ohne Hilfsmittel, schriftlich ohne Rechner. Offene Aufgaben überwiegen: Ausdrücke auswerten, Abläufe verfolgen, kurze Funktionen schreiben, Fehler finden.
 
 | Lernziel (README) | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
 |-------------------|-----------|-------|--------------|-------------|
@@ -484,15 +494,13 @@ Die bevorzugten Bezeichnungen, ihre Synonyme und die Zuordnung zu C-Sprachmittel
 
 ## Offene Punkte und nötige Entscheidungen
 
-1. **Laborplan bestätigen:** Grundlage ist „Labor_mit_Testat“. Soll stattdessen das Blatt „Labor“ ohne Testat gelten, ändern sich Labor 6 bis 10 (dort je ein Thema pro Woche mit Härtetest am Ende); die Prüfungsleistung „Entwurf“ wäre dann anders umzusetzen.
-2. **Semester und Stundenplan:** Semesterlage festlegen und das Wochenraster (12 Wochen à 3 UE Vorlesung und 2 UE Labor) mit dem Stundenplan abgleichen; Pausenregelung (Planung mit 135 bzw. 90 min reiner Lehrzeit).
-3. **Termin 12:** Die 3 UE über die elf Gliederungsthemen hinaus sind als Wiederholung und Klausurvorbereitung geplant. Alternative: je 1 UE zusätzlich für Termin 7 (Zeiger), 8 (Structs) und 9 (Algorithmen); die Probeklausur würde dann im Selbststudium besprochen.
-4. **Prüfung:** Fassung des Modulhandbuchs ergänzen; Klausurdauer und Hilfsmittel laut Prüfungsordnung; Form des Entwurfs (Einzel- oder Gruppenleistung, Abgabe von Code und gegebenenfalls Dokumentation, Bewertungskriterien); Kurs- und Teamgröße für die Zeitplanung des Testats.
-5. **Lücken gegenüber dem Modulhandbuch:** Entscheiden, ob Flussdiagramme bzw. Struktogramme, die Queue sowie Betriebssystem und Netzwerk ergänzt werden. Vorschläge ohne zusätzliche Präsenzzeit: Struktogramme als Darstellungsform in den Übungen zu Termin 3 und 4; Stapel und Queue als Array-Beispiel auf dem Übungsblatt zu Termin 9; Betriebssystem und Netzwerk als kurzer Abschnitt in Termin 1.
-6. **Werkzeuge:** C-Standard und Compileroptionen (Vorschlag `-std=c17 -Wall -Wextra`), GCC-Version und Bezugsquelle unter Windows, VS-Code-Erweiterungen, Debugger, Laborrechner oder eigene Laptops; Installationsanleitung für Labor 1.
-7. **Starter-Kit:** `engine.c`, `student.c` und Header-Datei ins Repository übernehmen (Konventionen unter `code/labs/`) und Bezeichner abgleichen: Typ von `out_power`, Strukturtyp `Point`, Deklaration `extern Point terrain[]`, Zustandsnamen (`SEARCH`, `CRUISE`, `LAND` laut „Labor_mit_Testat“ gegenüber `FALLING`, `BRAKING`, `LANDING` laut „Labor“).
-8. **Literatur:** Auflage von Herold u. a. festlegen, Kapitelzuordnung gegen das Inhaltsverzeichnis prüfen (siehe Hinweis zu Kapitel 2) und das Kapitel für Termin 10 ergänzen; Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
-9. **Abstimmung mit Digitaltechnik (T4EIT1010):** Zahlensysteme (Termin 2), Boolesche Algebra (Termin 3) und Zustandsautomaten (Termin 8) je nach Semesterlage als Wiederholung oder Neueinführung planen.
-10. **Wiederholungsquiz:** Einsatz von QuizAcademy in diesem Kurs bestätigen.
-11. **Dateikonvention:** Übungsblätter zur Vorlesung und Laboranleitungen liegen beide unter `labs/` mit dem Muster `lab_NN_…`; Programmierprojekte mit Startcode erfordern das Blatt direkt unter `labs/`. Vor dem ersten Material eine eindeutige Nummerierung festlegen.
-12. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar.
+Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Offen bleiben:
+
+1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
+2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 9 (Teil 2) und Labor 10 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
+3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
+4. **Literatur:** Kapitelzuordnung der Gliederung gegen das Inhaltsverzeichnis der 4. Auflage von Herold u. a. prüfen und das Kapitel für Termin 10 ergänzen; Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
+5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
+6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
+7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
+8. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar.

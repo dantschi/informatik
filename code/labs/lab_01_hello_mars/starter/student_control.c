@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include "mars_lander.h"
+
+// --- HIER PROGRAMMIEREN SIE ---
+// Labor 1:
+// 1. Übersetzen Sie das Programm und schauen Sie zu, wie die Sonde abstürzt.
+// 2. TODO Teil C: Setzen Sie unten den Schub auf Vollgas (Schubstufe 5).
+//    HINWEIS: *out_power ist ein Zeiger. Um den Wert zu setzen, schreiben Sie:
+//             *out_power = 5;  (mit dem Stern davor!)
+//    Was der Stern genau bedeutet, lernen Sie in Termin 7.
+// 3. Übersetzen Sie neu und starten Sie das Programm. Was passiert jetzt?
+
+void student_control_logic(double x, double y, double hs, double vs, int fuel, int *out_power, int *out_angle) {
+    // Diese Eingaben verwenden Sie erst in späteren Laboren. (void) teilt dem
+    // Compiler mit, dass sie absichtlich noch nicht genutzt werden; sonst meldet
+    // -Wextra "unused parameter". Löschen Sie eine Zeile, sobald Sie die Größe nutzen.
+    (void)x;
+    (void)y;
+    (void)hs;
+    (void)vs;
+    (void)fuel;
+
+    *out_power = 0;   // TODO Teil C
+    *out_angle = 0;
+}
