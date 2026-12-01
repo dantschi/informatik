@@ -31,15 +31,36 @@ Die Aussagen zur Sprachsemantik beziehen sich auf C nach ISO/IEC 9899 (Kursannah
 C17, siehe [Kursplan](KURSPLAN.md#sprach--und-plattformannahmen)). Fundstellen in
 der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 
+## Rechneraufbau
+
+| Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
+|--------------------|----------------------|----------------------------------|---------|------------|
+| Von-Neumann-Architektur | Rechneraufbau aus Prozessor, Arbeitsspeicher, Ein-/Ausgabe und Bus; Befehle und Daten liegen binär codiert im selben Speicher | Von-Neumann-Rechner; von Neumann architecture | — | T1 |
+| Prozessor | Steuerwerk, Rechenwerk und Register; führt Maschinenbefehle aus | CPU; central processing unit | — | T1 |
+| Rechenwerk | Teil des Prozessors für arithmetische und logische Operationen | ALU; arithmetic logic unit | — | T1 |
+| Befehlszähler | Register mit der Adresse des nächsten Befehls; wird beim Holen erhöht | PC; program counter, instruction pointer | — | T1 |
+| Befehlsregister | Register mit dem gerade bearbeiteten Befehl | IR; instruction register | — | T1 |
+| Akkumulator | Arbeitsregister des Modellrechners für Rechenwerte | ACC; accumulator | — | T1 (Modellrechner) |
+| Befehlszyklus | Holen, Decodieren, Ausführen eines Befehls, wiederholt bis zum Anhalten | fetch – decode – execute | — | T1 |
+| Befehlssatz | Festlegung der Maschinenbefehle, Register und Datenformate einer Prozessorfamilie, z. B. x86-64, AArch64; Schnittstelle zwischen Hardware und Software | Befehlssatzarchitektur; ISA, instruction set architecture | — | T1 |
+| Von-Neumann-Flaschenhals | Engpass durch den gemeinsamen Bus für Befehle und Daten | von Neumann bottleneck | — | T1 |
+
 ## Werkzeugkette und Programmaufbau
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Quelltext | Vom Menschen geschriebener Programmtext in Quelldateien und Header-Dateien | Quellcode; source code | `.c`, `.h` | T1 |
-| Präprozessor | Textuelle Vorverarbeitung vor dem Übersetzen: Einfügen von Dateien, Ersetzen von Makros | preprocessor | `#include`, `#define` | T1; Makros T10 |
-| Compiler | Übersetzt eine Quelldatei nach der Vorverarbeitung in eine Objektdatei mit Maschinencode | Übersetzer | `gcc -c datei.c` | T1 |
+| Präprozessor | Textuelle Vorverarbeitung vor dem Übersetzen: Einfügen von Dateien, Ersetzen von Makros, bedingte Übersetzung | preprocessor | `#include`, `#define`, `#ifdef` | T1; Makros T10 |
+| Compiler | Übersetzt eine Quelldatei nach der Vorverarbeitung in Assemblersprache bzw. Maschinencode; im weiteren Sinn das Steuerprogramm `gcc` für die ganze Werkzeugkette | Übersetzer | `gcc -S`, `gcc -c datei.c` | T1 |
 | Linker | Verbindet Objektdateien und Bibliotheken zu einem ausführbaren Programm und löst Verweise auf Funktionen und globale Variablen auf | Binder | Von `gcc` beim Erzeugen des Programms aufgerufen | T1, L1 |
 | Header-Datei | Datei mit Deklarationen (Prototypen, Typen, `extern`-Deklarationen), die mehrere Quelldateien einbinden; bildet die Schnittstelle eines Moduls | Header; header file | `#include "datei.h"` | T5 |
+| Assembler | Übersetzt Assemblersprache in Maschinencode und legt ihn in einer Objektdatei ab | assembler | `gcc -c` (über `.s`) | T1 |
+| Objektdatei | Maschinencode einer Quelldatei mit noch offenen Verweisen; nicht startbar | object file | `.o` (Windows auch `.obj`) | T1 |
+| Ausführbare Datei | Vom Linker erzeugte, startbare Datei im Format des Betriebssystems (PE, ELF, Mach-O) | Programm; executable | `gcc … -o lander` | T1 |
+| Übersetzen und Binden | Gesamter Weg vom Quelltext zur ausführbaren Datei; umgangssprachlich oft „kompilieren“ genannt | kompilieren und linken; build | `gcc datei.c -o programm` | T1 |
+| Bibliothek | Sammlung fertig übersetzter Funktionen; statisch in die ausführbare Datei kopiert oder dynamisch beim Start geladen | library; statisch `.a`/`.lib`, dynamisch `.so`/`.dll`/`.dylib` | C-Standardbibliothek, `-lm` | T1 |
+| Interpreter | Führt ein Programm zur Laufzeit aus, ohne vorab eine eigenständige ausführbare Datei zu erzeugen | interpreter | — (z. B. Python) | T1 |
+| Cross-Compiler | Compiler, der Code für einen anderen Befehlssatz oder ein anderes Betriebssystem erzeugt als das, auf dem er läuft | cross compiler | z. B. `aarch64-linux-gnu-gcc` | T1 |
 
 ## Daten und Speicher
 

@@ -1,0 +1,352 @@
+---
+title: "Übungsblatt 1: Rechneraufbau und Werkzeugkette"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 1 „Einführung & Architektur“. Sie üben, die Ausführung eines Programms auf einem Modellrechner Befehl für Befehl zu verfolgen, Fehlermeldungen dem Werkzeug zuzuordnen, das sie erzeugt, und begründet zwischen Compiler und Interpreter zu entscheiden.
+
+- **Aufgaben 1 und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
+- **Aufgaben 3–8** sind für das Selbststudium bis Termin 2 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 8 ist eine Vertiefung. Für die Aufgaben 6 und 7 benötigen Sie einen Rechner, für Aufgabe 7 die Installation aus Labor 1.
+
+Bearbeiten Sie die übrigen Aufgaben wie in der Klausur ohne Hilfsmittel. Zahlen im Modellrechner sind hexadezimal angegeben: Neben den Ziffern 0–9 stehen A–F für die Werte 10–15; so bedeutet 0C den Wert 12 und 11 den Wert $1 \cdot 16 + 1 = 17$.
+
+**Modellrechner (für die Aufgaben 1, 3 und 8):** Speicherzellen und Akkumulator ACC sind 8 Bit breit, die Adressen reichen von 00 bis 0F. Jeder Befehl belegt eine Zelle; die erste Hex-Ziffer ist die Operation, die zweite die Adresse $x$.
+
+| Befehl | Kürzel | Wirkung |
+|:---:|---|---|
+| 1$x$ | LOAD $x$ | ACC $\leftarrow$ Speicher[$x$] |
+| 2$x$ | ADD $x$ | ACC $\leftarrow$ ACC + Speicher[$x$] |
+| 3$x$ | STORE $x$ | Speicher[$x$] $\leftarrow$ ACC |
+| F0 | HALT | Prozessor anhalten |
+
+Befehlszyklus: *Holen* (IR $\leftarrow$ Speicher[PC], danach PC $\leftarrow$ PC + 1), *Decodieren*, *Ausführen*. Zu Beginn gilt PC = 00 und ACC = 00. Andere Operationscodes sind nicht definiert.
+
+## Aufgabe 1: Befehlszyklus von Hand (Übung A)
+
+Der Speicher enthält zu Beginn:
+
+| Adresse | 00 | 01 | 02 | 03 | 04 | … | 0D | 0E | 0F |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Inhalt | 1D | 2E | 2E | 3F | F0 | … | 07 | 05 | 00 |
+
+a) Verfolgen Sie die Ausführung Zyklus für Zyklus bis zum HALT-Befehl. Tragen Sie nach jedem Holen und nach jedem Ausführen die Werte von PC, IR, ACC und Speicher[0F] in eine Tabelle ein.
+b) Wie viele Speicherzugriffe (Lesen und Schreiben) finden insgesamt statt, bis der Prozessor anhält?
+c) Woran erkennt der Prozessor, dass der Inhalt 07 in Adresse 0D ein Datum und kein Befehl ist? Was würde geschehen, wenn an Adresse 04 statt F0 der Wert 2E stünde?
+
+### Ihre Lösung {.unnumbered}
+
+| Schritt | PC | IR | ACC | Speicher[0F] |
+|---|:---:|:---:|:---:|:---:|
+| Start | 00 | – | 00 | 00 |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+| Schritt | PC | IR | ACC | Speicher[0F] | Erläuterung |
+|---|:---:|:---:|:---:|:---:|---|
+| Start | 00 | – | 00 | 00 | Anfangszustand |
+| Holen | 01 | 1D | 00 | 00 | Befehl aus Adresse 00 |
+| Ausführen | 01 | 1D | 07 | 00 | LOAD 0D |
+| Holen | 02 | 2E | 07 | 00 | Befehl aus Adresse 01 |
+| Ausführen | 02 | 2E | 0C | 00 | ADD 0E: $07 + 05 = 0\mathrm{C}$ (dezimal $7 + 5 = 12$) |
+| Holen | 03 | 2E | 0C | 00 | Befehl aus Adresse 02 |
+| Ausführen | 03 | 2E | 11 | 00 | ADD 0E: $0\mathrm{C} + 05 = 11$ (dezimal $12 + 5 = 17$) |
+| Holen | 04 | 3F | 11 | 00 | Befehl aus Adresse 03 |
+| Ausführen | 04 | 3F | 11 | 11 | STORE 0F |
+| Holen | 05 | F0 | 11 | 11 | Befehl aus Adresse 04: HALT |
+
+Das Programm berechnet $7 + 5 + 5 = 17$ (hexadezimal 11) und legt das Ergebnis in Adresse 0F ab.
+
+b) Fünf Lesezugriffe holen die Befehle. Dazu kommen ein Lesezugriff für LOAD, zwei für die beiden ADD-Befehle und ein Schreibzugriff für STORE: insgesamt **9 Speicherzugriffe**, davon 5 nur für Befehle.
+
+c) Gar nicht: Im Speicher steht nur die Zahl 07. Sie wird als Datum verwendet, weil der LOAD-Befehl sie als Operanden liest und der Befehlszähler nie den Wert 0D annimmt. Stünde an Adresse 04 der Wert 2E, würde der Prozessor einen weiteren ADD-Befehl ausführen (ACC $= 11 + 05 = 16$) und anschließend weiter Zellen 05, 06, … als Befehle holen. Was dort steht, ist in der Aufgabe nicht angegeben; spätestens bei Adresse 0D würde er 07 als Befehl mit dem undefinierten Operationscode 0 holen. Ohne HALT läuft der Prozessor also in die Daten hinein – die Kehrseite des gemeinsamen Speichers.
+
+*Typische Fehler:* PC erst nach dem Ausführen erhöhen; hexadezimal wie dezimal addieren ($0\mathrm{C} + 05$ als 17 statt 11 schreiben); in b) die Zugriffe zum Holen der Befehle vergessen.
+:::
+
+## Aufgabe 2: Wer ist schuld? (Übung B)
+
+Beim Übersetzen kleiner Programme mit `gcc -std=c17 -Wall -Wextra` (GCC 13.3 unter Linux) erscheinen die folgenden Meldungen. Ordnen Sie jede Meldung dem Werkzeug zu, das sie erzeugt (Präprozessor, Compiler, Linker oder keines), entscheiden Sie, ob eine ausführbare Datei entsteht, und nennen Sie Ursache und Abhilfe.
+
+a) Datei `a.c`, Zeile 1: `#include "steuerung.h"`
+
+```text
+a.c:1:10: fatal error: steuerung.h: No such file or directory
+```
+
+b) Datei `b.c`, in `main`: `int hoehe = 2700;` – die Variable wird danach nicht mehr verwendet.
+
+```text
+b.c:3:9: warning: unused variable 'hoehe' [-Wunused-variable]
+```
+
+c) Datei `c.c` deklariert `void starte_triebwerk(int stufe);` und ruft `starte_triebwerk(5);` in `main` auf.
+
+```text
+c.c:(.text+0xe): undefined reference to `starte_triebwerk'
+collect2: error: ld returned 1 exit status
+```
+
+d) Befehl `gcc -std=c17 -Wall -Wextra d1.c d2.c -o d`; beide Dateien enthalten `int main(void) { return 0; }`.
+
+```text
+d2.c:(.text+0x0): multiple definition of `main'; d1.c:(.text+0x0): first defined here
+collect2: error: ld returned 1 exit status
+```
+
+e) Datei `e.c`, Zeilen 4 und 5: `printf("Treibstoff: %d\n", 1500)` und `return 0;`
+
+```text
+e.c:4:37: error: expected ';' before 'return'
+```
+
+f) Ein Programm wird ohne jede Meldung erzeugt. Beim Testen stellt sich heraus, dass die berechnete Landezeit um den Faktor 2 zu groß ist.
+
+g) Im Laborprojekt ändern Sie nur `student_control.c`. Welche Quelldateien müssen neu übersetzt werden, und welcher Schritt folgt danach? Wie ändert sich die Antwort, wenn Sie stattdessen `mars_lander.h` ändern, die von `mars_lander_engine.c` und `student_control.c` eingebunden wird?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+| | Werkzeug | Ausführbare Datei? | Ursache und Abhilfe |
+|---|---|---|---|
+| a) | Präprozessor | nein | Die eingebundene Datei liegt weder im Ordner der Quelldatei noch in einem Suchpfad. Namen und Ort prüfen oder Suchpfad mit `-I` angeben. |
+| b) | Compiler (Warnung) | ja | Variable angelegt, aber nie verwendet. Verwenden oder entfernen; Warnungen deuten oft auf echte Fehler hin. |
+| c) | Linker | nein | Die Funktion ist deklariert und wird aufgerufen, aber nirgends definiert. Datei mit der Definition in den Befehl aufnehmen bzw. Definition ergänzen. |
+| d) | Linker | nein | Zwei Definitionen von `main`; ein Programm hat genau eine. Eine der beiden Dateien weglassen oder umbenennen. |
+| e) | Compiler (Fehler) | nein | Semikolon am Ende von Zeile 4 fehlt. GCC bemerkt es erst bei `return`, zeigt aber die Stelle hinter dem Aufruf (Zeile 4, Spalte 37) an. |
+| f) | keines (Logikfehler) | ja | Programm ist formal korrekt; der Fehler steckt im Algorithmus oder Modell, etwa einem falschen Faktor. Nur Tests mit bekannten Ergebnissen decken ihn auf. |
+
+Erkennungsmerkmale: Compiler-Meldungen beginnen mit Datei, Zeile und Spalte. Linker-Meldungen nennen eine Stelle im übersetzten Code wie `(.text+0xe)` und einen Funktionsnamen und enden mit `ld returned 1 exit status`; `ld` ist der Linker.
+
+g) Nach einer Änderung an `student_control.c` muss nur diese Datei neu übersetzt werden; danach werden die Objektdateien neu gebunden. Nach einer Änderung an `mars_lander.h` müssen alle Dateien neu übersetzt werden, die den Header einbinden, hier also beide Quelldateien, und danach wird gebunden. Der Laborbefehl `gcc … mars_lander_engine.c student_control.c -o lander -lm` übersetzt ohnehin stets beide Dateien; in großen Projekten übernehmen Werkzeuge wie `make` diese Buchführung.
+
+*Typische Fehler:* c) und d) dem Compiler zuordnen, weil sie beim Aufruf von `gcc` erscheinen; b) für einen Fehler halten, der das Programm verhindert; bei e) nur die Zeile mit `return` untersuchen.
+:::
+
+## Aufgabe 3: Von-Neumann-Flaschenhals und Harvard-Architektur
+
+Betrachten Sie das Programm aus Aufgabe 1 in einem vereinfachten Zeitmodell: Jeder Speicherzugriff dauert einen Buszyklus, und über einen Bus findet je Zyklus höchstens ein Zugriff statt. Rechenzeit im Prozessor wird vernachlässigt.
+
+a) Wie viele Buszyklen benötigt das Programm auf dem Von-Neumann-Modellrechner mit einem gemeinsamen Bus?
+b) Bei einer Harvard-Architektur liegen Befehle und Daten in getrennten Speichern mit eigenen Bussen. Nehmen Sie an, dass der Datenzugriff eines Befehls gleichzeitig mit dem Holen des nächsten Befehls stattfinden kann. Wie viele Buszyklen werden dann benötigt? Stellen Sie den Ablauf in einer Tabelle mit den Spalten „Zyklus“, „Befehlsbus“ und „Datenbus“ dar.
+c) Erklären Sie mit Ihrem Ergebnis den Begriff Von-Neumann-Flaschenhals. Recherchieren Sie, in welchen Geräten die Harvard-Architektur verbreitet ist, und nennen Sie einen Nachteil getrennter Speicher.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Es finden 9 Speicherzugriffe statt (Aufgabe 1 b), die über den gemeinsamen Bus nacheinander laufen müssen: **9 Buszyklen**.
+
+b)
+
+| Zyklus | Befehlsbus | Datenbus |
+|:---:|---|---|
+| 1 | LOAD 0D holen | – |
+| 2 | ADD 0E holen | Speicher[0D] lesen (für LOAD) |
+| 3 | ADD 0E holen | Speicher[0E] lesen (1. ADD) |
+| 4 | STORE 0F holen | Speicher[0E] lesen (2. ADD) |
+| 5 | HALT holen | Speicher[0F] schreiben (STORE) |
+
+Es werden **5 Buszyklen** benötigt; das Programm ist im Modell um den Faktor $9/5 = 1{,}8$ schneller. Das Modell setzt voraus, dass der nächste Befehl schon geholt werden darf, während der aktuelle noch auf seine Daten zugreift. Das gilt hier, weil das Programm keine Sprünge enthält; nach einem Sprungbefehl stünde die nächste Adresse erst nach dessen Ausführung fest.
+
+c) Beim Von-Neumann-Rechner müssen Befehle und Daten nacheinander über denselben Bus; mehr als die Hälfte der Zugriffe dient hier nur dem Holen von Befehlen. Der Bus begrenzt die Geschwindigkeit unabhängig davon, wie schnell das Rechenwerk ist: Das ist der Von-Neumann-Flaschenhals. Harvard-Architekturen findet man in vielen Mikrocontrollern und in digitalen Signalprozessoren; in PC-Prozessoren sind zumindest die schnellsten Zwischenspeicher (Caches) für Befehle und Daten getrennt. Nachteile getrennter Speicher: mehr Leitungen und Aufwand, und die Aufteilung des Speichers zwischen Programm und Daten ist festgelegt, sodass ungenutzter Programmspeicher nicht für Daten verwendet werden kann. Außerdem kann ein Programm nicht ohne Weiteres andere Programme als Daten laden und ausführen.
+
+Das Zeitmodell ist stark vereinfacht; reale Speicher brauchen je Zugriff mehrere Takte, und Caches verändern das Verhalten grundlegend.
+:::
+
+## Aufgabe 4: Schichten eines Rechners
+
+a) Ordnen Sie die folgenden Beispiele den Schichten Hochsprache, Assemblersprache, Betriebssystem, Befehlssatz, Mikroarchitektur und digitale Logik zu und bringen Sie sie in eine Reihenfolge von oben (näher am Menschen) nach unten (näher an der Physik):
+   (1) ein Flipflop speichert ein Bit, (2) die C-Anweisung `hoehe = hoehe + 5;`, (3) das Steuerwerk entschlüsselt den Inhalt des Befehlsregisters, (4) die Programmzeile `add eax, edx`, (5) ein Programm wird beim Doppelklick in den Arbeitsspeicher geladen, (6) die Festlegung, dass das Bitmuster `01 d0` „addiere edx zu eax“ bedeutet.
+b) Ein Programm soll auf einem Laptop (x86-64, Windows) und einem Raspberry Pi (ARM, Linux) laufen. In welchen Schichten unterscheiden sich die beiden Rechner, in welcher kann das Programm gleich bleiben?
+c) Warum bezeichnet man den Befehlssatz als „Vertrag“ zwischen Hardware und Software?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Von oben nach unten: (2) Hochsprache – (4) Assemblersprache – (5) Betriebssystem – (6) Befehlssatz – (3) Mikroarchitektur – (1) digitale Logik.
+
+b) Verschieden sind Betriebssystem (Windows bzw. Linux), Befehlssatz (x86-64 bzw. ARM), Mikroarchitektur und digitale Logik; damit unterscheidet sich auch die Assemblersprache. Gleich bleiben kann der Quelltext in der Hochsprache, solange er nur Funktionen verwendet, die auf beiden Systemen verfügbar sind. Er muss aber für jedes System eigens übersetzt werden.
+
+c) Der Befehlssatz legt verbindlich fest, welche Bitmuster ein Prozessor als welche Befehle ausführt und welche Register es gibt. Die Software (Compiler, Programme) verlässt sich darauf, die Hardware sichert es zu. Wie die Hardware die Befehle intern umsetzt, bleibt ihr überlassen; deshalb laufen dieselben Programme auf unterschiedlich aufgebauten Prozessoren desselben Befehlssatzes.
+
+*Typischer Fehler:* (5) unter der Befehlssatzschicht einordnen. Das Betriebssystem ist selbst Software und nutzt die Maschinenbefehle des Befehlssatzes.
+:::
+
+## Aufgabe 5: Compiler oder Interpreter?
+
+Entscheiden Sie für jede Situation, ob ein übersetztes Programm (Compiler, z. B. C) oder ein interpretiertes Programm (z. B. Python) besser geeignet ist, und begründen Sie Ihre Entscheidung mit mindestens einer Eigenschaft aus der Vorlesung.
+
+a) Die Firmware eines Steuergeräts für die Landesonde: wenig Speicher, schnelle und vorhersehbare Reaktion, nach der Auslieferung keine Änderungen.
+b) Die einmalige Auswertung der Messdaten eines Testflugs mit mehreren Versuchen, bis die Darstellung passt.
+c) Ein Programm soll an Nutzerinnen und Nutzer mit Windows, macOS und Linux weitergegeben werden. Was müssen Sie jeweils weitergeben?
+d) In einer selten durchlaufenen Programmzeile ist der Name einer Funktion falsch geschrieben. Wann wird der Fehler in C bemerkt, wann in Python?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Compiler: Das übersetzte Programm läuft ohne Interpreter, benötigt also wenig Speicher, ist in der Regel schnell und muss auf dem Gerät nicht mehr übersetzt werden.
+
+b) Interpreter: Änderungen lassen sich ohne Übersetzungsschritt sofort ausprobieren, auch interaktiv Zeile für Zeile; die Ausführungsgeschwindigkeit spielt bei einer einmaligen Auswertung kaum eine Rolle.
+
+c) Beides ist möglich, mit unterschiedlichem Aufwand. Übersetzt: je Kombination aus Betriebssystem und Befehlssatz eine eigene ausführbare Datei, also mindestens drei (bei Apple-Rechnern mit x86-64- und ARM-Prozessoren auch für beide Befehlssätze); die Nutzer brauchen keinen Compiler. Interpretiert: ein einziger Quelltext, aber auf jedem Rechner muss ein passender Interpreter installiert sein.
+
+d) In C meldet der Compiler die nicht deklarierte Funktion bereits beim Übersetzen (Warnung `implicit declaration`, unter GCC ab Version 14 ein Fehler), spätestens der Linker meldet eine nicht aufgelöste Referenz – in jedem Fall vor dem ersten Start, unabhängig davon, wie selten die Zeile durchlaufen wird. In Python fällt der Fehler erst auf, wenn genau diese Zeile ausgeführt wird (`NameError`); er kann also lange unbemerkt bleiben. Syntaxfehler wie fehlende Klammern meldet allerdings auch Python vor dem Start, weil die Datei zuerst vollständig eingelesen wird.
+:::
+
+## Aufgabe 6: Blick unter die Haube mit dem Compiler Explorer
+
+Öffnen Sie im Browser den Compiler Explorer unter [godbolt.org](https://godbolt.org/). Wählen Sie links die Sprache C und rechts den Compiler „x86-64 gcc“ (eine aktuelle Version). Geben Sie links ein:
+
+```c
+int addiere(int a, int b)
+{
+    return a + b;
+}
+
+int main(void)
+{
+    int ergebnis = addiere(5, 3);
+    return ergebnis;
+}
+```
+
+a) Suchen Sie rechts in der Funktion `addiere` den Befehl, der die Addition ausführt. Wie heißt er?
+b) Ersetzen Sie `a + b` durch `a * b`. Welcher Befehl erscheint jetzt?
+c) Stellen Sie wieder `a + b` her und tragen Sie bei den Compileroptionen `-O2` ein (Optimierung). Wie sehen `addiere` und `main` jetzt aus? Findet die Rechnung $5 + 3$ noch zur Laufzeit statt?
+d) Wählen Sie statt x86-64 einen Compiler für ARM64 (AArch64). Was ändert sich, was bleibt gleich?
+
+Ohne Internetzugang erzeugen Sie die Assemblerausgabe auf einem x86-64-Rechner auch lokal mit `gcc -S -masm=intel -O0 datei.c` bzw. `-O2`. Die Ausgabe kann je nach Compilerversion leicht abweichen.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+Die folgenden Ausgaben wurden lokal mit GCC 13.3 (x86-64, `-masm=intel`) erzeugt; im Compiler Explorer sind sie bis auf Versionsunterschiede gleich.
+
+a) Ohne Optimierung (`-O0`) legt `addiere` die Parameter zunächst auf dem Stack ab, lädt sie in die Register `edx` und `eax` und addiert mit `add eax, edx`. Ein C-Operator wird hier direkt zu einem Maschinenbefehl.
+
+b) Für `a * b` erscheint der Multiplikationsbefehl `imul`.
+
+c) Mit `-O2` schrumpft `addiere` auf `lea eax, [rdi+rsi]` und `ret`: Der Compiler addiert mit dem Adressrechenbefehl `lea`, der die Parameter direkt aus den Registern `edi` und `esi` nimmt. In `main` steht nur noch `mov eax, 8` und `ret`. Der Compiler hat den Aufruf durch den Funktionsrumpf ersetzt (Inlining) und $5 + 3$ bereits beim Übersetzen berechnet (Konstantenfaltung); zur Laufzeit findet keine Addition mehr statt. Das beobachtbare Verhalten – Rückgabewert 8 – bleibt gleich.
+
+d) Für ARM64 erscheinen andere Befehle und Register. Mit dem Cross-Compiler GCC 13.3 für AArch64 lautet die Addition ohne Optimierung `add w0, w1, w0`; mit `-O2` besteht `addiere` aus `add w0, w0, w1` und `ret`, und `main` aus `mov w0, 8` und `ret`. Die Optimierung wirkt also genauso, nur mit den Befehlen und Registern des anderen Befehlssatzes. Der Quelltext bleibt gleich, der Maschinencode ist ein anderer: Er ist an den Befehlssatz gebunden. Das ist der Kern der Einstiegsfrage aus Termin 1.
+:::
+
+## Aufgabe 7: Die Werkzeugkette selbst ausprobieren
+
+Verwenden Sie das Programm `hello.c` aus der Vorbereitung zu Labor 1 und führen Sie im Terminal nacheinander aus:
+
+```bash
+gcc -std=c17 -E hello.c -o hello.i
+gcc -std=c17 -S hello.c -o hello.s
+gcc -std=c17 -c hello.c -o hello.o
+gcc hello.o -o hello
+```
+
+a) Öffnen Sie `hello.i` im Editor. Wie viele Zeilen hat die Datei ungefähr, und woher stammen sie? Wo steht Ihr eigener Code?
+b) Öffnen Sie `hello.s`. Suchen Sie die Zeile, in der die Ausgabefunktion aufgerufen wird. Welche Funktion wird aufgerufen, und warum könnte das nicht `printf` sein?
+c) Versuchen Sie, `hello.o` direkt zu starten. Was passiert, und warum?
+d) Vergleichen Sie die Dateigrößen von `hello.o` und `hello`. Wodurch entsteht der Unterschied?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 7**
+
+Die Zahlen beziehen sich auf GCC 13.3 unter Ubuntu 24.04 (x86-64); unter Windows und macOS ergeben sich andere Werte.
+
+a) `hello.i` hat 548 Zeilen. Fast alle stammen aus `stdio.h` und den Dateien, die diese einbindet: Deklarationen von Typen und Funktionen der Standardbibliothek. Der eigene Code steht am Ende der Datei, ohne die `#include`-Zeile; Zeilen, die mit `#` beginnen, sind Hinweise auf Herkunftsdatei und Zeilennummer für spätere Meldungen.
+
+b) In `hello.s` (45 Zeilen) steht `call puts@PLT`. GCC erkennt, dass `printf` nur einen konstanten Text mit abschließendem Zeilenumbruch ausgibt, und ersetzt den Aufruf durch die einfachere Funktion `puts`, die dasselbe bewirkt. Der Compiler übersetzt also nicht wörtlich, sondern erhält das beobachtbare Verhalten. `@PLT` zeigt an, dass `puts` aus einer dynamisch gebundenen Bibliothek kommt.
+
+c) Die Objektdatei lässt sich nicht starten: Unter Linux fehlt ihr die Ausführungsberechtigung, und sie ist als „relocatable“ und nicht als ausführbares Programm gekennzeichnet. Ihr fehlen der Startcode, der `main` aufruft, und die Verbindung zu `puts`; beides ergänzt erst der Linker.
+
+d) `hello.o`: 1504 Byte, `hello`: 15960 Byte. Die ausführbare Datei enthält zusätzlich den Startcode, Verwaltungsinformationen für den Lader und Angaben zu den dynamisch nachzuladenden Bibliotheken. Die Funktion `puts` selbst ist nicht enthalten; sie wird beim Start aus der C-Bibliothek geladen.
+:::
+
+## Aufgabe 8 (Vertiefung): Modellrechner programmieren
+
+a) Schreiben Sie für den Modellrechner ein Programm ab Adresse 00, das die Inhalte der Adressen 0C und 0D vertauscht. Adresse 0E dürfen Sie als Zwischenspeicher verwenden. Geben Sie das Programm als Hex-Werte und mit Kürzeln an.
+b) Wie viele Speicherzugriffe benötigt Ihr Programm einschließlich des Holens der Befehle?
+c) Warum kommt das Programm nicht ohne Zwischenspeicher aus?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 8**
+
+a)
+
+| Adresse | Inhalt | Kürzel | Wirkung |
+|:---:|:---:|---|---|
+| 00 | 1C | LOAD 0C | ACC $\leftarrow$ Speicher[0C] |
+| 01 | 3E | STORE 0E | Zwischenspeicher $\leftarrow$ alter Wert von 0C |
+| 02 | 1D | LOAD 0D | ACC $\leftarrow$ Speicher[0D] |
+| 03 | 3C | STORE 0C | 0C erhält den Wert von 0D |
+| 04 | 1E | LOAD 0E | ACC $\leftarrow$ alter Wert von 0C |
+| 05 | 3D | STORE 0D | 0D erhält den alten Wert von 0C |
+| 06 | F0 | HALT | |
+
+Kontrolle mit Beispielwerten Speicher[0C] = 03, Speicher[0D] = 09: Nach dem Programm gilt Speicher[0C] = 09 und Speicher[0D] = 03. Das Programm belegt die Adressen 00 bis 06 und überschneidet sich nicht mit den Daten in 0C bis 0E.
+
+b) 7 Befehle holen und 6 Datenzugriffe (je einer pro LOAD und STORE): **13 Speicherzugriffe**.
+
+c) Der Modellrechner hat nur ein Arbeitsregister. Sobald 0C mit dem Wert aus 0D überschrieben wird, wäre der alte Wert von 0C verloren, wenn er nicht vorher gesichert wurde. Mit ADD allein lässt sich das nicht umgehen, weil der Befehlssatz keine Subtraktion enthält. Dasselbe Muster mit einer Hilfsvariablen begegnet Ihnen in C beim Vertauschen zweier Variablen wieder.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|---|---|---|
+| 1 | Befehlszyklus verfolgen | neuer Befehl STORE, Zählen der Zugriffe, Konzeptfrage zum gemeinsamen Speicher | 10 min + 5 min Besprechung |
+| 2 | Fehlermeldungen zuordnen | Zuordnung realer Meldungen, Transfer auf getrennte Übersetzung (g) | 15 min + 5 min Besprechung |
+| 3 | Von-Neumann-Prinzip beurteilen | Übertragung auf ein Zeitmodell, Vergleich zweier Architekturen | 25 min |
+| 4 | Schichten einordnen | Zuordnung neuer Beispiele, Unterscheidung zweier Rechner | 20 min |
+| 5 | Compiler und Interpreter abwägen | Entscheidung in neuen Situationen mit Begründung | 20 min |
+| 6 | Übersetzung beobachten | Deutung von Assembler-Ausgaben, Befehlssatzabhängigkeit | 30 min |
+| 7 | Werkzeugkette nachvollziehen | Zwischenergebnisse deuten, Unterschied Objektdatei und Programm | 30 min |
+| 8 | Vertiefung Modellrechner | eigenes Programm entwerfen, Notwendigkeit eines Zwischenspeichers begründen | 25 min |
+
+Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren. Aufgaben 1, 2 und 4 entsprechen Klausur-Aufgabentypen (60 min, ohne Hilfsmittel); Aufgaben 6 und 7 setzen einen Rechner voraus und dienen dem Verständnis, nicht der Klausurvorbereitung im engeren Sinn.
+:::

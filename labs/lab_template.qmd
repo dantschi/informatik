@@ -15,7 +15,7 @@ subtitle: "Informatik I (T4EIT1002)"
 
 <!-- Bei Programmieraufgaben: Startcode-ZIP verlinken, zu bearbeitende Dateien
      und TODO-IDs nennen; Sprache/Version, Startbefehle und erwarteten
-     Ausgangszustand angeben. Beispiel: lab_02_suchen.qmd.
+     Ausgangszustand angeben. Beispiel: lab_01_hello_mars.qmd.
      Die Paketkonventionen stehen in code/labs/AGENTS.md und TEMPLATE.md. -->
 
 [Aufgabenstellung]

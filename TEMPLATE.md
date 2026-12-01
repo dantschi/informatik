@@ -27,9 +27,9 @@ Der obere, zusammenhängende Template-Teil ist durch `<!-- TODO TEMPLATE-TEIL BE
 
 1. Auf GitHub **Use this template** → neues Repository erstellen.
 2. Repository klonen und die unten beschriebene [Build-Umgebung einrichten](#build-umgebung-einrichten).
-3. Alle `[…]`-Platzhalter in `_quarto.yml`, im unteren Veranstaltungsteil der `README.md`, in `vorlesungen/01_kickoff.qmd` und optional in `AGENTS.md` ersetzen. Den vorbereiteten Kursrahmen samt Lernzielen ausfüllen und Kursübersicht, Literatur, Tools sowie Glossar anpassen.
+3. Alle `[…]`-Platzhalter in `_quarto.yml`, im unteren Veranstaltungsteil der `README.md`, in der ersten Vorlesung unter `vorlesungen/` und optional in `AGENTS.md` ersetzen. Den vorbereiteten Kursrahmen samt Lernzielen ausfüllen und Kursübersicht, Literatur, Tools sowie Glossar anpassen.
 4. Für die konkrete Kurswebsite den oberen Template-Block der README zwischen den TODO-Kommentaren vollständig einschließlich beider Markierungen löschen. Der Kursabschnitt ab `# [Modulname] ([Modulkürzel])` bleibt als Homepage erhalten; `index.qmd` behält seinen README-Include.
-5. Weitere Vorlesungen als `vorlesungen/0N_….qmd` anlegen (`format: revealjs`, jede Folie mit `## Titel`, Notizen in `::: notes`). Nach der Titelfolie mit einer [aktivierenden Vorwissensfrage](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung) beginnen; die Beispielfrage in `01_kickoff.qmd` passend zum neuen Thema ersetzen und später auflösen.
+5. Weitere Vorlesungen als `vorlesungen/0N_….qmd` anlegen (`format: revealjs`, jede Folie mit `## Titel`, Notizen in `::: notes`). Nach der Titelfolie mit einer [aktivierenden Vorwissensfrage](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung) beginnen; die Einstiegsfrage passend zum jeweiligen Thema wählen und später auflösen.
 6. Übungsblätter als `labs/lab_NN_….qmd` anlegen (Vorlage: `labs/lab_template.qmd`).
 7. Design/Livefigures möglichst unverändert lassen.
 
@@ -39,8 +39,8 @@ Der obere, zusammenhängende Template-Teil ist durch `<!-- TODO TEMPLATE-TEIL BE
 | `README.md` | **Anpassen:** unteren Kursabschnitt mit Kursrahmen, Lernzielen, Einheiten-Tabelle, Literatur und Tools ausfüllen; oberen Template-Block samt TODO-Markierungen löschen |
 | `GLOSSAR.md` | **Anpassen:** Template-Beispiele durch die im Kurs eingeführten Begriffe, Synonyme und API-Zuordnungen ersetzen |
 | `index.qmd` | **Beibehalten:** `{{< include README.md >}}` übernimmt die gesamte aktuelle README |
-| `vorlesungen/01_kickoff.qmd` | **Ersetzen:** Folieninhalt und Notizen |
-| `labs/lab_01_beispiel.qmd` | **Ersetzen** oder aus `lab_template.qmd` ableiten |
+| Beispielvorlesung unter `vorlesungen/` | **Ersetzen:** Folieninhalt und Notizen (in diesem Kurs durch `01_einfuehrung_architektur.qmd` ersetzt) |
+| Beispielblatt unter `labs/` | **Ersetzen** oder aus `lab_template.qmd` ableiten (in diesem Kurs durch `labs/lab_01_hello_mars.qmd` und `labs/uebungen/lab_01_einfuehrung_architektur.qmd` ersetzt) |
 | `AGENTS.md`, `vorlesungen/AGENTS.md`, `quizacademy/AGENTS.md` | optional **Anpassen:** Modulbezug und Zielgruppe |
 
 ## Kurskontext festlegen
@@ -110,8 +110,8 @@ Ein Übungsblatt kann optional ein Programmierprojekt enthalten. Aufgabenblatt u
 Unterstützt werden derzeit Projektordner direkt unter `code/labs/` mit der Kennung `lab_NN_thema` und dem zugehörigen Blatt direkt unter `labs/`. `NN` ist zweistellig; für das Thema sind ASCII-Buchstaben, Ziffern, Unterstriche und Bindestriche erlaubt. Kennungen mit `template` bleiben Vorlagen und sind nicht als Programmierprojekt zulässig.
 
 ```text
-labs/lab_02_suchen.qmd
-code/labs/lab_02_suchen/
+labs/lab_01_hello_mars.qmd
+code/labs/lab_01_hello_mars/
   README.md
   lab.json
   starter/
@@ -119,7 +119,7 @@ code/labs/lab_02_suchen/
   tests/
 ```
 
-Das [Python-Beispiel zur linearen Suche](code/labs/lab_02_suchen/README.md) verwendet Python 3.12.x und ausschließlich die Standardbibliothek. Es demonstriert importierbaren Startcode mit nummerierten TODOs, eine Referenzlösung mit gleichen Schnittstellen und öffentliche Prüfungen. Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
+In diesem Kurs ist das [C-Projekt zu Labor 1](code/labs/lab_01_hello_mars/README.md) das Beispiel (C17, geprüft mit GCC 13; das Python-Beispiel des Templates wurde ersetzt). Es demonstriert übersetzbaren Startcode mit einem TODO, eine Referenzlösung mit gleichen Schnittstellen und einen Selbsttest in C mit JSON-Ergebnisprotokoll. Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
 
 ### Anleitung und Ausgangszustand
 
@@ -129,7 +129,7 @@ Die Referenzlösung erfüllt die Aufgabenstellung und besteht alle deklarierten 
 
 ### Manifest und Prüfvertrag
 
-Jedes unterstützte Projekt besitzt eine [`lab.json`](code/labs/lab_02_suchen/lab.json) mit Schema-Version `1`:
+Jedes unterstützte Projekt besitzt eine [`lab.json`](code/labs/lab_01_hello_mars/lab.json) mit Schema-Version `1`:
 
 | Feld | Bedeutung |
 |------|-----------|
@@ -158,7 +158,7 @@ python3 scripts/build-materials.py code
 
 `labs` und `all` prüfen vorhandene Programmierprojekte zusätzlich zu den PDF-Ausgaben; `code` prüft und paketiert nur die Projekte. Nur ausdrücklich in `student_files` genannte Dateien kommen in das Archiv; keine ungefilterten Verzeichnisse, Referenzlösungen, internen Tests, Caches oder Buildreste übernehmen. Das ZIP erhält den obersten Ordner `<lab_id>/`, wird frisch entpackt und erneut mit dem Startervertrag geprüft. Versionierte Quellen werden durch diese Prüfläufe nicht verändert. Fehlende Dateien, unpassende Laufzeiten und unerwartete Ergebnisse lassen den Build fehlschlagen.
 
-Das öffentliche Paket des Beispiels liegt unter `_site/labs/lab_02_suchen-startcode.zip`. Auf der Website wird es relativ als `labs/lab_02_suchen-startcode.zip` verlinkt; aus dem direkt unter `labs/` liegenden Aufgabenblatt als `lab_02_suchen-startcode.zip`. Referenzcode erhält kein automatisches Downloadpaket.
+Das öffentliche Paket des Beispiels liegt unter `_site/labs/lab_01_hello_mars-startcode.zip`. Auf der Website wird es relativ als `labs/lab_01_hello_mars-startcode.zip` verlinkt; aus dem direkt unter `labs/` liegenden Aufgabenblatt als `lab_01_hello_mars-startcode.zip`. Referenzcode erhält kein automatisches Downloadpaket.
 
 Ein öffentliches Git-Repository macht auch `solution/` lesbar. Getrennte ZIPs und das Quarto-Profil `solution` steuern die ausgelieferten Artefakte, verbergen aber keine Repository-Dateien. Sollen Lösungen erst später oder nur für Lehrende zugänglich sein, brauchen sie eine dafür geeignete getrennte Ablage. Die Beispielreferenz in diesem Template ist bewusst öffentlich.
 
@@ -201,7 +201,7 @@ bash build_labs.sh
 
 # Vorschau nach Aktivierung der Build-Umgebung
 quarto preview
-quarto preview vorlesungen/01_kickoff.qmd
+quarto preview vorlesungen/01_einfuehrung_architektur.qmd
 ```
 
 Der gemeinsame Build erstellt die Website, zu allen Vorlesungen unter `vorlesungen/` ein PDF-Handout und zu nummerierten Übungsblättern sowie `probeklausur.qmd` beide PDF-Versionen. Bei Programmieraufgaben prüft er zusätzlich die deklarierten Codevarianten und entpackten Startcode-Pakete. Er berücksichtigt bei den Quarto-Quellen auch Unterordner; Vorlagen sowie versteckte und interne Verzeichnisse bleiben ausgenommen. Er rendert in ein frisches Arbeitsverzeichnis und übernimmt die Ergebnisse erst, wenn alle angeforderten Renderläufe und Codeprüfungen erfolgreich waren. Fehlende, leere oder fehlgeschlagene Pflichtausgaben führen zu einem Fehler.
@@ -210,15 +210,15 @@ Die veröffentlichbaren Dateien liegen gemeinsam in `_site/`:
 
 | Ausgabe für die Beispieldateien | Pfad |
 |--------------------------------|------|
-| Folien | `_site/vorlesungen/01_kickoff.html` |
-| PDF-Handout | `_site/vorlesungen/01_kickoff-handout.pdf` |
-| Übungsblatt für Studierende | `_site/labs/lab_01_beispiel.pdf` |
-| Musterlösung | `_site/labs/lab_01_beispiel-musterloesung.pdf` |
-| Startcode-Paket | `_site/labs/lab_02_suchen-startcode.zip` |
+| Folien | `_site/vorlesungen/01_einfuehrung_architektur.html` |
+| PDF-Handout | `_site/vorlesungen/01_einfuehrung_architektur-handout.pdf` |
+| Übungsblatt für Studierende | `_site/labs/uebungen/lab_01_einfuehrung_architektur.pdf` |
+| Musterlösung | `_site/labs/uebungen/lab_01_einfuehrung_architektur-musterloesung.pdf` |
+| Startcode-Paket | `_site/labs/lab_01_hello_mars-startcode.zip` |
 
 Für bestehende lokale Abläufe werden Handouts zusätzlich unter `_handout/vorlesungen/` und Lab-PDFs mit den Suffixen `-studierende.pdf` bzw. `-musterloesung.pdf` unter `labs/_output/` abgelegt. Vorhandene PDFs im Quellordner sind kein Nachweis für einen erfolgreichen Build. Nach einem fehlgeschlagenen Build können dort noch Ergebnisse eines früheren erfolgreichen Laufs liegen; veröffentlicht werden darf nur nach erfolgreichem vollständigem Build.
 
-Das reguläre Handout verwendet das Profil `handout` und PDF als Zielformat. Optional erzeugt `quarto render vorlesungen/01_kickoff.qmd --profile handout --to revealjs` ein HTML-Handout mit sichtbaren Notizen; es gehört nicht zum vollständigen Pflicht-Build. Vortrag und Handouts haben eigene Layoutvorgaben; das Erweiterungsformat `handout-revealjs` ist eine zusätzliche Variante. Details und Prüfungen stehen unter [Ausgabeformate und Prüfung](AGENTS.md#ausgabeformate-und-prüfung), die Werkzeugwahl unter [Diagramm-Entscheidungsbaum](AGENTS.md#diagramm-entscheidungsbaum).
+Das reguläre Handout verwendet das Profil `handout` und PDF als Zielformat. Optional erzeugt `quarto render vorlesungen/01_einfuehrung_architektur.qmd --profile handout --to revealjs` ein HTML-Handout mit sichtbaren Notizen; es gehört nicht zum vollständigen Pflicht-Build. Vortrag und Handouts haben eigene Layoutvorgaben; das Erweiterungsformat `handout-revealjs` ist eine zusätzliche Variante. Details und Prüfungen stehen unter [Ausgabeformate und Prüfung](AGENTS.md#ausgabeformate-und-prüfung), die Werkzeugwahl unter [Diagramm-Entscheidungsbaum](AGENTS.md#diagramm-entscheidungsbaum).
 
 ## Publish mit GitHub Actions
 

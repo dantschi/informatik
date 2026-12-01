@@ -26,7 +26,7 @@ if [[ "$mode" == --system-deps ]]; then
     ca-certificates curl python3 xz-utils dpkg libnss3 libgbm1 libasound2t64 \
     libatk-bridge2.0-0t64 libcups2t64 libxcomposite1 libxdamage1 libxrandr2 \
     libcairo2 libcairo-gobject2 libglib2.0-0t64 libxml2 libpango-1.0-0 \
-    libpangocairo-1.0-0 libdav1d7 libfontconfig1
+    libpangocairo-1.0-0 libdav1d7 libfontconfig1 gcc libc6-dev
   exit 0
 fi
 for prerequisite in curl python3 tar xz sha256sum; do
