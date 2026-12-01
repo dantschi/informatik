@@ -8,7 +8,7 @@ format:
     colorlinks: true
     highlight-style: github
     papersize: a4
-    subtitle: "[Modulname] ([Modulkürzel])"
+    subtitle: "Informatik I (T4EIT1002)"
     geometry:
       - top=25mm
       - left=25mm

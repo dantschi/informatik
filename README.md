@@ -6,7 +6,7 @@ Ein Template zum Entwerfen, Prüfen und Veröffentlichen von Vorlesungsmaterial 
 
 Dies ist ein inoffizielles Dozenten-Template, keine offizielle DHBW-Software.
 
-> **TODO beim Anlegen einer echten Veranstaltung:** Ersetzen Sie die Platzhalter in der [Homepage-Vorlage weiter unten](#modulname-modulkürzel). Löschen Sie danach den gesamten oberen Template-Teil zwischen `TODO TEMPLATE-TEIL BEGINN` und `TODO TEMPLATE-TEIL ENDE`, einschließlich beider Kommentarzeilen. Der Veranstaltungsinhalt unterhalb der Endmarkierung bleibt erhalten.
+> **TODO beim Anlegen einer echten Veranstaltung:** Ersetzen Sie die Platzhalter in der [Homepage-Vorlage weiter unten](#informatik-i-t4eit1002). Löschen Sie danach den gesamten oberen Template-Teil zwischen `TODO TEMPLATE-TEIL BEGINN` und `TODO TEMPLATE-TEIL ENDE`, einschließlich beider Kommentarzeilen. Der Veranstaltungsinhalt unterhalb der Endmarkierung bleibt erhalten.
 
 ## Was das Template enthält
 
@@ -94,47 +94,88 @@ Die Skills berücksichtigen außerdem [Verständnis, Folienabstand und Prüfungs
 
 <!-- TODO VERANSTALTUNG: Platzhalter und Beispielzeilen durch reale Kursdaten und Materialien ersetzen; diesen Kommentar anschließend entfernen. -->
 
-# [Modulname] ([Modulkürzel])
+# Informatik I (T4EIT1002)
 
-Herzlich willkommen zur Vorlesung **[Modulname] ([Modulkürzel])** an der Dualen Hochschule Baden-Württemberg Stuttgart[, Studiengang …].
+Herzlich willkommen zur Vorlesung **Informatik I (T4EIT1002)** an der Dualen Hochschule Baden-Württemberg Stuttgart, Studiengang Elektrotechnik und Informationstechnik, Studienrichtung Elektronik.
 
-**Dozent:in:** [Dozent:in]\
-**Kurswebsite:** [[GITHUB-USER].github.io/[REPO]](https://[GITHUB-USER].github.io/[REPO]/)\
-*Hinweis: Quellen im Repo unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).*\
-**Repository:** [github.com/[GITHUB-USER]/[REPO]](https://github.com/[GITHUB-USER]/[REPO])
+**Dozent:** Prof. Dr.-Ing. Daniel Klünder\
+**Kurswebsite:** [dantschi.github.io/informatik](https://dantschi.github.io/informatik/)\
+**Repository:** [github.com/dantschi/informatik](https://github.com/dantschi/informatik)
 
-[Beschreibung]
+Auf dieser Seite finden Sie Folien, Handouts, Übungsblätter und Laboranleitungen zu allen Terminen, sobald sie veröffentlicht sind. Die Quelltexte liegen im Repository unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
+
+Die Vorlesung führt vom Aufbau eines Rechners und dem Weg vom Quelltext zum ausführbaren Programm über Datentypen, Kontrollstrukturen und Funktionen bis zu Arrays, Zeigern, Strukturen und ersten Algorithmen in der Programmiersprache C. Im Labor wenden Sie jedes neue Sprachmittel unmittelbar an: Schritt für Schritt entsteht im Projekt „Mars Lander“ die Steuerung einer simulierten Landesonde, die Sie zum Abschluss vorführen und erklären.
 
 ## Kursrahmen und Lernziele
 
 | Rahmen | Angaben zur Veranstaltung |
 |--------|---------------------------|
-| Studiengang und Studienrichtung | [Studiengang / Studienrichtung] |
-| Semester | [Semester] |
-| Vorausgesetzte Kenntnisse | [Vorkenntnisse] |
-| Präsenz- und Selbstlernzeit | [Umfang und Zeitbudget] |
-| Prüfungsform und Hilfsmittel | [Vorgesehene Prüfungsform und erlaubte Hilfsmittel] |
-| Technische Voraussetzungen | [Bei Bedarf: Sprache und Version, Zielplattform, Werkzeuge, Zeitmodell] |
-| Modulvorgaben | [Modulhandbuch mit Fassung und Fundstelle; offene Vorgaben kennzeichnen] |
+| Studiengang und Studienrichtung | Elektrotechnik und Informationstechnik, Studienrichtung Elektronik |
+| Semester | 1. Studienjahr, Moduldauer ein Semester (Modulhandbuch). Das konkrete Semester ist noch festzulegen. |
+| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine; Programmierkenntnisse werden nicht vorausgesetzt. Überschneidungen mit Digitaltechnik (T4EIT1010) bei Zahlensystemen und Boolescher Algebra werden je nach Semesterlage abgestimmt. |
+| Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte): Präsenz 60 h, Selbststudium 90 h. Die Präsenzzeit umfasst 60 Unterrichtseinheiten (UE) à 45 min: 36 UE Vorlesung mit Übungen (12 Termine à 3 UE) und 24 UE Labor (10 Labortermine). |
+| Lehrformen | Vorlesung, Übung, Labor |
+| Prüfungsform und Hilfsmittel | Kombinierte Prüfung, benotet: Entwurf 60 % und Klausur 40 %; Prüfungsumfang laut Prüfungsordnung. Planungsannahme: Der Entwurf ist das Laborprojekt „Mars Lander“ mit Testat in Labor 10. Klausurdauer und zugelassene Hilfsmittel werden noch bekanntgegeben. |
+| Technische Voraussetzungen | Programmiersprache C; C++ nur im Ausblick (Termin 11). Compiler GCC und Editor Visual Studio Code, Einrichtung in Labor 1. C-Standard, Compileroptionen und Werkzeugversionen werden noch festgelegt. Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
+| Modulvorgaben | Modulhandbuch T4EIT1002 Informatik I (Computer Science I), Studienbereich Technik, DHBW Stuttgart: formale Angaben, Lehr- und Prüfungsformen, Workload, Qualifikationsziele, Inhalte und Literatur. Fassung bzw. Stand noch zu ergänzen. Themen und Reihenfolge folgen der Gliederung des Vorjahres. |
 
-Nach Abschluss der Veranstaltung können Sie:
+Die folgenden Lernziele konkretisieren die Fach- und Methodenkompetenzen des Modulhandbuchs. Nach Abschluss der Veranstaltung können Sie:
 
-- [Beobachtbares Lernziel 1]
-- [Beobachtbares Lernziel 2]
-- [Beobachtbares Lernziel 3]
+1. den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und beschreiben, wie Präprozessor, Compiler und Linker aus mehreren Quelldateien ein ausführbares Programm erzeugen.
+2. für die Größen einer technischen Aufgabe geeignete Datentypen wählen, das Ergebnis von Ausdrücken einschließlich Ganzzahldivision und Typumwandlung vorhersagen sowie Werte formatiert ein- und ausgeben.
+3. Abläufe mit Verzweigungen und Schleifen strukturiert formulieren, in C implementieren und ihr Verhalten für gegebene Eingaben einschließlich Randfällen bestimmen.
+4. Programme in Funktionen mit klar spezifizierten Schnittstellen zerlegen und dabei Gültigkeitsbereich und Lebensdauer von Variablen sowie Wertübergabe und Übergabe von Adressen über Zeiger unterscheiden.
+5. Daten mit Arrays, Strings, Strukturen und Aufzählungstypen modellieren, über Zeiger auf sie zugreifen und Zugriffe außerhalb gültiger Grenzen als Fehler erkennen.
+6. lineare und binäre Suche sowie ein einfaches Sortierverfahren anwenden, implementieren und ihren Aufwand vergleichen.
+7. Programme mit Normal- und Randfällen systematisch testen, Fehler eingrenzen und einzelne Bits mit Bitoperatoren setzen, löschen und prüfen.
+8. eine Steuerung als Zustandsautomat entwerfen, im Team implementieren und testen und den eigenen Code fachlich erklären.
+9. den Grundgedanken der Kapselung in der objektorientierten Programmierung am Unterschied zwischen einer C-Struktur und einer C++-Klasse erläutern.
+
+Die ausführliche Planung der Termine mit Ablauf, Einstiegsfragen, Übungen, Literaturbezug und Prüfungsbezug steht für Lehrende im [Kursplan](KURSPLAN.md).
 
 ## Kursübersicht
 
 Der rote Faden der Veranstaltung:
 
-**[Ebene 1] → [Ebene 2] → [Ebene 3] → [Ebene 4]**
+**Vom Quelltext zum Programm → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → Strukturen, Algorithmen und Qualität**
 
-Pro Einheit: Folien (Reveal.js), Handout-PDF sowie Übungsblatt (Studierende / Musterlösung). Für Programmieraufgaben gibt es optional ein Startcode-ZIP. Links verweisen auf die Kurswebsite (relativ, funktioniert lokal und auf Pages).
+Die Präsenzzeit verteilt sich auf **36 UE Vorlesung mit Übungen** und **24 UE Labor**. Geplant sind zwölf Wochen mit je 3 UE Vorlesung und 2 UE Labor: Vorlesungstermin 1 liegt in Woche 1, Vorlesungstermin 2 in Woche 2 usw.; das Labor folgt jeweils auf die Vorlesung derselben Woche. Die genauen Termine richten sich nach dem Stundenplan. „—“ bedeutet: Material ist geplant und wird ergänzt, sobald es erstellt und geprüft ist.
 
-| Einheit | Thema | Schwerpunkt | Folien | Handout | Übungsblatt | Musterlösung | Startcode |
-|--------:|-------|-------------|:------:|:-------:|:-----------:|:------------:|:---------:|
-| 1 | [Thema Einheit 1] | [Schwerpunkt] | [HTML](vorlesungen/01_kickoff.html) | [PDF](vorlesungen/01_kickoff-handout.pdf) | [PDF](labs/lab_01_beispiel.pdf) | [PDF](labs/lab_01_beispiel-musterloesung.pdf) | — |
-| 2 | [Thema Einheit 2] | [Schwerpunkt] | [HTML](vorlesungen/02_….html) | [PDF](vorlesungen/02_…-handout.pdf) | [PDF](labs/lab_02_suchen.pdf) | [PDF](labs/lab_02_suchen-musterloesung.pdf) | [ZIP](labs/lab_02_suchen-startcode.zip) |
+### Vorlesung mit Übungen (36 UE)
+
+| Termin | Thema | Schwerpunkte | UE | Vorlesung | Übung |
+|-------:|--------------------|--------------------------------------------|---:|:---------:|:-------:|
+| 1 | Einführung & Architektur | Von-Neumann-Architektur, Hardware/Software-Schnittstelle, vom Quellcode zur ausführbaren Datei (Compiler, Linker) | 3 | — | — |
+| 2 | Daten & Operatoren | Zahlensysteme (binär, hexadezimal), Datentypen (`int`, `double`), Ein- und Ausgabe (`printf`, `scanf`) | 3 | — | — |
+| 3 | Logik & Kontrollstrukturen | Boolesche Logik und Algebra, Verzweigungen (`if`, `switch`), Hysterese und Schwellwerte | 3 | — | — |
+| 4 | Schleifen (Loops) | `while`, `do`-`while`, `for`, Inkrement und Dekrement, Endlosschleifen und Zählschleifen | 3 | — | — |
+| 5 | Funktionen & Modularisierung | Parameter und Rückgabewerte, Stack-Frame und Gültigkeitsbereich (lokal/global), Header-Dateien | 3 | — | — |
+| 6 | Arrays & Strings | Speicherlayout von Arrays, Indizes und Grenzprüfung, Strings als `char`-Arrays | 3 | — | — |
+| 7 | Zeiger (Pointers) Teil I | Adressoperator `&` und Dereferenzierung `*`, Schwerpunkt Call-by-Reference | 3 | — | — |
+| 8 | Structs & Zeiger Teil II | Definition von `struct`, `enum` für Zustandsautomaten, Pfeiloperator `->` | 3 | — | — |
+| 9 | Algorithmen | Suchen (linear, binär), einfaches Sortieren (Bubble Sort), Komplexität (Grundidee) | 3 | — | — |
+| 10 | Qualität & Hardwarenähe | Bitmanipulation (bitweises ODER und UND, Schieben), Testen und Debugging, Präprozessor (`#define`) | 3 | — | — |
+| 11 | Ausblick OOP (C++) | Klassen und Structs, Kapselung, Ausblick auf Informatik II | 3 | — | — |
+| 12 | Wiederholung & Klausurvorbereitung | Zentrale Aufgabentypen, Besprechung der Probeklausur | 3 | — | — |
+| | **Summe** | | **36** | | |
+
+### Labor (24 UE)
+
+Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine lokale Simulation einer Landesonde. Labor 1 bis 7 wenden die Sprachmittel aus der Vorlesung Schritt für Schritt im Projekt an; ab Labor 8 entsteht der Entwurf, den Sie im Testat vorführen und erklären.
+
+| Labor | Woche | Aufgabe im Projekt „Mars Lander“ | Thema | UE | Anleitung | Startcode |
+|------:|:-----:|------------------------------------------|--------------------|---:|:---------:|:---------:|
+| 1 | 1 | „Hello Mars“ & Toolchain: einrichten, übersetzen, erste Ausgabe | Einführung & Setup | 2 | — | — |
+| 2 | 2 | Der freie Fall: Telemetrie mit `printf` protokollieren | Variablen & Datentypen | 2 | — | — |
+| 3 | 3 | Der Fallschirm: Zweipunktregelung mit `if`/`else`, Flattern durch Hysterese vermeiden | Verzweigungen | 2 | — | — |
+| 4 | 4 | Treibstoff-Vorhersage: Restflugzeit mit Schleifen abschätzen | Schleifen | 2 | — | — |
+| 5 | 5 | Refactoring: Code in Funktionen gliedern | Funktionen | 2 | — | — |
+| 6 | 6–7 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden, Einstieg in Zeiger | Arrays & Zeiger (Teil 1) | 4 | — | — |
+| 7 | 8 | Telemetrie-Paket: Daten in einem `struct` bündeln und per Zeiger an Funktionen übergeben | Zeiger (Teil 2) & Structs | 2 | — | — |
+| 8 | 9 | Projektstart: Zustandsautomat mit `enum` | Zustandsautomaten (State Machine) | 2 | — | — |
+| 9 | 10–11 | Projektwerkstatt: horizontale Steuerung, Gruppenarbeit und Feinabstimmung | Algorithmen & Workshop | 4 | — | — |
+| 10 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | — | — |
+| | | **Summe** | | **24** | | |
 
 **Hinweise:** Folien im Browser öffnen (Speaker View: Taste **S**). Handout-PDF = Folieninhalt mit Skriptnotizen. Quelltexte unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
 
@@ -142,36 +183,35 @@ Pro Einheit: Folien (Reveal.js), Handout-PDF sowie Übungsblatt (Studierende / M
 
 | Dokument | Studierende | Musterlösung |
 |----------|:-----------:|:------------:|
-| Probeklausur | [PDF](labs/probeklausur.pdf) | [PDF](labs/probeklausur-musterloesung.pdf) |
-
-*(Zeile entfernen oder anpassen, wenn keine Probeklausur vorgesehen ist.)*
+| Probeklausur (Besprechung in Termin 12) | — | — |
 
 ## Literatur
 
 Zentrale Referenz dieses Moduls:
 
-> **[Autor:innen]**  
-> *[Werktitel]*  
-> [Verlag]
+> **Herold, Helmut; Lurz, Bruno; Wohlrab, Jürgen**  
+> *Grundlagen der Informatik*  
+> Pearson Studium, München (Auflage wird noch festgelegt)
 
-Definitionen, Terminologie und didaktischer Aufbau orientieren sich an diesem Standardwerk.
+Definitionen, Terminologie und didaktischer Aufbau orientieren sich an diesem Lehrbuch.
 
-Zur Vertiefung empfohlen:
+Zur Vertiefung der Programmiersprache C empfohlen:
 
-> **[Autor:innen Vertiefung]**  
-> *[Werktitel Vertiefung]*  
-> [Verlag]
+> **Kernighan, Brian W.; Ritchie, Dennis M.**  
+> *Programmieren in C*  
+> Hanser, München
 
 ## Tools und Ressourcen
 
 | Tool | Einsatz | Link |
 |------|---------|------|
-| **[Tool 1]** | [Beschreibung/Tools] | [Link] |
-| **[Tool 2]** | [Beschreibung/Tools] | [Link] |
+| **GCC** (GNU Compiler Collection; Version und C-Standard werden noch festgelegt) | Übersetzen und Binden der C-Programme in Übung und Labor, ab Labor 1 | [gcc.gnu.org](https://gcc.gnu.org/) |
+| **Visual Studio Code** | Editor und Entwicklungsumgebung im Labor, ab Labor 1 | [code.visualstudio.com](https://code.visualstudio.com/) |
+| **Starter-Kit „Mars Lander“** | Lokale Simulation (`engine.c`) und eigene Steuerung (`student.c`) für alle Labortermine | Bereitstellung mit Labor 1 |
 
 ### Kursglossar
 
-Das [Kursglossar](GLOSSAR.md) erklärt die bevorzugten Fachbegriffe, ihre Bedeutung und die Zuordnung zu Synonymen und API-Namen. Diese Bezeichnungen gelten gemeinsam für Folien, Übungen und Quiz.
+Das [Kursglossar](GLOSSAR.md) erklärt die bevorzugten Fachbegriffe, ihre Bedeutung und die Zuordnung zu Synonymen, englischen Bezeichnungen und C-Sprachmitteln. Diese Bezeichnungen gelten gemeinsam für Folien, Übungen, Labor und Quiz.
 
 ### Programmieraufgaben mit Startcode
 
@@ -183,6 +223,6 @@ Das jeweilige Paket enthält die Anleitung, Startcode und freigegebene Tests. Di
 
 Dieses Vorlesungsmaterial ist eine **Open Educational Resource (OER)**. Die Vorlesungsinhalte – Texte, Code und Diagramme – stehen unter der Lizenz **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)**.
 
-Sie dürfen diese Inhalte teilen und bearbeiten, sofern Sie die Urheberschaft angemessen nennen. Der vollständige Lizenztext liegt in der Datei [`LICENSE`](LICENSE) im Repository.
+Sie dürfen diese Inhalte teilen und bearbeiten, sofern Sie die Urheberschaft angemessen nennen, zum Beispiel: „Informatik I (T4EIT1002), Daniel Klünder, DHBW Stuttgart, CC BY 4.0“. Der vollständige Lizenztext liegt in der Datei [`LICENSE`](LICENSE) im Repository.
 
 **Ausnahme:** Hochschullogos und andere geschützte Markenzeichen (einschließlich des DHBW-Logos) sind von dieser Lizenz **ausdrücklich ausgenommen**. Sie unterliegen dem Markenrecht der jeweiligen Rechteinhaber und dürfen ohne deren Genehmigung nicht übernommen oder weiterverwendet werden.
