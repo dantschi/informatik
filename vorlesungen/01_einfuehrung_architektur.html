@@ -445,12 +445,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Unsere KI-Regeln</h2>
 <ol type="1">
 <li>Sie lernen C – nicht die KI.</li>
-<li>Bis zum Basis-Check: KI nur als Tutor – Erklärungen ja, Lösungen nein.</li>
-<li>Danach: erst selbst lösen, dann KI für Review oder Vergleich.</li>
+<li>Bis zum Basis-Check: KI erklärt, löst aber nicht.</li>
+<li>Danach: selbst lösen, dann KI zum Vergleich.</li>
 <li>Im Entwurf: KI erlaubt – mit Protokoll.</li>
 <li>Jede abgegebene Zeile erklären und ändern können.</li>
 <li>Klausur und Basis-Check ohne KI.</li>
-<li>Keine Personendaten, kein Firmencode in öffentlichen KI-Diensten.</li>
+<li>Personendaten und Firmencode nie in öffentliche KI.</li>
 <li>Im Zweifel vorher fragen.</li>
 </ol>
 <aside class="notes">
@@ -522,6 +522,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="termin-1-lernziele" class="slide level2">
 <h2>Termin 1: Lernziele</h2>
+<div style="font-size: 0.93em;">
 <p>Am Ende dieses Termins können Sie</p>
 <ul>
 <li>den Aufbau eines Von-Neumann-Rechners erklären und angeben, wo Programm und Daten liegen,</li>
@@ -530,6 +531,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>begründen, warum ein übersetztes Programm an Prozessor und Betriebssystem gebunden ist,</li>
 <li>Compiler und Interpreter vergleichen und für einen Zweck begründet wählen.</li>
 </ul>
+</div>
 <aside class="notes">
 <p>Die fünf Lernziele sind als Tätigkeiten formuliert, die Sie am Ende des Termins selbst ausführen können sollen. Das erste Lernziel betrifft den Aufbau eines Rechners: Sie sollen die Bausteine eines Von-Neumann-Rechners benennen und ihr Zusammenspiel erklären können, insbesondere dass Programm und Daten im selben Speicher liegen. Das zweite Lernziel prüft dieses Verständnis an einem Ablauf: Sie verfolgen ein kleines Maschinenprogramm Schritt für Schritt und geben die Inhalte der Register an. Genau das üben Sie in Übung A.</p>
 <p>Das dritte Lernziel betrifft die Werkzeugkette, mit der Sie im Labor arbeiten. Sie sollen die Schritte vom Quelltext zur ausführbaren Datei benennen und – praktisch besonders wichtig – eine Fehlermeldung dem Schritt zuordnen können, der sie erzeugt hat. Wer weiß, ob ein Fehler vom Compiler oder vom Linker stammt, weiß auch, wo er suchen muss. Das üben Sie in Übung B. Das vierte Lernziel schließt den Bogen zur Einstiegsfrage. Das fünfte betrifft die Wahl zwischen den beiden Grundformen der Übersetzung, Compiler und Interpreter; dazu gehört Aufgabe 5 des Übungsblatts. Prüfen Sie am Ende des Termins selbst, ob Sie alle fünf Ziele erreichen; das Übungsblatt hilft Ihnen dabei.</p>
@@ -566,7 +568,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="informatik-und-ihre-teilgebiete" class="slide level2">
 <h2>Informatik und ihre Teilgebiete</h2>
-<p>Informatik: systematische Darstellung, Speicherung, Verarbeitung und Übertragung von Information – vor allem automatisch mit Rechnern</p>
+<p>Informatik: Wissenschaft von der systematischen Verarbeitung von Information, vor allem mit Rechnern</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -583,12 +585,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <tbody>
 <tr class="odd">
 <td>Theoretische Informatik</td>
-<td>Was ist berechenbar, mit welchem Aufwand?</td>
-<td>Aufwand von Algorithmen (Termin 9)</td>
+<td>Was ist berechenbar, zu welchem Aufwand?</td>
+<td>Aufwand von Algorithmen (T9)</td>
 </tr>
 <tr class="even">
 <td>Praktische Informatik</td>
-<td>Wie entwirft man Programme, Algorithmen, Datenstrukturen?</td>
+<td>Wie entwirft man Programme und Algorithmen?</td>
 <td>Schwerpunkt des Kurses</td>
 </tr>
 <tr class="odd">
@@ -598,8 +600,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tr>
 <tr class="even">
 <td>Angewandte Informatik</td>
-<td>Wie löst man Aufgaben anderer Fächer mit Rechnern?</td>
-<td>Steuerung im Projekt „Mars Lander“</td>
+<td>Wie nutzt man Rechner in anderen Fächern?</td>
+<td>Projekt „Mars Lander“</td>
 </tr>
 </tbody>
 </table>
@@ -707,8 +709,8 @@ graph LR
 </div>
 </div>
 <ul>
-<li>EVA-Prinzip: Daten einlesen, verarbeiten, Ergebnisse ausgeben</li>
-<li>Im Projekt: Höhe, Geschwindigkeit, Treibstoff → Steuerung → Schub, Winkel</li>
+<li>EVA-Prinzip: einlesen, verarbeiten, ausgeben</li>
+<li>Im Projekt: Messwerte → Steuerung → Schub, Winkel</li>
 <li>In jedem Zeitschritt erneut</li>
 </ul>
 <aside class="notes">
@@ -761,7 +763,7 @@ graph LR
 <div>
 
 <pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
-graph TB
+graph LR
   CPU["Prozessor (CPU)"] &lt;--&gt; BUS["Bus"]
   BUS &lt;--&gt; MEM["Arbeitsspeicher"]
   BUS &lt;--&gt; IO["Ein-/Ausgabe"]
@@ -1405,18 +1407,18 @@ graph LR
 <tr class="even">
 <td>Assemblersprache</td>
 <td><code>add eax, edx</code></td>
-<td>lesbare Kürzel, eins zu eins zu Maschinenbefehlen</td>
+<td>lesbare Kürzel, je Zeile ein Maschinenbefehl</td>
 </tr>
 <tr class="odd">
 <td>Hochsprache</td>
 <td><code>summe = a + b;</code></td>
-<td>problemnah, prozessorunabhängig, muss übersetzt werden</td>
+<td>problemnah, prozessorunabhängig, wird übersetzt</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>Erste verbreitete Hochsprache: FORTRAN (1957)</li>
-<li>C: 1972 von Dennis Ritchie für das Betriebssystem Unix entwickelt; genormt als ISO/IEC 9899, aktuell gelehrt in der Fassung C17</li>
+<li>C: 1972 von Dennis Ritchie für Unix entwickelt; Norm ISO/IEC 9899, im Kurs C17</li>
 </ul>
 <aside class="notes">
 <p>Programmiersprachen lassen sich nach ihrem Abstand zur Maschine ordnen. Die Maschinensprache besteht aus den Bitmustern, die der Prozessor direkt ausführt. Das Beispiel <code>01 d0</code> ist die hexadezimale Darstellung des Maschinenbefehls, der auf einem x86-64-Prozessor den Inhalt des Registers edx zum Register eax addiert. Maschinensprache ist für Menschen kaum lesbar und von Prozessorfamilie zu Prozessorfamilie verschieden.</p>
@@ -1659,9 +1661,9 @@ graph LR
 <li><code>hello.i</code>: 548 Zeilen – fast alles stammt aus <code>stdio.h</code></li>
 <li><code>hello.s</code>: 45 Zeilen x86-64-Assembler; GCC ruft <code>puts</code> statt <code>printf</code> auf</li>
 <li><code>hello.o</code>: 1504 Byte, nicht startbar – Startroutine und <code>puts</code> fehlen noch</li>
-<li><code>hello</code>: 15960 Byte, davon nur etwa 2 KiB Inhalt, der Rest Auffüllung auf 4-KiB-Seiten</li>
+<li><code>hello</code>: 15960 Byte, nur etwa 2 KiB Inhalt, Rest Auffüllung auf 4-KiB-Seiten</li>
 </ul>
-<p>Gemessen mit GCC 13.3 unter Ubuntu 24.04 (x86-64); MinGW unter Windows oder Clang liefern andere Werte und rufen <code>printf</code> auf.</p>
+<p>Gemessen mit GCC 13.3, Ubuntu 24.04, x86-64; MinGW und Clang: andere Werte, Aufruf von <code>printf</code>.</p>
 <p>→ Selbststudium: Übungsblatt 1, Aufgaben 6 und 7</p>
 <aside class="notes">
 <p>Die Werte auf der Folie wurden mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner gemessen. Unter Windows oder macOS und mit anderen Compilerversionen ergeben sich andere Werte; auf die Größenordnungen und Verhältnisse kommt es an.</p>
@@ -1689,7 +1691,7 @@ graph LR
 <div>
 
 <pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
-graph TB
+graph LR
   H["mars_lander.h"] -.-&gt; E["engine.c"]
   H -.-&gt; S["student_control.c"]
   E --&gt; EO["engine.o"]
@@ -1822,7 +1824,7 @@ graph TB
 </tr>
 </tbody>
 </table>
-<p>Gekürzt (GCC 13.3) · Compiler: <code>Datei:Zeile:Spalte</code> · Linker: <code>ld</code>, <code>collect2</code></p>
+<p>GCC 13.3, gekürzt · Compiler: <code>Datei:Zeile:Spalte</code> · Linker: <code>ld</code></p>
 <aside class="notes">
 <p>Jedes Werkzeug der Kette kann eine Meldung ausgeben, und die Meldungen verraten, woher sie stammen. Die Tabelle zeigt typische Beispiele, die mit GCC 13.3 unter Linux erzeugt und für die Folie gekürzt wurden. Der Präprozessor meldet etwa, dass er eine Datei, die mit <code>#include</code> eingebunden werden soll, nicht findet. Das ist ein schwerer Fehler, die Übersetzung bricht sofort ab.</p>
 <p>Der Compiler unterscheidet zwischen Fehlern und Warnungen. Ein Fehler wie das vergessene Semikolon verletzt die Grammatik von C; es entsteht keine Objektdatei. Eine Warnung weist auf etwas hin, das zulässig, aber verdächtig ist, etwa eine Variable, die angelegt, aber nie verwendet wird. Das Programm entsteht trotzdem. Nehmen Sie Warnungen dennoch ernst: Sie zeigen oft echte Fehler an. Compiler-Meldungen beginnen mit Dateiname, Zeile und Spalte, etwa <code>e.c:4:37:</code>; damit finden Sie die Stelle direkt.</p>
@@ -1843,15 +1845,17 @@ graph TB
 <h2>Übung B: Wer ist schuld?</h2>
 <p><strong>Übungsblatt 1, Aufgabe 2</strong> · Bearbeitung 15 min · Besprechung 5 min</p>
 <p>Welches Werkzeug meldet was? Ursache und Abhilfe?</p>
+<div style="font-size: 0.93em;">
 <ol type="a">
 <li>fatal error: stdoi.h: No such file or directory</li>
 <li>error: ‘hoehe’ undeclared</li>
-<li>warning: implicit declaration of ‘pritnf’, dann: undefined reference to ‘pritnf’</li>
+<li>implicit declaration of ‘pritnf’, dann undefined reference</li>
 <li>error: too few arguments to function ‘starte_triebwerk’</li>
 <li>Windows: undefined reference to ‘WinMain’</li>
 <li>keine Meldung, aber falsche Landezeit</li>
 <li>Header geändert: Was muss neu übersetzt werden?</li>
 </ol>
+</div>
 <aside class="notes">
 <p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Auf dem Übungsblatt stehen die vollständigen Meldungen mit Datei- und Zeilenangaben sowie die zugehörigen Quelltextzeilen. Die Meldungen sind bewusst andere als auf der Folie „Wer meldet welchen Fehler?“; Sie übertragen die Erkennungsmerkmale also auf neue Fälle. Teilaufgabe c) enthält zwei Meldungen verschiedener Werkzeuge, e) stammt von MinGW unter Windows, g) überträgt das Prinzip der getrennten Übersetzung auf ein anderes Projekt.</p>
 <p><em>Musterlösung:</em> a) Präprozessor: Tippfehler im Namen der Header-Datei, gemeint ist <code>stdio.h</code>; keine ausführbare Datei. b) Compiler, Fehler: Die Variable <code>hoehe</code> wird verwendet, aber nie deklariert. c) Erst warnt der Compiler, dass er keine Deklaration von <code>pritnf</code> kennt, übersetzt aber trotzdem; dann findet der Linker die Funktion in keiner Bibliothek. Ursache ist der Tippfehler in <code>printf</code>; ab GCC 14 ist schon die fehlende Deklaration ein Fehler. d) Compiler, Fehler: Der Aufruf passt nicht zur Deklaration, die zwei Parameter verlangt; der Compiler kann das prüfen, weil die Deklaration bekannt ist. e) Linker: Es gibt keine Funktion <code>main</code>. Die Startroutine der MinGW-Laufzeitbibliothek sucht dann ersatzweise <code>WinMain</code>, den Einstiegspunkt von Fensterprogrammen. Die Meldung nennt eine Datei und Zeile, aber aus der Laufzeitbibliothek, nicht aus dem eigenen Code. f) Kein Werkzeug: Das Programm ist formal korrekt, der Fehler liegt im Algorithmus oder Modell und lässt sich nur durch Testen mit bekannten Ergebnissen finden.</p>

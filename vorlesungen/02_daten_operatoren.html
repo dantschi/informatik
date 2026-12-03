@@ -288,7 +288,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>In Termin 1 haben Sie gesehen, wie aus Quelltext ein ausführbares Programm entsteht und dass der Prozessor ausschließlich Bitmuster verarbeitet: Befehle und Daten liegen binär codiert im selben Speicher. Heute beginnt der zweite Abschnitt des roten Fadens, „Daten und Kontrollstrukturen“. Die Leitfrage lautet: Wie bringt man Zahlen aus Technik und Physik so in ein C-Programm, dass der Rechner mit ihnen richtig rechnet und sie lesbar wieder ausgibt?</p>
 <p>Der Weg führt in vier Schritten dorthin. Zuerst klären wir, wie ganze Zahlen im Dual- und Hexadezimalsystem dargestellt werden und warum ein Bitmuster erst durch seine Deutung eine Bedeutung erhält. Daraus folgt der Begriff des Datentyps: Er legt fest, wie viele Bits eine Variable belegt und wie sie gedeutet werden. Mit Variablen und Typen können wir Ausdrücke bilden; hier liegt die Antwort auf die Einstiegsfrage. Zum Schluss geben wir Werte mit <code>printf</code> formatiert aus und lesen sie mit <code>scanf</code> ein.</p>
-<p>Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. <em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 15, Variablen und Datentypen 15, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „<code>sizeof</code> und <code>&lt;limits.h&gt;</code>“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout; „Zahlen im Rechner“ lässt sich auf eine Wiederholung kürzen, wenn die Digitaltechnik Zahlensysteme bereits behandelt hat.</p>
+<p>Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. <em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 10, Variablen und Datentypen 20, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „<code>sizeof</code> und <code>&lt;limits.h&gt;</code>“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout. „Zahlen im Rechner“ ist als Wiederholung angelegt, weil die Digitaltechnik Dual- und Hexadezimalsystem in ihrem ersten und das Zweierkomplement in ihrem zweiten Termin behandelt; die gewonnene Zeit gehört den Gleitkommazahlen, die nur hier vorkommen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -303,17 +303,21 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="termin-2-lernziele" class="slide level2">
 <h2>Termin 2: Lernziele</h2>
+<div style="font-size: 0.93em;">
 <p>Am Ende dieses Termins können Sie</p>
 <ul>
-<li>ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umrechnen und hexadezimale Literale in C schreiben,</li>
+<li>ganze Zahlen zwischen dezimal, dual und hexadezimal umrechnen und hexadezimale Literale in C schreiben,</li>
+<li>erklären, wie <code>double</code> eine Zahl speichert und warum Werte wie 0,1 nicht exakt darstellbar sind,</li>
 <li>für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen,</li>
 <li>Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen,</li>
 <li>Werte mit <code>printf</code> formatiert ausgeben und mit <code>scanf</code> einlesen und dabei den Rückgabewert von <code>scanf</code> prüfen.</li>
 </ul>
+</div>
 <aside class="notes">
 <p>Die Lernziele beschreiben, was Sie nach dem Termin selbstständig können sollen, und zwar ohne Rechner, so wie in der Klausur. Das erste Ziel betrifft die Zahlendarstellung. Sie werden im Labor und später in der Hardwareprogrammierung ständig hexadezimale Werte lesen, etwa in Registerbeschreibungen von Mikrocontrollern oder in Ausgaben des Compilers. Wer Dual- und Hexadezimaldarstellung sicher ineinander umrechnet, versteht diese Angaben ohne Taschenrechner.</p>
-<p>Das zweite und dritte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.</p>
-<p>Das vierte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.</p>
+<p>Das zweite Ziel betrifft Gleitkommazahlen. Die Digitaltechnik behandelt sie nicht; Sie lernen hier, wie eine Zahl mit Nachkommastellen in Vorzeichen, Exponent und Mantisse zerlegt wird. Daraus folgt, warum Werte wie 0,1 nur näherungsweise gespeichert werden und warum Rechenergebnisse mit <code>double</code> kleine Abweichungen zeigen können; in Labor 2 begegnen Sie genau einer solchen Abweichung.</p>
+<p>Das dritte und vierte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.</p>
+<p>Das fünfte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -360,7 +364,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Im Modellrechner aus Termin 1 standen in jeder Speicherzelle zwei hexadezimale Ziffern, etwa <code>1D</code> oder <code>07</code>. Ob eine Zelle einen Befehl oder ein Datum enthielt, erkannte der Prozessor nicht an der Zelle selbst, sondern daran, wie das Programm sie verwendete. Dieser Gedanke ist der Ausgangspunkt dieses Abschnitts: Im Speicher stehen nur Folgen von Nullen und Einsen. Eine Zahl, ein Buchstabe oder ein Befehl entsteht erst durch eine vereinbarte Deutung.</p>
 <p>Wir betrachten zunächst, wie ganze Zahlen in einem Stellenwertsystem dargestellt werden, und zwar im vertrauten Dezimalsystem, im Dualsystem des Rechners und im Hexadezimalsystem, das Bitmuster kompakt lesbar macht. Danach geht es um die begrenzte Zahl von Bits, die einer Variablen zur Verfügung steht, und um die Darstellung negativer Zahlen.</p>
-<p>Falls Sie die Zahlensysteme schon aus der Schule oder aus der Vorlesung Digitaltechnik kennen, nutzen Sie diesen Abschnitt als Wiederholung mit Blick auf C. Die Digitaltechnik behandelt die Zahlendarstellung ausführlicher, etwa mit Rechenwerken und Überlaufbits; hier steht im Vordergrund, was Sie zum Programmieren brauchen.</p>
+<p>Dual- und Hexadezimalsystem kennen Sie aus dem ersten Termin der Digitaltechnik; das Zweierkomplement behandelt die Digitaltechnik in ihrem zweiten Termin ausführlich, mit Addition, Subtraktion und Überlaufbits. Dieser Abschnitt ist deshalb eine kurze Wiederholung mit Blick auf C: Literale, Wertebereiche und die Deutung eines Bitmusters durch den Datentyp. Gleitkommazahlen behandelt die Digitaltechnik nicht; sie folgen im nächsten Abschnitt ausführlicher.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -488,73 +492,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math display">\[1011\,0010_2 = 128 + 32 + 16 + 2 = 178_{10}\]</span></p>
 <ul>
 <li>Dual → dezimal: Gewichte der Einsen addieren</li>
+<li>Dezimal → dual: Zweierpotenzen abziehen oder Divisionsrestverfahren: <span class="math inline">\(43 = 32 + 8 + 2 + 1 = 10\,1011_2\)</span></li>
 <li>Größte Zahl mit 8 Bit: <span class="math inline">\(1111\,1111_2 = 255 = 2^8 - 1\)</span></li>
 </ul>
 <aside class="notes">
 <p>Im Dualsystem haben die Stellen die Gewichte 1, 2, 4, 8, 16 und so weiter; jede Stelle ist doppelt so viel wert wie die rechts daneben. Die Tabelle zeigt die acht Stellen eines Bytes mit ihren Gewichten. Für die Umrechnung einer Dualzahl in eine Dezimalzahl genügt es, die Gewichte der Stellen zu addieren, an denen eine 1 steht, denn Stellen mit 0 tragen nichts bei.</p>
 <p>Im Beispiel stehen Einsen an den Stellen 7, 5, 4 und 1. Die Summe der Gewichte ist <span class="math inline">\(128 + 32 + 16 + 2 = 178\)</span>. Prüfen Sie das Ergebnis mit einer Plausibilitätsüberlegung: Die höchste Eins steht an Stelle 7, also liegt der Wert zwischen 128 und 255.</p>
 <p>Die größte mit acht Bit darstellbare Zahl hat an allen Stellen eine Eins: <span class="math inline">\(128 + 64 + \dots + 1 = 255\)</span>. Allgemein ist die größte Zahl mit <span class="math inline">\(n\)</span> Bit <span class="math inline">\(2^n - 1\)</span>, weil eine Eins mehr einen Übertrag in die Stelle <span class="math inline">\(n\)</span> erzeugen würde, die es nicht gibt. Zusammen mit der Null sind das genau die <span class="math inline">\(2^n\)</span> Muster von der vorigen Folie. Es lohnt sich, die Zweierpotenzen bis <span class="math inline">\(2^{10} = 1024\)</span> auswendig zu kennen; in der Klausur steht kein Taschenrechner zur Verfügung.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dezimal-dual-restwertmethode" class="slide level2">
-<h2>Dezimal → dual: Restwertmethode</h2>
-<p>Wiederholt durch 2 teilen, Reste notieren, <strong>von unten nach oben</strong> lesen:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Rechnung</th>
-<th style="text-align: right;">Ergebnis</th>
-<th style="text-align: right;">Rest</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(43 : 2\)</span></td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">1 (<span class="math inline">\(z_0\)</span>)</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(21 : 2\)</span></td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(10 : 2\)</span></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(5 : 2\)</span></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(2 : 2\)</span></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(1 : 2\)</span></td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1 (<span class="math inline">\(z_5\)</span>)</td>
-</tr>
-</tbody>
-</table>
-<p><span class="math display">\[43_{10} = 10\,1011_2 \qquad \text{Probe: } 32 + 8 + 2 + 1 = 43\]</span></p>
-<aside class="notes">
-<p>Für die Gegenrichtung, von dezimal nach dual, eignet sich die Restwertmethode. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest; dieser Rest ist 0 bei geraden und 1 bei ungeraden Zahlen. Mit dem ganzzahligen Ergebnis wiederholt man das, bis es 0 ist. Der erste Rest ist die niederwertigste Ziffer <span class="math inline">\(z_0\)</span>, der letzte die höchstwertige. Deshalb liest man die Reste von unten nach oben.</p>
-<p>Warum funktioniert das? Der Rest bei der Division durch 2 gibt an, ob die Zahl gerade ist, also ob die Stelle mit dem Gewicht 1 gesetzt ist. Das ganzzahlige Ergebnis entspricht der Dualzahl, bei der diese letzte Stelle weggelassen wurde und alle übrigen Stellen eine Position nach rechts gerückt sind. Wiederholtes Teilen liest also eine Stelle nach der anderen von rechts ab.</p>
-<p>Im Beispiel ergibt sich <span class="math inline">\(43_{10} = 101011_2\)</span>; zur besseren Lesbarkeit gruppiert man von rechts in Vierergruppen. Die Probe mit den Gewichten bestätigt das Ergebnis. Für kleine Zahlen ist ein zweiter Weg oft schneller: die größte Zweierpotenz suchen, die hineinpasst, sie abziehen und mit dem Rest fortfahren. Für 43 sind das <span class="math inline">\(32\)</span> (Rest 11), dann <span class="math inline">\(8\)</span> (Rest 3), dann <span class="math inline">\(2\)</span> und <span class="math inline">\(1\)</span>. Die Restwertmethode funktioniert übrigens mit jeder Basis; beim Teilen durch 16 erhält man direkt die hexadezimalen Ziffern.</p>
+<p>Für die Gegenrichtung, von dezimal nach dual, kennen Sie aus der Digitaltechnik das Divisionsrestverfahren: Man teilt wiederholt ganzzahlig durch 2, notiert die Reste und liest sie von unten nach oben, denn der erste Rest ist die niederwertigste Stelle. Für kleine Zahlen ist ein zweiter Weg oft schneller: die größte Zweierpotenz suchen, die hineinpasst, sie abziehen und mit dem Rest fortfahren. Für 43 sind das 32 (Rest 11), 8 (Rest 3), 2 und 1, also <span class="math inline">\(43_{10} = 10\,1011_2\)</span>. Beide Wege liefern dasselbe Ergebnis; nutzen Sie den einen zur Probe des anderen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -653,8 +598,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Die Umrechnung zwischen dual und hexadezimal ist reine Mustererkennung und erfordert keine Rechnung. Von dual nach hexadezimal teilt man die Bits von rechts beginnend in Vierergruppen und ersetzt jede Gruppe durch ihre Hexadezimalziffer. Aus <code>1011 0010</code> wird so <code>B2</code>, denn <code>1011</code> ist 11 = B und <code>0010</code> ist 2. Das Ergebnis passt zur Folie „Dualsystem“: <span class="math inline">\(\mathrm{B2}_{16} = 11 \cdot 16 + 2 = 178\)</span>.</p>
-<p>Wichtig ist die Richtung beim Gruppieren: von rechts, denn die niederwertigste Stelle steht rechts. Bleibt links eine unvollständige Gruppe übrig, füllt man sie mit führenden Nullen auf; diese ändern den Wert nicht. Die Zahl 43 aus der Restwertmethode, <span class="math inline">\(10\,1011_2\)</span>, wird so zu <code>0010 1011</code> und damit zu <span class="math inline">\(\mathrm{2B}_{16}\)</span>.</p>
-<p>In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Für die Umrechnung von hexadezimal nach dezimal verwendet man wieder die Stellenwertformel, jetzt mit den Gewichten <span class="math inline">\(16^0 = 1\)</span>, <span class="math inline">\(16^1 = 16\)</span>, <span class="math inline">\(16^2 = 256\)</span>. Beim Beispiel <span class="math inline">\(\mathrm{3A7}_{16}\)</span> ergibt sich <span class="math inline">\(3 \cdot 256 + 10 \cdot 16 + 7 \cdot 1 = 768 + 160 + 7 = 935\)</span>. Umgekehrt führt die Restwertmethode mit Division durch 16 von dezimal nach hexadezimal. Oft ist der Umweg über das Dualsystem bequemer, besonders bei Zahlen bis 255.</p>
+<p>Wichtig ist die Richtung beim Gruppieren: von rechts, denn die niederwertigste Stelle steht rechts. Bleibt links eine unvollständige Gruppe übrig, füllt man sie mit führenden Nullen auf; diese ändern den Wert nicht. Die Zahl 43 von der Folie „Dualsystem“, <span class="math inline">\(10\,1011_2\)</span>, wird so zu <code>0010 1011</code> und damit zu <span class="math inline">\(\mathrm{2B}_{16}\)</span>.</p>
+<p>In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Für die Umrechnung von hexadezimal nach dezimal verwendet man wieder die Stellenwertformel, jetzt mit den Gewichten <span class="math inline">\(16^0 = 1\)</span>, <span class="math inline">\(16^1 = 16\)</span>, <span class="math inline">\(16^2 = 256\)</span>. Beim Beispiel <span class="math inline">\(\mathrm{3A7}_{16}\)</span> ergibt sich <span class="math inline">\(3 \cdot 256 + 10 \cdot 16 + 7 \cdot 1 = 768 + 160 + 7 = 935\)</span>. Umgekehrt führt das Divisionsrestverfahren mit Division durch 16 von dezimal nach hexadezimal. Oft ist der Umweg über das Dualsystem bequemer, besonders bei Zahlen bis 255.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1037,8 +982,57 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Für Größen mit Nachkommastellen verwendet C Gleitkommazahlen. Die Idee kennen Sie aus der wissenschaftlichen Schreibweise: <span class="math inline">\(3{,}711 \cdot 10^0\)</span> oder <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>. Eine Zahl wird durch ein Vorzeichen, eine Ziffernfolge (Mantisse) und einen Exponenten beschrieben; der Exponent verschiebt das Komma. Der Rechner verwendet dasselbe Prinzip mit der Basis 2. So lassen sich mit derselben Anzahl Bits sehr große und sehr kleine Beträge darstellen, allerdings immer nur mit einer begrenzten Anzahl gültiger Stellen.</p>
-<p>Auf allen Plattformen des Kurses folgt <code>double</code> dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa <span class="math inline">\(10^{308}\)</span>. Der Typ <code>float</code> belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die Bits im Einzelnen belegt werden, behandelt die Digitaltechnik.</p>
+<p>Auf allen Plattformen des Kurses folgt <code>double</code> dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa <span class="math inline">\(10^{308}\)</span>. Der Typ <code>float</code> belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die 64 Bit belegt werden, zeigt die nächste Folie. Die Digitaltechnik behandelt Gleitkommazahlen nicht; die folgenden zwei Folien sind deshalb die Grundlage für den ganzen Kurs.</p>
 <p>Gleitkomma-Literale enthalten einen Dezimalpunkt oder einen Exponenten: <code>2700.0</code>, <code>3.711</code> oder <code>1.5e-3</code> für <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>. Achtung: C verwendet den Punkt, nicht das Komma. <code>2700</code> ohne Punkt ist ein <code>int</code>-Literal; das wird im Abschnitt „Rechnen mit Ausdrücken“ wichtig. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs <code>double</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="gleitkommazahlen-im-speicher" class="slide level2">
+<h2>Gleitkommazahlen im Speicher</h2>
+<ul>
+<li>Nachkommastellen dual: Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(\;2^{-2} = 0{,}25\)</span>, <span class="math inline">\(\;2^{-3} = 0{,}125\)</span>, …</li>
+<li><span class="math inline">\(5{,}75 = 4 + 1 + 0{,}5 + 0{,}25 = 101{,}11_2\)</span></li>
+<li>Normalisiert: <span class="math inline">\(m = 1{,}0111_2\)</span>, <span class="math inline">\(\;e = 2\)</span>, denn <span class="math inline">\(101{,}11_2 = 1{,}0111_2 \cdot 2^{2}\)</span></li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><code>double</code></th>
+<th>Vorzeichen <span class="math inline">\(s\)</span></th>
+<th>Exponentenfeld</th>
+<th>Mantissenfeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Breite</td>
+<td>1 Bit</td>
+<td>11 Bit: <span class="math inline">\(e + 1023\)</span></td>
+<td>52 Bit: Nachkommabits von <span class="math inline">\(m\)</span></td>
+</tr>
+<tr class="even">
+<td>5,75</td>
+<td>0</td>
+<td><span class="math inline">\(2 + 1023 = 1025\)</span></td>
+<td><span class="math inline">\(0111\,0000 \ldots 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die vorige Folie hat das Prinzip gezeigt: Vorzeichen, Mantisse und Exponent. Diese Folie zeigt, wie <code>double</code> eine konkrete Zahl in 64 Bit ablegt. Die Digitaltechnik behandelt Gleitkommazahlen nicht; im Ausblick ihres ersten Termins haben Sie höchstens die Nachkommastellen im Dualsystem gesehen. Deshalb bauen wir die Darstellung hier vollständig auf.</p>
+<p>Das Stellenwertprinzip gilt auch rechts vom Komma. Die Stellen haben dort die Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(2^{-2} = 0{,}25\)</span>, <span class="math inline">\(2^{-3} = 0{,}125\)</span> und so weiter, jede halb so groß wie die links daneben. Die Zahl 5,75 zerlegt man in <span class="math inline">\(4 + 1\)</span> vor dem Komma und <span class="math inline">\(0{,}5 + 0{,}25\)</span> nach dem Komma; das ergibt <span class="math inline">\(101{,}11_2\)</span>. Für Nachkommateile, die sich nicht so leicht zerlegen lassen, gibt es das Multiplikationsverfahren aus der Digitaltechnik: Nachkommateil mit 2 multiplizieren, die Vorkommastelle (0 oder 1) als nächste Dualstelle notieren und mit dem Rest fortfahren.</p>
+<p>Als Nächstes wird die Zahl normalisiert, wie bei der wissenschaftlichen Schreibweise: Man verschiebt das Komma, bis genau eine 1 davor steht, und merkt sich die Verschiebung im Exponenten. Aus <span class="math inline">\(101{,}11_2\)</span> wird <span class="math inline">\(1{,}0111_2 \cdot 2^2\)</span>; die Mantisse ist <span class="math inline">\(m = 1{,}0111_2\)</span>, der Exponent <span class="math inline">\(e = 2\)</span>. Weil bei jeder normalisierten Dualzahl vor dem Komma eine 1 steht, speichert <code>double</code> diese 1 nicht, sondern nur die Nachkommabits der Mantisse im 52 Bit breiten Mantissenfeld, hier <code>0111</code> und danach Nullen. So gewinnt man ein Bit Genauigkeit.</p>
+<p>Der Exponent kann negativ sein, etwa bei <span class="math inline">\(0{,}375 = 1{,}1_2 \cdot 2^{-2}\)</span>. Damit das 11 Bit breite Exponentenfeld keine negativen Zahlen braucht, wird zum Exponenten 1023 addiert. Für 5,75 steht dort <span class="math inline">\(2 + 1023 = 1025\)</span>, dual <span class="math inline">\(100\,0000\,0001_2\)</span>. Das Vorzeichenbit ist 0 für positive und 1 für negative Zahlen; anders als bei ganzen Zahlen wird also kein Zweierkomplement verwendet. Insgesamt ergibt sich das Bitmuster <code>0x4017000000000000</code>, geprüft mit Python 3 und GCC 13.3 unter Ubuntu 24.04. Die Exponentenfelder 0 und 2047 sind für Sonderfälle reserviert: die Null, sehr kleine Zahlen, unendlich und „Not a Number“ (NaN). NaN begegnet Ihnen in Labor 2, wenn der Fallrechner die Wurzel einer negativen Zahl zieht.</p>
+<p>Aus der Breite der Felder folgen die Kennwerte der vorigen Folie: 52 Nachkommabits plus die nicht gespeicherte 1 ergeben eine relative Auflösung von <span class="math inline">\(2^{-52} \approx 2{,}2 \cdot 10^{-16}\)</span>, also etwa 15 bis 16 gültige Dezimalstellen; der größte Exponent <span class="math inline">\(2^{1023}\)</span> führt zu Beträgen bis etwa <span class="math inline">\(1{,}8 \cdot 10^{308}\)</span>. Dass <code>double</code> auf allen Kursplattformen diesem Format folgt, legt der C-Standard nicht allgemein fest; er beschreibt es in Anhang F als Option (C17, Anhang F, Abschnitt F.2), und GCC, Clang und MinGW-GCC setzen es auf x86-64 und ARM um. Die Bitmuster müssen Sie in der Klausur nicht vollständig aufschreiben; Vorzeichen, Exponentenfeld und die ersten Mantissenbits einer einfachen Zahl sollten Sie aber bestimmen können.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1056,13 +1050,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">double</span> a <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.17f\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span>    <span class="co">// 0.30000000000000004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>0,1 hat im Dualsystem unendlich viele Nachkommastellen, wie <span class="math inline">\(\tfrac{1}{3} = 0{,}333\ldots\)</span> im Dezimalsystem</li>
+<li><span class="math inline">\(0{,}1 = 0{,}0\overline{0011}_2\)</span>: periodisch, wie <span class="math inline">\(\tfrac{1}{3} = 0{,}333\ldots\)</span> im Dezimalsystem</li>
 <li>Gespeichert wird der nächstgelegene darstellbare Wert</li>
 <li>Folge: Gleitkommawerte nicht mit <code>==</code> vergleichen</li>
 <li>Stattdessen Toleranz: <span class="math inline">\(|a - b| &lt; \varepsilon\)</span>, etwa <span class="math inline">\(\varepsilon = 10^{-9}\)</span></li>
 </ul>
 <aside class="notes">
-<p>Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei <span class="math inline">\(\tfrac{1}{3}\)</span> im Dezimalsystem, das als <span class="math inline">\(0{,}333\ldots\)</span> unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon <span class="math inline">\(0{,}1\)</span> eine unendlich lange, periodische Darstellung. Weil die Mantisse nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa <span class="math inline">\(10^{-17}\)</span> ab, aber er ist eben nicht genau <span class="math inline">\(0{,}1\)</span>.</p>
+<p>Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei <span class="math inline">\(\tfrac{1}{3}\)</span> im Dezimalsystem, das als <span class="math inline">\(0{,}333\ldots\)</span> unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon <span class="math inline">\(0{,}1\)</span> eine unendlich lange, periodische Darstellung. Das Multiplikationsverfahren zeigt es: <span class="math inline">\(0{,}1 \cdot 2 = 0{,}2\)</span>, <span class="math inline">\(0{,}4\)</span>, <span class="math inline">\(0{,}8\)</span> liefern dreimal die Ziffer 0, dann <span class="math inline">\(1{,}6\)</span> und <span class="math inline">\(1{,}2\)</span> zweimal die 1; danach ist der Rest wieder <span class="math inline">\(0{,}2\)</span>, und die Folge <span class="math inline">\(0011\)</span> wiederholt sich ohne Ende. Weil das Mantissenfeld nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa <span class="math inline">\(10^{-17}\)</span> ab, aber er ist eben nicht genau <span class="math inline">\(0{,}1\)</span>.</p>
 <p>Das Programm addiert <span class="math inline">\(0{,}1\)</span> und <span class="math inline">\(0{,}2\)</span> und gibt das Ergebnis mit 17 Nachkommastellen aus; die Ausgabe wurde mit GCC 13.3 unter Ubuntu 24.04 erzeugt. Die beiden Rundungsfehler addieren sich, und das Ergebnis ist nicht der darstellbare Wert, der <span class="math inline">\(0{,}3\)</span> am nächsten liegt. Der Vergleich <code>a == 0.3</code> liefert deshalb „falsch“. Mit der üblichen Ausgabe auf sechs Nachkommastellen (<code>%f</code>) sähe man nur <code>0.300000</code>; die Abweichung bleibt verborgen.</p>
 <p>Daraus folgt eine Regel für die Praxis: Vergleichen Sie Gleitkommawerte nie auf exakte Gleichheit. Prüfen Sie stattdessen, ob der Betrag der Differenz kleiner als eine Toleranz <span class="math inline">\(\varepsilon\)</span> ist, die zur Aufgabe passt. Für die Simulation bedeutet das etwa: Die Sonde hat nicht dann aufgesetzt, wenn <code>y == 100.0</code> gilt, sondern sobald <code>y &lt;= 100.0</code> ist; genau so prüft es die Engine. Mit dem Betrag und Vergleichen arbeiten wir in Termin 3.</p>
 <style type="text/css">
@@ -1174,7 +1168,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Übung A: Zahlen und Wertebereiche</h2>
 <p><strong>Übungsblatt 2, Aufgabe 1</strong> · Bearbeitung 10 min · Besprechung 5 min</p>
 <ol type="a">
-<li><span class="math inline">\(\mathrm{0x6C}\)</span> → dual und dezimal</li>
+<li><span class="math inline">\(6{,}25\)</span> → dual, normalisiert, Felder von <code>double</code></li>
 <li><span class="math inline">\(201_{10}\)</span> → dual, hexadezimal und als C-Literal</li>
 <li>Welchen Wert hat das Bitmuster aus b) als 8-Bit-Zweierkomplement?</li>
 <li>Passender Typ für vier Größen (siehe Blatt): ganzzahlig möglichst klein, sonst <code>double</code></li>
@@ -1182,13 +1176,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Ohne Taschenrechner, wie in der Klausur.</p>
 <aside class="notes">
 <p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) nennt auf dem Blatt vier Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit); zur Auswahl stehen <code>signed char</code>, <code>unsigned char</code>, <code>short</code>, <code>int</code> und <code>double</code>.</p>
-<p><em>Musterlösung:</em> a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: 6 = <code>0110</code>, C = <code>1100</code>, also <span class="math inline">\(\mathrm{0x6C} = 0110\,1100_2\)</span>. Dezimal: <span class="math inline">\(6 \cdot 16 + 12 = 108\)</span>; Probe über die Gewichte <span class="math inline">\(64 + 32 + 8 + 4 = 108\)</span>.</p>
+<p><em>Musterlösung:</em> a) <span class="math inline">\(6{,}25 = 4 + 2 + 0{,}25 = 110{,}01_2 = 1{,}1001_2 \cdot 2^2\)</span>. Vorzeichenbit 0, Exponentenfeld <span class="math inline">\(2 + 1023 = 1025\)</span>, Mantissenfeld beginnt mit <code>1001</code>, danach Nullen; vollständig <code>0x4019000000000000</code>.</p>
 <ol start="2" type="a">
-<li><p>Restwertmethode: <span class="math inline">\(201 : 2 = 100\)</span> Rest 1, <span class="math inline">\(100 : 2 = 50\)</span> Rest 0, <span class="math inline">\(50 : 2 = 25\)</span> Rest 0, <span class="math inline">\(25 : 2 = 12\)</span> Rest 1, <span class="math inline">\(12 : 2 = 6\)</span> Rest 0, <span class="math inline">\(6 : 2 = 3\)</span> Rest 0, <span class="math inline">\(3 : 2 = 1\)</span> Rest 1, <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten gelesen: <span class="math inline">\(1100\,1001_2\)</span>. Vierergruppen: <code>1100</code> = C, <code>1001</code> = 9, also <span class="math inline">\(\mathrm{C9}_{16}\)</span>. Probe: <span class="math inline">\(12 \cdot 16 + 9 = 201\)</span>. Als C-Literal: <code>0xC9</code>.</p></li>
+<li><p>Divisionsrestverfahren: <span class="math inline">\(201 : 2 = 100\)</span> Rest 1, <span class="math inline">\(100 : 2 = 50\)</span> Rest 0, <span class="math inline">\(50 : 2 = 25\)</span> Rest 0, <span class="math inline">\(25 : 2 = 12\)</span> Rest 1, <span class="math inline">\(12 : 2 = 6\)</span> Rest 0, <span class="math inline">\(6 : 2 = 3\)</span> Rest 0, <span class="math inline">\(3 : 2 = 1\)</span> Rest 1, <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten gelesen: <span class="math inline">\(1100\,1001_2\)</span>. Vierergruppen: <code>1100</code> = C, <code>1001</code> = 9, also <span class="math inline">\(\mathrm{C9}_{16}\)</span>. Probe: <span class="math inline">\(12 \cdot 16 + 9 = 201\)</span>. Als C-Literal: <code>0xC9</code>.</p></li>
 <li><p>Das höchstwertige Bit ist 1, also ist der Wert negativ: <span class="math inline">\(201 - 256 = -55\)</span>. Alternativ über die Gewichte <span class="math inline">\(-128 + 64 + 8 + 1 = -55\)</span>.</p></li>
 <li><p>Höhe in ganzen Metern von 0 bis 3000: <code>short</code> (bis 32 767), denn beide <code>char</code>-Typen reichen nur bis 127 bzw. 255. Anzahl der Simulationsschritte für 2 h bei 0,1 s: <span class="math inline">\(7200 \cdot 10 = 72\,000\)</span> Schritte, das übersteigt <code>short</code>; also <code>int</code>. Temperatur in ganzen Grad Celsius von −120 bis +30: <code>signed char</code> (−128 bis 127) genügt. Akkuspannung von 0 bis 12,6 V mit 0,01 V Auflösung: <code>double</code>, weil sie eine Messgröße mit Nachkommastellen ist; ganzzahlig in Einheiten von 0,01 V (<code>short</code>) ist mit Begründung ebenfalls richtig.</p></li>
 </ol>
-<p><em>Typische Fehler:</em> Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass <code>unsigned char</code> keine negativen Werte aufnimmt.</p>
+<p><em>Typische Fehler:</em> in a) 1023 nicht addieren oder die führende 1 ins Mantissenfeld schreiben; Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass <code>unsigned char</code> keine negativen Werte aufnimmt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
