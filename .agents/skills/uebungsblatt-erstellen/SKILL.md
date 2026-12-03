@@ -48,7 +48,7 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 3. **Aufgaben formulieren.** Voraussetzungen, benötigte Hilfsmittel, Eingaben und erwartete Arbeitsergebnisse angeben.
    Relevante Randbedingungen, Darstellungen und Bewertungskriterien verständlich beschreiben.
    Aufgaben müssen mit den bereitgestellten Informationen lösbar sein.
-   Übungsblätter enthalten keinen Platz für die Lösungen der Studierenden: keine Abschnitte „Ihre Lösung“ und keinen Leerraum (`\vspace`), denn die Studierenden lösen auf eigenen Blättern.
+   Übungs- und Laborblätter enthalten keinen Platz für die Lösungen der Studierenden: keine Abschnitte „Ihre Lösung“ bzw. „Ihre Antwort“ und keinen Leerraum (`\vspace`), denn die Studierenden lösen auf eigenen Blättern bzw. in eigenen Notizen.
    Nötige Vorgaben wie Tabellenköpfe oder Startwerte gehören in die Aufgabenstellung.
    Für Transfer bekanntes Wissen auf eine neue Situation, einen Ablauf, eine Fehlerdiagnose, eine Begründung oder veränderte Annahmen anwenden lassen;
    bloße Folienparaphrasen und Zahlenwechsel als Wiederholung einordnen.

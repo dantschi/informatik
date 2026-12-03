@@ -43,7 +43,7 @@ Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`
 
 ## Arbeitsweise im Labor
 
-Sie arbeiten wie in Labor 1 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können.
+Sie arbeiten wie in Labor 1 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
 ## Teil A: Telemetrie ausgeben
 
@@ -83,10 +83,6 @@ Was Ihre Funktion mit `printf` ausgibt, erscheint deshalb einmal je Schritt.
 a) Wie viele Telemetriezeilen entstehen bis zum Aufprall? Warum passt diese Zahl zu der Flugzeit im Endergebnis?
 
 b) Die ersten beiden Zeilen zeigen dieselbe Höhe $2700{,}0\,\mathrm{m}$, obwohl die Sonde ab dem ersten Schritt fällt. Erklären Sie das.
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil A**
@@ -132,10 +128,6 @@ b) Im ersten Schritt fällt die Sonde nur $0{,}3711\,\mathrm{m/s} \cdot 0{,}1\,\
 a) Berechnen Sie von Hand mit $h = \tfrac{1}{2}\,g\,t^2$ und $v = g\,t$, nach welcher Zeit und mit welcher Geschwindigkeit die Sonde im freien Fall die Landezone erreicht. Vergleichen Sie mit dem Endergebnis der Simulation. Die Engine rechnet in der Funktion `run_simulation` je Schritt nacheinander `s.vs += a_y * dt_physics;` und `s.y += s.vs * dt_physics;`. Erklären Sie damit, warum die simulierte Sonde etwas früher unten ankommt.
 
 b) Zeigt Ihre erste Zeile `t =  -0.0 s`? Woher kommt das Minuszeichen, und warum erscheint es bei `(0.0 - vs) / g` nicht? (Falls Ihre Zeile kein Minuszeichen zeigt: Ersetzen Sie Ihren Ausdruck für `t` kurz durch `-vs / g` und probieren Sie es aus.)
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil B**
@@ -194,10 +186,6 @@ b) Was passiert im Gedankenexperiment aus Schritt 2 mit der Sonde? Was folgt dar
 
 c) *Falls Zeit:* Was meldet GCC in Schritt 3, und was zeigt die Ausgabe?
 
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil C**
 
@@ -245,10 +233,6 @@ Die Datei `fallrechner.c` ist ein eigenständiges Programm mit eigener Funktion 
 a) *Falls Zeit:* Was gibt Ihr Programm bei der Eingabe `12,5` aus? Erklären Sie das Ergebnis.
 
 b) *Falls Zeit:* Was gibt es bei der Eingabe `-5` aus? Was müsste das Programm hier tun?
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil D**
@@ -301,10 +285,6 @@ v = \sqrt{v_0^2 + 2\,g\,h}, \qquad t = \frac{v - v_0}{g}.
 $$
 
 Prüfen Sie: `500 50` ergibt $7{,}8\,\mathrm{s}$ und $78{,}8\,\mathrm{m/s}$; `2600 0` muss dasselbe liefern wie Ihr Fallrechner aus Teil D. Welchen Rückgabewert von `scanf` erwarten Sie bei gültiger Eingabe?
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil E**
