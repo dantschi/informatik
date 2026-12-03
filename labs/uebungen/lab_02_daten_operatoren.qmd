@@ -1,0 +1,320 @@
+---
+title: "Übungsblatt 2: Daten und Operatoren"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 2 „Daten & Operatoren“. Sie üben, ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umzurechnen und Datentypen nach Wertebereich zu wählen (Aufgabe 1), Typ und Wert von Ausdrücken mit Ganzzahldivision, Rest und gemischten Typen vorherzusagen (Aufgaben 2 und 4) sowie Ein- und Ausgaben mit `printf` und `scanf` zu schreiben und zu prüfen (Aufgaben 3 und 5).
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 3 vorgesehen, zusammen etwa 50 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel); Aufgabe 5 ist umfangreicher als eine einzelne Klausuraufgabe. Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen zu Aufgabe 4 und 5 mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `signed char` und `unsigned char` haben 8 Bit, `short` 16 Bit, `int` 32 Bit; negative ganze Zahlen werden im Zweierkomplement dargestellt; `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit.
+
+## Aufgabe 1: Zahlendarstellung und Wertebereiche (Übung A)
+
+a) Wandeln Sie $\mathrm{0x6C}$ in die Dual- und in die Dezimaldarstellung um.
+
+b) Wandeln Sie $201_{10}$ in die Dual- und in die Hexadezimaldarstellung um. Geben Sie den Rechenweg an und schreiben Sie den Wert als hexadezimales C-Literal.
+
+c) Welchen Wert hat das Bitmuster aus b), wenn es als 8-Bit-Zahl im Zweierkomplement gedeutet wird?
+
+d) Wählen Sie für jede Größe einen Typ aus `signed char`, `unsigned char`, `short`, `int` und `double`; bei ganzzahligen Größen den kleinsten, der alle vorkommenden Werte aufnimmt. Begründen Sie kurz.
+
+| Größe | Wertebereich |
+|---|---|
+| Höhe der Sonde in ganzen Metern (Radar mit 1 m Auflösung) | 0 bis 3000 |
+| Anzahl der Simulationsschritte von je 0,1 s in 2 h Flugzeit | 0 bis ? |
+| Temperatur in ganzen Grad Celsius | −120 bis +30 |
+| Akkuspannung in V, Auflösung 0,01 V | 0 bis 12,6 |
+
+### Ihre Lösung {.unnumbered}
+
+\vspace{5cm}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: 6 = `0110`, C = `1100`. Also $\mathrm{0x6C} = 0110\,1100_2$. Dezimal: $6 \cdot 16 + 12 = 108$; Probe über die Gewichte der Einsen: $64 + 32 + 8 + 4 = 108$.
+
+b) Restwertmethode:
+
+| Rechnung | Ergebnis | Rest |
+|---|---:|---:|
+| $201 : 2$ | 100 | 1 |
+| $100 : 2$ | 50 | 0 |
+| $50 : 2$ | 25 | 0 |
+| $25 : 2$ | 12 | 1 |
+| $12 : 2$ | 6 | 0 |
+| $6 : 2$ | 3 | 0 |
+| $3 : 2$ | 1 | 1 |
+| $1 : 2$ | 0 | 1 |
+
+Von unten nach oben gelesen: $201_{10} = 1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`.
+
+c) Das höchstwertige Bit ist 1, die Zahl ist also negativ. Mit dem Gewicht −128: $-128 + 64 + 8 + 1 = -55$. Kürzer: vorzeichenloser Wert minus 256, $201 - 256 = -55$.
+
+d) Höhe 0 bis 3000: `short` (bis 32 767), weil `signed char` nur bis 127 und `unsigned char` nur bis 255 reicht. Schritte: $2\,\mathrm{h} = 7200\,\mathrm{s}$, bei 0,1 s je Schritt $72\,000$ Schritte; das übersteigt `short` (32 767), also `int`. Temperatur −120 bis +30: `signed char` (−128 bis 127); `unsigned char` scheidet wegen der negativen Werte aus. Akkuspannung: `double`, denn sie ist eine Messgröße mit Nachkommastellen. Vertretbar ist auch, sie ganzzahlig in Einheiten von 0,01 V zu speichern (0 bis 1260, also `short`), wenn das ausdrücklich begründet und im Namen vermerkt wird, etwa `spannung_cV`.
+
+*Typische Fehler:* Reste in der falschen Reihenfolge lesen; Vierergruppen von links bilden; in d) die Schrittanzahl nicht ausrechnen oder `unsigned short` (bis 65 535) für ausreichend halten; die Spannung als `int` in Volt speichern und damit die Nachkommastellen verlieren.
+:::
+
+## Aufgabe 2: Typ und Wert von Ausdrücken (Übung B)
+
+Gegeben sind die Deklarationen
+
+```c
+int a = 9, b = 4;
+double x = 1.5;
+```
+
+Geben Sie für jeden Ausdruck den Typ und den Wert an. Bei Ausdrücken mit mehreren Operatoren notieren Sie die Zwischenschritte.
+
+| | Ausdruck | Typ | Wert |
+|---|---|---|---|
+| a) | `a / b` | | |
+| b) | `a % b` | | |
+| c) | `a / b * x` | | |
+| d) | `x * a / b` | | |
+| e) | `a - a / b * b` | | |
+| f) | `a / (double)b * b` | | |
+| g) | `-a / b` | | |
+| h) | `a / 2 + a / 2.0` | | |
+
+i\) Welchen Wert hat `k` nach der Anweisung `int k = x * b + 0.9;`? Begründen Sie.
+
+### Ihre Lösung {.unnumbered}
+
+\vspace{2.5cm}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+| | Ausdruck | Zwischenschritte | Typ | Wert |
+|---|---|---|---|---|
+| a) | `a / b` | Ganzzahldivision | `int` | 2 |
+| b) | `a % b` | $9 - 2 \cdot 4$ | `int` | 1 |
+| c) | `a / b * x` | `2 * 1.5` | `double` | 3.0 |
+| d) | `x * a / b` | `13.5 / 4` | `double` | 3.375 |
+| e) | `a - a / b * b` | `9 - (2 * 4)` | `int` | 1 |
+| f) | `a / (double)b * b` | `9 / 4.0` = 2.25, `2.25 * 4` | `double` | 9.0 |
+| g) | `-a / b` | `(-9) / 4`, Richtung 0 | `int` | −2 |
+| h) | `a / 2 + a / 2.0` | `4 + 4.5` | `double` | 8.5 |
+
+Die Ausdrücke c) und d) sind mathematisch gleich, liefern aber verschiedene Ergebnisse: In c) wird zuerst ganzzahlig geteilt, in d) wird durch `x` zuerst ein `double` erzeugt. e) liefert genau den Rest `a % b`, weil `a / b * b` das größte Vielfache von `b` bis `a` ist. In f) wirkt der Cast nur auf `b`, weil er stärker bindet als `/`; dadurch geht nichts verloren, und das Ergebnis ist wieder 9.0. Ohne den Cast ergäbe `a / b * b` den Wert 8.
+
+i\) `x * b` ergibt `6.0` (`b` wird in `double` umgewandelt), plus `0.9` ergibt `6.9` vom Typ `double`. Bei der Zuweisung an die `int`-Variable wird der Nachkommaanteil abgeschnitten: `k` = 6.
+
+Alle Werte wurden mit GCC 13.3 (`-std=c17`) unter Ubuntu 24.04 nachgeprüft.
+
+*Typische Fehler:* in c) mit 2.25 weiterrechnen; in g) auf −3 abrunden; in i) auf 7 runden; als Typ von h) `int` angeben, weil der erste Summand `int` ist; in f) den Cast auf das ganze Produkt beziehen.
+:::
+
+## Aufgabe 3: Telemetrie und Formatfehler (Übung C)
+
+a) Die Variablen `t` (Flugzeit in s), `hoehe` (in m) und `vs` (Vertikalgeschwindigkeit in m/s) sind vom Typ `double`. Schreiben Sie **einen** `printf`-Aufruf, der für die Werte `t = 3.0`, `hoehe = 2682.74`, `vs = -11.133` die erste und für `t = 37.4`, `hoehe = 100.0`, `vs = -138.83` die zweite Zeile genau so ausgibt:
+
+```text
+t =   3.0 s | H =  2682.7 m | V =  -11.1 m/s
+t =  37.4 s | H =   100.0 m | V = -138.8 m/s
+```
+
+b) Ändern Sie die Umwandlungsangabe für `vs` so, dass auch positive Geschwindigkeiten mit Vorzeichen erscheinen. Wie sieht die Ausgabe für `vs = 2.0` aus?
+
+c) Das folgende Programm enthält vier Fehler bei Ein- und Ausgabe. Geben Sie zu jedem Fehler die Zeile, die Folge und die Korrektur an. Welche der Fehler meldet GCC mit `-Wall`, welche nicht?
+
+```{.c .numberLines}
+#include <stdio.h>
+
+int main(void) {
+    double hoehe = 0.0;
+    int stufe = 0;
+    printf("Hoehe in m und Schubstufe: ");
+    if (scanf("%f %d", &hoehe, &stufe) != 1) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+    printf("Hoehe: %d m\n", hoehe);
+    printf("Verbrauch: %d l/s bei Stufe %d\n", stufe);
+    return 0;
+}
+```
+
+### Ihre Lösung {.unnumbered}
+
+\vspace{4cm}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Die Breiten ergeben sich durch Zählen der Zeichen in den Beispielzeilen, einschließlich Punkt, Vorzeichen und führender Leerzeichen:
+
+```c
+printf("t = %5.1f s | H = %7.1f m | V = %6.1f m/s\n",
+       t, hoehe, vs);
+```
+
+` 37.4` und `  3.0` belegen fünf Zeichen, `2682.7` sechs Zeichen mit einem weiteren Leerzeichen davor, also Breite 7, und `-138.8` sechs Zeichen. Die Genauigkeit `.1` rundet auf eine Nachkommastelle: 2682,74 wird zu 2682,7 und −138,83 zu −138,8. Jede andere Lösung, die genau dieselben Zeichen erzeugt, ist ebenfalls richtig. Die Ausgabe wurde mit GCC 13.3 geprüft.
+
+b) Mit dem Flag `+`: `%+6.1f`. Für `vs = 2.0` erscheint `  +2.0`, insgesamt sechs Zeichen.
+
+c) Drei der vier Fehler meldet GCC 13.3 mit `-Wall` als Warnung (`-Wformat`); das Programm wird trotzdem erzeugt. Den falschen Vergleich in Zeile 7 meldet kein Compiler, weil er formal korrekt ist.
+
+| Zeile | Fehler | Folge | Korrektur | GCC |
+|---|---|---|---|---|
+| 7 | `%f` für die `double`-Variable `hoehe` | undefiniert; meist unsinniger Wert | `%lf` | Warnung |
+| 7 | Vergleich mit 1, obwohl zwei Werte gelesen werden | bei gültiger Eingabe liefert `scanf` 2, das Programm meldet immer „Ungueltige Eingabe“ | `!= 2` | keine Meldung |
+| 11 | `%d` für `double` | Ausgabe undefiniert | `%.1f` | Warnung |
+| 12 | zwei `%d`, aber nur ein Argument | zweiter Wert undefiniert | `stufe, stufe` (Verbrauch in l/s gleich der Stufe) | Warnung |
+
+Jede Korrektur, bei der Anzahl und Typen der Argumente zu den Umwandlungsangaben passen, ist ebenfalls richtig, etwa ein `%d` in Zeile 12 zu streichen. Die Meldungen wurden mit GCC 13.3 erzeugt; mit der Eingabe `2600 3` gibt das fehlerhafte Programm tatsächlich `Ungueltige Eingabe` aus.
+
+*Typische Fehler:* in a) die Breite nur aus den Ziffern bestimmen; in c) `%lf` auch bei `printf` für nötig halten (dort ist `%f` richtig, `%lf` aber ebenfalls zulässig).
+:::
+
+## Aufgabe 4: Programm verfolgen (Selbststudium)
+
+a) Geben Sie die vollständige Ausgabe des Programms an. Kennzeichnen Sie jedes Leerzeichen mit ␣.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int sekunden = 437;
+    int min = sekunden / 60;
+    int s = sekunden % 60;
+    double mittel1 = (12 + 15 + 14) / 3;
+    double mittel2 = (12 + 15 + 14) / 3.0;
+    unsigned int teile = 0x1F;
+    unsigned char z = 250;
+    z = z + 10;
+    printf("%d:%02d\n", min, s);
+    printf("%.2f | %.2f\n", mittel1, mittel2);
+    printf("|%4u|%-4x|%04X|\n", teile, teile, teile);
+    printf("%d %c\n", z, 'A' + 2);
+    return 0;
+}
+```
+
+b) Ändern Sie die Zeile für `mittel1` nur durch einen Cast so, dass `mittel1` denselben Wert wie `mittel2` erhält. Geben Sie zwei verschiedene Stellen für den Cast an.
+
+### Ihre Lösung {.unnumbered}
+
+\vspace{4cm}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Ausgabe (Leerzeichen als ␣):
+
+```text
+7:17
+13.00␣|␣13.67
+|␣␣31|1f␣␣|001F|
+4␣C
+```
+
+Begründung: $437 / 60 = 7$, $437 \bmod 60 = 17$; `%02d` gibt 17 unverändert aus, bei einem Wert unter 10 stünde eine führende Null. Die Summe $12 + 15 + 14 = 41$ ist `int`, `41 / 3` ergibt 13 und erst bei der Zuweisung 13.0; `41 / 3.0` ergibt 13,666… und mit zwei Nachkommastellen gerundet 13.67. `0x1F` = 31: `%4u` (vorzeichenlos dezimal) rechtsbündig auf vier Zeichen, `%-4x` hexadezimal in Kleinbuchstaben linksbündig, `%04X` mit Nullen auf vier Zeichen. `z + 10` ergibt den `int`-Wert 260; bei der Zuweisung an `unsigned char` wird modulo 256 gerechnet: $260 - 256 = 4$. `'A' + 2` ist $65 + 2 = 67$, der Code von `C`.
+
+Die Ausgabe wurde mit GCC 13.3 (`-std=c17 -Wall -Wextra -pedantic`, ohne Warnungen) unter Ubuntu 24.04 bestätigt.
+
+b) Der Cast muss vor der Division wirken, etwa `(double)(12 + 15 + 14) / 3` oder `(12 + 15 + 14) / (double)3`. `(double)((12 + 15 + 14) / 3)` ist falsch, weil die Ganzzahldivision dann schon geschehen ist.
+
+*Typische Fehler:* `13.67` auch für `mittel1`; `13.66` durch Abschneiden statt Runden; `%-4x` rechtsbündig setzen; `z` als 260 ausgeben.
+:::
+
+## Aufgabe 5: Akkulaufzeit (Selbststudium)
+
+Ein Datenlogger wird aus einem Akku versorgt.
+
+a) Schreiben Sie ein vollständiges C-Programm, das
+
+- die Kapazität des Akkus in mAh als ganze Zahl und den mittleren Strom in mA als Gleitkommazahl mit **einem** Aufruf von `scanf` einliest,
+- bei einer ungültigen Eingabe die Meldung `Ungueltige Eingabe` ausgibt und mit dem Rückgabewert 1 endet,
+- die Laufzeit $t = C / I$ in Stunden berechnet und mit zwei Nachkommastellen sowie zusätzlich in ganzen Stunden und Minuten ausgibt (angefangene Minuten werden nicht gezählt).
+
+Sie dürfen voraussetzen, dass der eingegebene Strom größer als 0 ist. Beispiel:
+
+```text
+Kapazitaet in mAh und Strom in mA: 2000 350
+Laufzeit: 5.71 h = 5 h 42 min
+```
+
+b) Geben Sie zwei weitere Testfälle mit erwarteter Ausgabe an, darunter einen mit ungültiger Eingabe.
+
+c) Ein anderes Programm speichert den Strom als `int` und rechnet so:
+
+```c
+int kapazitaet_mah = 2000, strom_ma = 350;
+double laufzeit_h = kapazitaet_mah / strom_ma;
+int minuten = (int)(laufzeit_h * 60.0);
+```
+
+Welche Werte haben `laufzeit_h` und `minuten`? Wie muss die zweite Zeile lauten, damit beide Werte stimmen?
+
+### Ihre Lösung {.unnumbered}
+
+\vspace{7cm}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a)
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int kapazitaet_mah = 0;
+    double strom_ma = 0.0;
+    printf("Kapazitaet in mAh und Strom in mA: ");
+    if (scanf("%d %lf", &kapazitaet_mah, &strom_ma) != 2) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+    double laufzeit_h = kapazitaet_mah / strom_ma;
+    int minuten = (int)(kapazitaet_mah * 60.0 / strom_ma);
+    printf("Laufzeit: %.2f h = %d h %d min\n",
+           laufzeit_h, minuten / 60, minuten % 60);
+    return 0;
+}
+```
+
+Die Einheit ergibt sich aus $\mathrm{mAh} / \mathrm{mA} = \mathrm{h}$. Weil `strom_ma` vom Typ `double` ist, wird die Division als Gleitkommadivision ausgeführt. Die Gesamtminuten entstehen durch Abschneiden bei der Umwandlung in `int`; Ganzzahldivision und Rest zerlegen sie in Stunden und Minuten. Die Minuten werden direkt als $C \cdot 60 / I$ berechnet und nicht als `laufzeit_h * 60.0`: Bei glatten Minutenwerten kann das Produkt wegen der Rundung von `laufzeit_h` knapp darunter liegen. Für `4100 500` ergibt `8.2 * 60.0` den Wert 491,99999…, abgeschnitten 491 min statt 492 min. In der Klausur werden beide Wege als richtig gewertet. Der Rückgabewert von `scanf` muss 2 sein, weil zwei Werte gelesen werden. Andere Variablennamen und Formulierungen sind gleichwertig, solange Ein- und Ausgabe der Aufgabe entsprechen.
+
+b) Testfälle (mit GCC 13.3 ausgeführt):
+
+| Eingabe | Erwartete Ausgabe nach der Aufforderung | Rückgabewert |
+|---|---|---|
+| `2000 350` | `Laufzeit: 5.71 h = 5 h 42 min` | 0 |
+| `1200 400` | `Laufzeit: 3.00 h = 3 h 0 min` | 0 |
+| `4100 500` | `Laufzeit: 8.20 h = 8 h 12 min` | 0 |
+| `abc` | `Ungueltige Eingabe` | 1 |
+
+Rechnung zum ersten Fall: $2000 / 350 = 5{,}714\ldots\,\mathrm{h}$, $5{,}714 \cdot 60 = 342{,}86\,\mathrm{min}$, abgeschnitten 342 min = 5 h 42 min.
+
+c) Beide Operanden von `kapazitaet_mah / strom_ma` sind `int`, die Division ist ganzzahlig: $2000 / 350 = 5$, erst danach wird `laufzeit_h` zu 5.0. Damit ist `minuten` = 300; die 42 Minuten gehen verloren. Richtig: `double laufzeit_h = (double)kapazitaet_mah / strom_ma;` ergibt 5.714… h und 342 min.
+
+*Typische Fehler:* `&` oder `%lf` vergessen; Rückgabewert auf `!= 1` oder nur auf `EOF` prüfen; Minuten mit `% 60` aus der Gleitkommazahl berechnen wollen (`%` ist für `double` nicht erlaubt); Aufforderungstext in den Formatstring von `scanf` schreiben.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|---|---|---|
+| 1 | Zahlen umrechnen, Typ nach Wertebereich wählen | Umrechnung in beide Richtungen ohne Vorlage, Deutung im Zweierkomplement, Wertebereich aus einer Sachangabe berechnen (d) | 10 min + 5 min Besprechung |
+| 2 | Typ und Wert von Ausdrücken | Auswertungsreihenfolge und Umwandlung je Operator an neuen Ausdrücken; Vergleich c)/d) und e)/f) | 10 min + 5 min Besprechung |
+| 3 | Formatierte Ausgabe, Fehlerdiagnose | Feldbreiten aus einer Sollausgabe ableiten; vier Fehler finden, darunter einen, den der Compiler nicht meldet | 10 min + 5 min Besprechung |
+| 4 | Ablauf mit Ausgabe vorhersagen | Ganzzahldivision, Rest, Überlauf vorzeichenloser Typen, Zeichencode und Formatflags kombiniert | 20 min + 5 min am Rechner |
+| 5 | Kurzes Programm schreiben | Ein- und Ausgabe, Rückgabewertprüfung und Typwahl selbstständig zusammenführen; Testfälle bilden | 30 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Ausdrücke, Formatvorgaben und Programme unterscheiden sich von den Beispielen auf den Inhaltsfolien; Aufgaben 1 bis 3 werden in den Übungsblöcken A bis C der Vorlesung bearbeitet. Aufgabe 3 a) bereitet die Telemetrie in Labor 2 vor. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::

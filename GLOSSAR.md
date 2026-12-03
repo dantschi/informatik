@@ -37,6 +37,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Von-Neumann-Architektur | Rechneraufbau aus Prozessor, Arbeitsspeicher, Ein-/Ausgabe und Bus; Befehle und Daten liegen binär codiert im selben Speicher | Von-Neumann-Rechner; von Neumann architecture | — | T1 |
 | Prozessor | Steuerwerk, Rechenwerk und Register; führt Maschinenbefehle aus | CPU; central processing unit | — | T1 |
+| Zentraleinheit | Prozessor, Arbeitsspeicher und Bus zusammen; alles zusätzlich Angeschlossene ist Peripherie. Nicht mit „central processing unit“ (nur der Prozessor) verwechseln | — | — | T1 |
 | Rechenwerk | Teil des Prozessors für arithmetische und logische Operationen | ALU; arithmetic logic unit | — | T1 |
 | Befehlszähler | Register mit der Adresse des nächsten Befehls; wird beim Holen erhöht | PC; program counter, instruction pointer | — | T1 |
 | Befehlsregister | Register mit dem gerade bearbeiteten Befehl | IR; instruction register | — | T1 |
@@ -53,12 +54,15 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Präprozessor | Textuelle Vorverarbeitung vor dem Übersetzen: Einfügen von Dateien, Ersetzen von Makros, bedingte Übersetzung | preprocessor | `#include`, `#define`, `#ifdef` | T1; Makros T10 |
 | Compiler | Übersetzt eine Quelldatei nach der Vorverarbeitung in Assemblersprache bzw. Maschinencode; im weiteren Sinn das Steuerprogramm `gcc` für die ganze Werkzeugkette | Übersetzer | `gcc -S`, `gcc -c datei.c` | T1 |
 | Linker | Verbindet Objektdateien und Bibliotheken zu einem ausführbaren Programm und löst Verweise auf Funktionen und globale Variablen auf | Binder | Von `gcc` beim Erzeugen des Programms aufgerufen | T1, L1 |
-| Header-Datei | Datei mit Deklarationen (Prototypen, Typen, `extern`-Deklarationen), die mehrere Quelldateien einbinden; bildet die Schnittstelle eines Moduls | Header; header file | `#include "datei.h"` | T5 |
+| Header-Datei | Datei mit Deklarationen (Prototypen, Typen, `extern`-Deklarationen), die mehrere Quelldateien einbinden; bildet die Schnittstelle eines Moduls | Header; header file | `#include "datei.h"` | T1 (Grundidee), T5 |
+| Maschinencode | Bitmuster der Maschinenbefehle, die ein Prozessor direkt ausführt; die Gesamtheit dieser Befehle heißt Maschinensprache, ein Programm daraus Maschinenprogramm | machine code | — | T1 |
 | Assembler | Übersetzt Assemblersprache in Maschinencode und legt ihn in einer Objektdatei ab | assembler | `gcc -c` (über `.s`) | T1 |
 | Objektdatei | Maschinencode einer Quelldatei mit noch offenen Verweisen; nicht startbar | object file | `.o` (Windows auch `.obj`) | T1 |
 | Ausführbare Datei | Vom Linker erzeugte, startbare Datei im Format des Betriebssystems (PE, ELF, Mach-O) | Programm; executable | `gcc … -o lander` | T1 |
 | Übersetzen und Binden | Gesamter Weg vom Quelltext zur ausführbaren Datei; umgangssprachlich oft „kompilieren“ genannt | kompilieren und linken; build | `gcc datei.c -o programm` | T1 |
-| Bibliothek | Sammlung fertig übersetzter Funktionen; statisch in die ausführbare Datei kopiert oder dynamisch beim Start geladen | library; statisch `.a`/`.lib`, dynamisch `.so`/`.dll`/`.dylib` | C-Standardbibliothek, `-lm` | T1 |
+| Bibliothek | Sammlung fertig übersetzter Funktionen; statisch in die ausführbare Datei kopiert oder dynamisch beim Start geladen | library; statisch `.a` (Microsoft: `.lib`), dynamisch `.so`/`.dll`/`.dylib` | C-Standardbibliothek, `-lm` | T1 |
+| Lader | Teil des Betriebssystems, der eine ausführbare Datei in den Speicher bringt, dynamische Bibliotheken nachlädt und das Programm startet | loader | — | T1 |
+| Startroutine | Code der C-Laufzeitbibliothek, der nach dem Laden ausgeführt wird und `main` aufruft; nicht zu verwechseln mit dem Startcode-Paket eines Labors | startup code, C runtime start-up | `main` | T1 |
 | Interpreter | Führt ein Programm zur Laufzeit aus, ohne vorab eine eigenständige ausführbare Datei zu erzeugen | interpreter | — (z. B. Python) | T1 |
 | Cross-Compiler | Compiler, der Code für einen anderen Befehlssatz oder ein anderes Betriebssystem erzeugt als das, auf dem er läuft | cross compiler | z. B. `aarch64-linux-gnu-gcc` | T1 |
 
@@ -66,12 +70,46 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
+| Bit | Kleinste Informationseinheit mit den Werten 0 und 1; jeder Wert im Speicher ist ein Bitmuster, dessen Bedeutung erst der Datentyp festlegt | binary digit | — | T2 |
+| Byte | Kleinste adressierbare Speichereinheit, auf allen Kursplattformen 8 Bit | — | `sizeof` liefert Größen in Byte | T2 |
+| Stellenwertsystem | Zahldarstellung, in der jede Ziffer mit einer Potenz der Basis $B$ gewichtet wird | Positionssystem; positional notation | — | T2 |
+| Dualsystem | Stellenwertsystem zur Basis 2 mit den Ziffern 0 und 1 | Binärsystem; binary | Literal `0b…` erst ab C23 bzw. als GCC-Erweiterung, im Kurs nicht verwendet | T2 |
+| Hexadezimalsystem | Stellenwertsystem zur Basis 16 mit den Ziffern 0–9 und A–F; eine Ziffer entspricht vier Bit | Sedezimalsystem, „hex“; hexadecimal | Literal `0xB2`, Ausgabe mit `%x` bzw. `%X` | T2 |
+| Zweierkomplement | Darstellung negativer ganzer Zahlen: alle Bits invertieren und 1 addieren; das höchstwertige Bit hat das Gewicht $-2^{n-1}$. Für C17 Kursannahme, ab C23 vorgeschrieben | two's complement | `signed char`, `short`, `int` | T2 |
 | Datentyp | Legt Wertebereich, Darstellung und zulässige Operationen eines Werts fest. Die Breite von `int` ist implementierungsabhängig. | data type | `int`, `double`, `char`, `uint8_t` | T2 |
+| Variable | Benannter Speicherplatz mit festem Datentyp, dessen Wert sich zur Laufzeit ändern kann | variable | `double hoehe = 2700.0;` | T2 |
+| Deklaration | Führt einen Bezeichner mit seinem Typ ein; eine Variablendeklaration im Block legt im Kurs zugleich den Speicherplatz an (Definition) | declaration | `int stufe;` | T2 |
+| Initialisierung | Erster Wert, den eine Variable bei ihrer Definition erhält; von der späteren Zuweisung zu unterscheiden. Lokale Variablen ohne Initialisierung haben einen unbestimmten Wert | initialization | `int stufe = 0;` | T2 |
+| Bezeichner | Name einer Variablen, Funktion oder eines Typs; Groß- und Kleinschreibung werden unterschieden | Name; identifier | `hoehe`, `boden_y` | T2 |
+| Literal | Wert, der unmittelbar im Quelltext steht | Konstante (im C-Standard: constant); literal | `178`, `0xB2`, `2.5`, `'A'` | T2 |
+| Wertebereich | Menge der Werte, die ein Datentyp darstellen kann | range | `INT_MIN`, `INT_MAX` aus `<limits.h>` | T2 |
+| Überlauf | Ergebnis liegt außerhalb des Wertebereichs. Bei vorzeichenbehafteten Ganzzahlen (`int`, `long`) undefiniertes Verhalten, bei vorzeichenlosen Rechnung modulo $2^n$. Bei `signed char` und `short` wird zunächst in `int` gerechnet; erst die Rückwandlung eines zu großen Werts ist implementierungsabhängig | overflow | `INT_MAX + 1` | T2 |
+| Gleitkommazahl | Zahl in der Form Vorzeichen, Mantisse und Exponent zur Basis 2; im Kurs nach IEEE 754. Viele Dezimalbrüche wie 0,1 sind nur näherungsweise darstellbar | Fließkommazahl; floating-point number | `double` (64 Bit) | T2 |
 | Array | Zusammenhängende Folge von Elementen gleichen Typs, Zugriff über Index 0 bis $n-1$ ohne automatische Grenzprüfung | Feld; array | `double hoehe[7];` | T6 |
 | String | `char`-Array, dessen Zeichenfolge mit dem Nullzeichen `'\0'` endet; für $n$ Zeichen sind $n+1$ Elemente nötig | Zeichenkette; string | `char status[16];` | T6 |
 | Struktur | Zusammengesetzter Datentyp aus benannten Komponenten, auch verschiedenen Typs | Struct (Termintitel der Gliederung), Verbundtyp; structure | `struct`, Zugriff mit `.` bzw. `->` | T8; vorgegebener Typ `Point` bereits in L6 |
 | Aufzählungstyp | Typ mit benannten ganzzahligen Konstanten, im Kurs vor allem für Zustände | Enum; enumeration | `enum` | T8 |
 | Undefiniertes Verhalten | Verhalten, für das der C-Standard keine Anforderungen stellt; das Ergebnis ist nicht vorhersagbar, und kein Compilerlauf belegt ein „richtiges“ Ergebnis | undefined behavior | Indexüberschreitung, Überlauf bei vorzeichenbehafteten Ganzzahlen | T2, T6 |
+
+## Ausdrücke sowie Ein- und Ausgabe
+
+| Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
+|--------------------|----------------------|----------------------------------|---------|------------|
+| Ausdruck | Verknüpfung von Operanden durch Operatoren, die einen Wert mit einem Typ liefert | expression | `strecke / zeit` | T2 |
+| Operator | Zeichen für eine Verknüpfung; einstellig (Vorzeichen, Cast) oder zweistellig (`+`, `-`, `*`, `/`, `%`, `=`) | operator | Vorrang und Assoziativität laut Vorrangtabelle | T2 |
+| Vorrang | Legt fest, welcher Operator stärker bindet, wenn verschiedene Operatoren ohne Klammern nebeneinanderstehen; bestimmt die Klammerung, nicht die zeitliche Reihenfolge der Operandenauswertung | Priorität, Rangfolge; precedence | `2 + 3 * 4` bedeutet `2 + (3 * 4)` | T2 |
+| Assoziativität | Richtung, in der Operatoren gleichen Vorrangs zusammengefasst werden; arithmetische Operatoren von links nach rechts, Zuweisungen von rechts nach links | associativity | `10 - 4 - 3` bedeutet `(10 - 4) - 3` | T2 |
+| Zuweisung | Berechnet zuerst den Ausdruck rechts und speichert das Ergebnis dann in der Variablen links; kein mathematisches Gleichheitszeichen | assignment | `h = h - 10.0;`, `h -= 10.0;` | T2 |
+| Ganzzahldivision | Division zweier ganzzahliger Operanden; der Nachkommaanteil wird in Richtung 0 abgeschnitten | integer division | `7 / 2` ergibt 3, `-17 / 5` ergibt −3 | T2 |
+| Restoperator | Rest der Ganzzahldivision; für `b ≠ 0` (und darstellbares `a / b`) gilt `(a / b) * b + a % b == a`, ein Rest ungleich 0 hat das Vorzeichen des Dividenden | Modulo-Operator (umgangssprachlich); remainder operator | `-17 % 5` ergibt −2 | T2 |
+| Implizite Umwandlung | Vom Compiler selbstständig ausgeführte Typumwandlung: in gemischten Ausdrücken zum größeren Typ (`int` → `double`), bei der Zuweisung in den Typ der Zielvariablen, nach `int` unter Abschneiden der Nachkommastellen | implicit conversion; die Umwandlungen in gemischten Ausdrücken heißen im Standard „übliche arithmetische Umwandlungen“ (usual arithmetic conversions) und sind ein Teilfall | `double v = 7 / 2;` ergibt 3.0 | T2 |
+| Cast | Explizite Typumwandlung durch den Zieltyp in runden Klammern; einstelliger Operator, der nur den Wert für diesen Ausdruck umwandelt | explizite Typumwandlung, Typumwandlungsoperator; cast | `(double)summe / n` | T2 |
+| Escape-Sequenz | Folge aus Rückstrich und Zeichen für ein Zeichen, das sich nicht direkt in eine Zeichenkette schreiben lässt | escape sequence | `\n` Zeilenende, `\t` Tabulator, `\0` Nullzeichen | T1 (`\n`), T2 |
+| Formatstring | Erstes Argument von `printf` bzw. `scanf`: gewöhnlicher Text und Umwandlungsangaben | Formatzeichenkette; format string | `"H = %7.1f m\n"` | T2 |
+| Umwandlungsangabe | Platzhalter im Formatstring, beginnend mit `%`, der Typ und Darstellung eines Arguments festlegt; muss zum Typ des Arguments passen | Formatangabe, Formatelement; conversion specification | `%d`, `%f`, `%x`, `%c`; in `scanf` für `double` `%lf` | T2 |
+| Feldbreite | Mindestanzahl der ausgegebenen Zeichen; kürzere Ausgaben werden links mit Leerzeichen aufgefüllt, längere nicht abgeschnitten | field width | `%7.1f`: Breite 7 | T2 |
+| Genauigkeit | Bei `%f` die Anzahl der Nachkommastellen; gerundet wird nur die Darstellung, nicht der gespeicherte Wert | precision | `%.1f` | T2 |
+| Rückgabewert | Wert, den eine Funktion an den Aufrufer zurückgibt. Bei `scanf` die Anzahl der erfolgreich eingelesenen Werte oder `EOF`; bei `main` der Status an das Betriebssystem | return value | `if (scanf("%lf", &h) != 1)` | T2; Funktionen T5 |
 
 ## Funktionen, Zeiger und Parameterübergabe
 
@@ -81,7 +119,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5 |
 | Stack-Frame | Speicherbereich auf dem Aufrufstapel für einen Funktionsaufruf mit Parametern, lokalen Variablen und Rücksprunginformation. Übliches Implementierungsmodell; der C-Standard schreibt keinen Stapel vor. Vom Stapel als Datenstruktur zu unterscheiden. | Aufrufrahmen; stack frame | — | T5 |
 | Zeiger | Variable, deren Wert die Adresse eines Objekts ist | Pointer | `double *p = &v;` | T7; als Vorgabe `*out_power` bereits in L1 |
-| Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7 |
+| Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7; bei `scanf` bereits T2 |
 | Dereferenzierung | Zugriff auf das Objekt, auf das ein Zeiger verweist. In einer Deklaration kennzeichnet `*` einen Zeigertyp, zweistellig die Multiplikation. | Indirektion; dereference | `*p` | T7 |
 | Wertübergabe | Der Parameter erhält eine Kopie des Arguments; Änderungen am Parameter wirken nicht auf den Aufrufer. In C die einzige Übergabeart. | Call-by-Value | `void f(int x)` | T5 |
 | Referenzübergabe | Die Funktion greift auf das Objekt des Aufrufers zu. In C nachgebildet, indem die Adresse als Wert übergeben und dereferenziert wird; C++ kennt zusätzlich Referenzparameter. | Call-by-Reference (Gliederung, Termin 7) | C: `void f(int *x)`; C++: `void f(int &x)` | T7 |
@@ -93,7 +131,10 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L8 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
-| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `engine.c` | T4 |
+| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
+| Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
+| Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
+| Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
 
 ## Qualität und Ausblick
 

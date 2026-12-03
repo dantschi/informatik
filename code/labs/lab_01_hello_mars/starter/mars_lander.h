@@ -22,7 +22,7 @@ extern int terrain_points;
 //   fuel       : Tankinhalt (Liter)
 //
 // OUTPUTS (Schreiben via Pointer):
-//   *out_power : Schubkraft (0 = Aus, 5 = Vollgas)
+//   *out_power : Schubstufe 0 bis 5 (0 = Aus, 5 = Vollgas; Stufe p beschleunigt mit p m/s^2)
 //   *out_angle : Winkel (-90 = Rechts, +90 = Links, 0 = Gerade)
 void student_control_logic(double x, double y, double hs, double vs, int fuel, int *out_power, int *out_angle);
 

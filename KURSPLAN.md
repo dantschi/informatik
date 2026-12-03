@@ -132,7 +132,7 @@ Diese Festlegungen setzen die [Fachregeln Informatik](FACHREGELN.md#informatik) 
 - **Sprache und Standard:** C nach ISO/IEC 9899 in der Fassung C17, übersetzt mit `gcc -std=c17 -Wall -Wextra`. Den Standard ausdrücklich anzugeben ist wichtig, weil GCC ab Version 15 ohne Angabe den Dialekt `gnu23` verwendet, in dem sich etwa die Bedeutung einer leeren Parameterliste `()` ändert. C++ nur im Ausblick, Standard dort ebenfalls angeben.
 - **Plattform:** 64-Bit-Desktop-Systeme der Studierenden (Windows, macOS oder Linux). Die Breite von `int` ist implementierungsabhängig (mindestens 16 Bit, auf diesen Plattformen üblicherweise 32 Bit). Aufgaben, deren Ergebnis von Wortbreiten abhängt, nennen diese ausdrücklich; für Bitmanipulation in Termin 10 werden Typen fester Breite aus `<stdint.h>` verwendet, etwa `uint8_t`.
 - **Gleitkommazahlen:** `double` als IEEE-754-Binärformat mit 64 Bit auf den genannten Plattformen (Annahme). Beispiele vermeiden Vergleiche auf exakte Gleichheit.
-- **Undefiniertes Verhalten:** Für Indexüberschreitungen, Dereferenzieren ungültiger Zeiger, Überlauf vorzeichenbehafteter Ganzzahlen, falsche Formatangaben in `printf` oder mehrfache Änderung derselben Variablen in einem Ausdruck wie `i = i++` wird keine Ausgabe als „richtig“ angegeben. Beobachtete Compilerergebnisse gelten nicht als Semantiknachweis.
+- **Undefiniertes Verhalten:** Für Indexüberschreitungen, Dereferenzieren ungültiger Zeiger, Überlauf vorzeichenbehafteter Ganzzahlen, falsche Umwandlungsangaben in `printf` oder mehrfache Änderung derselben Variablen in einem Ausdruck wie `i = i++` wird keine Ausgabe als „richtig“ angegeben. Beobachtete Compilerergebnisse gelten nicht als Semantiknachweis.
 - **Begriff Call-by-Reference:** C übergibt Argumente stets als Wert. Die Referenzübergabe wird in C nachgebildet, indem eine Adresse als Wert übergeben und über Dereferenzierung auf das Objekt des Aufrufers zugegriffen wird. Die Gliederung verwendet „Call-by-Reference“; Folien und Übungen führen den Begriff mit dieser Präzisierung ein ([Kursglossar](GLOSSAR.md)).
 
 ## Vorlesungstermine im Detail
@@ -141,7 +141,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 1 – Einführung & Architektur
 
-- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (48 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
+- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (49 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Ablauf:** Einstiegsfrage 10 · Kursorganisation mit KI-Regeln 15 · Theorie 65 · Übungen 35 · Abschluss 10 min. Die Einstiegsfrage ist die erste Inhaltsfolie; die Organisation folgt danach.
 - **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker); zusätzlich kurz Betriebssystem und Netzwerk (bestätigter Vorschlag) und Programmierparadigmen (aus den Folien des Vorjahres)
 - **Projektbezug:** Setup & Toolchain: verstehen, warum es `.c`- und `.h`-Dateien gibt und wie der Compiler (`gcc`) daraus ein Programm baut
@@ -149,7 +149,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und angeben, wo Programm und Daten während der Ausführung liegen;
   - die Ausführung eines kurzen Programms auf einem Modellrechner Befehl für Befehl verfolgen;
   - die Schritte Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen;
-  - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist.
+  - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist;
+  - Compiler und Interpreter vergleichen und für einen Einsatzzweck begründet wählen.
 - **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Projekt „Mars Lander“, Prüfung (Entwurf 60 % als Einzelleistung mit Testat in Labor 10, Klausur 40 % mit 60 min ohne Hilfsmittel), KI-Regeln aus dem Vorjahr (Phasen, acht Regeln, zwei Studien), Installation bis Labor 1.
 - **Einstiegsfrage:** Ein Kommilitone schickt Ihnen sein auf dem Windows-Laptop übersetztes Programm `lander.exe`. Läuft es auf einem Raspberry Pi mit Raspberry Pi OS? Was müsste er Ihnen stattdessen schicken?
   - Auflösung in zwei Schritten: (1/2) nach dem Abschnitt „Hardware und Software“ – anderer Befehlssatz (x86-64 bzw. ARM), anderes Dateiformat (PE bzw. ELF), andere Bibliotheken; (2/2) am Ende von „Vom Quelltext zum Programm“ – Quelltext weitergeben und auf dem Zielsystem oder mit einem Cross-Compiler übersetzen; die Engine wählt mit `#ifdef _WIN32` betriebssystemspezifischen Code. Annahme: kein Emulator.
@@ -157,33 +158,40 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 - **Theorie mit eingestreuten Übungen:**
   1. Was ist Informatik (Teilgebiete, Kurzfrage Labyrinth, Algorithmus) und Aufbau eines Rechners (EVA, gespeichertes Programm, Von-Neumann-Architektur, Speicher, Register, Befehlszyklus, Modellrechner mit Beispiel) → Übung A, Aufgabe 1: Befehlszyklus von Hand, Speicherzugriffe zählen, Befehl oder Datum (15 min einschließlich Besprechung); danach Von-Neumann-Flaschenhals und Harvard-Architektur
   2. Hardware und Software: Schichtenmodell, Befehlssatz, Betriebssystem und Dateiformate, Netzwerk, Auflösung (1/2)
-  3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC-Meldungen zuordnen, getrennte Übersetzung (20 min einschließlich Besprechung); Auflösung (2/2)
-- **Selbststudium:** Übungsblatt 1, Aufgaben 3–8, etwa 2,5 h (Flaschenhals im Zeitmodell, Schichten, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren, Vertiefung Modellrechner programmieren); Installation und Hello World vor Labor 1 (etwa 45 min)
+  3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC- bzw. MinGW-Meldungen, die nicht auf den Folien stehen, zuordnen; getrennte Übersetzung in einem anderen Projekt (20 min einschließlich Besprechung); Auflösung (2/2)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 3–7 etwa 2 h (Flaschenhals im Zeitmodell, Schichten und Kompatibilität, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren), Vertiefung Aufgabe 8 (Modellrechner programmieren) etwa 25 min; Installation und Hello World vor Labor 1 (etwa 45 min)
 - **Fachliche Festlegungen:** Modellrechner didaktisch erdacht (8 Bit, Adressen 00–0F, LOAD/ADD/STORE/HALT, PC wird beim Holen erhöht). Zahlen zu Präprozessor- und Assemblerausgabe, Dateigrößen und Maschinenbefehlen wurden mit GCC 13.3 unter Ubuntu 24.04 (x86-64) bzw. dem Cross-Compiler GCC 13.3 für AArch64 tatsächlich erzeugt und als systemabhängig gekennzeichnet.
 - **Literatur (Gliederung):** Kap. 1 Einführung (Begriffe), Kap. 2 Rechnerarchitektur (Von-Neumann), Kap. 5 Programmiersprachen (Compiler/Interpreter-Prinzip); Schichtenmodell angelehnt an Tanenbaum/Austin, *Structured Computer Organization*, 6th ed., 2013
 - **Prüfungsbezug:** Befehlszyklus verfolgen und Fehlermeldungen zuordnen als Klausuraufgaben; Kurzfragen zu Übersetzungsschritten.
 
 ### Termin 2 – Daten & Operatoren
 
+- **Materialien:** [Folien](vorlesungen/02_daten_operatoren.qmd) (49 Inhaltsfolien), [Übungsblatt 2](labs/uebungen/lab_02_daten_operatoren.qmd), [Quiz zu Termin 2](quizacademy/termin_02.csv) (Einsatz zu Beginn von Termin 3)
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 60 · Übungen 45 · Abschluss 10 min
 - **Inhalte:** Zahlensysteme (binär, hexadezimal); Datentypen (`int`, `double`); Ein- und Ausgabe (`printf`, `scanf`)
 - **Projektbezug:** Physik-Simulation: Warum brauchen wir `double` für Positionen? Wie geben wir Messwerte formatiert aus?
 - **Lernziele:** Die Studierenden können
   - ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umrechnen und hexadezimale Literale in C schreiben;
-  - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen und Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen;
-  - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen, einschließlich passender Formatangaben und Prüfung des Rückgabewerts von `scanf`.
+  - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen;
+  - Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen;
+  - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen, einschließlich passender Umwandlungsangaben und Prüfung des Rückgabewerts von `scanf`.
 - **Einstiegsfrage:** Ein Programm berechnet eine Durchschnittsgeschwindigkeit:
   `int strecke = 7; int zeit = 2; double v = strecke / zeit; printf("%f\n", v);`
-  Was wird ausgegeben?
+  Was wird ausgegeben? (Auf der Folie mit den Einheiten km und h.)
   - Auflösung: `3.000000`. Beide Operanden sind vom Typ `int`; die Division wird ganzzahlig ausgeführt (Ergebnis 3, der Nachkommaanteil wird abgeschnitten), erst danach wird das Ergebnis bei der Zuweisung in `double` umgewandelt. Abhilfe: mindestens einen Operanden als `double` führen.
   - Typische Fehlvorstellung: Der Zieltyp `double` links vom Gleichheitszeichen bestimme die Art der Division.
-- **Theorie mit eingestreuten Übungen:**
-  1. Zahlensysteme kompakt mit Bezug zu C: Dual- und Hexadezimaldarstellung, Literale; Datentypen, Wertebereiche, `sizeof` (25 min) → Übung A: Umrechnungen und Wertebereiche; Ausdrücke mit Ganzzahldivision, Rest und gemischten Typen auswerten (Typ und Wert) (20 min)
-  2. Variablen, Zuweisung, arithmetische Operatoren, implizite und explizite Typumwandlung; Ausgabe mit `printf`, Eingabe mit `scanf` (35 min) → Übung B: Formatstring für eine Telemetriezeile mit Höhe und vorzeichenbehafteter Geschwindigkeit auf eine Nachkommastelle schreiben; Fehler bei unpassender Formatangabe finden (25 min)
+- **Theorie mit eingestreuten Übungen:** drei Übungsblöcke statt der ursprünglich geplanten zwei, damit Ausdrücke erst nach der Einführung der Operatoren geübt werden
+  1. Zahlen im Rechner: Bitmuster, Stellenwertsysteme, Dual- und Hexadezimalsystem, Vierergruppen, Literale in C, Zweierkomplement (15 min)
+  2. Variablen und Datentypen: Ganzzahltypen, `sizeof` und `<limits.h>`, Überlauf, `double` und Rundungsfehler, `char`, Typwahl (15 min) → Übung A, Aufgabe 1: Umrechnungen, Zweierkomplement, Typwahl (15 min einschließlich Besprechung)
+  3. Rechnen mit Ausdrücken: Zuweisung, arithmetische Operatoren, Ganzzahldivision und Rest, Vorrang, gemischte Ausdrücke, Umwandlung bei Zuweisung, Cast, Auflösung der Einstiegsfrage (15 min) → Übung B, Aufgabe 2: Typ und Wert von acht Ausdrücken (15 min)
+  4. Ein- und Ausgabe: `printf` mit Feldbreite und Genauigkeit, unpassende Umwandlungsangaben, `scanf` mit Rückgabewert, Beispiel Brenndauer (15 min) → Übung C, Aufgabe 3: Formatstring für eine Telemetriezeile, Vorzeichen-Flag, vier Fehler in Ein- und Ausgabe finden, davon drei mit Compilerwarnung und einer ohne (15 min)
+- **Zeitreserve:** Der Plan enthält keinen Puffer. Bei Zeitmangel werden die Folien „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz gezeigt und auf das Handout verwiesen; Block 1 wird zur Wiederholung, wenn die Digitaltechnik Zahlensysteme bereits behandelt hat.
+- **Selbststudium:** Übungsblatt 2, Aufgaben 4 (Programm verfolgen) und 5 (Akkulaufzeit mit `scanf` und `printf` auf Papier), zusammen etwa 50 min auf Papier und 15 min zum Prüfen am Rechner; Startcode für Labor 2 laden und Teil A lesen (etwa 10 min)
+- **Übungen:** bewusst wenige, klausurähnliche Aufgaben ohne Rechner (Wunsch der Modulverantwortung); Annahmen auf dem Blatt: 8/16/32 Bit für `char`/`short`/`int`, Zweierkomplement, IEEE 754
 - **Fachliche Festlegungen:** Breite von `int` implementierungsabhängig, Wertebereiche über `<limits.h>`. Überlauf vorzeichenbehafteter Ganzzahlen ist undefiniert, vorzeichenlose Arithmetik rechnet modulo $2^n$. In `scanf` erfordert `double` die Angabe `%lf`, in `printf` genügt `%f`. Binärliterale wie `0b1010` gibt es erst ab C23 bzw. als GCC-Erweiterung; im Kurs werden hexadezimale Literale verwendet.
 - **Abstimmung:** Zahlensysteme werden in Digitaltechnik (T4EIT1010, Termine 1–2) ausführlich behandelt. Liegt Digitaltechnik vorher oder parallel, beschränkt sich Block 1 auf eine Wiederholung mit Bezug zu C.
 - **Literatur (Gliederung):** Kap. 3 Datendarstellung (Zahlensysteme, ASCII), Kap. 6 Variablen & Datentypen, Kap. 6 Ein- und Ausgabe
-- **Prüfungsbezug:** Typ und Wert von Ausdrücken bestimmen; Formatangaben korrigieren.
+- **Prüfungsbezug:** Typ und Wert von Ausdrücken bestimmen; Umwandlungsangaben korrigieren.
 
 ### Termin 3 – Logik & Kontrollstrukturen
 
@@ -389,10 +397,14 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
 
+- **Materialien:** [Laborblatt 2](labs/lab_02_freier_fall.qmd) mit Musterlösung; Startcode [code/labs/lab_02_freier_fall/](code/labs/lab_02_freier_fall/README.md) mit Selbsttest (4 Tests)
 - **Voraussetzung:** Termin 2
 - **Aufgabe:** Die Sonde fällt ungebremst. Geschwindigkeit (`vs`) und Höhe (`y`) mit `printf` protokollieren („Telemetrie“) und die Distanz zum Boden (`y - boden_y`) berechnen
+- **Umsetzung:** Teil A Telemetriezeile mit Feldbreite und Einheiten, Umleitung in eine Datei; Teil B Abstand und Flugzeit $t = -v_s/g$, Vergleich mit der Handrechnung ($37{,}43\,\mathrm{s}$, $138{,}9\,\mathrm{m/s}$) und negative Null; Teil C `int` statt `double` (Abschneiden gegenüber Runden, Gedankenexperiment „Sonde bleibt stehen“, Formatwarnung); Teil D Fallrechner mit `scanf` und Rückgabewertprüfung; Teil E Zusatzaufgaben (Vorhersage der Aufprallgeschwindigkeit, Eingabe zweier Werte)
+- **Pflichtkern:** A (15 min), B (20 min), C Schritte 1–2 (15 min), D Schritte 1–3 (20 min), Ergebnissicherung (10 min); C Schritt 3, die Fragen D a) und b) sowie Teil E sind als „falls Zeit“ bzw. Zusatz gekennzeichnet
 - **Didaktisches Ziel:** Debugging durch Logging; verstehen, dass `double` für physikalische Größen nötig ist
-- **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten
+- **Arbeitsweise:** Pair Programming mit Rollenwechsel; Übernahme auf den eigenen Rechner
+- **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten, Selbsttest ohne `failures`; Fallrechner, der ungültige Eingaben abweist; Begründung, warum `vs` nicht vom Typ `int` sein darf
 
 ### Labor 3 – Der Fallschirm (Woche 3, 2 UE)
 
@@ -443,7 +455,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 9 – Projektwerkstatt (Wochen 10 und 11, 4 UE)
 
 - **Voraussetzung:** Termine 8 und 9; Landezone aus Labor 6
-- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `x = 5000`); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
+- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `START_X` auf 5000); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
 - **Ergebnis:** Steuerung landet von mehreren Startpositionen; eigene Testfälle mit Randbedingungen
 - **Hinweis:** Teil 2 nach Termin 10 für systematische Tests mit Randwerten nutzen.
@@ -451,7 +463,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 10 – Review & Testat (Woche 12, 2 UE)
 
 - **Voraussetzung:** alle vorherigen Labortermine
-- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden passen dazu `main` an); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
+- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden ändern dazu `START_X`, `START_Y` bzw. `START_FUEL` in der Engine); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
 - **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Bestätigt ist, dass die Gespräche bereits in Teil 2 der Projektwerkstatt (Woche 11) beginnen; damit stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
@@ -477,7 +489,7 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 | Lernziel (README) | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
 |-------------------|-----------|-------|--------------|-------------|
 | 1 Rechneraufbau und Werkzeugkette | T1 | L1 | Klausur | Übersetzungsschritte und Fehlermeldungen zuordnen |
-| 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Formatangaben |
+| 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Umwandlungsangaben |
 | 3 Verzweigungen und Schleifen | T3, T4 | L3, L4 | Klausur, Entwurf | Ablauf in Wertetabelle verfolgen, Bedingungen und Schleifen schreiben |
 | 4 Funktionen und Parameterübergabe | T5, T7 | L5, L6 | Klausur, Entwurf | Ausgabe bei Aufrufen bestimmen, Speicherbilder, Funktion nach Spezifikation |
 | 5 Arrays, Strings, Strukturen, Aufzählungstypen | T6, T8 | L6, L7 | Klausur, Entwurf | Datenstruktur entwerfen, Array verarbeiten, Grenzfehler erkennen |
@@ -503,4 +515,6 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
-8. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar.
+8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden.
+9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
+10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.

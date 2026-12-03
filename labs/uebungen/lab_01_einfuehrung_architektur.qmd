@@ -9,12 +9,12 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Dieses Übungsblatt gehört zu Termin 1 „Einführung & Architektur“. Sie üben, die Ausführung eines Programms auf einem Modellrechner Befehl für Befehl zu verfolgen, Fehlermeldungen dem Werkzeug zuzuordnen, das sie erzeugt, und begründet zwischen Compiler und Interpreter zu entscheiden.
+Dieses Übungsblatt gehört zu Termin 1 „Einführung & Architektur“. Sie üben, den Aufbau eines Von-Neumann-Rechners zu beurteilen (Aufgaben 3, 4), die Ausführung eines Programms auf einem Modellrechner Befehl für Befehl zu verfolgen (Aufgaben 1, 8), unbekannte Fehlermeldungen dem Werkzeug zuzuordnen, das sie erzeugt (Aufgaben 2, 7), begründet zu erklären, warum ein übersetztes Programm an Befehlssatz und Betriebssystem gebunden ist (Aufgaben 4, 6), und begründet zwischen Compiler und Interpreter zu wählen (Aufgabe 5).
 
 - **Aufgaben 1 und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
-- **Aufgaben 3–8** sind für das Selbststudium bis Termin 2 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 8 ist eine Vertiefung. Für die Aufgaben 6 und 7 benötigen Sie einen Rechner, für Aufgabe 7 die Installation aus Labor 1.
+- **Aufgaben 3–8** sind für das Selbststudium bis Termin 2 vorgesehen: Aufgaben 3–7 zusammen etwa 2 Stunden, dazu die Vertiefung Aufgabe 8 mit etwa 25 Minuten. Für die Aufgaben 6 und 7 benötigen Sie einen Rechner, für Aufgabe 7 die Installation aus Labor 1.
 
-Bearbeiten Sie die übrigen Aufgaben wie in der Klausur ohne Hilfsmittel. Zahlen im Modellrechner sind hexadezimal angegeben: Neben den Ziffern 0–9 stehen A–F für die Werte 10–15; so bedeutet 0C den Wert 12 und 11 den Wert $1 \cdot 16 + 1 = 17$.
+Bearbeiten Sie die übrigen Aufgaben wie in der Klausur ohne Hilfsmittel (Ausnahme: die Recherche in Aufgabe 3 c). Zahlen im Modellrechner sind hexadezimal angegeben: Neben den Ziffern 0–9 stehen A–F für die Werte 10–15, und die linke Ziffer zählt Sechzehner. So bedeutet 0F den Wert 15 und 1A den Wert $1 \cdot 16 + 10 = 26$.
 
 **Modellrechner (für die Aufgaben 1, 3 und 8):** Speicherzellen und Akkumulator ACC sind 8 Bit breit, die Adressen reichen von 00 bis 0F. Jeder Befehl belegt eine Zelle; die erste Hex-Ziffer ist die Operation, die zweite die Adresse $x$.
 
@@ -33,26 +33,28 @@ Der Speicher enthält zu Beginn:
 
 | Adresse | 00 | 01 | 02 | 03 | 04 | … | 0D | 0E | 0F |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Inhalt | 1D | 2E | 2E | 3F | F0 | … | 07 | 05 | 00 |
+| Inhalt | 1D | 2E | 2E | 3F | F0 | 00 | 07 | 05 | 00 |
+
+Alle nicht aufgeführten Zellen (05 bis 0C) enthalten 00.
 
 a) Verfolgen Sie die Ausführung Zyklus für Zyklus bis zum HALT-Befehl. Tragen Sie nach jedem Holen und nach jedem Ausführen die Werte von PC, IR, ACC und Speicher[0F] in eine Tabelle ein.
 b) Wie viele Speicherzugriffe (Lesen und Schreiben) finden insgesamt statt, bis der Prozessor anhält?
-c) Woran erkennt der Prozessor, dass der Inhalt 07 in Adresse 0D ein Datum und kein Befehl ist? Was würde geschehen, wenn an Adresse 04 statt F0 der Wert 2E stünde?
+c) Kann der Prozessor erkennen, dass der Inhalt 07 in Adresse 0D ein Datum und kein Befehl ist? Begründen Sie. Was würde geschehen, wenn an Adresse 04 statt F0 der Wert 2E stünde?
 
 ### Ihre Lösung {.unnumbered}
 
 | Schritt | PC | IR | ACC | Speicher[0F] |
 |---|:---:|:---:|:---:|:---:|
 | Start | 00 | – | 00 | 00 |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Holen | | | | |
+| Ausführen | | | | |
+| Holen | | | | |
+| Ausführen | | | | |
+| Holen | | | | |
+| Ausführen | | | | |
+| Holen | | | | |
+| Ausführen | | | | |
+| Holen | | | | |
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
@@ -60,7 +62,7 @@ c) Woran erkennt der Prozessor, dass der Inhalt 07 in Adresse 0D ein Datum und k
 a)
 
 | Schritt | PC | IR | ACC | Speicher[0F] | Erläuterung |
-|---|:---:|:---:|:---:|:---:|---|
+|-----------|:-----:|:-----:|:-----:|:------------:|----------------------------------------------------------|
 | Start | 00 | – | 00 | 00 | Anfangszustand |
 | Holen | 01 | 1D | 00 | 00 | Befehl aus Adresse 00 |
 | Ausführen | 01 | 1D | 07 | 00 | LOAD 0D |
@@ -76,50 +78,54 @@ Das Programm berechnet $7 + 5 + 5 = 17$ (hexadezimal 11) und legt das Ergebnis i
 
 b) Fünf Lesezugriffe holen die Befehle. Dazu kommen ein Lesezugriff für LOAD, zwei für die beiden ADD-Befehle und ein Schreibzugriff für STORE: insgesamt **9 Speicherzugriffe**, davon 5 nur für Befehle.
 
-c) Gar nicht: Im Speicher steht nur die Zahl 07. Sie wird als Datum verwendet, weil der LOAD-Befehl sie als Operanden liest und der Befehlszähler nie den Wert 0D annimmt. Stünde an Adresse 04 der Wert 2E, würde der Prozessor einen weiteren ADD-Befehl ausführen (ACC $= 11 + 05 = 16$) und anschließend weiter Zellen 05, 06, … als Befehle holen. Was dort steht, ist in der Aufgabe nicht angegeben; spätestens bei Adresse 0D würde er 07 als Befehl mit dem undefinierten Operationscode 0 holen. Ohne HALT läuft der Prozessor also in die Daten hinein – die Kehrseite des gemeinsamen Speichers.
+c) Nein: Im Speicher steht nur die Zahl 07. Sie wird als Datum verwendet, weil der LOAD-Befehl sie als Operanden liest und der Befehlszähler nie den Wert 0D annimmt. Stünde an Adresse 04 der Wert 2E, würde der Prozessor einen weiteren ADD-Befehl ausführen (ACC $= 11 + 05 = 16$, dezimal $17 + 5 = 22$) und danach den Inhalt von Adresse 05 als nächsten Befehl holen. Dort steht 00, also der im Modell nicht definierte Operationscode 0; was der Prozessor dann tut, ist nicht festgelegt. Ohne HALT läuft der Prozessor in Speicherzellen, die nicht als Befehle gedacht sind – die Kehrseite des gemeinsamen Speichers.
 
 *Typische Fehler:* PC erst nach dem Ausführen erhöhen; hexadezimal wie dezimal addieren ($0\mathrm{C} + 05$ als 17 statt 11 schreiben); in b) die Zugriffe zum Holen der Befehle vergessen.
 :::
 
 ## Aufgabe 2: Wer ist schuld? (Übung B)
 
-Beim Übersetzen kleiner Programme mit `gcc -std=c17 -Wall -Wextra` (GCC 13.3 unter Linux) erscheinen die folgenden Meldungen. Ordnen Sie jede Meldung dem Werkzeug zu, das sie erzeugt (Präprozessor, Compiler, Linker oder keines), entscheiden Sie, ob eine ausführbare Datei entsteht, und nennen Sie Ursache und Abhilfe.
+Beim Übersetzen kleiner Programme erscheinen die folgenden Meldungen (GCC 13.3 unter Linux bzw. MinGW-GCC 13 für Windows, jeweils mit `-std=c17 -Wall -Wextra`; Pfade gekürzt). Ordnen Sie jede Meldung dem Werkzeug zu, das sie erzeugt (Präprozessor, Compiler, Linker oder keines), entscheiden Sie, ob eine ausführbare Datei entsteht, und nennen Sie Ursache und Abhilfe.
 
-a) Datei `a.c`, Zeile 1: `#include "steuerung.h"`
+a) Datei `a.c`, Zeile 1: `#include <stdoi.h>`
 
 ```text
-a.c:1:10: fatal error: steuerung.h: No such file or directory
+a.c:1:10: fatal error: stdoi.h: No such file or directory
 ```
 
-b) Datei `b.c`, in `main`: `int hoehe = 2700;` – die Variable wird danach nicht mehr verwendet.
+b) Datei `b.c`, Zeile 3 in `main`: `hoehe = 2700;`
 
 ```text
-b.c:3:9: warning: unused variable 'hoehe' [-Wunused-variable]
+b.c:3:5: error: 'hoehe' undeclared (first use in this function)
 ```
 
-c) Datei `c.c` deklariert `void starte_triebwerk(int stufe);` und ruft `starte_triebwerk(5);` in `main` auf.
+c) Datei `c.c`, Zeile 3 in `main`: `pritnf("Start\n");` – übersetzt und gebunden mit `gcc -std=c17 -Wall -Wextra c.c -o c`. Es erscheinen zwei Meldungen:
 
 ```text
-c.c:(.text+0xe): undefined reference to `starte_triebwerk'
+c.c:3:5: warning: implicit declaration of function 'pritnf'
+/usr/bin/ld: /tmp/cc….o: in function `main':
+c.c:(.text+0x18): undefined reference to `pritnf'
 collect2: error: ld returned 1 exit status
 ```
 
-d) Befehl `gcc -std=c17 -Wall -Wextra d1.c d2.c -o d`; beide Dateien enthalten `int main(void) { return 0; }`.
+d) Datei `d.c` deklariert `void starte_triebwerk(int stufe, int winkel);` und ruft in Zeile 5 `starte_triebwerk(5);` auf.
 
 ```text
-d2.c:(.text+0x0): multiple definition of `main'; d1.c:(.text+0x0): first defined here
-collect2: error: ld returned 1 exit status
+d.c:5:5: error: too few arguments to function 'starte_triebwerk'
+d.c:1:6: note: declared here
 ```
 
-e) Datei `e.c`, Zeilen 4 und 5: `printf("Treibstoff: %d\n", 1500)` und `return 0;`
+e) Unter Windows wird `e.c` übersetzt; die Datei enthält nur die Funktion `int main_programm(void)`.
 
 ```text
-e.c:4:37: error: expected ';' before 'return'
+…/x86_64-w64-mingw32-ld: …/libmingw32.a(…crtexewin.o): in function `main':
+…/crtexewin.c:70:(.text.startup+0xc3): undefined reference to `WinMain'
+collect2: error: ld returned 1 exit status
 ```
 
 f) Ein Programm wird ohne jede Meldung erzeugt. Beim Testen stellt sich heraus, dass die berechnete Landezeit um den Faktor 2 zu groß ist.
 
-g) Im Laborprojekt ändern Sie nur `student_control.c`. Welche Quelldateien müssen neu übersetzt werden, und welcher Schritt folgt danach? Wie ändert sich die Antwort, wenn Sie stattdessen `mars_lander.h` ändern, die von `mars_lander_engine.c` und `student_control.c` eingebunden wird?
+g) Ein Projekt besteht aus `main.c`, `regler.c` und `anzeige.c`; die Header-Datei `regler.h` wird von `main.c` und `regler.c` eingebunden. Welche Quelldateien müssen neu übersetzt werden, wenn Sie (1) nur `anzeige.c` ändern, (2) nur `regler.h` ändern? Welcher Schritt folgt jeweils?
 
 ### Ihre Lösung {.unnumbered}
 
@@ -129,19 +135,19 @@ g) Im Laborprojekt ändern Sie nur `student_control.c`. Welche Quelldateien müs
 **Musterlösung Aufgabe 2**
 
 | | Werkzeug | Ausführbare Datei? | Ursache und Abhilfe |
-|---|---|---|---|
-| a) | Präprozessor | nein | Die eingebundene Datei liegt weder im Ordner der Quelldatei noch in einem Suchpfad. Namen und Ort prüfen oder Suchpfad mit `-I` angeben. |
-| b) | Compiler (Warnung) | ja | Variable angelegt, aber nie verwendet. Verwenden oder entfernen; Warnungen deuten oft auf echte Fehler hin. |
-| c) | Linker | nein | Die Funktion ist deklariert und wird aufgerufen, aber nirgends definiert. Datei mit der Definition in den Befehl aufnehmen bzw. Definition ergänzen. |
-| d) | Linker | nein | Zwei Definitionen von `main`; ein Programm hat genau eine. Eine der beiden Dateien weglassen oder umbenennen. |
-| e) | Compiler (Fehler) | nein | Semikolon am Ende von Zeile 4 fehlt. GCC bemerkt es erst bei `return`, zeigt aber die Stelle hinter dem Aufruf (Zeile 4, Spalte 37) an. |
+|----|------------------|----------|------------------------------------------------------------|
+| a) | Präprozessor | nein | Tippfehler im Namen der Standard-Header-Datei (`stdio.h`); der Präprozessor findet `stdoi.h` in keinem Suchpfad. Namen korrigieren. |
+| b) | Compiler (Fehler) | nein | Die Variable `hoehe` wird verwendet, aber nie deklariert, z. B. `int hoehe;` fehlt. Deklaration ergänzen. |
+| c) | Compiler (Warnung), dann Linker (Fehler) | nein | Tippfehler im Funktionsnamen. Der Compiler kennt keine Deklaration von `pritnf`, warnt und übersetzt trotzdem; der Linker findet die Funktion in keiner Bibliothek. Namen in `printf` korrigieren und `#include <stdio.h>` ergänzen. Ab GCC 14 ist die fehlende Deklaration bereits ein Compilerfehler. |
+| d) | Compiler (Fehler) | nein | Der Aufruf passt nicht zur Deklaration: zwei Parameter verlangt, ein Argument übergeben. Der Compiler kann das prüfen, weil die Deklaration bekannt ist (`note: declared here`). Fehlendes Argument ergänzen. |
+| e) | Linker | nein | Es gibt keine Funktion `main`. Die Startroutine der MinGW-Laufzeitbibliothek sucht dann ersatzweise `WinMain`, den Einstiegspunkt von Fensterprogrammen, und findet ihn ebenfalls nicht. Die Datei- und Zeilenangabe stammt aus der Laufzeitbibliothek, nicht aus `e.c`. Funktion in `main` umbenennen. |
 | f) | keines (Logikfehler) | ja | Programm ist formal korrekt; der Fehler steckt im Algorithmus oder Modell, etwa einem falschen Faktor. Nur Tests mit bekannten Ergebnissen decken ihn auf. |
 
-Erkennungsmerkmale: Compiler-Meldungen beginnen mit Datei, Zeile und Spalte. Linker-Meldungen nennen eine Stelle im übersetzten Code wie `(.text+0xe)` und einen Funktionsnamen und enden mit `ld returned 1 exit status`; `ld` ist der Linker.
+Erkennungsmerkmale: Präprozessor- und Compiler-Meldungen beginnen mit Quelldatei, Zeile und Spalte der eigenen Datei. Linker-Meldungen erkennt man an `ld` (bzw. `…-ld`) am Anfang, an `undefined reference` oder `multiple definition`, an Stellen im übersetzten Code wie `(.text+0x18)` und am Schluss `collect2: error: ld returned 1 exit status`; unter macOS endet die Meldung mit `linker command failed`.
 
-g) Nach einer Änderung an `student_control.c` muss nur diese Datei neu übersetzt werden; danach werden die Objektdateien neu gebunden. Nach einer Änderung an `mars_lander.h` müssen alle Dateien neu übersetzt werden, die den Header einbinden, hier also beide Quelldateien, und danach wird gebunden. Der Laborbefehl `gcc … mars_lander_engine.c student_control.c -o lander -lm` übersetzt ohnehin stets beide Dateien; in großen Projekten übernehmen Werkzeuge wie `make` diese Buchführung.
+g) (1) Nur `anzeige.c` neu übersetzen, dann alle Objektdateien neu binden. (2) `main.c` und `regler.c` neu übersetzen, weil der Präprozessor den Inhalt von `regler.h` in beide einfügt; `anzeige.c` nicht. Danach neu binden. Der Laborbefehl `gcc … mars_lander_engine.c student_control.c -o lander -lm` übersetzt ohnehin stets alle Dateien; in großen Projekten übernehmen Werkzeuge wie `make` diese Buchführung.
 
-*Typische Fehler:* c) und d) dem Compiler zuordnen, weil sie beim Aufruf von `gcc` erscheinen; b) für einen Fehler halten, der das Programm verhindert; bei e) nur die Zeile mit `return` untersuchen.
+*Typische Fehler:* c) und e) ganz dem Compiler zuordnen, weil sie beim Aufruf von `gcc` erscheinen; in c) die Warnung übersehen, die zum eigentlichen Fehler führt; in e) wegen der Zeilenangabe einen Fehler in einer Quelldatei vermuten; in g) die Header-Datei selbst „übersetzen“ wollen.
 :::
 
 ## Aufgabe 3: Von-Neumann-Flaschenhals und Harvard-Architektur
@@ -150,7 +156,7 @@ Betrachten Sie das Programm aus Aufgabe 1 in einem vereinfachten Zeitmodell: Jed
 
 a) Wie viele Buszyklen benötigt das Programm auf dem Von-Neumann-Modellrechner mit einem gemeinsamen Bus?
 b) Bei einer Harvard-Architektur liegen Befehle und Daten in getrennten Speichern mit eigenen Bussen. Nehmen Sie an, dass der Datenzugriff eines Befehls gleichzeitig mit dem Holen des nächsten Befehls stattfinden kann. Wie viele Buszyklen werden dann benötigt? Stellen Sie den Ablauf in einer Tabelle mit den Spalten „Zyklus“, „Befehlsbus“ und „Datenbus“ dar.
-c) Erklären Sie mit Ihrem Ergebnis den Begriff Von-Neumann-Flaschenhals. Recherchieren Sie, in welchen Geräten die Harvard-Architektur verbreitet ist, und nennen Sie einen Nachteil getrennter Speicher.
+c) Erklären Sie mit Ihrem Ergebnis den Begriff Von-Neumann-Flaschenhals. Recherchieren Sie (Hilfsmittel erlaubt), in welchen Geräten die Harvard-Architektur verbreitet ist, und nennen Sie einen Nachteil getrennter Speicher.
 
 ### Ihre Lösung {.unnumbered}
 
@@ -181,9 +187,9 @@ Das Zeitmodell ist stark vereinfacht; reale Speicher brauchen je Zugriff mehrere
 ## Aufgabe 4: Schichten eines Rechners
 
 a) Ordnen Sie die folgenden Beispiele den Schichten Hochsprache, Assemblersprache, Betriebssystem, Befehlssatz, Mikroarchitektur und digitale Logik zu und bringen Sie sie in eine Reihenfolge von oben (näher am Menschen) nach unten (näher an der Physik):
-   (1) ein Flipflop speichert ein Bit, (2) die C-Anweisung `hoehe = hoehe + 5;`, (3) das Steuerwerk entschlüsselt den Inhalt des Befehlsregisters, (4) die Programmzeile `add eax, edx`, (5) ein Programm wird beim Doppelklick in den Arbeitsspeicher geladen, (6) die Festlegung, dass das Bitmuster `01 d0` „addiere edx zu eax“ bedeutet.
+   (1) ein Volladdierer aus Gattern addiert zwei Bits mit Übertrag, (2) die C-Anweisung `fuel = fuel - 4;`, (3) der Prozessor holt schon den nächsten Befehl, während er den aktuellen noch ausführt (Fließbandverarbeitung), (4) die Programmzeile `add w0, w1, w0` für einen ARM-Prozessor, (5) ein Treiber steuert die Netzwerkkarte, damit Programme Daten senden können, (6) die Festlegung, dass ein AArch64-Prozessor 31 allgemeine 64-Bit-Register besitzt.
 b) Ein Programm soll auf einem Laptop (x86-64, Windows) und einem Raspberry Pi (ARM, Linux) laufen. In welchen Schichten unterscheiden sich die beiden Rechner, in welcher kann das Programm gleich bleiben?
-c) Warum bezeichnet man den Befehlssatz als „Vertrag“ zwischen Hardware und Software?
+c) Ein Hersteller bringt einen neuen x86-64-Prozessor mit schnellerer Mikroarchitektur heraus. Müssen vorhandene Programme neu übersetzt werden, damit sie darauf laufen? Und umgekehrt: Ein neues Programm nutzt eine Befehlssatzerweiterung, die es erst seit dieser Prozessorgeneration gibt. Läuft es auf einem älteren x86-64-Prozessor? Begründen Sie mit dem Begriff Befehlssatz.
 
 ### Ihre Lösung {.unnumbered}
 
@@ -196,17 +202,17 @@ a) Von oben nach unten: (2) Hochsprache – (4) Assemblersprache – (5) Betrieb
 
 b) Verschieden sind Betriebssystem (Windows bzw. Linux), Befehlssatz (x86-64 bzw. ARM), Mikroarchitektur und digitale Logik; damit unterscheidet sich auch die Assemblersprache. Gleich bleiben kann der Quelltext in der Hochsprache, solange er nur Funktionen verwendet, die auf beiden Systemen verfügbar sind. Er muss aber für jedes System eigens übersetzt werden.
 
-c) Der Befehlssatz legt verbindlich fest, welche Bitmuster ein Prozessor als welche Befehle ausführt und welche Register es gibt. Die Software (Compiler, Programme) verlässt sich darauf, die Hardware sichert es zu. Wie die Hardware die Befehle intern umsetzt, bleibt ihr überlassen; deshalb laufen dieselben Programme auf unterschiedlich aufgebauten Prozessoren desselben Befehlssatzes.
+c) Nein, eine neue Übersetzung ist nicht nötig: Der Befehlssatz bleibt gleich, nur seine Umsetzung in der Mikroarchitektur ändert sich. Der Befehlssatz ist der „Vertrag“, auf den sich die Programme verlassen. Umgekehrt gilt das nicht: Ein Programm, das neue Befehle verwendet, läuft auf einem älteren Prozessor nicht, weil dieser die neuen Bitmuster nicht kennt; meist bricht es mit einem Fehler „ungültiger Befehl“ ab. Die Kompatibilität innerhalb einer Prozessorfamilie gilt also in der Regel nur von alt nach neu.
 
-*Typischer Fehler:* (5) unter der Befehlssatzschicht einordnen. Das Betriebssystem ist selbst Software und nutzt die Maschinenbefehle des Befehlssatzes.
+*Typischer Fehler:* (5) unter der Befehlssatzschicht einordnen. Das Betriebssystem einschließlich seiner Treiber ist selbst Software und nutzt die Maschinenbefehle des Befehlssatzes. (3) dem Befehlssatz zuordnen: Die Fließbandverarbeitung ist für Programme unsichtbar und gehört zur Mikroarchitektur.
 :::
 
 ## Aufgabe 5: Compiler oder Interpreter?
 
 Entscheiden Sie für jede Situation, ob ein übersetztes Programm (Compiler, z. B. C) oder ein interpretiertes Programm (z. B. Python) besser geeignet ist, und begründen Sie Ihre Entscheidung mit mindestens einer Eigenschaft aus der Vorlesung.
 
-a) Die Firmware eines Steuergeräts für die Landesonde: wenig Speicher, schnelle und vorhersehbare Reaktion, nach der Auslieferung keine Änderungen.
-b) Die einmalige Auswertung der Messdaten eines Testflugs mit mehreren Versuchen, bis die Darstellung passt.
+a) Die Steuerung eines Akku-Ladegeräts auf einem Mikrocontroller mit 32 KiB Programmspeicher und ohne Betriebssystem. Sie muss den Ladestrom alle 10 ms nachregeln.
+b) Ein Skript, das einmalig 200 Messdateien eines Prüfstands einliest, umbenennt und zu einer Tabelle zusammenführt; das Format der Dateien ist noch nicht genau bekannt.
 c) Ein Programm soll an Nutzerinnen und Nutzer mit Windows, macOS und Linux weitergegeben werden. Was müssen Sie jeweils weitergeben?
 d) In einer selten durchlaufenen Programmzeile ist der Name einer Funktion falsch geschrieben. Wann wird der Fehler in C bemerkt, wann in Python?
 
@@ -217,9 +223,9 @@ d) In einer selten durchlaufenen Programmzeile ist der Name einer Funktion falsc
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
 
-a) Compiler: Das übersetzte Programm läuft ohne Interpreter, benötigt also wenig Speicher, ist in der Regel schnell und muss auf dem Gerät nicht mehr übersetzt werden.
+a) Compiler: Für einen Interpreter wäre in 32 KiB kaum Platz, und ohne Betriebssystem gäbe es niemanden, der ihn startet. Das übersetzte Programm ist klein, in der Regel schnell und reagiert vorhersehbar, was für das Nachregeln alle 10 ms nötig ist.
 
-b) Interpreter: Änderungen lassen sich ohne Übersetzungsschritt sofort ausprobieren, auch interaktiv Zeile für Zeile; die Ausführungsgeschwindigkeit spielt bei einer einmaligen Auswertung kaum eine Rolle.
+b) Interpreter: Weil das Dateiformat noch unklar ist, wird das Skript mehrmals geändert und ausprobiert; ohne Übersetzungsschritt und interaktiv geht das schneller. Die Ausführungsgeschwindigkeit spielt bei einer einmaligen Bearbeitung von 200 Dateien kaum eine Rolle.
 
 c) Beides ist möglich, mit unterschiedlichem Aufwand. Übersetzt: je Kombination aus Betriebssystem und Befehlssatz eine eigene ausführbare Datei, also mindestens drei (bei Apple-Rechnern mit x86-64- und ARM-Prozessoren auch für beide Befehlssätze); die Nutzer brauchen keinen Compiler. Interpretiert: ein einziger Quelltext, aber auf jedem Rechner muss ein passender Interpreter installiert sein.
 
@@ -248,7 +254,7 @@ b) Ersetzen Sie `a + b` durch `a * b`. Welcher Befehl erscheint jetzt?
 c) Stellen Sie wieder `a + b` her und tragen Sie bei den Compileroptionen `-O2` ein (Optimierung). Wie sehen `addiere` und `main` jetzt aus? Findet die Rechnung $5 + 3$ noch zur Laufzeit statt?
 d) Wählen Sie statt x86-64 einen Compiler für ARM64 (AArch64). Was ändert sich, was bleibt gleich?
 
-Ohne Internetzugang erzeugen Sie die Assemblerausgabe auf einem x86-64-Rechner auch lokal mit `gcc -S -masm=intel -O0 datei.c` bzw. `-O2`. Die Ausgabe kann je nach Compilerversion leicht abweichen.
+Ohne Internetzugang erzeugen Sie die Assemblerausgabe auf einem x86-64-Rechner auch lokal mit `gcc -S -masm=intel -O0 datei.c` bzw. `-O2`. Ohne `-masm=intel` erscheint eine andere Schreibweise (AT&T-Syntax). Lokal stehen zusätzlich Verwaltungszeilen, die mit einem Punkt beginnen, und unter Ubuntu am Anfang jeder Funktion der Befehl `endbr64`; beides können Sie überspringen. Die Ausgabe kann je nach Compilerversion leicht abweichen.
 
 ### Ihre Lösung {.unnumbered}
 
@@ -263,14 +269,14 @@ a) Ohne Optimierung (`-O0`) legt `addiere` die Parameter zunächst auf dem Stack
 
 b) Für `a * b` erscheint der Multiplikationsbefehl `imul`.
 
-c) Mit `-O2` schrumpft `addiere` auf `lea eax, [rdi+rsi]` und `ret`: Der Compiler addiert mit dem Adressrechenbefehl `lea`, der die Parameter direkt aus den Registern `edi` und `esi` nimmt. In `main` steht nur noch `mov eax, 8` und `ret`. Der Compiler hat den Aufruf durch den Funktionsrumpf ersetzt (Inlining) und $5 + 3$ bereits beim Übersetzen berechnet (Konstantenfaltung); zur Laufzeit findet keine Addition mehr statt. Das beobachtbare Verhalten – Rückgabewert 8 – bleibt gleich.
+c) Mit `-O2` schrumpft `addiere` auf `lea eax, [rdi+rsi]` und `ret` (unter Ubuntu davor `endbr64`, ein Schutzbefehl gegen Angriffe auf Sprungziele): Der Compiler addiert mit dem Adressrechenbefehl `lea`, der eigentlich Adressen berechnet, aber ebenso gut zwei Register addieren kann; die Parameter nimmt er direkt aus den Registern `edi` und `esi`. In `main` steht nur noch `mov eax, 8` und `ret`. Der Compiler hat den Aufruf durch den Funktionsrumpf ersetzt (Inlining) und $5 + 3$ bereits beim Übersetzen berechnet (Konstantenfaltung); zur Laufzeit findet keine Addition mehr statt. Das beobachtbare Verhalten – Rückgabewert 8 – bleibt gleich.
 
 d) Für ARM64 erscheinen andere Befehle und Register. Mit dem Cross-Compiler GCC 13.3 für AArch64 lautet die Addition ohne Optimierung `add w0, w1, w0`; mit `-O2` besteht `addiere` aus `add w0, w0, w1` und `ret`, und `main` aus `mov w0, 8` und `ret`. Die Optimierung wirkt also genauso, nur mit den Befehlen und Registern des anderen Befehlssatzes. Der Quelltext bleibt gleich, der Maschinencode ist ein anderer: Er ist an den Befehlssatz gebunden. Das ist der Kern der Einstiegsfrage aus Termin 1.
 :::
 
 ## Aufgabe 7: Die Werkzeugkette selbst ausprobieren
 
-Verwenden Sie das Programm `hello.c` aus der Vorbereitung zu Labor 1 und führen Sie im Terminal nacheinander aus:
+Verwenden Sie das Programm `hello.c` aus der Vorbereitung zu Labor 1 (7 Zeilen, ohne Kommentare) und führen Sie im Terminal nacheinander aus:
 
 ```bash
 gcc -std=c17 -E hello.c -o hello.i
@@ -279,10 +285,12 @@ gcc -std=c17 -c hello.c -o hello.o
 gcc hello.o -o hello
 ```
 
+Unter Windows heißt die ausführbare Datei `hello.exe`.
+
 a) Öffnen Sie `hello.i` im Editor. Wie viele Zeilen hat die Datei ungefähr, und woher stammen sie? Wo steht Ihr eigener Code?
-b) Öffnen Sie `hello.s`. Suchen Sie die Zeile, in der die Ausgabefunktion aufgerufen wird. Welche Funktion wird aufgerufen, und warum könnte das nicht `printf` sein?
+b) Öffnen Sie `hello.s` und suchen Sie die Zeile mit dem Befehl `call`, der die Ausgabe auslöst. Welche Funktion wird aufgerufen? Stimmt sie mit dem Quelltext überein?
 c) Versuchen Sie, `hello.o` direkt zu starten. Was passiert, und warum?
-d) Vergleichen Sie die Dateigrößen von `hello.o` und `hello`. Wodurch entsteht der Unterschied?
+d) Vergleichen Sie die Dateigrößen von `hello.o` und `hello`. Was enthält die ausführbare Datei zusätzlich?
 
 ### Ihre Lösung {.unnumbered}
 
@@ -291,15 +299,23 @@ d) Vergleichen Sie die Dateigrößen von `hello.o` und `hello`. Wodurch entsteht
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 7**
 
-Die Zahlen beziehen sich auf GCC 13.3 unter Ubuntu 24.04 (x86-64); unter Windows und macOS ergeben sich andere Werte.
+Die Ergebnisse hängen von Betriebssystem und Compiler ab. Die Zahlen wurden mit GCC 13.3 unter Ubuntu 24.04 (x86-64) und mit dem Cross-Compiler MinGW-GCC 13 unter Linux erzeugt, der Windows-Programme übersetzt; unter macOS (Clang) wurde nicht gemessen.
 
-a) `hello.i` hat 548 Zeilen. Fast alle stammen aus `stdio.h` und den Dateien, die diese einbindet: Deklarationen von Typen und Funktionen der Standardbibliothek. Der eigene Code steht am Ende der Datei, ohne die `#include`-Zeile; Zeilen, die mit `#` beginnen, sind Hinweise auf Herkunftsdatei und Zeilennummer für spätere Meldungen.
+| | Linux, GCC 13.3 | Windows, MinGW-GCC 13 |
+|---|---|---|
+| Zeilen `hello.i` | 548 | 1058 |
+| Zeilen `hello.s` | 45 | 63 |
+| aufgerufene Funktion | `puts` | `printf` |
+| Größe `hello.o` | 1504 Byte | – |
+| Größe `hello` bzw. `hello.exe` | 15960 Byte | 249544 Byte |
 
-b) In `hello.s` (45 Zeilen) steht `call puts@PLT`. GCC erkennt, dass `printf` nur einen konstanten Text mit abschließendem Zeilenumbruch ausgibt, und ersetzt den Aufruf durch die einfachere Funktion `puts`, die dasselbe bewirkt. Der Compiler übersetzt also nicht wörtlich, sondern erhält das beobachtbare Verhalten. `@PLT` zeigt an, dass `puts` aus einer dynamisch gebundenen Bibliothek kommt.
+a) Fast alle Zeilen stammen aus `stdio.h` und den Dateien, die diese einbindet: Deklarationen von Typen und Funktionen der Standardbibliothek. Der eigene Code steht am Ende der Datei, ohne die `#include`-Zeile; Zeilen, die mit `#` beginnen, sind Hinweise auf Herkunftsdatei und Zeilennummer für spätere Meldungen. Verwenden Sie die Datei aus dem Startcode-Paket mit drei Kommentarzeilen mehr, ergeben sich drei Zeilen mehr.
 
-c) Die Objektdatei lässt sich nicht starten: Unter Linux fehlt ihr die Ausführungsberechtigung, und sie ist als „relocatable“ und nicht als ausführbares Programm gekennzeichnet. Ihr fehlen der Startcode, der `main` aufruft, und die Verbindung zu `puts`; beides ergänzt erst der Linker.
+b) Unter Linux steht `call puts@PLT`: GCC erkennt, dass `printf` nur einen konstanten Text mit abschließendem Zeilenumbruch ausgibt, und ersetzt den Aufruf durch die einfachere Funktion `puts`, die dasselbe bewirkt. Der Compiler übersetzt also nicht wörtlich, sondern erhält das beobachtbare Verhalten. Der Zusatz `@PLT` bedeutet einen Aufruf über eine Sprungtabelle, die der Linker anlegt; er entsteht, weil GCC unter Ubuntu positionsunabhängigen Code erzeugt. Mit MinGW unter Windows bleibt es bei `printf`, ebenso mit Clang ohne Optimierung. Beide Ergebnisse sind richtig – die Umwandlung ist eine erlaubte, aber keine vorgeschriebene Optimierung.
 
-d) `hello.o`: 1504 Byte, `hello`: 15960 Byte. Die ausführbare Datei enthält zusätzlich den Startcode, Verwaltungsinformationen für den Lader und Angaben zu den dynamisch nachzuladenden Bibliotheken. Die Funktion `puts` selbst ist nicht enthalten; sie wird beim Start aus der C-Bibliothek geladen.
+c) Die Objektdatei lässt sich nicht starten: Unter Linux fehlt ihr die Ausführungsberechtigung („Permission denied“), und sie ist als verschiebbare Objektdatei, nicht als ausführbares Programm gekennzeichnet. Ihr fehlen die Startroutine der C-Laufzeitbibliothek, die `main` aufruft, und die Verbindung zu `puts`; beides ergänzt erst der Linker. Unter Windows wird `hello.o` ebenfalls nicht als Programm gestartet; je nach Einstellung erscheint eine Fehlermeldung, oder Windows fragt nach einem Programm zum Öffnen der Datei.
+
+d) Unter Linux: Von den 15960 Byte entfallen nur rund 2 KiB auf Code, Daten und Verwaltungsinformationen; der Code selbst einschließlich Startroutine ist nur einige hundert Byte groß. Der Rest sind Füllbytes, weil der Linker die Abschnitte der Datei an Grenzen von 4-KiB-Speicherseiten ausrichtet, damit der Lader sie direkt in den Speicher abbilden kann. Die Funktion `puts` ist nicht enthalten; sie wird beim Start aus der dynamisch gebundenen C-Bibliothek geladen. Die Windows-Datei ist größer: MinGW bindet Teile seiner Laufzeitbibliothek, etwa eine eigene Umsetzung von `printf`, statisch ein, und die Datei enthält Debuginformationen dieser Bibliothek. Entfernt man sie mit `strip`, bleiben 39424 Byte.
 :::
 
 ## Aufgabe 8 (Vertiefung): Modellrechner programmieren
@@ -331,7 +347,7 @@ Kontrolle mit Beispielwerten Speicher[0C] = 03, Speicher[0D] = 09: Nach dem Prog
 
 b) 7 Befehle holen und 6 Datenzugriffe (je einer pro LOAD und STORE): **13 Speicherzugriffe**.
 
-c) Der Modellrechner hat nur ein Arbeitsregister. Sobald 0C mit dem Wert aus 0D überschrieben wird, wäre der alte Wert von 0C verloren, wenn er nicht vorher gesichert wurde. Mit ADD allein lässt sich das nicht umgehen, weil der Befehlssatz keine Subtraktion enthält. Dasselbe Muster mit einer Hilfsvariablen begegnet Ihnen in C beim Vertauschen zweier Variablen wieder.
+c) Der Modellrechner hat nur ein Arbeitsregister. Sobald 0C mit dem Wert aus 0D überschrieben wird, wäre der alte Wert von 0C verloren, wenn er nicht vorher gesichert wurde. Der aus anderen Sprachen bekannte Trick, zwei Werte über Summe und Differenz ohne Zwischenspeicher zu tauschen, braucht eine Subtraktion, die der Befehlssatz nicht hat. Rechnerisch ließe sie sich modulo 256 durch wiederholtes Addieren ersetzen, doch dafür reichen 16 Speicherzellen bei Weitem nicht. Dasselbe Muster mit einer Hilfsvariablen begegnet Ihnen in C beim Vertauschen zweier Variablen wieder.
 :::
 
 ::: {.content-visible when-profile="solution"}
@@ -339,14 +355,14 @@ c) Der Modellrechner hat nur ein Arbeitsregister. Sobald 0C mit dem Wert aus 0D 
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|---|---|---|
-| 1 | Befehlszyklus verfolgen | neuer Befehl STORE, Zählen der Zugriffe, Konzeptfrage zum gemeinsamen Speicher | 10 min + 5 min Besprechung |
-| 2 | Fehlermeldungen zuordnen | Zuordnung realer Meldungen, Transfer auf getrennte Übersetzung (g) | 15 min + 5 min Besprechung |
+| 1 | Befehlszyklus verfolgen | neuer Befehl STORE, hexadezimaler Übertrag, Zählen der Zugriffe, Konzeptfrage zum gemeinsamen Speicher | 10 min + 5 min Besprechung |
+| 2 | Fehlermeldungen zuordnen | sechs Meldungen, die nicht auf den Folien stehen, darunter ein zweistufiger Fall (c) und die Windows-Variante (e); Transfer auf ein anderes Projekt (g) | 15 min + 5 min Besprechung |
 | 3 | Von-Neumann-Prinzip beurteilen | Übertragung auf ein Zeitmodell, Vergleich zweier Architekturen | 25 min |
-| 4 | Schichten einordnen | Zuordnung neuer Beispiele, Unterscheidung zweier Rechner | 20 min |
+| 4 | Schichten und Befehlssatz | Zuordnung neuer Beispiele, Unterscheidung zweier Rechner, Kompatibilität in beide Richtungen (c) | 15 min |
 | 5 | Compiler und Interpreter abwägen | Entscheidung in neuen Situationen mit Begründung | 20 min |
 | 6 | Übersetzung beobachten | Deutung von Assembler-Ausgaben, Befehlssatzabhängigkeit | 30 min |
-| 7 | Werkzeugkette nachvollziehen | Zwischenergebnisse deuten, Unterschied Objektdatei und Programm | 30 min |
+| 7 | Werkzeugkette nachvollziehen | Zwischenergebnisse deuten, plattformabhängige Ergebnisse einordnen | 30 min |
 | 8 | Vertiefung Modellrechner | eigenes Programm entwerfen, Notwendigkeit eines Zwischenspeichers begründen | 25 min |
 
-Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren. Aufgaben 1, 2 und 4 entsprechen Klausur-Aufgabentypen (60 min, ohne Hilfsmittel); Aufgaben 6 und 7 setzen einen Rechner voraus und dienen dem Verständnis, nicht der Klausurvorbereitung im engeren Sinn.
+Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren. Aufgaben 1, 2, 4 und 8 entsprechen Klausur-Aufgabentypen (60 min, ohne Hilfsmittel); Aufgaben 6 und 7 setzen einen Rechner voraus und dienen dem Verständnis, nicht der Klausurvorbereitung im engeren Sinn. Die Folie „Wer meldet welchen Fehler?“ verwendet andere Meldungen als Aufgabe 2, damit die Übung Transfer statt Wiederfinden verlangt.
 :::

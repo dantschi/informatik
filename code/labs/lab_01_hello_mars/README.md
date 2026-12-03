@@ -46,7 +46,7 @@ gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
 ./lander
 ```
 
-Der Compiler soll ohne Meldungen durchlaufen. `-lm` bindet die
+Der Compiler soll ohne Meldungen durchlaufen. Ziehen Sie das Terminal vor dem Start möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Animation. `-lm` bindet die
 Mathematikbibliothek für `sin` und `cos` ein; unter Linux ist die Angabe
 nötig, unter Windows und macOS schadet sie nicht. Im Ausgangszustand stürzt
 die Sonde ab, weil `student_control.c` noch keinen Schub gibt. Nach dem Ende
@@ -59,7 +59,11 @@ zeigt nur das Endergebnis.
 
 Bearbeiten Sie ausschließlich `starter/student_control.c`. Beim Kommentar
 `TODO Teil C` setzen Sie den Schub auf Vollgas (`*out_power = 5;`), speichern,
-übersetzen neu und starten erneut. Die Zusatzaufgaben stehen im Laborblatt.
+übersetzen neu und starten erneut. Schubstufe p beschleunigt die Sonde mit
+p m/s² nach oben; die Fallbeschleunigung beträgt 3,711 m/s². Bei Vollgas
+steigt die Sonde und verlässt den Bildschirm („MISSION FAILED: Signal
+verloren!“) – für Labor 1 ist das ein Erfolg, denn der Absturz ist verhindert.
+Die Zusatzaufgaben stehen im Laborblatt.
 
 ## Selbsttest
 
@@ -77,8 +81,8 @@ mit Rückgabewert 1:
 {"tests": 2, "failures": ["test_kein_absturz"], "errors": []}
 ```
 
-`test_wertebereich` prüft, dass Ihre Stellwerte im zulässigen Bereich liegen
-(Schub 0 bis 5, Winkel −90 bis 90). `test_kein_absturz` startet die Simulation
+`test_wertebereich` prüft, dass Ihre Stellwerte für den Startzustand im
+zulässigen Bereich liegen (Schub 0 bis 5, Winkel −90 bis 90). `test_kein_absturz` startet die Simulation
 ohne Animation und ist bestanden, wenn der Flug nicht mit einem Absturz endet.
 Nach Teil C lautet die Ausgabe:
 
@@ -88,5 +92,5 @@ Nach Teil C lautet die Ausgabe:
 
 Der Selbsttest prüft nur diese beiden Punkte; er ersetzt nicht die
 Beobachtung der Animation und Ihre Erklärung im Labor. Ändern Sie weder den
-Test noch die Engine (Ausnahme: Zusatzaufgabe „Hacker Mode“ mit anschließender
-Rücknahme der Änderung). Das Paket enthält keine Musterlösung.
+Test noch die Engine (Ausnahme: Zusatzaufgaben Level 3 und 4 im Laborblatt mit
+anschließender Rücknahme der Änderung). Das Paket enthält keine Musterlösung.

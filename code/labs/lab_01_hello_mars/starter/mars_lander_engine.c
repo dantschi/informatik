@@ -2,9 +2,10 @@
 // DHBW MARS LANDER SIMULATION v1.2 – der Simulator ("Engine")
 // Laborprojekt Informatik I (T4EIT1002), DHBW Stuttgart, CC BY 4.0
 //
-// Diese Datei verändern Sie im Labor NICHT. Einzige Ausnahme ist die
-// Zusatzaufgabe "Hacker Mode" in Labor 1; stellen Sie danach die
-// Originalwerte wieder her.
+// Diese Datei verändern Sie im Labor NICHT. Ausnahmen sind nur die
+// Zusatzaufgaben Level 3 ("Hacker Mode") und Level 4 ("Telemetrie") in
+// Labor 1; stellen Sie danach den Originalzustand wieder her.
+// Lehrende können den Startzustand über START_X, START_Y und START_FUEL ändern.
 //
 // Sprache: C17 (ISO/IEC 9899:2018). Übersetzen zusammen mit Ihrer Steuerung:
 //   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
@@ -26,6 +27,8 @@
 // - Warten mit nanosleep (POSIX) statt usleep: übersetzt mit -std=c17
 //   ohne Warnung. Unter Windows wird die ANSI-Ausgabe der Konsole aktiviert.
 // - Option --ohne-animation; die Simulation steckt in run_simulation().
+// - Startzustand als Konstanten START_X, START_Y, START_FUEL.
+// - Schub höchstens so groß, wie der verbleibende Treibstoff erlaubt.
 // - Bildschirm löschen per ANSI-Steuerzeichen statt system("cls"/"clear").
 // =====================================================================
 
@@ -54,7 +57,7 @@ static void enable_ansi(void) {
 #else
 #include <time.h>
 static void wait_ms(int ms) {
-    struct timespec t = { ms / 1000, (long)(ms % 1000) * 1000000L };
+    struct timespec t = { .tv_sec = ms / 1000, .tv_nsec = (long)(ms % 1000) * 1000000L };
     nanosleep(&t, NULL);
 }
 static void enable_ansi(void) { }
@@ -77,6 +80,9 @@ static void move_cursor_home(void) { printf("\033[H"); } // Springt nach oben li
 #define LANDING_X_MAX 3500.0
 #define MAX_LANDING_VS 40.0  // höchste zulässige Geschwindigkeit beim Aufsetzen in m/s
 #define MAX_LANDING_HS 20.0
+#define START_X 2500.0       // Startzustand der Sonde
+#define START_Y 2700.0
+#define START_FUEL 1500      // Liter
 
 // --- ANSI-FARBCODES ---
 #define ANSI_RED     "\033[31m"
@@ -193,7 +199,7 @@ static void print_status(const SimState *s) {
 // Führt einen Flug vom Startzustand bis zum Ende durch. Mit animated != 0
 // wird jeder Schritt im Terminal gezeichnet, sonst läuft alles ohne Ausgabe.
 static SimResult run_simulation(int animated, SimState *end) {
-    SimState s = { 0.0, 2500.0, 2700.0, 0.0, 0.0, 1500, 0, 0 };
+    SimState s = { 0.0, START_X, START_Y, 0.0, 0.0, START_FUEL, 0, 0 };
     long fuel_tenths = 10L * s.fuel;  // Treibstoff intern in 0,1 Liter
     double dt_physics = 0.1;          // Physik rechnet mit 0,1-s-Schritten
     int dt_wait_ms = 50;              // Anzeige: 50 ms pro Schritt -> doppelte Echtzeit
@@ -214,6 +220,7 @@ static SimResult run_simulation(int animated, SimState *end) {
         if (req_power < 0) { req_power = 0; }
         if (req_angle > 90) { req_angle = 90; }
         if (req_angle < -90) { req_angle = -90; }
+        if (req_power > fuel_tenths) { req_power = (int)fuel_tenths; } // nur mit Treibstoff
         s.power = req_power;
         s.angle = req_angle;
 

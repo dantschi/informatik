@@ -12,7 +12,7 @@ format: revealjs
 
 ## Läuft das Programm auch auf dem Raspberry Pi?
 
-Ein Kommilitone hat sein Programm `lander.exe` auf seinem Windows-Laptop übersetzt. Er schickt Ihnen die Datei.
+Ein Kommilitone hat sein Programm `lander.exe` auf seinem Windows-Laptop (Intel- oder AMD-Prozessor) übersetzt. Er schickt Ihnen die Datei.
 
 - Läuft das Programm auf einem Raspberry Pi mit Raspberry Pi OS?
 - Falls nicht: Was müsste er Ihnen stattdessen schicken?
@@ -48,11 +48,21 @@ Jeder Vorlesungstermin folgt ab Termin 2 demselben Muster: ein kurzes Quiz zum v
 
 ## Das Projekt „Mars Lander“
 
-::: {style="font-size: 0.42em; line-height: 1.1;"}
+```{=latex}
+\begingroup\scriptsize
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\tiny}
+```
+
+::: {style="font-size: 0.5em; line-height: 1.05;"}
 ```text
 --- DHBW MARS LANDER SIMULATION v1.2 ---
 
+
+
+
                             A
+
+
 
            ..
           .##.
@@ -71,14 +81,18 @@ Jeder Vorlesungstermin folgt ab Termin 2 demselben Muster: ein kurzes Quiz zum v
 ###########################.              .#####################################
 ############################.            .######################################
 #############################............#######################################
-H: 2433m | V-Speed: -44.5 | Fuel: 1500 | Schub: 0 | Ang:   0
+H: 2431m | V-Speed: -44.5 | Fuel: 1500 | Schub: 0 | Ang:   0
 ```
 :::
+
+```{=latex}
+\endgroup
+```
 
 Im Labor programmieren Sie die Steuerung einer Landesonde: Schub und Neigung so wählen, dass sie sicher in der Landezone aufsetzt.
 
 ::: notes
-Das Labor ist kein loses Sammelsurium von Übungen, sondern ein durchgehendes Projekt. Die Abbildung zeigt die Simulation, mit der Sie arbeiten werden; sie läuft als Textausgabe im Terminal. Das Zeichen „A“ ist die Landesonde, die Rauten bilden das Gelände mit zwei Bergen, und die Punkte am Boden zwischen den Bergen markieren die flache Landezone. In der letzten Zeile stehen Höhe, vertikale Geschwindigkeit, Treibstoff, Schubstufe und Neigungswinkel. Das gezeigte Bild ist eine echte Ausgabe der Simulation, zwölf Sekunden nach dem Start ohne Schub: Die Sonde ist von 2700 m auf 2433 m gefallen und sinkt bereits mit 44,5 m/s.
+Das Labor ist kein loses Sammelsurium von Übungen, sondern ein durchgehendes Projekt. Die Abbildung zeigt die Simulation, mit der Sie arbeiten werden; sie läuft als Textausgabe im Terminal. Das Zeichen „A“ ist die Landesonde, die Rauten bilden das Gelände mit zwei Bergen, und die Punkte am Boden zwischen den Bergen markieren die flache Landezone. In der letzten Zeile stehen Höhe, vertikale Geschwindigkeit, Treibstoff, Schubstufe und Neigungswinkel. Das gezeigte Bild ist eine echte Ausgabe der Simulation, zwölf Sekunden nach dem Start ohne Schub: Die Sonde ist von 2700 m auf 2431 m gefallen und sinkt bereits mit 44,5 m/s. (Die Formel für den freien Fall ergäbe 2433 m; die Simulation rechnet in Schritten von 0,1 s und weicht deshalb leicht ab.)
 
 Die Simulation besteht aus zwei Teilen. Die sogenannte Engine berechnet die Physik und zeichnet das Bild; sie ist vorgegeben. Ihre Aufgabe ist eine einzige Funktion, die in jedem Rechenschritt die Messwerte der Sonde erhält und daraus Schub und Winkel bestimmt. Von Labor zu Labor wird diese Steuerung klüger: Sie protokollieren Messwerte, bauen einen einfachen Regler, analysieren das Gelände, gliedern den Code in Funktionen und Datenstrukturen und entwerfen schließlich einen Zustandsautomaten, der die Sonde auch seitlich zur Landezone steuert.
 
@@ -105,7 +119,7 @@ Zum Arbeitsaufwand: Das Modul hat 5 ECTS-Leistungspunkte, das entspricht 150 Stu
 
 ## Warum selbst programmieren?
 
-KI löst Einführungsaufgaben in C fast vollständig. Was bedeutet das fürs Lernen?
+KI-Werkzeuge lösen viele typische Einführungsaufgaben in C. Was bedeutet das fürs Lernen?
 
 - Knapp 1000 Lernende, Mathematik: mit GPT-4 ohne Leitplanken geübt – Prüfung ohne KI 17 % schlechter; KI-Tutor mit Hinweisen statt Lösungen: kaum Nachteil (Bastani et al., PNAS 2025)
 - 52 Entwicklerinnen und Entwickler, neue Bibliothek: Verständnistest mit KI 50 %, ohne KI 67 %, größte Lücke beim Debugging (Shen & Tamkin, 2026)
@@ -189,21 +203,24 @@ Als begleitende Literatur dient das Lehrbuch von Herold, Lurz, Wohlrab und Hopf 
 Nach dem organisatorischen Teil beginnt der fachliche. Der heutige Termin verfolgt eine einzige große Frage: Was passiert eigentlich, wenn ein Rechner ein Programm ausführt, und wie kommt das Programm dorthin? Wir beginnen mit einer Einordnung, was Informatik überhaupt ist und was ein Algorithmus ist. Dann schauen wir in den Rechner hinein: Wie sind Prozessor und Speicher aufgebaut, und wie arbeitet der Prozessor ein Programm Befehl für Befehl ab? Im dritten Abschnitt geht es um die Schichten zwischen Hardware und Software, also um Befehlssatz, Betriebssystem und Netzwerk. Im vierten Abschnitt verfolgen wir den Weg vom Quelltext über Compiler und Linker zur ausführbaren Datei.
 
 Die Pfeile zeigen, wann Sie selbst arbeiten. Nach dem Abschnitt „Aufbau eines Rechners“ verfolgen Sie in Übung A, das ist Aufgabe 1 des Übungsblatts 1, ein kleines Programm auf einem Modellrechner. Nach dem Abschnitt „Vom Quelltext zum Programm“ ordnen Sie in Übung B, Aufgabe 2, echte Fehlermeldungen des Compilers zu. Die Aufgaben 3 bis 8 sind für das Selbststudium bis Termin 2 gedacht; auf den passenden Folien finden Sie einen Hinweis darauf.
+
+*Zeitplan (Moderation):* Einstiegsfrage 10 min, Organisation 15 min, Abschnitt 1 etwa 8 min, Abschnitt 2 etwa 20 min plus Übung A 15 min, Abschnitt 3 etwa 12 min, Abschnitt 4 etwa 25 min plus Übung B 20 min, Abschluss 10 min. Bei Zeitmangel lassen sich die Folien „Informatik und ihre Teilgebiete“, „Rechner im Netzwerk“, „Programmierparadigmen“ und „Bibliotheken, Binden und Laden“ auf ihre Kernaussage kürzen; die Details stehen im Handout.
 :::
 
 ## Termin 1: Lernziele
 
 Am Ende dieses Termins können Sie
 
-- den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und angeben, wo Programm und Daten während der Ausführung liegen,
-- die Ausführung eines kurzen Programms auf einem Modellrechner Befehl für Befehl verfolgen,
-- die Schritte Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen,
-- begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist.
+- den Aufbau eines Von-Neumann-Rechners erklären und angeben, wo Programm und Daten liegen,
+- ein kurzes Programm auf einem Modellrechner Befehl für Befehl verfolgen,
+- Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen zuordnen,
+- begründen, warum ein übersetztes Programm an Prozessor und Betriebssystem gebunden ist,
+- Compiler und Interpreter vergleichen und für einen Zweck begründet wählen.
 
 ::: notes
-Die vier Lernziele sind als Tätigkeiten formuliert, die Sie am Ende des Termins selbst ausführen können sollen. Das erste Lernziel betrifft den Aufbau eines Rechners: Sie sollen die Bausteine eines Von-Neumann-Rechners benennen und ihr Zusammenspiel erklären können, insbesondere dass Programm und Daten im selben Speicher liegen. Das zweite Lernziel prüft dieses Verständnis an einem Ablauf: Sie verfolgen ein kleines Maschinenprogramm Schritt für Schritt und geben die Inhalte der Register an. Genau das üben Sie in Übung A.
+Die fünf Lernziele sind als Tätigkeiten formuliert, die Sie am Ende des Termins selbst ausführen können sollen. Das erste Lernziel betrifft den Aufbau eines Rechners: Sie sollen die Bausteine eines Von-Neumann-Rechners benennen und ihr Zusammenspiel erklären können, insbesondere dass Programm und Daten im selben Speicher liegen. Das zweite Lernziel prüft dieses Verständnis an einem Ablauf: Sie verfolgen ein kleines Maschinenprogramm Schritt für Schritt und geben die Inhalte der Register an. Genau das üben Sie in Übung A.
 
-Das dritte Lernziel betrifft die Werkzeugkette, mit der Sie im Labor arbeiten. Sie sollen die Schritte vom Quelltext zur ausführbaren Datei benennen und – praktisch besonders wichtig – eine Fehlermeldung dem Schritt zuordnen können, der sie erzeugt hat. Wer weiß, ob ein Fehler vom Compiler oder vom Linker stammt, weiß auch, wo er suchen muss. Das üben Sie in Übung B. Das vierte Lernziel schließt den Bogen zur Einstiegsfrage. Prüfen Sie am Ende des Termins selbst, ob Sie alle vier Ziele erreichen; das Übungsblatt hilft Ihnen dabei.
+Das dritte Lernziel betrifft die Werkzeugkette, mit der Sie im Labor arbeiten. Sie sollen die Schritte vom Quelltext zur ausführbaren Datei benennen und – praktisch besonders wichtig – eine Fehlermeldung dem Schritt zuordnen können, der sie erzeugt hat. Wer weiß, ob ein Fehler vom Compiler oder vom Linker stammt, weiß auch, wo er suchen muss. Das üben Sie in Übung B. Das vierte Lernziel schließt den Bogen zur Einstiegsfrage. Das fünfte betrifft die Wahl zwischen den beiden Grundformen der Übersetzung, Compiler und Interpreter; dazu gehört Aufgabe 5 des Übungsblatts. Prüfen Sie am Ende des Termins selbst, ob Sie alle fünf Ziele erreichen; das Übungsblatt hilft Ihnen dabei.
 :::
 
 ## Abschnitt 1: Was ist Informatik?
@@ -278,7 +295,7 @@ Frage dieses Abschnitts: Woraus besteht ein Rechner, und wie führt der Prozesso
 ::: notes
 Ein Algorithmus allein bewirkt nichts; er braucht eine Maschine, die seine Schritte ausführt. In diesem Abschnitt öffnen wir deshalb die Maschine. Wir beginnen mit einem sehr allgemeinen Prinzip, nach dem jede Datenverarbeitung abläuft, und gehen dann zum Bauplan, auf dem praktisch alle heutigen Rechner beruhen: der Von-Neumann-Architektur.
 
-Am Ende des Abschnitts verfolgen Sie selbst, wie ein Prozessor ein kleines Programm Befehl für Befehl abarbeitet. Dazu verwenden wir einen bewusst einfachen Modellrechner. Er ist kein realer Prozessor, zeigt aber genau den Ablauf, der auch in Ihrem Laptop millionenfach pro Sekunde stattfindet. Wer diesen Ablauf verstanden hat, versteht später auch, was ein C-Programm auf der Maschine bewirkt – und warum ein übersetztes Programm nur auf bestimmten Prozessoren läuft.
+Am Ende des Abschnitts verfolgen Sie selbst, wie ein Prozessor ein kleines Programm Befehl für Befehl abarbeitet. Dazu verwenden wir einen bewusst einfachen Modellrechner. Er ist kein realer Prozessor, zeigt aber genau den Ablauf, der auch in Ihrem Laptop milliardenfach pro Sekunde stattfindet. Wer diesen Ablauf verstanden hat, versteht später auch, was ein C-Programm auf der Maschine bewirkt – und warum ein übersetztes Programm nur auf bestimmten Prozessoren läuft.
 :::
 
 ## Eingabe, Verarbeitung, Ausgabe
@@ -337,7 +354,7 @@ Das Diagramm zeigt die Bausteine eines Von-Neumann-Rechners, die Zeile darüber 
 
 Unter dem Prozessor liegt der Bus, ein gemeinsames System von Leitungen, über das alle Bausteine Daten austauschen. Man unterscheidet Adressleitungen, auf denen der Prozessor angibt, welche Speicherzelle er meint, Datenleitungen, auf denen der Inhalt übertragen wird, und Steuerleitungen, die etwa „lesen“ oder „schreiben“ signalisieren.
 
-Am Bus hängen der Arbeitsspeicher und die Ein- und Ausgabe. Der Arbeitsspeicher, rot umrandet, ist der Kern der Idee von 1945: Er enthält Programm und Daten gemeinsam. Über die Ein- und Ausgabe sind die Peripheriegeräte angeschlossen, also Tastatur, Bildschirm, Massenspeicher oder Netzwerkanschluss. Prozessor, Arbeitsspeicher und Bus bilden zusammen die Zentraleinheit; alles, was zusätzlich angeschlossen wird, zählt zur Peripherie. Beachten Sie, dass alle Bausteine dieselben Busleitungen teilen: Darauf kommen wir beim Thema Flaschenhals zurück.
+Am Bus hängen der Arbeitsspeicher und die Ein- und Ausgabe. Der Arbeitsspeicher, rot umrandet, ist der Kern der Idee von 1945: Er enthält Programm und Daten gemeinsam. Über die Ein- und Ausgabe sind die Peripheriegeräte angeschlossen, also Tastatur, Bildschirm, Massenspeicher oder Netzwerkanschluss. Prozessor, Arbeitsspeicher und Bus bilden zusammen die Zentraleinheit; alles, was zusätzlich angeschlossen wird, zählt zur Peripherie. Vorsicht beim Begriff: Das englische „central processing unit“ meint nur den Prozessor. Wir sprechen deshalb vom Prozessor oder von der CPU, wenn der Prozessor gemeint ist. Beachten Sie, dass alle Bausteine dieselben Busleitungen teilen: Darauf kommen wir beim Thema Flaschenhals zurück.
 :::
 
 ## Speicher: Adressen und Inhalte
@@ -352,10 +369,10 @@ Am Bus hängen der Arbeitsspeicher und die Ein- und Ausgabe. Der Arbeitsspeicher
 
 - Der Speicher ist eine Folge nummerierter Zellen; die Nummer heißt Adresse.
 - Ob ein Inhalt Befehl oder Datum ist, steht nicht in der Zelle.
-- Hexadezimal: Ziffern 0–9, A–F (A = 10 … F = 15)
+- Hexadezimal: Ziffern 0–9, A–F (A = 10 … F = 15); 1A = 1 · 16 + 10 = 26
 
 ::: notes
-Wie sieht ein Programm im Speicher aus? Den Arbeitsspeicher kann man sich als lange Folge nummerierter Zellen vorstellen. Jede Zelle hat eine Nummer, die Adresse, und einen Inhalt, eine Binärzahl fester Breite. In unserem Beispiel ist jede Zelle 8 Bit, also ein Byte, breit. Wir schreiben Adressen und Inhalte hexadezimal, also zur Basis 16: Neben den Ziffern 0 bis 9 gibt es die Ziffern A bis F für die Werte 10 bis 15. Zwei hexadezimale Ziffern beschreiben genau ein Byte. Der Inhalt 0F bedeutet also 15, der Inhalt 11 bedeutet $1 \cdot 16 + 1 = 17$. Termin 2 behandelt die Zahlensysteme ausführlich; für heute genügt das Lesen kleiner Werte.
+Wie sieht ein Programm im Speicher aus? Den Arbeitsspeicher kann man sich als lange Folge nummerierter Zellen vorstellen. Jede Zelle hat eine Nummer, die Adresse, und einen Inhalt, eine Binärzahl fester Breite. Binär heißt: Die Zahl besteht nur aus den Ziffern 0 und 1; eine solche Stelle heißt Bit (binary digit). In unserem Beispiel ist jede Zelle 8 Bit, also ein Byte, breit. Wir schreiben Adressen und Inhalte hexadezimal, also zur Basis 16: Neben den Ziffern 0 bis 9 gibt es die Ziffern A bis F für die Werte 10 bis 15. Zwei hexadezimale Ziffern beschreiben genau ein Byte. Die linke Ziffer zählt Sechzehner, die rechte Einer: Der Inhalt 0F bedeutet also 15, der Inhalt 1A bedeutet $1 \cdot 16 + 10 = 26$. Termin 2 behandelt die Zahlensysteme ausführlich; für heute genügt das Lesen kleiner Werte.
 
 Die Tabelle zeigt einen Ausschnitt eines Speichers. In den Zellen 00 bis 02 stehen Befehle, in den Zellen 0A und 0B Daten. Die rechte Spalte haben aber wir hinzugeschrieben – im Speicher selbst steht sie nicht. Eine Zelle enthält nur eine Zahl. Ob diese Zahl als Befehl oder als Datum verwendet wird, hängt allein davon ab, wie der Prozessor auf sie zugreift: Holt er sie als nächsten Befehl, ist sie ein Befehl; liest er sie als Operanden, ist sie ein Datum.
 
@@ -426,7 +443,7 @@ Der Befehlssatz umfasst vier Befehle. LOAD *x* lädt den Inhalt der Zelle *x* in
 Zu Beginn gilt PC = 00 und ACC = 00. Die Kürzel LOAD, ADD, STORE und HALT heißen Mnemonics; sie sind für Menschen gedacht. Der Prozessor sieht nur die Zahlen, also etwa 1A statt LOAD 0A. Eine solche Darstellung mit lesbaren Kürzeln nennt man Assemblersprache, die Zahlenfolge selbst Maschinencode. Darauf kommen wir im vierten Abschnitt zurück.
 :::
 
-## Beispiel: zwei Befehlszyklen
+## Beispiel: ein Programm Schritt für Schritt
 
 Speicher: 00: 1A · 01: 2B · 02: F0 · 0A: 06 · 0B: 09
 
@@ -451,11 +468,13 @@ Achten Sie auf zwei Beobachtungen. Erstens wird der Befehlszähler schon beim Ho
 
 **Übungsblatt 1, Aufgabe 1** · Bearbeitung 10 min · Besprechung 5 min
 
-Speicher: 00: 1D · 01: 2E · 02: 2E · 03: 3F · 04: F0 · 0D: 07 · 0E: 05 · 0F: 00
+Speicher: 00: 1D · 01: 2E · 02: 2E · 03: 3F · 04: F0 · 0D: 07 · 0E: 05 · sonst 00
 
-a) Verfolgen Sie PC, IR, ACC und Speicher[0F] Zyklus für Zyklus bis HALT.
-b) Wie viele Speicherzugriffe (Lesen und Schreiben) finden insgesamt statt?
-c) Woran erkennt der Prozessor, dass die 07 in Adresse 0D ein Datum und kein Befehl ist?
+a) Verfolgen Sie PC, IR, ACC und Speicher[0F] bis HALT.
+b) Wie viele Speicherzugriffe finden insgesamt statt?
+c) Erkennt der Prozessor, dass die 07 in 0D ein Datum ist?
+
+→ Selbststudium: Aufgabe 8
 
 ::: notes
 *Ablauf:* Bearbeiten Sie die Aufgabe einzeln oder zu zweit auf dem Übungsblatt; die Tabellenvorlage steht dort. Teilaufgabe a) wendet das Beispiel direkt an, enthält aber mit STORE einen neuen Befehl. Teilaufgabe b) bereitet die Frage nach dem Flaschenhals vor, c) prüft das Konzept des gemeinsamen Speichers.
@@ -464,7 +483,7 @@ c) Woran erkennt der Prozessor, dass die 07 in Adresse 0D ein Datum und kein Bef
 
 b) Fünf Lesezugriffe zum Holen der Befehle, dazu ein Lesezugriff für LOAD, zwei für die beiden ADD-Befehle und ein Schreibzugriff für STORE: insgesamt neun Speicherzugriffe. Mehr als die Hälfte davon dient nur dazu, Befehle zu holen.
 
-c) Gar nicht. Die Zelle enthält nur die Zahl 07. Sie wird als Datum verwendet, weil der LOAD-Befehl sie als Operanden liest und der Befehlszähler nie auf 0D zeigt. Würde der Befehlszähler Adresse 0D erreichen, etwa weil der HALT-Befehl fehlt, würde der Prozessor 07 als Befehl mit dem Opcode 0 holen; der ist im Modell nicht definiert. Das ist die Kehrseite des gemeinsamen Speichers.
+c) Nein. Die Zelle enthält nur die Zahl 07. Sie wird als Datum verwendet, weil der LOAD-Befehl sie als Operanden liest und der Befehlszähler nie auf 0D zeigt. Fehlte der HALT-Befehl, würde der Prozessor die folgenden Zellen als Befehle holen, zuerst die 00 in Adresse 05 mit dem im Modell nicht definierten Opcode 0. Das ist die Kehrseite des gemeinsamen Speichers. Aufgabe 8 des Übungsblatts lässt Sie anschließend selbst ein kleines Programm für den Modellrechner schreiben.
 
 *Typische Fehler:* Den Befehlszähler erst nach der Ausführung erhöhen; hexadezimal falsch addieren (0C + 05 = 11, nicht 17); in b) die Zugriffe zum Holen der Befehle vergessen.
 :::
@@ -472,7 +491,7 @@ c) Gar nicht. Die Zelle enthält nur die Zahl 07. Sie wird als Datum verwendet, 
 ## Engpass: der Von-Neumann-Flaschenhals
 
 - Befehle und Daten teilen sich einen Speicher und einen Bus.
-- Jeder Befehl braucht mindestens einen Buszugriff, oft mehrere.
+- Im Modell braucht jeder Befehl mindestens einen Buszugriff, oft mehrere.
 - Prozessoren rechnen heute deutlich schneller, als der Speicher liefern kann.
 - Harvard-Architektur: getrennte Speicher und Busse für Befehle und Daten, z. B. in vielen Mikrocontrollern
 
@@ -481,7 +500,7 @@ c) Gar nicht. Die Zelle enthält nur die Zahl 07. Sie wird als Datum verwendet, 
 ::: notes
 Übung A hat gezeigt: Von neun Speicherzugriffen dienten fünf nur dazu, Befehle zu holen. Da Befehle und Daten über denselben Bus aus demselben Speicher kommen, kann der Prozessor nicht gleichzeitig den nächsten Befehl holen und ein Datum lesen. Er muss warten. Diesen Engpass nennt man Von-Neumann-Flaschenhals; der Begriff geht auf den Informatiker John Backus zurück, der ihn 1977 in einem vielbeachteten Vortrag verwendete.
 
-Der Engpass hat sich über die Jahrzehnte verschärft, weil die Rechengeschwindigkeit der Prozessoren deutlich stärker gewachsen ist als die Geschwindigkeit, mit der der Arbeitsspeicher Daten liefert. Moderne Prozessoren mildern das mit schnellen Zwischenspeichern, den Caches, in denen häufig benutzte Befehle und Daten nahe am Rechenwerk vorgehalten werden.
+Der Engpass hat sich über die Jahrzehnte verschärft, weil die Rechengeschwindigkeit der Prozessoren deutlich stärker gewachsen ist als die Geschwindigkeit, mit der der Arbeitsspeicher Daten liefert. Moderne Prozessoren mildern das mit schnellen Zwischenspeichern, den Caches, in denen häufig benutzte Befehle und Daten nahe am Rechenwerk vorgehalten werden; trifft ein Zugriff den Cache, entfällt der Weg über den Bus zum Arbeitsspeicher.
 
 Ein anderer Ansatz ist die Harvard-Architektur, benannt nach dem Rechner Harvard Mark I. Sie trennt den Speicher für Befehle vom Speicher für Daten und verbindet beide über eigene Busse mit dem Prozessor. Dann kann der nächste Befehl geholt werden, während der aktuelle Befehl auf Daten zugreift. Viele Mikrocontroller sind so aufgebaut, und auch in PC-Prozessoren sind die schnellsten Caches für Befehle und Daten getrennt. Wie viel die Trennung in einem einfachen Modell bringt, berechnen Sie im Selbststudium in Aufgabe 3. Damit verlassen wir den Prozessor und betrachten, wie Software auf dieser Hardware aufsetzt.
 :::
@@ -509,7 +528,7 @@ In diesem Abschnitt betrachten wir die Schichten eines Rechners, die Rolle des B
 | Mikroarchitektur | Steuerwerk, Rechenwerk, Register |
 | Digitale Logik | Gatter, Flipflops, Transistoren |
 
-Gliederung angelehnt an A. S. Tanenbaum, T. Austin: *Structured Computer Organization*, 6th ed., Pearson 2013
+Gliederung angelehnt an A. S. Tanenbaum, T. Austin: *Structured Computer Organization*, 6th ed., Pearson 2013 · → Selbststudium: Aufgabe 4
 
 ::: notes
 Die Tabelle zeigt sechs Schichten, von oben nach unten gelesen. Ganz oben steht die Hochsprache, in der Sie programmieren, etwa die C-Anweisung `hoehe = hoehe + 5;`. Darunter liegt die Assemblersprache, in der jeder Maschinenbefehl mit einem lesbaren Kürzel geschrieben wird; `add eax, edx` ist ein Additionsbefehl eines x86-64-Prozessors. Jede Schicht wird mit Hilfe der darunterliegenden umgesetzt: Ein Compiler übersetzt die Hochsprache in Maschinenbefehle, die Hardware führt sie aus.
@@ -529,9 +548,9 @@ Die Gliederung lehnt sich an das bekannte Schichtenmodell von Tanenbaum an; je n
 - Derselbe C-Quelltext lässt sich für beide übersetzen.
 
 ::: notes
-Der Befehlssatz ist eine Art Vertrag. Die Hardware verspricht, jedes gültige Bitmuster des Befehlssatzes in einer festgelegten Weise auszuführen; die Software verspricht, nur solche Bitmuster zu verwenden. Wie der Prozessor das intern umsetzt, ob schnell oder sparsam, mit einfacher oder komplexer Mikroarchitektur, bleibt ihm überlassen. Deshalb laufen dieselben Programme auf älteren und neueren Prozessoren derselben Familie.
+Der Befehlssatz ist eine Art Vertrag. Die Hardware verspricht, jedes gültige Bitmuster des Befehlssatzes in einer festgelegten Weise auszuführen; die Software verspricht, nur solche Bitmuster zu verwenden. Wie der Prozessor das intern umsetzt, ob schnell oder sparsam, mit einfacher oder komplexer Mikroarchitektur, bleibt ihm überlassen. Deshalb laufen ältere Programme in der Regel auch auf neueren Prozessoren derselben Familie. Umgekehrt gilt das nicht immer: Nutzt ein Programm Befehle, die erst eine neuere Prozessorgeneration eingeführt hat, kann ein älterer Prozessor es nicht ausführen.
 
-Verschiedene Prozessorfamilien haben aber verschiedene Befehlssätze. In den meisten Laptops und PCs steckt ein Prozessor mit dem Befehlssatz x86-64, ursprünglich von Intel und AMD entwickelt. Smartphones, die aktuellen Raspberry-Pi-Modelle und Apple-Rechner mit M-Prozessoren verwenden dagegen ARM-Prozessoren, in der 64-Bit-Variante AArch64 genannt. In Steuergeräten und Mikrocontrollern finden sich weitere Familien. Im Modellrechner vorhin bedeutete das Bitmuster 1A „lade aus Adresse 0A“; ein anderer Prozessor könnte dasselbe Bitmuster ganz anders deuten oder gar nicht kennen.
+Verschiedene Prozessorfamilien haben aber verschiedene Befehlssätze. In den meisten Laptops und PCs steckt ein Prozessor mit dem Befehlssatz x86-64. Er erweitert die von Intel stammende x86-Familie auf 64 Bit; die Erweiterung hat AMD entwickelt, Intel hat sie später übernommen. Smartphones, die aktuellen Raspberry-Pi-Modelle und Apple-Rechner mit M-Prozessoren verwenden dagegen ARM-Prozessoren, in der 64-Bit-Variante AArch64 genannt. In Steuergeräten und Mikrocontrollern finden sich weitere Familien. Im Modellrechner vorhin bedeutete das Bitmuster 1A „lade aus Adresse 0A“; ein anderer Prozessor könnte dasselbe Bitmuster ganz anders deuten oder gar nicht kennen.
 
 Daraus folgt: Maschinencode für x86-64 kann ein ARM-Prozessor nicht direkt ausführen. Es gibt Übersetzungsprogramme und Emulatoren, die das ermöglichen, etwa auf Apple-Rechnern, aber das ist ein zusätzlicher Aufwand und nicht der Normalfall. Der Quelltext in C ist dagegen nicht an einen Befehlssatz gebunden. Ein Compiler für den jeweiligen Zielprozessor übersetzt ihn in dessen Maschinencode. Wie viel sich dabei ändert, können Sie in Aufgabe 6 des Übungsblatts selbst beobachten.
 :::
@@ -551,6 +570,8 @@ Daraus folgt: Maschinencode für x86-64 kann ein ARM-Prozessor nicht direkt ausf
 
 ::: notes
 Zwischen Ihrem Programm und der Hardware steht das Betriebssystem. Es lädt Programme in den Arbeitsspeicher, startet sie und verteilt die Rechenzeit, wenn mehrere Programme gleichzeitig laufen. Es verwaltet den Arbeitsspeicher, die Dateien auf Massenspeichern und die angeschlossenen Geräte; für jedes Gerät gibt es einen Treiber, der die Einzelheiten der Hardware kapselt. Und es bietet Programmen Dienste an: Wenn Ihr Programm später mit `printf` einen Text ausgibt, schreibt es nicht selbst in den Grafikspeicher, sondern bittet über die Standardbibliothek das Betriebssystem darum.
+
+Viele dieser Dienste erreichen Programme über Bibliotheken: Sammlungen fertig übersetzter Funktionen, etwa für die Bildschirmausgabe, die ein Programm beim Start mitbenutzt. Jedes Betriebssystem bringt seine eigenen Bibliotheken mit; genauer behandeln wir sie im vierten Abschnitt.
 
 Für unsere Einstiegsfrage ist ein weiterer Punkt wichtig. Eine ausführbare Datei enthält nicht nur Maschinencode, sondern auch Verwaltungsinformationen: wo der Code beginnt, welche Bibliotheken nachgeladen werden müssen und wie der Speicher eingeteilt wird. Das Format dieser Datei legt das Betriebssystem fest. Windows verwendet das Format PE, Portable Executable; die Dateien enden meist auf `.exe`. Linux verwendet ELF, das Executable and Linkable Format, macOS das Format Mach-O. Unter Linux und macOS haben ausführbare Dateien meist keine Endung.
 
@@ -578,7 +599,7 @@ Netzwerke sind nicht Schwerpunkt von Informatik I; sie werden in späteren Modul
 
 - Anderer Befehlssatz: x86-64-Maschinencode, der Raspberry Pi hat einen ARM-Prozessor.
 - Anderes Betriebssystem: Windows-Format PE, Raspberry Pi OS (Linux) erwartet ELF.
-- Andere Bibliotheken: Die Datei erwartet Windows-Bibliotheken.
+- Andere Bibliotheken: Die Datei erwartet die fertig übersetzten Funktionen von Windows.
 
 → Das Programm läuft nicht – Umbenennen hilft nicht.
 
@@ -702,6 +723,10 @@ Welches Verfahren besser ist, hängt vom Einsatzzweck ab; die Tabelle stellt typ
 Auch die Fehlersuche unterscheidet sich. Ein Compiler prüft das gesamte Programm vor dem Start und meldet etwa Schreibfehler in Namen oder vergessene Semikolons, bevor das Programm überhaupt läuft. Bei einem Interpreter zeigen sich viele Fehler erst, wenn die betreffende Zeile ausgeführt wird; ein Tippfehler in einer selten durchlaufenen Zeile kann lange unbemerkt bleiben. Dafür erlaubt ein Interpreter, Code interaktiv Zeile für Zeile auszuprobieren, was beim Experimentieren und Auswerten von Messdaten sehr bequem ist.
 
 Für die Firmware eines Steuergeräts wie in unserem Projekt spricht fast alles für einen Compiler: Das Gerät hat wenig Speicher und keine Ressourcen für einen Interpreter, die Reaktion muss schnell und vorhersehbar sein, und nach der Auslieferung soll niemand mehr übersetzen müssen. Die Auswertung der Flugdaten nach einem Testflug würde man dagegen gern in Python oder MATLAB schreiben. Weitere Szenarien beurteilen Sie im Selbststudium in Aufgabe 5.
+
+*Bei Zeitmangel:* Die Tabelle eignet sich auch zum Nachlesen; im Vortrag genügen die Zeilen Weitergabe und Fehler.
+
+C gehört zu den übersetzten Sprachen. Wie die Übersetzung im Einzelnen abläuft, sehen wir uns nun am Compiler GCC an, den Sie im Labor verwenden.
 :::
 
 ## Die Werkzeugkette von GCC
@@ -713,35 +738,58 @@ Für die Firmware eines Steuergeräts wie in unserem Projekt spricht fast alles 
 | 3 | Assembler | Objektdatei `hello.o` | `-c` |
 | 4 | Linker | ausführbare Datei `hello` | (ohne Option; Name mit `-o`) |
 
-`gcc` ruft die vier Werkzeuge nacheinander auf.
+`gcc` steuert alle vier Schritte; Präprozessor und Compiler stecken bei GCC im selben Programm `cc1`.
 
 ::: notes
-Der Befehl `gcc` ist eigentlich ein Steuerprogramm, das nacheinander vier Werkzeuge aufruft. Die Tabelle zeigt den Weg am Beispiel der Datei `hello.c` aus der Installationsanleitung, Zeile für Zeile in der Reihenfolge der Bearbeitung. Zuerst bearbeitet der Präprozessor den Quelltext. Er führt die Zeilen aus, die mit `#` beginnen: `#include` fügt den Inhalt einer anderen Datei ein, `#define` ersetzt Namen durch Text. Das Ergebnis ist reiner C-Quelltext ohne diese Anweisungen.
+Der Befehl `gcc` ist eigentlich ein Steuerprogramm, das die vier Schritte der Übersetzung nacheinander anstößt. Präprozessor und Compiler erledigt bei GCC dasselbe Programm `cc1`, den Assembler das Programm `as`, den Linker `ld`; für das Verständnis behandeln wir die vier Schritte getrennt. Die Tabelle zeigt den Weg am Beispiel der Datei `hello.c` aus der Installationsanleitung, Zeile für Zeile in der Reihenfolge der Bearbeitung. Zuerst bearbeitet der Präprozessor den Quelltext. Er führt die Zeilen aus, die mit `#` beginnen: `#include` fügt den Inhalt einer anderen Datei ein, `#define` ersetzt Namen durch Text. Das Ergebnis ist reiner C-Quelltext ohne diese Anweisungen.
 
 Danach übersetzt der Compiler im engeren Sinn den C-Quelltext in Assemblersprache für den Zielprozessor. Dabei prüft er Syntax und Typen und meldet Fehler und Warnungen. Der Assembler übersetzt die Assemblersprache in Maschinencode und legt ihn in einer Objektdatei ab. Eine Objektdatei enthält Maschinencode, aber noch Lücken: Aufrufe von Funktionen, die in anderen Dateien oder Bibliotheken stehen, sind nur als Namen vermerkt. Erst der Linker, auf Deutsch Binder, fügt alle Objektdateien und die benötigten Bibliotheken zusammen, füllt die Lücken und erzeugt die ausführbare Datei.
 
 Die letzte Spalte zeigt, wie man GCC nach einem Zwischenschritt anhalten lässt: `-E` nach dem Präprozessor, `-S` nach dem Compiler, `-c` nach dem Assembler. Ohne diese Optionen läuft die ganze Kette, und `-o` gibt den Namen der Ausgabedatei an. Im allgemeinen Sprachgebrauch nennt man den ganzen Vorgang oft „kompilieren“; genauer ist „übersetzen und binden“. Im Labor verwenden Sie zusätzlich `-std=c17` für den Sprachstandard sowie `-Wall -Wextra`, damit der Compiler möglichst viele Warnungen ausgibt.
 :::
 
-## `hello.c` auf dem Weg durch die Werkzeugkette
+## Beispiel: `hello.c` übersetzen
 
-```bash
-gcc -std=c17 -E hello.c -o hello.i   # 7 Zeilen werden zu 548 Zeilen
-gcc -std=c17 -S hello.c -o hello.s   # 45 Zeilen x86-64-Assembler
-gcc -std=c17 -c hello.c -o hello.o   # Objektdatei, 1504 Byte, nicht startbar
-gcc hello.o -o hello                 # ausführbare Datei, 15960 Byte
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Hello, World!\n");
+    return 0;
+}
 ```
 
-Gemessen mit GCC 13.3 unter Ubuntu 24.04 (x86-64); andere Systeme liefern andere Zahlen.
+```bash
+gcc -std=c17 -E hello.c -o hello.i
+gcc -std=c17 -S hello.c -o hello.s
+gcc -std=c17 -c hello.c -o hello.o
+gcc hello.o -o hello
+```
+
+::: notes
+Am kleinsten denkbaren Programm sehen wir uns die Werkzeugkette jetzt Schritt für Schritt an. Oben steht `hello.c`, das Programm aus der Installationsanleitung für Labor 1. Die erste Zeile bindet mit `#include` die Datei `stdio.h` der Standardbibliothek ein; sie enthält die Deklaration der Ausgabefunktion `printf`. Danach folgt die Funktion `main`. Mit ihr beginnt jedes C-Programm: Wenn das Betriebssystem das Programm gestartet hat, ruft die Startroutine der C-Laufzeitbibliothek `main` auf. `void` in den Klammern bedeutet, dass `main` hier keine Parameter erhält, und `int` davor, dass sie eine ganze Zahl zurückgibt. Im Rumpf gibt `printf` den Text aus; `\n` steht für einen Zeilenumbruch. `return 0;` beendet `main` und meldet dem Betriebssystem den Wert 0, der üblicherweise „erfolgreich beendet“ bedeutet. Die Einzelheiten von Datentypen und Ausgabe behandelt Termin 2.
+
+Die vier Befehle darunter lassen GCC nach jedem Schritt anhalten, wie es die Tabelle der vorigen Folie beschreibt: Mit `-E` entsteht der vorverarbeitete Quelltext `hello.i`, mit `-S` die Assemblerdatei `hello.s`, mit `-c` die Objektdatei `hello.o`. Der letzte Befehl übergibt die Objektdatei nur noch dem Linker, der daraus die ausführbare Datei `hello` erzeugt. Unter Windows heißt sie `hello.exe`. Im Alltag schreibt man nur den letzten Schritt mit der Quelldatei, also `gcc hello.c -o hello`; GCC erledigt die Zwischenschritte dann still und legt die Zwischendateien gar nicht erst ab. Was die einzelnen Dateien enthalten, zeigt die nächste Folie.
+:::
+
+## Was die Werkzeugkette erzeugt
+
+- `hello.i`: 548 Zeilen – fast alles stammt aus `stdio.h`
+- `hello.s`: 45 Zeilen x86-64-Assembler; GCC ruft `puts` statt `printf` auf
+- `hello.o`: 1504 Byte, nicht startbar – Startroutine und `puts` fehlen noch
+- `hello`: 15960 Byte, davon nur etwa 2 KiB Inhalt, der Rest Auffüllung auf 4-KiB-Seiten
+
+Gemessen mit GCC 13.3 unter Ubuntu 24.04 (x86-64); MinGW unter Windows oder Clang liefern andere Werte und rufen `printf` auf.
 
 → Selbststudium: Übungsblatt 1, Aufgaben 6 und 7
 
 ::: notes
-Die vier Befehle zeigen die Werkzeugkette Schritt für Schritt an `hello.c`. Die Zahlen in den Kommentaren wurden mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner ermittelt. Unter Windows oder macOS und mit anderen Compilerversionen ergeben sich andere Werte; auf die Größenordnungen und Verhältnisse kommt es an.
+Die Werte auf der Folie wurden mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner gemessen. Unter Windows oder macOS und mit anderen Compilerversionen ergeben sich andere Werte; auf die Größenordnungen und Verhältnisse kommt es an.
 
-Nach dem Präprozessor sind aus 7 Zeilen 548 geworden. Fast alles davon stammt aus der Datei `stdio.h`, die `#include` eingefügt hat, und aus weiteren Dateien, die diese wiederum einbindet: Deklarationen von Typen und Funktionen der Standardbibliothek. Die Assemblerdatei enthält 45 Zeilen, darunter die Befehle von `main`. Eine Überraschung erwartet Sie dort: Statt `printf` ruft das Programm `puts` auf. GCC erkennt, dass ein konstanter Text mit abschließendem Zeilenumbruch ausgegeben wird, und ersetzt den Aufruf durch die einfachere Funktion. Der Compiler übersetzt also nicht wörtlich, sondern so, dass das beobachtbare Verhalten gleich bleibt.
+Nach dem Präprozessor sind aus 7 Zeilen 548 geworden. Fast alles davon stammt aus der Datei `stdio.h`, die `#include` eingefügt hat, und aus weiteren Dateien, die diese wiederum einbindet: Deklarationen von Typen und Funktionen der Standardbibliothek. Die Assemblerdatei enthält 45 Zeilen, darunter die Befehle von `main`. Eine Überraschung erwartet Sie dort: Statt `printf` ruft das Programm `puts` auf. GCC erkennt unter Linux, dass ein konstanter Text mit abschließendem Zeilenumbruch ausgegeben wird, und ersetzt den Aufruf durch die einfachere Funktion. Der Compiler übersetzt also nicht wörtlich, sondern so, dass das beobachtbare Verhalten gleich bleibt. Mit MinGW unter Windows und mit Clang ohne Optimierung bleibt es dagegen bei `printf` – beides ist korrekt, denn die Ersetzung ist erlaubt, aber nicht vorgeschrieben.
 
-Die Objektdatei ist 1504 Byte groß und lässt sich nicht starten, denn `puts` fehlt noch und der Startcode des Betriebssystems ist nicht enthalten. Erst nach dem Binden entsteht die ausführbare Datei mit 15960 Byte. Dass sie so viel größer ist, liegt an Verwaltungsinformationen und Startcode; die Funktion `puts` selbst wird erst beim Start aus der dynamisch gebundenen C-Bibliothek geladen. In den Aufgaben 6 und 7 des Übungsblatts probieren Sie diese Schritte selbst aus und vergleichen den erzeugten Maschinencode bei verschiedenen Optimierungsstufen.
+Die Objektdatei ist 1504 Byte groß und lässt sich nicht starten: Es fehlen die Startroutine der C-Laufzeitbibliothek, die `main` aufruft, und die Verbindung zu `puts`. Erst nach dem Binden entsteht die ausführbare Datei mit 15960 Byte. Davon sind nur rund 2 KiB tatsächlicher Inhalt: Code, Daten und Verwaltungsinformationen für den Lader. Der Rest sind Füllbytes, weil der Linker die Abschnitte der Datei an den 4-KiB-Grenzen der Speicherseiten ausrichtet, damit der Lader sie direkt in den Speicher abbilden kann. Die Funktion `puts` selbst ist nicht enthalten; sie wird beim Start aus der dynamisch gebundenen C-Bibliothek geladen. In den Aufgaben 6 und 7 des Übungsblatts probieren Sie diese Schritte selbst aus und vergleichen den erzeugten Maschinencode bei verschiedenen Optimierungsstufen.
 :::
 
 ## Mehrere Quelldateien: das Projekt „Mars Lander“
@@ -765,7 +813,7 @@ graph TB
 ::: notes
 Größere Programme bestehen aus mehreren Quelldateien, die getrennt übersetzt und anschließend gebunden werden. Das Diagramm zeigt das an Ihrem Laborprojekt. Die Engine steht in `mars_lander_engine.c`, im Diagramm aus Platzgründen als `engine.c` abgekürzt; Ihre Steuerung steht in `student_control.c`, rot umrandet. Beide Dateien binden mit `#include` die Header-Datei `mars_lander.h` ein; die gestrichelten Pfeile deuten an, dass der Präprozessor deren Text in beide Dateien kopiert.
 
-Jede Quelldatei wird für sich zu einer Objektdatei übersetzt. Der Compiler sieht dabei immer nur eine Datei. Wenn die Engine Ihre Funktion `student_control_logic` aufruft, weiß er aus der Header-Datei, wie die Funktion heißt und welche Parameter sie hat; ihren Inhalt kennt er nicht. In der Objektdatei der Engine bleibt der Aufruf deshalb als offene Stelle stehen. Der Linker setzt die beiden Objektdateien zusammen, verbindet den Aufruf mit der Funktion in `student_control.o` und bindet die C-Bibliothek sowie die Mathematikbibliothek ein, aus der die Engine `sin` und `cos` verwendet. Das Ergebnis ist das Programm `lander`.
+Jede Quelldatei wird für sich zu einer Objektdatei übersetzt. Der Compiler sieht dabei immer nur eine Datei. Die Engine enthält außerdem die Funktion `main`, mit der jedes C-Programm beginnt; ein Programm hat genau eine davon. Wenn die Engine Ihre Funktion `student_control_logic` aufruft, weiß er aus der Header-Datei, wie die Funktion heißt und welche Parameter sie hat; ihren Inhalt kennt er nicht. In der Objektdatei der Engine bleibt der Aufruf deshalb als offene Stelle stehen. Der Linker setzt die beiden Objektdateien zusammen, verbindet den Aufruf mit der Funktion in `student_control.o` und bindet die C-Bibliothek sowie die Mathematikbibliothek ein, aus der die Engine `sin` und `cos` verwendet. Das Ergebnis ist das Programm `lander`.
 
 Der Befehl über dem Diagramm erledigt alle Schritte auf einmal; er nennt beide Quelldateien, und `-lm` fordert die Mathematikbibliothek an. Die getrennte Übersetzung hat einen praktischen Vorteil: Ändern Sie nur `student_control.c`, muss in größeren Projekten auch nur diese Datei neu übersetzt und dann neu gebunden werden. Ändert sich dagegen die Header-Datei, müssen alle Dateien neu übersetzt werden, die sie einbinden.
 :::
@@ -774,11 +822,13 @@ Der Befehl über dem Diagramm erledigt alle Schritte auf einmal; er nennt beide 
 
 ```c
 // mars_lander.h: Deklaration
-void student_control_logic(double x, double y, double hs, double vs,
-                           int fuel, int *out_power, int *out_angle);
+void student_control_logic(double x, double y,
+        double hs, double vs, int fuel,
+        int *out_power, int *out_angle);
 // student_control.c: Definition
-void student_control_logic(double x, double y, double hs, double vs,
-                           int fuel, int *out_power, int *out_angle) {
+void student_control_logic(double x, double y,
+        double hs, double vs, int fuel,
+        int *out_power, int *out_angle) {
     *out_power = 0;
     *out_angle = 0;
 }
@@ -798,17 +848,17 @@ Die Parameter mit dem Stern, `out_power` und `out_angle`, sind sogenannte Zeiger
 ## Bibliotheken, Binden und Laden
 
 - Bibliothek: Sammlung fertig übersetzter Funktionen, z. B. `printf` aus der C-Standardbibliothek
-- Statisches Binden: benötigter Code wird in die ausführbare Datei kopiert (`.a`, `.lib`)
+- Statisches Binden: benötigter Code wird in die ausführbare Datei kopiert (`.a`; Microsoft-Werkzeuge: `.lib`)
 - Dynamisches Binden: Code wird beim Programmstart nachgeladen (`.so`, `.dll`, `.dylib`)
 - `-lm`: Mathematikbibliothek (`sin`, `cos`); unter Linux nötig, sonst `undefined reference to 'sin'`
 - Lader: Teil des Betriebssystems; lädt die Datei in den Speicher und startet sie
 
 ::: notes
-Kaum ein Programm schreibt alles selbst. Funktionen wie `printf` für die Ausgabe oder `sin` für den Sinus stammen aus Bibliotheken: Sammlungen fertig übersetzter Funktionen. Der Linker kann eine Bibliothek auf zwei Arten einbinden. Beim statischen Binden kopiert er den benötigten Code in die ausführbare Datei. Das Programm ist dann eigenständig, aber größer, und eine Fehlerkorrektur in der Bibliothek erreicht es erst nach erneutem Binden. Statische Bibliotheken haben unter Linux die Endung `.a`, unter Windows meist `.lib`.
+Kaum ein Programm schreibt alles selbst. Funktionen wie `printf` für die Ausgabe oder `sin` für den Sinus stammen aus Bibliotheken: Sammlungen fertig übersetzter Funktionen. Der Linker kann eine Bibliothek auf zwei Arten einbinden. Beim statischen Binden kopiert er den benötigten Code in die ausführbare Datei. Das Programm ist dann eigenständig, aber größer, und eine Fehlerkorrektur in der Bibliothek erreicht es erst nach erneutem Binden. Statische Bibliotheken haben unter Linux und mit MinGW unter Windows die Endung `.a`, mit den Werkzeugen von Microsoft meist `.lib`.
 
 Beim dynamischen Binden vermerkt der Linker nur, welche Bibliothek benötigt wird. Erst beim Programmstart wird sie geladen. Mehrere Programme können sich dann eine Bibliothek im Speicher teilen, und die Bibliothek lässt sich austauschen, ohne die Programme neu zu binden. Dafür muss sie auf dem Zielrechner in einer passenden Version vorhanden sein. Dynamische Bibliotheken heißen unter Linux shared objects mit der Endung `.so`, unter Windows dynamic link libraries mit `.dll` und unter macOS `.dylib`.
 
-Die C-Standardbibliothek bindet GCC automatisch ein. Die Mathematikbibliothek muss man unter Linux ausdrücklich mit `-lm` anfordern; fehlt die Option, meldet der Linker eine nicht aufgelöste Referenz auf `sin`. Unter Windows und macOS ist die Angabe nicht nötig, schadet aber nicht. Gestartet wird ein Programm schließlich vom Lader des Betriebssystems: Er liest die ausführbare Datei, legt Code und Daten im Arbeitsspeicher ab, lädt dynamische Bibliotheken nach und übergibt die Kontrolle an den Startcode, der schließlich `main` aufruft. Ab diesem Moment arbeitet der Prozessor den Befehlszyklus aus Abschnitt 2 ab.
+Die C-Standardbibliothek bindet GCC automatisch ein. Die Mathematikbibliothek muss man unter Linux ausdrücklich mit `-lm` anfordern; fehlt die Option, meldet der Linker eine nicht aufgelöste Referenz auf `sin`. Unter Windows und macOS ist die Angabe nicht nötig, schadet aber nicht. Gestartet wird ein Programm schließlich vom Lader des Betriebssystems: Er liest die ausführbare Datei, legt Code und Daten im Arbeitsspeicher ab, lädt dynamische Bibliotheken nach und übergibt die Kontrolle an die Startroutine der C-Laufzeitbibliothek, die schließlich `main` aufruft. Ab diesem Moment arbeitet der Prozessor den Befehlszyklus aus Abschnitt 2 ab.
 :::
 
 ## Wer meldet welchen Fehler?
@@ -821,47 +871,56 @@ Die C-Standardbibliothek bindet GCC automatisch ein. Die Mathematikbibliothek mu
 | Linker | undefined reference to 'starte_triebwerk' | keine ausführbare Datei |
 | Laufzeit | Absturz oder falsches Ergebnis | Programm läuft, aber nicht richtig |
 
-Compiler-Meldungen nennen Datei, Zeile und Spalte; Linker-Meldungen nennen Namen.
+Gekürzt (GCC 13.3) · Compiler: `Datei:Zeile:Spalte` · Linker: `ld`, `collect2`
 
 ::: notes
-Jedes Werkzeug der Kette kann eine Meldung ausgeben, und die Meldungen verraten, woher sie stammen. Die Tabelle zeigt typische Beispiele, die mit GCC 13.3 erzeugt wurden. Der Präprozessor meldet etwa, dass er eine Datei, die mit `#include` eingebunden werden soll, nicht findet. Das ist ein schwerer Fehler, die Übersetzung bricht sofort ab.
+Jedes Werkzeug der Kette kann eine Meldung ausgeben, und die Meldungen verraten, woher sie stammen. Die Tabelle zeigt typische Beispiele, die mit GCC 13.3 unter Linux erzeugt und für die Folie gekürzt wurden. Der Präprozessor meldet etwa, dass er eine Datei, die mit `#include` eingebunden werden soll, nicht findet. Das ist ein schwerer Fehler, die Übersetzung bricht sofort ab.
 
 Der Compiler unterscheidet zwischen Fehlern und Warnungen. Ein Fehler wie das vergessene Semikolon verletzt die Grammatik von C; es entsteht keine Objektdatei. Eine Warnung weist auf etwas hin, das zulässig, aber verdächtig ist, etwa eine Variable, die angelegt, aber nie verwendet wird. Das Programm entsteht trotzdem. Nehmen Sie Warnungen dennoch ernst: Sie zeigen oft echte Fehler an. Compiler-Meldungen beginnen mit Dateiname, Zeile und Spalte, etwa `e.c:4:37:`; damit finden Sie die Stelle direkt.
 
-Der Linker meldet Probleme beim Zusammenfügen: Eine Funktion wird aufgerufen, aber nirgends definiert, oder sie ist mehrfach definiert. Seine Meldungen nennen den Namen der Funktion, aber meist keine Zeile, und enden bei GCC mit dem Hinweis, dass `ld`, der Linker, mit Fehler beendet wurde. Fehler zur Laufzeit meldet keines der Werkzeuge: Das Programm stürzt ab oder liefert ein falsches Ergebnis. Solche Fehler findet man nur durch Testen. Wer weiß, welches Werkzeug sich meldet, weiß, wo er suchen muss: bei Compiler-Meldungen in der genannten Zeile, bei Linker-Meldungen im Befehl, in den beteiligten Dateien und in den Bibliotheken.
+Der Linker meldet Probleme beim Zusammenfügen: Eine Funktion wird aufgerufen, aber nirgends definiert, oder sie ist mehrfach definiert. Seine Meldungen beginnen vollständig mit `/usr/bin/ld:` und nennen den Namen der Funktion sowie eine Stelle im übersetzten Code, etwa `(.text+0xe)`, aber keine Zeile Ihrer Quelldatei; sie enden bei GCC mit `collect2: error: ld returned 1 exit status`, also dem Hinweis, dass `ld`, der Linker, mit Fehler beendet wurde. Unter macOS meldet Clang Linkerfehler mit „linker command failed“. Je nach Spracheinstellung setzt GCC typografische Anführungszeichen oder gibt deutschsprachige Meldungen aus; die Bestandteile bleiben dieselben. Fehler zur Laufzeit meldet keines der Werkzeuge: Das Programm stürzt ab oder liefert ein falsches Ergebnis. Solche Fehler findet man nur durch Testen. Wer weiß, welches Werkzeug sich meldet, weiß, wo er suchen muss: bei Compiler-Meldungen in der genannten Zeile, bei Linker-Meldungen im Befehl, in den beteiligten Dateien und in den Bibliotheken.
 :::
 
 ## Übung B: Wer ist schuld?
 
 **Übungsblatt 1, Aufgabe 2** · Bearbeitung 15 min · Besprechung 5 min
 
-Ordnen Sie sechs echte Meldungen von GCC dem Werkzeug zu, nennen Sie die Ursache und eine Abhilfe:
+Welches Werkzeug meldet was? Ursache und Abhilfe?
 
-a) `fatal error: steuerung.h: No such file or directory` · b) `warning: unused variable 'hoehe'` · c) `undefined reference to 'starte_triebwerk'` · d) `multiple definition of 'main'` · e) `error: expected ';' before 'return'` · f) keine Meldung, aber falsche Landezeit
-
-g) Welche Dateien müssen neu übersetzt werden, wenn Sie nur `student_control.c` ändern – und wenn Sie `mars_lander.h` ändern?
+a) fatal error: stdoi.h: No such file or directory
+b) error: 'hoehe' undeclared
+c) warning: implicit declaration of 'pritnf', dann: undefined reference to 'pritnf'
+d) error: too few arguments to function 'starte_triebwerk'
+e) Windows: undefined reference to 'WinMain'
+f) keine Meldung, aber falsche Landezeit
+g) Header geändert: Was muss neu übersetzt werden?
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Auf dem Übungsblatt stehen die vollständigen Meldungen mit Datei- und Zeilenangaben sowie die zugehörigen Quelltexte. Teilaufgabe g) überträgt das Prinzip der getrennten Übersetzung auf das Laborprojekt.
+*Ablauf:* Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Auf dem Übungsblatt stehen die vollständigen Meldungen mit Datei- und Zeilenangaben sowie die zugehörigen Quelltextzeilen. Die Meldungen sind bewusst andere als auf der Folie „Wer meldet welchen Fehler?“; Sie übertragen die Erkennungsmerkmale also auf neue Fälle. Teilaufgabe c) enthält zwei Meldungen verschiedener Werkzeuge, e) stammt von MinGW unter Windows, g) überträgt das Prinzip der getrennten Übersetzung auf ein anderes Projekt.
 
-*Musterlösung:* a) Präprozessor: Die mit `#include "steuerung.h"` angeforderte Datei liegt nicht im Ordner der Quelldatei und nicht in den Suchpfaden; Dateiname und Ort prüfen oder den Suchpfad mit `-I` angeben. b) Compiler, Warnung: Die Variable `hoehe` wird angelegt, aber nie verwendet; das Programm entsteht trotzdem. Variable verwenden oder entfernen. c) Linker: Die Funktion `starte_triebwerk` ist deklariert und wird aufgerufen, aber nirgends definiert; die Datei mit der Definition fehlt im Befehl, oder die Definition fehlt ganz. d) Linker: Zwei übersetzte Dateien enthalten jeweils eine Funktion `main`; es darf nur eine geben. e) Compiler, Fehler: Am Ende der `printf`-Zeile fehlt das Semikolon. Der Compiler bemerkt das erst am nächsten Wort `return`; GCC zeigt aber die Stelle direkt hinter dem Aufruf an (Zeile 4, Spalte 37) und schlägt das fehlende Zeichen vor. f) Laufzeit- bzw. Logikfehler: Kein Werkzeug meldet etwas, weil das Programm formal korrekt ist; der Fehler liegt im Algorithmus oder im Modell und lässt sich nur durch Testen mit bekannten Ergebnissen finden.
+*Musterlösung:* a) Präprozessor: Tippfehler im Namen der Header-Datei, gemeint ist `stdio.h`; keine ausführbare Datei. b) Compiler, Fehler: Die Variable `hoehe` wird verwendet, aber nie deklariert. c) Erst warnt der Compiler, dass er keine Deklaration von `pritnf` kennt, übersetzt aber trotzdem; dann findet der Linker die Funktion in keiner Bibliothek. Ursache ist der Tippfehler in `printf`; ab GCC 14 ist schon die fehlende Deklaration ein Fehler. d) Compiler, Fehler: Der Aufruf passt nicht zur Deklaration, die zwei Parameter verlangt; der Compiler kann das prüfen, weil die Deklaration bekannt ist. e) Linker: Es gibt keine Funktion `main`. Die Startroutine der MinGW-Laufzeitbibliothek sucht dann ersatzweise `WinMain`, den Einstiegspunkt von Fensterprogrammen. Die Meldung nennt eine Datei und Zeile, aber aus der Laufzeitbibliothek, nicht aus dem eigenen Code. f) Kein Werkzeug: Das Programm ist formal korrekt, der Fehler liegt im Algorithmus oder Modell und lässt sich nur durch Testen mit bekannten Ergebnissen finden.
 
-g) Nach einer Änderung an `student_control.c` muss nur diese Datei neu übersetzt und das Programm neu gebunden werden. Nach einer Änderung an `mars_lander.h` müssen alle Dateien neu übersetzt werden, die sie einbinden, hier also beide Quelldateien, und danach wird neu gebunden. Der Befehl aus dem Labor übersetzt ohnehin jedes Mal beide Dateien neu; bei Projekten mit Hunderten von Dateien übernehmen Werkzeuge wie make diese Buchführung.
+g) Neu übersetzt werden alle Quelldateien, die die geänderte Header-Datei einbinden, denn der Präprozessor kopiert ihren Inhalt hinein; danach wird neu gebunden. Ändert sich nur eine Quelldatei, genügt es, diese eine Datei zu übersetzen und neu zu binden. In großen Projekten übernehmen Werkzeuge wie `make` diese Buchführung.
 
-*Typische Fehler:* Die Linker-Meldungen c) und d) dem Compiler zuordnen, weil sie beim Aufruf von `gcc` erscheinen; die Warnung b) für einen Fehler halten; bei e) nur die Zeile mit `return` untersuchen, weil die Meldung dieses Wort nennt.
+*Typische Fehler:* c) und e) ganz dem Compiler zuordnen, weil sie beim Aufruf von `gcc` erscheinen; in c) die Warnung übersehen, die zum eigentlichen Fehler führt; in e) wegen der Zeilenangabe einen Fehler im eigenen Code vermuten.
 :::
 
 ## Zurück zur Einstiegsfrage (2/2)
 
 Was sollte der Kommilitone stattdessen schicken?
 
-- Den **Quelltext** – und Sie übersetzen ihn auf dem Raspberry Pi selbst:
-  `gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`
+- Den **Quelltext** – übersetzt wird auf dem Raspberry Pi selbst:
+
+```bash
+gcc -std=c17 -Wall -Wextra mars_lander_engine.c \
+    student_control.c -o lander -lm
+```
+
 - Alternative: auf dem Laptop mit einem Cross-Compiler für ARM und Linux übersetzen.
 - Voraussetzung: Der Quelltext nutzt nur, was es auf beiden Systemen gibt – die Engine wählt mit `#ifdef _WIN32` den passenden Code.
 
 ::: notes
-Jetzt können wir auch den zweiten Teil der Einstiegsfrage beantworten. Der Kommilitone sollte den Quelltext schicken, also die C-Dateien und die Header-Datei. Auf dem Raspberry Pi übersetzt ein dort installierter GCC den Quelltext für den ARM-Prozessor und bindet ihn mit den Linux-Bibliotheken; heraus kommt eine ausführbare Datei im Format ELF, die dort läuft. Das ist genau der Vorteil einer Hochsprache: Der Quelltext ist nicht an einen Befehlssatz gebunden.
+Jetzt können wir auch den zweiten Teil der Einstiegsfrage beantworten. Der Kommilitone sollte den Quelltext schicken, also die C-Dateien und die Header-Datei. Der Befehl auf der Folie ist auf zwei Zeilen verteilt; der Rückstrich am Zeilenende setzt ihn in der Linux-Shell auf der nächsten Zeile fort. Auf dem Raspberry Pi übersetzt ein dort installierter GCC den Quelltext für den ARM-Prozessor und bindet ihn mit den Linux-Bibliotheken; heraus kommt eine ausführbare Datei im Format ELF, die dort läuft. Das ist genau der Vorteil einer Hochsprache: Der Quelltext ist nicht an einen Befehlssatz gebunden.
 
 Alternativ kann man auf dem eigenen Laptop für ein anderes Zielsystem übersetzen. Ein Compiler, der Maschinencode für einen anderen Prozessor oder ein anderes Betriebssystem erzeugt als das, auf dem er selbst läuft, heißt Cross-Compiler. So entsteht praktisch jede Software für Steuergeräte und Mikrocontroller: Übersetzt wird am PC, ausgeführt auf dem Zielgerät.
 
@@ -886,7 +945,7 @@ Aus Quelltext entsteht eine ausführbare Datei in vier Schritten: Präprozessor,
 
 ## Selbststudium bis Termin 2
 
-Übungsblatt 1, Aufgaben 3–8 (ca. 2,5 h):
+Übungsblatt 1, Aufgaben 3–7 (ca. 2 h) und Vertiefung 8 (ca. 25 min):
 
 - 3 Von-Neumann-Flaschenhals und Harvard-Architektur
 - 4 Schichten eines Rechners
@@ -898,7 +957,7 @@ Aus Quelltext entsteht eine ausführbare Datei in vier Schritten: Präprozessor,
 Vor Labor 1: Installation und Hello World (ca. 45 min)
 
 ::: notes
-Für das Selbststudium bis zum nächsten Termin sind die Aufgaben 3 bis 8 des Übungsblatts 1 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein. Die Aufgaben gehen über die Übungen im Termin hinaus. Aufgabe 3 quantifiziert den Von-Neumann-Flaschenhals an dem Programm aus Übung A und vergleicht ihn mit der Harvard-Architektur. Aufgabe 4 ordnet Beispiele den Schichten eines Rechners zu und fragt, worin sich zwei Rechner unterscheiden. In Aufgabe 5 beurteilen Sie, ob in verschiedenen Situationen ein Compiler oder ein Interpreter besser passt.
+Für das Selbststudium bis zum nächsten Termin sind die Aufgaben 3 bis 8 des Übungsblatts 1 vorgesehen; planen Sie für die Aufgaben 3 bis 7 etwa zwei Stunden ein, für die Vertiefung in Aufgabe 8 etwa 25 Minuten, dazu Zeit zum Nacharbeiten des Handouts. Die Aufgaben gehen über die Übungen im Termin hinaus. Aufgabe 3 quantifiziert den Von-Neumann-Flaschenhals an dem Programm aus Übung A und vergleicht ihn mit der Harvard-Architektur. Aufgabe 4 ordnet Beispiele den Schichten eines Rechners zu und fragt, worin sich zwei Rechner unterscheiden. In Aufgabe 5 beurteilen Sie, ob in verschiedenen Situationen ein Compiler oder ein Interpreter besser passt.
 
 Die Aufgaben 6 und 7 sind praktisch. In Aufgabe 6 sehen Sie im Compiler Explorer, einer Webseite, die Quelltext live in Assemblersprache übersetzt, welche Maschinenbefehle aus einer kleinen C-Funktion entstehen und wie sich Optimierung auswirkt. In Aufgabe 7 lassen Sie GCC auf Ihrem eigenen Rechner nach jedem Schritt der Werkzeugkette anhalten. Dafür muss die Installation aus Labor 1 abgeschlossen sein. Aufgabe 8 ist eine Vertiefung: Sie schreiben selbst ein kleines Programm für den Modellrechner.
 
@@ -910,11 +969,11 @@ Bearbeiten Sie die Aufgaben zuerst ohne Musterlösung und, wo es geht, ohne Rech
 - **Labor 1 „Hello Mars“:** Projekt übersetzen, Fehlermeldungen lesen, die Sonde vor dem Absturz bewahren
 - **Termin 2 „Daten & Operatoren“:**
   - Wie stellt ein Rechner Zahlen und Zeichen dar?
-  - Warum liefert `7 / 2` in C den Wert 3?
+  - Warum rechnet C manchmal anders als der Taschenrechner?
   - Wie gibt man Messwerte formatiert aus?
 
 ::: notes
 Im ersten Labortermin in dieser Woche setzen Sie das heute Gelernte am eigenen Rechner um. Sie übersetzen das Projekt „Mars Lander“, beobachten, wie die Sonde ohne Steuerung abstürzt, erzeugen bewusst Fehlermeldungen von Compiler und Linker und greifen mit einer ersten Zeile Code in die Steuerung ein. Bringen Sie Ihren Laptop mit installiertem GCC mit.
 
-Termin 2 behandelt Daten und Operatoren. Heute haben wir gesehen, dass im Speicher nur Bitmuster stehen. Wie aus diesen Bitmustern ganze Zahlen, Kommazahlen und Zeichen werden, ist die erste Frage des nächsten Termins. Die zweite betrifft eine Eigenheit von C, die regelmäßig für Überraschungen sorgt: Die Division zweier ganzer Zahlen liefert wieder eine ganze Zahl. Und schließlich lernen Sie, Messwerte wie die Höhe Ihrer Landesonde mit `printf` formatiert auszugeben – genau das brauchen Sie in Labor 2, wenn Sie die Telemetrie der Sonde protokollieren.
+Termin 2 behandelt Daten und Operatoren. Heute haben wir gesehen, dass im Speicher nur Bitmuster stehen. Wie aus diesen Bitmustern ganze Zahlen, Kommazahlen und Zeichen werden, ist die erste Frage des nächsten Termins. Die zweite betrifft Rechenergebnisse in C, die vom Taschenrechner abweichen und regelmäßig für Überraschungen sorgen; was dahintersteckt, finden Sie zu Beginn von Termin 2 selbst heraus. Und schließlich lernen Sie, Messwerte wie die Höhe Ihrer Landesonde mit `printf` formatiert auszugeben – genau das brauchen Sie in Labor 2, wenn Sie die Telemetrie der Sonde protokollieren.
 :::

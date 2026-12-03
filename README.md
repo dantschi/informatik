@@ -50,7 +50,7 @@ Die Präsenzzeit verteilt sich auf **36 UE Vorlesung mit Übungen** und **24 UE 
 | Termin | Thema | Schwerpunkte | UE | Vorlesung | Übung |
 |-------:|--------------------|--------------------------------------------|---:|:---------:|:-------:|
 | 1 | Einführung & Architektur | Von-Neumann-Architektur, Hardware/Software-Schnittstelle, vom Quellcode zur ausführbaren Datei (Compiler, Linker) | 3 | [Folien](vorlesungen/01_einfuehrung_architektur.html) · [Handout](vorlesungen/01_einfuehrung_architektur-handout.pdf) | [Blatt](labs/uebungen/lab_01_einfuehrung_architektur.pdf) · [Lösung](labs/uebungen/lab_01_einfuehrung_architektur-musterloesung.pdf) |
-| 2 | Daten & Operatoren | Zahlensysteme (binär, hexadezimal), Datentypen (`int`, `double`), Ein- und Ausgabe (`printf`, `scanf`) | 3 | — | — |
+| 2 | Daten & Operatoren | Zahlensysteme (binär, hexadezimal), Datentypen (`int`, `double`), Ein- und Ausgabe (`printf`, `scanf`) | 3 | [Folien](vorlesungen/02_daten_operatoren.html) · [Handout](vorlesungen/02_daten_operatoren-handout.pdf) | [Blatt](labs/uebungen/lab_02_daten_operatoren.pdf) · [Lösung](labs/uebungen/lab_02_daten_operatoren-musterloesung.pdf) |
 | 3 | Logik & Kontrollstrukturen | Boolesche Logik und Algebra, Verzweigungen (`if`, `switch`), Hysterese und Schwellwerte | 3 | — | — |
 | 4 | Schleifen (Loops) | `while`, `do`-`while`, `for`, Inkrement und Dekrement, Endlosschleifen und Zählschleifen | 3 | — | — |
 | 5 | Funktionen & Modularisierung | Parameter und Rückgabewerte, Stack-Frame und Gültigkeitsbereich (lokal/global), Header-Dateien | 3 | — | — |
@@ -70,7 +70,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | Labor | Woche | Aufgabe im Projekt „Mars Lander“ | Thema | UE | Anleitung | Startcode |
 |------:|:-----:|------------------------------------------|--------------------|---:|:---------:|:---------:|
 | 1 | 1 | „Hello Mars“ & Toolchain: einrichten, übersetzen, erste Ausgabe | Einführung & Setup | 2 | [Anleitung](labs/lab_01_hello_mars.pdf) · [Lösung](labs/lab_01_hello_mars-musterloesung.pdf) | [ZIP](labs/lab_01_hello_mars-startcode.zip) |
-| 2 | 2 | Der freie Fall: Telemetrie mit `printf` protokollieren | Variablen & Datentypen | 2 | — | — |
+| 2 | 2 | Der freie Fall: Telemetrie mit `printf` protokollieren | Variablen & Datentypen | 2 | [Anleitung](labs/lab_02_freier_fall.pdf) · [Lösung](labs/lab_02_freier_fall-musterloesung.pdf) | [ZIP](labs/lab_02_freier_fall-startcode.zip) |
 | 3 | 3 | Der Fallschirm: Zweipunktregelung mit `if`/`else`, Flattern durch Hysterese vermeiden | Verzweigungen | 2 | — | — |
 | 4 | 4 | Treibstoff-Vorhersage: Restflugzeit mit Schleifen abschätzen | Schleifen | 2 | — | — |
 | 5 | 5 | Refactoring: Code in Funktionen gliedern | Funktionen | 2 | — | — |
