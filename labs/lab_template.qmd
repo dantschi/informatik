@@ -20,10 +20,6 @@ subtitle: "Informatik I (T4EIT1002)"
 
 [Aufgabenstellung]
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -33,10 +29,6 @@ subtitle: "Informatik I (T4EIT1002)"
 ## Aufgabe 2: [Aufgabentitel]
 
 [Aufgabenstellung]
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**

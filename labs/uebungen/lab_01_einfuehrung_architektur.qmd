@@ -41,20 +41,12 @@ a) Verfolgen Sie die Ausführung Zyklus für Zyklus bis zum HALT-Befehl. Tragen 
 b) Wie viele Speicherzugriffe (Lesen und Schreiben) finden insgesamt statt, bis der Prozessor anhält?
 c) Kann der Prozessor erkennen, dass der Inhalt 07 in Adresse 0D ein Datum und kein Befehl ist? Begründen Sie. Was würde geschehen, wenn an Adresse 04 statt F0 der Wert 2E stünde?
 
-### Ihre Lösung {.unnumbered}
+Für a) beginnt die Tabelle so:
 
 | Schritt | PC | IR | ACC | Speicher[0F] |
 |---|:---:|:---:|:---:|:---:|
 | Start | 00 | – | 00 | 00 |
-| Holen | | | | |
-| Ausführen | | | | |
-| Holen | | | | |
-| Ausführen | | | | |
-| Holen | | | | |
-| Ausführen | | | | |
-| Holen | | | | |
-| Ausführen | | | | |
-| Holen | | | | |
+| Holen | … | … | … | … |
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
@@ -127,10 +119,6 @@ f) Ein Programm wird ohne jede Meldung erzeugt. Beim Testen stellt sich heraus, 
 
 g) Ein Projekt besteht aus `main.c`, `regler.c` und `anzeige.c`; die Header-Datei `regler.h` wird von `main.c` und `regler.c` eingebunden. Welche Quelldateien müssen neu übersetzt werden, wenn Sie (1) nur `anzeige.c` ändern, (2) nur `regler.h` ändern? Welcher Schritt folgt jeweils?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
 
@@ -157,10 +145,6 @@ Betrachten Sie das Programm aus Aufgabe 1 in einem vereinfachten Zeitmodell: Jed
 a) Wie viele Buszyklen benötigt das Programm auf dem Von-Neumann-Modellrechner mit einem gemeinsamen Bus?
 b) Bei einer Harvard-Architektur liegen Befehle und Daten in getrennten Speichern mit eigenen Bussen. Nehmen Sie an, dass der Datenzugriff eines Befehls gleichzeitig mit dem Holen des nächsten Befehls stattfinden kann. Wie viele Buszyklen werden dann benötigt? Stellen Sie den Ablauf in einer Tabelle mit den Spalten „Zyklus“, „Befehlsbus“ und „Datenbus“ dar.
 c) Erklären Sie mit Ihrem Ergebnis den Begriff Von-Neumann-Flaschenhals. Recherchieren Sie (Hilfsmittel erlaubt), in welchen Geräten die Harvard-Architektur verbreitet ist, und nennen Sie einen Nachteil getrennter Speicher.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
@@ -191,10 +175,6 @@ a) Ordnen Sie die folgenden Beispiele den Schichten Hochsprache, Assemblersprach
 b) Ein Programm soll auf einem Laptop (x86-64, Windows) und einem Raspberry Pi (ARM, Linux) laufen. In welchen Schichten unterscheiden sich die beiden Rechner, in welcher kann das Programm gleich bleiben?
 c) Ein Hersteller bringt einen neuen x86-64-Prozessor mit schnellerer Mikroarchitektur heraus. Müssen vorhandene Programme neu übersetzt werden, damit sie darauf laufen? Und umgekehrt: Ein neues Programm nutzt eine Befehlssatzerweiterung, die es erst seit dieser Prozessorgeneration gibt. Läuft es auf einem älteren x86-64-Prozessor? Begründen Sie mit dem Begriff Befehlssatz.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
 
@@ -215,10 +195,6 @@ a) Die Steuerung eines Akku-Ladegeräts auf einem Mikrocontroller mit 32 KiB Pro
 b) Ein Skript, das einmalig 200 Messdateien eines Prüfstands einliest, umbenennt und zu einer Tabelle zusammenführt; das Format der Dateien ist noch nicht genau bekannt.
 c) Ein Programm soll an Nutzerinnen und Nutzer mit Windows, macOS und Linux weitergegeben werden. Was müssen Sie jeweils weitergeben?
 d) In einer selten durchlaufenen Programmzeile ist der Name einer Funktion falsch geschrieben. Wann wird der Fehler in C bemerkt, wann in Python?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
@@ -256,10 +232,6 @@ d) Wählen Sie statt x86-64 einen Compiler für ARM64 (AArch64). Was ändert sic
 
 Ohne Internetzugang erzeugen Sie die Assemblerausgabe auf einem x86-64-Rechner auch lokal mit `gcc -S -masm=intel -O0 datei.c` bzw. `-O2`. Ohne `-masm=intel` erscheint eine andere Schreibweise (AT&T-Syntax). Lokal stehen zusätzlich Verwaltungszeilen, die mit einem Punkt beginnen, und unter Ubuntu am Anfang jeder Funktion der Befehl `endbr64`; beides können Sie überspringen. Die Ausgabe kann je nach Compilerversion leicht abweichen.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 6**
 
@@ -292,10 +264,6 @@ b) Öffnen Sie `hello.s` und suchen Sie die Zeile mit dem Befehl `call`, der die
 c) Versuchen Sie, `hello.o` direkt zu starten. Was passiert, und warum?
 d) Vergleichen Sie die Dateigrößen von `hello.o` und `hello`. Was enthält die ausführbare Datei zusätzlich?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 7**
 
@@ -323,10 +291,6 @@ d) Unter Linux: Von den 15960 Byte entfallen nur rund 2 KiB auf Code, Daten und 
 a) Schreiben Sie für den Modellrechner ein Programm ab Adresse 00, das die Inhalte der Adressen 0C und 0D vertauscht. Adresse 0E dürfen Sie als Zwischenspeicher verwenden. Geben Sie das Programm als Hex-Werte und mit Kürzeln an.
 b) Wie viele Speicherzugriffe benötigt Ihr Programm einschließlich des Holens der Befehle?
 c) Warum kommt das Programm nicht ohne Zwischenspeicher aus?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 8**
