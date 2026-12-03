@@ -73,10 +73,6 @@ Unter Windows (PowerShell im VS-Code-Terminal) starten Sie mit `.\hello.exe`. Er
 a) Welche Datei ist nach dem Übersetzen neu im Ordner, und was enthält sie?
 b) Was bewirken die Teile `#include <stdio.h>`, `int main(void)`, `printf(...)` und `return 0;`? Eine Vermutung genügt; Termin 2 klärt die Details.
 
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Vorbereitung**
 
@@ -95,7 +91,7 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 - *Navigator*: liest mit, sucht Fehler, behält das Ziel im Blick und schlägt Lösungen vor.
 - Nach jeder Teilaufgabe, spätestens alle 10 Minuten, wechseln die Rollen; der Laptop wandert weiter. Der Driver tippt nichts, was der Navigator nicht versteht.
 
-Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung: Jede Person muss den Code selbst erklären und ändern können.
+Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung: Jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
 ## Teil A: Projekt vorbereiten
 
@@ -125,10 +121,6 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 
 a) Mit welcher Geschwindigkeit schlägt die Sonde auf, und nach welcher Zeit? (Ablesen oder `./lander --ohne-animation` verwenden.)
 b) Welches Werkzeug meldet jeweils den Fehler aus Schritt 5, und woran erkennen Sie das an der Meldung?
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil B**
@@ -173,10 +165,6 @@ Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Da
 a) Was beobachten Sie, und wie lautet die Meldung am Ende? (Auch eine Meldung „MISSION FAILED“ kann hier ein Erfolg sein – begründen Sie.)
 b) Warum steigt die Sonde bei Schubstufe 5?
 
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil C**
 
@@ -216,10 +204,6 @@ Setzen Sie dies in C mit `if (...) { ... } else { ... }` um und entfernen Sie di
 **Level 3 – Hacker Mode.** Nur zum Lernen; im Projekt bleibt die Engine unverändert. Ändern Sie in `mars_lander_engine.c` die Zeile `#define GRAVITY 3.711` auf $1{,}62$ (Mond) oder $9{,}81$ (Erde), übersetzen Sie neu und vergleichen Sie das Flugverhalten. Stellen Sie anschließend $3{,}711$ wieder her.
 
 **Level 4 – Telemetrie.** Ändern Sie in der Funktion `print_status` der Engine die Statuszeile: Fügen Sie Ihren Namen hinzu und zeigen Sie die Geschwindigkeit mit drei Nachkommastellen an. Stellen Sie danach den Originalzustand wieder her.
-
-### Ihre Antwort {.unnumbered}
-
-*(Notieren Sie Ihre Antwort hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil D**

@@ -35,10 +35,6 @@ d) Wählen Sie für jede Größe einen Typ aus `signed char`, `unsigned char`, `
 | Temperatur in ganzen Grad Celsius | −120 bis +30 |
 | Akkuspannung in V, Auflösung 0,01 V | 0 bis 12,6 |
 
-### Ihre Lösung {.unnumbered}
-
-\vspace{5cm}
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -90,10 +86,6 @@ Geben Sie für jeden Ausdruck den Typ und den Wert an. Bei Ausdrücken mit mehre
 
 i\) Welchen Wert hat `k` nach der Anweisung `int k = x * b + 0.9;`? Begründen Sie.
 
-### Ihre Lösung {.unnumbered}
-
-\vspace{2.5cm}
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
 
@@ -130,6 +122,10 @@ b) Ändern Sie die Umwandlungsangabe für `vs` so, dass auch positive Geschwindi
 
 c) Das folgende Programm enthält vier Fehler bei Ein- und Ausgabe. Geben Sie zu jedem Fehler die Zeile, die Folge und die Korrektur an. Welche der Fehler meldet GCC mit `-Wall`, welche nicht?
 
+```{=latex}
+\begin{minipage}{\linewidth}
+```
+
 ```{.c .numberLines}
 #include <stdio.h>
 
@@ -147,9 +143,9 @@ int main(void) {
 }
 ```
 
-### Ihre Lösung {.unnumbered}
-
-\vspace{4cm}
+```{=latex}
+\end{minipage}
+```
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
@@ -205,10 +201,6 @@ int main(void) {
 
 b) Ändern Sie die Zeile für `mittel1` nur durch einen Cast so, dass `mittel1` denselben Wert wie `mittel2` erhält. Geben Sie zwei verschiedene Stellen für den Cast an.
 
-### Ihre Lösung {.unnumbered}
-
-\vspace{4cm}
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
 
@@ -258,10 +250,6 @@ int minuten = (int)(laufzeit_h * 60.0);
 ```
 
 Welche Werte haben `laufzeit_h` und `minuten`? Wie muss die zweite Zeile lauten, damit beide Werte stimmen?
-
-### Ihre Lösung {.unnumbered}
-
-\vspace{7cm}
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**

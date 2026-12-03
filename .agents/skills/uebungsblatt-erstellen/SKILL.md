@@ -48,6 +48,8 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 3. **Aufgaben formulieren.** Voraussetzungen, benötigte Hilfsmittel, Eingaben und erwartete Arbeitsergebnisse angeben.
    Relevante Randbedingungen, Darstellungen und Bewertungskriterien verständlich beschreiben.
    Aufgaben müssen mit den bereitgestellten Informationen lösbar sein.
+   Übungs- und Laborblätter enthalten keinen Platz für die Lösungen der Studierenden: keine Abschnitte „Ihre Lösung“ bzw. „Ihre Antwort“ und keinen Leerraum (`\vspace`), denn die Studierenden lösen auf eigenen Blättern bzw. in eigenen Notizen.
+   Nötige Vorgaben wie Tabellenköpfe oder Startwerte gehören in die Aufgabenstellung.
    Für Transfer bekanntes Wissen auf eine neue Situation, einen Ablauf, eine Fehlerdiagnose, eine Begründung oder veränderte Annahmen anwenden lassen;
    bloße Folienparaphrasen und Zahlenwechsel als Wiederholung einordnen.
    Zur Prüfungsvorbereitung tatsächliche Prüfungsform und Anforderungen abgleichen, Hilfen schrittweise reduzieren und je nach Lernziel offene Rechen-, Begründungs- oder Codeaufgaben ergänzend zu Multiple Choice vorsehen.
@@ -82,7 +84,7 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
    Fehlende Einrichtung anhand der technischen Anleitung herstellen; Renderfehler beheben.
 8. **Lösungstrennung kontrollieren.** Beide frisch erzeugten PDFs öffnen und ihren Text/Inhalt vergleichen.
    Prüfen, dass Lösungen und Lösungskennzeichnungen nur in der Musterlösung erscheinen.
-   Zusätzlich Aufgaben, Abbildungen, Formeln, Arbeitsraum und Seitenumbrüche auf Vollständigkeit und Lesbarkeit prüfen.
+   Zusätzlich Aufgaben, Abbildungen, Formeln und Seitenumbrüche auf Vollständigkeit und Lesbarkeit prüfen.
    Eine bloße Existenzprüfung oder Suche nach dem Wort „Musterlösung“ reicht nicht aus.
 9. **Einbindung und Abschluss.** Bei Bedarf Kursübersicht auf die beiden vorgesehenen Ausgabepfade ergänzen.
    `python3 scripts/build-materials.py all` als vollständigen Projektcheck ausführen.
