@@ -112,7 +112,7 @@ Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweis
 
 ### Literatur
 
-- Herold, Helmut; Lurz, Bruno; Wohlrab, Jürgen; Hopf, Matthias: *Grundlagen der Informatik.* 4. Auflage. Pearson, 2023 (Angabe laut Folien des Vorjahres). Zentrale Literatur laut Modulhandbuch; die Gliederung verweist je Termin auf Kapitel dieses Buchs. Die Kapitelnummern der Gliederung sind noch nicht gegen das Inhaltsverzeichnis der 4. Auflage geprüft; ein Auszug aus einem Inhaltsverzeichnis unbekannter Auflage nennt als Kapitel 2 „Die Historie und die Teilgebiete der Informatik“, die Gliederung dagegen „Kap. 2: Rechnerarchitektur (Von-Neumann)“. Die Kapitelangaben werden deshalb unten unverändert, aber als ungeprüft geführt. Folien, Übungen und Notizen übernehmen keine Texte oder Abbildungen aus dem Buch.
+- Herold, Helmut; Lurz, Bruno; Wohlrab, Jürgen; Hopf, Matthias: *Grundlagen der Informatik.* 4. Auflage. Pearson, 2023 (Angabe laut Folien des Vorjahres). Zentrale Literatur laut Modulhandbuch; die Gliederung verweist je Termin auf Kapitel dieses Buchs. Diese Kapitelangaben werden unten unverändert und nur zur Orientierung geführt; eine Kapitelzuordnung zum Lehrbuch ist laut Entscheidung vom 03.12.2026 nicht erforderlich und wird nicht geprüft. Folien, Übungen und Notizen übernehmen keine Texte oder Abbildungen aus dem Buch.
 - Kernighan, Brian W.; Ritchie, Dennis M.: *Programmieren in C.* München: Hanser (laut Modulhandbuch; Ausgabe offen). Die verbreitete 2. Ausgabe beschreibt ANSI C (C89/C90); neuere Sprachmittel wie `<stdint.h>` oder `snprintf` (beide seit C99) sind dort nicht enthalten.
 - Stroustrup, Bjarne: *Einführung in die Programmierung mit C++.* München: Pearson Studium (laut Modulhandbuch; Ausgabe offen) für den Ausblick in Termin 11.
 - Weitere Literatur laut Modulhandbuch: Broy, *Informatik – eine grundlegende Einführung* (Springer); Kueveler/Schwoch, *Informatik für Ingenieure und Naturwissenschaftler 1* (Vieweg+Teubner); Levi/Rembold, *Einführung in die Informatik für Naturwissenschaftler und Ingenieure* (Hanser); Wirth, *Algorithmen und Datenstrukturen* (Teubner).
@@ -137,7 +137,7 @@ Diese Festlegungen setzen die [Fachregeln Informatik](FACHREGELN.md#informatik) 
 
 ## Vorlesungstermine im Detail
 
-Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Lernziele, Einstiegsfragen, Blockaufteilung, Übungen und Prüfungsbezug sind ergänzende Planung. Die Kapitelangaben zu Herold u. a. sind ungeprüft (siehe [Literatur](#literatur)).
+Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Lernziele, Einstiegsfragen, Blockaufteilung, Übungen und Prüfungsbezug sind ergänzende Planung. Die Kapitelangaben zu Herold u. a. dienen nur der Orientierung (siehe [Literatur](#literatur)).
 
 ### Termin 1 – Einführung & Architektur
 
@@ -171,7 +171,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 - **Inhalte:** Zahlensysteme (binär, hexadezimal); Datentypen (`int`, `double`); Ein- und Ausgabe (`printf`, `scanf`)
 - **Projektbezug:** Physik-Simulation: Warum brauchen wir `double` für Positionen? Wie geben wir Messwerte formatiert aus?
 - **Lernziele:** Die Studierenden können
-  - ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umrechnen und hexadezimale Literale in C schreiben;
+  - ganze Zahlen zwischen dezimal, dual und hexadezimal umrechnen und hexadezimale Literale in C schreiben;
+  - erklären, wie `double` eine Zahl speichert und warum Werte wie 0,1 nicht exakt darstellbar sind;
   - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen;
   - Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen;
   - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen, einschließlich passender Umwandlungsangaben und Prüfung des Rückgabewerts von `scanf`.
@@ -181,15 +182,15 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Auflösung: `3.000000`. Beide Operanden sind vom Typ `int`; die Division wird ganzzahlig ausgeführt (Ergebnis 3, der Nachkommaanteil wird abgeschnitten), erst danach wird das Ergebnis bei der Zuweisung in `double` umgewandelt. Abhilfe: mindestens einen Operanden als `double` führen.
   - Typische Fehlvorstellung: Der Zieltyp `double` links vom Gleichheitszeichen bestimme die Art der Division.
 - **Theorie mit eingestreuten Übungen:** drei Übungsblöcke statt der ursprünglich geplanten zwei, damit Ausdrücke erst nach der Einführung der Operatoren geübt werden
-  1. Zahlen im Rechner: Bitmuster, Stellenwertsysteme, Dual- und Hexadezimalsystem, Vierergruppen, Literale in C, Zweierkomplement (15 min)
-  2. Variablen und Datentypen: Ganzzahltypen, `sizeof` und `<limits.h>`, Überlauf, `double` und Rundungsfehler, `char`, Typwahl (15 min) → Übung A, Aufgabe 1: Umrechnungen, Zweierkomplement, Typwahl (15 min einschließlich Besprechung)
+  1. Zahlen im Rechner, als Wiederholung aus der Digitaltechnik mit Bezug zu C: Bitmuster, Stellenwertsysteme, Dual- und Hexadezimalsystem, Divisionsrestverfahren, Vierergruppen, Literale in C, Zweierkomplement (10 min)
+  2. Variablen und Datentypen: Ganzzahltypen, `sizeof` und `<limits.h>`, Überlauf, `double` mit Nachkommastellen im Dualsystem, Normalisierung und Feldern nach IEEE 754, Rundungsfehler, `char`, Typwahl (20 min) → Übung A, Aufgabe 1: Gleitkommadarstellung von 6,25, Umrechnungen, Zweierkomplement, Typwahl (15 min einschließlich Besprechung)
   3. Rechnen mit Ausdrücken: Zuweisung, arithmetische Operatoren, Ganzzahldivision und Rest, Vorrang, gemischte Ausdrücke, Umwandlung bei Zuweisung, Cast, Auflösung der Einstiegsfrage (15 min) → Übung B, Aufgabe 2: Typ und Wert von acht Ausdrücken (15 min)
   4. Ein- und Ausgabe: `printf` mit Feldbreite und Genauigkeit, unpassende Umwandlungsangaben, `scanf` mit Rückgabewert, Beispiel Brenndauer (15 min) → Übung C, Aufgabe 3: Formatstring für eine Telemetriezeile, Vorzeichen-Flag, vier Fehler in Ein- und Ausgabe finden, davon drei mit Compilerwarnung und einer ohne (15 min)
-- **Zeitreserve:** Der Plan enthält keinen Puffer. Bei Zeitmangel werden die Folien „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz gezeigt und auf das Handout verwiesen; Block 1 wird zur Wiederholung, wenn die Digitaltechnik Zahlensysteme bereits behandelt hat.
+- **Zeitreserve:** Der Plan enthält keinen Puffer. Bei Zeitmangel werden die Folien „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz gezeigt und auf das Handout verwiesen.
 - **Selbststudium:** Übungsblatt 2, Aufgaben 4 (Programm verfolgen) und 5 (Akkulaufzeit mit `scanf` und `printf` auf Papier), zusammen etwa 50 min auf Papier und 15 min zum Prüfen am Rechner; Startcode für Labor 2 laden und Teil A lesen (etwa 10 min)
 - **Übungen:** bewusst wenige, klausurähnliche Aufgaben ohne Rechner (Wunsch der Modulverantwortung); Annahmen auf dem Blatt: 8/16/32 Bit für `char`/`short`/`int`, Zweierkomplement, IEEE 754
-- **Fachliche Festlegungen:** Breite von `int` implementierungsabhängig, Wertebereiche über `<limits.h>`. Überlauf vorzeichenbehafteter Ganzzahlen ist undefiniert, vorzeichenlose Arithmetik rechnet modulo $2^n$. In `scanf` erfordert `double` die Angabe `%lf`, in `printf` genügt `%f`. Binärliterale wie `0b1010` gibt es erst ab C23 bzw. als GCC-Erweiterung; im Kurs werden hexadezimale Literale verwendet.
-- **Abstimmung:** Zahlensysteme werden in Digitaltechnik (T4EIT1010, Termine 1–2) ausführlich behandelt. Liegt Digitaltechnik vorher oder parallel, beschränkt sich Block 1 auf eine Wiederholung mit Bezug zu C.
+- **Fachliche Festlegungen:** Breite von `int` implementierungsabhängig, Wertebereiche über `<limits.h>`. Überlauf vorzeichenbehafteter Ganzzahlen ist undefiniert, vorzeichenlose Arithmetik rechnet modulo $2^n$. In `scanf` erfordert `double` die Angabe `%lf`, in `printf` genügt `%f`. Binärliterale wie `0b1010` gibt es erst ab C23 bzw. als GCC-Erweiterung; im Kurs werden hexadezimale Literale verwendet. `double` nach IEEE 754 (binary64): 1 Bit Vorzeichen, 11 Bit Exponentenfeld mit Verschiebung 1023, 52 Bit Mantissenfeld ohne die führende 1; der C-Standard beschreibt dieses Format in Anhang F (F.2), die Kursplattformen setzen es um.
+- **Abstimmung:** Digitaltechnik (T4EIT1010) behandelt Dual-, Oktal- und Hexadezimalsystem mit Divisionsrestverfahren (Termin 1, mit kurzem Ausblick auf Nachkommastellen), Zweierkomplement mit Addition, Subtraktion und Überlaufbits sowie BCD und ASCII (Termin 2) und den Gray-Code (Termin 3), aber keine Gleitkommazahlen (Angabe des Lehrenden vom 03.12.2026, abgeglichen mit dem Kursplan Digitaltechnik). Block 1 ist deshalb eine Wiederholung mit Bezug zu C und verwendet die Bezeichnungen der Digitaltechnik (etwa Divisionsrestverfahren). Gleitkommazahlen werden nur hier eingeführt und erhalten die frei werdende Zeit. Falls Digitaltechnik Termin 2 in derselben Woche erst nach diesem Termin liegt, genügt die Einführung des Zweierkomplements auf den Folien; Rechnen im Zweierkomplement wird hier nicht verlangt.
 - **Literatur (Gliederung):** Kap. 3 Datendarstellung (Zahlensysteme, ASCII), Kap. 6 Variablen & Datentypen, Kap. 6 Ein- und Ausgabe
 - **Prüfungsbezug:** Typ und Wert von Ausdrücken bestimmen; Umwandlungsangaben korrigieren.
 
@@ -350,7 +351,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   2. Präprozessor: `#define` für Konstanten und Bitmasken, Makros mit Parametern und Klammerung (10 min) → Kurzübung: Ergebnis eines unzureichend geklammerten Makros bestimmen (in Übung A enthalten)
   3. Testen und Debugging: Testfall mit erwartetem Ergebnis, Normal- und Randfälle (Randwertanalyse), Fehlerarten (Übersetzungs-, Laufzeit-, Logikfehler), Eingrenzen mit Ausgaben und Debugger (30 min) → Übung B: Testfälle für eine Funktion zur Restflugzeit bei gegebenem Treibstoff ableiten (leerer Tank, Verbrauch 0, Grenzwerte) und einen eingebauten Fehler finden (25 min)
 - **Fachliche Festlegungen:** Bitmanipulation mit vorzeichenlosen Typen fester Breite; Bitnummerierung ab 0 beim niederwertigsten Bit. Operanden vom Typ `uint8_t` werden vor dem Schieben zu `int` heraufgestuft; ein Schieben um mindestens die Breite des heraufgestuften Typs oder um einen negativen Betrag ist undefiniert.
-- **Literatur (Gliederung):** keine Angabe (Spalte im Blatt „Vorlesung“ verschoben); passendes Kapitel zu ergänzen
+- **Literatur (Gliederung):** keine Angabe (Spalte im Blatt „Vorlesung“ verschoben)
 - **Prüfungsbezug:** Bitmasken auswerten und schreiben; Testfälle mit erwarteten Ergebnissen angeben; Fehlerart bestimmen.
 
 ### Termin 11 – Ausblick OOP (C++)
@@ -506,12 +507,12 @@ Die bevorzugten Bezeichnungen, ihre Synonyme und die Zuordnung zu C-Sprachmittel
 
 ## Offene Punkte und nötige Entscheidungen
 
-Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Offen bleiben:
+Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Offen bleiben:
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
 2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 9 (Teil 2) und Labor 10 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
-4. **Literatur:** Kapitelzuordnung der Gliederung gegen das Inhaltsverzeichnis der 4. Auflage von Herold u. a. prüfen und das Kapitel für Termin 10 ergänzen; Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
+4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
 5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.

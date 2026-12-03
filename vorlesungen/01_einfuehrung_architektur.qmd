@@ -157,12 +157,12 @@ In den Terminen 5 bis 8 kommen Funktionen, Arrays, Zeiger und Strukturen. Jetzt 
 ## Unsere KI-Regeln
 
 1. Sie lernen C – nicht die KI.
-2. Bis zum Basis-Check: KI nur als Tutor – Erklärungen ja, Lösungen nein.
-3. Danach: erst selbst lösen, dann KI für Review oder Vergleich.
+2. Bis zum Basis-Check: KI erklärt, löst aber nicht.
+3. Danach: selbst lösen, dann KI zum Vergleich.
 4. Im Entwurf: KI erlaubt – mit Protokoll.
 5. Jede abgegebene Zeile erklären und ändern können.
 6. Klausur und Basis-Check ohne KI.
-7. Keine Personendaten, kein Firmencode in öffentlichen KI-Diensten.
+7. Personendaten und Firmencode nie in öffentliche KI.
 8. Im Zweifel vorher fragen.
 
 ::: notes
@@ -209,6 +209,7 @@ Die Pfeile zeigen, wann Sie selbst arbeiten. Nach dem Abschnitt „Aufbau eines 
 
 ## Termin 1: Lernziele
 
+::: {style="font-size: 0.93em;"}
 Am Ende dieses Termins können Sie
 
 - den Aufbau eines Von-Neumann-Rechners erklären und angeben, wo Programm und Daten liegen,
@@ -216,6 +217,7 @@ Am Ende dieses Termins können Sie
 - Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen zuordnen,
 - begründen, warum ein übersetztes Programm an Prozessor und Betriebssystem gebunden ist,
 - Compiler und Interpreter vergleichen und für einen Zweck begründet wählen.
+:::
 
 ::: notes
 Die fünf Lernziele sind als Tätigkeiten formuliert, die Sie am Ende des Termins selbst ausführen können sollen. Das erste Lernziel betrifft den Aufbau eines Rechners: Sie sollen die Bausteine eines Von-Neumann-Rechners benennen und ihr Zusammenspiel erklären können, insbesondere dass Programm und Daten im selben Speicher liegen. Das zweite Lernziel prüft dieses Verständnis an einem Ablauf: Sie verfolgen ein kleines Maschinenprogramm Schritt für Schritt und geben die Inhalte der Register an. Genau das üben Sie in Übung A.
@@ -237,14 +239,14 @@ In diesem kurzen Abschnitt klären wir deshalb zwei Begriffe, die uns das ganze 
 
 ## Informatik und ihre Teilgebiete
 
-Informatik: systematische Darstellung, Speicherung, Verarbeitung und Übertragung von Information – vor allem automatisch mit Rechnern
+Informatik: Wissenschaft von der systematischen Verarbeitung von Information, vor allem mit Rechnern
 
 | Teilgebiet | Typische Fragen | Bezug in diesem Kurs |
 |---|---|---|
-| Theoretische Informatik | Was ist berechenbar, mit welchem Aufwand? | Aufwand von Algorithmen (Termin 9) |
-| Praktische Informatik | Wie entwirft man Programme, Algorithmen, Datenstrukturen? | Schwerpunkt des Kurses |
+| Theoretische Informatik | Was ist berechenbar, zu welchem Aufwand? | Aufwand von Algorithmen (T9) |
+| Praktische Informatik | Wie entwirft man Programme und Algorithmen? | Schwerpunkt des Kurses |
 | Technische Informatik | Wie sind Rechner aufgebaut? | heute; Digitaltechnik, Mikrocomputertechnik |
-| Angewandte Informatik | Wie löst man Aufgaben anderer Fächer mit Rechnern? | Steuerung im Projekt „Mars Lander“ |
+| Angewandte Informatik | Wie nutzt man Rechner in anderen Fächern? | Projekt „Mars Lander“ |
 
 ::: notes
 Der Begriff Informatik wurde im deutschsprachigen Raum in den späten 1950er- und 1960er-Jahren geprägt; im Englischen spricht man meist von computer science. Eine tragfähige Arbeitsdefinition lautet: Informatik ist die Wissenschaft von der systematischen Darstellung, Speicherung, Verarbeitung und Übertragung von Information, insbesondere ihrer automatischen Verarbeitung mit Rechnern. Die Definition betont, dass es um Information und ihre Verarbeitung geht. Rechner sind das wichtigste, aber nicht das einzige Mittel dazu.
@@ -309,8 +311,8 @@ graph LR
   style V fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
 ```
 
-- EVA-Prinzip: Daten einlesen, verarbeiten, Ergebnisse ausgeben
-- Im Projekt: Höhe, Geschwindigkeit, Treibstoff → Steuerung → Schub, Winkel
+- EVA-Prinzip: einlesen, verarbeiten, ausgeben
+- Im Projekt: Messwerte → Steuerung → Schub, Winkel
 - In jedem Zeitschritt erneut
 
 ::: notes
@@ -342,7 +344,7 @@ Prozessor = Steuerwerk + Rechenwerk + Register · Bus = Adress-, Daten- und Steu
 
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
-graph TB
+graph LR
   CPU["Prozessor (CPU)"] <--> BUS["Bus"]
   BUS <--> MEM["Arbeitsspeicher"]
   BUS <--> IO["Ein-/Ausgabe"]
@@ -652,11 +654,11 @@ Die ersten beiden Schritte sind die eigentliche Denkarbeit und lassen sich nicht
 | Ebene | Beispiel | Eigenschaft |
 |---|---|---|
 | Maschinensprache | `01 d0` | Bitmuster, direkt ausführbar, prozessorabhängig |
-| Assemblersprache | `add eax, edx` | lesbare Kürzel, eins zu eins zu Maschinenbefehlen |
-| Hochsprache | `summe = a + b;` | problemnah, prozessorunabhängig, muss übersetzt werden |
+| Assemblersprache | `add eax, edx` | lesbare Kürzel, je Zeile ein Maschinenbefehl |
+| Hochsprache | `summe = a + b;` | problemnah, prozessorunabhängig, wird übersetzt |
 
 - Erste verbreitete Hochsprache: FORTRAN (1957)
-- C: 1972 von Dennis Ritchie für das Betriebssystem Unix entwickelt; genormt als ISO/IEC 9899, aktuell gelehrt in der Fassung C17
+- C: 1972 von Dennis Ritchie für Unix entwickelt; Norm ISO/IEC 9899, im Kurs C17
 
 ::: notes
 Programmiersprachen lassen sich nach ihrem Abstand zur Maschine ordnen. Die Maschinensprache besteht aus den Bitmustern, die der Prozessor direkt ausführt. Das Beispiel `01 d0` ist die hexadezimale Darstellung des Maschinenbefehls, der auf einem x86-64-Prozessor den Inhalt des Registers edx zum Register eax addiert. Maschinensprache ist für Menschen kaum lesbar und von Prozessorfamilie zu Prozessorfamilie verschieden.
@@ -778,9 +780,9 @@ Die vier Befehle darunter lassen GCC nach jedem Schritt anhalten, wie es die Tab
 - `hello.i`: 548 Zeilen – fast alles stammt aus `stdio.h`
 - `hello.s`: 45 Zeilen x86-64-Assembler; GCC ruft `puts` statt `printf` auf
 - `hello.o`: 1504 Byte, nicht startbar – Startroutine und `puts` fehlen noch
-- `hello`: 15960 Byte, davon nur etwa 2 KiB Inhalt, der Rest Auffüllung auf 4-KiB-Seiten
+- `hello`: 15960 Byte, nur etwa 2 KiB Inhalt, Rest Auffüllung auf 4-KiB-Seiten
 
-Gemessen mit GCC 13.3 unter Ubuntu 24.04 (x86-64); MinGW unter Windows oder Clang liefern andere Werte und rufen `printf` auf.
+Gemessen mit GCC 13.3, Ubuntu 24.04, x86-64; MinGW und Clang: andere Werte, Aufruf von `printf`.
 
 → Selbststudium: Übungsblatt 1, Aufgaben 6 und 7
 
@@ -798,7 +800,7 @@ Die Objektdatei ist 1504 Byte groß und lässt sich nicht starten: Es fehlen die
 
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
-graph TB
+graph LR
   H["mars_lander.h"] -.-> E["engine.c"]
   H -.-> S["student_control.c"]
   E --> EO["engine.o"]
@@ -871,7 +873,7 @@ Die C-Standardbibliothek bindet GCC automatisch ein. Die Mathematikbibliothek mu
 | Linker | undefined reference to 'starte_triebwerk' | keine ausführbare Datei |
 | Laufzeit | Absturz oder falsches Ergebnis | Programm läuft, aber nicht richtig |
 
-Gekürzt (GCC 13.3) · Compiler: `Datei:Zeile:Spalte` · Linker: `ld`, `collect2`
+GCC 13.3, gekürzt · Compiler: `Datei:Zeile:Spalte` · Linker: `ld`
 
 ::: notes
 Jedes Werkzeug der Kette kann eine Meldung ausgeben, und die Meldungen verraten, woher sie stammen. Die Tabelle zeigt typische Beispiele, die mit GCC 13.3 unter Linux erzeugt und für die Folie gekürzt wurden. Der Präprozessor meldet etwa, dass er eine Datei, die mit `#include` eingebunden werden soll, nicht findet. Das ist ein schwerer Fehler, die Übersetzung bricht sofort ab.
@@ -887,13 +889,15 @@ Der Linker meldet Probleme beim Zusammenfügen: Eine Funktion wird aufgerufen, a
 
 Welches Werkzeug meldet was? Ursache und Abhilfe?
 
+::: {style="font-size: 0.93em;"}
 a) fatal error: stdoi.h: No such file or directory
 b) error: 'hoehe' undeclared
-c) warning: implicit declaration of 'pritnf', dann: undefined reference to 'pritnf'
+c) implicit declaration of 'pritnf', dann undefined reference
 d) error: too few arguments to function 'starte_triebwerk'
 e) Windows: undefined reference to 'WinMain'
 f) keine Meldung, aber falsche Landezeit
 g) Header geändert: Was muss neu übersetzt werden?
+:::
 
 ::: notes
 *Ablauf:* Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Auf dem Übungsblatt stehen die vollständigen Meldungen mit Datei- und Zeilenangaben sowie die zugehörigen Quelltextzeilen. Die Meldungen sind bewusst andere als auf der Folie „Wer meldet welchen Fehler?“; Sie übertragen die Erkennungsmerkmale also auf neue Fälle. Teilaufgabe c) enthält zwei Meldungen verschiedener Werkzeuge, e) stammt von MinGW unter Windows, g) überträgt das Prinzip der getrennten Übersetzung auf ein anderes Projekt.

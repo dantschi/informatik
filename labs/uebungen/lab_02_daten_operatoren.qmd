@@ -20,7 +20,7 @@ Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel)
 
 ## Aufgabe 1: Zahlendarstellung und Wertebereiche (Übung A)
 
-a) Wandeln Sie $\mathrm{0x6C}$ in die Dual- und in die Dezimaldarstellung um.
+a) Stellen Sie $6{,}25$ im Dualsystem dar und normalisieren Sie die Zahl zu $m \cdot 2^e$ mit $1 \le m < 2$. Welche Werte haben bei `double` das Vorzeichenbit, das Exponentenfeld (dezimal) und die ersten vier Bit des Mantissenfelds?
 
 b) Wandeln Sie $201_{10}$ in die Dual- und in die Hexadezimaldarstellung um. Geben Sie den Rechenweg an und schreiben Sie den Wert als hexadezimales C-Literal.
 
@@ -42,9 +42,9 @@ d) Wählen Sie für jede Größe einen Typ aus `signed char`, `unsigned char`, `
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
-a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: 6 = `0110`, C = `1100`. Also $\mathrm{0x6C} = 0110\,1100_2$. Dezimal: $6 \cdot 16 + 12 = 108$; Probe über die Gewichte der Einsen: $64 + 32 + 8 + 4 = 108$.
+a) $6{,}25 = 4 + 2 + 0{,}25 = 110{,}01_2$, denn die zweite Stelle nach dem Komma hat das Gewicht $2^{-2} = 0{,}25$. Normalisiert: $110{,}01_2 = 1{,}1001_2 \cdot 2^2$, also $m = 1{,}1001_2$ und $e = 2$. Vorzeichenbit 0 (positiv); Exponentenfeld $2 + 1023 = 1025$; das Mantissenfeld enthält nur die Nachkommabits von $m$ und beginnt mit `1001`, danach folgen Nullen. Kontrolle: Das vollständige Bitmuster ist `0x4019000000000000` (mit GCC 13.3 und Python 3 geprüft).
 
-b) Restwertmethode:
+b) Divisionsrestverfahren:
 
 | Rechnung | Ergebnis | Rest |
 |---|---:|---:|
@@ -63,7 +63,7 @@ c) Das höchstwertige Bit ist 1, die Zahl ist also negativ. Mit dem Gewicht −1
 
 d) Höhe 0 bis 3000: `short` (bis 32 767), weil `signed char` nur bis 127 und `unsigned char` nur bis 255 reicht. Schritte: $2\,\mathrm{h} = 7200\,\mathrm{s}$, bei 0,1 s je Schritt $72\,000$ Schritte; das übersteigt `short` (32 767), also `int`. Temperatur −120 bis +30: `signed char` (−128 bis 127); `unsigned char` scheidet wegen der negativen Werte aus. Akkuspannung: `double`, denn sie ist eine Messgröße mit Nachkommastellen. Vertretbar ist auch, sie ganzzahlig in Einheiten von 0,01 V zu speichern (0 bis 1260, also `short`), wenn das ausdrücklich begründet und im Namen vermerkt wird, etwa `spannung_cV`.
 
-*Typische Fehler:* Reste in der falschen Reihenfolge lesen; Vierergruppen von links bilden; in d) die Schrittanzahl nicht ausrechnen oder `unsigned short` (bis 65 535) für ausreichend halten; die Spannung als `int` in Volt speichern und damit die Nachkommastellen verlieren.
+*Typische Fehler:* in a) $0{,}25$ als $0{,}11_2$ oder $0{,}1_2$ schreiben, 1023 nicht addieren oder die führende 1 der Mantisse mit ins Mantissenfeld schreiben; Reste in der falschen Reihenfolge lesen; Vierergruppen von links bilden; in d) die Schrittanzahl nicht ausrechnen oder `unsigned short` (bis 65 535) für ausreichend halten; die Spannung als `int` in Volt speichern und damit die Nachkommastellen verlieren.
 :::
 
 ## Aufgabe 2: Typ und Wert von Ausdrücken (Übung B)
@@ -310,7 +310,7 @@ c) Beide Operanden von `kapazitaet_mah / strom_ma` sind `int`, die Division ist 
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|---|---|---|
-| 1 | Zahlen umrechnen, Typ nach Wertebereich wählen | Umrechnung in beide Richtungen ohne Vorlage, Deutung im Zweierkomplement, Wertebereich aus einer Sachangabe berechnen (d) | 10 min + 5 min Besprechung |
+| 1 | Gleitkommadarstellung erklären, Zahlen umrechnen, Typ nach Wertebereich wählen | Neue Zahl in Vorzeichen, Exponentenfeld und Mantissenfeld zerlegen (a); Umrechnung dezimal → dual/hexadezimal und Deutung im Zweierkomplement; Wertebereich aus einer Sachangabe berechnen (d) | 10 min + 5 min Besprechung |
 | 2 | Typ und Wert von Ausdrücken | Auswertungsreihenfolge und Umwandlung je Operator an neuen Ausdrücken; Vergleich c)/d) und e)/f) | 10 min + 5 min Besprechung |
 | 3 | Formatierte Ausgabe, Fehlerdiagnose | Feldbreiten aus einer Sollausgabe ableiten; vier Fehler finden, darunter einen, den der Compiler nicht meldet | 10 min + 5 min Besprechung |
 | 4 | Ablauf mit Ausgabe vorhersagen | Ganzzahldivision, Rest, Überlauf vorzeichenloser Typen, Zeichencode und Formatflags kombiniert | 20 min + 5 min am Rechner |
