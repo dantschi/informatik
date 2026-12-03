@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dantschi.github.io/informatik/index.html</loc>
-    <lastmod>2026-12-01T20:11:17.411Z</lastmod>
+    <lastmod>2026-12-03T09:11:01.872Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/informatik/vorlesungen/01_einfuehrung_architektur.html</loc>
-    <lastmod>2026-12-01T20:11:17.411Z</lastmod>
+    <lastmod>2026-12-03T09:11:01.873Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dantschi.github.io/informatik/vorlesungen/02_daten_operatoren.html</loc>
+    <lastmod>2026-12-03T09:11:01.873Z</lastmod>
   </url>
 </urlset>
