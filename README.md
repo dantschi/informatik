@@ -16,7 +16,7 @@ Die Vorlesung führt vom Aufbau eines Rechners und dem Weg vom Quelltext zum aus
 |--------|---------------------------|
 | Studiengang und Studienrichtung | Elektrotechnik und Informationstechnik, Studienrichtung Elektronik |
 | Semester | 1. Studienjahr, Moduldauer ein Semester (Modulhandbuch). Das konkrete Semester ist noch festzulegen. |
-| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine; Programmierkenntnisse werden nicht vorausgesetzt. Überschneidungen mit Digitaltechnik (T4EIT1010) bei Zahlensystemen und Boolescher Algebra werden je nach Semesterlage abgestimmt. |
+| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine; Programmierkenntnisse werden nicht vorausgesetzt. Überschneidungen mit Digitaltechnik (T4EIT1010): Dualsystem, Zweierkomplement und weitere Codierungen sowie Boolesche Algebra behandelt die Digitaltechnik; Informatik I wiederholt sie mit Bezug zu C. Gleitkommazahlen werden nur in Informatik I eingeführt. |
 | Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte): Präsenz 60 h, Selbststudium 90 h. Die Präsenzzeit umfasst 60 Unterrichtseinheiten (UE) à 45 min: 36 UE Vorlesung mit Übungen (12 Termine à 3 UE) und 24 UE Labor (10 Labortermine). |
 | Lehrformen | Vorlesung, Übung, Labor |
 | Prüfungsform und Hilfsmittel | Kombinierte Prüfung, benotet: Entwurf 60 % und Klausur 40 %. Der Entwurf ist Ihre Steuerung im Laborprojekt „Mars Lander“, eine Einzelleistung mit Testat in Labor 10. Die Klausur dauert 60 min und wird ohne Hilfsmittel geschrieben. |

@@ -51,24 +51,29 @@ In Termin 1 haben Sie gesehen, wie aus Quelltext ein ausführbares Programm ents
 
 Der Weg führt in vier Schritten dorthin. Zuerst klären wir, wie ganze Zahlen im Dual- und Hexadezimalsystem dargestellt werden und warum ein Bitmuster erst durch seine Deutung eine Bedeutung erhält. Daraus folgt der Begriff des Datentyps: Er legt fest, wie viele Bits eine Variable belegt und wie sie gedeutet werden. Mit Variablen und Typen können wir Ausdrücke bilden; hier liegt die Antwort auf die Einstiegsfrage. Zum Schluss geben wir Werte mit `printf` formatiert aus und lesen sie mit `scanf` ein.
 
-Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. *Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 15, Variablen und Datentypen 15, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout; „Zahlen im Rechner“ lässt sich auf eine Wiederholung kürzen, wenn die Digitaltechnik Zahlensysteme bereits behandelt hat.
+Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. *Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 10, Variablen und Datentypen 20, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout. „Zahlen im Rechner“ ist als Wiederholung angelegt, weil die Digitaltechnik Dual- und Hexadezimalsystem in ihrem ersten und das Zweierkomplement in ihrem zweiten Termin behandelt; die gewonnene Zeit gehört den Gleitkommazahlen, die nur hier vorkommen.
 :::
 
 ## Termin 2: Lernziele
 
+::: {style="font-size: 0.93em;"}
 Am Ende dieses Termins können Sie
 
-- ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umrechnen und hexadezimale Literale in C schreiben,
+- ganze Zahlen zwischen dezimal, dual und hexadezimal umrechnen und hexadezimale Literale in C schreiben,
+- erklären, wie `double` eine Zahl speichert und warum Werte wie 0,1 nicht exakt darstellbar sind,
 - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen,
 - Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen,
 - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen und dabei den Rückgabewert von `scanf` prüfen.
+:::
 
 ::: notes
 Die Lernziele beschreiben, was Sie nach dem Termin selbstständig können sollen, und zwar ohne Rechner, so wie in der Klausur. Das erste Ziel betrifft die Zahlendarstellung. Sie werden im Labor und später in der Hardwareprogrammierung ständig hexadezimale Werte lesen, etwa in Registerbeschreibungen von Mikrocontrollern oder in Ausgaben des Compilers. Wer Dual- und Hexadezimaldarstellung sicher ineinander umrechnet, versteht diese Angaben ohne Taschenrechner.
 
-Das zweite und dritte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.
+Das zweite Ziel betrifft Gleitkommazahlen. Die Digitaltechnik behandelt sie nicht; Sie lernen hier, wie eine Zahl mit Nachkommastellen in Vorzeichen, Exponent und Mantisse zerlegt wird. Daraus folgt, warum Werte wie 0,1 nur näherungsweise gespeichert werden und warum Rechenergebnisse mit `double` kleine Abweichungen zeigen können; in Labor 2 begegnen Sie genau einer solchen Abweichung.
 
-Das vierte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.
+Das dritte und vierte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.
+
+Das fünfte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.
 :::
 
 ## Was die Sonde misst
@@ -104,7 +109,7 @@ Im Modellrechner aus Termin 1 standen in jeder Speicherzelle zwei hexadezimale Z
 
 Wir betrachten zunächst, wie ganze Zahlen in einem Stellenwertsystem dargestellt werden, und zwar im vertrauten Dezimalsystem, im Dualsystem des Rechners und im Hexadezimalsystem, das Bitmuster kompakt lesbar macht. Danach geht es um die begrenzte Zahl von Bits, die einer Variablen zur Verfügung steht, und um die Darstellung negativer Zahlen.
 
-Falls Sie die Zahlensysteme schon aus der Schule oder aus der Vorlesung Digitaltechnik kennen, nutzen Sie diesen Abschnitt als Wiederholung mit Blick auf C. Die Digitaltechnik behandelt die Zahlendarstellung ausführlicher, etwa mit Rechenwerken und Überlaufbits; hier steht im Vordergrund, was Sie zum Programmieren brauchen.
+Dual- und Hexadezimalsystem kennen Sie aus dem ersten Termin der Digitaltechnik; das Zweierkomplement behandelt die Digitaltechnik in ihrem zweiten Termin ausführlich, mit Addition, Subtraktion und Überlaufbits. Dieser Abschnitt ist deshalb eine kurze Wiederholung mit Blick auf C: Literale, Wertebereiche und die Deutung eines Bitmusters durch den Datentyp. Gleitkommazahlen behandelt die Digitaltechnik nicht; sie folgen im nächsten Abschnitt ausführlicher.
 :::
 
 ## Alles ist ein Bitmuster
@@ -156,6 +161,7 @@ Dasselbe Prinzip funktioniert mit jeder ganzzahligen Basis $B \ge 2$. Für Rechn
 $$1011\,0010_2 = 128 + 32 + 16 + 2 = 178_{10}$$
 
 - Dual → dezimal: Gewichte der Einsen addieren
+- Dezimal → dual: Zweierpotenzen abziehen oder Divisionsrestverfahren: $43 = 32 + 8 + 2 + 1 = 10\,1011_2$
 - Größte Zahl mit 8 Bit: $1111\,1111_2 = 255 = 2^8 - 1$
 
 ::: notes
@@ -164,29 +170,8 @@ Im Dualsystem haben die Stellen die Gewichte 1, 2, 4, 8, 16 und so weiter; jede 
 Im Beispiel stehen Einsen an den Stellen 7, 5, 4 und 1. Die Summe der Gewichte ist $128 + 32 + 16 + 2 = 178$. Prüfen Sie das Ergebnis mit einer Plausibilitätsüberlegung: Die höchste Eins steht an Stelle 7, also liegt der Wert zwischen 128 und 255.
 
 Die größte mit acht Bit darstellbare Zahl hat an allen Stellen eine Eins: $128 + 64 + \dots + 1 = 255$. Allgemein ist die größte Zahl mit $n$ Bit $2^n - 1$, weil eine Eins mehr einen Übertrag in die Stelle $n$ erzeugen würde, die es nicht gibt. Zusammen mit der Null sind das genau die $2^n$ Muster von der vorigen Folie. Es lohnt sich, die Zweierpotenzen bis $2^{10} = 1024$ auswendig zu kennen; in der Klausur steht kein Taschenrechner zur Verfügung.
-:::
 
-## Dezimal → dual: Restwertmethode
-
-Wiederholt durch 2 teilen, Reste notieren, **von unten nach oben** lesen:
-
-| Rechnung | Ergebnis | Rest |
-|---|---:|---:|
-| $43 : 2$ | 21 | 1 ($z_0$) |
-| $21 : 2$ | 10 | 1 |
-| $10 : 2$ | 5 | 0 |
-| $5 : 2$ | 2 | 1 |
-| $2 : 2$ | 1 | 0 |
-| $1 : 2$ | 0 | 1 ($z_5$) |
-
-$$43_{10} = 10\,1011_2 \qquad \text{Probe: } 32 + 8 + 2 + 1 = 43$$
-
-::: notes
-Für die Gegenrichtung, von dezimal nach dual, eignet sich die Restwertmethode. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest; dieser Rest ist 0 bei geraden und 1 bei ungeraden Zahlen. Mit dem ganzzahligen Ergebnis wiederholt man das, bis es 0 ist. Der erste Rest ist die niederwertigste Ziffer $z_0$, der letzte die höchstwertige. Deshalb liest man die Reste von unten nach oben.
-
-Warum funktioniert das? Der Rest bei der Division durch 2 gibt an, ob die Zahl gerade ist, also ob die Stelle mit dem Gewicht 1 gesetzt ist. Das ganzzahlige Ergebnis entspricht der Dualzahl, bei der diese letzte Stelle weggelassen wurde und alle übrigen Stellen eine Position nach rechts gerückt sind. Wiederholtes Teilen liest also eine Stelle nach der anderen von rechts ab.
-
-Im Beispiel ergibt sich $43_{10} = 101011_2$; zur besseren Lesbarkeit gruppiert man von rechts in Vierergruppen. Die Probe mit den Gewichten bestätigt das Ergebnis. Für kleine Zahlen ist ein zweiter Weg oft schneller: die größte Zweierpotenz suchen, die hineinpasst, sie abziehen und mit dem Rest fortfahren. Für 43 sind das $32$ (Rest 11), dann $8$ (Rest 3), dann $2$ und $1$. Die Restwertmethode funktioniert übrigens mit jeder Basis; beim Teilen durch 16 erhält man direkt die hexadezimalen Ziffern.
+Für die Gegenrichtung, von dezimal nach dual, kennen Sie aus der Digitaltechnik das Divisionsrestverfahren: Man teilt wiederholt ganzzahlig durch 2, notiert die Reste und liest sie von unten nach oben, denn der erste Rest ist die niederwertigste Stelle. Für kleine Zahlen ist ein zweiter Weg oft schneller: die größte Zweierpotenz suchen, die hineinpasst, sie abziehen und mit dem Rest fortfahren. Für 43 sind das 32 (Rest 11), 8 (Rest 3), 2 und 1, also $43_{10} = 10\,1011_2$. Beide Wege liefern dasselbe Ergebnis; nutzen Sie den einen zur Probe des anderen.
 :::
 
 ## Hexadezimalsystem
@@ -223,9 +208,9 @@ Für die Klausur sollten Sie die Tabelle nicht auswendig lernen müssen, sondern
 ::: notes
 Die Umrechnung zwischen dual und hexadezimal ist reine Mustererkennung und erfordert keine Rechnung. Von dual nach hexadezimal teilt man die Bits von rechts beginnend in Vierergruppen und ersetzt jede Gruppe durch ihre Hexadezimalziffer. Aus `1011 0010` wird so `B2`, denn `1011` ist 11 = B und `0010` ist 2. Das Ergebnis passt zur Folie „Dualsystem“: $\mathrm{B2}_{16} = 11 \cdot 16 + 2 = 178$.
 
-Wichtig ist die Richtung beim Gruppieren: von rechts, denn die niederwertigste Stelle steht rechts. Bleibt links eine unvollständige Gruppe übrig, füllt man sie mit führenden Nullen auf; diese ändern den Wert nicht. Die Zahl 43 aus der Restwertmethode, $10\,1011_2$, wird so zu `0010 1011` und damit zu $\mathrm{2B}_{16}$.
+Wichtig ist die Richtung beim Gruppieren: von rechts, denn die niederwertigste Stelle steht rechts. Bleibt links eine unvollständige Gruppe übrig, füllt man sie mit führenden Nullen auf; diese ändern den Wert nicht. Die Zahl 43 von der Folie „Dualsystem“, $10\,1011_2$, wird so zu `0010 1011` und damit zu $\mathrm{2B}_{16}$.
 
-In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Für die Umrechnung von hexadezimal nach dezimal verwendet man wieder die Stellenwertformel, jetzt mit den Gewichten $16^0 = 1$, $16^1 = 16$, $16^2 = 256$. Beim Beispiel $\mathrm{3A7}_{16}$ ergibt sich $3 \cdot 256 + 10 \cdot 16 + 7 \cdot 1 = 768 + 160 + 7 = 935$. Umgekehrt führt die Restwertmethode mit Division durch 16 von dezimal nach hexadezimal. Oft ist der Umweg über das Dualsystem bequemer, besonders bei Zahlen bis 255.
+In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Für die Umrechnung von hexadezimal nach dezimal verwendet man wieder die Stellenwertformel, jetzt mit den Gewichten $16^0 = 1$, $16^1 = 16$, $16^2 = 256$. Beim Beispiel $\mathrm{3A7}_{16}$ ergibt sich $3 \cdot 256 + 10 \cdot 16 + 7 \cdot 1 = 768 + 160 + 7 = 935$. Umgekehrt führt das Divisionsrestverfahren mit Division durch 16 von dezimal nach hexadezimal. Oft ist der Umweg über das Dualsystem bequemer, besonders bei Zahlen bis 255.
 :::
 
 ## Hexadezimale Zahlen in C
@@ -419,9 +404,32 @@ $$\text{Wert} = (-1)^{s} \cdot m \cdot 2^{e} \qquad \text{(Vorzeichen } s\text{,
 ::: notes
 Für Größen mit Nachkommastellen verwendet C Gleitkommazahlen. Die Idee kennen Sie aus der wissenschaftlichen Schreibweise: $3{,}711 \cdot 10^0$ oder $1{,}5 \cdot 10^{-3}$. Eine Zahl wird durch ein Vorzeichen, eine Ziffernfolge (Mantisse) und einen Exponenten beschrieben; der Exponent verschiebt das Komma. Der Rechner verwendet dasselbe Prinzip mit der Basis 2. So lassen sich mit derselben Anzahl Bits sehr große und sehr kleine Beträge darstellen, allerdings immer nur mit einer begrenzten Anzahl gültiger Stellen.
 
-Auf allen Plattformen des Kurses folgt `double` dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa $10^{308}$. Der Typ `float` belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die Bits im Einzelnen belegt werden, behandelt die Digitaltechnik.
+Auf allen Plattformen des Kurses folgt `double` dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa $10^{308}$. Der Typ `float` belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die 64 Bit belegt werden, zeigt die nächste Folie. Die Digitaltechnik behandelt Gleitkommazahlen nicht; die folgenden zwei Folien sind deshalb die Grundlage für den ganzen Kurs.
 
 Gleitkomma-Literale enthalten einen Dezimalpunkt oder einen Exponenten: `2700.0`, `3.711` oder `1.5e-3` für $1{,}5 \cdot 10^{-3}$. Achtung: C verwendet den Punkt, nicht das Komma. `2700` ohne Punkt ist ein `int`-Literal; das wird im Abschnitt „Rechnen mit Ausdrücken“ wichtig. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs `double`.
+:::
+
+## Gleitkommazahlen im Speicher
+
+- Nachkommastellen dual: Gewichte $2^{-1} = 0{,}5$, $\;2^{-2} = 0{,}25$, $\;2^{-3} = 0{,}125$, …
+- $5{,}75 = 4 + 1 + 0{,}5 + 0{,}25 = 101{,}11_2$
+- Normalisiert: $m = 1{,}0111_2$, $\;e = 2$, denn $101{,}11_2 = 1{,}0111_2 \cdot 2^{2}$
+
+| `double` | Vorzeichen $s$ | Exponentenfeld | Mantissenfeld |
+|---|---|---|---|
+| Breite | 1 Bit | 11 Bit: $e + 1023$ | 52 Bit: Nachkommabits von $m$ |
+| 5,75 | 0 | $2 + 1023 = 1025$ | $0111\,0000 \ldots 0$ |
+
+::: notes
+Die vorige Folie hat das Prinzip gezeigt: Vorzeichen, Mantisse und Exponent. Diese Folie zeigt, wie `double` eine konkrete Zahl in 64 Bit ablegt. Die Digitaltechnik behandelt Gleitkommazahlen nicht; im Ausblick ihres ersten Termins haben Sie höchstens die Nachkommastellen im Dualsystem gesehen. Deshalb bauen wir die Darstellung hier vollständig auf.
+
+Das Stellenwertprinzip gilt auch rechts vom Komma. Die Stellen haben dort die Gewichte $2^{-1} = 0{,}5$, $2^{-2} = 0{,}25$, $2^{-3} = 0{,}125$ und so weiter, jede halb so groß wie die links daneben. Die Zahl 5,75 zerlegt man in $4 + 1$ vor dem Komma und $0{,}5 + 0{,}25$ nach dem Komma; das ergibt $101{,}11_2$. Für Nachkommateile, die sich nicht so leicht zerlegen lassen, gibt es das Multiplikationsverfahren aus der Digitaltechnik: Nachkommateil mit 2 multiplizieren, die Vorkommastelle (0 oder 1) als nächste Dualstelle notieren und mit dem Rest fortfahren.
+
+Als Nächstes wird die Zahl normalisiert, wie bei der wissenschaftlichen Schreibweise: Man verschiebt das Komma, bis genau eine 1 davor steht, und merkt sich die Verschiebung im Exponenten. Aus $101{,}11_2$ wird $1{,}0111_2 \cdot 2^2$; die Mantisse ist $m = 1{,}0111_2$, der Exponent $e = 2$. Weil bei jeder normalisierten Dualzahl vor dem Komma eine 1 steht, speichert `double` diese 1 nicht, sondern nur die Nachkommabits der Mantisse im 52 Bit breiten Mantissenfeld, hier `0111` und danach Nullen. So gewinnt man ein Bit Genauigkeit.
+
+Der Exponent kann negativ sein, etwa bei $0{,}375 = 1{,}1_2 \cdot 2^{-2}$. Damit das 11 Bit breite Exponentenfeld keine negativen Zahlen braucht, wird zum Exponenten 1023 addiert. Für 5,75 steht dort $2 + 1023 = 1025$, dual $100\,0000\,0001_2$. Das Vorzeichenbit ist 0 für positive und 1 für negative Zahlen; anders als bei ganzen Zahlen wird also kein Zweierkomplement verwendet. Insgesamt ergibt sich das Bitmuster `0x4017000000000000`, geprüft mit Python 3 und GCC 13.3 unter Ubuntu 24.04. Die Exponentenfelder 0 und 2047 sind für Sonderfälle reserviert: die Null, sehr kleine Zahlen, unendlich und „Not a Number“ (NaN). NaN begegnet Ihnen in Labor 2, wenn der Fallrechner die Wurzel einer negativen Zahl zieht.
+
+Aus der Breite der Felder folgen die Kennwerte der vorigen Folie: 52 Nachkommabits plus die nicht gespeicherte 1 ergeben eine relative Auflösung von $2^{-52} \approx 2{,}2 \cdot 10^{-16}$, also etwa 15 bis 16 gültige Dezimalstellen; der größte Exponent $2^{1023}$ führt zu Beträgen bis etwa $1{,}8 \cdot 10^{308}$. Dass `double` auf allen Kursplattformen diesem Format folgt, legt der C-Standard nicht allgemein fest; er beschreibt es in Anhang F als Option (C17, Anhang F, Abschnitt F.2), und GCC, Clang und MinGW-GCC setzen es auf x86-64 und ARM um. Die Bitmuster müssen Sie in der Klausur nicht vollständig aufschreiben; Vorzeichen, Exponentenfeld und die ersten Mantissenbits einer einfachen Zahl sollten Sie aber bestimmen können.
 :::
 
 ## Gleitkommazahlen sind nicht exakt
@@ -431,13 +439,13 @@ double a = 0.1 + 0.2;
 printf("%.17f\n", a);    // 0.30000000000000004
 ```
 
-- 0,1 hat im Dualsystem unendlich viele Nachkommastellen, wie $\tfrac{1}{3} = 0{,}333\ldots$ im Dezimalsystem
+- $0{,}1 = 0{,}0\overline{0011}_2$: periodisch, wie $\tfrac{1}{3} = 0{,}333\ldots$ im Dezimalsystem
 - Gespeichert wird der nächstgelegene darstellbare Wert
 - Folge: Gleitkommawerte nicht mit `==` vergleichen
 - Stattdessen Toleranz: $|a - b| < \varepsilon$, etwa $\varepsilon = 10^{-9}$
 
 ::: notes
-Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei $\tfrac{1}{3}$ im Dezimalsystem, das als $0{,}333\ldots$ unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon $0{,}1$ eine unendlich lange, periodische Darstellung. Weil die Mantisse nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa $10^{-17}$ ab, aber er ist eben nicht genau $0{,}1$.
+Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei $\tfrac{1}{3}$ im Dezimalsystem, das als $0{,}333\ldots$ unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon $0{,}1$ eine unendlich lange, periodische Darstellung. Das Multiplikationsverfahren zeigt es: $0{,}1 \cdot 2 = 0{,}2$, $0{,}4$, $0{,}8$ liefern dreimal die Ziffer 0, dann $1{,}6$ und $1{,}2$ zweimal die 1; danach ist der Rest wieder $0{,}2$, und die Folge $0011$ wiederholt sich ohne Ende. Weil das Mantissenfeld nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa $10^{-17}$ ab, aber er ist eben nicht genau $0{,}1$.
 
 Das Programm addiert $0{,}1$ und $0{,}2$ und gibt das Ergebnis mit 17 Nachkommastellen aus; die Ausgabe wurde mit GCC 13.3 unter Ubuntu 24.04 erzeugt. Die beiden Rundungsfehler addieren sich, und das Ergebnis ist nicht der darstellbare Wert, der $0{,}3$ am nächsten liegt. Der Vergleich `a == 0.3` liefert deshalb „falsch“. Mit der üblichen Ausgabe auf sechs Nachkommastellen (`%f`) sähe man nur `0.300000`; die Abweichung bleibt verborgen.
 
@@ -491,7 +499,7 @@ Das Statusbyte steht für einen typischen Fall der Hardwareprogrammierung: Ein S
 
 **Übungsblatt 2, Aufgabe 1** · Bearbeitung 10 min · Besprechung 5 min
 
-a) $\mathrm{0x6C}$ → dual und dezimal
+a) $6{,}25$ → dual, normalisiert, Felder von `double`
 b) $201_{10}$ → dual, hexadezimal und als C-Literal
 c) Welchen Wert hat das Bitmuster aus b) als 8-Bit-Zweierkomplement?
 d) Passender Typ für vier Größen (siehe Blatt): ganzzahlig möglichst klein, sonst `double`
@@ -501,15 +509,15 @@ Ohne Taschenrechner, wie in der Klausur.
 ::: notes
 *Ablauf:* Bearbeiten Sie die Aufgabe einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) nennt auf dem Blatt vier Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit); zur Auswahl stehen `signed char`, `unsigned char`, `short`, `int` und `double`.
 
-*Musterlösung:* a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: 6 = `0110`, C = `1100`, also $\mathrm{0x6C} = 0110\,1100_2$. Dezimal: $6 \cdot 16 + 12 = 108$; Probe über die Gewichte $64 + 32 + 8 + 4 = 108$.
+*Musterlösung:* a) $6{,}25 = 4 + 2 + 0{,}25 = 110{,}01_2 = 1{,}1001_2 \cdot 2^2$. Vorzeichenbit 0, Exponentenfeld $2 + 1023 = 1025$, Mantissenfeld beginnt mit `1001`, danach Nullen; vollständig `0x4019000000000000`.
 
-b) Restwertmethode: $201 : 2 = 100$ Rest 1, $100 : 2 = 50$ Rest 0, $50 : 2 = 25$ Rest 0, $25 : 2 = 12$ Rest 1, $12 : 2 = 6$ Rest 0, $6 : 2 = 3$ Rest 0, $3 : 2 = 1$ Rest 1, $1 : 2 = 0$ Rest 1. Von unten gelesen: $1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`.
+b) Divisionsrestverfahren: $201 : 2 = 100$ Rest 1, $100 : 2 = 50$ Rest 0, $50 : 2 = 25$ Rest 0, $25 : 2 = 12$ Rest 1, $12 : 2 = 6$ Rest 0, $6 : 2 = 3$ Rest 0, $3 : 2 = 1$ Rest 1, $1 : 2 = 0$ Rest 1. Von unten gelesen: $1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`.
 
 c) Das höchstwertige Bit ist 1, also ist der Wert negativ: $201 - 256 = -55$. Alternativ über die Gewichte $-128 + 64 + 8 + 1 = -55$.
 
 d) Höhe in ganzen Metern von 0 bis 3000: `short` (bis 32 767), denn beide `char`-Typen reichen nur bis 127 bzw. 255. Anzahl der Simulationsschritte für 2 h bei 0,1 s: $7200 \cdot 10 = 72\,000$ Schritte, das übersteigt `short`; also `int`. Temperatur in ganzen Grad Celsius von −120 bis +30: `signed char` (−128 bis 127) genügt. Akkuspannung von 0 bis 12,6 V mit 0,01 V Auflösung: `double`, weil sie eine Messgröße mit Nachkommastellen ist; ganzzahlig in Einheiten von 0,01 V (`short`) ist mit Begründung ebenfalls richtig.
 
-*Typische Fehler:* Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass `unsigned char` keine negativen Werte aufnimmt.
+*Typische Fehler:* in a) 1023 nicht addieren oder die führende 1 ins Mantissenfeld schreiben; Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass `unsigned char` keine negativen Werte aufnimmt.
 :::
 
 ## Rechnen mit Ausdrücken

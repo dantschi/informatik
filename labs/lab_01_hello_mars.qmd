@@ -155,9 +155,17 @@ Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Da
 3. Speichern Sie (Strg + S), übersetzen Sie neu und starten Sie erneut. Tipp: Mit der Pfeiltaste nach oben holen Sie den letzten Befehl im Terminal zurück.
 4. Prüfen Sie Ihr Ergebnis mit dem Selbsttest:
 
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
    ```bash
    gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor01.c student_control.c -o pruefe -lm
    ./pruefe
+   ```
+
+   ```{=latex}
+   \endgroup
    ```
 
    Vor Ihrer Änderung meldet er `{"tests": 2, "failures": ["test_kein_absturz"], "errors": []}`, danach eine leere Liste `failures`.
