@@ -9,7 +9,7 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-In Labor 1 ist die Sonde abgestürzt, ohne dass Sie sehen konnten, was während des Flugs geschah. Heute machen Sie den freien Fall messbar: Ihre Steuerung gibt in jedem Simulationsschritt eine Telemetriezeile aus, so wie ein Bordcomputer seine Messwerte protokolliert. Sie berechnen daraus weitere Größen, prüfen die Simulation mit einer Handrechnung, beobachten, was ein ungeeigneter Datentyp anrichtet, und schreiben mit dem Fallrechner Ihr erstes Programm mit Eingabe.
+In Labor 1 ist die Sonde abgestürzt, ohne dass Sie sehen konnten, was während des Flugs geschah. Heute machen Sie den freien Fall messbar: Ihre Steuerung gibt in jedem Simulationsschritt eine Telemetriezeile aus, so wie ein Bordcomputer seine Messwerte protokolliert. Solche Ausgaben je Schritt heißen Logging; sie sind zugleich das einfachste Werkzeug der Fehlersuche, weil sie zeigen, welche Werte ein Programm tatsächlich verarbeitet. Sie berechnen daraus weitere Größen, prüfen die Simulation mit einer Handrechnung, beobachten, was ein ungeeigneter Datentyp anrichtet, und schreiben mit dem Fallrechner Ihr erstes Programm mit Eingabe.
 
 Nach diesem Labor können Sie
 
@@ -21,12 +21,14 @@ Nach diesem Labor können Sie
 | Teil | Inhalt | Zeit |
 |------|--------|-----:|
 | Vorbereitung | Startcode laden, Teil A lesen | zu Hause, ca. 10 min |
-| A | Telemetrie ausgeben | 20 min |
+| A | Telemetrie ausgeben | 15 min |
 | B | Abstand und Flugzeit berechnen | 20 min |
 | C | Experimente mit Datentypen | 15 min |
-| D | Fallrechner mit Eingabe | 15 min |
+| D | Fallrechner mit Eingabe | 20 min |
 | E | Zusatzaufgaben für Schnelle | Rest |
 | | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A, B und D sowie die Schritte 1 und 2 von Teil C. Mit „falls Zeit“ markierte Schritte und Fragen sowie Teil E bearbeiten Sie, wenn Sie früher fertig sind.
 
 Benötigt werden Ihr Laptop mit der Installation aus Labor 1, das Startcode-Paket [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) und Termin 2 der Vorlesung (Datentypen, Ausdrücke, `printf` und `scanf`). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
 
@@ -50,7 +52,7 @@ Die Engine ruft Ihre Funktion `student_control_logic` in jedem Simulationsschrit
 | Parameter | Bedeutung | Einheit |
 |---|---|---|
 | `x`, `y` | waagerechte Position und Höhe | m |
-| `hs`, `vs` | waagerechte und senkrechte Geschwindigkeit; `vs < 0` bedeutet „nach unten“ | m/s |
+| `hs`, `vs` | Horizontal- und Vertikalgeschwindigkeit; `vs` ist positiv nach oben, `vs < 0` bedeutet Sinken | m/s |
 | `fuel` | Treibstoff | l |
 
 Was Ihre Funktion mit `printf` ausgibt, erscheint deshalb einmal je Schritt.
@@ -63,7 +65,7 @@ Was Ihre Funktion mit `printf` ausgibt, erscheint deshalb einmal je Schritt.
    ```
 
    Unter Windows starten Sie mit `.\lander.exe --ohne-animation`. Noch erscheint nur das Endergebnis.
-2. Ergänzen Sie an der Stelle `TODO Teil A` eine `printf`-Anweisung, die Höhe und senkrechte Geschwindigkeit in einer Zeile ausgibt: mit Einheit, einer Nachkommastelle und jeweils 7 Zeichen Feldbreite, damit die Spalten untereinander stehen. Die erste Zeile soll so aussehen:
+2. Ergänzen Sie an der Stelle `TODO Teil A` eine `printf`-Anweisung, die Höhe und Vertikalgeschwindigkeit in einer Zeile ausgibt: mit Einheit, einer Nachkommastelle und jeweils 7 Zeichen Feldbreite, damit die Spalten untereinander stehen. Die erste Zeile soll so aussehen:
 
    ```text
    H =  2700.0 m | V =     0.0 m/s
@@ -102,7 +104,7 @@ b) Im ersten Schritt fällt die Sonde nur $0{,}3711\,\mathrm{m/s} \cdot 0{,}1\,\
 
 ## Teil B: Abstand und Flugzeit berechnen
 
-1. Legen Sie an der Stelle `TODO Teil B` diese Variablen vom Typ `double` an:
+1. Legen Sie an der Stelle `TODO Teil B` diese Variablen vom Typ `double` an. Die Stelle liegt oberhalb Ihrer Ausgabe, denn eine Variable muss vor ihrer Verwendung deklariert sein:
    - `g` mit der Fallbeschleunigung $3{,}711\,\mathrm{m/s^2}$ und `boden_y` mit der Höhe der Landezone $100\,\mathrm{m}$; schreiben Sie diese Werte nicht als nackte Zahlen in die Ausdrücke,
    - `abstand`: der Abstand der Sonde zur Landezone in m,
    - `t`: die seit dem Start vergangene Flugzeit in s. Im freien Fall aus der Ruhe gilt $v_s = -g\,t$, also $t = -v_s / g$.
@@ -112,7 +114,12 @@ b) Im ersten Schritt fällt die Sonde nur $0{,}3711\,\mathrm{m/s} \cdot 0{,}1\,\
    t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
    ```
 
-   Eine lange Zeichenkette dürfen Sie wie in Labor 1 auf zwei aufeinanderfolgende Zeichenketten aufteilen.
+   Eine lange Zeichenkette dürfen Sie auf zwei aufeinanderfolgende Zeichenketten aufteilen; der Compiler fügt sie zu einer zusammen:
+
+   ```c
+   printf("erster Teil, "
+          "zweiter Teil\n");
+   ```
 3. Prüfen Sie Ihren Stand mit dem Selbsttest:
 
    ```bash
@@ -122,9 +129,9 @@ b) Im ersten Schritt fällt die Sonde nur $0{,}3711\,\mathrm{m/s} \cdot 0{,}1\,\
 
    Nach Teil B darf nur noch der Fallrechner offen sein: `"failures": ["test_fallrechner", "test_fallrechner_eingabefehler"]`.
 
-a) Berechnen Sie von Hand, nach welcher Zeit und mit welcher Geschwindigkeit die Sonde im freien Fall die Landezone erreicht. Vergleichen Sie mit dem Endergebnis der Simulation. Woher kommt der kleine Unterschied?
+a) Berechnen Sie von Hand mit $h = \tfrac{1}{2}\,g\,t^2$ und $v = g\,t$, nach welcher Zeit und mit welcher Geschwindigkeit die Sonde im freien Fall die Landezone erreicht. Vergleichen Sie mit dem Endergebnis der Simulation. Die Engine rechnet in der Funktion `run_simulation` je Schritt nacheinander `s.vs += a_y * dt_physics;` und `s.y += s.vs * dt_physics;`. Erklären Sie damit, warum die simulierte Sonde etwas früher unten ankommt.
 
-b) Zeigt Ihre erste Zeile `t =  -0.0 s`? Woher kommt das Minuszeichen, und wie vermeiden Sie es? (Falls nicht: Ersetzen Sie Ihren Ausdruck für `t` kurz durch `-vs / g` und probieren Sie es aus.)
+b) Zeigt Ihre erste Zeile `t =  -0.0 s`? Woher kommt das Minuszeichen, und warum erscheint es bei `(0.0 - vs) / g` nicht? (Falls Ihre Zeile kein Minuszeichen zeigt: Ersetzen Sie Ihren Ausdruck für `t` kurz durch `-vs / g` und probieren Sie es aus.)
 
 ### Ihre Antwort {.unnumbered}
 
@@ -168,9 +175,9 @@ t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 2600\,\mathrm{m}}{3{,}711\,\mathrm
 \qquad v = g\,t \approx 138{,}9\,\mathrm{m/s}.
 $$
 
-Die Simulation meldet $37{,}4\,\mathrm{s}$ und $-138{,}8\,\mathrm{m/s}$. Die Einheiten stimmen ($\sqrt{\mathrm{m}/(\mathrm{m/s^2})} = \mathrm{s}$), der Unterschied ist klein. Er entsteht durch das Schrittverfahren der Engine: Sie erhöht in jedem Schritt zuerst die Geschwindigkeit und verschiebt die Sonde dann mit der *neuen* Geschwindigkeit um $v_s\,\Delta t$. Dadurch fällt die simulierte Sonde etwas schneller als im exakten Modell (nach $37{,}4\,\mathrm{s}$ rund $7\,\mathrm{m}$ mehr) und erreicht den Boden bereits im Schritt, der bei $37{,}4\,\mathrm{s}$ endet. Die Geschwindigkeit zu diesem Zeitpunkt, $3{,}711 \cdot 37{,}4\,\mathrm{m/s} \approx 138{,}8\,\mathrm{m/s}$, berechnet die Engine bei konstanter Beschleunigung exakt. Eine Bodenberührung erkennt sie nur am Ende eines Schritts.
+Die Simulation meldet $37{,}4\,\mathrm{s}$ und $-138{,}8\,\mathrm{m/s}$. Die Einheiten stimmen ($\sqrt{\mathrm{m}/(\mathrm{m/s^2})} = \mathrm{s}$), der Unterschied ist klein. Er entsteht durch das Schrittverfahren der Engine: Sie ändert in jedem Schritt zuerst die Geschwindigkeit und verschiebt die Sonde dann mit der *neuen* Geschwindigkeit um $v_s\,\Delta t$. Dadurch fällt die simulierte Sonde etwas schneller als im exakten Modell (nach $37{,}4\,\mathrm{s}$ rund $7\,\mathrm{m}$ mehr) und erreicht den Boden bereits im Schritt, der bei $37{,}4\,\mathrm{s}$ endet. Die Geschwindigkeit zu diesem Zeitpunkt, $3{,}711 \cdot 37{,}4\,\mathrm{m/s} \approx 138{,}8\,\mathrm{m/s}$, berechnet die Engine bei konstanter Beschleunigung exakt. Eine Bodenberührung erkennt sie nur am Ende eines Schritts.
 
-b) Der Datentyp `double` besitzt ein Vorzeichenbit und kennt deshalb auch die negative Null. Beim Start ist `vs` gleich $+0{,}0$; der Ausdruck `-vs` kehrt nur das Vorzeichenbit um und liefert $-0{,}0$, und $-0{,}0 / g$ bleibt $-0{,}0$. `printf` zeigt das Vorzeichen an. Rechnerisch ist $-0{,}0 = 0{,}0$, der Vergleich `t == 0.0` ist also wahr; es geht nur um die Darstellung. Abhilfe: `(0.0 - vs) / g`, denn $0{,}0 - 0{,}0$ ergibt $+0{,}0$. Ab $t = 0{,}1\,\mathrm{s}$ sind beide Schreibweisen gleichwertig.
+b) Der Datentyp `double` besitzt ein Vorzeichenbit und kennt deshalb auch die negative Null. Beim Start ist `vs` gleich $+0{,}0$. Der einstellige Operator `-` kehrt nur das Vorzeichenbit um, `-vs` ist also $-0{,}0$, und $-0{,}0 / g$ bleibt $-0{,}0$. `printf` zeigt das Vorzeichen an. Die Subtraktion `0.0 - vs` ist dagegen eine echte Rechnung: Nach IEEE 754 ergibt die Differenz zweier gleicher Werte $+0{,}0$, deshalb erscheint kein Minuszeichen. Rechnerisch ist $-0{,}0 = 0{,}0$, der Vergleich `t == 0.0` ist in beiden Fällen wahr; es geht nur um die Darstellung. Ab $t = 0{,}1\,\mathrm{s}$ sind beide Schreibweisen gleichwertig.
 
 *Typische Fehler:* `abstand = boden_y - y` (negatives Vorzeichen), `t = vs / g` (negative Zeiten) oder `t = -vs * g`. Die Einheitenprüfung deckt den letzten Fehler auf: $\mathrm{m/s} \cdot \mathrm{m/s^2}$ ist keine Zeit.
 :::
@@ -179,13 +186,13 @@ b) Der Datentyp `double` besitzt ein Vorzeichenbit und kennt deshalb auch die ne
 
 1. Ändern Sie den Typ von `t` und `abstand` von `double` in `int` und passen Sie die Umwandlungsangaben auf `%5d` bzw. `%7d` an. Übersetzen Sie und starten Sie mit `--ohne-animation`.
 2. Gedankenexperiment, ohne Programmieren: Angenommen, die Engine speicherte die Geschwindigkeit `vs` als `int`. In jedem Schritt rechnet sie `vs = vs + a_y * dt;` mit `a_y = -3.711` und `dt = 0.1`.
-3. Stellen Sie `double` und die alten Umwandlungsangaben wieder her. Ändern Sie dann absichtlich die Angabe für die Höhe von `%7.1f` in `%7d`. Übersetzen Sie, lesen Sie die Meldung und starten Sie trotzdem. Stellen Sie danach `%7.1f` wieder her.
+3. *Falls Zeit:* Stellen Sie `double` und die alten Umwandlungsangaben wieder her. Ändern Sie dann absichtlich die Angabe für die Höhe von `%7.1f` in `%7d`. Übersetzen Sie, lesen Sie die Meldung und starten Sie trotzdem. Stellen Sie danach `%7.1f` wieder her.
 
-a) Warnt GCC bei Schritt 1? Was zeigt die Spalte `t` in den ersten zehn Zeilen? Warum steht in der zweiten Zeile ein Abstand von `2599 m`, obwohl die Höhe `2700.0 m` lautet?
+a) Warnt GCC bei Schritt 1? Was zeigt die Spalte `t` in den ersten zehn Zeilen? Warum steht in der zweiten Zeile ein Abstand von `2599 m`, obwohl die Höhe `2700.0 m` lautet? Zeile $n$ gehört zur Flugzeit $(n-1) \cdot 0{,}1\,\mathrm{s}$: Welchen Wert zeigt die Spalte `t` in Zeile 51, also bei $5{,}0\,\mathrm{s}$?
 
 b) Was passiert im Gedankenexperiment aus Schritt 2 mit der Sonde? Was folgt daraus für die Wahl des Datentyps physikalischer Größen?
 
-c) Was meldet GCC in Schritt 3, und was zeigt die Ausgabe?
+c) *Falls Zeit:* Was meldet GCC in Schritt 3, und was zeigt die Ausgabe?
 
 ### Ihre Antwort {.unnumbered}
 
@@ -204,9 +211,11 @@ t =     0 s | H =  2699.9 m | Abstand =    2599 m | V =    -0.7 m/s
 
 Die Spalte `t` zeigt bis $t = 0{,}9\,\mathrm{s}$ eine 0 und ab $1{,}0\,\mathrm{s}$ eine 1: Bei der Umwandlung nach `int` entfallen die Nachkommastellen, der Wert wird in Richtung 0 abgeschnitten. Der Abstand $2599{,}963\,\mathrm{m}$ wird ebenso zu $2599$ abgeschnitten, während `%7.1f` die Höhe $2699{,}963\,\mathrm{m}$ zur Anzeige auf `2700.0` *rundet*. Abschneiden bei der Umwandlung und Runden bei der Ausgabe sind zwei verschiedene Vorgänge.
 
+In Zeile 51 steht nicht 5, sondern `t =     4 s`, ebenso in Zeile 371 eine 36 statt 37. Die Engine addiert in jedem Schritt $-0{,}3711 \cdot 0{,}1$; diese Werte sind im Dualsystem nicht exakt darstellbar, und die Rundungsfehler summieren sich. Nach 50 Schritten ist `vs` deshalb minimal betragsärmer als $-18{,}555$, der Quotient liegt knapp unter 5,0 und wird zu 4 abgeschnitten. Eine Umwandlung in `int` verstärkt so winzige Rundungsfehler zu einem Fehler von einer ganzen Sekunde.
+
 b) Im ersten Schritt ergibt `vs + a_y * dt` den Wert $0 + (-0{,}3711) = -0{,}3711$. Bei der Zuweisung an die `int`-Variable wird er zu 0 abgeschnitten. Das wiederholt sich in jedem Schritt: Die Sonde bliebe für immer in $2700\,\mathrm{m}$ Höhe stehen. Größen, die sich in kleinen Schritten ändern, brauchen einen Gleitkommatyp wie `double`; `int` eignet sich für Zählgrößen.
 
-c) GCC warnt (gekürzt): „format '%d' expects argument of type 'int', but argument 3 has type 'double' [-Wformat=]“ und schlägt `%7f` vor. Das Verhalten des Programms ist undefiniert. Unter Linux auf x86-64 zeigte die Spalte `H` eine sinnlose Zahl (`-1634323412`), und die folgenden Spalten verrutschten: Unter „Abstand“ stand die Höhe, unter „V“ der Abstand. Auf anderen Systemen kann die Ausgabe anders aussehen. Folgerung: Formatwarnungen sind immer ernst zu nehmen.
+c) GCC warnt (gekürzt): „format '%d' expects argument of type 'int', but argument 3 has type 'double' [-Wformat=]“ und schlägt `%7f` vor. Das Verhalten des Programms ist undefiniert. Unter Linux auf x86-64 zeigte die Spalte `H` eine sinnlose, von Lauf zu Lauf wechselnde Zahl, und die folgenden Spalten verrutschten: Unter „Abstand“ stand die Höhe, unter „V“ der Abstand. Auf anderen Systemen kann die Ausgabe anders aussehen. Folgerung: Formatwarnungen sind immer ernst zu nehmen.
 :::
 
 ## Teil D: Fallrechner mit Eingabe
@@ -233,9 +242,9 @@ Die Datei `fallrechner.c` ist ein eigenständiges Programm mit eigener Funktion 
    Den Rückgabewert des letzten Programms zeigt unter Linux und macOS `echo $?` an, in PowerShell `$LASTEXITCODE`.
 3. Führen Sie den Selbsttest aus Teil B erneut aus. Jetzt darf die Liste `failures` leer sein.
 
-a) Was gibt Ihr Programm bei der Eingabe `12,5` aus? Erklären Sie das Ergebnis.
+a) *Falls Zeit:* Was gibt Ihr Programm bei der Eingabe `12,5` aus? Erklären Sie das Ergebnis.
 
-b) Was gibt es bei der Eingabe `-5` aus? Was müsste das Programm hier tun?
+b) *Falls Zeit:* Was gibt es bei der Eingabe `-5` aus? Was müsste das Programm hier tun?
 
 ### Ihre Antwort {.unnumbered}
 
@@ -348,10 +357,11 @@ Zeigen Sie der Laborbetreuung:
 | Unsinnige Zahlen, verrutschte Spalten; Warnung `format '%d' expects argument of type 'int'` | Umwandlungsangabe passt nicht zum Typ | `%f` für `double`, `%d` für `int` |
 | Eingelesener Wert erscheint als `0.000000` oder falsch; Warnung `format '%f' expects argument of type 'float *'` | `%f` statt `%lf` beim Einlesen in `double` | `scanf("%lf", &h)` |
 | Wert bleibt 0, oder das Programm stürzt nach der Eingabe ab; Warnung `expects argument of type 'double *', but argument 2 has type 'double'` | `&` vor der Variablen vergessen | `&h` übergeben |
+| `'t' undeclared` oder `'abstand' undeclared` | Variable erst unterhalb der Ausgabe angelegt | Variablen an der Stelle `TODO Teil B` oberhalb der Ausgabe deklarieren |
 | `undefined reference to 'sqrt'` (Linux) | Mathematikbibliothek nicht gebunden | `-lm` am Ende des Befehls |
 | Fallrechner gibt `-nan` aus | Negative Fallhöhe; Wurzel einer negativen Zahl | Eingabe prüfen (ab Termin 3) |
 | `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Ihre Dateien selbst ein | Befehl aus Teil B genau übernehmen |
-| `test_telemetrie` schlägt fehl, obwohl die Ausgabe stimmt | Zwei `printf` mit je `\n`, fehlende Einheit oder andere Nachkommastellen | Eine Zeile je Aufruf, Format wie in Teil B |
+| `test_telemetrie` schlägt fehl, obwohl die Ausgabe stimmt | Zwei `printf` mit je `\n`, fehlende Einheit, andere Nachkommastellen oder ein Vorzeichenfehler bei Zeit oder Abstand (`vs / g`, `boden_y - y`) | Eine Zeile je Aufruf, Format und Ausdrücke wie in Teil B |
 | Telemetrie fehlt in der Animation oder die Anzeige flackert | Terminal niedriger als 30 Zeilen | Terminal vergrößern oder `--ohne-animation` verwenden |
 | `telemetrie.txt` zeigt in einem anderen Editor Leerzeichen zwischen allen Zeichen | Windows PowerShell 5.1 schreibt umgeleitete Ausgaben als UTF-16 | Datei in VS Code öffnen |
 | `warning: unused parameter 'y'` bzw. `unused variable 'abstand'` | `(void)`-Zeile gelöscht, aber Größe nicht verwendet, oder Wert berechnet, aber nicht ausgegeben | Größe verwenden bzw. ausgeben |
@@ -361,7 +371,7 @@ Zeigen Sie der Laborbetreuung:
 
 *Lernziele und Denkschritte:* Teil A übt `printf` mit Feldbreite und Genauigkeit an echten Messwerten; Frage A b) trennt den gespeicherten Wert von seiner gerundeten Darstellung. Teil B verlangt das Aufstellen der Ausdrücke aus physikalischen Beziehungen und eine unabhängige Handrechnung mit Einheitenprüfung; Frage B a) unterscheidet analytisches Modell und Simulation. Teil C ist der didaktische Kern aus dem Kursplan („`double` für physikalische Größen“): Abschneiden gegenüber Runden, das Gedankenexperiment zum Stillstand und eine Formatwarnung. Teil D überträgt `scanf` mit Rückgabewertprüfung auf ein eigenes Programm; die Fragen D a) und b) bereiten Termin 3 (Verzweigungen, Wertebereichsprüfung) vor.
 
-*Zeit und Anspruch (Schätzung):* Teil A und B enthalten die meiste Schreibarbeit und erfahrungsgemäß die meisten Formatfehler; planen Sie dort Rundgänge ein. Die negative Null in Frage B b) tritt bei der naheliegenden Schreibweise `-vs / g` auf und ist als Beobachtungsanlass gedacht, nicht als Fangfrage; sie ist in den Fehlerquellen dokumentiert. Wer Teil C nicht schafft, sollte zumindest das Gedankenexperiment (Schritt 2) mündlich beantworten, da es Gegenstand der Ergebnissicherung ist.
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A, B, C 1–2 und D 1–3 (zusammen etwa 70 min einschließlich Ergebnissicherung); C 3, die Fragen D a) und b) sowie Teil E sind als „falls Zeit“ bzw. Zusatz gekennzeichnet. Teil A und B enthalten die meiste Schreibarbeit und erfahrungsgemäß die meisten Formatfehler; planen Sie dort Rundgänge ein. Die negative Null in Frage B b) tritt bei der naheliegenden Schreibweise `-vs / g` auf und ist als Beobachtungsanlass gedacht, nicht als Fangfrage; sie ist in den Fehlerquellen dokumentiert. Wer Teil C nicht schafft, sollte zumindest das Gedankenexperiment (Schritt 2) mündlich beantworten, da es Gegenstand der Ergebnissicherung ist.
 
 *Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine v1.2, `--ohne-animation`); die Handrechnungen wurden unabhängig mit Python nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build geprüft. Die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt; macOS ist nicht geprüft. Die Beobachtung zu `%d` für `double` (Teil C c) ist undefiniertes Verhalten und nur für Linux auf x86-64 belegt.
 :::

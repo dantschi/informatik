@@ -18,9 +18,9 @@ lab_02_freier_fall/
   tests/pruefe_labor02.c        Selbsttest – nicht verändern
 ```
 
-Engine und Schnittstelle sind dieselben wie in Labor 1. Sie können auch mit
-Ihrer eigenen `student_control.c` aus Labor 1 weiterarbeiten; setzen Sie dann
-den Schub für dieses Labor auf 0.
+Engine und Schnittstelle sind dieselben wie in Labor 1. Verwenden Sie die neue
+`student_control.c` aus diesem Paket: Sie setzt den Schub auf 0 und enthält
+die TODOs in der Reihenfolge, die das Laborblatt voraussetzt.
 
 ## Übersetzen und starten
 
@@ -67,7 +67,7 @@ mit Rückgabewert 1:
 | Test | prüft |
 |---|---|
 | `test_kein_schub` | Schub und Winkel bleiben 0 (freier Fall) |
-| `test_telemetrie` | genau eine Zeile je Aufruf; für `y = 1234.57` und `vs = -12.34` erscheinen `3.3 s`, `1234.6 m`, `1134.6 m` und `-12.3 m/s` |
+| `test_telemetrie` | genau eine Zeile je Aufruf; für `y = 1234.57` und `vs = -12.34` erscheinen `3.3 s`, `1234.6 m`, `1134.6 m` und `-12.3 m/s`, ohne falsches Vorzeichen bei Zeit oder Abstand |
 | `test_fallrechner` | Eingabe `2600` ergibt `37.4 s` und `138.9 m/s`, Rückgabewert 0 |
 | `test_fallrechner_eingabefehler` | Eingabe `abc` endet mit Rückgabewert 1 |
 

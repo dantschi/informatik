@@ -50,6 +50,7 @@ Jeder Vorlesungstermin folgt ab Termin 2 demselben Muster: ein kurzes Quiz zum v
 
 ```{=latex}
 \begingroup\scriptsize
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\tiny}
 ```
 
 ::: {style="font-size: 0.5em; line-height: 1.05;"}
@@ -968,11 +969,11 @@ Bearbeiten Sie die Aufgaben zuerst ohne Musterlösung und, wo es geht, ohne Rech
 - **Labor 1 „Hello Mars“:** Projekt übersetzen, Fehlermeldungen lesen, die Sonde vor dem Absturz bewahren
 - **Termin 2 „Daten & Operatoren“:**
   - Wie stellt ein Rechner Zahlen und Zeichen dar?
-  - Warum liefert `7 / 2` in C den Wert 3?
+  - Warum rechnet C manchmal anders als der Taschenrechner?
   - Wie gibt man Messwerte formatiert aus?
 
 ::: notes
 Im ersten Labortermin in dieser Woche setzen Sie das heute Gelernte am eigenen Rechner um. Sie übersetzen das Projekt „Mars Lander“, beobachten, wie die Sonde ohne Steuerung abstürzt, erzeugen bewusst Fehlermeldungen von Compiler und Linker und greifen mit einer ersten Zeile Code in die Steuerung ein. Bringen Sie Ihren Laptop mit installiertem GCC mit.
 
-Termin 2 behandelt Daten und Operatoren. Heute haben wir gesehen, dass im Speicher nur Bitmuster stehen. Wie aus diesen Bitmustern ganze Zahlen, Kommazahlen und Zeichen werden, ist die erste Frage des nächsten Termins. Die zweite betrifft eine Eigenheit von C, die regelmäßig für Überraschungen sorgt: Die Division zweier ganzer Zahlen liefert wieder eine ganze Zahl. Und schließlich lernen Sie, Messwerte wie die Höhe Ihrer Landesonde mit `printf` formatiert auszugeben – genau das brauchen Sie in Labor 2, wenn Sie die Telemetrie der Sonde protokollieren.
+Termin 2 behandelt Daten und Operatoren. Heute haben wir gesehen, dass im Speicher nur Bitmuster stehen. Wie aus diesen Bitmustern ganze Zahlen, Kommazahlen und Zeichen werden, ist die erste Frage des nächsten Termins. Die zweite betrifft Rechenergebnisse in C, die vom Taschenrechner abweichen und regelmäßig für Überraschungen sorgen; was dahintersteckt, finden Sie zu Beginn von Termin 2 selbst heraus. Und schließlich lernen Sie, Messwerte wie die Höhe Ihrer Landesonde mit `printf` formatiert auszugeben – genau das brauchen Sie in Labor 2, wenn Sie die Telemetrie der Sonde protokollieren.
 :::

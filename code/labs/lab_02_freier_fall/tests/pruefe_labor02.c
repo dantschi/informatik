@@ -11,6 +11,12 @@
 // lesen kann, was Ihr Code ausgibt, leitet er printf in einen Puffer um; das
 // main() des Fallrechners wird dafür umbenannt. Eingaben für den Fallrechner
 // schreibt der Test in die Datei pruefe_eingabe.txt und löscht sie danach.
+//
+// Hinweis für Lehrende: Ein Makro mit dem Namen einer Bibliotheksfunktion
+// (#define printf ...) nach #include <stdio.h> ist nach C17 7.1.3 formal
+// undefiniertes Verhalten. Es wird hier bewusst als Testtechnik eingesetzt
+// und ist mit GCC, Clang und MinGW-GCC erprobt; in eigenem Code nicht
+// nachahmen.
 #include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -74,14 +80,16 @@ int main(void) {
     // test_telemetrie: genau eine Zeile mit Flugzeit, Höhe, Abstand zum
     // Boden und Vertikalgeschwindigkeit, je eine Nachkommastelle und Einheit.
     // Erwartet für y = 1234.57 m und vs = -12.34 m/s: 3.3 s, 1234.6 m,
-    // 1134.6 m und -12.3 m/s.
+    // 1134.6 m und -12.3 m/s. Vorzeichenfehler (-3.3 s, -1134.6 m) fallen
+    // ausdrücklich durch.
     int zeilen = 0;
     for (size_t i = 0; i < belegt; i++) {
         if (puffer[i] == '\n') { zeilen++; }
     }
     int zeile_ok = zeilen == 1 && belegt > 0 && puffer[belegt - 1] == '\n';
     if (!zeile_ok || !enthaelt("3.3 s") || !enthaelt("1234.6 m")
-        || !enthaelt("1134.6 m") || !enthaelt("-12.3 m/s")) {
+        || !enthaelt("1134.6 m") || !enthaelt("-12.3 m/s")
+        || enthaelt("-3.3 s") || enthaelt("-1134.6 m")) {
         failures[count++] = "test_telemetrie";
     }
 

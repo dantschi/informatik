@@ -18,8 +18,12 @@ void student_control_logic(double x, double y, double hs, double vs,
     (void)vs;
     (void)fuel;
 
+    // TODO Teil B: Variablen g, boden_y, abstand und t anlegen. Sie stehen
+    //              hier, oberhalb der Ausgabe, weil eine Variable vor ihrer
+    //              Verwendung deklariert sein muss.
+
     // TODO Teil A: Telemetriezeile mit Höhe y und Geschwindigkeit vs ausgeben.
-    // TODO Teil B: Abstand zum Boden und Flugzeit berechnen und ergänzen.
+    //              In Teil B um Flugzeit t und Abstand erweitern.
 
     *out_power = 0;   // freier Fall: kein Schub
     *out_angle = 0;

@@ -83,7 +83,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bezeichner | Name einer Variablen, Funktion oder eines Typs; Groß- und Kleinschreibung werden unterschieden | Name; identifier | `hoehe`, `boden_y` | T2 |
 | Literal | Wert, der unmittelbar im Quelltext steht | Konstante (im C-Standard: constant); literal | `178`, `0xB2`, `2.5`, `'A'` | T2 |
 | Wertebereich | Menge der Werte, die ein Datentyp darstellen kann | range | `INT_MIN`, `INT_MAX` aus `<limits.h>` | T2 |
-| Überlauf | Ergebnis liegt außerhalb des Wertebereichs. Bei vorzeichenbehafteten Ganzzahlen undefiniertes Verhalten, bei vorzeichenlosen Rechnung modulo $2^n$ | overflow | `INT_MAX + 1` | T2 |
+| Überlauf | Ergebnis liegt außerhalb des Wertebereichs. Bei vorzeichenbehafteten Ganzzahlen (`int`, `long`) undefiniertes Verhalten, bei vorzeichenlosen Rechnung modulo $2^n$. Bei `signed char` und `short` wird zunächst in `int` gerechnet; erst die Rückwandlung eines zu großen Werts ist implementierungsabhängig | overflow | `INT_MAX + 1` | T2 |
 | Gleitkommazahl | Zahl in der Form Vorzeichen, Mantisse und Exponent zur Basis 2; im Kurs nach IEEE 754. Viele Dezimalbrüche wie 0,1 sind nur näherungsweise darstellbar | Fließkommazahl; floating-point number | `double` (64 Bit) | T2 |
 | Array | Zusammenhängende Folge von Elementen gleichen Typs, Zugriff über Index 0 bis $n-1$ ohne automatische Grenzprüfung | Feld; array | `double hoehe[7];` | T6 |
 | String | `char`-Array, dessen Zeichenfolge mit dem Nullzeichen `'\0'` endet; für $n$ Zeichen sind $n+1$ Elemente nötig | Zeichenkette; string | `char status[16];` | T6 |
@@ -96,12 +96,15 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Ausdruck | Verknüpfung von Operanden durch Operatoren, die einen Wert mit einem Typ liefert | expression | `strecke / zeit` | T2 |
-| Operator | Zeichen für eine Verknüpfung; einstellig (Vorzeichen, Cast) oder zweistellig (`+`, `-`, `*`, `/`, `%`, `=`) | operator | Vorrang und Auswertungsrichtung laut Vorrangtabelle | T2 |
+| Operator | Zeichen für eine Verknüpfung; einstellig (Vorzeichen, Cast) oder zweistellig (`+`, `-`, `*`, `/`, `%`, `=`) | operator | Vorrang und Assoziativität laut Vorrangtabelle | T2 |
+| Vorrang | Legt fest, welcher Operator stärker bindet, wenn verschiedene Operatoren ohne Klammern nebeneinanderstehen; bestimmt die Klammerung, nicht die zeitliche Reihenfolge der Operandenauswertung | Priorität, Rangfolge; precedence | `2 + 3 * 4` bedeutet `2 + (3 * 4)` | T2 |
+| Assoziativität | Richtung, in der Operatoren gleichen Vorrangs zusammengefasst werden; arithmetische Operatoren von links nach rechts, Zuweisungen von rechts nach links | associativity | `10 - 4 - 3` bedeutet `(10 - 4) - 3` | T2 |
 | Zuweisung | Berechnet zuerst den Ausdruck rechts und speichert das Ergebnis dann in der Variablen links; kein mathematisches Gleichheitszeichen | assignment | `h = h - 10.0;`, `h -= 10.0;` | T2 |
 | Ganzzahldivision | Division zweier ganzzahliger Operanden; der Nachkommaanteil wird in Richtung 0 abgeschnitten | integer division | `7 / 2` ergibt 3, `-17 / 5` ergibt −3 | T2 |
-| Restoperator | Rest der Ganzzahldivision; es gilt `(a / b) * b + a % b == a`, das Vorzeichen folgt dem Dividenden | Modulo-Operator (umgangssprachlich); remainder operator | `-17 % 5` ergibt −2 | T2 |
-| Implizite Umwandlung | Vom Compiler selbstständig ausgeführte Typumwandlung: in gemischten Ausdrücken zum größeren Typ (`int` → `double`), bei der Zuweisung in den Typ der Zielvariablen, nach `int` unter Abschneiden der Nachkommastellen | übliche arithmetische Umwandlungen; implicit conversion | `double v = 7 / 2;` ergibt 3.0 | T2 |
+| Restoperator | Rest der Ganzzahldivision; für `b ≠ 0` (und darstellbares `a / b`) gilt `(a / b) * b + a % b == a`, ein Rest ungleich 0 hat das Vorzeichen des Dividenden | Modulo-Operator (umgangssprachlich); remainder operator | `-17 % 5` ergibt −2 | T2 |
+| Implizite Umwandlung | Vom Compiler selbstständig ausgeführte Typumwandlung: in gemischten Ausdrücken zum größeren Typ (`int` → `double`), bei der Zuweisung in den Typ der Zielvariablen, nach `int` unter Abschneiden der Nachkommastellen | implicit conversion; die Umwandlungen in gemischten Ausdrücken heißen im Standard „übliche arithmetische Umwandlungen“ (usual arithmetic conversions) und sind ein Teilfall | `double v = 7 / 2;` ergibt 3.0 | T2 |
 | Cast | Explizite Typumwandlung durch den Zieltyp in runden Klammern; einstelliger Operator, der nur den Wert für diesen Ausdruck umwandelt | explizite Typumwandlung, Typumwandlungsoperator; cast | `(double)summe / n` | T2 |
+| Escape-Sequenz | Folge aus Rückstrich und Zeichen für ein Zeichen, das sich nicht direkt in eine Zeichenkette schreiben lässt | escape sequence | `\n` Zeilenende, `\t` Tabulator, `\0` Nullzeichen | T1 (`\n`), T2 |
 | Formatstring | Erstes Argument von `printf` bzw. `scanf`: gewöhnlicher Text und Umwandlungsangaben | Formatzeichenkette; format string | `"H = %7.1f m\n"` | T2 |
 | Umwandlungsangabe | Platzhalter im Formatstring, beginnend mit `%`, der Typ und Darstellung eines Arguments festlegt; muss zum Typ des Arguments passen | Formatangabe, Formatelement; conversion specification | `%d`, `%f`, `%x`, `%c`; in `scanf` für `double` `%lf` | T2 |
 | Feldbreite | Mindestanzahl der ausgegebenen Zeichen; kürzere Ausgaben werden links mit Leerzeichen aufgefüllt, längere nicht abgeschnitten | field width | `%7.1f`: Breite 7 | T2 |
@@ -116,7 +119,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5 |
 | Stack-Frame | Speicherbereich auf dem Aufrufstapel für einen Funktionsaufruf mit Parametern, lokalen Variablen und Rücksprunginformation. Übliches Implementierungsmodell; der C-Standard schreibt keinen Stapel vor. Vom Stapel als Datenstruktur zu unterscheiden. | Aufrufrahmen; stack frame | — | T5 |
 | Zeiger | Variable, deren Wert die Adresse eines Objekts ist | Pointer | `double *p = &v;` | T7; als Vorgabe `*out_power` bereits in L1 |
-| Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7 |
+| Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7; bei `scanf` bereits T2 |
 | Dereferenzierung | Zugriff auf das Objekt, auf das ein Zeiger verweist. In einer Deklaration kennzeichnet `*` einen Zeigertyp, zweistellig die Multiplikation. | Indirektion; dereference | `*p` | T7 |
 | Wertübergabe | Der Parameter erhält eine Kopie des Arguments; Änderungen am Parameter wirken nicht auf den Aufrufer. In C die einzige Übergabeart. | Call-by-Value | `void f(int x)` | T5 |
 | Referenzübergabe | Die Funktion greift auf das Objekt des Aufrufers zu. In C nachgebildet, indem die Adresse als Wert übergeben und dereferenziert wird; C++ kennt zusätzlich Referenzparameter. | Call-by-Reference (Gliederung, Termin 7) | C: `void f(int *x)`; C++: `void f(int &x)` | T7 |
@@ -129,6 +132,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
 | Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
+| Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
+| Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
 
 ## Qualität und Ausblick

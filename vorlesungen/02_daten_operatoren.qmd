@@ -51,7 +51,7 @@ In Termin 1 haben Sie gesehen, wie aus Quelltext ein ausführbares Programm ents
 
 Der Weg führt in vier Schritten dorthin. Zuerst klären wir, wie ganze Zahlen im Dual- und Hexadezimalsystem dargestellt werden und warum ein Bitmuster erst durch seine Deutung eine Bedeutung erhält. Daraus folgt der Begriff des Datentyps: Er legt fest, wie viele Bits eine Variable belegt und wie sie gedeutet werden. Mit Variablen und Typen können wir Ausdrücke bilden; hier liegt die Antwort auf die Einstiegsfrage. Zum Schluss geben wir Werte mit `printf` formatiert aus und lesen sie mit `scanf` ein.
 
-Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. *Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 15, Variablen und Datentypen 15, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min.
+Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. *Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 15, Variablen und Datentypen 15, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „`sizeof` und `<limits.h>`“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout; „Zahlen im Rechner“ lässt sich auf eine Wiederholung kürzen, wenn die Digitaltechnik Zahlensysteme bereits behandelt hat.
 :::
 
 ## Termin 2: Lernziele
@@ -66,7 +66,7 @@ Am Ende dieses Termins können Sie
 ::: notes
 Die Lernziele beschreiben, was Sie nach dem Termin selbstständig können sollen, und zwar ohne Rechner, so wie in der Klausur. Das erste Ziel betrifft die Zahlendarstellung. Sie werden im Labor und später in der Hardwareprogrammierung ständig hexadezimale Werte lesen, etwa in Registerbeschreibungen von Mikrocontrollern oder in Ausgaben des Compilers. Wer Dual- und Hexadezimaldarstellung sicher ineinander umrechnet, versteht diese Angaben ohne Taschenrechner.
 
-Das zweite und dritte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, etwa von `7 / 2 * 2.5`.
+Das zweite und dritte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.
 
 Das vierte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.
 :::
@@ -88,7 +88,7 @@ void student_control_logic(double x, double y,
 ::: notes
 Bevor wir in die Zahlendarstellung einsteigen, lohnt ein Blick auf das Projekt. Die Funktion `student_control_logic` kennen Sie aus Labor 1: Die Simulation ruft sie alle 0,1 s auf und übergibt den aktuellen Zustand der Sonde. Die Parameterliste nennt vor jedem Namen einen Datentyp. Die Position `x` (horizontale Weite) und `y` (Höhe) sowie die Geschwindigkeiten `hs` (horizontal) und `vs` (vertikal, negativ beim Sinken) sind vom Typ `double`. Der Tankinhalt `fuel` ist vom Typ `int`, ebenso die beiden Stellwerte, die Ihre Steuerung über die Zeiger `out_power` und `out_angle` zurückgibt. Was der Stern bei den Zeigern bedeutet, lernen Sie in Termin 7.
 
-Diese Auswahl ist eine Entwurfsentscheidung. Die Schubstufe kann nur die Werte 0 bis 5 annehmen; eine Stufe 2,7 gibt es nicht. Der Tankinhalt wird an der Schnittstelle in ganzen Litern gemeldet. Positionen und Geschwindigkeiten ändern sich dagegen in jedem Zeitschritt um Bruchteile: Bei der Fallbeschleunigung des Mars von $3{,}711\,\mathrm{m/s^2}$ wächst die Sinkgeschwindigkeit in 0,1 s um $0{,}3711\,\mathrm{m/s}$.
+Diese Auswahl ist eine Entwurfsentscheidung. Die Schubstufe kann nur die Werte 0 bis 5 annehmen; eine Stufe 2,7 gibt es nicht. Der Tankinhalt wird an der Schnittstelle in ganzen Litern gemeldet. Positionen und Geschwindigkeiten ändern sich dagegen in jedem Zeitschritt um Bruchteile: Bei der Fallbeschleunigung des Mars von $3{,}711\,\mathrm{m/s^2}$ ändert sich die Vertikalgeschwindigkeit `vs` in 0,1 s um $-0{,}3711\,\mathrm{m/s}$; die Sonde sinkt also in jedem Schritt etwas schneller.
 
 Die Frage auf der Folie begleitet uns durch den Termin. Wenn Sie am Ende wissen, wie `int` und `double` gespeichert werden und was beim Rechnen mit ihnen geschieht, können Sie begründen, warum eine Simulation mit ganzzahligen Geschwindigkeiten nicht funktionieren würde, und warum man umgekehrt nicht einfach alles als `double` speichert. Die Antwort folgt auf der Folie „Welcher Typ für welche Größe?“.
 :::
@@ -245,7 +245,7 @@ printf("0x%02X\n", status);     // 0xB2
 ::: notes
 Ein Literal ist ein Wert, der unmittelbar im Quelltext steht, etwa `178` oder `2.5`. Ganzzahlige Literale können in C dezimal oder mit dem Präfix `0x` (bzw. `0X`) hexadezimal geschrieben werden. `0xB2` und `178` bezeichnen denselben Wert; der Compiler erzeugt in beiden Fällen dasselbe Bitmuster. Die Schreibweise ist also nur eine Hilfe für Menschen: Ein Statusbyte eines Sensors oder eine Registeradresse liest sich hexadezimal leichter, weil man die Bits direkt erkennt.
 
-Das Beispiel gibt denselben Wert dreimal aus. Die Umwandlungsangabe `%d` gibt ihn dezimal aus, `%x` hexadezimal mit Kleinbuchstaben und ohne Präfix. Die dritte Zeile schreibt das Präfix `0x` als gewöhnlichen Text in den Formatstring; `%02X` gibt mindestens zwei Ziffern in Großbuchstaben aus und füllt links mit Nullen auf. Die Kommentare zeigen die Ausgaben, gemessen mit GCC 13.3 unter Ubuntu 24.04; was die Angaben zwischen `%` und Buchstabe genau bedeuten, folgt im Abschnitt „Ein- und Ausgabe“.
+Die erste Zeile legt eine Variable `status` vom Typ `int` an und gibt ihr den Anfangswert `0xB2`; Variablen behandelt der nächste Abschnitt genauer. Das Beispiel gibt denselben Wert dreimal aus. Die Umwandlungsangabe `%d` gibt ihn dezimal aus, `%x` hexadezimal mit Kleinbuchstaben und ohne Präfix. Die dritte Zeile schreibt das Präfix `0x` als gewöhnlichen Text in den Formatstring; `%02X` gibt mindestens zwei Ziffern in Großbuchstaben aus und füllt links mit Nullen auf. Die Kommentare zeigen die Ausgaben, gemessen mit GCC 13.3 unter Ubuntu 24.04; was die Angaben zwischen `%` und Buchstabe genau bedeuten, folgt im Abschnitt „Ein- und Ausgabe“.
 
 Eine Schreibweise für Dualzahlen wie `0b10110010` gibt es im C-Standard erst seit C23. GCC kennt sie schon länger als Erweiterung, meldet mit `-std=c17 -pedantic` aber eine Warnung. Im Kurs verwenden wir daher hexadezimale Literale. Vorsicht bei führenden Nullen: `017` ist in C eine Oktalzahl (Basis 8) mit dem Wert 15. Schreiben Sie ganze Zahlen deshalb nie mit führender Null, es sei denn, Sie meinen ausdrücklich oktal.
 :::
@@ -325,9 +325,9 @@ schritte = 0;             // Zuweisung
 ::: notes
 Eine Variable ist ein benannter Speicherplatz. Sie hat einen Namen, einen Datentyp, einen Wert und eine Adresse im Speicher. Bevor eine Variable verwendet werden darf, muss sie deklariert werden: Die Deklaration nennt zuerst den Typ und dann den Namen, abgeschlossen mit einem Semikolon. In der ersten Zeile des Beispiels wird die Variable `fuel` vom Typ `int` angelegt und sofort mit dem Wert 1500 initialisiert, also mit einem Anfangswert versehen. Die Variable `schritte` wird ohne Anfangswert deklariert und erst in der nächsten Zeile durch eine Zuweisung auf 0 gesetzt.
 
-Der Unterschied ist wichtig. Eine lokale Variable, also eine innerhalb einer Funktion wie `main` deklarierte Variable, enthält ohne Initialisierung einen unbestimmten Wert, oft einfach das Bitmuster, das zufällig noch an dieser Stelle im Speicher stand. Wird ein solcher Wert gelesen, ist das Verhalten des Programms undefiniert; GCC warnt mit `-Wall` in einfachen Fällen mit „`'x' is used uninitialized`“. Gewöhnen Sie sich an, Variablen bei der Deklaration zu initialisieren.
+Der Unterschied ist wichtig. Eine lokale Variable, also eine innerhalb einer Funktion wie `main` deklarierte Variable, enthält ohne Initialisierung einen unbestimmten Wert, oft einfach das Bitmuster, das zufällig noch an dieser Stelle im Speicher stand. Ein solcher Wert darf nicht verwendet werden: Das Ergebnis ist unvorhersagbar, in vielen Fällen ist das Verhalten sogar undefiniert (C17, Abschnitt 6.3.2.1). GCC warnt mit `-Wall` in einfachen Fällen mit „`'x' is used uninitialized`“. Gewöhnen Sie sich an, Variablen bei der Deklaration zu initialisieren.
 
-Den Namen einer Variablen nennt man Bezeichner (englisch *identifier*). Er besteht aus Buchstaben, Ziffern und dem Unterstrich, darf nicht mit einer Ziffer beginnen und kein Schlüsselwort wie `int` oder `return` sein. `Hoehe` und `hoehe` sind verschiedene Bezeichner. Verzichten Sie auf Umlaute; sie sind nicht auf allen Compilern zulässig. Wählen Sie sprechende Namen und nennen Sie bei physikalischen Größen die Einheit im Namen oder im Kommentar, etwa `hoehe_m`. Das beugt Einheitenverwechslungen vor; eine solche Verwechslung führte 1999 zum Verlust der Raumsonde Mars Climate Orbiter, weil eine Bodensoftware Impulswerte in Pfund-Sekunden statt in Newton-Sekunden lieferte.
+Den Namen einer Variablen nennt man Bezeichner (englisch *identifier*). Er besteht aus Buchstaben, Ziffern und dem Unterstrich, darf nicht mit einer Ziffer beginnen und kein Schlüsselwort wie `int` oder `return` sein. `Hoehe` und `hoehe` sind verschiedene Bezeichner. Verzichten Sie auf Umlaute; sie sind nicht auf allen Compilern zulässig. Wählen Sie sprechende Namen und nennen Sie bei physikalischen Größen die Einheit im Namen oder im Kommentar, etwa `hoehe_m`. Das beugt Einheitenverwechslungen vor; eine solche Verwechslung führte 1999 zum Verlust der Raumsonde Mars Climate Orbiter, weil eine Bodensoftware Impulswerte in Pfund-Sekunden statt in Newton-Sekunden lieferte (Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, NASA, 10. November 1999).
 :::
 
 ## Ganzzahltypen
@@ -378,7 +378,7 @@ Weil die Größen der Typen von der Plattform abhängen, bietet C zwei Werkzeuge
 
 Das Programm wurde mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner übersetzt und ausgeführt; die Ausgabe ist darunter abgedruckt. Sie bestätigt die Tabelle der vorigen Folie: `int` belegt dort 4 Byte = 32 Bit, und der Wertebereich reicht von $-2^{31} = -2\,147\,483\,648$ bis $2^{31} - 1 = 2\,147\,483\,647$. Auf einer anderen Plattform kann die Ausgabe abweichen. Das Programm ist gerade deshalb nützlich: Es zeigt Ihnen die tatsächlichen Werte Ihres Systems, ohne dass Sie Dokumentation suchen müssen.
 
-Verwenden Sie die Konstanten aus `<limits.h>`, statt Grenzen als Zahlen in den Quelltext zu schreiben. Eine Prüfung wie `if (wert > INT_MAX / 2)` bleibt auf jeder Plattform richtig; mit einer fest eingetragenen Zahl 1073741823 dagegen nicht. Wie Sie das Programm selbst übersetzen, wissen Sie aus Labor 1; probieren Sie es zu Hause auch mit `long` aus.
+Verwenden Sie die Konstanten aus `<limits.h>`, statt Grenzen als Zahlen in den Quelltext zu schreiben. Ein Vergleich mit `INT_MAX / 2` bleibt auf jeder Plattform richtig; mit einer fest eingetragenen Zahl 1073741823 dagegen nicht. Wie Sie das Programm selbst übersetzen, wissen Sie aus Labor 1; probieren Sie es zu Hause auch mit `long` aus.
 :::
 
 ## Überlauf: wenn der Wertebereich nicht reicht
@@ -392,15 +392,15 @@ a = a + 1;            // undefiniertes Verhalten
 ```
 
 - Vorzeichenlos: Rechnung modulo $2^n$
-- Vorzeichenbehaftet: **undefiniertes Verhalten**, auch wenn ein Testlauf „passt“
+- Vorzeichenbehaftet (`int`, `long`): **undefiniertes Verhalten**, auch wenn ein Testlauf „passt“
 - Abhilfe: Wertebereich abschätzen, größeren Typ wählen
 
 ::: notes
-Was geschieht, wenn ein Ergebnis nicht in den Wertebereich passt? C unterscheidet hier streng zwischen vorzeichenlosen und vorzeichenbehafteten Typen. Für vorzeichenlose Typen ist das Verhalten genau festgelegt: Es wird modulo $2^n$ gerechnet, das heißt, überzählige Stellen fallen weg, wie bei einem Kilometerzähler, der von 99 999 auf 00 000 springt. Im Beispiel wird `z + 1` zunächst als `int` mit dem Wert 256 berechnet; bei der Zuweisung an den 8-Bit-Typ bleibt $256 \bmod 256 = 0$.
+Was geschieht, wenn ein Ergebnis nicht in den Wertebereich passt? C unterscheidet hier streng zwischen vorzeichenlosen und vorzeichenbehafteten Typen. Für vorzeichenlose Typen ist das Verhalten genau festgelegt: Es wird modulo $2^n$ gerechnet, das heißt, überzählige Stellen fallen weg, wie bei einem Kilometerzähler, der von 99 999 auf 00 000 springt. Im Beispiel wird `z + 1` zunächst als `int` mit dem Wert 256 berechnet; bei der Zuweisung an den 8-Bit-Typ bleibt $256 \bmod 256 = 0$. Der C-Standard sagt dazu genau genommen, dass vorzeichenlose Rechnungen nicht überlaufen, sondern stets modulo $2^n$ reduziert werden (C17, Abschnitt 6.2.5, Absatz 9).
 
-Für vorzeichenbehaftete Typen ist ein Überlauf dagegen undefiniertes Verhalten. Das bedeutet: Der C-Standard stellt keinerlei Anforderung an das Ergebnis. Auf vielen Rechnern erhält man bei einem einfachen Testlauf −2 147 483 648, weil das Addierwerk im Zweierkomplement überläuft. Darauf dürfen Sie sich aber nicht verlassen. Optimierende Compiler gehen davon aus, dass ein solcher Überlauf nie vorkommt, und können Prüfungen, die nur bei einem Überlauf wirken würden, ganz entfernen. Ein beobachtetes Ergebnis ist deshalb kein Nachweis für das Verhalten.
+Für vorzeichenbehaftete Typen ist ein Überlauf dagegen undefiniertes Verhalten. Das bedeutet: Der C-Standard stellt keinerlei Anforderung an das Ergebnis. Auf vielen Rechnern erhält man bei einem einfachen Testlauf −2 147 483 648, weil das Addierwerk im Zweierkomplement überläuft. Darauf dürfen Sie sich aber nicht verlassen. Optimierende Compiler gehen davon aus, dass ein solcher Überlauf nie vorkommt, und können Prüfungen, die nur bei einem Überlauf wirken würden, ganz entfernen. Ein beobachtetes Ergebnis ist deshalb kein Nachweis für das Verhalten (C17, Abschnitt 6.5, Absatz 5). Eine Feinheit betrifft die kleinen Typen `signed char` und `short`: Mit ihnen wird zunächst in `int` gerechnet, ein Überlauf entsteht erst beim Zurückspeichern. Das Ergebnis dieser Umwandlung ist implementierungsabhängig, nicht undefiniert; GCC rechnet modulo $2^n$ (C17, Abschnitt 6.3.1.3).
 
-In der Praxis heißt das: Schätzen Sie vor der Wahl des Typs ab, wie groß ein Wert höchstens werden kann. Wer etwa Millisekunden seit dem Start eines Geräts in einem 32-Bit-`int` zählt, erreicht `INT_MAX` nach etwa 24,8 Tagen. Solche Fehler sind in realen Systemen vorgekommen; eine Randwertanalyse, wie sie Termin 10 behandelt, deckt sie auf.
+In der Praxis heißt das: Schätzen Sie vor der Wahl des Typs ab, wie groß ein Wert höchstens werden kann. Wer etwa Millisekunden seit dem Start eines Geräts in einem 32-Bit-`int` zählt, erreicht `INT_MAX` nach etwa 24,9 Tagen. Eine Randwertanalyse, wie sie Termin 10 behandelt, deckt solche Grenzen auf.
 :::
 
 ## Gleitkommazahlen: `double`
@@ -421,7 +421,7 @@ Für Größen mit Nachkommastellen verwendet C Gleitkommazahlen. Die Idee kennen
 
 Auf allen Plattformen des Kurses folgt `double` dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa $10^{308}$. Der Typ `float` belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die Bits im Einzelnen belegt werden, behandelt die Digitaltechnik.
 
-Gleitkomma-Literale enthalten einen Dezimalpunkt oder einen Exponenten: `2700.0`, `3.711` oder `1.5e-3` für $1{,}5 \cdot 10^{-3}$. Achtung: C verwendet den Punkt, nicht das Komma. `2700` ohne Punkt ist ein `int`-Literal; das wird bei der Einstiegsfrage noch wichtig. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs `double`.
+Gleitkomma-Literale enthalten einen Dezimalpunkt oder einen Exponenten: `2700.0`, `3.711` oder `1.5e-3` für $1{,}5 \cdot 10^{-3}$. Achtung: C verwendet den Punkt, nicht das Komma. `2700` ohne Punkt ist ein `int`-Literal; das wird im Abschnitt „Rechnen mit Ausdrücken“ wichtig. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs `double`.
 :::
 
 ## Gleitkommazahlen sind nicht exakt
@@ -471,7 +471,7 @@ Einige Zeichen lassen sich nicht direkt tippen. Für sie gibt es Escape-Sequenze
 | Größe im Projekt | Typ | Begründung |
 |---|---|---|
 | Höhe `y` in m | `double` | ändert sich je Schritt um Bruchteile |
-| Sinkgeschwindigkeit `vs` in m/s | `double` | +0,3711 m/s je 0,1 s im freien Fall |
+| Vertikalgeschwindigkeit `vs` in m/s | `double` | −0,3711 m/s je 0,1 s im freien Fall |
 | Tankinhalt `fuel` in l | `int` | Schnittstelle meldet ganze Liter |
 | Schubstufe 0 bis 5 | `int` | nur ganzzahlige Stufen |
 | Anzahl der Simulationsschritte | `int` | Zählgröße, unter 2,1 · 10⁹ |
@@ -480,7 +480,7 @@ Einige Zeichen lassen sich nicht direkt tippen. Für sie gibt es Escape-Sequenze
 Faustregel: Zählen → Ganzzahltyp, Messen → `double`
 
 ::: notes
-Mit diesem Wissen lässt sich die Projektfrage vom Anfang beantworten. Physikalische Messgrößen wie Höhe, Geschwindigkeit oder Zeit sind kontinuierlich und ändern sich in kleinen Schritten. Im freien Fall nimmt die Sinkgeschwindigkeit pro Simulationsschritt um $3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} = 0{,}3711\,\mathrm{m/s}$ zu. Wäre `vs` ein `int`, würde dieser Zuwachs bei jeder Zuweisung auf 0 abgeschnitten, wie wir im nächsten Abschnitt sehen werden. Die Sonde würde in der Luft stehen bleiben, und die Simulation wäre physikalisch sinnlos. Deshalb sind Positionen und Geschwindigkeiten vom Typ `double`.
+Mit diesem Wissen lässt sich die Projektfrage vom Anfang beantworten. Physikalische Messgrößen wie Höhe, Geschwindigkeit oder Zeit sind kontinuierlich und ändern sich in kleinen Schritten. Im freien Fall ändert sich die Vertikalgeschwindigkeit `vs` (positiv nach oben, negativ beim Sinken) pro Simulationsschritt um $-3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} = -0{,}3711\,\mathrm{m/s}$. Wäre `vs` ein `int`, würde diese Änderung bei jeder Zuweisung auf 0 abgeschnitten, wie wir im nächsten Abschnitt sehen werden. Die Sonde würde in der Luft stehen bleiben, und die Simulation wäre physikalisch sinnlos. Deshalb sind Positionen und Geschwindigkeiten vom Typ `double`.
 
 Für zählende Größen ist ein Ganzzahltyp dagegen die bessere Wahl. Schubstufen sind von Natur aus ganzzahlig, ebenso die Anzahl der Simulationsschritte. Ganzzahlen sind exakt: Es gibt keine Rundungsfehler, und Vergleiche mit `==` sind zuverlässig. Beim Tankinhalt ist die Wahl eine Entscheidung der Schnittstelle: Die Engine rechnet intern genauer und meldet der Steuerung nur ganze Liter.
 
@@ -492,22 +492,22 @@ Das Statusbyte steht für einen typischen Fall der Hardwareprogrammierung: Ein S
 **Übungsblatt 2, Aufgabe 1** · Bearbeitung 10 min · Besprechung 5 min
 
 a) $\mathrm{0x6C}$ → dual und dezimal
-b) $201_{10}$ → dual und hexadezimal
+b) $201_{10}$ → dual, hexadezimal und als C-Literal
 c) Welchen Wert hat das Bitmuster aus b) als 8-Bit-Zweierkomplement?
-d) Kleinster passender Typ aus `signed char`, `unsigned char`, `short`, `int` für drei Größen (siehe Blatt)
+d) Passender Typ für vier Größen (siehe Blatt): ganzzahlig möglichst klein, sonst `double`
 
 Ohne Taschenrechner, wie in der Klausur.
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Aufgabe einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) nennt auf dem Blatt drei Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit).
+*Ablauf:* Bearbeiten Sie die Aufgabe einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) nennt auf dem Blatt vier Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit); zur Auswahl stehen `signed char`, `unsigned char`, `short`, `int` und `double`.
 
 *Musterlösung:* a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: 6 = `0110`, C = `1100`, also $\mathrm{0x6C} = 0110\,1100_2$. Dezimal: $6 \cdot 16 + 12 = 108$; Probe über die Gewichte $64 + 32 + 8 + 4 = 108$.
 
-b) Restwertmethode: $201 : 2 = 100$ Rest 1, $100 : 2 = 50$ Rest 0, $50 : 2 = 25$ Rest 0, $25 : 2 = 12$ Rest 1, $12 : 2 = 6$ Rest 0, $6 : 2 = 3$ Rest 0, $3 : 2 = 1$ Rest 1, $1 : 2 = 0$ Rest 1. Von unten gelesen: $1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$.
+b) Restwertmethode: $201 : 2 = 100$ Rest 1, $100 : 2 = 50$ Rest 0, $50 : 2 = 25$ Rest 0, $25 : 2 = 12$ Rest 1, $12 : 2 = 6$ Rest 0, $6 : 2 = 3$ Rest 0, $3 : 2 = 1$ Rest 1, $1 : 2 = 0$ Rest 1. Von unten gelesen: $1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`.
 
 c) Das höchstwertige Bit ist 1, also ist der Wert negativ: $201 - 256 = -55$. Alternativ über die Gewichte $-128 + 64 + 8 + 1 = -55$.
 
-d) Höhe in ganzen Metern von 0 bis 3000: `short` (bis 32 767), denn beide `char`-Typen reichen nur bis 127 bzw. 255. Anzahl der Simulationsschritte für 2 h bei 0,1 s: $7200 \cdot 10 = 72\,000$ Schritte, das übersteigt `short`; also `int`. Temperatur in ganzen Grad Celsius von −120 bis +30: `signed char` (−128 bis 127) genügt.
+d) Höhe in ganzen Metern von 0 bis 3000: `short` (bis 32 767), denn beide `char`-Typen reichen nur bis 127 bzw. 255. Anzahl der Simulationsschritte für 2 h bei 0,1 s: $7200 \cdot 10 = 72\,000$ Schritte, das übersteigt `short`; also `int`. Temperatur in ganzen Grad Celsius von −120 bis +30: `signed char` (−128 bis 127) genügt. Akkuspannung von 0 bis 12,6 V mit 0,01 V Auflösung: `double`, weil sie eine Messgröße mit Nachkommastellen ist; ganzzahlig in Einheiten von 0,01 V (`short`) ist mit Begründung ebenfalls richtig.
 
 *Typische Fehler:* Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass `unsigned char` keine negativen Werte aufnimmt.
 :::
@@ -545,7 +545,7 @@ Das Gleichheitszeichen hat in C eine andere Bedeutung als in der Mathematik. `fu
 
 Diese Reihenfolge ist der Schlüssel zum Verständnis vieler Programme. Die Engine der Simulation aktualisiert in jedem Schritt die Geschwindigkeit nach genau diesem Muster: neue Geschwindigkeit gleich alte Geschwindigkeit plus Beschleunigung mal Zeitschritt. Im Beispiel ist die Beschleunigung die Fallbeschleunigung des Mars, und weil die Sonde sinkt, wird die Geschwindigkeit negativer.
 
-Für das häufige Muster „Variable verändern“ gibt es Kurzformen. `vs -= 3.711 * 0.1` bedeutet dasselbe wie `vs = vs - (3.711 * 0.1)`; die rechte Seite wird dabei als Ganzes geklammert. Entsprechend gibt es `+=`, `*=` und `/=`. Die Engine verwendet diese Form, etwa `s.vs += a_y * dt_physics`. Die Operatoren `++` und `--`, die um genau eins erhöhen oder verringern, behandeln wir mit den Schleifen in Termin 4.
+Für das häufige Muster „Variable verändern“ gibt es Kurzformen. `vs -= 3.711 * 0.1` bedeutet dasselbe wie `vs = vs - (3.711 * 0.1)`; die rechte Seite wird dabei als Ganzes geklammert. Entsprechend gibt es `+=`, `*=` und `/=`. Die Engine verwendet diese Form für die Vertikalgeschwindigkeit, sinngemäß `vs += a_y * dt`; im Original steht `s.vs` statt `vs`, eine Schreibweise, die Termin 8 erklärt. Die Operatoren `++` und `--`, die um genau eins erhöhen oder verringern, behandeln wir mit den Schleifen in Termin 4.
 :::
 
 ## Arithmetische Operatoren
@@ -573,8 +573,8 @@ Der Restoperator `%` liefert den Rest der Ganzzahldivision: 7 geteilt durch 2 er
 ## Ganzzahldivision und Rest
 
 - `/` schneidet die Nachkommastellen ab, Richtung 0 (kein Runden)
-- `%` liefert den Rest; es gilt immer `(a / b) * b + a % b == a`
-- Vorzeichen des Rests = Vorzeichen von `a`
+- `%` liefert den Rest: `(a / b) * b + a % b == a`
+- Ein Rest ungleich 0 hat das Vorzeichen von `a`
 - Division durch 0 bei Ganzzahlen: undefiniertes Verhalten
 
 | Ausdruck | `17 / 5` | `17 % 5` | `-17 / 5` | `-17 % 5` | `2 / 3` |
@@ -584,18 +584,18 @@ Der Restoperator `%` liefert den Rest der Ganzzahldivision: 7 geteilt durch 2 er
 Anwendung: 135 s → `135 / 60` = 2 min und `135 % 60` = 15 s
 
 ::: notes
-Die Ganzzahldivision schneidet den Nachkommaanteil ab. Sie rundet nicht: `17 / 5` ergibt 3, obwohl $17 / 5 = 3{,}4$ ist, und auch `19 / 5` ergibt 3, obwohl $3{,}8$ näher an 4 liegt. Seit C99 ist festgelegt, dass in Richtung 0 abgeschnitten wird. Bei negativen Ergebnissen bedeutet das: `-17 / 5` ergibt −3, nicht −4.
+Die Ganzzahldivision schneidet den Nachkommaanteil ab. Sie rundet nicht: `17 / 5` ergibt 3, obwohl $17 / 5 = 3{,}4$ ist, und auch `19 / 5` ergibt 3, obwohl $3{,}8$ näher an 4 liegt. Seit C99 ist festgelegt, dass in Richtung 0 abgeschnitten wird (C17, Abschnitt 6.5.5, Absatz 6). Bei negativen Ergebnissen bedeutet das: `-17 / 5` ergibt −3, nicht −4.
 
-Der Rest ist so definiert, dass die Gleichung `(a / b) * b + a % b == a` immer stimmt. Daraus folgt der Wert von `-17 % 5`: Mit dem Quotienten −3 ergibt sich $-17 - (-3 \cdot 5) = -2$. Der Rest hat also dasselbe Vorzeichen wie der linke Operand. Das unterscheidet `%` von der mathematischen Modulo-Operation, die stets einen nicht negativen Rest liefert. Für nicht negative Operanden, den häufigsten Fall, gibt es keinen Unterschied. Ein ganzzahliges Ergebnis kleiner als 1, wie bei `2 / 3`, wird zu 0; das ist die häufigste Ursache für unerwartete Nullen in Programmen.
+Der Rest ist so definiert, dass die Gleichung `(a / b) * b + a % b == a` stimmt, sofern der Quotient darstellbar ist, also insbesondere `b` ungleich 0. Daraus folgt der Wert von `-17 % 5`: Mit dem Quotienten −3 ergibt sich $-17 - (-3 \cdot 5) = -2$. Ein von 0 verschiedener Rest hat also dasselbe Vorzeichen wie der linke Operand. Das unterscheidet `%` von der mathematischen Modulo-Operation, die stets einen nicht negativen Rest liefert. Für nicht negative Operanden, den häufigsten Fall, gibt es keinen Unterschied. Ein ganzzahliges Ergebnis kleiner als 1, wie bei `2 / 3`, wird zu 0; das ist die häufigste Ursache für unerwartete Nullen in Programmen.
 
 Eine Ganzzahldivision durch 0 ist undefiniertes Verhalten; meist bricht das Programm mit einem Laufzeitfehler ab. Prüfen Sie Divisoren, die aus Eingaben stammen, deshalb vorher.
 
 Die Ganzzahldivision ist kein Fehler der Sprache, sondern oft genau das Gewünschte. Das Beispiel unter der Tabelle zerlegt eine Dauer von 135 s in ganze Minuten und Restsekunden: 2 min und 15 s. Nach demselben Muster zerlegt man Zahlen in Stellen: `n % 10` liefert die letzte Dezimalziffer, `n / 10` entfernt sie.
 :::
 
-## Vorrang und Auswertungsrichtung
+## Vorrang und Assoziativität
 
-| Rang | Operatoren | Richtung |
+| Rang | Operatoren | Zusammenfassung |
 |---|---|---|
 | hoch | `-x` (Vorzeichen), `(typ)` (Cast), `sizeof` | rechts nach links |
 | | `*`  `/`  `%` | links nach rechts |
@@ -607,9 +607,9 @@ Die Ganzzahldivision ist kein Fehler der Sprache, sondern oft genau das Gewünsc
 - Im Zweifel Klammern setzen
 
 ::: notes
-Wie in der Mathematik gilt in C „Punkt vor Strich“: Multiplikation, Division und Rest binden stärker als Addition und Subtraktion. Der Fachbegriff dafür ist Vorrang (englisch *precedence*). Die Tabelle zeigt die Ausschnitte der Vorrangregeln, die wir heute brauchen; die vollständige Tabelle enthält noch Vergleichs- und Logikoperatoren, die Termin 3 einführt. Ganz oben stehen die einstelligen Operatoren wie das Vorzeichen und der Cast, ganz unten die Zuweisungen. Deshalb wird bei einer Zuweisung immer zuerst die gesamte rechte Seite ausgewertet.
+Wie in der Mathematik gilt in C „Punkt vor Strich“: Multiplikation, Division und Rest binden stärker als Addition und Subtraktion. Der Fachbegriff dafür ist Vorrang (englisch *precedence*). Die Tabelle zeigt die Ausschnitte der Vorrangregeln, die wir heute brauchen; die vollständige Tabelle enthält noch Vergleichs- und Logikoperatoren, die Termin 3 einführt. Ganz oben stehen die einstelligen Operatoren wie das Vorzeichen und der Cast, ganz unten die Zuweisungen. Deshalb gehört bei `x = a + b * c` alles rechts vom Gleichheitszeichen zum zugewiesenen Ausdruck; gespeichert wird erst, wenn dieser berechnet ist.
 
-Stehen mehrere Operatoren gleichen Rangs nebeneinander, entscheidet die Auswertungsrichtung (Assoziativität). Die arithmetischen Operatoren werden von links nach rechts zusammengefasst. `10 - 4 - 3` bedeutet also `(10 - 4) - 3` = 3, nicht `10 - (4 - 3)` = 9.
+Stehen mehrere Operatoren gleichen Rangs nebeneinander, entscheidet die Assoziativität, also die Richtung, in der zusammengefasst wird. Die arithmetischen Operatoren werden von links nach rechts zusammengefasst. `10 - 4 - 3` bedeutet also `(10 - 4) - 3` = 3, nicht `10 - (4 - 3)` = 9. Vorrang und Assoziativität legen nur fest, wie ein Ausdruck geklammert wird, nicht, in welcher zeitlichen Reihenfolge seine Operanden berechnet werden: In `f() + g() * h()` darf der Compiler `f()` zuerst aufrufen (C17, Abschnitt 6.5, Absatz 3). Für die Ausdrücke dieses Termins spielt das keine Rolle; wichtig wird es bei `++` in Termin 4.
 
 Bei Ganzzahlen ist diese Regel nicht nur Formsache. Mathematisch sind $2 \cdot 3 / 4$ und $2 \cdot (3/4)$ gleich, nämlich 1,5. In C ergibt `2 * 3 / 4` den Wert 1, weil zuerst `2 * 3 = 6` und dann `6 / 4 = 1` berechnet wird. Setzt man dagegen Klammern um `3 / 4`, wird dieser Teil zuerst zu 0 abgeschnitten, und das Ergebnis ist 0. Die Reihenfolge der Operationen bestimmt also, wann Nachkommastellen verloren gehen. Setzen Sie Klammern, wenn Sie sich nicht sicher sind oder wenn sie die Absicht verdeutlichen; sie kosten keine Rechenzeit.
 :::
@@ -652,7 +652,7 @@ Eine zweite Stelle, an der Typen implizit umgewandelt werden, ist die Zuweisung.
 
 In die Gegenrichtung geht Information verloren. Bei der Umwandlung von `double` nach `int` wird der Nachkommaanteil abgeschnitten, wieder in Richtung 0. Aus 2699,9 wird 2699, aus −3,7 wird −3. Gerundet wird nicht. Wer runden möchte, kann bei positiven Werten vorher 0,5 addieren oder die Funktion `round` aus `<math.h>` verwenden. Ist der ganzzahlige Anteil zu groß für den Zieltyp, etwa bei $10^{10}$ in einem 32-Bit-`int`, ist das Verhalten undefiniert.
 
-Tückisch ist, dass GCC mit den im Kurs verwendeten Optionen `-Wall -Wextra` bei solchen Zuweisungen nicht warnt. Die Option `-Wconversion` macht diese Stellen sichtbar; sie erzeugt aber in größeren Programmen viele Meldungen und gehört deshalb nicht zu `-Wall`. Lesen Sie Zuweisungen zwischen verschiedenen Typen daher bewusst. Im Labor dieser Woche sehen Sie den Effekt an der Sonde: Speichert man die Flugzeit in einer `int`-Variablen, springt sie nur in ganzen Sekunden.
+Tückisch ist, dass GCC mit den im Kurs verwendeten Optionen `-Wall -Wextra` bei solchen Zuweisungen nicht warnt. Die Option `-Wconversion` macht diese Stellen sichtbar; sie erzeugt aber in größeren Programmen viele Meldungen und gehört deshalb nicht zu `-Wall`. Clang, das unter macOS als `gcc` aufgerufen wird, warnt bei Literalen wie `2699.9` schon ohne Zusatzoption, bei Variablen dagegen ebenfalls nicht. Lesen Sie Zuweisungen zwischen verschiedenen Typen daher bewusst (Regeln: C17, Abschnitt 6.3.1.4). Im Labor dieser Woche sehen Sie den Effekt an der Sonde: Speichert man die Flugzeit in einer `int`-Variablen, springt sie nur in ganzen Sekunden.
 :::
 
 ## Explizite Umwandlung: Cast
@@ -726,22 +726,22 @@ Die Tabelle ist die empfohlene Form für Ihre Lösung: Sie zeigt nicht nur das E
 
 **Übungsblatt 2, Aufgabe 2** · Bearbeitung 10 min · Besprechung 5 min
 
-Gegeben: `int a = 7, b = 2;` und `double x = 2.5;`
+Gegeben: `int a = 9, b = 4;` und `double x = 1.5;`
 
 Bestimmen Sie Typ und Wert:
 
 | a) `a / b` | b) `a % b` | c) `a / b * x` | d) `x * a / b` |
 |---|---|---|---|
-| e) `(double)a / b` | f) `(double)(a / b)` | g) `-a / b` | h) `1 / 2 + 1.0 / 2` |
+| e) `a - a / b * b` | f) `a / (double)b * b` | g) `-a / b` | h) `a / 2 + a / 2.0` |
 
-i) Welchen Wert hat `k` nach `int k = x * b + 0.9;`?
+i\) Welchen Wert hat `k` nach `int k = x * b + 0.9;`?
 
 ::: notes
 *Ablauf:* Bearbeiten Sie die Aufgabe einzeln und notieren Sie zu jedem Ausdruck Typ und Wert, bei mehreren Operatoren auch die Zwischenschritte wie im Beispiel der vorigen Folie. Vergleichen Sie danach mit der Nachbarin oder dem Nachbarn; Unterschiede klären Sie anhand der Regeln, nicht durch Abstimmen.
 
-*Musterlösung:* a) `int`, 3: Ganzzahldivision. b) `int`, 1. c) `double`, 7.5: zuerst `a / b` = 3 als `int`, dann `3 * 2.5`. d) `double`, 8.75: zuerst `x * a` = 17.5, dann `17.5 / 2`. Der Vergleich von c) und d) zeigt, dass die Reihenfolge der Operanden bei gemischten Typen das Ergebnis ändert, obwohl beide Ausdrücke mathematisch gleich sind. e) `double`, 3.5: Der Cast wirkt nur auf `a`. f) `double`, 3.0: Der Cast kommt nach der Ganzzahldivision. g) `int`, −3: Das Vorzeichen bindet stärker als `/`, also `(-7) / 2`, abgeschnitten in Richtung 0. h) `double`, 0.5: `1 / 2` ergibt `int` 0, `1.0 / 2` ergibt 0.5, die Summe ist 0.5. i) `x * b` ergibt 5.0 (`double`), plus 0.9 ergibt 5.9; bei der Zuweisung an `int` wird abgeschnitten, also `k` = 5. Alle Ergebnisse wurden mit GCC 13.3 nachgeprüft.
+*Musterlösung:* a) `int`, 2: Ganzzahldivision. b) `int`, 1. c) `double`, 3.0: zuerst `a / b` = 2 als `int`, dann `2 * 1.5`. d) `double`, 3.375: zuerst `x * a` = 13.5, dann `13.5 / 4`. Der Vergleich von c) und d) zeigt, dass die Reihenfolge der Operanden bei gemischten Typen das Ergebnis ändert, obwohl beide Ausdrücke mathematisch gleich sind. e) `int`, 1: `a / b * b` = 8 ist das größte Vielfache von 4 bis 9, die Differenz ist genau der Rest `a % b`. f) `double`, 9.0: Der Cast wirkt nur auf `b`, also `9 / 4.0` = 2.25 und `2.25 * 4` = 9.0; ohne Cast ergäbe sich 8. g) `int`, −2: Das Vorzeichen bindet stärker als `/`, also `(-9) / 4` = −2,25, abgeschnitten in Richtung 0. h) `double`, 8.5: `a / 2` ergibt `int` 4, `a / 2.0` ergibt 4.5, die Summe ist 8.5. i) `x * b` ergibt 6.0 (`double`), plus 0.9 ergibt 6.9; bei der Zuweisung an `int` wird abgeschnitten, also `k` = 6. Alle Ergebnisse wurden mit GCC 13.3 nachgeprüft.
 
-*Typische Fehler:* in c) mit 3.5 statt 3 weiterrechnen; in g) auf −4 abrunden; in i) auf 6 runden.
+*Typische Fehler:* in c) mit 2.25 statt 2 weiterrechnen; in g) auf −3 abrunden; in i) auf 7 runden; in h) den Typ `int` angeben, weil der erste Summand `int` ist.
 :::
 
 ## Ein- und Ausgabe
@@ -788,7 +788,7 @@ Im Beispiel ersetzt `printf` `%f` durch den Wert von `hoehe` und `%d` durch den 
 |---|---|---|---|
 | `%d` | `int` | `-42` | `-42` |
 | `%u` | `unsigned int` | `42u` | `42` |
-| `%x`, `%X` | `unsigned int` (hex) | `178` | `b2`, `B2` |
+| `%x`, `%X` | `unsigned int` (hex) | `178u` | `b2`, `B2` |
 | `%f` | `double` | `3.5` | `3.500000` |
 | `%e` | `double` (Exponent) | `2450.5` | `2.450500e+03` |
 | `%c` | `int` (Zeichencode) | `'A'` | `A` |
@@ -798,11 +798,11 @@ Im Beispiel ersetzt `printf` `%f` durch den Wert von `hoehe` und `%d` durch den 
 Beispiel: `printf("%X", 178);` gibt `B2` aus.
 
 ::: notes
-Die Tabelle enthält die Umwandlungsangaben, die Sie in diesem Semester brauchen. `%d` gibt eine vorzeichenbehaftete ganze Zahl dezimal aus, `%u` eine vorzeichenlose, `%x` und `%X` eine vorzeichenlose hexadezimal mit kleinen bzw. großen Buchstaben. `%f` gibt eine Gleitkommazahl in Festkommaschreibweise aus, `%e` in Exponentialschreibweise mit einer Stelle vor dem Punkt; `e+03` steht für $\cdot 10^{3}$. Die Exponentialschreibweise ist nützlich, wenn Werte über viele Größenordnungen reichen, etwa Widerstände oder Ströme.
+Die Tabelle enthält die Umwandlungsangaben, die Sie in diesem Semester brauchen. `%d` gibt eine vorzeichenbehaftete ganze Zahl dezimal aus, `%u` eine vorzeichenlose, `%x` und `%X` eine vorzeichenlose hexadezimal mit kleinen bzw. großen Buchstaben. Das Suffix `u` kennzeichnet ein vorzeichenloses Literal; ein nicht negativer `int`-Wert wie `178` oder `status` wird in der Praxis genauso ausgegeben. `%f` gibt eine Gleitkommazahl in Festkommaschreibweise aus, `%e` in Exponentialschreibweise mit einer Stelle vor dem Punkt; `e+03` steht für $\cdot 10^{3}$. Die Exponentialschreibweise ist nützlich, wenn Werte über viele Größenordnungen reichen, etwa Widerstände oder Ströme.
 
 Zwei Feinheiten sind wichtig. Erstens erhält `printf` Argumente vom Typ `float` automatisch als `double`, deshalb gibt es für beide nur `%f`. Ebenso werden `char` und `short` als `int` übergeben, weshalb `%c` ein `int`-Argument erwartet und `%d` auch für einen `char` funktioniert. Bei `scanf` gilt das nicht, wie wir gleich sehen. Zweitens beginnt jede Umwandlungsangabe mit `%`. Soll ein Prozentzeichen als Text erscheinen, schreibt man `%%`.
 
-Die Angabe `%s` für Zeichenketten folgt in Termin 6. Typen fester Breite wie `uint8_t` haben eigene Angaben, die Termin 10 behandelt. Eine vollständige Liste finden Sie in jeder C-Referenz unter dem Stichwort `printf`; lernen Sie die Tabelle oben für die Klausur.
+Die Angabe `%s` für Zeichenketten folgt in Termin 6. Typen fester Breite wie `uint8_t` haben eigene Angaben, die Termin 10 behandelt. Eine vollständige Liste finden Sie in jeder C-Referenz unter dem Stichwort `printf`; lernen Sie die Tabelle oben für die Klausur. Die Regeln stehen im C-Standard in Abschnitt 7.21.6.1 (`printf`) und 7.21.6.2 (`scanf`).
 :::
 
 ## Feldbreite und Genauigkeit
@@ -829,7 +829,7 @@ Die Breite ist die Mindestanzahl von Zeichen, die die Ausgabe belegt. `%8.1f` gi
 
 Die Genauigkeit folgt nach einem Punkt und legt bei `%f` und `%e` die Anzahl der Nachkommastellen fest. Gerundet wird auf den nächstgelegenen Wert: Aus 2450,567 wird 2450,6. Vorsicht bei Werten, die genau in der Mitte zu liegen scheinen: Weil der gespeicherte Binärwert meist etwas größer oder kleiner ist als die Dezimalzahl im Quelltext, ist das Ergebnis nicht immer das aus der Schule erwartete, und bei exakt darstellbaren Halbwerten können Bibliotheken verschiedener Systeme unterschiedlich runden.
 
-Flags stehen direkt nach dem Prozentzeichen. `-` richtet links aus, `0` füllt bei Zahlen mit Nullen statt Leerzeichen auf, `+` zeigt das Vorzeichen auch bei positiven Werten. Für eine Sinkgeschwindigkeit, deren Vorzeichen die Richtung angibt, ist `+` eine gute Wahl.
+Flags stehen direkt nach dem Prozentzeichen. `-` richtet links aus, `0` füllt bei Zahlen mit Nullen statt Leerzeichen auf, `+` zeigt das Vorzeichen auch bei positiven Werten. Für die Vertikalgeschwindigkeit, deren Vorzeichen die Richtung angibt, ist `+` eine gute Wahl.
 :::
 
 ## Beispiel: Messwerte als Tabelle
@@ -855,7 +855,7 @@ Das Beispiel gibt zwei Spannungsmesswerte einer Batterie als kleine Tabelle aus.
 
 So einfach das Beispiel ist, es zeigt drei Entscheidungen, die bei jeder technischen Ausgabe anstehen. Erstens die Ausrichtung: Rechtsbündige Zahlen mit fester Breite lassen sich spaltenweise vergleichen. Zweitens die Einheit: Sie gehört zu jedem Messwert, entweder in den Spaltenkopf wie hier oder direkt hinter jeden Wert. Zwischen Zahl und Einheit steht ein Leerzeichen. Drittens die Zahl der Nachkommastellen: Sie richtet sich nach der Genauigkeit der Messung bzw. der Anforderung, nicht danach, wie viele Stellen `double` speichert. Ein Voltmeter mit 10 mV Auflösung rechtfertigt zwei Nachkommastellen bei Volt, sechs Stellen würden eine Genauigkeit vortäuschen, die es nicht gibt.
 
-In Übung C und im Labor 2 übertragen Sie diese Entscheidungen auf die Telemetrie der Sonde. Dort kommt eine Größe mit Vorzeichen hinzu, die Sinkgeschwindigkeit.
+In Übung C und im Labor 2 übertragen Sie diese Entscheidungen auf die Telemetrie der Sonde. Dort kommt eine Größe mit Vorzeichen hinzu, die Vertikalgeschwindigkeit.
 :::
 
 ## Umwandlungsangabe passt nicht zum Typ
@@ -883,7 +883,7 @@ Was geschieht, wenn Umwandlungsangabe und Argument nicht zusammenpassen? In der 
 
 Weil diese Fehler häufig sind, prüft GCC Formatstrings, die als Literal im Quelltext stehen. Die Option `-Wall`, die Sie im Kurs immer verwenden, schaltet diese Prüfung `-Wformat` ein. Die Meldungen sind mit GCC 13.3 unter Ubuntu 24.04 erzeugt und für die Folie gekürzt und umbrochen; sie nennen wie gewohnt Datei, Zeile und Spalte. Es handelt sich um Warnungen, nicht um Fehler: Das Programm wird trotzdem erzeugt. Daran erkennen Sie, warum Warnungen ernst genommen werden müssen.
 
-Die Abhilfe ist jeweils offensichtlich, wenn man die Meldung liest: `%f` bzw. `%.1f` für `double` verwenden, das fehlende Argument ergänzen. Im Labor übersetzen die Prüfskripte mit `-Werror`, das jede Warnung zum Fehler macht.
+Die Abhilfe ist jeweils offensichtlich, wenn man die Meldung liest: `%f` bzw. `%.1f` für `double` verwenden, das fehlende Argument ergänzen. In Ihren Befehlen bricht eine Warnung das Übersetzen nicht ab; lesen Sie sie trotzdem jedes Mal. Wer Warnungen erzwingen möchte, ergänzt `-Werror`, das jede Warnung zum Fehler macht.
 :::
 
 ## `scanf`: Werte einlesen
@@ -905,7 +905,7 @@ Die Funktion `scanf` (*scan formatted*) ist das Gegenstück zu `printf`: Sie lie
 
 Der wichtigste Unterschied zu `printf` steht vor dem Variablennamen. `printf` braucht nur den Wert einer Variablen, um ihn auszugeben. `scanf` soll dagegen einen Wert in die Variable schreiben und muss dafür wissen, wo sie im Speicher liegt. Der Adressoperator `&` liefert diese Adresse. `&stufe` bedeutet „die Adresse von `stufe`“. Wie Adressen und Zeiger funktionieren, behandelt Termin 7; bis dahin genügt die Regel: Bei `scanf` steht vor jeder Variablen ein `&`.
 
-Der zweite Unterschied betrifft die Umwandlungsangaben. Bei `printf` werden `float`-Argumente zu `double` erweitert, darum genügt `%f` für beide. Bei `scanf` werden dagegen Adressen übergeben, und eine Adresse auf einen `double` (8 Byte) ist etwas anderes als eine Adresse auf einen `float` (4 Byte). `scanf` braucht deshalb für `double` die Angabe `%lf` (*long float*). Mit `%f` würde `scanf` ein `float`-Bitmuster in die ersten vier Byte des `double` schreiben; der Wert wäre unsinnig.
+Der zweite Unterschied betrifft die Umwandlungsangaben. Bei `printf` werden `float`-Argumente zu `double` erweitert, darum genügt `%f` für beide. Bei `scanf` werden dagegen Adressen übergeben, und eine Adresse auf einen `double` (8 Byte) ist etwas anderes als eine Adresse auf einen `float` (4 Byte). `scanf` braucht deshalb für `double` die Angabe `%lf` (*long float*). Mit `%f` ist das Verhalten undefiniert; typischerweise schreibt `scanf` ein `float`-Bitmuster in vier der acht Byte des `double`, und der Wert ist unsinnig.
 
 Bei Zahlen überspringt `scanf` führende Leerzeichen, Tabulatoren und Zeilenenden. Mehrere Werte können deshalb in einer Zeile durch Leerzeichen getrennt oder in mehreren Zeilen eingegeben werden.
 :::
@@ -926,10 +926,11 @@ printf("Eingelesen: %.1f m\n", hoehe);
 |---|---|---|
 | `2600` | 1 | 2600.0 |
 | `abc` | 0 | unverändert 0.0 |
+| `12,5` | 1 | 12.0; `,5` bleibt ungelesen |
 | Eingabeende (Strg+D, Windows: Strg+Z) | `EOF` (negativ) | unverändert 0.0 |
 
 ::: notes
-`scanf` gibt zurück, wie viele Werte es erfolgreich umgewandelt und gespeichert hat. Mit einer Umwandlungsangabe ist der Rückgabewert also 1, wenn eine Zahl gelesen wurde. Tippt jemand stattdessen `abc`, kann `scanf` keine Zahl erkennen, bricht ab und gibt 0 zurück; die Variable bleibt unverändert, und die Zeichen `abc` bleiben ungelesen in der Eingabe. Endet die Eingabe, bevor etwas gelesen wurde, etwa durch Strg+D unter Linux und macOS bzw. Strg+Z mit Eingabetaste unter Windows, liefert `scanf` den negativen Wert `EOF` (*end of file*).
+`scanf` gibt zurück, wie viele Werte es erfolgreich umgewandelt und gespeichert hat. Mit einer Umwandlungsangabe ist der Rückgabewert also 1, wenn eine Zahl gelesen wurde. Tippt jemand stattdessen `abc`, kann `scanf` keine Zahl erkennen, bricht ab und gibt 0 zurück; die Variable bleibt unverändert, und die Zeichen `abc` bleiben ungelesen in der Eingabe. Beginnt die Eingabe dagegen mit einer Zahl, liest `scanf` so weit, wie die Zeichen zur Zahl passen: Bei `12,5` mit Komma endet die Zahl vor dem Komma, `hoehe` erhält 12.0, der Rückgabewert ist 1, und `,5` bleibt ungelesen. Die Prüfung des Rückgabewerts erkennt diesen Tippfehler also nicht. Endet die Eingabe, bevor etwas gelesen wurde, etwa durch Strg+D unter Linux und macOS bzw. Strg+Z mit Eingabetaste unter Windows, liefert `scanf` den negativen Wert `EOF` (*end of file*).
 
 Ein Programm, das den Rückgabewert ignoriert, rechnet bei einer Fehleingabe mit dem alten Wert der Variablen weiter, im schlimmsten Fall mit einem unbestimmten Wert, falls sie nicht initialisiert war. Das Beispiel zeigt das übliche Muster: Der Aufruf von `scanf` steht in einer Bedingung, und wenn das Ergebnis nicht der erwarteten Anzahl entspricht, gibt das Programm eine Meldung aus und beendet sich mit `return 1`. Ein Rückgabewert ungleich 0 aus `main` signalisiert dem Betriebssystem, dass das Programm nicht erfolgreich war.
 
@@ -941,7 +942,7 @@ Die Verzweigung mit `if` behandeln wir ausführlich in Termin 3. Heute genügt e
 | Fehler | Beispiel | Folge |
 |---|---|---|
 | `&` vergessen | `scanf("%d", stufe)` | Warnung; Schreiben an eine ungültige Adresse |
-| `%f` für `double` | `scanf("%f", &hoehe)` | Warnung; unsinniger Wert |
+| `%f` für `double` | `scanf("%f", &hoehe)` | Warnung; undefiniert, meist unsinniger Wert |
 | Text im Formatstring | `scanf("H=%lf", &hoehe)` | Eingabe muss mit `H=` beginnen, sonst Rückgabe 0 |
 | `\n` im Formatstring | `scanf("%d\n", &stufe)` | wartet nach der Zahl auf weitere Eingabe |
 | Rückgabewert ignoriert | `scanf("%d", &stufe);` | rechnet bei Fehleingabe weiter |
@@ -974,14 +975,14 @@ int main(void) {
 }
 ```
 
-Eingabe `1500 7` → `Brenndauer: 214.3 s` (ohne Cast: 214)
+Eingabe `1180 3` → `Brenndauer: 393.3 s` (ohne Cast: `393.0 s`)
 
 ::: notes
-Das Beispiel verbindet alle Teile des Termins. Die Engine verbraucht bei Schubstufe $p$ genau $p$ Liter Treibstoff pro Sekunde. Wie lange reicht ein Tankinhalt bei konstanter Schubstufe? Die Brenndauer ist $t = V / p$ mit dem Tankinhalt $V$ in Litern und der Schubstufe $p$ in Litern pro Sekunde; die Einheit ergibt sich zu $\mathrm{l} / (\mathrm{l/s}) = \mathrm{s}$.
+Das Beispiel verbindet alle Teile des Termins. Die Engine verbraucht bei Schubstufe $p$ genau $p$ Liter Treibstoff pro Sekunde. Wie lange reicht ein Tankinhalt bei konstanter Schubstufe? Die Brenndauer ist $t = V / q$ mit dem Tankinhalt $V$ in Litern und dem Verbrauch $q = p \cdot 1\,\mathrm{l/s}$ bei der (einheitenlosen) Schubstufe $p$; die Einheit ergibt sich zu $\mathrm{l} / (\mathrm{l/s}) = \mathrm{s}$.
 
 Das Programm deklariert zwei `int`-Variablen, denn Tankinhalt und Schubstufe sind laut Schnittstelle ganzzahlig. Es gibt eine Eingabeaufforderung aus und liest beide Werte mit einem einzigen `scanf`-Aufruf; der Rückgabewert muss deshalb 2 sein. Die Division muss als Gleitkommadivision ausgeführt werden, sonst gehen die Zehntelsekunden verloren. Der Cast `(double)fuel` sorgt dafür, und zwar vor der Division. Die Ausgabe mit `%.1f` beschränkt das Ergebnis auf eine Nachkommastelle, was für eine Vorhersage genügt.
 
-Mit der Eingabe `1500 7` gibt das Programm `Brenndauer: 214.3 s` aus; ohne den Cast stünde dort 214. Das Programm wurde mit GCC 13.3 übersetzt und mit dieser Eingabe ausgeführt. Ein Randfall ist noch offen: Bei Schubstufe 0 dividiert das Programm durch 0. Weil die Division in `double` ausgeführt wird, ergibt das nach IEEE 754 den Wert „unendlich“, ausgegeben als `inf`, bei einer Ganzzahldivision wäre es undefiniertes Verhalten. Mit Vergleichen und Verzweigungen aus Termin 3 lässt sich dieser Fall vorher abfangen. Labor 4 greift die Treibstoff-Vorhersage wieder auf.
+Mit der Eingabe `1180 3` gibt das Programm `Brenndauer: 393.3 s` aus; ohne den Cast stünde dort `393.0 s`, weil `1180 / 3` ganzzahlig 393 ergibt. Das Programm wurde mit GCC 13.3 übersetzt und mit dieser Eingabe ausgeführt. Ein Randfall ist noch offen: Bei Schubstufe 0 dividiert das Programm durch 0. Der C-Standard erklärt jede Division durch 0 für undefiniert; unter der Kursannahme IEEE 754 (C17, Anhang F) ergibt die Gleitkommadivision den Wert „unendlich“, ausgegeben als `inf`, bei leerem Tank `0.0 / 0` sogar „Not a Number“ (`nan`). Bei einer Ganzzahldivision bleibt es undefiniertes Verhalten. Mit Vergleichen und Verzweigungen aus Termin 3 lässt sich dieser Fall vorher abfangen. Labor 4 greift die Treibstoff-Vorhersage wieder auf.
 :::
 
 ## Übung C: Telemetrie und Formatfehler
@@ -996,12 +997,12 @@ t =  37.4 s | H =   100.0 m | V = -138.8 m/s
 ```
 
 b) Ändern Sie ihn so, dass auch positive Geschwindigkeiten ein Vorzeichen zeigen.
-c) Finden und korrigieren Sie vier Fehler im Programmausschnitt auf dem Blatt.
+c) Finden und korrigieren Sie vier Fehler im Programm auf dem Blatt. Welche meldet der Compiler?
 
 ::: notes
 *Ablauf:* Bearbeiten Sie die Aufgabe einzeln. Für a) zählen Sie die Zeichen der Zahlen in beiden Beispielzeilen, um die Feldbreiten zu bestimmen; die Variablen heißen auf dem Blatt `t`, `hoehe` und `vs`, alle vom Typ `double`. Teil c) enthält einen kurzen Programmausschnitt mit Ein- und Ausgabe.
 
-*Musterlösung:* a) `printf("t = %5.1f s | H = %7.1f m | V = %6.1f m/s\n", t, hoehe, vs);` Begründung der Breiten: Die längste Zeit ` 37.4` braucht mit führendem Leerzeichen fünf Zeichen, wie `  3.0`; die Höhe `2682.7` hat sechs Zeichen, davor steht in der Beispielzeile ein zusätzliches Leerzeichen, also Breite 7; die Geschwindigkeit `-138.8` hat sechs Zeichen, also Breite 6. Andere Breiten sind richtig, wenn sie genau dieselbe Ausgabe erzeugen; der Text zwischen den Angaben wird unverändert übernommen. b) Mit dem Flag `+`: `V = %+6.1f m/s`; eine Geschwindigkeit von 2,0 m/s erscheint dann als `  +2.0`. c) siehe Übungsblatt: `%d` für `double`, fehlendes `&`, `%f` statt `%lf` bei `scanf` für `double`, fehlendes Argument.
+*Musterlösung:* a) `printf("t = %5.1f s | H = %7.1f m | V = %6.1f m/s\n", t, hoehe, vs);` Begründung der Breiten: Die längste Zeit ` 37.4` braucht mit führendem Leerzeichen fünf Zeichen, wie `  3.0`; die Höhe `2682.7` hat sechs Zeichen, davor steht in der Beispielzeile ein zusätzliches Leerzeichen, also Breite 7; die Geschwindigkeit `-138.8` hat sechs Zeichen, also Breite 6. Andere Breiten sind richtig, wenn sie genau dieselbe Ausgabe erzeugen; der Text zwischen den Angaben wird unverändert übernommen. b) Mit dem Flag `+`: `V = %+6.1f m/s`; eine Geschwindigkeit von 2,0 m/s erscheint dann als `  +2.0`. c) Zeile 7: `%f` statt `%lf` für den `double` (GCC warnt) und Vergleich mit 1 statt 2 (keine Warnung; jede gültige Eingabe führt zu „Ungueltige Eingabe“); Zeile 11: `%d` für `double` (GCC warnt); Zeile 12: zweites Argument fehlt (GCC warnt).
 
 *Typische Fehler:* Breite nur mit den Ziffern ohne Punkt und Vorzeichen zählen; Einheiten in die Variablen statt in den Formatstring schreiben; `%lf` und `%f` bei `printf` und `scanf` verwechseln.
 :::
@@ -1027,7 +1028,7 @@ Für die Ausgabe steuern Breite, Genauigkeit und Flags die Darstellung, und Umwa
 
 ## Selbststudium bis Termin 3
 
-Übungsblatt 2, Aufgaben 4 und 5 (zusammen ca. 50 min, Klausurniveau):
+Übungsblatt 2, Aufgaben 4 und 5 (ca. 50 min auf Papier, 15 min am Rechner):
 
 - 4 Programm verfolgen: exakte Ausgabe eines kurzen Programms angeben
 - 5 Programm schreiben: Akkulaufzeit mit `scanf` und `printf`, auf Papier
@@ -1041,7 +1042,7 @@ Das Übungsblatt 2 enthält bewusst nur wenige Aufgaben; sie entsprechen in Form
 
 Aufgabe 4 verlangt die exakte Ausgabe eines kurzen Programms mit Ganzzahldivision, Rest, gemischten Ausdrücken und Umwandlungsangaben, einschließlich der Leerzeichen. Arbeiten Sie mit der Tabelle aus Typ und Wert, die Sie in Übung B verwendet haben, und prüfen Sie Ihr Ergebnis erst danach am Rechner. Aufgabe 5 verlangt ein vollständiges kleines Programm auf Papier: zwei Werte einlesen, den Rückgabewert prüfen, mit `double` rechnen, in Stunden und Minuten zerlegen und formatiert ausgeben. Schreiben Sie es zuerst ohne Rechner wie in der Klausur; übersetzen und testen Sie es anschließend mit den angegebenen Testfällen.
 
-Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Laborblatts. Sie erweitern dort die Steuerung aus Labor 1 um eine Telemetrieausgabe; Ihre eigene `student_control.c` aus Labor 1 können Sie weiterverwenden. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit, damit wir den Umfang kalibrieren können.
+Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Laborblatts. Sie erweitern dort die Steuerung um eine Telemetrieausgabe. Verwenden Sie die neue `student_control.c` aus dem Paket; sie enthält die Markierungen `TODO Teil A` und `TODO Teil B`, auf die sich das Laborblatt bezieht. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit, damit wir den Umfang kalibrieren können.
 :::
 
 ## Ausblick
@@ -1053,7 +1054,7 @@ Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Labo
 **Vom Quelltext zum Programm → Daten und Kontrollstrukturen → …**
 
 ::: notes
-Im Labor dieser Woche lassen Sie die Sonde ohne Schub fallen und geben in jedem Simulationsschritt die Telemetrie aus: Flugzeit, Höhe, Abstand zum Boden und Sinkgeschwindigkeit, jeweils mit Einheit und einer Nachkommastelle. Dabei sehen Sie an echten Werten, warum die Engine mit `double` rechnet und was passiert, wenn man eine Größe als `int` speichert. Ein kleines eigenständiges Programm liest anschließend eine Höhe mit `scanf` ein und berechnet die Fallzeit; die Prüfung des Rückgabewerts gehört dazu.
+Im Labor dieser Woche lassen Sie die Sonde ohne Schub fallen und geben in jedem Simulationsschritt die Telemetrie aus: Flugzeit, Höhe, Abstand zum Boden und Vertikalgeschwindigkeit, jeweils mit Einheit und einer Nachkommastelle. Dabei sehen Sie an echten Werten, warum die Engine mit `double` rechnet und was passiert, wenn man eine Größe als `int` speichert. Ein kleines eigenständiges Programm liest anschließend eine Höhe mit `scanf` ein und berechnet die Fallzeit; die Prüfung des Rückgabewerts gehört dazu.
 
 Termin 3 setzt den Abschnitt „Daten und Kontrollstrukturen“ fort. Bisher läuft jedes Programm von oben nach unten durch; nur im Muster zur Prüfung von `scanf` haben Sie schon eine Verzweigung gesehen. In Termin 3 lernen Sie, Bedingungen mit Vergleichs- und logischen Operatoren zu formulieren und Programme mit `if`, `else` und `switch` verzweigen zu lassen. Die Regeln für Typ und Wert von Ausdrücken gelten dort weiter, denn auch eine Bedingung ist ein Ausdruck mit einem Wert. Im Projekt wird daraus der Fallschirm-Regler: Die Sonde soll den Schub abhängig von Höhe und Geschwindigkeit einschalten.
 :::
