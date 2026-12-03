@@ -37,6 +37,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Von-Neumann-Architektur | Rechneraufbau aus Prozessor, Arbeitsspeicher, Ein-/Ausgabe und Bus; Befehle und Daten liegen binär codiert im selben Speicher | Von-Neumann-Rechner; von Neumann architecture | — | T1 |
 | Prozessor | Steuerwerk, Rechenwerk und Register; führt Maschinenbefehle aus | CPU; central processing unit | — | T1 |
+| Zentraleinheit | Prozessor, Arbeitsspeicher und Bus zusammen; alles zusätzlich Angeschlossene ist Peripherie. Nicht mit „central processing unit“ (nur der Prozessor) verwechseln | — | — | T1 |
 | Rechenwerk | Teil des Prozessors für arithmetische und logische Operationen | ALU; arithmetic logic unit | — | T1 |
 | Befehlszähler | Register mit der Adresse des nächsten Befehls; wird beim Holen erhöht | PC; program counter, instruction pointer | — | T1 |
 | Befehlsregister | Register mit dem gerade bearbeiteten Befehl | IR; instruction register | — | T1 |
@@ -53,12 +54,15 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Präprozessor | Textuelle Vorverarbeitung vor dem Übersetzen: Einfügen von Dateien, Ersetzen von Makros, bedingte Übersetzung | preprocessor | `#include`, `#define`, `#ifdef` | T1; Makros T10 |
 | Compiler | Übersetzt eine Quelldatei nach der Vorverarbeitung in Assemblersprache bzw. Maschinencode; im weiteren Sinn das Steuerprogramm `gcc` für die ganze Werkzeugkette | Übersetzer | `gcc -S`, `gcc -c datei.c` | T1 |
 | Linker | Verbindet Objektdateien und Bibliotheken zu einem ausführbaren Programm und löst Verweise auf Funktionen und globale Variablen auf | Binder | Von `gcc` beim Erzeugen des Programms aufgerufen | T1, L1 |
-| Header-Datei | Datei mit Deklarationen (Prototypen, Typen, `extern`-Deklarationen), die mehrere Quelldateien einbinden; bildet die Schnittstelle eines Moduls | Header; header file | `#include "datei.h"` | T5 |
+| Header-Datei | Datei mit Deklarationen (Prototypen, Typen, `extern`-Deklarationen), die mehrere Quelldateien einbinden; bildet die Schnittstelle eines Moduls | Header; header file | `#include "datei.h"` | T1 (Grundidee), T5 |
+| Maschinencode | Bitmuster der Maschinenbefehle, die ein Prozessor direkt ausführt; die Gesamtheit dieser Befehle heißt Maschinensprache, ein Programm daraus Maschinenprogramm | machine code | — | T1 |
 | Assembler | Übersetzt Assemblersprache in Maschinencode und legt ihn in einer Objektdatei ab | assembler | `gcc -c` (über `.s`) | T1 |
 | Objektdatei | Maschinencode einer Quelldatei mit noch offenen Verweisen; nicht startbar | object file | `.o` (Windows auch `.obj`) | T1 |
 | Ausführbare Datei | Vom Linker erzeugte, startbare Datei im Format des Betriebssystems (PE, ELF, Mach-O) | Programm; executable | `gcc … -o lander` | T1 |
 | Übersetzen und Binden | Gesamter Weg vom Quelltext zur ausführbaren Datei; umgangssprachlich oft „kompilieren“ genannt | kompilieren und linken; build | `gcc datei.c -o programm` | T1 |
-| Bibliothek | Sammlung fertig übersetzter Funktionen; statisch in die ausführbare Datei kopiert oder dynamisch beim Start geladen | library; statisch `.a`/`.lib`, dynamisch `.so`/`.dll`/`.dylib` | C-Standardbibliothek, `-lm` | T1 |
+| Bibliothek | Sammlung fertig übersetzter Funktionen; statisch in die ausführbare Datei kopiert oder dynamisch beim Start geladen | library; statisch `.a` (Microsoft: `.lib`), dynamisch `.so`/`.dll`/`.dylib` | C-Standardbibliothek, `-lm` | T1 |
+| Lader | Teil des Betriebssystems, der eine ausführbare Datei in den Speicher bringt, dynamische Bibliotheken nachlädt und das Programm startet | loader | — | T1 |
+| Startroutine | Code der C-Laufzeitbibliothek, der nach dem Laden ausgeführt wird und `main` aufruft; nicht zu verwechseln mit dem Startcode-Paket eines Labors | startup code, C runtime start-up | `main` | T1 |
 | Interpreter | Führt ein Programm zur Laufzeit aus, ohne vorab eine eigenständige ausführbare Datei zu erzeugen | interpreter | — (z. B. Python) | T1 |
 | Cross-Compiler | Compiler, der Code für einen anderen Befehlssatz oder ein anderes Betriebssystem erzeugt als das, auf dem er läuft | cross compiler | z. B. `aarch64-linux-gnu-gcc` | T1 |
 
@@ -93,7 +97,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L8 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
-| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `engine.c` | T4 |
+| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
+| Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
 
 ## Qualität und Ausblick
 

@@ -141,7 +141,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 1 – Einführung & Architektur
 
-- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (48 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
+- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (49 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Ablauf:** Einstiegsfrage 10 · Kursorganisation mit KI-Regeln 15 · Theorie 65 · Übungen 35 · Abschluss 10 min. Die Einstiegsfrage ist die erste Inhaltsfolie; die Organisation folgt danach.
 - **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker); zusätzlich kurz Betriebssystem und Netzwerk (bestätigter Vorschlag) und Programmierparadigmen (aus den Folien des Vorjahres)
 - **Projektbezug:** Setup & Toolchain: verstehen, warum es `.c`- und `.h`-Dateien gibt und wie der Compiler (`gcc`) daraus ein Programm baut
@@ -149,7 +149,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und angeben, wo Programm und Daten während der Ausführung liegen;
   - die Ausführung eines kurzen Programms auf einem Modellrechner Befehl für Befehl verfolgen;
   - die Schritte Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen;
-  - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist.
+  - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist;
+  - Compiler und Interpreter vergleichen und für einen Einsatzzweck begründet wählen.
 - **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Projekt „Mars Lander“, Prüfung (Entwurf 60 % als Einzelleistung mit Testat in Labor 10, Klausur 40 % mit 60 min ohne Hilfsmittel), KI-Regeln aus dem Vorjahr (Phasen, acht Regeln, zwei Studien), Installation bis Labor 1.
 - **Einstiegsfrage:** Ein Kommilitone schickt Ihnen sein auf dem Windows-Laptop übersetztes Programm `lander.exe`. Läuft es auf einem Raspberry Pi mit Raspberry Pi OS? Was müsste er Ihnen stattdessen schicken?
   - Auflösung in zwei Schritten: (1/2) nach dem Abschnitt „Hardware und Software“ – anderer Befehlssatz (x86-64 bzw. ARM), anderes Dateiformat (PE bzw. ELF), andere Bibliotheken; (2/2) am Ende von „Vom Quelltext zum Programm“ – Quelltext weitergeben und auf dem Zielsystem oder mit einem Cross-Compiler übersetzen; die Engine wählt mit `#ifdef _WIN32` betriebssystemspezifischen Code. Annahme: kein Emulator.
@@ -157,8 +158,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 - **Theorie mit eingestreuten Übungen:**
   1. Was ist Informatik (Teilgebiete, Kurzfrage Labyrinth, Algorithmus) und Aufbau eines Rechners (EVA, gespeichertes Programm, Von-Neumann-Architektur, Speicher, Register, Befehlszyklus, Modellrechner mit Beispiel) → Übung A, Aufgabe 1: Befehlszyklus von Hand, Speicherzugriffe zählen, Befehl oder Datum (15 min einschließlich Besprechung); danach Von-Neumann-Flaschenhals und Harvard-Architektur
   2. Hardware und Software: Schichtenmodell, Befehlssatz, Betriebssystem und Dateiformate, Netzwerk, Auflösung (1/2)
-  3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC-Meldungen zuordnen, getrennte Übersetzung (20 min einschließlich Besprechung); Auflösung (2/2)
-- **Selbststudium:** Übungsblatt 1, Aufgaben 3–8, etwa 2,5 h (Flaschenhals im Zeitmodell, Schichten, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren, Vertiefung Modellrechner programmieren); Installation und Hello World vor Labor 1 (etwa 45 min)
+  3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC- bzw. MinGW-Meldungen, die nicht auf den Folien stehen, zuordnen; getrennte Übersetzung in einem anderen Projekt (20 min einschließlich Besprechung); Auflösung (2/2)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 3–7 etwa 2 h (Flaschenhals im Zeitmodell, Schichten und Kompatibilität, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren), Vertiefung Aufgabe 8 (Modellrechner programmieren) etwa 25 min; Installation und Hello World vor Labor 1 (etwa 45 min)
 - **Fachliche Festlegungen:** Modellrechner didaktisch erdacht (8 Bit, Adressen 00–0F, LOAD/ADD/STORE/HALT, PC wird beim Holen erhöht). Zahlen zu Präprozessor- und Assemblerausgabe, Dateigrößen und Maschinenbefehlen wurden mit GCC 13.3 unter Ubuntu 24.04 (x86-64) bzw. dem Cross-Compiler GCC 13.3 für AArch64 tatsächlich erzeugt und als systemabhängig gekennzeichnet.
 - **Literatur (Gliederung):** Kap. 1 Einführung (Begriffe), Kap. 2 Rechnerarchitektur (Von-Neumann), Kap. 5 Programmiersprachen (Compiler/Interpreter-Prinzip); Schichtenmodell angelehnt an Tanenbaum/Austin, *Structured Computer Organization*, 6th ed., 2013
 - **Prüfungsbezug:** Befehlszyklus verfolgen und Fehlermeldungen zuordnen als Klausuraufgaben; Kurzfragen zu Übersetzungsschritten.
@@ -443,7 +444,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 9 – Projektwerkstatt (Wochen 10 und 11, 4 UE)
 
 - **Voraussetzung:** Termine 8 und 9; Landezone aus Labor 6
-- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `x = 5000`); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
+- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `START_X` auf 5000); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
 - **Ergebnis:** Steuerung landet von mehreren Startpositionen; eigene Testfälle mit Randbedingungen
 - **Hinweis:** Teil 2 nach Termin 10 für systematische Tests mit Randwerten nutzen.
@@ -451,7 +452,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 10 – Review & Testat (Woche 12, 2 UE)
 
 - **Voraussetzung:** alle vorherigen Labortermine
-- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden passen dazu `main` an); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
+- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden ändern dazu `START_X`, `START_Y` bzw. `START_FUEL` in der Engine); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
 - **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Bestätigt ist, dass die Gespräche bereits in Teil 2 der Projektwerkstatt (Woche 11) beginnen; damit stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
@@ -503,4 +504,6 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
-8. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar.
+8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden.
+9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
+10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.

@@ -35,7 +35,7 @@ Erledigen Sie diese Schritte **vor** dem Labortermin auf Ihrem eigenen Rechner. 
 
 **1. Compiler installieren** (je nach Betriebssystem):
 
-- *Windows:* Laden Sie auf der Projektseite [github.com/skeeto/w64devkit](https://github.com/skeeto/w64devkit) unter „Releases“ die aktuelle x64-Version herunter. Sie ist ein selbstentpackendes Archiv; entpacken Sie es in einen Ordner **ohne Leerzeichen** im Pfad, etwa `C:\w64devkit`. Tragen Sie den Unterordner `C:\w64devkit\bin` in die Umgebungsvariable `Path` ein (Windows-Taste, „Umgebungsvariablen“ suchen, „Path“ bearbeiten, „Neu“).
+- *Windows:* Laden Sie auf der Projektseite [github.com/skeeto/w64devkit](https://github.com/skeeto/w64devkit) unter „Releases“ die aktuelle x64-Version herunter. Sie ist ein selbstentpackendes Archiv (`.exe`); warnt Windows SmartScreen beim Start, wählen Sie „Weitere Informationen“ und „Trotzdem ausführen“. Entpacken Sie das Archiv direkt nach `C:\` oder in einen anderen Ordner **ohne Leerzeichen** im Pfad. Suchen Sie danach im Explorer die Datei `gcc.exe` und merken Sie sich den Ordner, in dem sie liegt, etwa `C:\w64devkit\bin`; je nach Entpackziel kann ein Ordner doppelt verschachtelt sein. Tragen Sie genau diesen Ordner in die Umgebungsvariable `Path` Ihres Benutzerkontos ein: Windows-Taste, „Umgebungsvariablen für dieses Konto bearbeiten“ suchen, im oberen Bereich (Benutzervariablen) „Path“ auswählen, „Bearbeiten“, „Neu“, Ordner eintragen, alle Fenster mit „OK“ schließen. Administratorrechte sind dafür nicht nötig.
 - *macOS:* Öffnen Sie das Terminal und installieren Sie die Command Line Tools mit `xcode-select --install`. Der Befehl `gcc` ruft danach den Compiler Clang auf; für dieses Labor genügt das.
 - *Linux (Debian/Ubuntu):* `sudo apt install gcc` (bei anderen Distributionen das entsprechende Paket).
 
@@ -47,7 +47,7 @@ Erledigen Sie diese Schritte **vor** dem Labortermin auf Ihrem eigenen Rechner. 
 gcc --version
 ```
 
-Es erscheint eine Versionsangabe. Erscheint stattdessen „nicht gefunden“, lesen Sie den Abschnitt [Häufige Fehlerquellen](#häufige-fehlerquellen).
+Es erscheint eine Versionsangabe. Erscheint stattdessen „nicht gefunden“ oder „nicht als Name eines Cmdlet … erkannt“, lesen Sie den Abschnitt [Häufige Fehlerquellen](#häufige-fehlerquellen). Gelingt die Installation nicht, kommen Sie trotzdem in Labor 1: Sie beginnen dann zu zweit am Rechner einer anderen Person und holen die Installation mit der Laborbetreuung nach.
 
 **4. Hello World:** Legen Sie einen Ordner ohne Leerzeichen im Pfad an, etwa `C:\DHBW\Info1\hello` bzw. `~/DHBW/Info1/hello`, und öffnen Sie ihn in VS Code mit *File → Open Folder…*. Erstellen Sie darin die Datei `hello.c` mit folgendem Inhalt (die Datei liegt auch im Startcode-Paket):
 
@@ -101,7 +101,7 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 
 1. Laden Sie [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen, etwa `C:\DHBW\Info1`. Arbeiten Sie nicht innerhalb des ZIP-Archivs.
 2. Prüfen Sie, dass im Unterordner `lab_01_hello_mars/starter` diese Dateien liegen:
-   - `mars_lander_engine.c` – der Simulator („Engine“), **nicht verändern**,
+   - `mars_lander_engine.c` – der Simulator („Engine“), **nicht verändern** (Ausnahme: Level 3 und 4 in Teil D),
    - `student_control.c` – Ihre Steuerung, **hier arbeiten Sie**,
    - `mars_lander.h` – die Schnittstelle zwischen beiden,
    - `hello.c` – das Hello-World-Programm aus der Vorbereitung.
@@ -117,14 +117,14 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
    ```
 
    GCC übersetzt beide Quelldateien und bindet sie mit dem Linker zur ausführbaren Datei `lander` (Windows: `lander.exe`). `-lm` bindet die Mathematikbibliothek ein, aus der die Engine `sin` und `cos` verwendet; unter Linux ist die Angabe nötig, unter Windows und macOS schadet sie nicht. Der Befehl soll ohne jede Meldung zurückkehren.
-3. Starten Sie das Programm: `./lander` (Windows: `.\lander.exe`). Beenden Sie es nach der Animation mit ENTER.
+3. Ziehen Sie das Terminal möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Anzeige. Starten Sie das Programm: `./lander` (Windows: `.\lander.exe`). Beenden Sie es nach der Animation mit ENTER.
 4. Beobachten Sie: Die Sonde „A“ fällt und zerschellt. Ihre Steuerung in `student_control.c` gibt noch keinen Schub.
 5. Erzeugen Sie zwei Fehler bewusst und lesen Sie die Meldungen:
    - Übersetzen Sie nur Ihre Datei: `gcc -std=c17 -Wall -Wextra student_control.c -o lander`
    - Löschen Sie in `student_control.c` das Semikolon nach `*out_angle = 0`, speichern Sie und übersetzen Sie mit dem vollständigen Befehl aus Schritt 2. Setzen Sie das Semikolon danach wieder ein.
 
 a) Mit welcher Geschwindigkeit schlägt die Sonde auf, und nach welcher Zeit? (Ablesen oder `./lander --ohne-animation` verwenden.)
-b) Welches Werkzeug meldet jeweils den Fehler aus Schritt 5, und warum?
+b) Welches Werkzeug meldet jeweils den Fehler aus Schritt 5, und woran erkennen Sie das an der Meldung?
 
 ### Ihre Antwort {.unnumbered}
 
@@ -135,17 +135,23 @@ b) Welches Werkzeug meldet jeweils den Fehler aus Schritt 5, und warum?
 
 a) Die Simulation endet mit „CRASH! Grund: Zu schnell (Max vertikal 40)“; `./lander --ohne-animation` meldet „Endzustand nach 37.4 s … V-Speed: -138.8“. Zur Kontrolle von Hand: Die Sonde fällt ohne Schub frei von $2700\,\mathrm{m}$ auf die Landezone in $100\,\mathrm{m}$ Höhe, also $h = 2600\,\mathrm{m}$. Mit $g = 3{,}711\,\mathrm{m/s^2}$ gilt $t = \sqrt{2h/g} = \sqrt{2 \cdot 2600 / 3{,}711}\,\mathrm{s} \approx 37{,}4\,\mathrm{s}$ und $v = g\,t \approx 138{,}9\,\mathrm{m/s}$. Die kleine Abweichung zur Simulation entsteht, weil die Engine in Schritten von $0{,}1\,\mathrm{s}$ rechnet.
 
-b) Fehler 1 meldet der **Linker**. Unter Linux lautet die Meldung `undefined reference to 'main'` mit `collect2: error: ld returned 1 exit status`, mit MinGW unter Windows `undefined reference to 'WinMain'`. Der Compiler hat `student_control.c` fehlerfrei übersetzt, doch beim Binden fehlt die Funktion `main`, mit der das Programm startet; sie steht in `mars_lander_engine.c`, die nicht angegeben wurde.
+b) Fehler 1 meldet der **Linker**. Der Compiler hat `student_control.c` fehlerfrei übersetzt, doch beim Binden fehlt die Funktion `main`, mit der jedes C-Programm beginnt; sie steht in `mars_lander_engine.c`, die nicht angegeben wurde. Die Meldung sieht je nach System verschieden aus (gekürzt):
 
-Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Angabe von Datei, Zeile und Spalte. Die Anweisung verletzt die Grammatik von C; es entsteht keine Objektdatei, der Linker wird gar nicht erst aufgerufen.
+| System | Meldung | Erkennungszeichen Linker |
+|---|---|---|
+| Linux, GCC 13 | `undefined reference to 'main'` | beginnt mit `/usr/bin/ld:`, endet mit `ld returned 1 exit status` |
+| Windows, MinGW-GCC 13 | `undefined reference to 'WinMain'` | `…-ld:` am Anfang, `ld returned 1 exit status` am Ende |
+| macOS, Clang | `Undefined symbols … "_main"` | endet mit `linker command failed` |
 
-Beide Meldungen wurden mit GCC 13.3 unter Linux erzeugt bzw. für MinGW-GCC 13 geprüft; andere Versionen formulieren sie ähnlich.
+Unter Windows sucht die Startroutine der C-Laufzeitbibliothek nach `main`; fehlt `main`, wird ersatzweise `WinMain` gesucht, der Einstiegspunkt für Programme mit Fensteroberfläche. Die MinGW-Meldung nennt dabei eine Datei und Zeile aus der Laufzeitbibliothek (`crtexewin.c:70`), nicht aus Ihrem Code. Die Linux- und MinGW-Meldungen wurden mit GCC 13.3 bzw. MinGW-GCC 13 erzeugt, die macOS-Meldung ist nicht auf einem Mac geprüft.
+
+Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Datei, Zeile und Spalte am Anfang der Meldung (Clang: `expected ';' after expression`). Die Anweisung verletzt die Grammatik von C; es entsteht keine Objektdatei, der Linker wird gar nicht erst aufgerufen.
 :::
 
 ## Teil C: Der erste Eingriff
 
 1. Öffnen Sie `student_control.c` und suchen Sie die Funktion `student_control_logic` mit dem Kommentar `TODO Teil C`.
-2. Ändern Sie die Zeile `*out_power = 0;` in `*out_power = 5;`. Schubstufe 5 ist Vollgas. Den Stern vor `out_power` übernehmen Sie vorerst als Schreibweise; was er bedeutet, lernen Sie in Termin 7.
+2. Ändern Sie die Zeile `*out_power = 0;` in `*out_power = 5;`. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben; 5 ist Vollgas. Den Stern vor `out_power` übernehmen Sie vorerst als Schreibweise; was er bedeutet, lernen Sie in Termin 7.
 3. Speichern Sie (Strg + S), übersetzen Sie neu und starten Sie erneut. Tipp: Mit der Pfeiltaste nach oben holen Sie den letzten Befehl im Terminal zurück.
 4. Prüfen Sie Ihr Ergebnis mit dem Selbsttest:
 
@@ -156,7 +162,7 @@ Beide Meldungen wurden mit GCC 13.3 unter Linux erzeugt bzw. für MinGW-GCC 13 g
 
    Vor Ihrer Änderung meldet er `{"tests": 2, "failures": ["test_kein_absturz"], "errors": []}`, danach eine leere Liste `failures`.
 
-a) Was beobachten Sie, und wie lautet die Meldung am Ende?
+a) Was beobachten Sie, und wie lautet die Meldung am Ende? (Auch eine Meldung „MISSION FAILED“ kann hier ein Erfolg sein – begründen Sie.)
 b) Warum steigt die Sonde bei Schubstufe 5?
 
 ### Ihre Antwort {.unnumbered}
@@ -167,7 +173,8 @@ b) Warum steigt die Sonde bei Schubstufe 5?
 **Musterlösung Teil C**
 
 ```c
-void student_control_logic(double x, double y, double hs, double vs, int fuel, int *out_power, int *out_angle) {
+void student_control_logic(double x, double y, double hs, double vs,
+                           int fuel, int *out_power, int *out_angle) {
     (void)x;
     (void)y;
     (void)hs;
@@ -179,7 +186,7 @@ void student_control_logic(double x, double y, double hs, double vs, int fuel, i
 }
 ```
 
-a) Die Sonde beschleunigt nach oben und verlässt den Bildschirm; die Meldung lautet „MISSION FAILED: Signal verloren!“. Ohne Animation: Endzustand nach $21{,}6\,\mathrm{s}$ in etwa $3000\,\mathrm{m}$ Höhe, Treibstoff $1392\,\mathrm{l}$. Der Absturz ist verhindert; der Selbsttest meldet `{"tests": 2, "failures": [], "errors": []}`.
+a) Die Sonde beschleunigt nach oben und verlässt den Bildschirm; die Meldung lautet „MISSION FAILED: Signal verloren!“. Ohne Animation: Endzustand nach $21{,}6\,\mathrm{s}$ in etwa $3000\,\mathrm{m}$ Höhe, Treibstoff $1392\,\mathrm{l}$. Die Mission „Landen“ ist damit gescheitert, das Ziel von Labor 1 aber erreicht: Der Absturz ist verhindert. Der Selbsttest meldet `{"tests": 2, "failures": [], "errors": []}`.
 
 b) In der Engine beschleunigt Schubstufe $p$ die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse. Bei Winkel 0 wirkt nach oben die Summe $a_y = 5\,\mathrm{m/s^2} - 3{,}711\,\mathrm{m/s^2} = 1{,}289\,\mathrm{m/s^2}$. Von $2700\,\mathrm{m}$ bis zur oberen Grenze $3000\,\mathrm{m}$ braucht die Sonde $t = \sqrt{2 \cdot 300 / 1{,}289}\,\mathrm{s} \approx 21{,}6\,\mathrm{s}$ und verbraucht dabei $5\,\mathrm{l/s} \cdot 21{,}6\,\mathrm{s} = 108\,\mathrm{l}$.
 
@@ -228,9 +235,12 @@ Die Sonde fällt frei, bis sie schneller als $20\,\mathrm{m/s}$ sinkt, und brems
 *Level 4:* Zum Beispiel
 
 ```c
-    printf("Pilot: Max Muster | H: %4.0fm | V-Speed: %7.3f | Fuel: %4d | Schub: %d | Ang: %3d      \n",
+    printf("Pilot: Max Muster | H: %4.0fm | V-Speed: %7.3f"
+           " | Fuel: %4d | Schub: %d | Ang: %3d      \n",
            s->y, s->vs, s->fuel, s->power, s->angle);
 ```
+
+Zwei direkt aufeinanderfolgende Zeichenketten fügt der Compiler zu einer zusammen; so bleibt die Zeile im Editor kurz.
 
 `%7.3f` gibt eine Gleitkommazahl mit drei Nachkommastellen in mindestens sieben Zeichen Breite aus. Die Werte der Levels 1–3 wurden mit der Option `--ohne-animation` unter GCC 13.3 (Linux) ermittelt.
 :::
@@ -247,8 +257,9 @@ Zeigen Sie der Laborbetreuung:
 
 | Symptom | Ursache | Abhilfe |
 |---------|---------|---------|
-| `gcc` wird nicht gefunden („is not recognized“, „nicht gefunden“) | Der Ordner `bin` des Compilers steht nicht in `Path`, oder VS Code wurde nach der Änderung nicht neu gestartet | Installation prüfen, `bin`-Ordner in `Path` eintragen, VS Code vollständig schließen und neu starten |
-| `undefined reference to 'main'` bzw. `'WinMain'` oder `'student_control_logic'` | Nicht alle Quelldateien im Befehl; der Play-Button einer Erweiterung übersetzt oft nur die geöffnete Datei | Vollständigen Befehl aus Teil B im Terminal verwenden |
+| `gcc` wird nicht gefunden („is not recognized“, „nicht als Name eines Cmdlet … erkannt“) | Der Ordner mit `gcc.exe` steht nicht in `Path`, oder VS Code wurde nach der Änderung nicht neu gestartet | Ordner mit `gcc.exe` im Explorer suchen, in `Path` eintragen, VS Code vollständig schließen und neu starten |
+| Windows SmartScreen verhindert den Start des w64devkit-Archivs | Unbekannte heruntergeladene Datei | „Weitere Informationen“, dann „Trotzdem ausführen“ |
+| `undefined reference to 'main'` bzw. `'WinMain'` oder `'student_control_logic'`; macOS: `linker command failed` | Nicht alle Quelldateien im Befehl; der Play-Button einer Erweiterung übersetzt oft nur die geöffnete Datei | Vollständigen Befehl aus Teil B im Terminal verwenden |
 | `undefined reference to 'sin'` (Linux) | Mathematikbibliothek nicht gebunden | `-lm` am Ende des Befehls ergänzen |
 | `No such file or directory` | Terminal im falschen Ordner, Dateien in verschiedenen Ordnern oder nur eine Datei statt des Ordners geöffnet | Mit `ls` prüfen; *File → Open Folder…* auf den Ordner `starter` |
 | Nach einer Änderung passiert nichts Neues | Datei nicht gespeichert (Punkt statt Kreuz im Reiter) | Strg + S; *Auto Save* aktivieren |
@@ -256,6 +267,7 @@ Zeigen Sie der Laborbetreuung:
 | `Zugriff verweigert` oder die `.exe` verschwindet | Virenscanner hält das neue Programm für verdächtig | Projektordner in den Windows-Sicherheitseinstellungen als Ausnahme eintragen |
 | `xcrun: error: invalid active developer path` (macOS) | Command Line Tools fehlen, etwa nach einem Update | `xcode-select --install` |
 | Zeichen wie `←[H` statt der Animation | Ältere Windows-Konsole ohne ANSI-Unterstützung | Terminal in VS Code oder Windows Terminal verwenden |
+| Animation flackert oder läuft durch | Terminal zu klein für das 27 Zeilen hohe Bild | Terminal vergrößern (mindestens 28 Zeilen, 80 Spalten) |
 | `warning: unused parameter 'x'` | Eine `(void)`-Zeile wurde gelöscht, der Parameter aber noch nicht verwendet | Zeile wieder einfügen oder den Parameter verwenden |
 
 ::: {.content-visible when-profile="solution"}
@@ -263,7 +275,7 @@ Zeigen Sie der Laborbetreuung:
 
 *Lernziel und Denkschritt:* Teil B verbindet die Werkzeugkette aus Termin 1 mit eigener Beobachtung; der Denkschritt in Teil B b) ist die Zuordnung einer realen Meldung zu Compiler oder Linker (Transfer von Übung B der Vorlesung auf eigene Fehler). Teil C ist ein bewusst kleiner Einstieg; Teil D vertieft mit Bezug zu Termin 2 (Präprozessor, `printf`) und Termin 3 (Verzweigung).
 
-*Zeit und Anspruch (Schätzung):* Der größte Zeitbedarf entsteht erfahrungsgemäß bei der Installation unter Windows; deshalb ist sie als Vorbereitung ausgelagert. Planen Sie zu Beginn 5 Minuten für Rückfragen zur Installation ein und halten Sie die Tabelle der Fehlerquellen bereit.
+*Zeit und Anspruch (Schätzung):* Der größte Zeitbedarf entsteht erfahrungsgemäß bei der Installation unter Windows; deshalb ist sie als Vorbereitung ausgelagert. Planen Sie zu Beginn 5 Minuten für Rückfragen zur Installation ein und halten Sie die Tabelle der Fehlerquellen bereit. Wer ohne funktionierende Installation kommt, beginnt im Pair Programming am Rechner einer anderen Person und installiert mit Betreuung nach. Das Laborblatt muss den Studierenden vor Labor 1 vorliegen (Kurswebsite oder Lernplattform).
 
 *Engine:* Die Engine v1.2 korrigiert gegenüber dem Vorjahr die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt an der Geländehöhe und den Treibstoffverbrauch ($p$ Liter pro Sekunde); die Änderungen sind im Kopf der Datei dokumentiert. Startcode, Referenzlösung und Selbsttest werden beim Build mit GCC 13 unter Linux geprüft; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt.
 :::

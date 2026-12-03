@@ -14,3 +14,8 @@ format:
       - left=25mm
       - right=25mm
       - bottom=25mm
+    # Code etwas kleiner, damit Befehlszeilen bis etwa 90 Zeichen nicht über den Rand laufen
+    # (fvextra mit Zeilenumbruch ist in der versionsgebundenen TeX-Installation nicht enthalten).
+    include-in-header:
+      - text: |
+          \AtBeginDocument{\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}}

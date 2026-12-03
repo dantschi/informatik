@@ -17,17 +17,18 @@ int main(void) {
     const char *failures[2];
     int count = 0;
 
-    // test_wertebereich: Für den Startzustand liegen die Stellwerte im zulässigen Bereich.
-    int power = -1, angle = -999;
-    student_control_logic(2500.0, 2700.0, 0.0, 0.0, 1500, &power, &angle);
-    if (power < 0 || power > 5 || angle < -90 || angle > 90) {
-        failures[count++] = "test_wertebereich";
-    }
-
     // test_kein_absturz: Der Flug vom Startzustand endet nicht mit einem Absturz.
+    // (Läuft zuerst, damit der folgende Einzelaufruf den Flug nicht beeinflusst.)
     SimState end;
     if (run_simulation(0, &end) == RESULT_CRASHED) {
         failures[count++] = "test_kein_absturz";
+    }
+
+    // test_wertebereich: Für den Startzustand liegen die Stellwerte im zulässigen Bereich.
+    int power = -1, angle = -999;
+    student_control_logic(START_X, START_Y, 0.0, 0.0, START_FUEL, &power, &angle);
+    if (power < 0 || power > 5 || angle < -90 || angle > 90) {
+        failures[count++] = "test_wertebereich";
     }
 
     printf("{\"tests\": 2, \"failures\": [");
