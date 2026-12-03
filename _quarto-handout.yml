@@ -71,6 +71,9 @@ format:
             \color{softblack}%
             \renewcommand{\normalsize}{\fontsize{11}{14}\selectfont\color{softblack}}%
           }
+          % Quelltext etwas kleiner, damit Zeilen bis etwa 75 Zeichen in die Folienkarte
+          % passen; fvextra (Zeilenumbruch) ist in der versionsgebundenen TeX-Installation nicht enthalten.
+          \AtBeginDocument{\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}}
           \usepackage{sectsty}
           \allsectionsfont{\color{softblack}\bfseries}
           % Mikrosekunden: TeX Gyre Heros rendert \mathrm{\mu} oft als leeres Glyph → „s“ statt „µs“

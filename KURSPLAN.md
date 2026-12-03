@@ -132,7 +132,7 @@ Diese Festlegungen setzen die [Fachregeln Informatik](FACHREGELN.md#informatik) 
 - **Sprache und Standard:** C nach ISO/IEC 9899 in der Fassung C17, übersetzt mit `gcc -std=c17 -Wall -Wextra`. Den Standard ausdrücklich anzugeben ist wichtig, weil GCC ab Version 15 ohne Angabe den Dialekt `gnu23` verwendet, in dem sich etwa die Bedeutung einer leeren Parameterliste `()` ändert. C++ nur im Ausblick, Standard dort ebenfalls angeben.
 - **Plattform:** 64-Bit-Desktop-Systeme der Studierenden (Windows, macOS oder Linux). Die Breite von `int` ist implementierungsabhängig (mindestens 16 Bit, auf diesen Plattformen üblicherweise 32 Bit). Aufgaben, deren Ergebnis von Wortbreiten abhängt, nennen diese ausdrücklich; für Bitmanipulation in Termin 10 werden Typen fester Breite aus `<stdint.h>` verwendet, etwa `uint8_t`.
 - **Gleitkommazahlen:** `double` als IEEE-754-Binärformat mit 64 Bit auf den genannten Plattformen (Annahme). Beispiele vermeiden Vergleiche auf exakte Gleichheit.
-- **Undefiniertes Verhalten:** Für Indexüberschreitungen, Dereferenzieren ungültiger Zeiger, Überlauf vorzeichenbehafteter Ganzzahlen, falsche Formatangaben in `printf` oder mehrfache Änderung derselben Variablen in einem Ausdruck wie `i = i++` wird keine Ausgabe als „richtig“ angegeben. Beobachtete Compilerergebnisse gelten nicht als Semantiknachweis.
+- **Undefiniertes Verhalten:** Für Indexüberschreitungen, Dereferenzieren ungültiger Zeiger, Überlauf vorzeichenbehafteter Ganzzahlen, falsche Umwandlungsangaben in `printf` oder mehrfache Änderung derselben Variablen in einem Ausdruck wie `i = i++` wird keine Ausgabe als „richtig“ angegeben. Beobachtete Compilerergebnisse gelten nicht als Semantiknachweis.
 - **Begriff Call-by-Reference:** C übergibt Argumente stets als Wert. Die Referenzübergabe wird in C nachgebildet, indem eine Adresse als Wert übergeben und über Dereferenzierung auf das Objekt des Aufrufers zugegriffen wird. Die Gliederung verwendet „Call-by-Reference“; Folien und Übungen führen den Begriff mit dieser Präzisierung ein ([Kursglossar](GLOSSAR.md)).
 
 ## Vorlesungstermine im Detail
@@ -166,25 +166,31 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 2 – Daten & Operatoren
 
+- **Materialien:** [Folien](vorlesungen/02_daten_operatoren.qmd) (49 Inhaltsfolien), [Übungsblatt 2](labs/uebungen/lab_02_daten_operatoren.qmd), [Quiz zu Termin 2](quizacademy/termin_02.csv) (Einsatz zu Beginn von Termin 3)
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 60 · Übungen 45 · Abschluss 10 min
 - **Inhalte:** Zahlensysteme (binär, hexadezimal); Datentypen (`int`, `double`); Ein- und Ausgabe (`printf`, `scanf`)
 - **Projektbezug:** Physik-Simulation: Warum brauchen wir `double` für Positionen? Wie geben wir Messwerte formatiert aus?
 - **Lernziele:** Die Studierenden können
   - ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umrechnen und hexadezimale Literale in C schreiben;
-  - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen und Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen;
-  - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen, einschließlich passender Formatangaben und Prüfung des Rückgabewerts von `scanf`.
+  - für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen;
+  - Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen;
+  - Werte mit `printf` formatiert ausgeben und mit `scanf` einlesen, einschließlich passender Umwandlungsangaben und Prüfung des Rückgabewerts von `scanf`.
 - **Einstiegsfrage:** Ein Programm berechnet eine Durchschnittsgeschwindigkeit:
   `int strecke = 7; int zeit = 2; double v = strecke / zeit; printf("%f\n", v);`
-  Was wird ausgegeben?
+  Was wird ausgegeben? (Auf der Folie mit den Einheiten km und h.)
   - Auflösung: `3.000000`. Beide Operanden sind vom Typ `int`; die Division wird ganzzahlig ausgeführt (Ergebnis 3, der Nachkommaanteil wird abgeschnitten), erst danach wird das Ergebnis bei der Zuweisung in `double` umgewandelt. Abhilfe: mindestens einen Operanden als `double` führen.
   - Typische Fehlvorstellung: Der Zieltyp `double` links vom Gleichheitszeichen bestimme die Art der Division.
-- **Theorie mit eingestreuten Übungen:**
-  1. Zahlensysteme kompakt mit Bezug zu C: Dual- und Hexadezimaldarstellung, Literale; Datentypen, Wertebereiche, `sizeof` (25 min) → Übung A: Umrechnungen und Wertebereiche; Ausdrücke mit Ganzzahldivision, Rest und gemischten Typen auswerten (Typ und Wert) (20 min)
-  2. Variablen, Zuweisung, arithmetische Operatoren, implizite und explizite Typumwandlung; Ausgabe mit `printf`, Eingabe mit `scanf` (35 min) → Übung B: Formatstring für eine Telemetriezeile mit Höhe und vorzeichenbehafteter Geschwindigkeit auf eine Nachkommastelle schreiben; Fehler bei unpassender Formatangabe finden (25 min)
+- **Theorie mit eingestreuten Übungen:** drei Übungsblöcke statt der ursprünglich geplanten zwei, damit Ausdrücke erst nach der Einführung der Operatoren geübt werden
+  1. Zahlen im Rechner: Bitmuster, Stellenwertsysteme, Dual- und Hexadezimalsystem, Vierergruppen, Literale in C, Zweierkomplement (15 min)
+  2. Variablen und Datentypen: Ganzzahltypen, `sizeof` und `<limits.h>`, Überlauf, `double` und Rundungsfehler, `char`, Typwahl (15 min) → Übung A, Aufgabe 1: Umrechnungen, Zweierkomplement, Typwahl (15 min einschließlich Besprechung)
+  3. Rechnen mit Ausdrücken: Zuweisung, arithmetische Operatoren, Ganzzahldivision und Rest, Vorrang, gemischte Ausdrücke, Umwandlung bei Zuweisung, Cast, Auflösung der Einstiegsfrage (15 min) → Übung B, Aufgabe 2: Typ und Wert von acht Ausdrücken (15 min)
+  4. Ein- und Ausgabe: `printf` mit Feldbreite und Genauigkeit, unpassende Umwandlungsangaben, `scanf` mit Rückgabewert, Beispiel Brenndauer (15 min) → Übung C, Aufgabe 3: Formatstring für eine Telemetriezeile, Vorzeichen-Flag, vier Fehler in Ein- und Ausgabe finden (15 min)
+- **Selbststudium:** Übungsblatt 2, Aufgaben 4 (Programm verfolgen) und 5 (Akkulaufzeit mit `scanf` und `printf` auf Papier), zusammen etwa 50 min; Startcode für Labor 2 laden und Teil A lesen (etwa 10 min)
+- **Übungen:** bewusst wenige, klausurähnliche Aufgaben ohne Rechner (Wunsch der Modulverantwortung); Annahmen auf dem Blatt: 8/16/32 Bit für `char`/`short`/`int`, Zweierkomplement, IEEE 754
 - **Fachliche Festlegungen:** Breite von `int` implementierungsabhängig, Wertebereiche über `<limits.h>`. Überlauf vorzeichenbehafteter Ganzzahlen ist undefiniert, vorzeichenlose Arithmetik rechnet modulo $2^n$. In `scanf` erfordert `double` die Angabe `%lf`, in `printf` genügt `%f`. Binärliterale wie `0b1010` gibt es erst ab C23 bzw. als GCC-Erweiterung; im Kurs werden hexadezimale Literale verwendet.
 - **Abstimmung:** Zahlensysteme werden in Digitaltechnik (T4EIT1010, Termine 1–2) ausführlich behandelt. Liegt Digitaltechnik vorher oder parallel, beschränkt sich Block 1 auf eine Wiederholung mit Bezug zu C.
 - **Literatur (Gliederung):** Kap. 3 Datendarstellung (Zahlensysteme, ASCII), Kap. 6 Variablen & Datentypen, Kap. 6 Ein- und Ausgabe
-- **Prüfungsbezug:** Typ und Wert von Ausdrücken bestimmen; Formatangaben korrigieren.
+- **Prüfungsbezug:** Typ und Wert von Ausdrücken bestimmen; Umwandlungsangaben korrigieren.
 
 ### Termin 3 – Logik & Kontrollstrukturen
 
@@ -390,10 +396,13 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
 
+- **Materialien:** [Laborblatt 2](labs/lab_02_freier_fall.qmd) mit Musterlösung; Startcode [code/labs/lab_02_freier_fall/](code/labs/lab_02_freier_fall/README.md) mit Selbsttest (4 Tests)
 - **Voraussetzung:** Termin 2
 - **Aufgabe:** Die Sonde fällt ungebremst. Geschwindigkeit (`vs`) und Höhe (`y`) mit `printf` protokollieren („Telemetrie“) und die Distanz zum Boden (`y - boden_y`) berechnen
+- **Umsetzung:** Teil A Telemetriezeile mit Feldbreite und Einheiten, Umleitung in eine Datei; Teil B Abstand und Flugzeit $t = -v_s/g$, Vergleich mit der Handrechnung ($37{,}43\,\mathrm{s}$, $138{,}9\,\mathrm{m/s}$) und negative Null; Teil C `int` statt `double` (Abschneiden gegenüber Runden, Gedankenexperiment „Sonde bleibt stehen“, Formatwarnung); Teil D Fallrechner mit `scanf` und Rückgabewertprüfung; Teil E Zusatzaufgaben (Vorhersage der Aufprallgeschwindigkeit, Eingabe zweier Werte)
 - **Didaktisches Ziel:** Debugging durch Logging; verstehen, dass `double` für physikalische Größen nötig ist
-- **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten
+- **Arbeitsweise:** Pair Programming mit Rollenwechsel; Übernahme auf den eigenen Rechner
+- **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten, Selbsttest ohne `failures`; Fallrechner, der ungültige Eingaben abweist; Begründung, warum `vs` nicht vom Typ `int` sein darf
 
 ### Labor 3 – Der Fallschirm (Woche 3, 2 UE)
 
@@ -478,7 +487,7 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 | Lernziel (README) | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
 |-------------------|-----------|-------|--------------|-------------|
 | 1 Rechneraufbau und Werkzeugkette | T1 | L1 | Klausur | Übersetzungsschritte und Fehlermeldungen zuordnen |
-| 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Formatangaben |
+| 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Umwandlungsangaben |
 | 3 Verzweigungen und Schleifen | T3, T4 | L3, L4 | Klausur, Entwurf | Ablauf in Wertetabelle verfolgen, Bedingungen und Schleifen schreiben |
 | 4 Funktionen und Parameterübergabe | T5, T7 | L5, L6 | Klausur, Entwurf | Ausgabe bei Aufrufen bestimmen, Speicherbilder, Funktion nach Spezifikation |
 | 5 Arrays, Strings, Strukturen, Aufzählungstypen | T6, T8 | L6, L7 | Klausur, Entwurf | Datenstruktur entwerfen, Array verarbeiten, Grenzfehler erkennen |

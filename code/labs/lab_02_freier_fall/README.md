@@ -1,0 +1,85 @@
+# Labor 2: Der freie Fall
+
+Dieses Paket gehört zu Labor 2 der Vorlesung Informatik I (T4EIT1002). Die
+vollständige Aufgabenstellung steht im Laborblatt „Labor 2: Der freie Fall“
+auf der Kurswebsite. Planen Sie für den Labortermin 90 Minuten ein.
+Voraussetzungen sind Termin 2 („Daten & Operatoren“) und die Installation aus
+Labor 1.
+
+## Inhalt
+
+```text
+lab_02_freier_fall/
+  README.md                     diese Anleitung
+  starter/mars_lander.h         Schnittstelle (wie in Labor 1)
+  starter/mars_lander_engine.c  Simulator v1.2 – nicht verändern
+  starter/student_control.c     Ihre Steuerung – Teile A bis C
+  starter/fallrechner.c         eigenständiges Programm – Teil D
+  tests/pruefe_labor02.c        Selbsttest – nicht verändern
+```
+
+Engine und Schnittstelle sind dieselben wie in Labor 1. Sie können auch mit
+Ihrer eigenen `student_control.c` aus Labor 1 weiterarbeiten; setzen Sie dann
+den Schub für dieses Labor auf 0.
+
+## Übersetzen und starten
+
+Wechseln Sie im Terminal in den Ordner `starter`. Die Befehle verwenden die
+Schreibweise für macOS und Linux; unter Windows starten Sie Programme in
+PowerShell mit `.\programm.exe`.
+
+```bash
+cd lab_02_freier_fall/starter
+gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+./lander --ohne-animation
+```
+
+In diesem Labor geben Sie in jedem Simulationsschritt (alle 0,1 s) eine Zeile
+aus. Mit `--ohne-animation` erscheinen diese Zeilen als fortlaufendes
+Protokoll, gefolgt vom Endergebnis. Mit `> telemetrie.txt` am Ende des
+Startbefehls schreiben Sie das Protokoll in eine Datei, die Sie in VS Code
+öffnen können. Ohne die Option läuft die Animation; Ihre Telemetrie erscheint
+dann unter der Statuszeile, wenn das Terminal mindestens 30 Zeilen hoch ist.
+
+Der Fallrechner aus Teil D ist ein eigenes Programm:
+
+```bash
+gcc -std=c17 -Wall -Wextra fallrechner.c -o fallrechner -lm
+./fallrechner
+```
+
+## Selbsttest
+
+Aus dem Ordner `starter`:
+
+```bash
+gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor02.c -o pruefe -lm
+./pruefe
+```
+
+Im Ausgangszustand meldet der Test absichtlich drei offene Punkte und endet
+mit Rückgabewert 1:
+
+```json
+{"tests": 4, "failures": ["test_telemetrie", "test_fallrechner", "test_fallrechner_eingabefehler"], "errors": []}
+```
+
+| Test | prüft |
+|---|---|
+| `test_kein_schub` | Schub und Winkel bleiben 0 (freier Fall) |
+| `test_telemetrie` | genau eine Zeile je Aufruf; für `y = 1234.57` und `vs = -12.34` erscheinen `3.3 s`, `1234.6 m`, `1134.6 m` und `-12.3 m/s` |
+| `test_fallrechner` | Eingabe `2600` ergibt `37.4 s` und `138.9 m/s`, Rückgabewert 0 |
+| `test_fallrechner_eingabefehler` | Eingabe `abc` endet mit Rückgabewert 1 |
+
+Nach den Teilen A, B und D lautet die Ausgabe:
+
+```json
+{"tests": 4, "failures": [], "errors": []}
+```
+
+Der Test bindet Ihre beiden Dateien direkt ein und leitet `printf` in einen
+Puffer um. Verwenden Sie für Ihre Ausgaben deshalb `printf` und lassen Sie die
+Funktionsköpfe (`student_control_logic`, `int main(void)`) unverändert. Er legt
+kurzzeitig die Datei `pruefe_eingabe.txt` an. Der Selbsttest prüft nur diese
+vier Punkte; er ersetzt nicht Ihre Beobachtungen und Erklärungen im Labor. Das
+Paket enthält keine Musterlösung.

@@ -1,0 +1,367 @@
+---
+title: "Labor 2: Der freie Fall"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+In Labor 1 ist die Sonde abgestürzt, ohne dass Sie sehen konnten, was während des Flugs geschah. Heute machen Sie den freien Fall messbar: Ihre Steuerung gibt in jedem Simulationsschritt eine Telemetriezeile aus, so wie ein Bordcomputer seine Messwerte protokolliert. Sie berechnen daraus weitere Größen, prüfen die Simulation mit einer Handrechnung, beobachten, was ein ungeeigneter Datentyp anrichtet, und schreiben mit dem Fallrechner Ihr erstes Programm mit Eingabe.
+
+Nach diesem Labor können Sie
+
+- Messwerte mit `printf` als formatierte Zeile mit Einheiten ausgeben,
+- aus Messwerten mit arithmetischen Ausdrücken weitere Größen berechnen und das Ergebnis mit einer Handrechnung vergleichen,
+- die Wirkung von `int` statt `double` beobachten und erklären,
+- einen Wert mit `scanf` einlesen und eine ungültige Eingabe am Rückgabewert erkennen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | Startcode laden, Teil A lesen | zu Hause, ca. 10 min |
+| A | Telemetrie ausgeben | 20 min |
+| B | Abstand und Flugzeit berechnen | 20 min |
+| C | Experimente mit Datentypen | 15 min |
+| D | Fallrechner mit Eingabe | 15 min |
+| E | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, das Startcode-Paket [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) und Termin 2 der Vorlesung (Datentypen, Ausdrücke, `printf` und `scanf`). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation verwendet dieselbe Engine v1.2 wie Labor 1: Die Sonde startet in $2700\,\mathrm{m}$ Höhe in Ruhe über der Landezone, die in $100\,\mathrm{m}$ Höhe liegt. Die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$, einen Luftwiderstand gibt es nicht. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen im Pfad, etwa neben das Projekt aus Labor 1 nach `C:\DHBW\Info1`.
+2. Lesen Sie Teil A. Wiederholen Sie bei Bedarf die Folien zu `printf` aus Termin 2.
+
+Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`, in der der Schub auf 0 steht. Neu ist die eigenständige Datei `fallrechner.c` für Teil D.
+
+## Arbeitsweise im Labor
+
+Sie arbeiten wie in Labor 1 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können.
+
+## Teil A: Telemetrie ausgeben
+
+Die Engine ruft Ihre Funktion `student_control_logic` in jedem Simulationsschritt auf, also alle $0{,}1\,\mathrm{s}$ Simulationszeit, und übergibt die aktuellen Messwerte:
+
+| Parameter | Bedeutung | Einheit |
+|---|---|---|
+| `x`, `y` | waagerechte Position und Höhe | m |
+| `hs`, `vs` | waagerechte und senkrechte Geschwindigkeit; `vs < 0` bedeutet „nach unten“ | m/s |
+| `fuel` | Treibstoff | l |
+
+Was Ihre Funktion mit `printf` ausgibt, erscheint deshalb einmal je Schritt.
+
+1. Öffnen Sie in VS Code den Ordner `lab_02_freier_fall/starter`. Übersetzen Sie und starten Sie ohne Animation:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+   ./lander --ohne-animation
+   ```
+
+   Unter Windows starten Sie mit `.\lander.exe --ohne-animation`. Noch erscheint nur das Endergebnis.
+2. Ergänzen Sie an der Stelle `TODO Teil A` eine `printf`-Anweisung, die Höhe und senkrechte Geschwindigkeit in einer Zeile ausgibt: mit Einheit, einer Nachkommastelle und jeweils 7 Zeichen Feldbreite, damit die Spalten untereinander stehen. Die erste Zeile soll so aussehen:
+
+   ```text
+   H =  2700.0 m | V =     0.0 m/s
+   ```
+
+   Löschen Sie die Zeilen `(void)y;` und `(void)vs;`, da Sie beide Größen jetzt verwenden.
+3. Übersetzen Sie neu und starten Sie mit `--ohne-animation`. Leiten Sie die Ausgabe anschließend in eine Datei um und öffnen Sie diese in VS Code:
+
+   ```bash
+   ./lander --ohne-animation > telemetrie.txt
+   ```
+
+4. Starten Sie zum Vergleich mit Animation (`./lander`). Ihre Zeile erscheint unter der Statuszeile der Engine, wenn das Terminal mindestens 30 Zeilen hoch ist.
+
+a) Wie viele Telemetriezeilen entstehen bis zum Aufprall? Warum passt diese Zahl zu der Flugzeit im Endergebnis?
+
+b) Die ersten beiden Zeilen zeigen dieselbe Höhe $2700{,}0\,\mathrm{m}$, obwohl die Sonde ab dem ersten Schritt fällt. Erklären Sie das.
+
+### Ihre Antwort {.unnumbered}
+
+*(Notieren Sie Ihre Antwort hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+```c
+    printf("H = %7.1f m | V = %7.1f m/s\n", y, vs);
+```
+
+a) Es entstehen 374 Zeilen; in `telemetrie.txt` folgen danach noch die Zeilen des Endergebnisses. Die Engine ruft die Steuerung vor jedem Schritt auf, zuerst beim Start mit $t = 0$. Nach 374 Schritten zu $0{,}1\,\mathrm{s}$ hat die Sonde den Boden erreicht; das Endergebnis meldet deshalb „Endzustand nach 37.4 s … V-Speed: -138.8“. Die letzte Telemetriezeile zeigt den Zustand vor dem letzten Schritt: $H = 111{,}5\,\mathrm{m}$, $V = -138{,}4\,\mathrm{m/s}$.
+
+b) Im ersten Schritt fällt die Sonde nur $0{,}3711\,\mathrm{m/s} \cdot 0{,}1\,\mathrm{s} \approx 0{,}037\,\mathrm{m}$. Die gespeicherte Höhe beträgt danach $2699{,}963\,\mathrm{m}$; `%7.1f` rundet sie für die Ausgabe auf eine Nachkommastelle, also auf `2700.0`. Gerundet wird nur die Darstellung, nicht der Wert in der Variablen; erst in der dritten Zeile erscheint `2699.9`.
+
+*Typischer Fehler:* `%d` statt `%f` für die `double`-Werte. GCC warnt, die Ausgabe ist unsinnig (siehe Teil C).
+:::
+
+## Teil B: Abstand und Flugzeit berechnen
+
+1. Legen Sie an der Stelle `TODO Teil B` diese Variablen vom Typ `double` an:
+   - `g` mit der Fallbeschleunigung $3{,}711\,\mathrm{m/s^2}$ und `boden_y` mit der Höhe der Landezone $100\,\mathrm{m}$; schreiben Sie diese Werte nicht als nackte Zahlen in die Ausdrücke,
+   - `abstand`: der Abstand der Sonde zur Landezone in m,
+   - `t`: die seit dem Start vergangene Flugzeit in s. Im freien Fall aus der Ruhe gilt $v_s = -g\,t$, also $t = -v_s / g$.
+2. Erweitern Sie die Ausgabe, sodass die erste Zeile so aussieht (Feldbreite 5 für `t`, 7 für die übrigen Werte):
+
+   ```text
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
+   ```
+
+   Eine lange Zeichenkette dürfen Sie wie in Labor 1 auf zwei aufeinanderfolgende Zeichenketten aufteilen.
+3. Prüfen Sie Ihren Stand mit dem Selbsttest:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor02.c -o pruefe -lm
+   ./pruefe
+   ```
+
+   Nach Teil B darf nur noch der Fallrechner offen sein: `"failures": ["test_fallrechner", "test_fallrechner_eingabefehler"]`.
+
+a) Berechnen Sie von Hand, nach welcher Zeit und mit welcher Geschwindigkeit die Sonde im freien Fall die Landezone erreicht. Vergleichen Sie mit dem Endergebnis der Simulation. Woher kommt der kleine Unterschied?
+
+b) Zeigt Ihre erste Zeile `t =  -0.0 s`? Woher kommt das Minuszeichen, und wie vermeiden Sie es? (Falls nicht: Ersetzen Sie Ihren Ausdruck für `t` kurz durch `-vs / g` und probieren Sie es aus.)
+
+### Ihre Antwort {.unnumbered}
+
+*(Notieren Sie Ihre Antwort hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+```c
+void student_control_logic(double x, double y, double hs, double vs,
+                           int fuel, int *out_power, int *out_angle) {
+    (void)x;
+    (void)hs;
+    (void)fuel;
+
+    double g = 3.711;          // Fallbeschleunigung Mars in m/s^2
+    double boden_y = 100.0;    // Höhe der Landezone in m
+    double abstand = y - boden_y;
+    double t = (0.0 - vs) / g; // Flugzeit im freien Fall ab vs = 0
+
+    printf("t = %5.1f s | H = %7.1f m | Abstand = %7.1f m"
+           " | V = %7.1f m/s\n", t, y, abstand, vs);
+
+    *out_power = 0;   // freier Fall: kein Schub
+    *out_angle = 0;
+}
+```
+
+Die ersten Zeilen der Ausgabe lauten:
+
+```text
+t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
+t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s
+t =   0.2 s | H =  2699.9 m | Abstand =  2599.9 m | V =    -0.7 m/s
+```
+
+a) Die Fallhöhe bis zur Landezone beträgt $h = 2700\,\mathrm{m} - 100\,\mathrm{m} = 2600\,\mathrm{m}$. Aus $h = \tfrac{1}{2}\,g\,t^2$ folgt
+
+$$
+t = \sqrt{\frac{2h}{g}} = \sqrt{\frac{2 \cdot 2600\,\mathrm{m}}{3{,}711\,\mathrm{m/s^2}}} \approx 37{,}43\,\mathrm{s},
+\qquad v = g\,t \approx 138{,}9\,\mathrm{m/s}.
+$$
+
+Die Simulation meldet $37{,}4\,\mathrm{s}$ und $-138{,}8\,\mathrm{m/s}$. Die Einheiten stimmen ($\sqrt{\mathrm{m}/(\mathrm{m/s^2})} = \mathrm{s}$), der Unterschied ist klein. Er entsteht durch das Schrittverfahren der Engine: Sie erhöht in jedem Schritt zuerst die Geschwindigkeit und verschiebt die Sonde dann mit der *neuen* Geschwindigkeit um $v_s\,\Delta t$. Dadurch fällt die simulierte Sonde etwas schneller als im exakten Modell (nach $37{,}4\,\mathrm{s}$ rund $7\,\mathrm{m}$ mehr) und erreicht den Boden bereits im Schritt, der bei $37{,}4\,\mathrm{s}$ endet. Die Geschwindigkeit zu diesem Zeitpunkt, $3{,}711 \cdot 37{,}4\,\mathrm{m/s} \approx 138{,}8\,\mathrm{m/s}$, berechnet die Engine bei konstanter Beschleunigung exakt. Eine Bodenberührung erkennt sie nur am Ende eines Schritts.
+
+b) Der Datentyp `double` besitzt ein Vorzeichenbit und kennt deshalb auch die negative Null. Beim Start ist `vs` gleich $+0{,}0$; der Ausdruck `-vs` kehrt nur das Vorzeichenbit um und liefert $-0{,}0$, und $-0{,}0 / g$ bleibt $-0{,}0$. `printf` zeigt das Vorzeichen an. Rechnerisch ist $-0{,}0 = 0{,}0$, der Vergleich `t == 0.0` ist also wahr; es geht nur um die Darstellung. Abhilfe: `(0.0 - vs) / g`, denn $0{,}0 - 0{,}0$ ergibt $+0{,}0$. Ab $t = 0{,}1\,\mathrm{s}$ sind beide Schreibweisen gleichwertig.
+
+*Typische Fehler:* `abstand = boden_y - y` (negatives Vorzeichen), `t = vs / g` (negative Zeiten) oder `t = -vs * g`. Die Einheitenprüfung deckt den letzten Fehler auf: $\mathrm{m/s} \cdot \mathrm{m/s^2}$ ist keine Zeit.
+:::
+
+## Teil C: Experimente mit Datentypen
+
+1. Ändern Sie den Typ von `t` und `abstand` von `double` in `int` und passen Sie die Umwandlungsangaben auf `%5d` bzw. `%7d` an. Übersetzen Sie und starten Sie mit `--ohne-animation`.
+2. Gedankenexperiment, ohne Programmieren: Angenommen, die Engine speicherte die Geschwindigkeit `vs` als `int`. In jedem Schritt rechnet sie `vs = vs + a_y * dt;` mit `a_y = -3.711` und `dt = 0.1`.
+3. Stellen Sie `double` und die alten Umwandlungsangaben wieder her. Ändern Sie dann absichtlich die Angabe für die Höhe von `%7.1f` in `%7d`. Übersetzen Sie, lesen Sie die Meldung und starten Sie trotzdem. Stellen Sie danach `%7.1f` wieder her.
+
+a) Warnt GCC bei Schritt 1? Was zeigt die Spalte `t` in den ersten zehn Zeilen? Warum steht in der zweiten Zeile ein Abstand von `2599 m`, obwohl die Höhe `2700.0 m` lautet?
+
+b) Was passiert im Gedankenexperiment aus Schritt 2 mit der Sonde? Was folgt daraus für die Wahl des Datentyps physikalischer Größen?
+
+c) Was meldet GCC in Schritt 3, und was zeigt die Ausgabe?
+
+### Ihre Antwort {.unnumbered}
+
+*(Notieren Sie Ihre Antwort hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+a) GCC meldet mit `-Wall -Wextra` **keine** Warnung: Die Umwandlung von `double` in `int` bei der Initialisierung ist erlaubt. Erst die zusätzliche Option `-Wconversion` warnt mit „conversion from 'double' to 'int' may change value“. Die Ausgabe beginnt so:
+
+```text
+t =     0 s | H =  2700.0 m | Abstand =    2600 m | V =     0.0 m/s
+t =     0 s | H =  2700.0 m | Abstand =    2599 m | V =    -0.4 m/s
+t =     0 s | H =  2699.9 m | Abstand =    2599 m | V =    -0.7 m/s
+```
+
+Die Spalte `t` zeigt bis $t = 0{,}9\,\mathrm{s}$ eine 0 und ab $1{,}0\,\mathrm{s}$ eine 1: Bei der Umwandlung nach `int` entfallen die Nachkommastellen, der Wert wird in Richtung 0 abgeschnitten. Der Abstand $2599{,}963\,\mathrm{m}$ wird ebenso zu $2599$ abgeschnitten, während `%7.1f` die Höhe $2699{,}963\,\mathrm{m}$ zur Anzeige auf `2700.0` *rundet*. Abschneiden bei der Umwandlung und Runden bei der Ausgabe sind zwei verschiedene Vorgänge.
+
+b) Im ersten Schritt ergibt `vs + a_y * dt` den Wert $0 + (-0{,}3711) = -0{,}3711$. Bei der Zuweisung an die `int`-Variable wird er zu 0 abgeschnitten. Das wiederholt sich in jedem Schritt: Die Sonde bliebe für immer in $2700\,\mathrm{m}$ Höhe stehen. Größen, die sich in kleinen Schritten ändern, brauchen einen Gleitkommatyp wie `double`; `int` eignet sich für Zählgrößen.
+
+c) GCC warnt (gekürzt): „format '%d' expects argument of type 'int', but argument 3 has type 'double' [-Wformat=]“ und schlägt `%7f` vor. Das Verhalten des Programms ist undefiniert. Unter Linux auf x86-64 zeigte die Spalte `H` eine sinnlose Zahl (`-1634323412`), und die folgenden Spalten verrutschten: Unter „Abstand“ stand die Höhe, unter „V“ der Abstand. Auf anderen Systemen kann die Ausgabe anders aussehen. Folgerung: Formatwarnungen sind immer ernst zu nehmen.
+:::
+
+## Teil D: Fallrechner mit Eingabe
+
+Die Datei `fallrechner.c` ist ein eigenständiges Programm mit eigener Funktion `main`. Es liest eine Fallhöhe ein und berechnet Fallzeit und Aufprallgeschwindigkeit im freien Fall auf dem Mars.
+
+1. Bearbeiten Sie die drei TODOs in `fallrechner.c`:
+   - D1: `h` mit `scanf` einlesen. Liefert `scanf` nicht den Wert 1, gibt das Programm `Ungueltige Eingabe` aus und endet mit `return 1;`.
+   - D2: Fallzeit $t = \sqrt{2h/g}$ und Aufprallgeschwindigkeit $v = g\,t$ berechnen. Die Funktion `sqrt` stammt aus `<math.h>`.
+   - D3: beide Werte mit einer Nachkommastelle und Einheit ausgeben.
+2. Übersetzen und testen Sie mit den Eingaben aus der Tabelle:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra fallrechner.c -o fallrechner -lm
+   ./fallrechner
+   ```
+
+   | Eingabe | erwartete Ausgabe nach der Eingabeaufforderung |
+   |---|---|
+   | `2600` | `Fallzeit: 37.4 s, Aufprall mit 138.9 m/s` |
+   | `100` | `Fallzeit: 7.3 s, Aufprall mit 27.2 m/s` |
+   | `abc` | `Ungueltige Eingabe` |
+
+   Den Rückgabewert des letzten Programms zeigt unter Linux und macOS `echo $?` an, in PowerShell `$LASTEXITCODE`.
+3. Führen Sie den Selbsttest aus Teil B erneut aus. Jetzt darf die Liste `failures` leer sein.
+
+a) Was gibt Ihr Programm bei der Eingabe `12,5` aus? Erklären Sie das Ergebnis.
+
+b) Was gibt es bei der Eingabe `-5` aus? Was müsste das Programm hier tun?
+
+### Ihre Antwort {.unnumbered}
+
+*(Notieren Sie Ihre Antwort hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+```c
+int main(void) {
+    double g = 3.711;   // Fallbeschleunigung Mars in m/s^2
+    double h = 0.0;     // Fallhöhe in m
+
+    printf("Fallhoehe in m: ");
+
+    if (scanf("%lf", &h) != 1) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+
+    double t = sqrt(2.0 * h / g);   // Fallzeit in s
+    double v = g * t;               // Aufprallgeschwindigkeit in m/s
+
+    printf("Fallzeit: %.1f s, Aufprall mit %.1f m/s\n", t, v);
+    return 0;
+}
+```
+
+Die beiden `(void)`-Zeilen entfallen. `scanf` braucht für `double` die Angabe `%lf` und die Adresse `&h`; bei `abc` liefert es 0, am Dateiende `EOF`. Der Selbsttest meldet danach `{"tests": 4, "failures": [], "errors": []}`.
+
+Kontrolle für $h = 100\,\mathrm{m}$: $t = \sqrt{200 / 3{,}711}\,\mathrm{s} \approx 7{,}34\,\mathrm{s}$, $v = 3{,}711 \cdot 7{,}34\,\mathrm{m/s} \approx 27{,}2\,\mathrm{m/s}$.
+
+a) Ausgabe: `Fallzeit: 2.5 s, Aufprall mit 9.4 m/s`. `scanf` liest die Ziffern `12` und hält am Komma an, weil das Komma in C kein Dezimaltrennzeichen ist. Eine Zahl wurde erfolgreich gelesen, der Rückgabewert ist 1, und das Programm rechnet ohne Meldung mit $h = 12\,\mathrm{m}$. Der Rest `,5` bleibt ungelesen in der Eingabe. Die Prüfung des Rückgabewerts erkennt also nur Eingaben, die gar nicht mit einer Zahl beginnen.
+
+b) Unter Linux erscheint `Fallzeit: -nan s, Aufprall mit -nan m/s`; andere Systeme schreiben `nan` teils anders. Die Wurzel aus einer negativen Zahl ist im Bereich der reellen Zahlen nicht definiert, `sqrt` liefert dann den IEEE-754-Wert „Not a Number“. Das Programm müsste den Wertebereich prüfen und negative Höhen ablehnen. Dazu braucht es eine Verzweigung, Thema von Termin 3.
+
+*Typische Fehler:* `scanf("%f", &h)` mit `double h` oder `scanf("%lf", h)` ohne `&`. GCC warnt in beiden Fällen; ohne Beachtung der Warnung rechnet das Programm mit falschen Werten oder stürzt ab.
+:::
+
+## Teil E: Zusatzaufgaben für Schnelle
+
+**Level 1 – Vorhersage.** Ergänzen Sie Ihre Telemetriezeile um die vorhergesagte Aufprallgeschwindigkeit, berechnet aus dem aktuellen Zustand. Mit der Sinkgeschwindigkeit $v = -v_s$ und dem Abstand $d$ zur Landezone gilt im freien Fall
+
+$$
+v_\text{end} = \sqrt{v^2 + 2\,g\,d}.
+$$
+
+Binden Sie dazu `<math.h>` ein. Hängen Sie die Vorhersage an dieselbe Zeile an; der Selbsttest erwartet weiterhin genau eine Zeile je Aufruf. Welcher Wert ist physikalisch zu erwarten, und was beobachten Sie während des Flugs?
+
+**Level 2 – Fallrechner mit Anfangsgeschwindigkeit.** Kopieren Sie `fallrechner.c` nach `fallrechner2.c`, damit der Selbsttest unverändert bleibt. Das neue Programm liest mit *einem* Aufruf von `scanf` die Fallhöhe $h$ und die Sinkgeschwindigkeit $v_0$ zu Beginn (positiv nach unten) und berechnet
+
+$$
+v = \sqrt{v_0^2 + 2\,g\,h}, \qquad t = \frac{v - v_0}{g}.
+$$
+
+Prüfen Sie: `500 50` ergibt $7{,}8\,\mathrm{s}$ und $78{,}8\,\mathrm{m/s}$; `2600 0` muss dasselbe liefern wie Ihr Fallrechner aus Teil D. Welchen Rückgabewert von `scanf` erwarten Sie bei gültiger Eingabe?
+
+### Ihre Antwort {.unnumbered}
+
+*(Notieren Sie Ihre Antwort hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil E**
+
+*Level 1:* Zusätzlich zu Teil B, mit `#include <math.h>` am Dateianfang:
+
+```c
+    double v = 0.0 - vs;   // Sinkgeschwindigkeit, positiv
+    double v_end = sqrt(v * v + 2.0 * g * abstand);
+
+    printf("t = %5.1f s | H = %7.1f m | Abstand = %7.1f m"
+           " | V = %7.1f m/s | Aufprall %6.1f m/s\n",
+           t, y, abstand, vs, v_end);
+```
+
+Physikalisch ist die Vorhersage konstant $138{,}9\,\mathrm{m/s}$, denn ohne Schub und Luftwiderstand bleibt die Summe aus Lage- und Bewegungsenergie erhalten. Beobachtet: $138{,}9\,\mathrm{m/s}$ beim Start, gegen Ende $138{,}7\,\mathrm{m/s}$. Die leichte Drift stammt wieder aus dem Schrittverfahren der Engine (siehe Teil B a). Eine solche Vorhersage aus dem aktuellen Zustand nutzen Sie in Labor 4 wieder.
+
+*Level 2:*
+
+```c
+    double v0 = 0.0;   // Sinkgeschwindigkeit zu Beginn in m/s
+
+    printf("Fallhoehe in m und Sinkgeschwindigkeit in m/s: ");
+    if (scanf("%lf %lf", &h, &v0) != 2) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+
+    double v = sqrt(v0 * v0 + 2.0 * g * h);
+    double t = (v - v0) / g;
+    printf("Fallzeit: %.1f s, Aufprall mit %.1f m/s\n", t, v);
+```
+
+Bei gültiger Eingabe liefert `scanf` den Wert 2, die Anzahl der gelesenen Werte. Die Zahlen dürfen durch Leerzeichen oder einen Zeilenumbruch getrennt sein; nach nur einer Zahl wartet das Programm am Terminal auf die zweite. Endet die Eingabe nach einer Zahl (etwa bei Umleitung aus einer Datei), liefert `scanf` 1, und das Programm meldet `Ungueltige Eingabe`. Ergebnisse: `500 50` → `Fallzeit: 7.8 s, Aufprall mit 78.8 m/s`; `2600 0` → `Fallzeit: 37.4 s, Aufprall mit 138.9 m/s`.
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihre Telemetrie mit Flugzeit, Höhe, Abstand und Geschwindigkeit samt Einheiten, und dass der Selbsttest keine `failures` meldet,
+2. die Reaktion Ihres Fallrechners auf die Eingaben `2600` und `abc`,
+3. und erklären Sie in einem Satz, warum `vs` nicht vom Typ `int` sein darf.
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| Erste Zeile zeigt `t =  -0.0 s` | `-vs / g` mit `vs` gleich $+0{,}0$ ergibt die negative Null | `(0.0 - vs) / g` schreiben |
+| Unsinnige Zahlen, verrutschte Spalten; Warnung `format '%d' expects argument of type 'int'` | Umwandlungsangabe passt nicht zum Typ | `%f` für `double`, `%d` für `int` |
+| Eingelesener Wert erscheint als `0.000000` oder falsch; Warnung `format '%f' expects argument of type 'float *'` | `%f` statt `%lf` beim Einlesen in `double` | `scanf("%lf", &h)` |
+| Wert bleibt 0, oder das Programm stürzt nach der Eingabe ab; Warnung `expects argument of type 'double *', but argument 2 has type 'double'` | `&` vor der Variablen vergessen | `&h` übergeben |
+| `undefined reference to 'sqrt'` (Linux) | Mathematikbibliothek nicht gebunden | `-lm` am Ende des Befehls |
+| Fallrechner gibt `-nan` aus | Negative Fallhöhe; Wurzel einer negativen Zahl | Eingabe prüfen (ab Termin 3) |
+| `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Ihre Dateien selbst ein | Befehl aus Teil B genau übernehmen |
+| `test_telemetrie` schlägt fehl, obwohl die Ausgabe stimmt | Zwei `printf` mit je `\n`, fehlende Einheit oder andere Nachkommastellen | Eine Zeile je Aufruf, Format wie in Teil B |
+| Telemetrie fehlt in der Animation oder die Anzeige flackert | Terminal niedriger als 30 Zeilen | Terminal vergrößern oder `--ohne-animation` verwenden |
+| `telemetrie.txt` zeigt in einem anderen Editor Leerzeichen zwischen allen Zeichen | Windows PowerShell 5.1 schreibt umgeleitete Ausgaben als UTF-16 | Datei in VS Code öffnen |
+| `warning: unused parameter 'y'` bzw. `unused variable 'abstand'` | `(void)`-Zeile gelöscht, aber Größe nicht verwendet, oder Wert berechnet, aber nicht ausgegeben | Größe verwenden bzw. ausgeben |
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A übt `printf` mit Feldbreite und Genauigkeit an echten Messwerten; Frage A b) trennt den gespeicherten Wert von seiner gerundeten Darstellung. Teil B verlangt das Aufstellen der Ausdrücke aus physikalischen Beziehungen und eine unabhängige Handrechnung mit Einheitenprüfung; Frage B a) unterscheidet analytisches Modell und Simulation. Teil C ist der didaktische Kern aus dem Kursplan („`double` für physikalische Größen“): Abschneiden gegenüber Runden, das Gedankenexperiment zum Stillstand und eine Formatwarnung. Teil D überträgt `scanf` mit Rückgabewertprüfung auf ein eigenes Programm; die Fragen D a) und b) bereiten Termin 3 (Verzweigungen, Wertebereichsprüfung) vor.
+
+*Zeit und Anspruch (Schätzung):* Teil A und B enthalten die meiste Schreibarbeit und erfahrungsgemäß die meisten Formatfehler; planen Sie dort Rundgänge ein. Die negative Null in Frage B b) tritt bei der naheliegenden Schreibweise `-vs / g` auf und ist als Beobachtungsanlass gedacht, nicht als Fangfrage; sie ist in den Fehlerquellen dokumentiert. Wer Teil C nicht schafft, sollte zumindest das Gedankenexperiment (Schritt 2) mündlich beantworten, da es Gegenstand der Ergebnissicherung ist.
+
+*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine v1.2, `--ohne-animation`); die Handrechnungen wurden unabhängig mit Python nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build geprüft. Die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt; macOS ist nicht geprüft. Die Beobachtung zu `%d` für `double` (Teil C c) ist undefiniertes Verhalten und nur für Linux auf x86-64 belegt.
+:::
