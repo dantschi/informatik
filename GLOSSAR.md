@@ -120,7 +120,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Vergleichsoperator | Operator, der zwei Werte vergleicht und einen Wahrheitswert liefert; `==` vergleicht, `=` weist zu | relationaler Operator bzw. Gleichheitsoperator; relational/equality operator | `<`, `<=`, `>`, `>=`, `==`, `!=` | T3 |
 | Logischer Operator | Verknüpft bzw. verneint Wahrheitswerte: UND (`&&`), ODER und NICHT (`!`); von den Bitoperatoren zu unterscheiden | logical operator | `fuel > 0 && vs < -20.0` | T3 |
 | Kurzschlussauswertung | UND und ODER werten den linken Operanden zuerst aus und den rechten nur, wenn das Ergebnis noch nicht feststeht; schützt etwa vor einer Division durch 0. Gilt nicht für `&` und das bitweise ODER | short-circuit evaluation | `n != 0 && summe / n > 50` | T3 |
-| De-Morgan-Regeln | Verneinung einer UND-Verknüpfung ist das ODER der Verneinungen und umgekehrt; bei Vergleichen kehrt sich jeder Operator um (`<` zu `>=`). Boolesche Algebra in der Digitaltechnik | De Morgan's laws | `!(a && b)` gleichwertig `!a` ODER `!b` | Digitaltechnik T3; hier T3 (Bedingungen in C) |
+| De-Morgan-Regeln | Verneinung einer UND-Verknüpfung ist das ODER der Verneinungen und umgekehrt; bei Vergleichen kehrt sich jeder Operator um (`<` zu `>=`), was für alle Zahlen außer NaN gilt. Boolesche Algebra in der Digitaltechnik | De Morgan's laws | `!(a && b)` gleichwertig `!a` ODER `!b` | Digitaltechnik T3; hier T3 (Bedingungen in C) |
 | Verzweigung | Anweisung, die abhängig von einer Bedingung bzw. einem Wert einen von mehreren Programmteilen ausführt | Auswahl, Selektion; selection statement | `if`/`else`, `else if`, `switch` | T3 |
 | Hängendes `else` | Ein `else` gehört zum nächsten vorangehenden `if` ohne `else`, unabhängig von der Einrückung; im Kurs deshalb immer geschweifte Klammern | dangling else | — | T3 |
 | Durchfallen | In `switch` laufen ohne `break` die Anweisungen der folgenden Marken weiter; beabsichtigt nur bei aufeinanderfolgenden Marken ohne Anweisung | fall-through | `case 1: case 2:`; GCC-Warnung mit `-Wextra` | T3 |
@@ -131,8 +131,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
-| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5 |
-| Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5 |
+| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
+| Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
 | Stack-Frame | Speicherbereich auf dem Aufrufstapel für einen Funktionsaufruf mit Parametern, lokalen Variablen und Rücksprunginformation. Übliches Implementierungsmodell; der C-Standard schreibt keinen Stapel vor. Vom Stapel als Datenstruktur zu unterscheiden. | Aufrufrahmen; stack frame | — | T5 |
 | Zeiger | Variable, deren Wert die Adresse eines Objekts ist | Pointer | `double *p = &v;` | T7; als Vorgabe `*out_power` bereits in L1 |
 | Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7; bei `scanf` bereits T2 |
@@ -145,9 +145,9 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L9 |
-| Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
+| Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert, mit Hysterese mit zwei | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Schwellwert | Grenzwert, bei dessen Über- bzw. Unterschreiten ein Regler schaltet. Mit Hysterese: Einschaltschwelle und Ausschaltschwelle | Schwelle; threshold | `vs < -30.0` | T3, L3 |
-| Flattern | Schnelles Hin- und Herschalten eines Zweipunktreglers, wenn der Messwert um einen einzelnen Schwellwert schwankt | Prellen (bei Schaltern, hier nicht verwendet); chattering | — | T3, L3 |
+| Flattern | Schnelles Hin- und Herschalten eines Zweipunktreglers, wenn der Messwert um einen einzelnen Schwellwert schwankt. Nicht zu verwechseln mit dem Prellen mechanischer Schalter | chattering | — | T3, L3 |
 | Schaltzustand | Gespeicherter Stellwert eines Reglers mit Hysterese, der im Bereich zwischen den Schwellwerten erhalten bleibt; im Projekt die zuletzt gültige Schubstufe in `*out_power` | Zustand; state | `heizung`, `*out_power` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
 | Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |

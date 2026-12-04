@@ -47,7 +47,7 @@ In Termin 2 haben Sie Werte in Variablen abgelegt, mit Ausdrücken gerechnet und
 
 Der Weg führt in drei Schritten dorthin. Zuerst formulieren wir Bedingungen: Wie vergleicht C Werte, wie verknüpft es mehrere Vergleiche mit „und“, „oder“ und „nicht“, und in welcher Reihenfolge wird ausgewertet? Danach nutzen wir Bedingungen, um zwischen Programmteilen zu wählen, mit `if` und `else` sowie mit `switch` für die Auswahl nach einem ganzzahligen Wert. Im dritten Schritt wenden wir beides auf eine Regelungsaufgabe an und lösen die Einstiegsfrage auf.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Bedingungen formulieren 25, Übung A 20, Verzweigen 15, Kurzübung 10, Schwellwerte und Hysterese 15, Übung B 20, Abschluss 5 min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Gleitkommazahlen vergleichen“ und „`if`-Kette oder `switch`?“ nur kurz und verweisen auf das Handout. Die De-Morgan-Regeln behandelt die Digitaltechnik als Teil der Booleschen Algebra; hier genügt ihre Anwendung auf Bedingungen in C.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Bedingungen formulieren 25, Übung A 20, Verzweigen 15, Kurzübung 10, Schwellwerte und Hysterese 15, Übung B 20, Abschluss 5 min. *Zeitreserve:* Die Abschnitte 2 und 3 sind mit je 15 min knapp. Wird die Zeit knapp, zeigen Sie „Gleitkommazahlen vergleichen“, „`if`-Kette oder `switch`?“, „Reihenfolge in der Kette“ und „Flattern im Lander“ nur kurz und verweisen auf das Handout; das Flattern im Lander weisen die Studierenden in Labor 3 ohnehin selbst nach. Die De-Morgan-Regeln behandelt die Digitaltechnik als Teil der Booleschen Algebra; hier genügt ihre Anwendung auf Bedingungen in C.
 :::
 
 ## Termin 3: Lernziele
@@ -164,7 +164,7 @@ fuel == 0 || hoehe < 10.0    // leer oder fast am Boden
 ::: notes
 Einzelne Vergleiche genügen selten. Die Sonde soll nur bremsen, wenn sie schnell sinkt und noch Treibstoff hat; eine Warnung soll erscheinen, wenn der Tank leer ist oder die Sonde den Boden fast erreicht. Dafür gibt es drei logische Operatoren. Das logische UND `&&` liefert 1, wenn beide Operanden wahr sind, sonst 0. Das logische ODER, geschrieben mit zwei senkrechten Strichen `||`, liefert 1, wenn mindestens einer der beiden Operanden wahr ist; es ist also ein einschließendes Oder, kein „entweder … oder“. Das logische NICHT `!` ist einstellig und kehrt einen Wahrheitswert um: `!0` ist 1, und `!x` ist 0 für jeden Wert `x` ungleich 0.
 
-Wie die Vergleiche liefern auch die logischen Operatoren immer einen `int` mit dem Wert 0 oder 1, und wie bei Bedingungen gilt jeder Operand ungleich 0 als wahr. `3 && 7` ergibt also 1. Die vollständige Wahrheitstabelle für zwei Operanden kennen Sie aus der Digitaltechnik: UND ist nur für wahr und wahr wahr, ODER nur für falsch und falsch falsch.
+Wie die Vergleiche liefern auch die logischen Operatoren immer einen `int` mit dem Wert 0 oder 1, und wie bei Bedingungen gilt jeder Operand ungleich 0 als wahr. `3 && 7` ergibt also 1. Für zwei Operanden lässt sich das vollständig in einer Wahrheitstabelle mit vier Zeilen aufschreiben: UND ist nur für wahr und wahr wahr, ODER nur für falsch und falsch falsch. Solche Tabellen begegnen Ihnen in der Digitaltechnik bei der Booleschen Algebra wieder.
 
 Den senkrechten Strich für das ODER erreichen Sie auf deutschen Tastaturen mit AltGr und der Taste links neben dem Y. Die drei Beispiele unter der Liste lesen sich so: Die erste Bedingung ist wahr, wenn die Sonde schneller als 20 m/s sinkt und noch Treibstoff hat. Die zweite ist wahr, wenn der Tank leer ist oder die Sonde weniger als 10 m hoch ist, und auch, wenn beides zutrifft. Die dritte ist wahr, wenn die Schubstufe nicht 0 ist.
 
@@ -179,6 +179,7 @@ hoch     !   -x   (typ)   sizeof      rechts nach links
          +   -                        links nach rechts
          <   <=   >   >=              links nach rechts
          ==   !=                      links nach rechts
+         &   (dann ^, |; Termin 10)   links nach rechts
          &&                           links nach rechts
          ||                           links nach rechts
 niedrig  =   +=   -=   *=   /=        rechts nach links
@@ -188,9 +189,9 @@ niedrig  =   +=   -=   *=   /=        rechts nach links
 bedeutet `((hoehe - 100.0 < 50.0) && (vs < -10.0)) || (fuel == 0)`
 
 ::: notes
-Die Vorrangtabelle aus Termin 2 wächst um die neuen Operatoren; die Übersicht zeigt die Operatoren dieses Kurses von stark nach schwach bindend. Das NICHT steht mit den anderen einstelligen Operatoren ganz oben. Darunter folgen wie bekannt Punkt- und Strichrechnung. Erst danach kommen die Vergleiche, wobei die Größenvergleiche etwas stärker binden als `==` und `!=`. Unter den Vergleichen stehen UND und ODER, und zwar UND über ODER, so wie in der Booleschen Algebra die Konjunktion vor der Disjunktion ausgewertet wird. Ganz unten bleiben die Zuweisungen.
+Die Vorrangtabelle aus Termin 2 wächst um die neuen Operatoren; die Übersicht zeigt die Operatoren dieses Kurses von stark nach schwach bindend. Wie dort bestimmt der Vorrang nur, wie ein Ausdruck geklammert wird, nicht die zeitliche Reihenfolge der Auswertung; die legen UND und ODER mit der Kurzschlussauswertung auf der übernächsten Folie selbst fest. Die Bitoperatoren `&`, `^` und das bitweise ODER, die Termin 10 behandelt, stehen zwischen den Gleichheitsvergleichen und dem logischen UND; das ist für einen typischen Fehler später wichtig. Das NICHT steht mit den anderen einstelligen Operatoren ganz oben. Darunter folgen wie bekannt Punkt- und Strichrechnung. Erst danach kommen die Vergleiche, wobei die Größenvergleiche etwas stärker binden als `==` und `!=`. Unter den Vergleichen stehen UND und ODER, und zwar UND über ODER, so wie in der Booleschen Algebra die Konjunktion vor der Disjunktion ausgewertet wird. Ganz unten bleiben die Zuweisungen.
 
-Die Reihenfolge ist so gewählt, dass die häufigsten Bedingungen ohne Klammern richtig gelesen werden: Zuerst wird gerechnet, dann verglichen, dann verknüpft. Im Beispiel unter der Tabelle wird zuerst `hoehe - 100.0` berechnet, dann mit 50.0 verglichen, dann der zweite Vergleich gebildet. Das UND fasst die beiden Vergleiche zusammen, weil es stärker bindet als das ODER, und das Ergebnis wird erst danach mit `fuel == 0` durch ODER verknüpft. In Worten: Die Bedingung ist wahr, wenn die Sonde weniger als 50 m über der Landezone schneller als 10 m/s sinkt, oder wenn der Tank leer ist.
+Die Reihenfolge ist so gewählt, dass die häufigsten Bedingungen ohne Klammern richtig gelesen werden: Zuerst wird gerechnet, dann verglichen, dann verknüpft. Im Beispiel unter der Tabelle ist `hoehe` wie in der Engine die Höhe über Null; die Landezone liegt bei 100 m. Zuerst wird `hoehe - 100.0` berechnet, dann mit 50.0 verglichen, dann der zweite Vergleich gebildet. Das UND fasst die beiden Vergleiche zusammen, weil es stärker bindet als das ODER, und das Ergebnis wird erst danach mit `fuel == 0` durch ODER verknüpft. In Worten: Die Bedingung ist wahr, wenn die Sonde weniger als 50 m über der Landezone schneller als 10 m/s sinkt, oder wenn der Tank leer ist.
 
 Eine Ausnahme verdient Vorsicht: Das NICHT bindet stärker als die Vergleiche. `!stufe == 5` bedeutet daher `(!stufe) == 5`. Weil `!stufe` nur 0 oder 1 sein kann, ist diese Bedingung nie wahr; gemeint war `!(stufe == 5)` oder einfacher `stufe != 5`. Die praktische Regel lautet deshalb: Setzen Sie Klammern, sobald UND und ODER gemischt vorkommen oder ein NICHT vor einem Vergleich steht. GCC 13.3 warnt mit `-Wall` bei beiden Fällen, beim Beispiel unter der Tabelle etwa mit „suggest parentheses around '&&' within '||'“. Klammern verdeutlichen die Absicht und kosten keine Rechenzeit.
 :::
@@ -209,7 +210,7 @@ if (n != 0 && summe / n > 50) { … }
 ```
 
 ::: notes
-Die logischen Operatoren UND und ODER haben eine Eigenschaft, die sie von allen bisherigen Operatoren unterscheidet: Sie legen die Reihenfolge der Auswertung fest. Der linke Operand wird immer zuerst vollständig ausgewertet (C17, Abschnitt 6.5.13). Steht danach das Ergebnis schon fest, wird der rechte Operand gar nicht mehr ausgewertet. Für UND ist das der Fall, wenn der linke Operand falsch ist, denn dann ist das Ganze falsch, egal was rechts steht. Für ODER ist es der Fall, wenn der linke Operand wahr ist. Man nennt das Kurzschlussauswertung, englisch short-circuit evaluation.
+Die logischen Operatoren UND und ODER haben eine Eigenschaft, die sie von allen bisherigen Operatoren unterscheidet: Sie legen die Reihenfolge der Auswertung fest. Der linke Operand wird immer zuerst vollständig ausgewertet (C17, Abschnitte 6.5.13 und 6.5.14). Steht danach das Ergebnis schon fest, wird der rechte Operand gar nicht mehr ausgewertet. Für UND ist das der Fall, wenn der linke Operand falsch ist, denn dann ist das Ganze falsch, egal was rechts steht. Für ODER ist es der Fall, wenn der linke Operand wahr ist. Man nennt das Kurzschlussauswertung, englisch short-circuit evaluation.
 
 Das ist mehr als eine Optimierung. Man nutzt die Kurzschlussauswertung, um gefährliche Ausdrücke abzusichern. Im Beispiel soll ein Mittelwert `summe / n` nur dann mit 50 verglichen werden, wenn überhaupt Werte vorliegen. Ist `n` gleich 0, ist der linke Operand falsch, und die Division wird nicht ausgeführt. Eine ganzzahlige Division durch 0 wäre undefiniertes Verhalten; das Programm könnte abstürzen. Die Reihenfolge ist dabei entscheidend: `summe / n > 50 && n != 0` schützt nicht, weil die Division zuerst ausgewertet würde.
 
@@ -241,7 +242,7 @@ Das Beispiel erweitert den Fallrechner aus Labor 2 um die Prüfung, die dort in 
 
 Nur wenn `scanf` erfolgreich war, wird der rechte Operand ausgewertet. Erst dann ist `h` mit einer Zahl aus der Eingabe belegt, und der Vergleich `h <= 0.0` prüft den Wertebereich. Eine Fallhöhe von 0 oder weniger ist physikalisch sinnlos und wird ebenfalls abgelehnt. Die Tabelle zeigt die drei Fälle: Bei 2600 sind beide Operanden falsch, das Programm rechnet weiter. Bei −5 ist der erste Operand falsch, der zweite wahr. Bei `abc` ist bereits der erste Operand wahr; der zweite wird nicht ausgewertet. Das ist hier auch inhaltlich richtig, denn `h` hätte noch den Anfangswert 0.0 und würde nichts über die Eingabe aussagen.
 
-Der Aufruf von `scanf` in der Bedingung ist eine Nebenwirkung, die erwünscht ist und immer stattfindet, weil sie im linken Operanden steht. Dieses Muster „lesen und prüfen in einer Bedingung“ ist in C weit verbreitet. Die Initialisierung `h = 0.0` ist trotzdem sinnvoll: Sie stellt sicher, dass `h` auch nach einem Fehler einen definierten Wert hat. Mit `return 1` endet das Programm sofort und meldet dem Betriebssystem einen Fehler; das kennen Sie aus Labor 2.
+Der Aufruf von `scanf` in der Bedingung ist eine Nebenwirkung, die erwünscht ist und immer stattfindet, weil sie im linken Operanden steht. Dieses Muster „lesen und prüfen in einer Bedingung“ ist in C weit verbreitet. Die Initialisierung `h = 0.0` ist trotzdem sinnvoll: Sie stellt sicher, dass `h` auch nach einem Fehler einen definierten Wert hat. Eine Feinheit für Neugierige: `scanf` akzeptiert mit `%lf` auch die Eingabe `nan`. Weil jeder Vergleich mit NaN falsch ist, passiert sie die Prüfung `h <= 0.0`; die Formulierung `!(h > 0.0)` würde sie dagegen ablehnen. Mit `return 1` endet das Programm sofort und meldet dem Betriebssystem einen Fehler; das kennen Sie aus Labor 2.
 :::
 
 ## Bedingungen verneinen: De-Morgan-Regeln
@@ -261,7 +262,7 @@ fuel != 0 && vs <= 0.0                // gleichwertig
 Einzelvergleiche kehren sich um: `<` wird zu `>=`, `==` zu `!=`.
 
 ::: notes
-Häufig braucht man das Gegenteil einer Bedingung: Eine Warnung soll erscheinen, wenn die Höhe nicht im zulässigen Bereich liegt, oder eine Schleife soll laufen, solange ein Abbruchkriterium nicht erfüllt ist. Man kann einfach `!( … )` um die ganze Bedingung schreiben. Lesbarer ist es oft, die Verneinung in die Bedingung hineinzuziehen. Dafür gelten die De-Morgan-Regeln, benannt nach dem britischen Mathematiker Augustus De Morgan. In der Schreibweise der Booleschen Algebra aus der Digitaltechnik stehen sie in der ersten Zeile, darunter in C. In Worten: Die Verneinung eines UND ist das ODER der Verneinungen, und die Verneinung eines ODER ist das UND der Verneinungen. Man vertauscht also UND und ODER und verneint jeden einzelnen Teil.
+Häufig braucht man das Gegenteil einer Bedingung: Eine Warnung soll erscheinen, wenn die Höhe nicht im zulässigen Bereich liegt, oder eine Schleife soll laufen, solange ein Abbruchkriterium nicht erfüllt ist. Man kann einfach `!( … )` um die ganze Bedingung schreiben. Lesbarer ist es oft, die Verneinung in die Bedingung hineinzuziehen. Dafür gelten die De-Morgan-Regeln, benannt nach dem britischen Mathematiker Augustus De Morgan. In der Schreibweise der Booleschen Algebra, die Ihnen in der Digitaltechnik begegnet, stehen sie in der ersten Zeile: $\wedge$ bedeutet UND, $\vee$ ODER, und ein Strich über einem Ausdruck bedeutet NICHT. Darunter stehen dieselben Regeln in C. In Worten: Die Verneinung eines UND ist das ODER der Verneinungen, und die Verneinung eines ODER ist das UND der Verneinungen. Man vertauscht also UND und ODER und verneint jeden einzelnen Teil.
 
 Das erste Beispiel beschreibt einen Höhenbereich von 200 m bis 1000 m mit eingeschlossenen Grenzen. „Nicht im Bereich“ heißt: unter 200 m oder über 1000 m. Ein häufiger Fehler ist, das UND beizubehalten: `hoehe < 200.0 && hoehe > 1000.0` kann nie wahr sein, weil keine Höhe zugleich unter 200 und über 1000 liegt. Das zweite Beispiel verneint ein ODER: Wenn nicht gilt, dass der Tank leer ist oder die Sonde steigt, dann ist der Tank nicht leer und die Sonde steigt nicht.
 
@@ -322,10 +323,10 @@ if (vs < -20.0); { … }             // (4)
 | (3) `&` statt `&&` | keine Kurzschlussauswertung: Division durch 0 |
 | (4) `;` nach `if` | leere Anweisung; Block läuft immer |
 
-GCC 13.3 warnt mit `-Wall` in allen vier Fällen.
+GCC 13.3 warnt mit `-Wall -Wextra` in allen vier Fällen.
 
 ::: notes
-Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Programm. Keine tut, was gemeint war. GCC 13.3 warnt mit `-Wall` bei allen vier; die Warnungen haben wir mit diesem Code nachgeprüft. Lesen Sie Warnungen deshalb immer, auch wenn das Programm entsteht.
+Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Programm. Keine tut, was gemeint war. GCC 13.3 warnt mit den Kursoptionen `-Wall -Wextra` bei allen vier; die Warnungen haben wir mit diesem Code nachgeprüft. Lesen Sie Warnungen deshalb immer, auch wenn das Programm entsteht.
 
 (1) Mit einem einfachen Gleichheitszeichen ist `stufe = 5` eine Zuweisung. Ihr Wert ist der zugewiesene Wert 5, und 5 gilt als wahr. Der Block wird also immer ausgeführt, und nebenbei ist der alte Wert von `stufe` überschrieben. GCC meldet „suggest parentheses around assignment used as truth value“.
 
@@ -333,7 +334,7 @@ Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Program
 
 (3) Mit einfachem `&` steht der Bitoperator da. Für zwei Vergleiche, die nur 0 oder 1 liefern, ergibt er sogar dasselbe Ergebnis wie `&&`. Aber er wertet immer beide Operanden aus: Bei `n == 0` findet die Division durch 0 trotzdem statt. Bei Operanden, die nicht nur 0 oder 1 sind, kommt sogar ein anderes Ergebnis heraus: `2 & 1` ist 0, `2 && 1` ist 1.
 
-(4) Das Semikolon direkt hinter der Bedingung ist eine leere Anweisung. Sie ist das, was `if` bedingt ausführt; der folgende Block steht für sich und wird immer ausgeführt. Dieser Fehler ist besonders tückisch, weil der Code richtig eingerückt aussieht.
+(4) Das Semikolon direkt hinter der Bedingung ist eine leere Anweisung. Sie ist das, was `if` bedingt ausführt; der folgende Block steht für sich und wird immer ausgeführt. Dieser Fehler ist besonders tückisch, weil der Code richtig eingerückt aussieht. Verlässlich meldet ihn erst `-Wextra` („suggest braces around empty body“); die Warnung von `-Wall` hängt davon ab, wie der Code eingerückt ist.
 :::
 
 ## Übung A: Bedingungen formulieren und prüfen
@@ -341,22 +342,22 @@ Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Program
 **Übungsblatt 3, Aufgabe 1 a–c** · Bearbeitung 12 min · Besprechung 8 min
 
 a) Drei Anforderungen aus dem Projekt als C-Bedingung
-b) Eine Bedingung mit De Morgan verneinen, ohne `!`
+b) Eine Bedingung aus a) mit De Morgan verneinen, ohne `!`
 c) Fünf Zeilen mit Fehlern: Folge und Korrektur
 d) im Selbststudium: Werte von Ausdrücken mit Kurzschlussauswertung
 
 Ohne Rechner, wie in der Klausur.
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt und vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn. Teilaufgabe d) ist für das Selbststudium vorgesehen. Die Variablen und ihre Typen sind auf dem Blatt angegeben: `double hoehe` (Höhe über der Landezone in m), `double vs` (Vertikalgeschwindigkeit in m/s, positiv nach oben), `int fuel` (Treibstoff in l) und `int stufe` (Schubstufe 0 bis 5).
+*Ablauf:* Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt und vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn. Teilaufgabe d) ist für das Selbststudium vorgesehen. Die Variablen und ihre Typen sind auf dem Blatt angegeben: `double abstand` (Abstand über der Landezone in m, wie in der Telemetrie aus Labor 2), `double vs` (Vertikalgeschwindigkeit in m/s, positiv nach oben), `int fuel` (Treibstoff in l) und `int stufe` (Schubstufe 0 bis 5).
 
-*Musterlösung:* a) (1) „Die Sonde sinkt schneller als 30 m/s“: `vs < -30.0`. (2) „Die Höhe liegt zwischen 200 m und 1000 m, Grenzen eingeschlossen“: `hoehe >= 200.0 && hoehe <= 1000.0`. (3) „Warnung, wenn der Tank leer ist oder die Sonde tiefer als 50 m ist und dabei schneller als 10 m/s sinkt“: `fuel == 0 || (hoehe < 50.0 && vs < -10.0)`. Die Klammern sind wegen des Vorrangs von UND nicht nötig, verdeutlichen aber die Absicht.
+*Musterlösung:* a) (1) „Die Sonde sinkt schneller als 30 m/s“: `vs < -30.0`. (2) „Der Abstand liegt zwischen 200 m und 1000 m, Grenzen eingeschlossen“: `abstand >= 200.0 && abstand <= 1000.0`. (3) „Warnung, wenn der Tank leer ist oder die Sonde näher als 50 m an der Landezone ist und dabei schneller als 10 m/s sinkt“: `fuel == 0 || (abstand < 50.0 && vs < -10.0)`. Die Klammern sind wegen des Vorrangs von UND nicht nötig, verdeutlichen aber die Absicht.
 
-b) Verneinung von (2) nach De Morgan: `hoehe < 200.0 || hoehe > 1000.0`. Die Grenzen 200 und 1000 gehören nicht zur Verneinung.
+b) Verneint wird (3), also „keine Warnung“. Nach De Morgan wird das ODER zum UND, und die verneinte UND-Verknüpfung in der Klammer wird ihrerseits zum ODER: `fuel != 0 && (abstand >= 50.0 || vs >= -10.0)`. Hier sind die Klammern nötig, weil UND stärker bindet als ODER. In Worten: Es gibt keine Warnung, wenn Treibstoff vorhanden ist und die Sonde entweder noch mindestens 50 m entfernt ist oder höchstens 10 m/s sinkt.
 
-c) Die fünf Zeilen auf dem Blatt und ihre Korrekturen: `if (fuel = 0)` weist 0 zu, die Bedingung ist immer falsch, richtig `fuel == 0`. `if (200.0 <= hoehe <= 1000.0)` ist immer wahr, richtig `hoehe >= 200.0 && hoehe <= 1000.0`. `if (vs > 30.0)` prüft Steigen statt Sinken, richtig `vs < -30.0`; diesen Fehler meldet kein Compiler. `if (anzahl != 0 & summe / anzahl > 2)` dividiert bei `anzahl == 0` durch 0, richtig mit `&&`. `if (!stufe == 5)` bedeutet `(!stufe) == 5` und ist nie wahr, weil `!stufe` nur 0 oder 1 sein kann; gemeint war `stufe != 5`.
+c) Die fünf Zeilen auf dem Blatt und ihre Korrekturen: `if (fuel = 0)` weist 0 zu, die Bedingung ist immer falsch, richtig `fuel == 0`. `if (-30.0 < vs < -20.0)` soll prüfen, ob `vs` zwischen −30 und −20 m/s liegt; es wird als `(-30.0 < vs) < -20.0` gelesen, und weil 0 und 1 beide nicht kleiner als −20 sind, ist die Bedingung nie wahr; richtig `vs > -30.0 && vs < -20.0`. `if (vs > 30.0)` prüft Steigen statt Sinken, richtig `vs < -30.0`. `if (stufe == 4 || 5)` soll „Stufe 4 oder 5“ prüfen; der rechte Operand ist die Zahl 5, und 5 gilt als wahr, die Bedingung ist also immer wahr; richtig `stufe == 4 || stufe == 5`. `if (!fuel > 10)` soll „nicht mehr als 10 l im Tank“ prüfen, bedeutet aber `(!fuel) > 10` und ist nie wahr; richtig `fuel <= 10` oder `!(fuel > 10)`. GCC 13.3 warnt mit `-Wall -Wextra` bei der ersten, zweiten und fünften Zeile; die dritte und die vierte übersetzt es ohne jede Warnung.
 
-*Typische Fehler:* in a) (1) `vs > 30.0` oder `vs < 30.0`; in a) (2) die Kette `200 <= hoehe <= 1000`; in b) das UND beibehalten oder die Grenzen falsch umkehren (`<=` statt `<`).
+*Typische Fehler:* in a) (1) `vs > 30.0` oder `vs < 30.0`; in a) (2) die Kette `200 <= abstand <= 1000`; in b) die Klammern vergessen oder nur das äußere ODER umkehren; in c) die vierte Zeile für richtig halten, weil sie sich wie der Satz liest.
 :::
 
 ## Verzweigen mit `if` und `switch`
@@ -406,7 +407,7 @@ Die `if`-Anweisung besteht aus dem Schlüsselwort `if`, einer Bedingung in runde
 
 Statt einer einzelnen Anweisung steht in der Regel ein Block: mehrere Anweisungen in geschweiften Klammern, die wie eine einzige Anweisung behandelt werden. C erlaubt es, die Klammern bei einer einzelnen Anweisung wegzulassen. Wir setzen sie im Kurs trotzdem immer, weil sonst beim späteren Ergänzen einer zweiten Zeile leicht ein Fehler entsteht; die nächste Folie zeigt einen solchen.
 
-Das Diagramm rechts stellt denselben Ablauf als Programmablaufplan dar. Die Raute ist eine Entscheidung mit zwei Ausgängen, beschriftet mit „ja“ und „nein“; die Rechtecke sind Anweisungen. Beide Wege führen wieder zusammen, und danach geht es gemeinsam weiter: Der Winkel wird in jedem Fall auf 0 gesetzt, weil diese Zeile hinter der ganzen `if`-Anweisung steht. Solche Diagramme helfen, verschachtelte Entscheidungen zu entwerfen, bevor man Code schreibt; die Rauten entsprechen dabei den Bedingungen, die Sie im vorigen Abschnitt formuliert haben. Eine zweite, für strukturierte Programme besser geeignete Darstellung, das Struktogramm, folgt nach der Mehrfachauswahl. Zur Einrückung: Der Compiler ignoriert sie, für Menschen ist sie aber das wichtigste Hilfsmittel, um zu erkennen, welche Zeilen zu welchem Zweig gehören. VS Code rückt automatisch ein, wenn Sie nach der öffnenden Klammer ENTER drücken.
+Das Diagramm rechts stellt denselben Ablauf als Programmablaufplan dar; das Modulhandbuch nennt diese Darstellung Flussdiagramm. Die Raute ist eine Entscheidung mit zwei Ausgängen, beschriftet mit „ja“ und „nein“; die Rechtecke sind Anweisungen. Beide Wege führen wieder zusammen, und danach geht es gemeinsam weiter: Der Winkel wird in jedem Fall auf 0 gesetzt, weil diese Zeile hinter der ganzen `if`-Anweisung steht. Solche Diagramme helfen, verschachtelte Entscheidungen zu entwerfen, bevor man Code schreibt; die Rauten entsprechen dabei den Bedingungen, die Sie im vorigen Abschnitt formuliert haben. Eine zweite, für strukturierte Programme besser geeignete Darstellung, das Struktogramm, folgt nach der Mehrfachauswahl. Zur Einrückung: Der Compiler ignoriert sie, für Menschen ist sie aber das wichtigste Hilfsmittel, um zu erkennen, welche Zeilen zu welchem Zweig gehören. VS Code rückt automatisch ein, wenn Sie nach der öffnenden Klammer ENTER drücken.
 :::
 
 ## Verschachtelung und das hängende `else`
@@ -648,12 +649,12 @@ Messwerte jede Minute (didaktische Annahme), Regel: ein unter $20{,}0\,^\circ\ma
 
 ::: {style="font-size: 0.8em;"}
 | Minute | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|----------------|------|------|------|------|------|------|------|------|------|------|------|------|
 | °C | 20,2 | 19,9 | 20,1 | 19,8 | 20,0 | 19,7 | 19,4 | 19,9 | 20,3 | 20,6 | 20,4 | 19,6 |
 | Heizung | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 :::
 
-- 7 Schaltvorgänge in 12 Minuten, davon 4 in den ersten 6 Minuten
+- 7 Schaltvorgänge in 12 Minuten, davon 5 in den ersten 6 Minuten
 - Ursache: Messwerte schwanken um die Schwelle
 - Folgen: Verschleiß von Relais und Ventilen, Geräusche, Störungen
 
@@ -700,9 +701,9 @@ Hier verstärkt das Schrittverfahren das Flattern sogar: Jede Entscheidung wirkt
 ::: notes
 Die Abhilfe besteht darin, zwei Schwellwerte zu verwenden. Die Heizung schaltet ein, wenn die Temperatur unter die Einschaltschwelle von 19,5 °C fällt, und aus, wenn sie die Ausschaltschwelle von 20,5 °C überschreitet. Liegt die Temperatur dazwischen, ändert der Regler nichts: War die Heizung an, bleibt sie an, war sie aus, bleibt sie aus. Den Abstand zwischen den Schwellen, hier 1 K, nennt man Hysteresebreite. Das Wort Hysterese stammt aus dem Griechischen und bedeutet „Zurückbleiben“: Der Ausgang hinkt der Eingangsänderung gewissermaßen hinterher.
 
-Die Abbildung zeigt die Schaltkennlinie. Waagrecht ist die gemessene Temperatur aufgetragen, senkrecht der Schaltzustand der Heizung mit den beiden Werten aus (0) und ein (1). Die Pfeile geben an, in welcher Richtung die Linien durchlaufen werden. Ist die Heizung an und steigt die Temperatur, bewegt sich der Zustand auf der oberen Linie nach rechts, bis die Ausschaltschwelle erreicht ist; dort springt er auf „aus“. Fällt die Temperatur bei ausgeschalteter Heizung, läuft er auf der unteren Linie nach links bis zur Einschaltschwelle und springt dort auf „ein“. Zwischen 19,5 und 20,5 °C gibt es also zwei mögliche Zustände; welcher vorliegt, hängt von der Vorgeschichte ab.
+Die Abbildung zeigt die Schaltkennlinie. Waagrecht ist die gemessene Temperatur aufgetragen, senkrecht der Schaltzustand der Heizung mit den beiden Werten aus (0) und ein (1). Die Pfeile auf den waagrechten Linien zeigen, wie man zu den Schwellen gelangt; auf den Linien selbst kann sich die Temperatur in beide Richtungen bewegen, ohne dass etwas geschieht. Eine feste Richtung haben nur die senkrechten Sprünge. Ist die Heizung an und steigt die Temperatur, bewegt sich der Zustand auf der oberen Linie nach rechts, bis die Ausschaltschwelle überschritten ist; dort springt er auf „aus“. Fällt die Temperatur bei ausgeschalteter Heizung, läuft er auf der unteren Linie nach links bis zur Einschaltschwelle und springt dort auf „ein“. Zwischen 19,5 und 20,5 °C gibt es also zwei mögliche Zustände; welcher vorliegt, hängt von der Vorgeschichte ab.
 
-Diese Kennlinie kennen Sie in der Elektrotechnik vom Schmitt-Trigger, einem Komparator mit Hysterese, der verrauschte Signale in saubere Rechtecksignale wandelt. Das Prinzip ist dasselbe: Schwankungen, die kleiner als die Hysteresebreite sind, lösen keinen Schaltvorgang mehr aus. Die Breite wählt man deshalb größer als die zu erwartende Schwankung des Messwerts, aber so klein, dass die Regelgröße genau genug gehalten wird.
+Dieselbe Kennlinie begegnet Ihnen in der Elektronik beim Schmitt-Trigger, einem Komparator mit Hysterese, der verrauschte Signale in saubere Rechtecksignale wandelt; die Heizungskennlinie entspricht dabei einem invertierenden Schmitt-Trigger, weil der Ausgang bei hohem Eingang aus ist. Das Prinzip ist dasselbe: Schwankungen, die kleiner als die Hysteresebreite sind, lösen keinen Schaltvorgang mehr aus. Die Breite wählt man deshalb größer als die zu erwartende Schwankung des Messwerts, aber so klein, dass die Regelgröße genau genug gehalten wird.
 :::
 
 ## Der Schaltzustand muss gespeichert werden
@@ -725,7 +726,7 @@ if (temp < 19.5) {
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
 graph TD
-  A["aus (0)"] -->|"unter 19,5 °C"| E["ein (1)"]
+  A["aus (0), Anfang"] -->|"unter 19,5 °C"| E["ein (1)"]
   E -->|"über 20,5 °C"| A
   style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
 ```
@@ -738,16 +739,16 @@ graph TD
 ::: notes
 Im Code wird aus der Kennlinie eine `else if`-Kette mit einer wichtigen Besonderheit: Es gibt keinen abschließenden `else`-Zweig. Liegt die Temperatur unter 19,5 °C, wird eingeschaltet; liegt sie über 20,5 °C, wird ausgeschaltet. Liegt sie dazwischen, ist keine Bedingung erfüllt, und es geschieht nichts. Die Variable `heizung` behält dann den Wert, den sie vorher hatte. Genau das ist die Hysterese.
 
-Daraus folgt eine Anforderung an das Programm: Die Variable `heizung` speichert jetzt nicht nur den Stellwert, sondern zugleich den Schaltzustand des Reglers, also das Gedächtnis seiner letzten Entscheidung. Sie muss ihren Wert von einer Messung zur nächsten behalten. Beim einfachen Regler der vorigen Folien war das gleichgültig, weil jede Messung den Wert neu festlegte. Außerdem braucht sie einen definierten Anfangszustand, hier „aus“; ohne Initialisierung wäre ihr Wert unbestimmt, wie Sie aus Termin 2 wissen. Wo eine Variable stehen muss, damit sie ihren Wert zwischen den Aufrufen einer Funktion behält, behandelt Termin 5; im Projekt nimmt Ihnen die Engine diese Aufgabe ab, wie wir gleich sehen.
+Daraus folgt eine Anforderung an das Programm: Die Variable `heizung` speichert jetzt nicht nur den Stellwert, sondern zugleich den Schaltzustand des Reglers, also das Gedächtnis seiner letzten Entscheidung. Sie muss ihren Wert von einer Messung zur nächsten behalten. Beim einfachen Regler der vorigen Folien war das gleichgültig, weil jede Messung den Wert neu festlegte. Außerdem braucht sie einen definierten Anfangszustand, hier „aus“; ohne Initialisierung wäre ihr Wert unbestimmt, wie Sie aus Termin 2 wissen. Wo eine Variable stehen muss, damit sie ihren Wert zwischen den Aufrufen einer Funktion behält, behandelt Termin 5 ausführlich; Labor 3 zeigt es vorab an der Flugzeit. Den Schaltzustand des Reglers nimmt Ihnen im Projekt dagegen die Engine ab, wie wir gleich sehen.
 
-Das Diagramm rechts zeigt denselben Regler als Zustandsdiagramm. Die beiden Kästen sind die Zustände „aus“ und „ein“, der rot umrandete ist der Anfangszustand. Die Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Fehlt für einen Messwert ein passender Übergang, bleibt der Regler in seinem Zustand. Diese Darstellung heißt Zustandsautomat; Sie kennen sie aus der Digitaltechnik als Schaltwerk, und in Termin 8 und Labor 9 programmieren Sie damit die Flugphasen der Sonde.
+Das Diagramm rechts zeigt denselben Regler als Zustandsdiagramm. Die beiden Kästen sind die Zustände „aus“ und „ein“; die Beschriftung „Anfang“ und die rote Umrandung kennzeichnen den Anfangszustand. Die Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Fehlt für einen Messwert ein passender Übergang, bleibt der Regler in seinem Zustand. Diese Darstellung heißt Zustandsautomat. In der Digitaltechnik begegnet sie Ihnen später als Schaltwerk (Termine 11 und 12), und in Termin 8 und Labor 9 programmieren Sie damit die Flugphasen der Sonde.
 :::
 
 ## Beispiel: Messwertfolge mit Hysterese
 
 ::: {style="font-size: 0.8em;"}
 | Minute | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|--------------------|------|------|------|------|------|------|------|------|------|------|------|------|
 | °C | 20,2 | 19,9 | 20,1 | 19,8 | 20,0 | 19,7 | 19,4 | 19,9 | 20,3 | 20,6 | 20,4 | 19,6 |
 | ein Schwellwert | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 | Hysterese | 0 | 0 | 0 | 0 | 0 | 0 | **1** | 1 | 1 | **0** | 0 | 0 |
@@ -761,7 +762,7 @@ Wir verfolgen dieselbe Messwertfolge mit dem Hysterese-Regler; die Heizung ist v
 
 In Minute 7 fällt die Temperatur auf 19,4 °C, unter die Einschaltschwelle: Die Heizung geht an. In den Minuten 8 und 9 liegt die Temperatur wieder im Zwischenbereich, die Heizung bleibt an; das ist der entscheidende Unterschied zum einfachen Regler, der bei 20,3 °C schon ausgeschaltet hätte. In Minute 10 überschreitet die Temperatur mit 20,6 °C die Ausschaltschwelle, die Heizung geht aus. In Minute 12 liegt sie mit 19,6 °C erneut im Zwischenbereich; weil die Heizung vorher aus war, bleibt sie aus. Insgesamt schaltet der Regler zweimal statt siebenmal.
 
-Der Preis dafür ist eine größere Schwankung der Regelgröße: Die Temperatur darf sich jetzt um die Hysteresebreite bewegen, bevor der Regler eingreift. Für eine Raumheizung ist ein halbes Grad nach oben oder unten unproblematisch. Allgemein wählt man die Hysteresebreite als Kompromiss zwischen der Zahl der Schaltvorgänge und der Genauigkeit, mit der die Regelgröße gehalten werden muss. Beachten Sie beim Tabellieren die Grenzwerte: Genau 19,5 °C wären nicht kleiner als die Einschaltschwelle und würden nicht einschalten; genau 20,5 °C würden nicht ausschalten. Diese Festlegung muss ebenso eindeutig sein wie beim einfachen Regler.
+Der Preis dafür ist eine größere Schwankung der Regelgröße, also der Größe, die der Regler einstellen soll, hier der Raumtemperatur: Die Temperatur darf sich jetzt um die Hysteresebreite bewegen, bevor der Regler eingreift. Für eine Raumheizung ist ein halbes Grad nach oben oder unten unproblematisch. Allgemein wählt man die Hysteresebreite als Kompromiss zwischen der Zahl der Schaltvorgänge und der Genauigkeit, mit der die Regelgröße gehalten werden muss. Beachten Sie beim Tabellieren die Grenzwerte: Genau 19,5 °C wären nicht kleiner als die Einschaltschwelle und würden nicht einschalten; genau 20,5 °C würden nicht ausschalten. Diese Festlegung muss ebenso eindeutig sein wie beim einfachen Regler.
 :::
 
 ## Auflösung der Einstiegsfrage
@@ -797,20 +798,21 @@ Programmiertechnisch ist die wichtigste Erkenntnis, dass ein Regler mit Hysteres
 ::: notes
 Im Labor 3 übertragen Sie das Prinzip auf die Sonde. Die Messgröße ist die Vertikalgeschwindigkeit `vs`, der Stellwert die Schubstufe mit den beiden Werten 0 und 5. Die Schwellwerte sind im Laborblatt festgelegt: Vollgas, wenn die Sonde schneller als 30 m/s sinkt, also bei `vs` unter −30 m/s, und Schub aus, wenn sie langsamer als 20 m/s sinkt, also bei `vs` über −20 m/s. Achten Sie auf das Vorzeichen: Die Einschaltschwelle ist hier die negativere Zahl, weil „schneller sinken“ in C „kleineres `vs`“ heißt. Diese Übertragung von der Heizung auf die Sonde ist der eigenständige Denkschritt, den das Labor von Ihnen verlangt.
 
-Wo wird der Schaltzustand gespeichert? Bei der Sonde ist er die aktuelle Schubstufe selbst, und die Engine 2.0 hält sie für Sie fest: Beim Aufruf Ihrer Steuerfunktion enthält `*out_power` bereits die Schubstufe, die im vorigen Schritt gültig war; beim ersten Aufruf ist sie 0. Weisen Sie im Zwischenbereich nichts zu, bleibt sie erhalten, wie bei einem Stellglied, das seinen Wert hält. Sie brauchen also keine eigene Variable für den Zustand; die Kette aus `if` und `else if` ohne abschließendes `else` genügt.
+Wo wird der Schaltzustand gespeichert? Bei der Sonde ist er die aktuelle Schubstufe selbst, und die Engine 2.0 hält sie für Sie fest: Beim Aufruf Ihrer Steuerfunktion enthält `*out_power` bereits die Schubstufe, die im vorigen Schritt gültig war; beim ersten Aufruf ist sie 0. Weisen Sie im Zwischenbereich nichts zu, bleibt sie erhalten, wie bei einem Stellglied, also dem Bauteil, das den Stellwert umsetzt, hier dem Triebwerk, das seine Stufe hält. Sie brauchen also keine eigene Variable für den Zustand; die Kette aus `if` und `else if` ohne abschließendes `else` genügt.
 
 Im Labor messen Sie den Unterschied selbst. Sie geben zuerst den Regler mit einem Schwellwert aus und weisen das Flattern in der Telemetrie nach, danach den Regler mit Hysterese, und vergleichen die Zahl der Schaltvorgänge, die Flugzeit und den Treibstoffverbrauch. Ergänzt werden eine Reserve-Warnung in der Telemetrie, ähnlich dem Beispiel „Von der Anforderung zur Bedingung“, und eine Erweiterung der Schaltbedingungen mit UND und ODER, damit die Sonde nur Schub gibt, solange Treibstoff vorhanden ist.
 :::
 
 ## Übung B: Hysterese tabellieren und ergänzen
 
-**Übungsblatt 3, Aufgabe 3** · Bearbeitung 12 min · Besprechung 8 min
+**Übungsblatt 3, Aufgabe 3 a–c** · Bearbeitung 12 min · Besprechung 8 min
 
 Lüfter eines Akkupacks: **ein über 40 °C, aus unter 35 °C**
 
 a) Schaltzustände für eine Messwertfolge: mit einem Schwellwert (ein über 40 °C) und mit Hysterese; Schaltvorgänge zählen
 b) Bedingungen im Code der Hysterese-Variante ergänzen
 c) Was ändert sich, wenn die Schwellen vertauscht werden?
+d) im Selbststudium: Hysteresebreite beurteilen
 
 ::: notes
 *Ablauf:* Die Aufgabe überträgt die Hysterese auf einen Kühlregler. Anders als bei der Heizung wird hier bei hoher Temperatur eingeschaltet und bei niedriger ausgeschaltet; die Einschaltschwelle liegt also oberhalb der Ausschaltschwelle. Bearbeiten Sie die Teilaufgaben einzeln; die Messwertfolge und das Codegerüst stehen auf dem Blatt. Der Lüfter ist vor der ersten Messung aus.
@@ -839,7 +841,7 @@ c) Werden die Schwellen vertauscht, also ein über 35 °C und aus unter 40 °C, 
 ::: notes
 Fassen wir zusammen. Eine Bedingung ist in C ein Ausdruck vom Typ `int`. Vergleiche und logische Verknüpfungen liefern 1 für wahr und 0 für falsch; als Bedingung akzeptiert C jeden Wert und deutet 0 als falsch, alles andere als wahr. Der Vorrang ist so gewählt, dass erst gerechnet, dann verglichen und dann verknüpft wird, wobei UND stärker bindet als ODER; mischen Sie beide, setzen Sie Klammern. UND und ODER werten ihren linken Operanden zuerst aus und überspringen den rechten, wenn das Ergebnis schon feststeht. Diese Kurzschlussauswertung nutzt man, um gefährliche Teilausdrücke wie eine Division abzusichern, etwa bei der Prüfung einer Eingabe.
 
-Eine zusammengesetzte Bedingung verneint man mit den De-Morgan-Regeln: UND und ODER vertauschen und jeden Teil verneinen, wobei sich `<` in `>=` umkehrt. Prüfen Sie umgeformte Bedingungen an ihren Grenzwerten. Typische Fehler wie `=` statt `==`, Vergleichsketten, `&` statt `&&` oder ein Semikolon nach `if` übersetzt der Compiler, warnt aber mit `-Wall`.
+Eine zusammengesetzte Bedingung verneint man mit den De-Morgan-Regeln: UND und ODER vertauschen und jeden Teil verneinen, wobei sich `<` in `>=` umkehrt. Prüfen Sie umgeformte Bedingungen an ihren Grenzwerten. Typische Fehler wie `=` statt `==`, Vergleichsketten, `&` statt `&&` oder ein Semikolon nach `if` übersetzt der Compiler, warnt aber mit `-Wall -Wextra`.
 
 Die `if`-Anweisung führt einen Block aus, wenn die Bedingung wahr ist, mit `else` sonst einen anderen. Eine `else if`-Kette wählt den ersten Zweig mit wahrer Bedingung; die Reihenfolge der Bedingungen ist deshalb wichtig. Ein `else` gehört zum nächsten `if` ohne `else`; Klammern schließen Missverständnisse aus. `switch` wählt nach einem ganzzahligen Wert; ohne `break` fällt das Programm in die nächste Marke durch.
 
@@ -848,15 +850,16 @@ Ein Zweipunktregler mit nur einem Schwellwert flattert, wenn der Messwert um die
 
 ## Selbststudium bis Termin 4
 
-Übungsblatt 3, Aufgaben 1 d), 4 und 5 (ca. 60 min auf Papier, 15 min am Rechner):
+Übungsblatt 3, Aufgaben 1 d), 3 d), 4 und 5 (ca. 65 min auf Papier, 15 min am Rechner):
 
 - 1 d) Werte von Ausdrücken mit Kurzschlussauswertung
+- 3 d) Hysteresebreite beurteilen
 - 4 Programm verfolgen: Verzweigungen für drei Eingaben
 - 5 Programm schreiben: Ladezustand einlesen, prüfen, bewerten; Struktogramm
 - Vor Labor 3: Startcode laden, eigene `student_control.c` aus Labor 2 bereithalten, Teil A lesen (ca. 10 min)
 
 ::: notes
-Wie das Übungsblatt 2 enthält das Übungsblatt 3 nur wenige Aufgaben in Klausurform. Aufgaben 1 a) bis c), 2 und 3 haben Sie in der Vorlesung bearbeitet. Teilaufgabe 1 d) verlangt den Wert einiger Ausdrücke für gegebene Variablen; achten Sie auf den Vorrang, auf den Unterschied zwischen `&` und `&&` und darauf, welche Teile die Kurzschlussauswertung überspringt. Notieren Sie für jeden Teilausdruck Typ und Wert, wie in Termin 2 geübt.
+Wie das Übungsblatt 2 enthält das Übungsblatt 3 nur wenige Aufgaben in Klausurform. Aufgaben 1 a) bis c), 2 und 3 a) bis c) haben Sie in der Vorlesung bearbeitet. Teilaufgabe 1 d) verlangt den Wert einiger Ausdrücke für gegebene Variablen; achten Sie auf den Vorrang, auf den Unterschied zwischen `&` und `&&` und darauf, welche Teile die Kurzschlussauswertung überspringt. Notieren Sie für jeden Teilausdruck Typ und Wert, wie in Termin 2 geübt. Teilaufgabe 3 d) verlangt eine Entwurfsentscheidung: Wie breit muss die Hysterese sein, wenn der Messwert schwankt?
 
 Aufgabe 4 verlangt, ein Programm mit verschachtelten Verzweigungen für drei Eingaben zu verfolgen und die exakte Ausgabe anzugeben. Aufgabe 5 ist eine Programmieraufgabe auf Papier: ein vollständiges Programm, das einen Akku-Ladezustand einliest, die Eingabe mit einer Bedingung mit ODER prüft und den Ladezustand mit einer `else if`-Kette bewertet; die Kette stellen Sie zusätzlich als Struktogramm dar. Schreiben Sie es zuerst ohne Rechner wie in der Klausur; übersetzen und testen Sie es danach mit den Testfällen auf dem Blatt, insbesondere an den Grenzwerten.
 
