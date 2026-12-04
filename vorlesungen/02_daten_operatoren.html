@@ -220,20 +220,36 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="wie-schnell-war-die-sonde" class="slide level2">
 <h2>Wie schnell war die Sonde?</h2>
-<p>Ein Programm soll eine Durchschnittsgeschwindigkeit berechnen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>   <span class="co">// in km</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="dt">int</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>      <span class="co">// in h</span></span>
-<span id="cb1-3"><a aria-label="3"></a><span class="dt">double</span> v <span class="op">=</span> strecke <span class="op">/</span> zeit<span class="op">;</span></span>
-<span id="cb1-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%f\n</span><span class="st">"</span><span class="op">,</span> v<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ein in C programmierter Bordcomputer berechnet die Durchschnittsgeschwindigkeit der Sonde: <strong>7 km in 2 h</strong>.</p>
 <ul>
-<li>Was gibt das Programm aus?</li>
-<li>Notieren Sie Ihre Vermutung und eine kurze Begründung.</li>
+<li>Strecke und Zeit sind als ganze Zahlen gespeichert.</li>
+<li>Das Programm teilt die gespeicherte Strecke durch die gespeicherte Zeit und legt das Ergebnis als Zahl mit Nachkommastellen ab.</li>
 </ul>
+<p>Was zeigt der Bordcomputer an?</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3,5 km/h</td>
+<td>3,0 km/h</td>
+<td>4,0 km/h</td>
+<td>eine Fehlermeldung</td>
+</tr>
+</tbody>
+</table>
+<p>Notieren Sie Ihre Vermutung und eine kurze Begründung.</p>
 <aside class="notes">
-<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 1 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann einige Antworten mit Begründung an der Tafel sammeln, ohne sie zu bewerten. Die Auflösung folgt im Abschnitt „Rechnen mit Ausdrücken“.</p>
-<p>Für die Frage genügt Schulwissen: 7 km in 2 h ergeben eine Durchschnittsgeschwindigkeit von 3,5 km/h. Die vier Zeilen lassen sich auch ohne Programmiererfahrung lesen. <code>int</code> und <code>double</code> sind Datentypen, also Angaben darüber, welche Art von Zahl eine Variable aufnimmt: <code>int</code> steht für ganze Zahlen (englisch <em>integer</em>), <code>double</code> für Zahlen mit Nachkommastellen. Die Zeile mit <code>printf</code> gibt den Wert von <code>v</code> mit sechs Nachkommastellen aus; das Zeichen <code>\n</code> beendet die Zeile. Text hinter <code>//</code> ist ein Kommentar und wird vom Compiler ignoriert.</p>
-<p>Erwartbar sind vor allem drei Antworten. Viele erwarten <code>3.500000</code>, weil das Ergebnis in einer <code>double</code>-Variablen landet, die Nachkommastellen speichern kann. Manche vermuten <code>3.000000</code> oder <code>4.000000</code>, weil „irgendwo gerundet wird“. Einzelne rechnen mit einem Fehler des Compilers, weil ganze Zahlen und Kommazahlen gemischt werden.</p>
-<p>Die Frage berührt eine der häufigsten Fehlerquellen in technischen Programmen: Wie und mit welchem Datentyp ein Rechner eine Rechnung tatsächlich ausführt, entscheidet über das Ergebnis, nicht die Absicht der Programmiererin oder des Programmierers. Am Ende des Abschnitts „Rechnen mit Ausdrücken“ können Sie die Ausgabe Schritt für Schritt begründen und das Programm so ändern, dass es das erwartete Ergebnis liefert. Halten Sie Ihre Vermutung fest; wir vergleichen sie später.</p>
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 1 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann per Handzeichen abstimmen und einige Begründungen an der Tafel sammeln, ohne sie zu bewerten. Die Auflösung folgt im Abschnitt „Rechnen mit Ausdrücken“.</p>
+<p>Für die Frage brauchen Sie keine Programmierkenntnisse, nur Schulwissen. Rechnerisch ergeben 7 km in 2 h eine Durchschnittsgeschwindigkeit von 3,5 km/h; so zeigt es auch jeder Taschenrechner. Aus der Grundschule kennen Sie aber noch eine zweite Art zu teilen, die Division mit Rest: <span class="math inline">\(7 : 2 = 3\)</span> Rest 1. Welche der beiden Rechnungen führt ein Rechner aus, wenn beide Werte als ganze Zahlen vorliegen? Und spielt es eine Rolle, dass das Ergebnis anschließend mit Nachkommastellen angezeigt werden soll? Die Frage bezieht sich ausdrücklich auf C; andere Programmiersprachen entscheiden hier teilweise anders.</p>
+<p>Erwartbar sind vor allem vier Antworten. Viele wählen A, weil ein Computer genauer rechne als jeder Mensch und die Anzeige ohnehin Nachkommastellen vorsieht. Andere wählen C, weil „irgendwo gerundet wird“, oder B, weil ganze Zahlen keine Nachkommastellen haben. Einzelne erwarten eine Fehlermeldung, weil ganze Zahlen und Kommazahlen gemischt werden. Hinter Antwort A steckt eine verbreitete Fehlvorstellung: Die gewünschte Form des Ergebnisses bestimme, wie gerechnet wird. Annahme der Frage: Das Programm rechnet die Formel <span class="math inline">\(v = s/t\)</span> unverändert mit den beiden gespeicherten ganzen Zahlen. Wer einwendet, man könne die Zahlen vorher umwandeln, hat recht; genau das ist die Abhilfe auf der Folie „Auflösung der Einstiegsfrage“.</p>
+<p>Die Frage berührt eine der häufigsten Fehlerquellen in technischen Programmen: Wie ein Rechner eine Rechnung ausführt, hängt davon ab, welche Art von Zahlen beteiligt ist, nicht von der Absicht der Programmiererin oder des Programmierers. Um das zu verstehen, klären wir heute zuerst, wie ein Programm Werte anlegt und welche Arten von Zahlen es unterscheidet, danach, wie diese Zahlen im Speicher abgelegt werden. Im Abschnitt „Rechnen mit Ausdrücken“ lösen wir die Frage auf. Zum Nachlesen schon hier die Antwort: Richtig ist B. Zwei ganze Zahlen werden in C ganzzahlig geteilt, wie bei der Division mit Rest; der Rest entfällt, und erst das Ergebnis 3 wird für die Anzeige in 3,0 umgewandelt. Halten Sie Ihre Vermutung fest; wir vergleichen sie später.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -263,13 +279,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </thead>
 <tbody>
 <tr class="odd">
-<td>Zahlen im Rechner</td>
-<td>Wie werden Zahlen als Bitmuster dargestellt?</td>
+<td>Variablen und Datentypen</td>
+<td>Wie legt ein Programm Werte an?</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>Variablen und Datentypen</td>
-<td>Welcher Typ passt zu welcher Größe?</td>
+<td>Daten im Speicher</td>
+<td>Wie liegen Zahlen und Zeichen im Speicher?</td>
 <td>A</td>
 </tr>
 <tr class="odd">
@@ -279,7 +295,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tr>
 <tr class="even">
 <td>Ein- und Ausgabe</td>
-<td>Wie geben wir Messwerte formatiert aus und lesen Werte ein?</td>
+<td>Wie geben wir Messwerte aus und lesen Werte ein?</td>
 <td>C</td>
 </tr>
 </tbody>
@@ -287,8 +303,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Roter Faden: <strong>Vom Quelltext zum Programm → Daten und Kontrollstrukturen → …</strong></p>
 <aside class="notes">
 <p>In Termin 1 haben Sie gesehen, wie aus Quelltext ein ausführbares Programm entsteht und dass der Prozessor ausschließlich Bitmuster verarbeitet: Befehle und Daten liegen binär codiert im selben Speicher. Heute beginnt der zweite Abschnitt des roten Fadens, „Daten und Kontrollstrukturen“. Die Leitfrage lautet: Wie bringt man Zahlen aus Technik und Physik so in ein C-Programm, dass der Rechner mit ihnen richtig rechnet und sie lesbar wieder ausgibt?</p>
-<p>Der Weg führt in vier Schritten dorthin. Zuerst klären wir, wie ganze Zahlen im Dual- und Hexadezimalsystem dargestellt werden und warum ein Bitmuster erst durch seine Deutung eine Bedeutung erhält. Daraus folgt der Begriff des Datentyps: Er legt fest, wie viele Bits eine Variable belegt und wie sie gedeutet werden. Mit Variablen und Typen können wir Ausdrücke bilden; hier liegt die Antwort auf die Einstiegsfrage. Zum Schluss geben wir Werte mit <code>printf</code> formatiert aus und lesen sie mit <code>scanf</code> ein.</p>
-<p>Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. <em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Zahlen im Rechner 10, Variablen und Datentypen 20, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „<code>sizeof</code> und <code>&lt;limits.h&gt;</code>“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout. „Zahlen im Rechner“ ist als Wiederholung angelegt, weil die Digitaltechnik Dual- und Hexadezimalsystem in ihrem ersten und das Zweierkomplement in ihrem zweiten Termin behandelt; die gewonnene Zeit gehört den Gleitkommazahlen, die nur hier vorkommen.</p>
+<p>Der Weg führt in vier Schritten dorthin. Zuerst lernen Sie aus Sicht des Programms, wie man Werte in Variablen ablegt und welche Datentypen C für ganze Zahlen, Kommazahlen und Zeichen anbietet. Danach schauen wir in den Speicher: Wie legt der Rechner diese Werte als Bitmuster ab, und welche Grenzen und Ungenauigkeiten folgen daraus? Mit Variablen und Typen bilden wir dann Ausdrücke; hier liegt die Antwort auf die Einstiegsfrage. Zum Schluss geben wir Werte mit <code>printf</code> formatiert aus und lesen sie mit <code>scanf</code> ein.</p>
+<p>Nach jedem der letzten drei Abschnitte folgt eine kurze Übung auf Papier (A, B und C), die der Form nach Klausuraufgaben entspricht. <em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Variablen und Datentypen 8, Daten im Speicher 22, Übung A 15, Rechnen mit Ausdrücken 15, Übung B 15, Ein- und Ausgabe 15, Übung C 15, Abschluss 10 min. Lernweg, Lernziele und Projektbezug gehören zum Einstieg und brauchen zusammen etwa 5 min; der Plan enthält keinen weiteren Puffer. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „<code>sizeof</code> und <code>&lt;limits.h&gt;</code>“, „Beispiel: Messwerte als Tabelle“ und „Typische Fehler beim Einlesen“ nur kurz und verweisen auf das Handout. Ebenso lassen sich „Hexadezimalsystem“ und „Ein Bitmuster, zwei Deutungen“ kurz halten. Dual- und Hexadezimalsystem sind als Wiederholung angelegt, weil die Digitaltechnik sie in ihrem ersten Termin behandelt. Das Zweierkomplement führen die Folien selbst ein, weil der zweite Digitaltechnik-Termin möglicherweise erst nach diesem Termin liegt; verlangt wird hier nur das Deuten eines Bitmusters. Die gewonnene Zeit gehört den Bitmasken und den Gleitkommazahlen, die die Digitaltechnik nicht behandelt. Teilaufgabe d) von Übung A ist ins Selbststudium verlegt, damit die Übung in 15 min passt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -306,18 +322,18 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div style="font-size: 0.93em;">
 <p>Am Ende dieses Termins können Sie</p>
 <ul>
-<li>ganze Zahlen zwischen dezimal, dual und hexadezimal umrechnen und hexadezimale Literale in C schreiben,</li>
-<li>erklären, wie <code>double</code> eine Zahl speichert und warum Werte wie 0,1 nicht exakt darstellbar sind,</li>
 <li>für eine physikalische oder zählende Größe einen geeigneten Datentyp wählen,</li>
+<li>ganze Zahlen zwischen dezimal, dual und hexadezimal umrechnen und Bitmasken hexadezimal angeben,</li>
+<li>eine Dezimalzahl in das Format <code>double</code> umrechnen und erklären, warum 0,1 nicht exakt darstellbar ist,</li>
 <li>Typ und Wert gemischter Ausdrücke einschließlich Ganzzahldivision und Rest vorhersagen,</li>
 <li>Werte mit <code>printf</code> formatiert ausgeben und mit <code>scanf</code> einlesen und dabei den Rückgabewert von <code>scanf</code> prüfen.</li>
 </ul>
 </div>
 <aside class="notes">
-<p>Die Lernziele beschreiben, was Sie nach dem Termin selbstständig können sollen, und zwar ohne Rechner, so wie in der Klausur. Das erste Ziel betrifft die Zahlendarstellung. Sie werden im Labor und später in der Hardwareprogrammierung ständig hexadezimale Werte lesen, etwa in Registerbeschreibungen von Mikrocontrollern oder in Ausgaben des Compilers. Wer Dual- und Hexadezimaldarstellung sicher ineinander umrechnet, versteht diese Angaben ohne Taschenrechner.</p>
-<p>Das zweite Ziel betrifft Gleitkommazahlen. Die Digitaltechnik behandelt sie nicht; Sie lernen hier, wie eine Zahl mit Nachkommastellen in Vorzeichen, Exponent und Mantisse zerlegt wird. Daraus folgt, warum Werte wie 0,1 nur näherungsweise gespeichert werden und warum Rechenergebnisse mit <code>double</code> kleine Abweichungen zeigen können; in Labor 2 begegnen Sie genau einer solchen Abweichung.</p>
-<p>Das dritte und vierte Ziel betreffen Datentypen. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält, ob ein Wert in den verfügbaren Speicher passt und welche Operation der Prozessor tatsächlich ausführt. Typische Klausuraufgaben verlangen deshalb, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen.</p>
-<p>Das fünfte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.</p>
+<p>Die Lernziele beschreiben, was Sie nach dem Termin selbstständig können sollen, und zwar ohne Rechner, so wie in der Klausur. Das erste Ziel betrifft die Wahl des Datentyps. Ein Datentyp ist keine Formalität: Er entscheidet, ob eine Rechnung Nachkommastellen behält und ob ein Wert in den verfügbaren Speicher passt. Ob eine Größe gezählt oder gemessen wird und wie groß sie werden kann, bestimmt deshalb den Typ.</p>
+<p>Das zweite Ziel betrifft die Zahlendarstellung. Sie werden im Labor und später in der Hardwareprogrammierung ständig hexadezimale Werte lesen, etwa in Registerbeschreibungen von Mikrocontrollern oder in Ausgaben des Compilers. Einzelne Bits eines solchen Registers benennt man mit Bitmasken. Wer Dual- und Hexadezimaldarstellung sicher ineinander umrechnet, versteht diese Angaben ohne Taschenrechner.</p>
+<p>Das dritte Ziel betrifft Gleitkommazahlen. Die Digitaltechnik behandelt sie nicht; Sie lernen hier, wie eine Zahl mit Nachkommastellen in Vorzeichen, Exponent und Mantisse zerlegt und nach IEEE 754 gespeichert wird. Daraus folgt, warum Werte wie 0,1 nur näherungsweise gespeichert werden und warum Rechenergebnisse mit <code>double</code> kleine Abweichungen zeigen können; in Labor 2 begegnen Sie genau einer solchen Abweichung.</p>
+<p>Das vierte Ziel betrifft Ausdrücke. Typische Klausuraufgaben verlangen, Typ und Wert eines Ausdrucks anzugeben, in dem ganze Zahlen und Gleitkommazahlen gemischt vorkommen; hier liegt auch die Antwort auf die Einstiegsfrage. Das fünfte Ziel betrifft die Ein- und Ausgabe. Ein Programm, das Messwerte nicht lesbar ausgibt, lässt sich kaum prüfen; ein Programm, das Eingaben nicht prüft, rechnet bei einem Tippfehler mit unbestimmten Werten weiter. Im Labor 2 dieser Woche wenden Sie genau das an: Sie geben die Telemetrie der fallenden Sonde formatiert aus und schreiben einen kleinen Rechner, der eine Höhe einliest.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -332,19 +348,43 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="was-die-sonde-misst" class="slide level2">
 <h2>Was die Sonde misst</h2>
-<p>Die Schnittstelle der Simulation aus Labor 1 (<code>mars_lander.h</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">void</span> student_control_logic<span class="op">(</span><span class="dt">double</span> x<span class="op">,</span> <span class="dt">double</span> y<span class="op">,</span></span>
-<span id="cb2-2"><a aria-label="2"></a>        <span class="dt">double</span> hs<span class="op">,</span> <span class="dt">double</span> vs<span class="op">,</span> <span class="dt">int</span> fuel<span class="op">,</span></span>
-<span id="cb2-3"><a aria-label="3"></a>        <span class="dt">int</span> <span class="op">*</span>out_power<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>out_angle<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Position <code>x</code>, <code>y</code> in m, Geschwindigkeiten <code>hs</code>, <code>vs</code> in m/s: <code>double</code></li>
-<li>Tankinhalt <code>fuel</code> in ganzen Litern, Schubstufe 0 bis 5: <code>int</code></li>
-<li>Warum nicht überall <code>int</code> – oder überall <code>double</code>?</li>
-</ul>
+<p>Die Simulation aus Labor 1 übergibt Ihrer Steuerung alle 0,1 s den Zustand der Sonde:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Größe</th>
+<th>Name</th>
+<th>Werte im freien Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Höhe</td>
+<td><code>y</code></td>
+<td>2700,00 → 2699,96 → 2699,89 m …</td>
+</tr>
+<tr class="even">
+<td>Vertikalgeschwindigkeit</td>
+<td><code>vs</code></td>
+<td>0 → −0,37 → −0,74 m/s …</td>
+</tr>
+<tr class="odd">
+<td>Tankinhalt</td>
+<td><code>fuel</code></td>
+<td>1500 l (ganze Liter)</td>
+</tr>
+<tr class="even">
+<td>Schubstufe</td>
+<td><code>out_power</code></td>
+<td>0, 1, 2, 3, 4 oder 5</td>
+</tr>
+</tbody>
+</table>
+<p>Welche Größen brauchen Nachkommastellen, welche nicht? Warum?</p>
 <aside class="notes">
-<p>Bevor wir in die Zahlendarstellung einsteigen, lohnt ein Blick auf das Projekt. Die Funktion <code>student_control_logic</code> kennen Sie aus Labor 1: Die Simulation ruft sie alle 0,1 s auf und übergibt den aktuellen Zustand der Sonde. Die Parameterliste nennt vor jedem Namen einen Datentyp. Die Position <code>x</code> (horizontale Weite) und <code>y</code> (Höhe) sowie die Geschwindigkeiten <code>hs</code> (horizontal) und <code>vs</code> (vertikal, negativ beim Sinken) sind vom Typ <code>double</code>. Der Tankinhalt <code>fuel</code> ist vom Typ <code>int</code>, ebenso die beiden Stellwerte, die Ihre Steuerung über die Zeiger <code>out_power</code> und <code>out_angle</code> zurückgibt. Was der Stern bei den Zeigern bedeutet, lernen Sie in Termin 7.</p>
-<p>Diese Auswahl ist eine Entwurfsentscheidung. Die Schubstufe kann nur die Werte 0 bis 5 annehmen; eine Stufe 2,7 gibt es nicht. Der Tankinhalt wird an der Schnittstelle in ganzen Litern gemeldet. Positionen und Geschwindigkeiten ändern sich dagegen in jedem Zeitschritt um Bruchteile: Bei der Fallbeschleunigung des Mars von <span class="math inline">\(3{,}711\,\mathrm{m/s^2}\)</span> ändert sich die Vertikalgeschwindigkeit <code>vs</code> in 0,1 s um <span class="math inline">\(-0{,}3711\,\mathrm{m/s}\)</span>; die Sonde sinkt also in jedem Schritt etwas schneller.</p>
-<p>Die Frage auf der Folie begleitet uns durch den Termin. Wenn Sie am Ende wissen, wie <code>int</code> und <code>double</code> gespeichert werden und was beim Rechnen mit ihnen geschieht, können Sie begründen, warum eine Simulation mit ganzzahligen Geschwindigkeiten nicht funktionieren würde, und warum man umgekehrt nicht einfach alles als <code>double</code> speichert. Die Antwort folgt auf der Folie „Welcher Typ für welche Größe?“.</p>
+<p>Bevor wir in die Datentypen einsteigen, lohnt ein Blick auf das Projekt. Aus Labor 1 kennen Sie die Funktion <code>student_control_logic</code>: Die Simulation ruft sie alle 0,1 s auf, übergibt den aktuellen Zustand der Sonde, und Ihre Steuerung legt die Schubstufe fest. Die Tabelle zeigt vier dieser Größen mit den Namen, unter denen sie im Programm erscheinen (die Schubstufe gibt Ihre Steuerung vor), und die Werte der ersten Schritte im freien Fall, berechnet nach dem Schrittverfahren der Engine v1.2 und auf zwei Nachkommastellen gerundet.</p>
+<p>Die Höhe <code>y</code> und die Vertikalgeschwindigkeit <code>vs</code> (positiv nach oben, negativ beim Sinken) ändern sich in jedem Schritt um Bruchteile. Bei der Fallbeschleunigung des Mars von <span class="math inline">\(3{,}711\,\mathrm{m/s^2}\)</span> ändert sich <code>vs</code> in 0,1 s um <span class="math inline">\(-0{,}3711\,\mathrm{m/s}\)</span>; die Höhe sinkt im ersten Schritt nur um etwa 0,04 m. Der Tankinhalt <code>fuel</code> wird dagegen in ganzen Litern gemeldet, und die Schubstufe, die Ihre Steuerung über <code>out_power</code> zurückgibt, kann nur die Werte 0 bis 5 annehmen; eine Stufe 2,7 gibt es nicht.</p>
+<p>Die Frage auf der Folie begleitet uns durch den Termin. Wer sie beantworten will, muss wissen, welche Arten von Zahlen ein Programm unterscheidet, wie sie gespeichert werden und was beim Rechnen mit ihnen geschieht. Dann lässt sich begründen, warum eine Simulation mit ganzzahligen Geschwindigkeiten nicht funktionieren würde und warum man umgekehrt nicht einfach alles mit Nachkommastellen speichert. Die Antwort folgt auf der Folie „Welcher Typ für welche Größe?“ am Ende des Abschnitts „Daten im Speicher“.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -357,14 +397,112 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
-<section id="zahlen-im-rechner" class="slide level2">
-<h2>Zahlen im Rechner</h2>
-<p><strong>Bisher:</strong> Der Prozessor verarbeitet nur Bitmuster; Befehle und Daten liegen im selben Speicher.</p>
-<p><strong>Jetzt:</strong> Wie stellen Bitmuster Zahlen dar, und wie schreibt man sie kompakt auf?</p>
+<section id="variablen-und-datentypen" class="slide level2">
+<h2>Variablen und Datentypen</h2>
+<p><strong>Bisher:</strong> Programme aus Termin 1 und Labor 1; Messwerte der Sonde mit und ohne Nachkommastellen.</p>
+<p><strong>Jetzt:</strong> Wie legt ein C-Programm Werte an, und welche Arten von Werten unterscheidet es?</p>
 <aside class="notes">
-<p>Im Modellrechner aus Termin 1 standen in jeder Speicherzelle zwei hexadezimale Ziffern, etwa <code>1D</code> oder <code>07</code>. Ob eine Zelle einen Befehl oder ein Datum enthielt, erkannte der Prozessor nicht an der Zelle selbst, sondern daran, wie das Programm sie verwendete. Dieser Gedanke ist der Ausgangspunkt dieses Abschnitts: Im Speicher stehen nur Folgen von Nullen und Einsen. Eine Zahl, ein Buchstabe oder ein Befehl entsteht erst durch eine vereinbarte Deutung.</p>
-<p>Wir betrachten zunächst, wie ganze Zahlen in einem Stellenwertsystem dargestellt werden, und zwar im vertrauten Dezimalsystem, im Dualsystem des Rechners und im Hexadezimalsystem, das Bitmuster kompakt lesbar macht. Danach geht es um die begrenzte Zahl von Bits, die einer Variablen zur Verfügung steht, und um die Darstellung negativer Zahlen.</p>
-<p>Dual- und Hexadezimalsystem kennen Sie aus dem ersten Termin der Digitaltechnik; das Zweierkomplement behandelt die Digitaltechnik in ihrem zweiten Termin ausführlich, mit Addition, Subtraktion und Überlaufbits. Dieser Abschnitt ist deshalb eine kurze Wiederholung mit Blick auf C: Literale, Wertebereiche und die Deutung eines Bitmusters durch den Datentyp. Gleitkommazahlen behandelt die Digitaltechnik nicht; sie folgen im nächsten Abschnitt ausführlicher.</p>
+<p>Ein Programm, das mit Messwerten rechnen soll, braucht Plätze, an denen es diese Werte ablegt und wiederfindet. In C heißen solche Plätze Variablen. Jede Variable erhält einen Datentyp, der festlegt, welche Art von Werten sie aufnehmen kann: ganze Zahlen, Zahlen mit Nachkommastellen oder Zeichen. Die Projektfrage von der vorigen Folie zeigt, warum diese Unterscheidung nötig ist: Eine Schubstufe 2,7 gibt es nicht, und eine Höhe ohne Nachkommastellen wäre für die Simulation zu grob.</p>
+<p>In diesem kurzen Abschnitt betrachten wir Variablen zunächst aus der Sicht des Programms: wie man sie anlegt, benennt und mit Werten versieht, und welche drei Grundtypen Sie in diesem Semester vor allem brauchen. Dafür genügt die Programmiererfahrung aus Labor 1; jede Codezeile wird erklärt. Wie der Rechner die Werte intern ablegt und welche Grenzen daraus folgen, ist Gegenstand des nächsten Abschnitts.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="variablen" class="slide level2">
+<h2>Variablen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span>          <span class="co">// Deklaration mit Initialisierung</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="dt">double</span> hoehe_m <span class="op">=</span> <span class="fl">2700.0</span><span class="op">;</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="dt">int</span> schritte<span class="op">;</span>             <span class="co">// ohne Initialisierung</span></span>
+<span id="cb1-4"><a aria-label="4"></a>schritte <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>             <span class="co">// Zuweisung</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Variable: benannter Speicherplatz mit Typ und Wert</li>
+<li>Der Typ legt fest, welche Werte möglich sind und wie viel Speicher belegt wird</li>
+<li>Ohne Initialisierung ist der Wert einer lokalen Variablen unbestimmt</li>
+<li>Bezeichner: Buchstaben, Ziffern, <code>_</code>; nicht mit Ziffer beginnen; Groß- und Kleinschreibung zählen</li>
+</ul>
+<aside class="notes">
+<p>Das Beispiel ist das erste C-Programmstück dieses Termins. Es besteht aus vier Anweisungen, und jede endet mit einem Semikolon. Die vier Zeilen stehen, wie alle Ausschnitte ohne <code>main</code> auf den folgenden Folien, im Rumpf von <code>main</code> aus dem Hello-World-Programm. Text hinter <code>//</code> ist ein Kommentar: Er erklärt den Code für Menschen und wird vom Compiler ignoriert.</p>
+<p>Eine Variable ist ein benannter Speicherplatz. Sie hat einen Namen, einen Datentyp, einen Wert und eine Adresse im Speicher. Bevor eine Variable verwendet werden darf, muss sie deklariert werden: Die Deklaration nennt zuerst den Typ und dann den Namen, abgeschlossen mit einem Semikolon. In der ersten Zeile des Beispiels wird die Variable <code>fuel</code> vom Typ <code>int</code> angelegt und sofort mit dem Wert 1500 initialisiert, also mit einem Anfangswert versehen. Ebenso entsteht die Variable <code>hoehe_m</code> vom Typ <code>double</code> mit dem Anfangswert 2700,0; was <code>int</code> und <code>double</code> unterscheidet, zeigt die nächste Folie. Die Variable <code>schritte</code> wird ohne Anfangswert deklariert und erst in der nächsten Zeile durch eine Zuweisung auf 0 gesetzt.</p>
+<p>Der Unterschied ist wichtig. Eine lokale Variable, also eine innerhalb einer Funktion wie <code>main</code> deklarierte Variable, enthält ohne Initialisierung einen unbestimmten Wert, oft einfach das Bitmuster, das zufällig noch an dieser Stelle im Speicher stand. Ein solcher Wert darf nicht verwendet werden: Das Ergebnis ist unvorhersagbar, in vielen Fällen ist das Verhalten sogar undefiniert (C17, Abschnitt 6.3.2.1). GCC warnt mit <code>-Wall</code> in einfachen Fällen mit „<code>'x' is used uninitialized</code>“. Gewöhnen Sie sich an, Variablen bei der Deklaration zu initialisieren.</p>
+<p>Den Namen einer Variablen nennt man Bezeichner (englisch <em>identifier</em>). Er besteht aus Buchstaben, Ziffern und dem Unterstrich, darf nicht mit einer Ziffer beginnen und kein Schlüsselwort wie <code>int</code> oder <code>return</code> sein. <code>Hoehe</code> und <code>hoehe</code> sind verschiedene Bezeichner. Verzichten Sie auf Umlaute; sie sind nicht auf allen Compilern zulässig. Wählen Sie sprechende Namen und nennen Sie bei physikalischen Größen die Einheit im Namen oder im Kommentar, etwa <code>hoehe_m</code>. Das beugt Einheitenverwechslungen vor; eine solche Verwechslung führte 1999 zum Verlust der Raumsonde Mars Climate Orbiter, weil eine Bodensoftware Impulswerte in Pfund-Sekunden statt in Newton-Sekunden lieferte (Mars Climate Orbiter Mishap Investigation Board, <em>Phase I Report</em>, NASA, 10. November 1999).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-grundtypen-int-double-und-char" class="slide level2">
+<h2>Die Grundtypen <code>int</code>, <code>double</code> und <code>char</code></h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Typ</th>
+<th>speichert</th>
+<th>im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int</code></td>
+<td>ganze Zahlen</td>
+<td>Tankinhalt, Schubstufe</td>
+</tr>
+<tr class="even">
+<td><code>double</code></td>
+<td>Zahlen mit Nachkommastellen</td>
+<td>Höhe, Geschwindigkeit</td>
+</tr>
+<tr class="odd">
+<td><code>char</code></td>
+<td>ein Zeichen</td>
+<td>Texte (Termin 6)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Literale: <code>1500</code>, <code>2700.0</code>, <code>3.711</code>, <code>1.5e-3</code>, <code>'A'</code>, <code>'\n'</code></li>
+<li>Dezimalpunkt statt Komma; <code>2700</code> ohne Punkt ist ein <code>int</code></li>
+<li><code>1.5e-3</code> bedeutet <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>; Wertebereiche: nächster Abschnitt</li>
+</ul>
+<aside class="notes">
+<p>Für dieses Semester genügen im Wesentlichen drei Datentypen. <code>int</code> (von englisch <em>integer</em>, ganze Zahl) speichert ganze Zahlen mit Vorzeichen, etwa den Tankinhalt in Litern oder die Schubstufe. <code>double</code> speichert Zahlen mit Nachkommastellen; der Name steht für <em>double precision</em>, doppelte Genauigkeit, und deutet an, dass es auch einen ungenaueren Typ <code>float</code> gibt. In <code>double</code> legen wir Höhe, Geschwindigkeit, Zeit und andere physikalische Größen ab. <code>char</code> (von <em>character</em>, Zeichen) speichert ein einzelnes Zeichen, etwa einen Buchstaben oder eine Ziffer; Zeichenketten aus vielen Zeichen folgen in Termin 6.</p>
+<p>Ein Literal ist ein Wert, der unmittelbar im Quelltext steht. Seine Schreibweise legt seinen Typ fest. Ganze Zahlen ohne Punkt wie <code>1500</code> sind <code>int</code>-Literale; bei <code>-3</code> steht genau genommen das Literal <code>3</code> mit dem Vorzeichenoperator davor. Ein Dezimalpunkt oder ein Exponent macht ein <code>double</code>-Literal daraus: <code>2700.0</code>, <code>3.711</code> oder <code>1.5e-3</code>, die Schreibweise für <span class="math inline">\(1{,}5 \cdot 10^{-3} = 0{,}0015\)</span>. C verwendet den Punkt, nicht das deutsche Komma; <code>2700,0</code> wäre kein Zahlliteral. Der Unterschied zwischen <code>2700</code> und <code>2700.0</code> sieht unscheinbar aus, ist aber für die Einstiegsfrage entscheidend, wie der Abschnitt „Rechnen mit Ausdrücken“ zeigt.</p>
+<p>Ein Zeichenliteral steht in einfachen Anführungszeichen, etwa <code>'A'</code> oder <code>'7'</code>. Es hat in C den Typ <code>int</code> mit dem Zeichencode als Wert; man legt es in einer <code>char</code>-Variablen ab. Beachten Sie: Das Zeichen <code>'7'</code> ist nicht die Zahl 7; warum, zeigt die Folie „Alles ist ein Bitmuster“. Einige Zeichen lassen sich nicht direkt tippen. Für sie gibt es Escape-Sequenzen mit dem Rückstrich: <code>'\n'</code> für das Zeilenende, das Sie aus <code>printf</code> im Hello-World-Programm kennen, <code>'\t'</code> für den Tabulator und <code>'\0'</code> für das Nullzeichen, das in Termin 6 das Ende von Zeichenketten markiert.</p>
+<p>Wie viel Speicher die Typen belegen, welche Werte sie fassen und welche weiteren Ganzzahltypen es gibt, lässt sich erst verstehen, wenn man weiß, wie der Rechner Zahlen als Bitmuster ablegt. Darum geht es jetzt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="daten-im-speicher" class="slide level2">
+<h2>Daten im Speicher</h2>
+<p><strong>Bisher:</strong> Variablen mit Name, Typ und Wert; die Grundtypen <code>int</code>, <code>double</code> und <code>char</code>.</p>
+<p><strong>Jetzt:</strong> Wie legt der Rechner diese Werte als Bitmuster ab, und welche Grenzen folgen daraus?</p>
+<aside class="notes">
+<p>Im Modellrechner aus Termin 1 standen in jeder Speicherzelle zwei hexadezimale Ziffern, etwa <code>1D</code> oder <code>07</code>. Ob eine Zelle einen Befehl oder ein Datum enthielt, erkannte der Prozessor nicht an der Zelle selbst, sondern daran, wie das Programm sie verwendete. Dieser Gedanke ist der Ausgangspunkt dieses Abschnitts: Im Speicher stehen nur Folgen von Nullen und Einsen. Eine Zahl, ein Buchstabe oder ein Befehl entsteht erst durch eine vereinbarte Deutung, und in C trifft der Datentyp einer Variablen diese Vereinbarung.</p>
+<p>Der Abschnitt geht in drei Schritten vor. Zuerst wiederholen wir das Dual- und das Hexadezimalsystem, die Sie aus dem ersten Termin der Digitaltechnik kennen, und wenden sie auf C an: hexadezimale Literale und Bitmasken, mit denen man einzelne Bits eines Registers benennt. Danach folgen negative Zahlen im Zweierkomplement, das die Digitaltechnik in ihrem zweiten Termin ausführlich behandelt, sowie die Ganzzahltypen von C mit ihren Wertebereichen und dem Überlauf. Zum Schluss geht es um Gleitkommazahlen nach IEEE 754. Diese behandelt die Digitaltechnik nicht; sie bekommen deshalb hier mehr Raum.</p>
+<p>Am Ende des Abschnitts beantworten wir die Projektfrage vom Anfang: Warum sind Positionen in der Simulation vom Typ <code>double</code>, der Tankinhalt aber vom Typ <code>int</code>? Danach folgt Übung A.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -409,33 +547,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Ein Bit (von <em>binary digit</em>, Binärziffer) ist die kleinste Informationseinheit: Es kann genau einen von zwei Werten annehmen, die man 0 und 1 nennt. Technisch entsprechen sie zum Beispiel zwei Spannungsbereichen auf einer Leitung oder zwei Ladungszuständen einer Speicherzelle; wie das elektrisch umgesetzt wird, behandelt die Digitaltechnik. Acht Bit bilden ein Byte. Auf allen heute üblichen Rechnern ist das Byte die kleinste Einheit, die eine eigene Speicheradresse besitzt.</p>
 <p>Mit einem Bit lassen sich zwei Muster bilden, mit zwei Bit vier (00, 01, 10, 11), mit drei Bit acht. Jedes zusätzliche Bit verdoppelt die Anzahl, also gibt es mit <span class="math inline">\(n\)</span> Bit <span class="math inline">\(2^n\)</span> verschiedene Muster. Ein Byte erlaubt damit <span class="math inline">\(2^8 = 256\)</span> Muster, zwei Byte <span class="math inline">\(2^{16} = 65\,536\)</span>.</p>
-<p>Ein Muster an sich bedeutet nichts. Die Tabelle zeigt zwei Bytes in zwei Deutungen. Als Dualzahl gelesen ist <code>0100 0001</code> die Zahl 65. Nach dem ASCII-Code, einer verbreiteten Zuordnung von Zeichen zu Zahlen, steht derselbe Wert für den Großbuchstaben <code>A</code>. Das zweite Muster ist als Zahl 55, als Zeichen die Ziffer <code>7</code>; das Zeichen <code>7</code> und die Zahl 7 sind also verschiedene Bitmuster. Wer ein Programm schreibt, muss daher stets angeben, wie ein Speicherinhalt zu deuten ist. Genau diese Aufgabe übernimmt in C der Datentyp. Die Leerstelle in der Mitte der Muster dient nur der Lesbarkeit; man gruppiert Bits üblicherweise in Vierergruppen.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="stellenwertsysteme" class="slide level2">
-<h2>Stellenwertsysteme</h2>
-<p>Eine Ziffernfolge <span class="math inline">\(z_{n-1} \dots z_1 z_0\)</span> zur Basis <span class="math inline">\(B\)</span> hat den Wert</p>
-<p><span class="math display">\[Z = \sum_{i=0}^{n-1} z_i \cdot B^i \qquad \text{mit } 0 \le z_i &lt; B\]</span></p>
-<ul>
-<li>Dezimalsystem, <span class="math inline">\(B = 10\)</span>: <span class="math inline">\(2026 = 2 \cdot 10^3 + 0 \cdot 10^2 + 2 \cdot 10^1 + 6 \cdot 10^0\)</span></li>
-<li>Dualsystem, <span class="math inline">\(B = 2\)</span>: Ziffern 0 und 1</li>
-<li>Hexadezimalsystem, <span class="math inline">\(B = 16\)</span>: Ziffern 0–9 und A–F</li>
-<li>Basis als Index: <span class="math inline">\(1011_2\)</span>, <span class="math inline">\(2026_{10}\)</span>, <span class="math inline">\(\mathrm{B2}_{16}\)</span></li>
-</ul>
-<aside class="notes">
-<p>Im Alltag rechnen wir im Dezimalsystem, ohne über seinen Aufbau nachzudenken. Es ist ein Stellenwertsystem: Der Beitrag einer Ziffer hängt von ihrer Stelle ab. In 2026 trägt die erste 2 den Wert 2000, die zweite 2 nur den Wert 20. Jede Stelle hat ein Gewicht, das eine Potenz der Basis ist, im Dezimalsystem also <span class="math inline">\(10^0 = 1\)</span>, <span class="math inline">\(10^1 = 10\)</span>, <span class="math inline">\(10^2 = 100\)</span> und so weiter, von rechts nach links aufsteigend.</p>
-<p>Die Formel fasst das zusammen. Die Ziffern werden von rechts mit 0 beginnend nummeriert; <span class="math inline">\(z_0\)</span> ist die niederwertigste Ziffer ganz rechts, <span class="math inline">\(z_{n-1}\)</span> die höchstwertige ganz links. Jede Ziffer wird mit dem Gewicht <span class="math inline">\(B^i\)</span> ihrer Stelle multipliziert, und die Produkte werden addiert. Die Ziffern müssen kleiner als die Basis sein: Im Dezimalsystem gibt es die Ziffern 0 bis 9, im Dualsystem nur 0 und 1.</p>
-<p>Dasselbe Prinzip funktioniert mit jeder ganzzahligen Basis <span class="math inline">\(B \ge 2\)</span>. Für Rechner sind zwei Basen wichtig. Das Dualsystem (auch Binärsystem) mit <span class="math inline">\(B = 2\)</span> entspricht unmittelbar den Bits im Speicher. Das Hexadezimalsystem mit <span class="math inline">\(B = 16\)</span> benötigt sechzehn Ziffern; nach 0 bis 9 verwendet man die Buchstaben A bis F für die Werte 10 bis 15. Wenn aus dem Zusammenhang nicht klar ist, welche Basis gemeint ist, schreibt man sie als Index an die Zahl. In C-Quelltext gibt es dafür eigene Schreibweisen, die wir gleich kennenlernen.</p>
+<p>Ein Muster an sich bedeutet nichts. Die Tabelle zeigt zwei Bytes in zwei Deutungen. Als Dualzahl gelesen ist <code>0100 0001</code> die Zahl 65. Nach dem ASCII-Code, einer verbreiteten Zuordnung von Zeichen zu Zahlen, steht derselbe Wert für den Großbuchstaben <code>A</code>. Das zweite Muster ist als Zahl 55, als Zeichen die Ziffer <code>7</code>; das Zeichen <code>7</code> und die Zahl 7 sind also verschiedene Bitmuster. Wer ein Programm schreibt, muss daher stets angeben, wie ein Speicherinhalt zu deuten ist. Genau diese Aufgabe übernimmt in C der Datentyp aus dem vorigen Abschnitt: Er legt fest, wie viele Bits zu einem Wert gehören und ob sie mit oder ohne Vorzeichen gedeutet werden. Ein <code>char</code> ist dabei selbst eine kleine ganze Zahl: Eine <code>char</code>-Variable mit dem Muster <code>0100 0001</code> hat den Wert 65. Als Buchstabe <code>A</code> erscheint dieser Wert erst, wenn das Programm ihn als Zeichen ausgibt, etwa mit <code>printf</code> und <code>%c</code> (Abschnitt „Ein- und Ausgabe“). Die Leerstelle in der Mitte der Muster dient nur der Lesbarkeit; man gruppiert Bits üblicherweise in Vierergruppen.</p>
+<p>Der ASCII-Code (<em>American Standard Code for Information Interchange</em>) ordnet 128 Zeichen einen 7-Bit-Code zu: Groß- und Kleinbuchstaben ohne Umlaute, Ziffern, Satzzeichen und einige Steuerzeichen wie das Zeilenende. Umlaute und andere Schriftzeichen werden heute meist mit UTF-8 in mehreren Bytes codiert; dazu mehr in Termin 6. Weil ein Zeichen eine Zahl ist, kann man mit ihm rechnen: Die Ziffern stehen im ASCII-Code hintereinander, deshalb ergibt <code>'7' - '0'</code> den Wert 7. Auch die Großbuchstaben stehen lückenlos hintereinander (<code>'A'</code> = 65, <code>'B'</code> = 66, …). Das braucht man, wenn eine eingelesene Ziffer als Zahl verwendet werden soll.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -496,6 +609,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Größte Zahl mit 8 Bit: <span class="math inline">\(1111\,1111_2 = 255 = 2^8 - 1\)</span></li>
 </ul>
 <aside class="notes">
+<p>Das Dualsystem ist ein Stellenwertsystem wie das vertraute Dezimalsystem: Der Beitrag einer Ziffer hängt von ihrer Stelle ab, und jede Stelle hat als Gewicht eine Potenz der Basis <span class="math inline">\(B\)</span>. Eine Ziffernfolge <span class="math inline">\(z_{n-1} \dots z_1 z_0\)</span> hat damit den Wert <span class="math inline">\(Z = \sum_{i=0}^{n-1} z_i \cdot B^i\)</span> mit <span class="math inline">\(0 \le z_i &lt; B\)</span>; die Stellen werden von rechts mit 0 beginnend nummeriert. Im Dezimalsystem ist <span class="math inline">\(B = 10\)</span>, im Dualsystem <span class="math inline">\(B = 2\)</span> mit den Ziffern 0 und 1. Wenn nicht klar ist, welche Basis gemeint ist, schreibt man sie als Index an die Zahl, etwa <span class="math inline">\(1011_2\)</span>, <span class="math inline">\(178_{10}\)</span> oder <span class="math inline">\(\mathrm{B2}_{16}\)</span>. All das kennen Sie aus der Digitaltechnik; hier fassen wir zusammen, was Sie zum Programmieren brauchen.</p>
 <p>Im Dualsystem haben die Stellen die Gewichte 1, 2, 4, 8, 16 und so weiter; jede Stelle ist doppelt so viel wert wie die rechts daneben. Die Tabelle zeigt die acht Stellen eines Bytes mit ihren Gewichten. Für die Umrechnung einer Dualzahl in eine Dezimalzahl genügt es, die Gewichte der Stellen zu addieren, an denen eine 1 steht, denn Stellen mit 0 tragen nichts bei.</p>
 <p>Im Beispiel stehen Einsen an den Stellen 7, 5, 4 und 1. Die Summe der Gewichte ist <span class="math inline">\(128 + 32 + 16 + 2 = 178\)</span>. Prüfen Sie das Ergebnis mit einer Plausibilitätsüberlegung: Die höchste Eins steht an Stelle 7, also liegt der Wert zwischen 128 und 255.</p>
 <p>Die größte mit acht Bit darstellbare Zahl hat an allen Stellen eine Eins: <span class="math inline">\(128 + 64 + \dots + 1 = 255\)</span>. Allgemein ist die größte Zahl mit <span class="math inline">\(n\)</span> Bit <span class="math inline">\(2^n - 1\)</span>, weil eine Eins mehr einen Übertrag in die Stelle <span class="math inline">\(n\)</span> erzeugen würde, die es nicht gibt. Zusammen mit der Null sind das genau die <span class="math inline">\(2^n\)</span> Muster von der vorigen Folie. Es lohnt sich, die Zweierpotenzen bis <span class="math inline">\(2^{10} = 1024\)</span> auswendig zu kennen; in der Klausur steht kein Taschenrechner zur Verfügung.</p>
@@ -571,35 +685,15 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tr>
 </tbody>
 </table>
-<p>Zwei Hexadezimalziffern beschreiben ein Byte: 00 bis FF.</p>
+<ul>
+<li>Zwei Hexadezimalziffern beschreiben ein Byte: 00 bis FF</li>
+<li>Dual ↔︎ hex: von rechts in Vierergruppen teilen: <span class="math inline">\(1011\,0010_2 = \mathrm{B2}_{16}\)</span></li>
+</ul>
 <aside class="notes">
 <p>Lange Dualzahlen sind schwer zu lesen und fehleranfällig abzuschreiben. Das Hexadezimalsystem (kurz Hex, Basis 16) löst dieses Problem, ohne die Nähe zu den Bits aufzugeben. Weil <span class="math inline">\(16 = 2^4\)</span> ist, entspricht jede Hexadezimalziffer genau einer Gruppe von vier Bit. Die Tabelle zeigt alle sechzehn Zuordnungen. Die Ziffern A bis F stehen für die Werte 10 bis 15; Groß- und Kleinschreibung sind gleichwertig.</p>
 <p>Ein Byte aus acht Bit wird damit durch genau zwei Hexadezimalziffern beschrieben, von 00 bis FF. Darum erscheinen Speicherinhalte, Adressen und Registerwerte in Datenblättern, Debuggern und Compilerausgaben fast immer hexadezimal. Auch der Modellrechner aus Termin 1 verwendete diese Darstellung: Die Zelle mit dem Inhalt <code>1D</code> enthielt das Bitmuster <code>0001 1101</code>.</p>
 <p>Für die Klausur sollten Sie die Tabelle nicht auswendig lernen müssen, sondern ableiten können. Hilfreich sind wenige Ankerpunkte: 8 ist <code>1000</code>, A ist <code>1010</code>, F ist <code>1111</code>. Die übrigen Werte ergeben sich durch Zählen oder über die Gewichte 8, 4, 2, 1 der vier Stellen. Beispiel: C ist 12 = 8 + 4, also <code>1100</code>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dual-hexadezimal-vierergruppen" class="slide level2">
-<h2>Dual ↔︎ hexadezimal: Vierergruppen</h2>
-<ul>
-<li>Dual → hex: von rechts in Vierergruppen teilen, jede Gruppe ersetzen <span class="math inline">\(1011\,0010_2 = \mathrm{B2}_{16}\)</span></li>
-<li>Hex → dual: jede Ziffer durch vier Bit ersetzen <span class="math inline">\(\mathrm{3A7}_{16} = 0011\,1010\,0111_2\)</span></li>
-<li>Hex → dezimal: Stellengewichte <span class="math inline">\(16^i\)</span> <span class="math inline">\(\mathrm{3A7}_{16} = 3 \cdot 256 + 10 \cdot 16 + 7 = 935\)</span></li>
-<li>Unvollständige Gruppe links mit Nullen auffüllen: <span class="math inline">\(10\,1011_2 = 0010\,1011_2 = \mathrm{2B}_{16}\)</span></li>
-</ul>
-<aside class="notes">
-<p>Die Umrechnung zwischen dual und hexadezimal ist reine Mustererkennung und erfordert keine Rechnung. Von dual nach hexadezimal teilt man die Bits von rechts beginnend in Vierergruppen und ersetzt jede Gruppe durch ihre Hexadezimalziffer. Aus <code>1011 0010</code> wird so <code>B2</code>, denn <code>1011</code> ist 11 = B und <code>0010</code> ist 2. Das Ergebnis passt zur Folie „Dualsystem“: <span class="math inline">\(\mathrm{B2}_{16} = 11 \cdot 16 + 2 = 178\)</span>.</p>
-<p>Wichtig ist die Richtung beim Gruppieren: von rechts, denn die niederwertigste Stelle steht rechts. Bleibt links eine unvollständige Gruppe übrig, füllt man sie mit führenden Nullen auf; diese ändern den Wert nicht. Die Zahl 43 von der Folie „Dualsystem“, <span class="math inline">\(10\,1011_2\)</span>, wird so zu <code>0010 1011</code> und damit zu <span class="math inline">\(\mathrm{2B}_{16}\)</span>.</p>
-<p>In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Für die Umrechnung von hexadezimal nach dezimal verwendet man wieder die Stellenwertformel, jetzt mit den Gewichten <span class="math inline">\(16^0 = 1\)</span>, <span class="math inline">\(16^1 = 16\)</span>, <span class="math inline">\(16^2 = 256\)</span>. Beim Beispiel <span class="math inline">\(\mathrm{3A7}_{16}\)</span> ergibt sich <span class="math inline">\(3 \cdot 256 + 10 \cdot 16 + 7 \cdot 1 = 768 + 160 + 7 = 935\)</span>. Umgekehrt führt das Divisionsrestverfahren mit Division durch 16 von dezimal nach hexadezimal. Oft ist der Umweg über das Dualsystem bequemer, besonders bei Zahlen bis 255.</p>
+<p>Die Umrechnung zwischen dual und hexadezimal ist deshalb reine Mustererkennung. Von dual nach hexadezimal teilt man die Bits von rechts beginnend in Vierergruppen und ersetzt jede Gruppe durch ihre Hexadezimalziffer: Aus <code>1011 0010</code> wird <code>B2</code>, denn <code>1011</code> ist 11 = B und <code>0010</code> ist 2. Das passt zur Folie „Dualsystem“, denn <span class="math inline">\(\mathrm{B2}_{16} = 11 \cdot 16 + 2 = 178\)</span>. Gruppiert wird von rechts, weil dort die niederwertigste Stelle steht; eine unvollständige Gruppe links füllt man mit führenden Nullen auf, etwa <span class="math inline">\(10\,1011_2 = 0010\,1011_2 = \mathrm{2B}_{16}\)</span>. In die Gegenrichtung ersetzt man jede Hexadezimalziffer durch ihre vier Bit. Von hexadezimal nach dezimal rechnet man mit den Gewichten <span class="math inline">\(16^0 = 1\)</span>, <span class="math inline">\(16^1 = 16\)</span>, <span class="math inline">\(16^2 = 256\)</span>, etwa <span class="math inline">\(\mathrm{3A7}_{16} = 3 \cdot 256 + 10 \cdot 16 + 7 = 935\)</span>; umgekehrt liefert das Divisionsrestverfahren mit Division durch 16 die Hexadezimalziffern.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -614,20 +708,85 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="hexadezimale-zahlen-in-c" class="slide level2">
 <h2>Hexadezimale Zahlen in C</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="dt">int</span> status <span class="op">=</span> <span class="bn">0xB2</span><span class="op">;</span>              <span class="co">// Literal mit Präfix 0x</span></span>
-<span id="cb3-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// 178</span></span>
-<span id="cb3-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%x\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// b2</span></span>
-<span id="cb3-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>     <span class="co">// 0xB2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">int</span> status <span class="op">=</span> <span class="bn">0xB2</span><span class="op">;</span>              <span class="co">// Literal mit Präfix 0x</span></span>
+<span id="cb2-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// 178</span></span>
+<span id="cb2-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%x\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// b2</span></span>
+<span id="cb2-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>     <span class="co">// 0xB2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Literal: Wert, der direkt im Quelltext steht (<code>178</code>, <code>0xB2</code>, <code>2.5</code>)</li>
-<li><code>0x</code> bzw. <code>0X</code> kennzeichnet hexadezimal; derselbe Wert wie <code>178</code></li>
+<li>Hexadezimales Literal: Präfix <code>0x</code> bzw. <code>0X</code>; derselbe Wert wie <code>178</code></li>
 <li>Ausgabe: <code>%x</code> bzw. <code>%X</code> hexadezimal, <code>%d</code> dezimal</li>
 <li>Dualliterale wie <code>0b1011</code> erst ab C23 bzw. als GCC-Erweiterung, nicht in C17</li>
 </ul>
 <aside class="notes">
-<p>Ein Literal ist ein Wert, der unmittelbar im Quelltext steht, etwa <code>178</code> oder <code>2.5</code>. Ganzzahlige Literale können in C dezimal oder mit dem Präfix <code>0x</code> (bzw. <code>0X</code>) hexadezimal geschrieben werden. <code>0xB2</code> und <code>178</code> bezeichnen denselben Wert; der Compiler erzeugt in beiden Fällen dasselbe Bitmuster. Die Schreibweise ist also nur eine Hilfe für Menschen: Ein Statusbyte eines Sensors oder eine Registeradresse liest sich hexadezimal leichter, weil man die Bits direkt erkennt.</p>
-<p>Die erste Zeile legt eine Variable <code>status</code> vom Typ <code>int</code> an und gibt ihr den Anfangswert <code>0xB2</code>; Variablen behandelt der nächste Abschnitt genauer. Das Beispiel gibt denselben Wert dreimal aus. Die Umwandlungsangabe <code>%d</code> gibt ihn dezimal aus, <code>%x</code> hexadezimal mit Kleinbuchstaben und ohne Präfix. Die dritte Zeile schreibt das Präfix <code>0x</code> als gewöhnlichen Text in den Formatstring; <code>%02X</code> gibt mindestens zwei Ziffern in Großbuchstaben aus und füllt links mit Nullen auf. Die Kommentare zeigen die Ausgaben, gemessen mit GCC 13.3 unter Ubuntu 24.04; was die Angaben zwischen <code>%</code> und Buchstabe genau bedeuten, folgt im Abschnitt „Ein- und Ausgabe“.</p>
+<p><code>printf</code> kennen Sie aus Hello World nur mit festem Text. Es kann auch Werte ausgeben: Steht im Text eine Angabe mit Prozentzeichen wie <code>%d</code>, setzt <code>printf</code> dort den Wert ein, der nach dem Komma folgt, hier den von <code>status</code>. Der Buchstabe legt die Darstellung fest; solche Angaben heißen Umwandlungsangaben, der Text in Anführungszeichen Formatstring (Abschnitt „Ein- und Ausgabe“).</p>
+<p>Literale kennen Sie von der Folie „Die Grundtypen <code>int</code>, <code>double</code> und <code>char</code>“. Ganzzahlige Literale können in C dezimal oder mit dem Präfix <code>0x</code> (bzw. <code>0X</code>) hexadezimal geschrieben werden. <code>0xB2</code> und <code>178</code> bezeichnen denselben Wert; der Compiler erzeugt in beiden Fällen dasselbe Bitmuster. Die Schreibweise ist also nur eine Hilfe für Menschen: Ein Statusbyte eines Sensors oder eine Registeradresse liest sich hexadezimal leichter, weil man die Bits direkt erkennt; das nutzt die nächste Folie.</p>
+<p>Die erste Zeile legt eine Variable <code>status</code> vom Typ <code>int</code> an und gibt ihr den Anfangswert <code>0xB2</code>. Das Beispiel gibt denselben Wert dreimal aus. Die Umwandlungsangabe <code>%d</code> gibt ihn dezimal aus, <code>%x</code> hexadezimal mit Kleinbuchstaben und ohne Präfix. Die dritte Zeile schreibt das Präfix <code>0x</code> als gewöhnlichen Text in den Formatstring; <code>%02X</code> gibt mindestens zwei Ziffern in Großbuchstaben aus und füllt links mit Nullen auf. Die Kommentare zeigen die Ausgaben, gemessen mit GCC 13.3 unter Ubuntu 24.04; was die Angaben zwischen <code>%</code> und Buchstabe genau bedeuten, folgt im Abschnitt „Ein- und Ausgabe“.</p>
 <p>Eine Schreibweise für Dualzahlen wie <code>0b10110010</code> gibt es im C-Standard erst seit C23. GCC kennt sie schon länger als Erweiterung, meldet mit <code>-std=c17 -pedantic</code> aber eine Warnung. Im Kurs verwenden wir daher hexadezimale Literale. Vorsicht bei führenden Nullen: <code>017</code> ist in C eine Oktalzahl (Basis 8) mit dem Wert 15. Schreiben Sie ganze Zahlen deshalb nie mit führender Null, es sei denn, Sie meinen ausdrücklich oktal.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bitmasken-einzelne-bits-benennen" class="slide level2">
+<h2>Bitmasken: einzelne Bits benennen</h2>
+<p>Statusbyte eines Sensors, Bit 7 links, Bit 0 rechts:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>7</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maske</td>
+<td>0x80</td>
+<td>0x40</td>
+<td>0x20</td>
+<td>0x10</td>
+<td>0x08</td>
+<td>0x04</td>
+<td>0x02</td>
+<td>0x01</td>
+</tr>
+<tr class="even">
+<td>0xB2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Maske: Bitmuster mit Einsen genau an den gemeinten Bits; Bit <span class="math inline">\(n\)</span> hat die Maske <span class="math inline">\(2^n\)</span></li>
+<li>Bits 3 und 1: <span class="math inline">\(0000\,1010_2\)</span> = <code>0x0A</code>; untere vier Bits: <code>0x0F</code></li>
+<li>Status <code>0xB2</code>: die Bits 7, 5, 4 und 1 sind gesetzt</li>
+<li>Bits prüfen, setzen und löschen mit <code>&amp;</code>, <code>|</code>, <code>~</code>: Termin 10</li>
+</ul>
+<aside class="notes">
+<p>In der Hardwareprogrammierung tragen einzelne Bits oft eine eigene Bedeutung. Ein Sensor meldet seinen Zustand zum Beispiel in einem Statusbyte, in dem jedes Bit ein Ja oder Nein ausdrückt. Nehmen wir für dieses Beispiel an, dass Bit 1 „neuer Messwert liegt vor“ und Bit 7 „Fehler“ bedeutet; die tatsächliche Belegung steht bei realen Bauteilen im Datenblatt. Die Bits werden von rechts mit 0 beginnend nummeriert, wie die Stellen auf der Folie „Dualsystem“.</p>
+<p>Um über einzelne Bits zu sprechen und sie später im Programm anzusprechen, verwendet man Bitmasken. Eine Maske ist ein Bitmuster, das genau an den gemeinten Stellen eine 1 und sonst überall 0 enthält. Die Maske für Bit <span class="math inline">\(n\)</span> hat den Wert <span class="math inline">\(2^n\)</span>: Bit 0 gehört zu <code>0x01</code>, Bit 3 zu <code>0x08</code>, Bit 7 zu <code>0x80</code>. Masken für mehrere Bits enthalten mehrere Einsen, etwa <code>0x0A</code> = <span class="math inline">\(0000\,1010_2\)</span> für die Bits 3 und 1 oder <code>0x0F</code> für die unteren vier Bits. Masken schreibt man hexadezimal, weil jede Hexadezimalziffer genau vier Bit abbildet; so lässt sich die Lage der Einsen ohne Rechnung ablesen.</p>
+<p>Die letzte Tabellenzeile zeigt das Statusbyte <code>0xB2</code> von der vorigen Folie. Aus <code>B</code> = <span class="math inline">\(1011_2\)</span> und <code>2</code> = <span class="math inline">\(0010_2\)</span> folgt, dass die Bits 7, 5, 4 und 1 gesetzt sind. Im angenommenen Beispiel liegt also ein neuer Messwert vor, gleichzeitig meldet der Sensor aber einen Fehler.</p>
+<p>Wie man mit Masken im Programm einzelne Bits prüft, setzt und löscht, ohne die übrigen zu verändern, behandelt Termin 10 ausführlich. Die Werkzeuge sind die bitweisen Operatoren, die die Verknüpfungen UND, ODER und NICHT aus der Digitaltechnik Bit für Bit anwenden. So ist <code>status &amp; 0x02</code> genau dann ungleich 0, wenn Bit 1 gesetzt ist. Für heute genügt es, Masken zu bilden und ein Statusbyte Bit für Bit zu lesen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -755,55 +914,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Die Tabelle stellt die beiden Deutungen eines Bytes nebeneinander. Bei vorzeichenloser Deutung haben alle Stellen positive Gewichte, der Wertebereich reicht von 0 bis 255. Bei Deutung im Zweierkomplement hat die höchstwertige Stelle das Gewicht −128, der Bereich reicht von −128 bis 127.</p>
 <p>Solange das höchstwertige Bit 0 ist, liefern beide Deutungen denselben Wert, im Beispiel 5 und 127. Erst wenn es 1 ist, unterscheiden sie sich, und zwar immer um genau 256: Das Bit zählt einmal mit +128 und einmal mit −128. So wird <code>FB</code> vorzeichenlos zu 251 und im Zweierkomplement zu <span class="math inline">\(251 - 256 = -5\)</span>. Diese Beziehung ist eine bequeme Abkürzung für Rechnungen ohne Hilfsmittel. Das Muster <code>FF</code> ist im Zweierkomplement −1; das merkt man sich leicht, weil die Addition von 1 alle Stellen zu 0 kippen lässt.</p>
-<p>Damit sind wir bei der Frage des nächsten Abschnitts angekommen. Der Prozessor speichert und verarbeitet nur das Bitmuster; ob es als 251 oder als −5 gemeint ist, steht nicht im Speicher. In C legt der Datentyp einer Variablen fest, wie viele Bits sie belegt und wie diese gedeutet werden. Ein <code>unsigned char</code> mit dem Muster <code>FB</code> hat den Wert 251, ein <code>signed char</code> mit demselben Muster den Wert −5.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="variablen-und-datentypen" class="slide level2">
-<h2>Variablen und Datentypen</h2>
-<p><strong>Bisher:</strong> Zahlen als Bitmuster; dieselben Bits können verschiedene Werte bedeuten.</p>
-<p><strong>Jetzt:</strong> Wie legt ein C-Programm Speicher für Werte an, und welcher Typ passt zu welcher Größe?</p>
-<aside class="notes">
-<p>Der vorige Abschnitt endete mit der Feststellung, dass der Speicher nur Bitmuster enthält und erst eine Vereinbarung festlegt, welcher Wert gemeint ist. In einer höheren Programmiersprache wie C treffen Sie diese Vereinbarung nicht für jede einzelne Speicherzelle, sondern einmal pro Variable, indem Sie ihr einen Datentyp geben. Danach erledigt der Compiler die Arbeit: Er reserviert die passende Anzahl Bytes, wählt die passenden Maschinenbefehle und deutet das Bitmuster beim Lesen richtig.</p>
-<p>In diesem Abschnitt führen wir zuerst den Begriff der Variablen ein. Danach betrachten wir die Ganzzahltypen mit ihren Größen und Wertebereichen, lernen mit <code>sizeof</code> und <code>&lt;limits.h&gt;</code> die tatsächlichen Werte einer Plattform zu ermitteln und sehen, was passiert, wenn ein Ergebnis nicht mehr in den Wertebereich passt. Anschließend geht es um Gleitkommazahlen, also den Typ <code>double</code>, und um Zeichen.</p>
-<p>Am Ende des Abschnitts beantworten wir die Projektfrage vom Anfang: Warum sind Positionen in der Simulation vom Typ <code>double</code>, der Tankinhalt aber vom Typ <code>int</code>? Danach folgt Übung A.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="variablen" class="slide level2">
-<h2>Variablen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span>          <span class="co">// Deklaration mit Initialisierung</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="dt">double</span> hoehe_m <span class="op">=</span> <span class="fl">2700.0</span><span class="op">;</span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="dt">int</span> schritte<span class="op">;</span>             <span class="co">// ohne Initialisierung</span></span>
-<span id="cb4-4"><a aria-label="4"></a>schritte <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>             <span class="co">// Zuweisung</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Variable: benannter Speicherplatz mit Typ und Wert</li>
-<li>Typ legt Größe in Byte und Deutung des Bitmusters fest</li>
-<li>Ohne Initialisierung ist der Wert einer lokalen Variablen unbestimmt</li>
-<li>Bezeichner: Buchstaben, Ziffern, <code>_</code>; nicht mit Ziffer beginnen; Groß- und Kleinschreibung zählen</li>
-</ul>
-<aside class="notes">
-<p>Eine Variable ist ein benannter Speicherplatz. Sie hat einen Namen, einen Datentyp, einen Wert und eine Adresse im Speicher. Bevor eine Variable verwendet werden darf, muss sie deklariert werden: Die Deklaration nennt zuerst den Typ und dann den Namen, abgeschlossen mit einem Semikolon. In der ersten Zeile des Beispiels wird die Variable <code>fuel</code> vom Typ <code>int</code> angelegt und sofort mit dem Wert 1500 initialisiert, also mit einem Anfangswert versehen. Die Variable <code>schritte</code> wird ohne Anfangswert deklariert und erst in der nächsten Zeile durch eine Zuweisung auf 0 gesetzt.</p>
-<p>Der Unterschied ist wichtig. Eine lokale Variable, also eine innerhalb einer Funktion wie <code>main</code> deklarierte Variable, enthält ohne Initialisierung einen unbestimmten Wert, oft einfach das Bitmuster, das zufällig noch an dieser Stelle im Speicher stand. Ein solcher Wert darf nicht verwendet werden: Das Ergebnis ist unvorhersagbar, in vielen Fällen ist das Verhalten sogar undefiniert (C17, Abschnitt 6.3.2.1). GCC warnt mit <code>-Wall</code> in einfachen Fällen mit „<code>'x' is used uninitialized</code>“. Gewöhnen Sie sich an, Variablen bei der Deklaration zu initialisieren.</p>
-<p>Den Namen einer Variablen nennt man Bezeichner (englisch <em>identifier</em>). Er besteht aus Buchstaben, Ziffern und dem Unterstrich, darf nicht mit einer Ziffer beginnen und kein Schlüsselwort wie <code>int</code> oder <code>return</code> sein. <code>Hoehe</code> und <code>hoehe</code> sind verschiedene Bezeichner. Verzichten Sie auf Umlaute; sie sind nicht auf allen Compilern zulässig. Wählen Sie sprechende Namen und nennen Sie bei physikalischen Größen die Einheit im Namen oder im Kommentar, etwa <code>hoehe_m</code>. Das beugt Einheitenverwechslungen vor; eine solche Verwechslung führte 1999 zum Verlust der Raumsonde Mars Climate Orbiter, weil eine Bodensoftware Impulswerte in Pfund-Sekunden statt in Newton-Sekunden lieferte (Mars Climate Orbiter Mishap Investigation Board, <em>Phase I Report</em>, NASA, 10. November 1999).</p>
+<p>Das bestätigt, was der vorige Abschnitt über Datentypen gesagt hat. Der Prozessor speichert und verarbeitet nur das Bitmuster; ob es als 251 oder als −5 gemeint ist, steht nicht im Speicher. In C legt der Datentyp einer Variablen fest, wie viele Bits sie belegt und wie diese gedeutet werden. Ein <code>unsigned char</code> mit dem Muster <code>FB</code> hat den Wert 251, ein <code>signed char</code> mit demselben Muster den Wert −5. Welche Ganzzahltypen C anbietet und wie groß ihre Wertebereiche sind, zeigt die nächste Folie.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -868,7 +979,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </table>
 <p>Im Kurs: <code>int</code>, solange der Bereich reicht.</p>
 <aside class="notes">
-<p>C kennt mehrere Ganzzahltypen, die sich in Größe und Vorzeichenbehandlung unterscheiden. Typen ohne den Zusatz <code>unsigned</code> sind vorzeichenbehaftet und werden auf üblichen Plattformen im Zweierkomplement gespeichert; Typen mit <code>unsigned</code> deuten alle Bits als nicht negativen Wert. Die Wertebereiche folgen direkt aus dem vorigen Abschnitt: Ein vorzeichenbehafteter Typ mit <span class="math inline">\(n\)</span> Bit reicht von <span class="math inline">\(-2^{n-1}\)</span> bis <span class="math inline">\(2^{n-1} - 1\)</span>, ein vorzeichenloser von 0 bis <span class="math inline">\(2^n - 1\)</span>.</p>
+<p>C kennt mehrere Ganzzahltypen, die sich in Größe und Vorzeichenbehandlung unterscheiden. Typen ohne den Zusatz <code>unsigned</code> sind vorzeichenbehaftet und werden auf üblichen Plattformen im Zweierkomplement gespeichert; Typen mit <code>unsigned</code> deuten alle Bits als nicht negativen Wert. Die Wertebereiche folgen direkt aus den vorigen Folien: Ein vorzeichenbehafteter Typ mit <span class="math inline">\(n\)</span> Bit reicht von <span class="math inline">\(-2^{n-1}\)</span> bis <span class="math inline">\(2^{n-1} - 1\)</span>, ein vorzeichenloser von 0 bis <span class="math inline">\(2^n - 1\)</span>.</p>
 <p>Bemerkenswert ist die letzte Spalte. Der C-Standard legt die Größen nicht fest, sondern nur Mindestgrößen: Ein <code>int</code> muss mindestens 16 Bit haben, ein <code>long</code> mindestens 32 Bit. Die tatsächliche Größe ist implementierungsabhängig, also Sache des Compilers und der Plattform. Auf den 64-Bit-Desktop-Systemen des Kurses hat <code>int</code> 32 Bit. Bei <code>long</code> unterscheiden sich die Systeme: Linux und macOS verwenden 64 Bit, Windows 32 Bit. Ein Programm, das unter Linux einen Wert von zehn Milliarden in einem <code>long</code> speichert, funktioniert unter Windows deshalb nicht. Auf kleinen Mikrocontrollern hat <code>int</code> oft nur 16 Bit.</p>
 <p>Für dieses Semester gilt eine einfache Regel: Ganze Zahlen speichern Sie als <code>int</code>, solange der Bereich von etwa ±2,1 Milliarden genügt. In der hardwarenahen Programmierung verwendet man Typen fester Breite aus <code>&lt;stdint.h&gt;</code>, etwa <code>uint8_t</code> für genau 8 Bit ohne Vorzeichen; diese lernen Sie in Termin 10 kennen. Der Typ <code>char</code> ohne Zusatz ist für Zeichen gedacht; ob er vorzeichenbehaftet ist, hängt von der Plattform ab.</p>
 <style type="text/css">
@@ -885,19 +996,19 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="sizeof-und-limits.h" class="slide level2">
 <h2><code>sizeof</code> und <code>&lt;limits.h&gt;</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;limits.h&gt;</span></span>
-<span id="cb5-3"><a aria-label="3"></a></span>
-<span id="cb5-4"><a aria-label="4"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"int: </span><span class="sc">%zu</span><span class="st"> Byte</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">int</span><span class="op">));</span></span>
-<span id="cb5-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"INT_MAX = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MAX<span class="op">);</span></span>
-<span id="cb5-7"><a aria-label="7"></a>    printf<span class="op">(</span><span class="st">"INT_MIN = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MIN<span class="op">);</span></span>
-<span id="cb5-8"><a aria-label="8"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb5-9"><a aria-label="9"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;limits.h&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"int: </span><span class="sc">%zu</span><span class="st"> Byte</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">int</span><span class="op">));</span></span>
+<span id="cb3-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"INT_MAX = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MAX<span class="op">);</span></span>
+<span id="cb3-7"><a aria-label="7"></a>    printf<span class="op">(</span><span class="st">"INT_MIN = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MIN<span class="op">);</span></span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ausgabe (GCC 13.3, Ubuntu 24.04, x86-64):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a aria-label="1"></a>int: 4 Byte</span>
-<span id="cb6-2"><a aria-label="2"></a>INT_MAX = 2147483647</span>
-<span id="cb6-3"><a aria-label="3"></a>INT_MIN = -2147483648</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>int: 4 Byte</span>
+<span id="cb4-2"><a aria-label="2"></a>INT_MAX = 2147483647</span>
+<span id="cb4-3"><a aria-label="3"></a>INT_MIN = -2147483648</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Weil die Größen der Typen von der Plattform abhängen, bietet C zwei Werkzeuge, um sie im Programm zu ermitteln. Der Operator <code>sizeof</code> liefert die Größe eines Typs oder einer Variablen in Byte, und zwar schon beim Übersetzen. Sein Ergebnis hat den vorzeichenlosen Typ <code>size_t</code>; für die Ausgabe mit <code>printf</code> ist deshalb die Umwandlungsangabe <code>%zu</code> vorgesehen. Die Header-Datei <code>&lt;limits.h&gt;</code> definiert Konstanten mit den Grenzen der Ganzzahltypen, etwa <code>INT_MAX</code> und <code>INT_MIN</code> für <code>int</code> oder <code>UCHAR_MAX</code> für <code>unsigned char</code>.</p>
 <p>Das Programm wurde mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner übersetzt und ausgeführt; die Ausgabe ist darunter abgedruckt. Sie bestätigt die Tabelle der vorigen Folie: <code>int</code> belegt dort 4 Byte = 32 Bit, und der Wertebereich reicht von <span class="math inline">\(-2^{31} = -2\,147\,483\,648\)</span> bis <span class="math inline">\(2^{31} - 1 = 2\,147\,483\,647\)</span>. Auf einer anderen Plattform kann die Ausgabe abweichen. Das Programm ist gerade deshalb nützlich: Es zeigt Ihnen die tatsächlichen Werte Ihres Systems, ohne dass Sie Dokumentation suchen müssen.</p>
@@ -916,18 +1027,18 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="überlauf-wenn-der-wertebereich-nicht-reicht" class="slide level2">
 <h2>Überlauf: wenn der Wertebereich nicht reicht</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="dt">unsigned</span> <span class="dt">char</span> z <span class="op">=</span> <span class="dv">255</span><span class="op">;</span></span>
-<span id="cb7-2"><a aria-label="2"></a>z <span class="op">=</span> z <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// z == 0 (modulo 256)</span></span>
-<span id="cb7-3"><a aria-label="3"></a></span>
-<span id="cb7-4"><a aria-label="4"></a><span class="dt">int</span> a <span class="op">=</span> INT_MAX<span class="op">;</span></span>
-<span id="cb7-5"><a aria-label="5"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// undefiniertes Verhalten</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">unsigned</span> <span class="dt">char</span> z <span class="op">=</span> <span class="dv">255</span><span class="op">;</span></span>
+<span id="cb5-2"><a aria-label="2"></a>z <span class="op">=</span> z <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// z == 0 (modulo 256)</span></span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="dt">int</span> a <span class="op">=</span> INT_MAX<span class="op">;</span></span>
+<span id="cb5-5"><a aria-label="5"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// undefiniertes Verhalten</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Vorzeichenlos: Rechnung modulo <span class="math inline">\(2^n\)</span></li>
 <li>Vorzeichenbehaftet (<code>int</code>, <code>long</code>): <strong>undefiniertes Verhalten</strong>, auch wenn ein Testlauf „passt“</li>
 <li>Abhilfe: Wertebereich abschätzen, größeren Typ wählen</li>
 </ul>
 <aside class="notes">
-<p>Was geschieht, wenn ein Ergebnis nicht in den Wertebereich passt? C unterscheidet hier streng zwischen vorzeichenlosen und vorzeichenbehafteten Typen. Für vorzeichenlose Typen ist das Verhalten genau festgelegt: Es wird modulo <span class="math inline">\(2^n\)</span> gerechnet, das heißt, überzählige Stellen fallen weg, wie bei einem Kilometerzähler, der von 99 999 auf 00 000 springt. Im Beispiel wird <code>z + 1</code> zunächst als <code>int</code> mit dem Wert 256 berechnet; bei der Zuweisung an den 8-Bit-Typ bleibt <span class="math inline">\(256 \bmod 256 = 0\)</span>. Der C-Standard sagt dazu genau genommen, dass vorzeichenlose Rechnungen nicht überlaufen, sondern stets modulo <span class="math inline">\(2^n\)</span> reduziert werden (C17, Abschnitt 6.2.5, Absatz 9).</p>
+<p>Was geschieht, wenn ein Ergebnis nicht in den Wertebereich passt? C unterscheidet hier streng zwischen vorzeichenlosen und vorzeichenbehafteten Typen. Für vorzeichenlose Typen ist das Verhalten genau festgelegt: Es wird modulo <span class="math inline">\(2^n\)</span> gerechnet, das heißt, überzählige Stellen fallen weg, wie bei einem Kilometerzähler, der von 99 999 auf 00 000 springt. Im Beispiel wird <code>z + 1</code> zunächst als <code>int</code> mit dem Wert 256 berechnet; bei der Zuweisung an den 8-Bit-Typ bleibt <span class="math inline">\(256 \bmod 256 = 0\)</span>. Der C-Standard sagt dazu genau genommen, dass vorzeichenlose Rechnungen nicht überlaufen, sondern stets modulo <span class="math inline">\(2^n\)</span> reduziert werden (C17, Abschnitt 6.2.5, Absatz 9); die Umwandlung bei der Zuweisung an den vorzeichenlosen 8-Bit-Typ regelt Abschnitt 6.3.1.3, Absatz 2.</p>
 <p>Für vorzeichenbehaftete Typen ist ein Überlauf dagegen undefiniertes Verhalten. Das bedeutet: Der C-Standard stellt keinerlei Anforderung an das Ergebnis. Auf vielen Rechnern erhält man bei einem einfachen Testlauf −2 147 483 648, weil das Addierwerk im Zweierkomplement überläuft. Darauf dürfen Sie sich aber nicht verlassen. Optimierende Compiler gehen davon aus, dass ein solcher Überlauf nie vorkommt, und können Prüfungen, die nur bei einem Überlauf wirken würden, ganz entfernen. Ein beobachtetes Ergebnis ist deshalb kein Nachweis für das Verhalten (C17, Abschnitt 6.5, Absatz 5). Eine Feinheit betrifft die kleinen Typen <code>signed char</code> und <code>short</code>: Mit ihnen wird zunächst in <code>int</code> gerechnet, ein Überlauf entsteht erst beim Zurückspeichern. Das Ergebnis dieser Umwandlung ist implementierungsabhängig, nicht undefiniert; GCC rechnet modulo <span class="math inline">\(2^n\)</span> (C17, Abschnitt 6.3.1.3).</p>
 <p>In der Praxis heißt das: Schätzen Sie vor der Wahl des Typs ab, wie groß ein Wert höchstens werden kann. Wer etwa Millisekunden seit dem Start eines Geräts in einem 32-Bit-<code>int</code> zählt, erreicht <code>INT_MAX</code> nach etwa 24,9 Tagen. Eine Randwertanalyse, wie sie Termin 10 behandelt, deckt solche Grenzen auf.</p>
 <style type="text/css">
@@ -944,7 +1055,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="gleitkommazahlen-double" class="slide level2">
 <h2>Gleitkommazahlen: <code>double</code></h2>
-<p><span class="math display">\[\text{Wert} = (-1)^{s} \cdot m \cdot 2^{e} \qquad \text{(Vorzeichen } s\text{, Mantisse } m\text{, Exponent } e\text{)}\]</span></p>
+<p><span class="math display">\[\text{Wert} = (-1)^{s} \cdot m \cdot 2^{e}\]</span></p>
+<p>Vorzeichen <span class="math inline">\(s\)</span> (0 oder 1), Mantisse <span class="math inline">\(m\)</span>, Exponent <span class="math inline">\(e\)</span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -977,13 +1089,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </table>
 <ul>
 <li>Format nach IEEE 754 (Annahme für alle Kursplattformen)</li>
-<li>Literale: <code>2700.0</code>, <code>3.711</code>, <code>1.5e-3</code> (= 0,0015)</li>
 <li>Im Kurs: <code>double</code> für physikalische Größen</li>
 </ul>
 <aside class="notes">
-<p>Für Größen mit Nachkommastellen verwendet C Gleitkommazahlen. Die Idee kennen Sie aus der wissenschaftlichen Schreibweise: <span class="math inline">\(3{,}711 \cdot 10^0\)</span> oder <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>. Eine Zahl wird durch ein Vorzeichen, eine Ziffernfolge (Mantisse) und einen Exponenten beschrieben; der Exponent verschiebt das Komma. Der Rechner verwendet dasselbe Prinzip mit der Basis 2. So lassen sich mit derselben Anzahl Bits sehr große und sehr kleine Beträge darstellen, allerdings immer nur mit einer begrenzten Anzahl gültiger Stellen.</p>
-<p>Auf allen Plattformen des Kurses folgt <code>double</code> dem Standard IEEE 754 mit 64 Bit: 1 Bit Vorzeichen, 11 Bit Exponent und 52 Bit Mantisse. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa <span class="math inline">\(10^{308}\)</span>. Der Typ <code>float</code> belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Wie die 64 Bit belegt werden, zeigt die nächste Folie. Die Digitaltechnik behandelt Gleitkommazahlen nicht; die folgenden zwei Folien sind deshalb die Grundlage für den ganzen Kurs.</p>
-<p>Gleitkomma-Literale enthalten einen Dezimalpunkt oder einen Exponenten: <code>2700.0</code>, <code>3.711</code> oder <code>1.5e-3</code> für <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>. Achtung: C verwendet den Punkt, nicht das Komma. <code>2700</code> ohne Punkt ist ein <code>int</code>-Literal; das wird im Abschnitt „Rechnen mit Ausdrücken“ wichtig. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs <code>double</code>.</p>
+<p>Ganze Zahlen reichen für Messgrößen nicht aus. Für Größen mit Nachkommastellen verwendet C Gleitkommazahlen. Die Idee kennen Sie aus der wissenschaftlichen Schreibweise: <span class="math inline">\(3{,}711 \cdot 10^0\)</span> oder <span class="math inline">\(1{,}5 \cdot 10^{-3}\)</span>. Eine Zahl wird durch ein Vorzeichen, eine Ziffernfolge (Mantisse) und einen Exponenten beschrieben; der Exponent verschiebt das Komma, daher der Name. Der Rechner verwendet dasselbe Prinzip mit der Basis 2, wie die Formel zeigt: Das Vorzeichenbit <span class="math inline">\(s\)</span> ist 0 für positive und 1 für negative Zahlen, denn <span class="math inline">\((-1)^0 = 1\)</span> und <span class="math inline">\((-1)^1 = -1\)</span>; die Mantisse <span class="math inline">\(m\)</span> enthält die gültigen Ziffern, und der Exponent <span class="math inline">\(e\)</span> gibt an, mit welcher Zweierpotenz sie multipliziert wird. So lassen sich mit derselben Anzahl Bits sehr große und sehr kleine Beträge darstellen, allerdings immer nur mit einer begrenzten Anzahl gültiger Stellen.</p>
+<p>Auf allen Plattformen des Kurses folgt <code>double</code> dem Standard IEEE 754 mit 64 Bit. Das ergibt etwa 15 bis 16 gültige Dezimalstellen und Beträge bis etwa <span class="math inline">\(10^{308}\)</span>. Der Typ <code>float</code> belegt nur 32 Bit und bietet etwa 7 gültige Stellen. Er wird auf kleinen Mikrocontrollern verwendet, wenn Speicher oder Rechenzeit knapp sind; auf Desktop-Rechnern gibt es dafür meist keinen Grund. Für physikalische Größen wie Höhe, Geschwindigkeit, Spannung oder Zeit verwenden wir im Kurs <code>double</code>; die Literale dafür kennen Sie von der Folie „Die Grundtypen <code>int</code>, <code>double</code> und <code>char</code>“.</p>
+<p>Wie die 64 Bit genau belegt werden und wie man eine Dezimalzahl in dieses Format umrechnet, zeigen die nächsten beiden Folien. Die Digitaltechnik behandelt Gleitkommazahlen nicht; die folgenden Folien sind deshalb die Grundlage für den ganzen Kurs.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -996,18 +1107,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
-<section id="gleitkommazahlen-im-speicher" class="slide level2">
-<h2>Gleitkommazahlen im Speicher</h2>
-<ul>
-<li>Nachkommastellen dual: Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(\;2^{-2} = 0{,}25\)</span>, <span class="math inline">\(\;2^{-3} = 0{,}125\)</span>, …</li>
-<li><span class="math inline">\(5{,}75 = 4 + 1 + 0{,}5 + 0{,}25 = 101{,}11_2\)</span></li>
-<li>Normalisiert: <span class="math inline">\(m = 1{,}0111_2\)</span>, <span class="math inline">\(\;e = 2\)</span>, denn <span class="math inline">\(101{,}11_2 = 1{,}0111_2 \cdot 2^{2}\)</span></li>
-</ul>
+<section id="ieee-754-aufbau-von-double" class="slide level2">
+<h2>IEEE 754: Aufbau von <code>double</code></h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th><code>double</code></th>
-<th>Vorzeichen <span class="math inline">\(s\)</span></th>
+<th>Feld</th>
+<th>Vorzeichen</th>
 <th>Exponentenfeld</th>
 <th>Mantissenfeld</th>
 </tr>
@@ -1016,23 +1122,96 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <tr class="odd">
 <td>Breite</td>
 <td>1 Bit</td>
-<td>11 Bit: <span class="math inline">\(e + 1023\)</span></td>
-<td>52 Bit: Nachkommabits von <span class="math inline">\(m\)</span></td>
+<td>11 Bit</td>
+<td>52 Bit</td>
 </tr>
 <tr class="even">
-<td>5,75</td>
-<td>0</td>
-<td><span class="math inline">\(2 + 1023 = 1025\)</span></td>
-<td><span class="math inline">\(0111\,0000 \ldots 0\)</span></td>
+<td>Inhalt</td>
+<td><span class="math inline">\(s\)</span></td>
+<td><span class="math inline">\(e + 1023\)</span></td>
+<td>Nachkommabits von <span class="math inline">\(m\)</span></td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>Nachkommastellen dual: Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(\;2^{-2} = 0{,}25\)</span>, <span class="math inline">\(\;2^{-3} = 0{,}125\)</span>, …</li>
+<li>Normalisiert: <span class="math inline">\(1 \le m &lt; 2\)</span>, z. B. <span class="math inline">\(101{,}11_2 = 1{,}0111_2 \cdot 2^{2}\)</span></li>
+<li>Die führende 1 von <span class="math inline">\(m\)</span> wird nicht gespeichert</li>
+<li>Exponentenfeld 0 und 2047: Sonderfälle (Null, unendlich, NaN)</li>
+</ul>
 <aside class="notes">
-<p>Die vorige Folie hat das Prinzip gezeigt: Vorzeichen, Mantisse und Exponent. Diese Folie zeigt, wie <code>double</code> eine konkrete Zahl in 64 Bit ablegt. Die Digitaltechnik behandelt Gleitkommazahlen nicht; im Ausblick ihres ersten Termins haben Sie höchstens die Nachkommastellen im Dualsystem gesehen. Deshalb bauen wir die Darstellung hier vollständig auf.</p>
-<p>Das Stellenwertprinzip gilt auch rechts vom Komma. Die Stellen haben dort die Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(2^{-2} = 0{,}25\)</span>, <span class="math inline">\(2^{-3} = 0{,}125\)</span> und so weiter, jede halb so groß wie die links daneben. Die Zahl 5,75 zerlegt man in <span class="math inline">\(4 + 1\)</span> vor dem Komma und <span class="math inline">\(0{,}5 + 0{,}25\)</span> nach dem Komma; das ergibt <span class="math inline">\(101{,}11_2\)</span>. Für Nachkommateile, die sich nicht so leicht zerlegen lassen, gibt es das Multiplikationsverfahren aus der Digitaltechnik: Nachkommateil mit 2 multiplizieren, die Vorkommastelle (0 oder 1) als nächste Dualstelle notieren und mit dem Rest fortfahren.</p>
-<p>Als Nächstes wird die Zahl normalisiert, wie bei der wissenschaftlichen Schreibweise: Man verschiebt das Komma, bis genau eine 1 davor steht, und merkt sich die Verschiebung im Exponenten. Aus <span class="math inline">\(101{,}11_2\)</span> wird <span class="math inline">\(1{,}0111_2 \cdot 2^2\)</span>; die Mantisse ist <span class="math inline">\(m = 1{,}0111_2\)</span>, der Exponent <span class="math inline">\(e = 2\)</span>. Weil bei jeder normalisierten Dualzahl vor dem Komma eine 1 steht, speichert <code>double</code> diese 1 nicht, sondern nur die Nachkommabits der Mantisse im 52 Bit breiten Mantissenfeld, hier <code>0111</code> und danach Nullen. So gewinnt man ein Bit Genauigkeit.</p>
-<p>Der Exponent kann negativ sein, etwa bei <span class="math inline">\(0{,}375 = 1{,}1_2 \cdot 2^{-2}\)</span>. Damit das 11 Bit breite Exponentenfeld keine negativen Zahlen braucht, wird zum Exponenten 1023 addiert. Für 5,75 steht dort <span class="math inline">\(2 + 1023 = 1025\)</span>, dual <span class="math inline">\(100\,0000\,0001_2\)</span>. Das Vorzeichenbit ist 0 für positive und 1 für negative Zahlen; anders als bei ganzen Zahlen wird also kein Zweierkomplement verwendet. Insgesamt ergibt sich das Bitmuster <code>0x4017000000000000</code>, geprüft mit Python 3 und GCC 13.3 unter Ubuntu 24.04. Die Exponentenfelder 0 und 2047 sind für Sonderfälle reserviert: die Null, sehr kleine Zahlen, unendlich und „Not a Number“ (NaN). NaN begegnet Ihnen in Labor 2, wenn der Fallrechner die Wurzel einer negativen Zahl zieht.</p>
-<p>Aus der Breite der Felder folgen die Kennwerte der vorigen Folie: 52 Nachkommabits plus die nicht gespeicherte 1 ergeben eine relative Auflösung von <span class="math inline">\(2^{-52} \approx 2{,}2 \cdot 10^{-16}\)</span>, also etwa 15 bis 16 gültige Dezimalstellen; der größte Exponent <span class="math inline">\(2^{1023}\)</span> führt zu Beträgen bis etwa <span class="math inline">\(1{,}8 \cdot 10^{308}\)</span>. Dass <code>double</code> auf allen Kursplattformen diesem Format folgt, legt der C-Standard nicht allgemein fest; er beschreibt es in Anhang F als Option (C17, Anhang F, Abschnitt F.2), und GCC, Clang und MinGW-GCC setzen es auf x86-64 und ARM um. Die Bitmuster müssen Sie in der Klausur nicht vollständig aufschreiben; Vorzeichen, Exponentenfeld und die ersten Mantissenbits einer einfachen Zahl sollten Sie aber bestimmen können.</p>
+<p>Die vorige Folie hat das Prinzip gezeigt: Vorzeichen, Mantisse und Exponent. Diese Folie zeigt, wie der Standard IEEE 754 die 64 Bit eines <code>double</code> auf die drei Teile verteilt. IEEE steht für <em>Institute of Electrical and Electronics Engineers</em>, den Fachverband, der den Standard herausgibt; 754 ist seine Nummer. Maßgeblich ist die Fassung IEEE 754-2019; <code>double</code> entspricht dort dem Format binary64. Das erste Bit enthält das Vorzeichen <span class="math inline">\(s\)</span>, die nächsten 11 Bit das Exponentenfeld, die restlichen 52 Bit das Mantissenfeld.</p>
+<p>Grundlage ist das Stellenwertprinzip rechts vom Komma, das Sie im Ausblick des ersten Digitaltechnik-Termins gesehen haben. Die Stellen nach dem Komma haben die Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(2^{-2} = 0{,}25\)</span>, <span class="math inline">\(2^{-3} = 0{,}125\)</span> und so weiter, jede halb so groß wie die links daneben. So ist <span class="math inline">\(101{,}11_2 = 4 + 1 + 0{,}5 + 0{,}25 = 5{,}75\)</span>.</p>
+<p>Gespeichert wird jede Zahl normalisiert, wie bei der wissenschaftlichen Schreibweise: Man verschiebt das Komma, bis genau eine 1 davor steht, und merkt sich die Verschiebung im Exponenten. Aus <span class="math inline">\(101{,}11_2\)</span> wird <span class="math inline">\(1{,}0111_2 \cdot 2^2\)</span>; die Mantisse ist <span class="math inline">\(m = 1{,}0111_2\)</span>, der Exponent <span class="math inline">\(e = 2\)</span>. Weil bei jeder normalisierten Dualzahl vor dem Komma eine 1 steht, speichert <code>double</code> diese 1 nicht, sondern nur die Nachkommabits der Mantisse im Mantissenfeld, hier <code>0111</code> und danach Nullen. So gewinnt man ein Bit Genauigkeit.</p>
+<p>Der Exponent kann negativ sein, etwa bei <span class="math inline">\(0{,}375 = 1{,}1_2 \cdot 2^{-2}\)</span>. Damit das Exponentenfeld keine negativen Zahlen braucht, wird zum Exponenten 1023 addiert; für 5,75 steht dort <span class="math inline">\(2 + 1023 = 1025\)</span>. Das Vorzeichenbit ist 0 für positive und 1 für negative Zahlen; anders als bei ganzen Zahlen wird also kein Zweierkomplement verwendet. Die Exponentenfelder 0 und 2047 sind für Sonderfälle reserviert: die Null, sehr kleine Zahlen, unendlich und „Not a Number“ (NaN). NaN begegnet Ihnen in Labor 2, wenn der Fallrechner die Wurzel einer negativen Zahl zieht.</p>
+<p>Aus der Breite der Felder folgen die Kennwerte der vorigen Folie: 52 Nachkommabits plus die nicht gespeicherte 1 ergeben eine relative Auflösung von <span class="math inline">\(2^{-52} \approx 2{,}2 \cdot 10^{-16}\)</span>, also etwa 15 bis 16 gültige Dezimalstellen; der größte Exponent <span class="math inline">\(2^{1023}\)</span> führt zu Beträgen bis etwa <span class="math inline">\(1{,}8 \cdot 10^{308}\)</span>. Dass <code>double</code> auf allen Kursplattformen diesem Format folgt, legt der C-Standard nicht allgemein fest; er bezeichnet den Standard als IEC 60559 und beschreibt die Zuordnung in Anhang F (C17, Abschnitt F.2), der gilt, wenn die Implementierung das Makro <code>__STDC_IEC_559__</code> definiert; und GCC, Clang und MinGW-GCC setzen es auf x86-64 und ARM um.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ieee-754-eine-dezimalzahl-umrechnen" class="slide level2">
+<h2>IEEE 754: eine Dezimalzahl umrechnen</h2>
+<p>Beispiel: <span class="math inline">\(-13{,}625\)</span> als <code>double</code></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schritt</th>
+<th>Rechnung</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Vorzeichen</td>
+<td>negativ</td>
+<td><span class="math inline">\(s = 1\)</span></td>
+</tr>
+<tr class="even">
+<td>2. Ganzzahlteil</td>
+<td><span class="math inline">\(13 = 8 + 4 + 1\)</span></td>
+<td><span class="math inline">\(1101_2\)</span></td>
+</tr>
+<tr class="odd">
+<td>3. Nachkommateil</td>
+<td><span class="math inline">\(0{,}625 \cdot 2 = 1{,}25\)</span>; <span class="math inline">\(\;0{,}25 \cdot 2 = 0{,}5\)</span>; <span class="math inline">\(\;0{,}5 \cdot 2 = 1{,}0\)</span></td>
+<td><span class="math inline">\(0{,}101_2\)</span></td>
+</tr>
+<tr class="even">
+<td>4. Normalisieren</td>
+<td><span class="math inline">\(1101{,}101_2 = 1{,}101101_2 \cdot 2^{3}\)</span></td>
+<td><span class="math inline">\(e = 3\)</span></td>
+</tr>
+<tr class="odd">
+<td>5. Exponentenfeld</td>
+<td><span class="math inline">\(3 + 1023 = 1026\)</span></td>
+<td><span class="math inline">\(100\,0000\,0010_2\)</span></td>
+</tr>
+<tr class="even">
+<td>6. Mantissenfeld</td>
+<td>Nachkommabits von <span class="math inline">\(m\)</span>, Rest 0</td>
+<td><span class="math inline">\(1011\,0100\,0000 \ldots 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Alle 64 Bit hexadezimal: <strong>C02B 4000 0000 0000</strong></p>
+<aside class="notes">
+<p>Diese Folie führt die Umrechnung einer Dezimalzahl in das Format <code>double</code> vollständig an einem Beispiel vor. Gewählt ist <span class="math inline">\(-13{,}625\)</span>, weil der Nachkommateil im Dualsystem endet und sich ohne Taschenrechner umrechnen lässt; mit solchen Zahlen arbeitet auch die Übung.</p>
+<p>Schritt 1 bestimmt das Vorzeichen: Die Zahl ist negativ, also <span class="math inline">\(s = 1\)</span>. Ab jetzt wird nur noch mit dem Betrag 13,625 gerechnet. Schritt 2 wandelt den Ganzzahlteil um, hier über Zweierpotenzen: <span class="math inline">\(13 = 8 + 4 + 1 = 1101_2\)</span>; das Divisionsrestverfahren liefert dasselbe. Schritt 3 wandelt den Nachkommateil mit dem Multiplikationsverfahren um: Man multipliziert ihn mit 2, notiert die Vorkommastelle des Ergebnisses als nächste Dualstelle und rechnet mit dem verbleibenden Nachkommateil weiter, bis dieser 0 ist. Aus <span class="math inline">\(0{,}625\)</span> werden so nacheinander die Stellen 1, 0 und 1, also <span class="math inline">\(0{,}101_2\)</span>. Anders als beim Divisionsrestverfahren liest man diese Stellen in der Reihenfolge ihrer Entstehung von oben nach unten. Probe: <span class="math inline">\(0{,}5 + 0{,}125 = 0{,}625\)</span>.</p>
+<p>Schritt 4 setzt beide Teile zu <span class="math inline">\(1101{,}101_2\)</span> zusammen und normalisiert: Das Komma wandert um drei Stellen nach links, bis nur eine 1 davorsteht, also <span class="math inline">\(1{,}101101_2 \cdot 2^3\)</span> mit <span class="math inline">\(e = 3\)</span>. Schritt 5 addiert die Verschiebung: <span class="math inline">\(3 + 1023 = 1026 = 1024 + 2\)</span>, als 11-Bit-Dualzahl <span class="math inline">\(100\,0000\,0010_2\)</span>. Wandert das Komma dagegen nach rechts, etwa bei <span class="math inline">\(0{,}011_2 = 1{,}1_2 \cdot 2^{-2}\)</span>, wird der Exponent negativ und das Exponentenfeld kleiner als 1023. Schritt 6 übernimmt die Nachkommabits der Mantisse, <code>101101</code>, in das Mantissenfeld und füllt die restlichen 46 Bit mit Nullen; die führende 1 entfällt.</p>
+<p>Zum Schluss werden die 64 Bit in der Reihenfolge Vorzeichen, Exponentenfeld, Mantissenfeld aneinandergereiht, also <code>1</code>, <code>10000000010</code> und <code>101101</code> mit 46 Nullen, und in Vierergruppen zusammengefasst. Weil 64 durch 4 teilbar ist, ergeben sich von links und von rechts dieselben Gruppen; man beginnt links, weil man die Nullen am rechten Ende nicht ausschreibt. Wer nur die 18 ausgeschriebenen Bits <code>1 10000000010 101101</code> notiert und von rechts gruppiert, erhält falsche Ziffern. Von links gelesen ergibt sich <code>1100 0000 0010 1011 0100 0000 …</code>, also <code>C</code>, <code>0</code>, <code>2</code>, <code>B</code>, <code>4</code> und elf weitere Nullen; als C-Literal geschrieben <code>0xC02B400000000000</code>. Das Bitmuster wurde mit GCC 13.3 und Python 3 unter Ubuntu 24.04 geprüft. Zur Kontrolle rückwärts: <span class="math inline">\(-1{,}101101_2 \cdot 2^3 = -1101{,}101_2 = -(8 + 4 + 1 + 0{,}5 + 0{,}125) = -13{,}625\)</span>. Typische Fehler sind ein vergessenes Addieren von 1023, die führende 1 im Mantissenfeld und ein Exponent, der aus der Stellenzahl statt aus der Kommaverschiebung bestimmt wird.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1047,8 +1226,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="gleitkommazahlen-sind-nicht-exakt" class="slide level2">
 <h2>Gleitkommazahlen sind nicht exakt</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">double</span> a <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
-<span id="cb8-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.17f\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span>    <span class="co">// 0.30000000000000004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">double</span> a <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
+<span id="cb6-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.17f\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span>    <span class="co">// 0.30000000000000004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><span class="math inline">\(0{,}1 = 0{,}0\overline{0011}_2\)</span>: periodisch, wie <span class="math inline">\(\tfrac{1}{3} = 0{,}333\ldots\)</span> im Dezimalsystem</li>
 <li>Gespeichert wird der nächstgelegene darstellbare Wert</li>
@@ -1056,37 +1235,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Stattdessen Toleranz: <span class="math inline">\(|a - b| &lt; \varepsilon\)</span>, etwa <span class="math inline">\(\varepsilon = 10^{-9}\)</span></li>
 </ul>
 <aside class="notes">
-<p>Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei <span class="math inline">\(\tfrac{1}{3}\)</span> im Dezimalsystem, das als <span class="math inline">\(0{,}333\ldots\)</span> unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon <span class="math inline">\(0{,}1\)</span> eine unendlich lange, periodische Darstellung. Das Multiplikationsverfahren zeigt es: <span class="math inline">\(0{,}1 \cdot 2 = 0{,}2\)</span>, <span class="math inline">\(0{,}4\)</span>, <span class="math inline">\(0{,}8\)</span> liefern dreimal die Ziffer 0, dann <span class="math inline">\(1{,}6\)</span> und <span class="math inline">\(1{,}2\)</span> zweimal die 1; danach ist der Rest wieder <span class="math inline">\(0{,}2\)</span>, und die Folge <span class="math inline">\(0011\)</span> wiederholt sich ohne Ende. Weil das Mantissenfeld nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa <span class="math inline">\(10^{-17}\)</span> ab, aber er ist eben nicht genau <span class="math inline">\(0{,}1\)</span>.</p>
-<p>Das Programm addiert <span class="math inline">\(0{,}1\)</span> und <span class="math inline">\(0{,}2\)</span> und gibt das Ergebnis mit 17 Nachkommastellen aus; die Ausgabe wurde mit GCC 13.3 unter Ubuntu 24.04 erzeugt. Die beiden Rundungsfehler addieren sich, und das Ergebnis ist nicht der darstellbare Wert, der <span class="math inline">\(0{,}3\)</span> am nächsten liegt. Der Vergleich <code>a == 0.3</code> liefert deshalb „falsch“. Mit der üblichen Ausgabe auf sechs Nachkommastellen (<code>%f</code>) sähe man nur <code>0.300000</code>; die Abweichung bleibt verborgen.</p>
+<p>Gleitkommazahlen haben eine überraschende Eigenschaft: Viele einfache Dezimalzahlen lassen sich nicht exakt darstellen. Der Grund ist derselbe wie bei <span class="math inline">\(\tfrac{1}{3}\)</span> im Dezimalsystem, das als <span class="math inline">\(0{,}333\ldots\)</span> unendlich viele Nachkommastellen braucht. Im Dualsystem hat schon <span class="math inline">\(0{,}1\)</span> eine unendlich lange, periodische Darstellung. Das Multiplikationsverfahren zeigt es: <span class="math inline">\(0{,}1 \cdot 2 = 0{,}2\)</span>, <span class="math inline">\(0{,}4\)</span>, <span class="math inline">\(0{,}8\)</span> liefern dreimal die Ziffer 0, dann <span class="math inline">\(1{,}6\)</span> und <span class="math inline">\(1{,}2\)</span> zweimal die 1; danach ist der Rest wieder <span class="math inline">\(0{,}2\)</span>, und die Folge <span class="math inline">\(0011\)</span> wiederholt sich ohne Ende. Weil das Mantissenfeld nur 52 Bit hat, wird stattdessen der nächstgelegene darstellbare Wert gespeichert. Dieser weicht nur um etwa <span class="math inline">\(6 \cdot 10^{-18}\)</span> ab, aber er ist eben nicht genau <span class="math inline">\(0{,}1\)</span>.</p>
+<p>Das Programm addiert <span class="math inline">\(0{,}1\)</span> und <span class="math inline">\(0{,}2\)</span> und gibt das Ergebnis mit 17 Nachkommastellen aus; die Ausgabe wurde mit GCC 13.3 unter Ubuntu 24.04 erzeugt. Die beiden Rundungsfehler addieren sich, und das Ergebnis ist nicht der darstellbare Wert, der <span class="math inline">\(0{,}3\)</span> am nächsten liegt. Der Vergleich <code>a == 0.3</code> liefert deshalb „falsch“; <code>==</code> ist in C der Vergleich auf Gleichheit (Termin 3), nicht die Zuweisung <code>=</code>. Mit der üblichen Ausgabe auf sechs Nachkommastellen (<code>%f</code>) sähe man nur <code>0.300000</code>; die Abweichung bleibt verborgen.</p>
 <p>Daraus folgt eine Regel für die Praxis: Vergleichen Sie Gleitkommawerte nie auf exakte Gleichheit. Prüfen Sie stattdessen, ob der Betrag der Differenz kleiner als eine Toleranz <span class="math inline">\(\varepsilon\)</span> ist, die zur Aufgabe passt. Für die Simulation bedeutet das etwa: Die Sonde hat nicht dann aufgesetzt, wenn <code>y == 100.0</code> gilt, sondern sobald <code>y &lt;= 100.0</code> ist; genau so prüft es die Engine. Mit dem Betrag und Vergleichen arbeiten wir in Termin 3.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="zeichen-char" class="slide level2">
-<h2>Zeichen: <code>char</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">char</span> c <span class="op">=</span> <span class="ch">'A'</span><span class="op">;</span></span>
-<span id="cb9-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%c</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> c<span class="op">,</span> c<span class="op">);</span>       <span class="co">// A 65</span></span>
-<span id="cb9-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%c\n</span><span class="st">"</span><span class="op">,</span> <span class="bn">0x41</span><span class="op">);</span>          <span class="co">// A</span></span>
-<span id="cb9-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> <span class="ch">'7'</span><span class="op">);</span>           <span class="co">// 55</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Ein Zeichen ist eine kleine ganze Zahl (Zeichencode)</li>
-<li>ASCII: 7-Bit-Code für Buchstaben, Ziffern, Satz- und Steuerzeichen</li>
-<li>Zeichenliteral in einfachen Anführungszeichen: <code>'A'</code></li>
-<li>Steuerzeichen: <code>'\n'</code> Zeilenende, <code>'\t'</code> Tabulator, <code>'\0'</code> Nullzeichen</li>
-</ul>
-<aside class="notes">
-<p>Auch Zeichen sind im Rechner Zahlen. Der Typ <code>char</code> belegt genau ein Byte und speichert einen Zeichencode. Die meisten Systeme verwenden für die Grundzeichen den ASCII-Code (<em>American Standard Code for Information Interchange</em>), der 128 Zeichen mit 7 Bit codiert: Groß- und Kleinbuchstaben ohne Umlaute, Ziffern, Satzzeichen und einige Steuerzeichen. Umlaute und andere Schriftzeichen werden heute meist mit UTF-8 in mehreren Bytes codiert; dazu mehr bei den Zeichenketten in Termin 6.</p>
-<p>Ein Zeichenliteral steht in einfachen Anführungszeichen. <code>'A'</code> ist nichts anderes als der Zahlenwert 65. Die Beispielzeilen zeigen das: Mit <code>%c</code> gibt <code>printf</code> den Wert als Zeichen aus, mit <code>%d</code> als Zahl. Umgekehrt erzeugt <code>%c</code> mit dem Wert <code>0x41</code> = 65 wieder ein <code>A</code>. Die dritte Zeile knüpft an die Folie „Alles ist ein Bitmuster“ an: Das Zeichen <code>'7'</code> hat den Code 55, nicht den Wert 7. Wer eine eingelesene Ziffer als Zahl verwenden will, muss umrechnen, etwa mit <code>'7' - '0'</code>, was 7 ergibt, weil die Ziffern im ASCII-Code aufeinanderfolgen.</p>
-<p>Einige Zeichen lassen sich nicht direkt tippen. Für sie gibt es Escape-Sequenzen mit dem Rückstrich: <code>'\n'</code> für das Zeilenende, das Sie aus <code>printf</code> kennen, <code>'\t'</code> für den Tabulator und <code>'\0'</code> für das Nullzeichen mit dem Code 0, das in Termin 6 das Ende von Zeichenketten markiert.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1151,7 +1302,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Mit diesem Wissen lässt sich die Projektfrage vom Anfang beantworten. Physikalische Messgrößen wie Höhe, Geschwindigkeit oder Zeit sind kontinuierlich und ändern sich in kleinen Schritten. Im freien Fall ändert sich die Vertikalgeschwindigkeit <code>vs</code> (positiv nach oben, negativ beim Sinken) pro Simulationsschritt um <span class="math inline">\(-3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} = -0{,}3711\,\mathrm{m/s}\)</span>. Wäre <code>vs</code> ein <code>int</code>, würde diese Änderung bei jeder Zuweisung auf 0 abgeschnitten, wie wir im nächsten Abschnitt sehen werden. Die Sonde würde in der Luft stehen bleiben, und die Simulation wäre physikalisch sinnlos. Deshalb sind Positionen und Geschwindigkeiten vom Typ <code>double</code>.</p>
 <p>Für zählende Größen ist ein Ganzzahltyp dagegen die bessere Wahl. Schubstufen sind von Natur aus ganzzahlig, ebenso die Anzahl der Simulationsschritte. Ganzzahlen sind exakt: Es gibt keine Rundungsfehler, und Vergleiche mit <code>==</code> sind zuverlässig. Beim Tankinhalt ist die Wahl eine Entscheidung der Schnittstelle: Die Engine rechnet intern genauer und meldet der Steuerung nur ganze Liter.</p>
-<p>Das Statusbyte steht für einen typischen Fall der Hardwareprogrammierung: Ein Sensor liefert acht einzelne Bits, deren Muster von 00 bis FF reichen kann; ein vorzeichenloser 8-Bit-Typ stellt jedes Muster als nicht negativen Wert dar. Als Faustregel gilt: Was gezählt wird, ist ganzzahlig; was gemessen wird, ist <code>double</code>. Prüfen Sie zusätzlich, ob der Wertebereich reicht.</p>
+<p>Das Statusbyte steht für einen typischen Fall der Hardwareprogrammierung: Ein Sensor liefert acht einzelne Bits wie auf der Folie „Bitmasken: einzelne Bits benennen“, deren Muster von 00 bis FF reichen kann; ein vorzeichenloser 8-Bit-Typ stellt jedes Muster als nicht negativen Wert dar. Als Faustregel gilt: Was gezählt wird, ist ganzzahlig; was gemessen wird, ist <code>double</code>. Prüfen Sie zusätzlich, ob der Wertebereich reicht.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1166,23 +1317,23 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="übung-a-zahlen-und-wertebereiche" class="slide level2">
 <h2>Übung A: Zahlen und Wertebereiche</h2>
-<p><strong>Übungsblatt 2, Aufgabe 1</strong> · Bearbeitung 10 min · Besprechung 5 min</p>
+<p><strong>Übungsblatt 2, Aufgabe 1 a–c</strong> · Bearbeitung 10 min · Besprechung 5 min</p>
 <ol type="a">
-<li><span class="math inline">\(6{,}25\)</span> → dual, normalisiert, Felder von <code>double</code></li>
-<li><span class="math inline">\(201_{10}\)</span> → dual, hexadezimal und als C-Literal</li>
+<li><span class="math inline">\(-0{,}75\)</span> → dual, normalisiert, Felder und Bitmuster von <code>double</code></li>
+<li><span class="math inline">\(201_{10}\)</span> → dual, hexadezimal und als C-Literal; welche Bits sind gesetzt?</li>
 <li>Welchen Wert hat das Bitmuster aus b) als 8-Bit-Zweierkomplement?</li>
-<li>Passender Typ für vier Größen (siehe Blatt): ganzzahlig möglichst klein, sonst <code>double</code></li>
+<li>im Selbststudium: passender Typ für vier Größen</li>
 </ol>
 <p>Ohne Taschenrechner, wie in der Klausur.</p>
 <aside class="notes">
-<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) nennt auf dem Blatt vier Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit); zur Auswahl stehen <code>signed char</code>, <code>unsigned char</code>, <code>short</code>, <code>int</code> und <code>double</code>.</p>
-<p><em>Musterlösung:</em> a) <span class="math inline">\(6{,}25 = 4 + 2 + 0{,}25 = 110{,}01_2 = 1{,}1001_2 \cdot 2^2\)</span>. Vorzeichenbit 0, Exponentenfeld <span class="math inline">\(2 + 1023 = 1025\)</span>, Mantissenfeld beginnt mit <code>1001</code>, danach Nullen; vollständig <code>0x4019000000000000</code>.</p>
+<p><em>Ablauf:</em> Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt; vergleichen Sie danach kurz mit der Nachbarin oder dem Nachbarn. Teilaufgabe d) bearbeiten Sie im Selbststudium; sie nennt auf dem Blatt vier Größen aus dem Projekt und die angenommenen Typgrößen (8, 8, 16 und 32 Bit); zur Auswahl stehen <code>signed char</code>, <code>unsigned char</code>, <code>short</code>, <code>int</code> und <code>double</code>.</p>
+<p><em>Musterlösung:</em> a) <span class="math inline">\(-0{,}75\)</span>: Vorzeichenbit 1. Betrag <span class="math inline">\(0{,}75 = 0{,}5 + 0{,}25 = 0{,}11_2\)</span> (Multiplikationsverfahren: <span class="math inline">\(0{,}75 \cdot 2 = 1{,}5 \to 1\)</span>, <span class="math inline">\(0{,}5 \cdot 2 = 1{,}0 \to 1\)</span>). Normalisiert wandert das Komma um eine Stelle nach rechts: <span class="math inline">\(0{,}11_2 = 1{,}1_2 \cdot 2^{-1}\)</span>, also <span class="math inline">\(e = -1\)</span>. Exponentenfeld <span class="math inline">\(-1 + 1023 = 1022 = 011\,1111\,1110_2\)</span>, Mantissenfeld <code>1</code> und danach 51 Nullen. Aneinandergereiht: <code>1011 1111 1110 1000 0000 …</code>, also <code>0xBFE8000000000000</code>.</p>
 <ol start="2" type="a">
-<li><p>Divisionsrestverfahren: <span class="math inline">\(201 : 2 = 100\)</span> Rest 1, <span class="math inline">\(100 : 2 = 50\)</span> Rest 0, <span class="math inline">\(50 : 2 = 25\)</span> Rest 0, <span class="math inline">\(25 : 2 = 12\)</span> Rest 1, <span class="math inline">\(12 : 2 = 6\)</span> Rest 0, <span class="math inline">\(6 : 2 = 3\)</span> Rest 0, <span class="math inline">\(3 : 2 = 1\)</span> Rest 1, <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten gelesen: <span class="math inline">\(1100\,1001_2\)</span>. Vierergruppen: <code>1100</code> = C, <code>1001</code> = 9, also <span class="math inline">\(\mathrm{C9}_{16}\)</span>. Probe: <span class="math inline">\(12 \cdot 16 + 9 = 201\)</span>. Als C-Literal: <code>0xC9</code>.</p></li>
+<li><p>Divisionsrestverfahren: <span class="math inline">\(201 : 2 = 100\)</span> Rest 1, <span class="math inline">\(100 : 2 = 50\)</span> Rest 0, <span class="math inline">\(50 : 2 = 25\)</span> Rest 0, <span class="math inline">\(25 : 2 = 12\)</span> Rest 1, <span class="math inline">\(12 : 2 = 6\)</span> Rest 0, <span class="math inline">\(6 : 2 = 3\)</span> Rest 0, <span class="math inline">\(3 : 2 = 1\)</span> Rest 1, <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten gelesen: <span class="math inline">\(1100\,1001_2\)</span>. Vierergruppen: <code>1100</code> = C, <code>1001</code> = 9, also <span class="math inline">\(\mathrm{C9}_{16}\)</span>. Probe: <span class="math inline">\(12 \cdot 16 + 9 = 201\)</span>. Als C-Literal: <code>0xC9</code>. Gesetzt sind die Bits 7, 6, 3 und 0, mit den Masken <code>0x80</code>, <code>0x40</code>, <code>0x08</code> und <code>0x01</code>.</p></li>
 <li><p>Das höchstwertige Bit ist 1, also ist der Wert negativ: <span class="math inline">\(201 - 256 = -55\)</span>. Alternativ über die Gewichte <span class="math inline">\(-128 + 64 + 8 + 1 = -55\)</span>.</p></li>
 <li><p>Höhe in ganzen Metern von 0 bis 3000: <code>short</code> (bis 32 767), denn beide <code>char</code>-Typen reichen nur bis 127 bzw. 255. Anzahl der Simulationsschritte für 2 h bei 0,1 s: <span class="math inline">\(7200 \cdot 10 = 72\,000\)</span> Schritte, das übersteigt <code>short</code>; also <code>int</code>. Temperatur in ganzen Grad Celsius von −120 bis +30: <code>signed char</code> (−128 bis 127) genügt. Akkuspannung von 0 bis 12,6 V mit 0,01 V Auflösung: <code>double</code>, weil sie eine Messgröße mit Nachkommastellen ist; ganzzahlig in Einheiten von 0,01 V (<code>short</code>) ist mit Begründung ebenfalls richtig.</p></li>
 </ol>
-<p><em>Typische Fehler:</em> in a) 1023 nicht addieren oder die führende 1 ins Mantissenfeld schreiben; Reste in falscher Reihenfolge lesen; Vierergruppen von links statt von rechts bilden; bei d) übersehen, dass <code>unsigned char</code> keine negativen Werte aufnimmt.</p>
+<p><em>Typische Fehler:</em> in a) das Vorzeichen des Exponenten übersehen (Exponentenfeld 1024 statt 1022), 1023 nicht addieren, die führende 1 ins Mantissenfeld schreiben oder beim Zusammensetzen das Vorzeichenbit weglassen; in b) Reste in falscher Reihenfolge lesen, Vierergruppen von links statt von rechts bilden oder die Bits von links statt von rechts nummerieren; bei d) übersehen, dass <code>unsigned char</code> keine negativen Werte aufnimmt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1217,11 +1368,11 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="zuweisung-erst-rechnen-dann-speichern" class="slide level2">
 <h2>Zuweisung: erst rechnen, dann speichern</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
-<span id="cb10-2"><a aria-label="2"></a>fuel <span class="op">=</span> fuel <span class="op">-</span> <span class="dv">4</span><span class="op">;</span>        <span class="co">// erst 1500 - 4, dann speichern</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="dt">double</span> vs <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb10-4"><a aria-label="4"></a>vs <span class="op">=</span> vs <span class="op">-</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>  <span class="co">// vs ist jetzt -0.3711</span></span>
-<span id="cb10-5"><a aria-label="5"></a>vs <span class="op">-=</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>      <span class="co">// Kurzform: vs = vs - (3.711 * 0.1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>fuel <span class="op">=</span> fuel <span class="op">-</span> <span class="dv">4</span><span class="op">;</span>        <span class="co">// erst 1500 - 4, dann speichern</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="dt">double</span> vs <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>vs <span class="op">=</span> vs <span class="op">-</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>  <span class="co">// vs ist jetzt -0.3711</span></span>
+<span id="cb7-5"><a aria-label="5"></a>vs <span class="op">-=</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>      <span class="co">// Kurzform: vs = vs - (3.711 * 0.1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>=</code> ist keine mathematische Gleichung, sondern eine Anweisung</li>
 <li>Ablauf: rechte Seite vollständig auswerten, Ergebnis in die Variable links schreiben</li>
@@ -1470,9 +1621,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="umwandlung-bei-der-zuweisung" class="slide level2">
 <h2>Umwandlung bei der Zuweisung</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">int</span> h <span class="op">=</span> <span class="fl">2699.9</span><span class="op">;</span>     <span class="co">// h == 2699: abgeschnitten</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="dt">int</span> k <span class="op">=</span> <span class="op">-</span><span class="fl">3.7</span><span class="op">;</span>       <span class="co">// k == -3: Richtung 0</span></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="dt">double</span> d <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>       <span class="co">// d == 7.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">int</span> h <span class="op">=</span> <span class="fl">2699.9</span><span class="op">;</span>     <span class="co">// h == 2699: abgeschnitten</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="dt">int</span> k <span class="op">=</span> <span class="op">-</span><span class="fl">3.7</span><span class="op">;</span>       <span class="co">// k == -3: Richtung 0</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="dt">double</span> d <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>       <span class="co">// d == 7.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Zuweisung wandelt den Wert in den Typ der Variablen links um</li>
 <li><code>double</code> → <code>int</code>: Abschneiden Richtung 0, kein Runden</li>
@@ -1497,10 +1648,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="explizite-umwandlung-cast" class="slide level2">
 <h2>Explizite Umwandlung: Cast</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">,</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
-<span id="cb12-2"><a aria-label="2"></a><span class="dt">double</span> v1 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// 3.5</span></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="dt">double</span> v2 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)(</span>strecke <span class="op">/</span> zeit<span class="op">);</span>   <span class="co">// 3.0</span></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="dt">double</span> v3 <span class="op">=</span> strecke <span class="op">/</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>zeit<span class="op">;</span>     <span class="co">// 3.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">,</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="dt">double</span> v1 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// 3.5</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="dt">double</span> v2 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)(</span>strecke <span class="op">/</span> zeit<span class="op">);</span>   <span class="co">// 3.0</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="dt">double</span> v3 <span class="op">=</span> strecke <span class="op">/</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>zeit<span class="op">;</span>     <span class="co">// 3.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Cast <code>(typ)ausdruck</code>: Wert ausdrücklich in <code>typ</code> umwandeln</li>
 <li>Der Cast bindet stärker als <code>/</code>: in <code>v1</code> wird nur <code>strecke</code> umgewandelt</li>
@@ -1525,6 +1676,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="auflösung-der-einstiegsfrage" class="slide level2">
 <h2>Auflösung der Einstiegsfrage</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">,</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>    <span class="co">// in km und h</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="dt">double</span> v <span class="op">=</span> strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// v enthält 3.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1544,12 +1697,12 @@ graph LR
 </div>
 </div>
 <ul>
-<li>Ausgabe: <code>3.000000</code>; die Ganzzahldivision geschieht, bevor <code>double</code> ins Spiel kommt</li>
-<li>Abhilfe: <code>(double)strecke / zeit</code> oder Variablen gleich als <code>double</code> führen</li>
+<li>Antwort B: Ganzzahldivision vor der Umwandlung in <code>double</code></li>
+<li>Abhilfe: <code>(double)strecke / zeit</code> oder <code>double</code>-Variablen</li>
 </ul>
 <aside class="notes">
-<p>Jetzt lässt sich die Einstiegsfrage vollständig beantworten. Das Diagramm zeigt die Auswertung von links nach rechts als Datenfluss. Links stehen die beiden Variablen, beide vom Typ <code>int</code> mit den Werten 7 und 2. In der Mitte steht die Division, rot hervorgehoben: Beide Operanden sind <code>int</code>, also wird eine Ganzzahldivision ausgeführt. Ihr Ergebnis ist der <code>int</code>-Wert 3; der Nachkommaanteil 0,5 ist abgeschnitten. Erst rechts, bei der Zuweisung an <code>v</code>, wird der Wert in den Typ <code>double</code> umgewandelt und als 3.0 gespeichert. <code>printf</code> mit <code>%f</code> gibt ihn mit sechs Nachkommastellen aus: <code>3.000000</code>.</p>
-<p>Damit ist die häufigste Vermutung, <code>3.500000</code>, widerlegt, und die Fehlvorstellung dahinter wird sichtbar: Der Zieltyp links vom Gleichheitszeichen bestimmt nicht, wie rechts gerechnet wird. Die rechte Seite wird vollständig ausgewertet, bevor die Zuweisung überhaupt stattfindet; die Division „weiß“ nichts von der <code>double</code>-Variablen. Wer <code>3.000000</code> vermutet hatte, lag richtig, wenn die Begründung das Abschneiden war. Gerundet wird dagegen nicht, <code>4.000000</code> ist also ausgeschlossen. Einen Übersetzungsfehler gibt es auch nicht: Das Programm ist korrekt im Sinne der Sprache und tut nur etwas anderes als beabsichtigt. Der Compiler warnt mit <code>-Wall -Wextra</code> nicht.</p>
+<p>Jetzt lässt sich die Einstiegsfrage vollständig beantworten. Der Code zeigt die Rechnung des Bordcomputers in C: Strecke und Zeit sind als <code>int</code> gespeichert, das Ergebnis landet in der <code>double</code>-Variablen <code>v</code>, damit es mit Nachkommastellen angezeigt werden kann. Das Diagramm zeigt die Auswertung von links nach rechts als Datenfluss. Links stehen die beiden Variablen, beide vom Typ <code>int</code> mit den Werten 7 und 2. In der Mitte steht die Division, rot hervorgehoben: Beide Operanden sind <code>int</code>, also wird eine Ganzzahldivision ausgeführt. Ihr Ergebnis ist der <code>int</code>-Wert 3; der Nachkommaanteil 0,5 ist abgeschnitten. Erst rechts, bei der Zuweisung an <code>v</code>, wird der Wert in den Typ <code>double</code> umgewandelt und als 3.0 gespeichert. Der Bordcomputer zeigt deshalb 3,0 km/h an; mit <code>printf</code> und <code>%f</code> erschiene <code>3.000000</code>. Die Ganzzahldivision ist genau die Division mit Rest aus der Grundschule, <span class="math inline">\(7 : 2 = 3\)</span> Rest 1; den Rest liefert in C der Operator <code>%</code>.</p>
+<p>Damit ist die häufigste Vermutung, 3,5 km/h (A), widerlegt, und die Fehlvorstellung dahinter wird sichtbar: Die gewünschte Form des Ergebnisses, hier der Zieltyp links vom Gleichheitszeichen, bestimmt nicht, wie rechts gerechnet wird. Die rechte Seite wird vollständig ausgewertet, bevor die Zuweisung überhaupt stattfindet; die Division „weiß“ nichts von der <code>double</code>-Variablen. Wer B vermutet hatte, lag richtig, wenn die Begründung das Abschneiden war. Gerundet wird dagegen nicht, 4,0 km/h (C) ist also ausgeschlossen. Eine Fehlermeldung (D) gibt es auch nicht: Das Programm ist korrekt im Sinne der Sprache und tut nur etwas anderes als beabsichtigt. Der Compiler warnt mit <code>-Wall -Wextra</code> nicht.</p>
 <p>Für die Abhilfe gibt es zwei Wege. Entweder man wandelt einen Operanden vor der Division mit einem Cast um, oder man führt Strecke und Zeit gleich als <code>double</code>, wenn es sich um Messgrößen handelt. Nach der Faustregel aus dem vorigen Abschnitt ist der zweite Weg hier sogar der natürlichere: Strecke und Zeit werden gemessen, nicht gezählt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1565,8 +1718,8 @@ graph LR
 </section>
 <section id="beispiel-typ-und-wert-schritt-für-schritt" class="slide level2">
 <h2>Beispiel: Typ und Wert Schritt für Schritt</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">17</span><span class="op">;</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="dt">double</span> r <span class="op">=</span> n <span class="op">/</span> <span class="dv">4</span> <span class="op">+</span> n <span class="op">%</span> <span class="dv">4</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">17</span><span class="op">;</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="dt">double</span> r <span class="op">=</span> n <span class="op">/</span> <span class="dv">4</span> <span class="op">+</span> n <span class="op">%</span> <span class="dv">4</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1693,10 +1846,10 @@ graph LR
 </section>
 <section id="printf-formatstring-und-argumente" class="slide level2">
 <h2><code>printf</code>: Formatstring und Argumente</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.567</span><span class="op">;</span></span>
-<span id="cb14-2"><a aria-label="2"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1180</span><span class="op">;</span></span>
-<span id="cb14-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"Hoehe: </span><span class="sc">%f</span><span class="st"> m, Tank: </span><span class="sc">%d</span><span class="st"> l</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a aria-label="1"></a>Hoehe: 2450.567000 m, Tank: 1180 l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.567</span><span class="op">;</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1180</span><span class="op">;</span></span>
+<span id="cb12-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"Hoehe: </span><span class="sc">%f</span><span class="st"> m, Tank: </span><span class="sc">%d</span><span class="st"> l</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a aria-label="1"></a>Hoehe: 2450.567000 m, Tank: 1180 l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Formatstring: Text mit Umwandlungsangaben (<code>%…</code>)</li>
 <li>Angaben werden der Reihe nach durch die Argumente ersetzt</li>
@@ -1800,12 +1953,12 @@ graph LR
 <section id="feldbreite-und-genauigkeit" class="slide level2">
 <h2>Feldbreite und Genauigkeit</h2>
 <p>Aufbau: <code>%</code> [Flags] [Breite] [<code>.</code>Genauigkeit] Typ</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%8.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>   <span class="co">// |  2450.6|</span></span>
-<span id="cb16-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%-8d</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">42</span><span class="op">);</span>          <span class="co">// |42      |</span></span>
-<span id="cb16-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%05d</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">42</span><span class="op">);</span>          <span class="co">// |00042|</span></span>
-<span id="cb16-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="op">-</span><span class="fl">12.34</span><span class="op">);</span>     <span class="co">// |-12.3|</span></span>
-<span id="cb16-5"><a aria-label="5"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">);</span>        <span class="co">// |+3.0|</span></span>
-<span id="cb16-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%.3e</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>    <span class="co">// |2.451e+03|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%8.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>   <span class="co">// |  2450.6|</span></span>
+<span id="cb14-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%-8d</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">42</span><span class="op">);</span>          <span class="co">// |42      |</span></span>
+<span id="cb14-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%05d</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">42</span><span class="op">);</span>          <span class="co">// |00042|</span></span>
+<span id="cb14-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="op">-</span><span class="fl">12.34</span><span class="op">);</span>     <span class="co">// |-12.3|</span></span>
+<span id="cb14-5"><a aria-label="5"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">);</span>        <span class="co">// |+3.0|</span></span>
+<span id="cb14-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%.3e</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>    <span class="co">// |2.451e+03|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Breite: Mindestanzahl Zeichen, rechtsbündig aufgefüllt</li>
 <li>Genauigkeit bei <code>%f</code>, <code>%e</code>: Nachkommastellen, gerundet</li>
@@ -1830,12 +1983,12 @@ graph LR
 </section>
 <section id="beispiel-messwerte-als-tabelle" class="slide level2">
 <h2>Beispiel: Messwerte als Tabelle</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">" Nr |  U in V</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb17-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="fl">3.3</span><span class="op">);</span></span>
-<span id="cb17-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="fl">12.05</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a aria-label="1"></a> Nr |  U in V</span>
-<span id="cb18-2"><a aria-label="2"></a>  1 |    3.30</span>
-<span id="cb18-3"><a aria-label="3"></a> 12 |   12.05</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">" Nr |  U in V</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb15-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="fl">3.3</span><span class="op">);</span></span>
+<span id="cb15-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="fl">12.05</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a> Nr |  U in V</span>
+<span id="cb16-2"><a aria-label="2"></a>  1 |    3.30</span>
+<span id="cb16-3"><a aria-label="3"></a> 12 |   12.05</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Breiten der Kopfzeile und der Werte aufeinander abstimmen</li>
 <li>Einheit einmal im Kopf oder hinter jedem Wert</li>
@@ -1859,14 +2012,14 @@ graph LR
 </section>
 <section id="umwandlungsangabe-passt-nicht-zum-typ" class="slide level2">
 <h2>Umwandlungsangabe passt nicht zum Typ</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.5</span><span class="op">;</span></span>
-<span id="cb19-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span>     <span class="co">// falscher Typ</span></span>
-<span id="cb19-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>        <span class="co">// Argument fehlt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.5</span><span class="op">;</span></span>
+<span id="cb17-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span>     <span class="co">// falscher Typ</span></span>
+<span id="cb17-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>        <span class="co">// Argument fehlt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>GCC 13.3 mit <code>-Wall</code> (gekürzt):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a aria-label="1"></a>f.c:5:14: warning: format '%d' expects argument</span>
-<span id="cb20-2"><a aria-label="2"></a>    of type 'int', but argument 2 has type 'double'</span>
-<span id="cb20-3"><a aria-label="3"></a>f.c:6:16: warning: format '%f' expects a matching</span>
-<span id="cb20-4"><a aria-label="4"></a>    'double' argument</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a aria-label="1"></a>f.c:5:14: warning: format '%d' expects argument</span>
+<span id="cb18-2"><a aria-label="2"></a>    of type 'int', but argument 2 has type 'double'</span>
+<span id="cb18-3"><a aria-label="3"></a>f.c:6:16: warning: format '%f' expects a matching</span>
+<span id="cb18-4"><a aria-label="4"></a>    'double' argument</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Ausgabe in beiden Fällen undefiniert</li>
 <li><code>-Wall</code> prüft Formate: Warnungen ernst nehmen</li>
@@ -1889,10 +2042,10 @@ graph LR
 </section>
 <section id="scanf-werte-einlesen" class="slide level2">
 <h2><code>scanf</code>: Werte einlesen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a aria-label="1"></a><span class="dt">int</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb21-2"><a aria-label="2"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb21-3"><a aria-label="3"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">);</span>      <span class="co">// ganze Zahl in stufe</span></span>
-<span id="cb21-4"><a aria-label="4"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">);</span>     <span class="co">// double: %lf, nicht %f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">int</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-2"><a aria-label="2"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb19-3"><a aria-label="3"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">);</span>      <span class="co">// ganze Zahl in stufe</span></span>
+<span id="cb19-4"><a aria-label="4"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">);</span>     <span class="co">// double: %lf, nicht %f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>scanf</code> liest Text von der Standardeingabe und wandelt ihn um</li>
 <li>Übergeben wird die <strong>Adresse</strong> der Variablen: <code>&amp;stufe</code></li>
@@ -1901,7 +2054,7 @@ graph LR
 </ul>
 <aside class="notes">
 <p>Die Funktion <code>scanf</code> (<em>scan formatted</em>) ist das Gegenstück zu <code>printf</code>: Sie liest Text von der Standardeingabe, normalerweise der Tastatur, und wandelt ihn gemäß dem Formatstring in Werte um. Die Eingabe wird erst übernommen, wenn die Nutzerin oder der Nutzer die Eingabetaste drückt.</p>
-<p>Der wichtigste Unterschied zu <code>printf</code> steht vor dem Variablennamen. <code>printf</code> braucht nur den Wert einer Variablen, um ihn auszugeben. <code>scanf</code> soll dagegen einen Wert in die Variable schreiben und muss dafür wissen, wo sie im Speicher liegt. Der Adressoperator <code>&amp;</code> liefert diese Adresse. <code>&amp;stufe</code> bedeutet „die Adresse von <code>stufe</code>“. Wie Adressen und Zeiger funktionieren, behandelt Termin 7; bis dahin genügt die Regel: Bei <code>scanf</code> steht vor jeder Variablen ein <code>&amp;</code>.</p>
+<p>Der wichtigste Unterschied zu <code>printf</code> steht vor dem Variablennamen. <code>printf</code> braucht nur den Wert einer Variablen, um ihn auszugeben. <code>scanf</code> soll dagegen einen Wert in die Variable schreiben und muss dafür wissen, wo sie im Speicher liegt. Der Adressoperator <code>&amp;</code> liefert diese Adresse. <code>&amp;stufe</code> bedeutet „die Adresse von <code>stufe</code>“. Wie Adressen und Zeiger funktionieren, behandelt Termin 7; bis dahin genügt die Regel: Bei <code>scanf</code> steht vor jeder Variablen ein <code>&amp;</code>. Auf der Folie „Bitmasken“ stand dasselbe Zeichen für das bitweise UND zwischen zwei Werten; allein vor einem Variablennamen bedeutet es „Adresse von“.</p>
 <p>Der zweite Unterschied betrifft die Umwandlungsangaben. Bei <code>printf</code> werden <code>float</code>-Argumente zu <code>double</code> erweitert, darum genügt <code>%f</code> für beide. Bei <code>scanf</code> werden dagegen Adressen übergeben, und eine Adresse auf einen <code>double</code> (8 Byte) ist etwas anderes als eine Adresse auf einen <code>float</code> (4 Byte). <code>scanf</code> braucht deshalb für <code>double</code> die Angabe <code>%lf</code> (<em>long float</em>). Mit <code>%f</code> ist das Verhalten undefiniert; typischerweise schreibt <code>scanf</code> ein <code>float</code>-Bitmuster in vier der acht Byte des <code>double</code>, und der Wert ist unsinnig.</p>
 <p>Bei Zahlen überspringt <code>scanf</code> führende Leerzeichen, Tabulatoren und Zeilenenden. Mehrere Werte können deshalb in einer Zeile durch Leerzeichen getrennt oder in mehreren Zeilen eingegeben werden.</p>
 <style type="text/css">
@@ -1918,13 +2071,13 @@ graph LR
 </section>
 <section id="rückgabewert-von-scanf-prüfen" class="slide level2">
 <h2>Rückgabewert von <code>scanf</code> prüfen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb22-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb22-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"Hoehe in m: "</span><span class="op">);</span></span>
-<span id="cb22-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">)</span> <span class="op">!=</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb22-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb22-5"><a aria-label="5"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb22-6"><a aria-label="6"></a><span class="op">}</span></span>
-<span id="cb22-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Eingelesen: </span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb20-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"Hoehe in m: "</span><span class="op">);</span></span>
+<span id="cb20-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">)</span> <span class="op">!=</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb20-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb20-5"><a aria-label="5"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb20-6"><a aria-label="6"></a><span class="op">}</span></span>
+<span id="cb20-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Eingelesen: </span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -2039,19 +2192,19 @@ graph LR
 </section>
 <section id="beispiel-brenndauer-vorhersagen" class="slide level2">
 <h2>Beispiel: Brenndauer vorhersagen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb23-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
-<span id="cb23-2"><a aria-label="2"></a></span>
-<span id="cb23-3"><a aria-label="3"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb23-4"><a aria-label="4"></a>    <span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Tankinhalt in l und Schubstufe: "</span><span class="op">);</span></span>
-<span id="cb23-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>fuel<span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">)</span> <span class="op">!=</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb23-7"><a aria-label="7"></a>        printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb23-8"><a aria-label="8"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb23-9"><a aria-label="9"></a>    <span class="op">}</span></span>
-<span id="cb23-10"><a aria-label="10"></a>    <span class="dt">double</span> dauer_s <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>fuel <span class="op">/</span> stufe<span class="op">;</span></span>
-<span id="cb23-11"><a aria-label="11"></a>    printf<span class="op">(</span><span class="st">"Brenndauer: </span><span class="sc">%.1f</span><span class="st"> s</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> dauer_s<span class="op">);</span></span>
-<span id="cb23-12"><a aria-label="12"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb21-2"><a aria-label="2"></a></span>
+<span id="cb21-3"><a aria-label="3"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb21-4"><a aria-label="4"></a>    <span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb21-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Tankinhalt in l und Schubstufe: "</span><span class="op">);</span></span>
+<span id="cb21-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>fuel<span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">)</span> <span class="op">!=</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb21-7"><a aria-label="7"></a>        printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb21-8"><a aria-label="8"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb21-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb21-10"><a aria-label="10"></a>    <span class="dt">double</span> dauer_s <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>fuel <span class="op">/</span> stufe<span class="op">;</span></span>
+<span id="cb21-11"><a aria-label="11"></a>    printf<span class="op">(</span><span class="st">"Brenndauer: </span><span class="sc">%.1f</span><span class="st"> s</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> dauer_s<span class="op">);</span></span>
+<span id="cb21-12"><a aria-label="12"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb21-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Eingabe <code>1180 3</code> → <code>Brenndauer: 393.3 s</code> (ohne Cast: <code>393.0 s</code>)</p>
 <aside class="notes">
 <p>Das Beispiel verbindet alle Teile des Termins. Die Engine verbraucht bei Schubstufe <span class="math inline">\(p\)</span> genau <span class="math inline">\(p\)</span> Liter Treibstoff pro Sekunde. Wie lange reicht ein Tankinhalt bei konstanter Schubstufe? Die Brenndauer ist <span class="math inline">\(t = V / q\)</span> mit dem Tankinhalt <span class="math inline">\(V\)</span> in Litern und dem Verbrauch <span class="math inline">\(q = p \cdot 1\,\mathrm{l/s}\)</span> bei der (einheitenlosen) Schubstufe <span class="math inline">\(p\)</span>; die Einheit ergibt sich zu <span class="math inline">\(\mathrm{l} / (\mathrm{l/s}) = \mathrm{s}\)</span>.</p>
@@ -2075,8 +2228,8 @@ graph LR
 <ol type="a">
 <li>Schreiben Sie einen <code>printf</code>-Aufruf, der diese Zeilen erzeugt:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a aria-label="1"></a>t =   3.0 s | H =  2682.7 m | V =  -11.1 m/s</span>
-<span id="cb24-2"><a aria-label="2"></a>t =  37.4 s | H =   100.0 m | V = -138.8 m/s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb22-1"><a aria-label="1"></a>t =   3.0 s | H =  2682.7 m | V =  -11.1 m/s</span>
+<span id="cb22-2"><a aria-label="2"></a>t =  37.4 s | H =   100.0 m | V = -138.8 m/s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="2" type="a">
 <li>Ändern Sie ihn so, dass auch positive Geschwindigkeiten ein Vorzeichen zeigen.</li>
 <li>Finden und korrigieren Sie vier Fehler im Programm auf dem Blatt. Welche meldet der Compiler?</li>
@@ -2100,17 +2253,17 @@ graph LR
 <section id="zusammenfassung" class="slide level2">
 <h2>Zusammenfassung</h2>
 <ul>
-<li>Bitmuster erhalten ihre Bedeutung durch die Deutung; Hexadezimalziffer = 4 Bit</li>
-<li>Zweierkomplement: höchstwertiges Bit mit Gewicht <span class="math inline">\(-2^{n-1}\)</span>, Bereich <span class="math inline">\(-2^{n-1}\)</span> bis <span class="math inline">\(2^{n-1}-1\)</span></li>
-<li>Datentyp legt Größe und Deutung fest; <code>int</code> zählt, <code>double</code> misst; Grenzen über <code>sizeof</code> und <code>&lt;limits.h&gt;</code></li>
-<li>Ergebnistyp je Operator; <code>int / int</code> schneidet ab; Zuweisung an <code>int</code> schneidet ab</li>
-<li>Cast vor der Division: <code>(double)a / b</code></li>
-<li><code>printf</code>: Breite, Genauigkeit, Flags; <code>scanf</code>: <code>&amp;</code>, <code>%lf</code>, Rückgabewert prüfen</li>
+<li>Variable: Name, Typ, Wert; <code>int</code> zählt, <code>double</code> misst</li>
+<li>Datentyp bestimmt die Deutung der Bits; Maske für Bit <span class="math inline">\(n\)</span>: <span class="math inline">\(2^n\)</span></li>
+<li>Zweierkomplement; Grenzen mit <code>sizeof</code> und <code>&lt;limits.h&gt;</code></li>
+<li><code>double</code>: Vorzeichen, <span class="math inline">\(e + 1023\)</span>, Mantissenfeld; 0,1 nicht exakt</li>
+<li><code>int / int</code> schneidet ab; Cast vor der Division: <code>(double)a / b</code></li>
+<li><code>printf</code>: Breite, Genauigkeit; <code>scanf</code>: <code>&amp;</code>, <code>%lf</code>, Rückgabewert</li>
 </ul>
 <aside class="notes">
-<p>Fassen wir zusammen, was der Termin erarbeitet hat. Im Speicher stehen nur Bitmuster. Ob ein Byte 251, −5 oder ein Zeichen bedeutet, hängt von der Deutung ab. Das Dual- und das Hexadezimalsystem sind Stellenwertsysteme wie das Dezimalsystem; weil eine Hexadezimalziffer genau vier Bit entspricht, lassen sich Bitmuster hexadezimal kompakt und ohne Rechnung lesen. Negative ganze Zahlen werden im Zweierkomplement gespeichert, in dem das höchstwertige Bit ein negatives Gewicht hat.</p>
-<p>In C legt der Datentyp einer Variablen fest, wie viele Bytes sie belegt und wie das Bitmuster gedeutet wird. Größen sind teilweise plattformabhängig und lassen sich mit <code>sizeof</code> und <code>&lt;limits.h&gt;</code> ermitteln. Überlauf ist bei vorzeichenlosen Typen definiert, bei vorzeichenbehafteten undefiniert. Gleitkommazahlen sind nicht exakt und werden nicht mit <code>==</code> verglichen.</p>
-<p>Bei Ausdrücken bestimmt jeder Operator den Typ seines Ergebnisses aus den Typen seiner Operanden. Die Ganzzahldivision schneidet ab, ebenso die Zuweisung eines <code>double</code> an eine <code>int</code>-Variable. Das war die Ursache der Ausgabe <code>3.000000</code> in der Einstiegsfrage; ein Cast vor der Division behebt sie.</p>
+<p>Fassen wir zusammen, was der Termin erarbeitet hat. Ein Programm legt Werte in Variablen ab, die einen Namen, einen Datentyp und einen Wert haben; <code>int</code> verwenden wir für Zählgrößen, <code>double</code> für Messgrößen und <code>char</code> für Zeichen. Im Speicher stehen nur Bitmuster. Ob ein Byte 251, −5 oder ein Zeichen bedeutet, hängt von der Deutung ab, und diese legt der Datentyp fest. Das Dual- und das Hexadezimalsystem sind Stellenwertsysteme wie das Dezimalsystem; weil eine Hexadezimalziffer genau vier Bit entspricht, lassen sich Bitmuster hexadezimal kompakt und ohne Rechnung lesen. Einzelne Bits eines Registers benennt man mit Bitmasken; die Maske für Bit <span class="math inline">\(n\)</span> hat den Wert <span class="math inline">\(2^n\)</span>. Negative ganze Zahlen werden im Zweierkomplement gespeichert, in dem das höchstwertige Bit ein negatives Gewicht hat.</p>
+<p>Die Größen der Ganzzahltypen sind teilweise plattformabhängig und lassen sich mit <code>sizeof</code> und <code>&lt;limits.h&gt;</code> ermitteln. Überlauf ist bei vorzeichenlosen Typen definiert, bei vorzeichenbehafteten undefiniert. Ein <code>double</code> speichert nach IEEE 754 ein Vorzeichenbit, den um 1023 verschobenen Exponenten und die Nachkommabits der normalisierten Mantisse. Viele Dezimalbrüche wie 0,1 sind im Dualsystem periodisch; Gleitkommazahlen sind deshalb nicht exakt und werden nicht mit <code>==</code> verglichen.</p>
+<p>Bei Ausdrücken bestimmt jeder Operator den Typ seines Ergebnisses aus den Typen seiner Operanden. Die Ganzzahldivision schneidet ab, ebenso die Zuweisung eines <code>double</code> an eine <code>int</code>-Variable. Das war die Ursache der Anzeige 3,0 km/h in der Einstiegsfrage; ein Cast vor der Division behebt sie.</p>
 <p>Für die Ausgabe steuern Breite, Genauigkeit und Flags die Darstellung, und Umwandlungsangaben müssen zu den Typen passen. Beim Einlesen mit <code>scanf</code> gehören das <code>&amp;</code> vor die Variable, <code>%lf</code> für <code>double</code> und die Prüfung des Rückgabewerts zum festen Repertoire.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2126,15 +2279,16 @@ graph LR
 </section>
 <section id="selbststudium-bis-termin-3" class="slide level2">
 <h2>Selbststudium bis Termin 3</h2>
-<p>Übungsblatt 2, Aufgaben 4 und 5 (ca. 50 min auf Papier, 15 min am Rechner):</p>
+<p>Übungsblatt 2, Aufgaben 1 d), 4 und 5 (ca. 55 min auf Papier, 15 min am Rechner):</p>
 <ul>
-<li>4 Programm verfolgen: exakte Ausgabe eines kurzen Programms angeben</li>
-<li>5 Programm schreiben: Akkulaufzeit mit <code>scanf</code> und <code>printf</code>, auf Papier</li>
+<li>1 d) Typwahl für vier Größen</li>
+<li>4 Programm verfolgen: exakte Ausgabe angeben</li>
+<li>5 Programm schreiben: Akkulaufzeit, auf Papier</li>
+<li>Vor Labor 2: Startcode laden, Teil A lesen (ca. 10 min)</li>
 </ul>
-<p>Vor Labor 2: Startcode-ZIP laden, Laborblatt Teil A lesen (ca. 10 min)</p>
-<p>Zusatz: <code>sizeof</code>-Programm auf dem eigenen Rechner mit <code>long</code> ausführen</p>
+<p>Zusatz: <code>sizeof</code>-Programm mit <code>long</code> auf dem eigenen Rechner</p>
 <aside class="notes">
-<p>Das Übungsblatt 2 enthält bewusst nur wenige Aufgaben; sie entsprechen in Form und Umfang Klausuraufgaben. Aufgaben 1 bis 3 haben Sie in der Vorlesung bearbeitet. Wiederholen Sie diejenigen Teilaufgaben, bei denen Sie unsicher waren, ohne in die Lösung zu schauen.</p>
+<p>Das Übungsblatt 2 enthält bewusst nur wenige Aufgaben; sie entsprechen in Form und Umfang Klausuraufgaben. Aufgaben 1 a) bis c), 2 und 3 haben Sie in der Vorlesung bearbeitet. Teilaufgabe 1 d) wählt für vier Größen einen passenden Datentyp; die Lösung finden Sie mit der Faustregel von der Folie „Welcher Typ für welche Größe?“ und den Wertebereichen aus der Tabelle „Ganzzahltypen“. Wiederholen Sie diejenigen Teilaufgaben, bei denen Sie unsicher waren, ohne in die Lösung zu schauen.</p>
 <p>Aufgabe 4 verlangt die exakte Ausgabe eines kurzen Programms mit Ganzzahldivision, Rest, gemischten Ausdrücken und Umwandlungsangaben, einschließlich der Leerzeichen. Arbeiten Sie mit der Tabelle aus Typ und Wert, die Sie in Übung B verwendet haben, und prüfen Sie Ihr Ergebnis erst danach am Rechner. Aufgabe 5 verlangt ein vollständiges kleines Programm auf Papier: zwei Werte einlesen, den Rückgabewert prüfen, mit <code>double</code> rechnen, in Stunden und Minuten zerlegen und formatiert ausgeben. Schreiben Sie es zuerst ohne Rechner wie in der Klausur; übersetzen und testen Sie es anschließend mit den angegebenen Testfällen.</p>
 <p>Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Laborblatts. Sie erweitern dort die Steuerung um eine Telemetrieausgabe. Verwenden Sie die neue <code>student_control.c</code> aus dem Paket; sie enthält die Markierungen <code>TODO Teil A</code> und <code>TODO Teil B</code>, auf die sich das Laborblatt bezieht. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit, damit wir den Umfang kalibrieren können.</p>
 <style type="text/css">
