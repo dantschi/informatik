@@ -154,6 +154,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
 | Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
+| Telemetriezeile | Eine Ausgabezeile der Steuerung je Simulationsschritt mit festem Format; die Felder aus Labor 2 (Zeit, Höhe, Abstand, Vertikalgeschwindigkeit) stehen dauerhaft vorn, spätere Labore hängen Felder an | Telemetrie | `printf` in `student_control_logic` | L2 |
+| Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
 
 ## Qualität und Ausblick
 

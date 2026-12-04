@@ -797,7 +797,7 @@ Im Labor 3 übertragen Sie das Prinzip auf die Sonde. Die Messgröße ist die Ve
 
 Wo wird der Schaltzustand gespeichert? Bei der Sonde ist er die aktuelle Schubstufe selbst, und die Engine 2.0 hält sie für Sie fest: Beim Aufruf Ihrer Steuerfunktion enthält `*out_power` bereits die Schubstufe, die im vorigen Schritt gültig war; beim ersten Aufruf ist sie 0. Weisen Sie im Zwischenbereich nichts zu, bleibt sie erhalten, wie bei einem Stellglied, das seinen Wert hält. Sie brauchen also keine eigene Variable für den Zustand; die Kette aus `if` und `else if` ohne abschließendes `else` genügt.
 
-Im Labor messen Sie den Unterschied selbst. Sie geben zuerst den Regler mit einem Schwellwert aus und weisen das Flattern in der Telemetrie nach, danach den Regler mit Hysterese, und vergleichen die Zahl der Schaltvorgänge, die Flugzeit und den Treibstoffverbrauch. Ergänzt wird eine Reserve-Warnung in der Telemetrie, für die Sie eine Bedingung mit UND formulieren, ähnlich dem Beispiel „Von der Anforderung zur Bedingung“.
+Im Labor messen Sie den Unterschied selbst. Sie geben zuerst den Regler mit einem Schwellwert aus und weisen das Flattern in der Telemetrie nach, danach den Regler mit Hysterese, und vergleichen die Zahl der Schaltvorgänge, die Flugzeit und den Treibstoffverbrauch. Ergänzt werden eine Reserve-Warnung in der Telemetrie, ähnlich dem Beispiel „Von der Anforderung zur Bedingung“, und eine Erweiterung der Schaltbedingungen mit UND und ODER, damit die Sonde nur Schub gibt, solange Treibstoff vorhanden ist.
 :::
 
 ## Übung B: Hysterese tabellieren und ergänzen
