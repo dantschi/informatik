@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 3 · Logik &amp; Kontrollstrukturen</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-569b8a2fd288a06e6095e27b81a5517f.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 3 · Logik &amp; Kontrollstrukturen</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="die-heizung-im-arbeitszimmer" class="slide level2">
+<h2>Die Heizung im Arbeitszimmer</h2>
+<p>Ein Thermostat schaltet die Heizung nach einer einfachen Regel:</p>
+<ul>
+<li><strong>ein</strong>, sobald die Raumtemperatur unter <span class="math inline">\(20\,^\circ\mathrm{C}\)</span> fällt,</li>
+<li><strong>aus</strong>, sobald sie <span class="math inline">\(20\,^\circ\mathrm{C}\)</span> erreicht.</li>
+</ul>
+<p>Der Fühler misst jede Minute auf <span class="math inline">\(0{,}1\,^\circ\mathrm{C}\)</span> genau; die Messwerte schwanken um einige Zehntel.</p>
+<p>Was beobachten Sie, wenn die Raumtemperatur in der Nähe von <span class="math inline">\(20\,^\circ\mathrm{C}\)</span> liegt? Wie würden Sie die Regel verbessern?</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 2 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann einige Beobachtungen und Verbesserungsvorschläge an der Tafel sammeln, ohne sie zu bewerten. Die Auflösung folgt im Abschnitt „Schwellwerte und Hysterese“.</p>
+<p>Für die Frage brauchen Sie keine Programmierkenntnisse. Ein Thermostat kennen Sie aus dem Alltag, ebenso die Erfahrung, dass ein Messgerät nie ganz ruhig anzeigt: Luftzug, eine geöffnete Tür oder schlicht die begrenzte Genauigkeit des Fühlers lassen den Messwert um einige Zehntel Grad schwanken. Die Regel auf der Folie klingt vernünftig und ist mit einer einzigen Entscheidung schnell programmiert: Ist die gemessene Temperatur kleiner als 20 °C, wird geheizt, sonst nicht.</p>
+<p>Erwartbar sind zwei Gruppen von Antworten. Die einen sehen kein Problem: Die Temperatur pendle sich bei 20 °C ein, und genau das sei gewollt. Die anderen ahnen, dass die Heizung in der Nähe der Schwelle sehr oft schaltet, und schlagen vor, seltener zu messen, einen Mittelwert zu bilden oder eine Wartezeit nach jedem Schaltvorgang einzubauen. Hinter der ersten Antwort steht eine verbreitete Fehlvorstellung: Eine einzelne Abfrage des aktuellen Messwerts genüge für eine stabile Regelung. Annahme der Frage: Die Heizung reagiert sofort auf den Schaltbefehl, und jeder neue Messwert führt zu einer neuen Entscheidung.</p>
+<p>Die Frage führt zum dritten Thema dieses Termins. Zuerst lernen Sie, wie ein C-Programm Bedingungen formuliert und abhängig von ihnen verzweigt; mit diesen Mitteln lässt sich die Regel der Folie in zwei Zeilen schreiben. Ob diese zwei Zeilen genügen, untersuchen wir im letzten Abschnitt an einer Messwertfolge. Halten Sie Ihre Vermutung und Ihren Verbesserungsvorschlag fest; wir vergleichen sie dort mit dem Ergebnis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Leitfrage</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bedingungen formulieren</td>
+<td>Wie drückt ein Programm „wenn … und … nicht …“ aus?</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Verzweigen mit <code>if</code> und <code>switch</code></td>
+<td>Wie wählt ein Programm zwischen mehreren Wegen?</td>
+<td>Kurzübung</td>
+</tr>
+<tr class="odd">
+<td>Schwellwerte und Hysterese</td>
+<td>Wie schaltet ein Regler stabil?</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>Roter Faden: <strong>Vom Quelltext zum Programm → Daten und Kontrollstrukturen → …</strong></p>
+<aside class="notes">
+<p>In Termin 2 haben Sie Werte in Variablen abgelegt, mit Ausdrücken gerechnet und Ergebnisse ausgegeben. Alle Programme liefen dabei von der ersten bis zur letzten Anweisung durch, jedes Mal in derselben Reihenfolge. Nur an einer Stelle haben Sie schon eine Ausnahme gesehen: Bei <code>scanf</code> endete das Programm vorzeitig, wenn keine Zahl gelesen wurde. Heute wird aus dieser Ausnahme ein Werkzeug. Ein Programm soll abhängig von Messwerten unterschiedlich handeln, so wie ein Steuergerät, das ein Ventil nur öffnet, wenn ein Druck überschritten ist. Damit setzen wir den Abschnitt „Daten und Kontrollstrukturen“ des roten Fadens fort.</p>
+<p>Der Weg führt in drei Schritten dorthin. Zuerst formulieren wir Bedingungen: Wie vergleicht C Werte, wie verknüpft es mehrere Vergleiche mit „und“, „oder“ und „nicht“, und in welcher Reihenfolge wird ausgewertet? Danach nutzen wir Bedingungen, um zwischen Programmteilen zu wählen, mit <code>if</code> und <code>else</code> sowie mit <code>switch</code> für die Auswahl nach einem ganzzahligen Wert. Im dritten Schritt wenden wir beides auf eine Regelungsaufgabe an und lösen die Einstiegsfrage auf.</p>
+<p><em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Bedingungen formulieren 25, Übung A 20, Verzweigen 15, Kurzübung 10, Schwellwerte und Hysterese 15, Übung B 20, Abschluss 5 min. <em>Zeitreserve:</em> Die Abschnitte 2 und 3 sind mit je 15 min knapp. Wird die Zeit knapp, zeigen Sie „Gleitkommazahlen vergleichen“, „<code>if</code>-Kette oder <code>switch</code>?“, „Reihenfolge in der Kette“ und „Flattern im Lander“ nur kurz und verweisen auf das Handout; das Flattern im Lander weisen die Studierenden in Labor 3 ohnehin selbst nach. Die De-Morgan-Regeln behandelt die Digitaltechnik als Teil der Booleschen Algebra; hier genügt ihre Anwendung auf Bedingungen in C.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-3-lernziele" class="slide level2">
+<h2>Termin 3: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>Bedingungen mit Vergleichs- und logischen Operatoren formulieren, dabei Wahrheitswerte in C und die Kurzschlussauswertung berücksichtigen und Bedingungen mit den De-Morgan-Regeln umformen,</li>
+<li>Verzweigungen mit <code>if</code>/<code>else</code> und <code>switch</code> schreiben, als Struktogramm darstellen und den Ablauf für gegebene Eingaben vorhersagen,</li>
+<li>eine Zweipunktregelung mit Hysterese entwerfen und ihr Verhalten an einer Folge von Messwerten prüfen.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel betrifft Bedingungen. Eine Bedingung ist in C ein Ausdruck wie jeder andere, mit einem Typ und einem Wert; das knüpft unmittelbar an Termin 2 an. Neu sind die Operatoren, mit denen man vergleicht und Vergleiche verknüpft, und die Regel, dass C manche Teile einer Bedingung gar nicht auswertet. In der Klausur werden Sie Bedingungen aus einer Beschreibung in Worten formulieren, den Wert einer Bedingung für gegebene Variablen bestimmen und fehlerhafte Bedingungen korrigieren.</p>
+<p>Das zweite Lernziel betrifft die Verzweigungen selbst. Sie sollen ein Programm mit <code>if</code>, <code>else</code> und <code>switch</code> nicht nur schreiben, sondern für gegebene Eingaben vorhersagen können, welche Anweisungen ausgeführt werden und was ausgegeben wird. Dazu gehört, einen Ablauf unabhängig vom Code darzustellen; dafür lernen Sie den Programmablaufplan und das Struktogramm kennen, zwei genormte Darstellungen, die das Modulhandbuch als einfache Modellierung vorsieht. Diese Fähigkeit brauchen Sie bei jeder Fehlersuche: Wer nicht vorhersagen kann, was ein Programm tun sollte, erkennt auch nicht, wo es davon abweicht.</p>
+<p>Das dritte Lernziel verbindet Programmierung mit Regelungstechnik. Ein Zweipunktregler kennt nur zwei Stellwerte, etwa Heizung aus und Heizung ein, und entscheidet anhand eines Messwerts zwischen ihnen. Sie lernen, warum ein solcher Regler mit nur einem Schwellwert in der Praxis versagt und wie zwei Schwellwerte mit einem gespeicherten Schaltzustand das Problem beheben. Im Labor 3 dieser Woche bauen Sie genau diesen Regler in die Steuerung der Landesonde ein.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-sonde-muss-entscheiden" class="slide level2">
+<h2>Die Sonde muss entscheiden</h2>
+<p>Fallschirm aus Labor 1, Zusatzaufgabe Level 2:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>   <span class="co">// Vollgas</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-4"><a aria-label="4"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// Schub aus</span></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Die Sonde landet mit etwa <span class="math inline">\(20\,\mathrm{m/s}\)</span> Sinkgeschwindigkeit.</li>
+<li>Was macht der Schub, während die Sonde mit <span class="math inline">\(20\,\mathrm{m/s}\)</span> sinkt?</li>
+</ul>
+<aside class="notes">
+<p>Einige von Ihnen haben diese Verzweigung in Labor 1 als Zusatzaufgabe schon geschrieben, bevor sie offiziell behandelt war. Die Steuerung prüft in jedem Simulationsschritt, also alle 0,1 s, die Vertikalgeschwindigkeit <code>vs</code>. Zur Erinnerung: <code>vs</code> ist positiv nach oben, ein Wert unter −20 bedeutet also, dass die Sonde schneller als 20 m/s sinkt. Dann gibt die Steuerung Vollgas, sonst schaltet sie den Schub ab. Das Ergebnis aus Labor 1: Die Sonde fällt zunächst frei, bis sie 20 m/s erreicht, und landet nach rund 132 s mit 20 m/s sicher in der Landezone.</p>
+<p>Heute schauen wir genauer hin. Die Frage auf der Folie ist dieselbe wie die Einstiegsfrage, nur in einem anderen Gewand: Die Vertikalgeschwindigkeit spielt die Rolle der Raumtemperatur, die Schubstufe die Rolle der Heizung, und −20 m/s ist die Schwelle. Was zwischen den Simulationsschritten geschieht, während die Geschwindigkeit um −20 m/s pendelt, klären wir im letzten Abschnitt mit einem echten Auszug der Telemetrie.</p>
+<p>Vorher brauchen wir das Handwerkszeug. Die Zeile <code>if (vs &lt; -20.0)</code> enthält einen Vergleich, das Schlüsselwort <code>if</code>, eine Bedingung in runden Klammern und zwei Blöcke in geschweiften Klammern. Was jedes dieser Elemente bedeutet, welche Werte die Bedingung annehmen kann und wie man mehrere Bedingungen verknüpft, etwa „schneller als 20 m/s und noch Treibstoff im Tank“, ist Gegenstand der nächsten beiden Abschnitte.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bedingungen-formulieren" class="slide level2">
+<h2>Bedingungen formulieren</h2>
+<p><strong>Bisher:</strong> Ausdrücke mit Typ und Wert; Programme laufen von oben nach unten.</p>
+<p><strong>Jetzt:</strong> Wie formuliert C eine Bedingung, und welchen Wert hat sie?</p>
+<aside class="notes">
+<p>Jede Entscheidung in einem Programm beruht auf einer Bedingung: einer Aussage über die aktuellen Werte, die entweder zutrifft oder nicht. „Die Sonde sinkt schneller als 20 m/s“, „der Tank ist nicht leer“, „die Eingabe war eine Zahl zwischen 0 und 3000“ sind solche Aussagen. In diesem Abschnitt lernen Sie, wie man sie in C aufschreibt.</p>
+<p>Der Abschnitt baut auf Termin 2 auf: Eine Bedingung ist in C ein gewöhnlicher Ausdruck, der einen Wert liefert. Zuerst klären wir, wie C „wahr“ und „falsch“ darstellt, denn hier unterscheidet sich C von vielen anderen Sprachen. Dann folgen die Vergleichsoperatoren und die logischen Operatoren für „und“, „oder“ und „nicht“, ihr Vorrang gegenüber den arithmetischen Operatoren und die Kurzschlussauswertung, mit der C das Auswerten einer Bedingung abbricht, sobald das Ergebnis feststeht.</p>
+<p>Danach üben wir das Umformen: Wie verneint man eine zusammengesetzte Bedingung richtig? Und wie übersetzt man eine Anforderung in Worten Schritt für Schritt in eine Bedingung? Zum Schluss des Abschnitts sammeln wir typische Fehler, die der Compiler teilweise erkennt, teilweise aber stillschweigend übersetzt. Übung A wendet alles an Bedingungen aus dem Projekt an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wahrheitswerte-in-c" class="slide level2">
+<h2>Wahrheitswerte in C</h2>
+<ul>
+<li>Ein Vergleich liefert einen <code>int</code>: <code>1</code> für wahr, <code>0</code> für falsch</li>
+<li>Als Bedingung gilt: <code>0</code> ist falsch, <strong>jeder andere Wert</strong> ist wahr</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">300</span><span class="op">;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> fuel <span class="op">&gt;</span> <span class="dv">100</span><span class="op">,</span> fuel <span class="op">&gt;</span> <span class="dv">500</span><span class="op">);</span>  <span class="co">// 1 0</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>fuel<span class="op">)</span> <span class="op">{</span>                 <span class="co">// wie: fuel != 0</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Tank nicht leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>&lt;stdbool.h&gt;</code> (seit C99): Typ <code>bool</code> mit <code>true</code> und <code>false</code></li>
+</ul>
+<aside class="notes">
+<p>Viele Programmiersprachen haben einen eigenen Typ für Wahrheitswerte. C hatte ursprünglich keinen und rechnet deshalb mit ganzen Zahlen. Der Wert eines Vergleichs wie <code>fuel &gt; 100</code> ist vom Typ <code>int</code> und hat genau einen von zwei Werten: 1, wenn der Vergleich zutrifft, und 0, wenn nicht (C17, Abschnitte 6.5.8 und 6.5.9). Das sehen Sie in der ersten Ausgabe des Beispiels: Bei 300 l ist <code>fuel &gt; 100</code> wahr und ergibt 1, <code>fuel &gt; 500</code> ist falsch und ergibt 0. Weil ein Vergleich einen Wert hat, kann man ihn ausgeben, einer Variablen zuweisen oder weiterverrechnen.</p>
+<p>Umgekehrt akzeptiert C jeden skalaren Ausdruck als Bedingung, also auch jede Zahl. Die Regel lautet: Der Wert 0 gilt als falsch, jeder andere Wert als wahr. <code>if (fuel)</code> bedeutet deshalb dasselbe wie <code>if (fuel != 0)</code>. Diese Kurzform finden Sie in fremdem Code häufig; für Messgrößen ist die ausführliche Schreibweise klarer, weil sie die Absicht zeigt. Beachten Sie die Asymmetrie: Ein Vergleich liefert immer genau 0 oder 1, als Bedingung gilt aber auch 7 oder −3 als wahr. Daraus entsteht ein typischer Fehler, den wir am Ende des Abschnitts besprechen.</p>
+<p>Seit C99 gibt es den Typ <code>bool</code> aus der Headerdatei <code>&lt;stdbool.h&gt;</code> mit den Konstanten <code>true</code> und <code>false</code>. Eine Variable <code>bool reserve = fuel &lt; 100;</code> speichert dann ausdrücklich einen Wahrheitswert; intern sind es weiterhin 1 und 0. Im Kurs verwenden wir meist <code>int</code>, weil die Engine und der Startcode damit arbeiten; <code>bool</code> ist aber eine gute Wahl, wenn eine Variable nur „ja“ oder „nein“ speichert. Ab C23 ist <code>bool</code> ein Schlüsselwort und braucht keinen Header mehr.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vergleichsoperatoren" class="slide level2">
+<h2>Vergleichsoperatoren</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>wahr, wenn …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;</code></td>
+<td>kleiner</td>
+<td><code>vs &lt; -20.0</code></td>
+<td>schneller als 20 m/s sinkt</td>
+</tr>
+<tr class="even">
+<td><code>&lt;=</code></td>
+<td>kleiner oder gleich</td>
+<td><code>fuel &lt;= 100</code></td>
+<td>höchstens 100 l im Tank</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code></td>
+<td>größer</td>
+<td><code>hoehe &gt; 1000.0</code></td>
+<td>höher als 1000 m</td>
+</tr>
+<tr class="even">
+<td><code>&gt;=</code></td>
+<td>größer oder gleich</td>
+<td><code>stufe &gt;= 4</code></td>
+<td>Stufe 4 oder 5</td>
+</tr>
+<tr class="odd">
+<td><code>==</code></td>
+<td>gleich</td>
+<td><code>stufe == 0</code></td>
+<td>Schub aus</td>
+</tr>
+<tr class="even">
+<td><code>!=</code></td>
+<td>ungleich</td>
+<td><code>fuel != 0</code></td>
+<td>Tank nicht leer</td>
+</tr>
+</tbody>
+</table>
+<p><code>==</code> vergleicht, <code>=</code> weist zu.</p>
+<aside class="notes">
+<p>C kennt sechs Vergleichsoperatoren. Vier davon prüfen eine Größenbeziehung und heißen im Standard relationale Operatoren: kleiner, kleiner oder gleich, größer und größer oder gleich. Zwei prüfen auf Gleichheit bzw. Ungleichheit. Die zusammengesetzten Operatoren <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code> und <code>!=</code> werden ohne Leerzeichen zwischen den beiden Zeichen geschrieben; <code>= =</code> oder <code>=&lt;</code> sind Syntaxfehler.</p>
+<p>Achten Sie beim Lesen der Beispiele auf das Vorzeichen der Vertikalgeschwindigkeit. Weil <code>vs</code> beim Sinken negativ ist, bedeutet „schneller als 20 m/s sinken“ in C <code>vs &lt; -20.0</code>: Eine Geschwindigkeit von −25 m/s ist kleiner als −20 m/s. Wer hier <code>vs &gt; 20.0</code> schreibt, prüft auf schnelles Steigen. Solche Vorzeichenfehler sind in Regelungen häufiger als Syntaxfehler, und der Compiler findet sie nicht.</p>
+<p>Die wichtigste Verwechslung steht unter der Tabelle. Das einfache Gleichheitszeichen ist in C die Zuweisung aus Termin 2: <code>stufe = 0</code> speichert 0 in <code>stufe</code>. Das doppelte Gleichheitszeichen vergleicht: <code>stufe == 0</code> fragt, ob <code>stufe</code> den Wert 0 hat, und ändert nichts. Beide Ausdrücke sind gültiges C und haben einen Wert; deshalb übersetzt der Compiler auch die falsche Variante. Was dann geschieht, sehen wir bei den typischen Fehlern.</p>
+<p>Vergleiche zwischen <code>int</code> und <code>double</code> sind erlaubt; der <code>int</code>-Wert wird dabei wie bei der Arithmetik in <code>double</code> umgewandelt. <code>fuel &lt;= 100.5</code> vergleicht also korrekt. Für Gleitkommazahlen ist dagegen der Vergleich auf exakte Gleichheit heikel; darauf kommen wir zurück.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="logische-operatoren" class="slide level2">
+<h2>Logische Operatoren</h2>
+<ul>
+<li><code>a &amp;&amp; b</code> (UND): 1, wenn beide Operanden wahr sind</li>
+<li><code>a || b</code> (ODER): 1, wenn mindestens ein Operand wahr ist</li>
+<li><code>!a</code> (NICHT): 1, wenn der Operand falsch ist</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span> <span class="op">&amp;&amp;</span> fuel <span class="op">&gt;</span> <span class="dv">0</span>       <span class="co">// schnell und Tank nicht leer</span></span>
+<span id="cb3-2"><a aria-label="2"></a>fuel <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> hoehe <span class="op">&lt;</span> <span class="fl">10.0</span>    <span class="co">// leer oder fast am Boden</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">!(</span>stufe <span class="op">==</span> <span class="dv">0</span><span class="op">)</span>                <span class="co">// Schub nicht aus</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Einzelne Vergleiche genügen selten. Die Sonde soll nur bremsen, wenn sie schnell sinkt und noch Treibstoff hat; eine Warnung soll erscheinen, wenn der Tank leer ist oder die Sonde den Boden fast erreicht. Dafür gibt es drei logische Operatoren. Das logische UND <code>&amp;&amp;</code> liefert 1, wenn beide Operanden wahr sind, sonst 0. Das logische ODER, geschrieben mit zwei senkrechten Strichen <code>||</code>, liefert 1, wenn mindestens einer der beiden Operanden wahr ist; es ist also ein einschließendes Oder, kein „entweder … oder“. Das logische NICHT <code>!</code> ist einstellig und kehrt einen Wahrheitswert um: <code>!0</code> ist 1, und <code>!x</code> ist 0 für jeden Wert <code>x</code> ungleich 0.</p>
+<p>Wie die Vergleiche liefern auch die logischen Operatoren immer einen <code>int</code> mit dem Wert 0 oder 1, und wie bei Bedingungen gilt jeder Operand ungleich 0 als wahr. <code>3 &amp;&amp; 7</code> ergibt also 1. Für zwei Operanden lässt sich das vollständig in einer Wahrheitstabelle mit vier Zeilen aufschreiben: UND ist nur für wahr und wahr wahr, ODER nur für falsch und falsch falsch. Solche Tabellen begegnen Ihnen in der Digitaltechnik bei der Booleschen Algebra wieder.</p>
+<p>Den senkrechten Strich für das ODER erreichen Sie auf deutschen Tastaturen mit AltGr und der Taste links neben dem Y. Die drei Beispiele unter der Liste lesen sich so: Die erste Bedingung ist wahr, wenn die Sonde schneller als 20 m/s sinkt und noch Treibstoff hat. Die zweite ist wahr, wenn der Tank leer ist oder die Sonde weniger als 10 m hoch ist, und auch, wenn beides zutrifft. Die dritte ist wahr, wenn die Schubstufe nicht 0 ist.</p>
+<p>Verwechseln Sie die logischen Operatoren nicht mit den Bitoperatoren <code>&amp;</code> und <code>|</code> mit einfachem Zeichen. Diese verknüpfen die einzelnen Bits ihrer Operanden und gehören zu Termin 10. Wie gefährlich die Verwechslung ist, zeigen wir bei den typischen Fehlern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vorrang-erst-rechnen-dann-vergleichen-dann-verknüpfen" class="slide level2">
+<h2>Vorrang: erst rechnen, dann vergleichen, dann verknüpfen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>hoch     !   -x   (typ)   sizeof      rechts nach links</span>
+<span id="cb4-2"><a aria-label="2"></a>         *   /   %                    links nach rechts</span>
+<span id="cb4-3"><a aria-label="3"></a>         +   -                        links nach rechts</span>
+<span id="cb4-4"><a aria-label="4"></a>         &lt;   &lt;=   &gt;   &gt;=              links nach rechts</span>
+<span id="cb4-5"><a aria-label="5"></a>         ==   !=                      links nach rechts</span>
+<span id="cb4-6"><a aria-label="6"></a>         &amp;   (dann ^, |; Termin 10)   links nach rechts</span>
+<span id="cb4-7"><a aria-label="7"></a>         &amp;&amp;                           links nach rechts</span>
+<span id="cb4-8"><a aria-label="8"></a>         ||                           links nach rechts</span>
+<span id="cb4-9"><a aria-label="9"></a>niedrig  =   +=   -=   *=   /=        rechts nach links</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>hoehe - 100.0 &lt; 50.0 &amp;&amp; vs &lt; -10.0 || fuel == 0</code> bedeutet <code>((hoehe - 100.0 &lt; 50.0) &amp;&amp; (vs &lt; -10.0)) || (fuel == 0)</code></p>
+<aside class="notes">
+<p>Die Vorrangtabelle aus Termin 2 wächst um die neuen Operatoren; die Übersicht zeigt die Operatoren dieses Kurses von stark nach schwach bindend. Wie dort bestimmt der Vorrang nur, wie ein Ausdruck geklammert wird, nicht die zeitliche Reihenfolge der Auswertung; die legen UND und ODER mit der Kurzschlussauswertung auf der übernächsten Folie selbst fest. Die Bitoperatoren <code>&amp;</code>, <code>^</code> und das bitweise ODER, die Termin 10 behandelt, stehen zwischen den Gleichheitsvergleichen und dem logischen UND; das ist für einen typischen Fehler später wichtig. Das NICHT steht mit den anderen einstelligen Operatoren ganz oben. Darunter folgen wie bekannt Punkt- und Strichrechnung. Erst danach kommen die Vergleiche, wobei die Größenvergleiche etwas stärker binden als <code>==</code> und <code>!=</code>. Unter den Vergleichen stehen UND und ODER, und zwar UND über ODER, so wie in der Booleschen Algebra die Konjunktion vor der Disjunktion ausgewertet wird. Ganz unten bleiben die Zuweisungen.</p>
+<p>Die Reihenfolge ist so gewählt, dass die häufigsten Bedingungen ohne Klammern richtig gelesen werden: Zuerst wird gerechnet, dann verglichen, dann verknüpft. Im Beispiel unter der Tabelle ist <code>hoehe</code> wie in der Engine die Höhe über Null; die Landezone liegt bei 100 m. Zuerst wird <code>hoehe - 100.0</code> berechnet, dann mit 50.0 verglichen, dann der zweite Vergleich gebildet. Das UND fasst die beiden Vergleiche zusammen, weil es stärker bindet als das ODER, und das Ergebnis wird erst danach mit <code>fuel == 0</code> durch ODER verknüpft. In Worten: Die Bedingung ist wahr, wenn die Sonde weniger als 50 m über der Landezone schneller als 10 m/s sinkt, oder wenn der Tank leer ist.</p>
+<p>Eine Ausnahme verdient Vorsicht: Das NICHT bindet stärker als die Vergleiche. <code>!stufe == 5</code> bedeutet daher <code>(!stufe) == 5</code>. Weil <code>!stufe</code> nur 0 oder 1 sein kann, ist diese Bedingung nie wahr; gemeint war <code>!(stufe == 5)</code> oder einfacher <code>stufe != 5</code>. Die praktische Regel lautet deshalb: Setzen Sie Klammern, sobald UND und ODER gemischt vorkommen oder ein NICHT vor einem Vergleich steht. GCC 13.3 warnt mit <code>-Wall</code> bei beiden Fällen, beim Beispiel unter der Tabelle etwa mit „suggest parentheses around ‘&amp;&amp;’ within ‘||’“. Klammern verdeutlichen die Absicht und kosten keine Rechenzeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzschlussauswertung" class="slide level2">
+<h2>Kurzschlussauswertung</h2>
+<ul>
+<li><p><code>&amp;&amp;</code> und <code>||</code> werten <strong>von links nach rechts</strong> aus</p></li>
+<li><p>Steht das Ergebnis nach dem linken Operanden fest, wird der rechte <strong>nicht ausgewertet</strong></p></li>
+<li><p><code>a &amp;&amp; b</code>: Ist <code>a</code> falsch, ist das Ergebnis 0; <code>b</code> wird nicht ausgewertet</p></li>
+<li><p><code>a || b</code>: Ist <code>a</code> wahr, ist das Ergebnis 1; <code>b</code> wird nicht ausgewertet</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="co">// keine Division durch 0:</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> summe <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">50</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Die logischen Operatoren UND und ODER haben eine Eigenschaft, die sie von allen bisherigen Operatoren unterscheidet: Sie legen die Reihenfolge der Auswertung fest. Der linke Operand wird immer zuerst vollständig ausgewertet (C17, Abschnitte 6.5.13 und 6.5.14). Steht danach das Ergebnis schon fest, wird der rechte Operand gar nicht mehr ausgewertet. Für UND ist das der Fall, wenn der linke Operand falsch ist, denn dann ist das Ganze falsch, egal was rechts steht. Für ODER ist es der Fall, wenn der linke Operand wahr ist. Man nennt das Kurzschlussauswertung, englisch short-circuit evaluation.</p>
+<p>Das ist mehr als eine Optimierung. Man nutzt die Kurzschlussauswertung, um gefährliche Ausdrücke abzusichern. Im Beispiel soll ein Mittelwert <code>summe / n</code> nur dann mit 50 verglichen werden, wenn überhaupt Werte vorliegen. Ist <code>n</code> gleich 0, ist der linke Operand falsch, und die Division wird nicht ausgeführt. Eine ganzzahlige Division durch 0 wäre undefiniertes Verhalten; das Programm könnte abstürzen. Die Reihenfolge ist dabei entscheidend: <code>summe / n &gt; 50 &amp;&amp; n != 0</code> schützt nicht, weil die Division zuerst ausgewertet würde.</p>
+<p>Die Kurzschlussauswertung bedeutet auch, dass der rechte Operand möglicherweise nicht ausgeführt wird. Steht dort etwas mit Nebenwirkung, etwa eine Zuweisung oder ein Funktionsaufruf mit Ausgabe, dann hängt es vom linken Operanden ab, ob diese Nebenwirkung stattfindet. Das ist eine häufige Quelle schwer auffindbarer Fehler; schreiben Sie Anweisungen mit Nebenwirkungen deshalb nicht in Bedingungen, außer in bewährten Mustern wie dem folgenden mit <code>scanf</code>.</p>
+<p>Für die Bitoperatoren <code>&amp;</code> und <code>|</code> gilt die Kurzschlussauswertung nicht; sie werten immer beide Operanden aus.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="beispiel-eingabe-prüfen" class="slide level2">
+<h2>Beispiel: Eingabe prüfen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">double</span> h <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span>   <span class="co">// Fallhöhe in m</span></span>
+<span id="cb6-2"><a aria-label="2"></a></span>
+<span id="cb6-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"Fallhoehe in m: "</span><span class="op">);</span></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>h<span class="op">)</span> <span class="op">!=</span> <span class="dv">1</span> <span class="op">||</span> h <span class="op">&lt;=</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Eingabe</th>
+<th><code>scanf(…) != 1</code></th>
+<th><code>h &lt;= 0.0</code></th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>2600</code></td>
+<td>0</td>
+<td>0</td>
+<td>weiter rechnen</td>
+</tr>
+<tr class="even">
+<td><code>-5</code></td>
+<td>0</td>
+<td>1</td>
+<td>Meldung</td>
+</tr>
+<tr class="odd">
+<td><code>abc</code></td>
+<td>1</td>
+<td>nicht ausgewertet</td>
+<td>Meldung</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Das Beispiel erweitert den Fallrechner aus Labor 2 um die Prüfung, die dort in Teil D noch fehlte: Bei der Eingabe −5 rechnete das Programm mit einer negativen Fallhöhe und gab „nan“ aus. Jetzt prüft eine einzige Bedingung zwei Dinge nacheinander. Zuerst wird <code>scanf</code> aufgerufen; es liest die Eingabe, speichert bei Erfolg den Wert in <code>h</code> und liefert die Anzahl der gelesenen Werte zurück. Ist diese Anzahl nicht 1, ist der linke Operand des ODER wahr, die Bedingung steht fest, und das Programm gibt die Meldung aus.</p>
+<p>Nur wenn <code>scanf</code> erfolgreich war, wird der rechte Operand ausgewertet. Erst dann ist <code>h</code> mit einer Zahl aus der Eingabe belegt, und der Vergleich <code>h &lt;= 0.0</code> prüft den Wertebereich. Eine Fallhöhe von 0 oder weniger ist physikalisch sinnlos und wird ebenfalls abgelehnt. Die Tabelle zeigt die drei Fälle: Bei 2600 sind beide Operanden falsch, das Programm rechnet weiter. Bei −5 ist der erste Operand falsch, der zweite wahr. Bei <code>abc</code> ist bereits der erste Operand wahr; der zweite wird nicht ausgewertet. Das ist hier auch inhaltlich richtig, denn <code>h</code> hätte noch den Anfangswert 0.0 und würde nichts über die Eingabe aussagen.</p>
+<p>Der Aufruf von <code>scanf</code> in der Bedingung ist eine Nebenwirkung, die erwünscht ist und immer stattfindet, weil sie im linken Operanden steht. Dieses Muster „lesen und prüfen in einer Bedingung“ ist in C weit verbreitet. Die Initialisierung <code>h = 0.0</code> ist trotzdem sinnvoll: Sie stellt sicher, dass <code>h</code> auch nach einem Fehler einen definierten Wert hat. Eine Feinheit für Neugierige: <code>scanf</code> akzeptiert mit <code>%lf</code> auch die Eingabe <code>nan</code>. Weil jeder Vergleich mit NaN falsch ist, passiert sie die Prüfung <code>h &lt;= 0.0</code>; die Formulierung <code>!(h &gt; 0.0)</code> würde sie dagegen ablehnen. Mit <code>return 1</code> endet das Programm sofort und meldet dem Betriebssystem einen Fehler; das kennen Sie aus Labor 2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bedingungen-verneinen-de-morgan-regeln" class="slide level2">
+<h2>Bedingungen verneinen: De-Morgan-Regeln</h2>
+<p><span class="math display">\[\overline{a \wedge b} = \bar a \vee \bar b \qquad \overline{a \vee b} = \bar a \wedge \bar b\]</span></p>
+<p>In C: <code>!(a &amp;&amp; b)</code> ist gleichwertig zu <code>!a || !b</code>, <code>!(a || b)</code> zu <code>!a &amp;&amp; !b</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="op">!(</span>hoehe <span class="op">&gt;=</span> <span class="fl">200.0</span> <span class="op">&amp;&amp;</span> hoehe <span class="op">&lt;=</span> <span class="fl">1000.0</span><span class="op">)</span>  <span class="co">// Verneinung</span></span>
+<span id="cb7-2"><a aria-label="2"></a>hoehe <span class="op">&lt;</span> <span class="fl">200.0</span> <span class="op">||</span> hoehe <span class="op">&gt;</span> <span class="fl">1000.0</span>       <span class="co">// gleichwertig</span></span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="op">!(</span>fuel <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> vs <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span>              <span class="co">// Verneinung</span></span>
+<span id="cb7-5"><a aria-label="5"></a>fuel <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> vs <span class="op">&lt;=</span> <span class="fl">0.0</span>                <span class="co">// gleichwertig</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Einzelvergleiche kehren sich um: <code>&lt;</code> wird zu <code>&gt;=</code>, <code>==</code> zu <code>!=</code>.</p>
+<aside class="notes">
+<p>Häufig braucht man das Gegenteil einer Bedingung: Eine Warnung soll erscheinen, wenn die Höhe nicht im zulässigen Bereich liegt, oder eine Schleife soll laufen, solange ein Abbruchkriterium nicht erfüllt ist. Man kann einfach <code>!( … )</code> um die ganze Bedingung schreiben. Lesbarer ist es oft, die Verneinung in die Bedingung hineinzuziehen. Dafür gelten die De-Morgan-Regeln, benannt nach dem britischen Mathematiker Augustus De Morgan. In der Schreibweise der Booleschen Algebra, die Ihnen in der Digitaltechnik begegnet, stehen sie in der ersten Zeile: <span class="math inline">\(\wedge\)</span> bedeutet UND, <span class="math inline">\(\vee\)</span> ODER, und ein Strich über einem Ausdruck bedeutet NICHT. Darunter stehen dieselben Regeln in C. In Worten: Die Verneinung eines UND ist das ODER der Verneinungen, und die Verneinung eines ODER ist das UND der Verneinungen. Man vertauscht also UND und ODER und verneint jeden einzelnen Teil.</p>
+<p>Das erste Beispiel beschreibt einen Höhenbereich von 200 m bis 1000 m mit eingeschlossenen Grenzen. „Nicht im Bereich“ heißt: unter 200 m oder über 1000 m. Ein häufiger Fehler ist, das UND beizubehalten: <code>hoehe &lt; 200.0 &amp;&amp; hoehe &gt; 1000.0</code> kann nie wahr sein, weil keine Höhe zugleich unter 200 und über 1000 liegt. Das zweite Beispiel verneint ein ODER: Wenn nicht gilt, dass der Tank leer ist oder die Sonde steigt, dann ist der Tank nicht leer und die Sonde steigt nicht.</p>
+<p>Beim Verneinen der einzelnen Vergleiche kehrt sich jeder Operator um, und dabei wechselt die Grenze die Seite: Das Gegenteil von <code>hoehe &gt;= 200.0</code> ist <code>hoehe &lt; 200.0</code>, nicht <code>hoehe &lt;= 200.0</code>. Der Wert 200 gehört zum Bereich, also nicht zu seiner Verneinung. Prüfen Sie umgeformte Bedingungen deshalb immer an den Grenzwerten. Bei Gleitkommazahlen gilt diese Umkehrung für alle gewöhnlichen Zahlen; nur der Sonderwert NaN aus Termin 2 ist mit nichts vergleichbar und macht jeden Vergleich außer <code>!=</code> falsch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="von-der-anforderung-zur-bedingung" class="slide level2">
+<h2>Von der Anforderung zur Bedingung</h2>
+<p><em>„Die Warnung RESERVE erscheint, wenn weniger als 100 l im Tank sind, außer die Sonde ist schon gelandet.“</em></p>
+<ol type="1">
+<li>Teilaussagen: „weniger als 100 l“, „gelandet“</li>
+<li>Vergleiche: <code>fuel &lt; 100</code>, <code>gelandet == 1</code></li>
+<li>„wenn A, außer B“ = „A und nicht B“</li>
+<li>Bedingung: <code>if (fuel &lt; 100 &amp;&amp; gelandet == 0)</code></li>
+<li>Prüfen an Grenzen: <code>fuel</code> = 99, 100; <code>gelandet</code> = 0, 1</li>
+</ol>
+<aside class="notes">
+<p>Anforderungen liegen fast nie als Formel vor, sondern als Satz in einem Lastenheft. Das Beispiel zeigt ein Vorgehen in fünf Schritten, das sich für jede solche Übersetzung eignet. Die Variable <code>gelandet</code> ist eine didaktische Annahme für dieses Beispiel; sie soll 1 sein, sobald die Sonde aufgesetzt hat, sonst 0.</p>
+<p>Im ersten Schritt zerlegen Sie den Satz in Teilaussagen, die einzeln wahr oder falsch sein können: „weniger als 100 l im Tank“ und „die Sonde ist gelandet“. Im zweiten Schritt ordnen Sie jeder Teilaussage eine Variable und einen Vergleich zu. „Weniger als 100“ heißt <code>&lt; 100</code>, nicht <code>&lt;= 100</code>; die Grenze 100 selbst löst noch keine Warnung aus. Im dritten Schritt bestimmen Sie die Verknüpfung. Umgangssprachliche Wörter wie „außer“, „sofern nicht“ oder „es sei denn“ bedeuten ein UND mit einer Verneinung. „Oder“ ist in Anforderungen meist einschließend gemeint; ist ein ausschließendes Oder gemeint, steht dort „entweder … oder“.</p>
+<p>Im vierten Schritt schreiben Sie die Bedingung auf; im Block der <code>if</code>-Anweisung stünde dann die Ausgabe der Warnung, etwa <code>printf(" | RESERVE");</code>. <code>gelandet == 0</code> ließe sich auch als <code>!gelandet</code> schreiben; die ausführliche Form ist für Einsteiger leichter zu lesen. Im fünften Schritt prüfen Sie die Bedingung an den Grenzen und an allen Kombinationen: Bei 99 l erscheint die Warnung, bei 100 l nicht; nach der Landung erscheint sie nie. Bei zwei Teilaussagen sind das vier Kombinationen, die man vollständig durchgehen kann. Diese Prüfung entdeckt die meisten Fehler, bevor das Programm überhaupt läuft. Im Labor 3 schreiben Sie eine sehr ähnliche Reserve-Warnung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="gleitkommazahlen-vergleichen" class="slide level2">
+<h2>Gleitkommazahlen vergleichen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>summe <span class="op">==</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>             <span class="co">// falsch: 0</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>summe <span class="op">-</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span> <span class="co">// wahr: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>==</code> und <code>!=</code> mit <code>double</code> nur für exakt darstellbare Werte</li>
+<li>Toleranz passend zur Größe wählen (<code>fabs</code> aus <code>&lt;math.h&gt;</code>)</li>
+<li>Bei Schwellwerten genügt meist <code>&lt;</code> oder <code>&gt;</code>: kein Gleichheitsvergleich</li>
+</ul>
+<aside class="notes">
+<p>Aus Termin 2 wissen Sie, dass 0,1 im Dualsystem periodisch ist und als <code>double</code> nur näherungsweise gespeichert wird. Dasselbe gilt für 0,2 und 0,3. Die Summe der gespeicherten Näherungen für 0,1 und 0,2 ist nicht dasselbe Bitmuster wie die gespeicherte Näherung für 0,3; der Vergleich mit <code>==</code> ergibt deshalb 0, obwohl mathematisch Gleichheit gilt. Das Ergebnis haben wir mit GCC 13.3 auf x86-64 nachgeprüft; es folgt aber allgemein aus der Darstellung nach IEEE 754 mit 64 Bit.</p>
+<p>Bei Gleitkommazahlen fragt man deshalb nicht nach exakter Gleichheit, sondern danach, ob zwei Werte nahe genug beieinanderliegen. Die Funktion <code>fabs</code> aus <code>&lt;math.h&gt;</code> liefert den Betrag; der Ausdruck in der zweiten Zeile ist wahr, wenn die Abweichung kleiner als <span class="math inline">\(10^{-9}\)</span> ist. Die Toleranz ist keine Naturkonstante, sondern muss zur Größenordnung und Messgenauigkeit der Werte passen: Für eine Höhe in Metern, gemessen auf 0,1 m genau, wäre <code>1e-9</code> absurd klein; dort wäre eine Toleranz von einigen Zentimetern sinnvoll. Unter Linux brauchen Programme mit <code>fabs</code> beim Binden die Option <code>-lm</code>, wie die Engine.</p>
+<p>In Regelungen tritt das Problem seltener auf, als man befürchtet. Ein Schwellwert wird mit <code>&lt;</code> oder <code>&gt;</code> geprüft, und ob ein Messwert von −20,000000001 m/s die Schwelle −20 gerade noch unterschreitet, spielt für das Verhalten keine Rolle. Gefährlich ist der Gleichheitsvergleich, etwa <code>if (hoehe == 100.0)</code> als Landeerkennung: Die simulierte Höhe springt in Schritten von etwa 0,1 s · 20 m/s = 2 m und trifft 100,0 praktisch nie genau. Ganzzahlen wie <code>fuel</code> oder <code>stufe</code> vergleichen Sie dagegen bedenkenlos mit <code>==</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="typische-fehler-in-bedingungen" class="slide level2">
+<h2>Typische Fehler in Bedingungen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>stufe <span class="op">=</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>               <span class="co">// (1)</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span><span class="dv">0</span> <span class="op">&lt;</span> hoehe <span class="op">&lt;</span> <span class="dv">1000</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>        <span class="co">// (2)</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;</span> summe <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>  <span class="co">// (3)</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">);</span> <span class="op">{</span> … <span class="op">}</span>             <span class="co">// (4)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Fehler</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(1) <code>=</code> statt <code>==</code></td>
+<td><code>stufe</code> wird 5, Bedingung immer wahr</td>
+</tr>
+<tr class="even">
+<td>(2) Vergleichskette</td>
+<td><code>(0 &lt; hoehe) &lt; 1000</code>: immer wahr</td>
+</tr>
+<tr class="odd">
+<td>(3) <code>&amp;</code> statt <code>&amp;&amp;</code></td>
+<td>keine Kurzschlussauswertung: Division durch 0</td>
+</tr>
+<tr class="even">
+<td>(4) <code>;</code> nach <code>if</code></td>
+<td>leere Anweisung; Block läuft immer</td>
+</tr>
+</tbody>
+</table>
+<p>GCC 13.3 warnt mit <code>-Wall -Wextra</code> in allen vier Fällen.</p>
+<aside class="notes">
+<p>Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Programm. Keine tut, was gemeint war. GCC 13.3 warnt mit den Kursoptionen <code>-Wall -Wextra</code> bei allen vier; die Warnungen haben wir mit diesem Code nachgeprüft. Lesen Sie Warnungen deshalb immer, auch wenn das Programm entsteht.</p>
+<ol type="1">
+<li><p>Mit einem einfachen Gleichheitszeichen ist <code>stufe = 5</code> eine Zuweisung. Ihr Wert ist der zugewiesene Wert 5, und 5 gilt als wahr. Der Block wird also immer ausgeführt, und nebenbei ist der alte Wert von <code>stufe</code> überschrieben. GCC meldet „suggest parentheses around assignment used as truth value“.</p></li>
+<li><p>Die mathematische Schreibweise <span class="math inline">\(0 &lt; h &lt; 1000\)</span> gibt es in C nicht. Der Ausdruck wird von links nach rechts als <code>(0 &lt; hoehe) &lt; 1000</code> gelesen. Der innere Vergleich liefert 0 oder 1, und beide Werte sind kleiner als 1000; die Bedingung ist immer wahr, auch für eine Höhe von 5000 m. Richtig ist <code>0 &lt; hoehe &amp;&amp; hoehe &lt; 1000</code>.</p></li>
+<li><p>Mit einfachem <code>&amp;</code> steht der Bitoperator da. Für zwei Vergleiche, die nur 0 oder 1 liefern, ergibt er sogar dasselbe Ergebnis wie <code>&amp;&amp;</code>. Aber er wertet immer beide Operanden aus: Bei <code>n == 0</code> findet die Division durch 0 trotzdem statt. Bei Operanden, die nicht nur 0 oder 1 sind, kommt sogar ein anderes Ergebnis heraus: <code>2 &amp; 1</code> ist 0, <code>2 &amp;&amp; 1</code> ist 1.</p></li>
+<li><p>Das Semikolon direkt hinter der Bedingung ist eine leere Anweisung. Sie ist das, was <code>if</code> bedingt ausführt; der folgende Block steht für sich und wird immer ausgeführt. Dieser Fehler ist besonders tückisch, weil der Code richtig eingerückt aussieht. Verlässlich meldet ihn erst <code>-Wextra</code> („suggest braces around empty body“); die Warnung von <code>-Wall</code> hängt davon ab, wie der Code eingerückt ist.</p></li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-bedingungen-formulieren-und-prüfen" class="slide level2">
+<h2>Übung A: Bedingungen formulieren und prüfen</h2>
+<p><strong>Übungsblatt 3, Aufgabe 1 a–c</strong> · Bearbeitung 12 min · Besprechung 8 min</p>
+<ol type="a">
+<li>Drei Anforderungen aus dem Projekt als C-Bedingung</li>
+<li>Eine Bedingung aus a) mit De Morgan verneinen, ohne <code>!</code></li>
+<li>Fünf Zeilen mit Fehlern: Folge und Korrektur</li>
+<li>im Selbststudium: Werte von Ausdrücken mit Kurzschlussauswertung</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt und vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn. Teilaufgabe d) ist für das Selbststudium vorgesehen. Die Variablen und ihre Typen sind auf dem Blatt angegeben: <code>double abstand</code> (Abstand über der Landezone in m, wie in der Telemetrie aus Labor 2), <code>double vs</code> (Vertikalgeschwindigkeit in m/s, positiv nach oben), <code>int fuel</code> (Treibstoff in l) und <code>int stufe</code> (Schubstufe 0 bis 5).</p>
+<p><em>Musterlösung:</em> a) (1) „Die Sonde sinkt schneller als 30 m/s“: <code>vs &lt; -30.0</code>. (2) „Der Abstand liegt zwischen 200 m und 1000 m, Grenzen eingeschlossen“: <code>abstand &gt;= 200.0 &amp;&amp; abstand &lt;= 1000.0</code>. (3) „Warnung, wenn der Tank leer ist oder die Sonde näher als 50 m an der Landezone ist und dabei schneller als 10 m/s sinkt“: <code>fuel == 0 || (abstand &lt; 50.0 &amp;&amp; vs &lt; -10.0)</code>. Die Klammern sind wegen des Vorrangs von UND nicht nötig, verdeutlichen aber die Absicht.</p>
+<ol start="2" type="a">
+<li><p>Verneint wird (3), also „keine Warnung“. Nach De Morgan wird das ODER zum UND, und die verneinte UND-Verknüpfung in der Klammer wird ihrerseits zum ODER: <code>fuel != 0 &amp;&amp; (abstand &gt;= 50.0 || vs &gt;= -10.0)</code>. Hier sind die Klammern nötig, weil UND stärker bindet als ODER. In Worten: Es gibt keine Warnung, wenn Treibstoff vorhanden ist und die Sonde entweder noch mindestens 50 m entfernt ist oder höchstens 10 m/s sinkt.</p></li>
+<li><p>Die fünf Zeilen auf dem Blatt und ihre Korrekturen: <code>if (fuel = 0)</code> weist 0 zu, die Bedingung ist immer falsch, richtig <code>fuel == 0</code>. <code>if (-30.0 &lt; vs &lt; -20.0)</code> soll prüfen, ob <code>vs</code> zwischen −30 und −20 m/s liegt; es wird als <code>(-30.0 &lt; vs) &lt; -20.0</code> gelesen, und weil 0 und 1 beide nicht kleiner als −20 sind, ist die Bedingung nie wahr; richtig <code>vs &gt; -30.0 &amp;&amp; vs &lt; -20.0</code>. <code>if (vs &gt; 30.0)</code> prüft Steigen statt Sinken, richtig <code>vs &lt; -30.0</code>. <code>if (stufe == 4 || 5)</code> soll „Stufe 4 oder 5“ prüfen; der rechte Operand ist die Zahl 5, und 5 gilt als wahr, die Bedingung ist also immer wahr; richtig <code>stufe == 4 || stufe == 5</code>. <code>if (!fuel &gt; 10)</code> soll „nicht mehr als 10 l im Tank“ prüfen, bedeutet aber <code>(!fuel) &gt; 10</code> und ist nie wahr; richtig <code>fuel &lt;= 10</code> oder <code>!(fuel &gt; 10)</code>. GCC 13.3 warnt mit <code>-Wall -Wextra</code> bei der ersten, zweiten und fünften Zeile; die dritte und die vierte übersetzt es ohne jede Warnung.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> in a) (1) <code>vs &gt; 30.0</code> oder <code>vs &lt; 30.0</code>; in a) (2) die Kette <code>200 &lt;= abstand &lt;= 1000</code>; in b) die Klammern vergessen oder nur das äußere ODER umkehren; in c) die vierte Zeile für richtig halten, weil sie sich wie der Satz liest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="verzweigen-mit-if-und-switch" class="slide level2">
+<h2>Verzweigen mit <code>if</code> und <code>switch</code></h2>
+<p><strong>Bisher:</strong> Bedingungen mit Vergleichen, UND, ODER, NICHT; Kurzschlussauswertung.</p>
+<p><strong>Jetzt:</strong> Wie wählt ein Programm abhängig von einer Bedingung zwischen Anweisungen?</p>
+<aside class="notes">
+<p>Eine Bedingung allein bewirkt noch nichts; sie liefert nur einen Wert. Erst eine Verzweigung macht aus diesem Wert eine Entscheidung im Programmablauf: Ist die Bedingung wahr, wird ein Teil des Programms ausgeführt, sonst ein anderer oder gar keiner. Verzweigungen heißen auch Auswahl oder Selektion; sie sind neben der Folge von Anweisungen und der Wiederholung, die Termin 4 behandelt, eine der drei Grundstrukturen, aus denen sich jedes Programm zusammensetzt.</p>
+<p>C bietet zwei Anweisungen dafür. Die <code>if</code>-Anweisung prüft eine beliebige Bedingung und kennt zwei Wege, mit <code>else if</code> beliebig viele hintereinander. Die <code>switch</code>-Anweisung wählt anhand eines ganzzahligen Werts einen von mehreren Fällen aus. In diesem Abschnitt lernen Sie beide kennen, einschließlich zweier klassischer Fallen: des hängenden <code>else</code> und des Durchfallens bei <code>switch</code>. Ziel ist, dass Sie für gegebene Eingaben sicher vorhersagen können, welche Anweisungen ausgeführt werden; die Kurzübung am Ende prüft genau das.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="if-und-else" class="slide level2">
+<h2><code>if</code> und <code>else</code></h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a aria-label="2"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb10-4"><a aria-label="4"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-5"><a aria-label="5"></a><span class="op">}</span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="op">*</span>out_angle <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Bedingung in runden Klammern</li>
+<li>Block in geschweiften Klammern</li>
+<li><code>else</code>-Zweig ist optional</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph TD
+  B{"sinkt schneller&lt;br/&gt;als 20 m/s?"} --&gt;|ja| V["Schub 5"]
+  B --&gt;|nein| N["Schub 0"]
+  V --&gt; W["Winkel 0"]
+  N --&gt; W
+  style B fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>Die <code>if</code>-Anweisung besteht aus dem Schlüsselwort <code>if</code>, einer Bedingung in runden Klammern und einer Anweisung, die nur ausgeführt wird, wenn die Bedingung wahr ist, also einen Wert ungleich 0 hat (C17, Abschnitt 6.8.4.1). Folgt das Schlüsselwort <code>else</code> mit einer zweiten Anweisung, wird diese ausgeführt, wenn die Bedingung falsch ist. Genau einer der beiden Zweige läuft also, nie beide und nie keiner. Fehlt der <code>else</code>-Zweig, passiert bei falscher Bedingung nichts, und das Programm macht mit der Anweisung nach dem <code>if</code> weiter.</p>
+<p>Statt einer einzelnen Anweisung steht in der Regel ein Block: mehrere Anweisungen in geschweiften Klammern, die wie eine einzige Anweisung behandelt werden. C erlaubt es, die Klammern bei einer einzelnen Anweisung wegzulassen. Wir setzen sie im Kurs trotzdem immer, weil sonst beim späteren Ergänzen einer zweiten Zeile leicht ein Fehler entsteht; die nächste Folie zeigt einen solchen.</p>
+<p>Das Diagramm rechts stellt denselben Ablauf als Programmablaufplan dar; das Modulhandbuch nennt diese Darstellung Flussdiagramm. Die Raute ist eine Entscheidung mit zwei Ausgängen, beschriftet mit „ja“ und „nein“; die Rechtecke sind Anweisungen. Beide Wege führen wieder zusammen, und danach geht es gemeinsam weiter: Der Winkel wird in jedem Fall auf 0 gesetzt, weil diese Zeile hinter der ganzen <code>if</code>-Anweisung steht. Solche Diagramme helfen, verschachtelte Entscheidungen zu entwerfen, bevor man Code schreibt; die Rauten entsprechen dabei den Bedingungen, die Sie im vorigen Abschnitt formuliert haben. Eine zweite, für strukturierte Programme besser geeignete Darstellung, das Struktogramm, folgt nach der Mehrfachauswahl. Zur Einrückung: Der Compiler ignoriert sie, für Menschen ist sie aber das wichtigste Hilfsmittel, um zu erkennen, welche Zeilen zu welchem Zweig gehören. VS Code rückt automatisch ein, wenn Sie nach der öffnenden Klammer ENTER drücken.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="verschachtelung-und-das-hängende-else" class="slide level2">
+<h2>Verschachtelung und das hängende <code>else</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>fuel <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span></span>
+<span id="cb11-3"><a aria-label="3"></a>        <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="cf">else</span>                        <span class="co">// gehört zum inneren if!</span></span>
+<span id="cb11-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Tank leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ein <code>else</code> gehört zum <strong>nächsten vorangehenden</strong> <code>if</code> ohne <code>else</code>. Abhilfe: immer Klammern.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>fuel <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span> <span class="op">{</span> <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb12-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Tank leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Die <code>if</code>-Anweisung ist selbst eine Anweisung und darf deshalb in einem Zweig einer anderen <code>if</code>-Anweisung stehen. Man spricht von Verschachtelung. Im oberen Beispiel wollte die Programmiererin ausdrücken: Wenn Treibstoff vorhanden ist, prüfe die Geschwindigkeit; sonst melde „Tank leer“. Die Einrückung des <code>else</code> unter dem äußeren <code>if</code> zeigt diese Absicht.</p>
+<p>Der Compiler liest die Einrückung aber nicht. Für ihn gilt die Regel des C-Standards: Ein <code>else</code> gehört zum lexikalisch nächsten vorangehenden <code>if</code>, das noch kein <code>else</code> hat (C17, Abschnitt 6.8.4.1). Hier ist das das innere <code>if</code>. Das Programm meldet deshalb „Tank leer“, wenn Treibstoff vorhanden ist und die Sonde nicht schnell sinkt, und meldet bei leerem Tank gar nichts. Dieser Fehler heißt hängendes <code>else</code>, englisch dangling else. GCC warnt mit <code>-Wall</code> „suggest explicit braces to avoid ambiguous ‘else’“, aber nicht jeder Compiler tut das.</p>
+<p>Die untere Fassung behebt den Fehler mit geschweiften Klammern. Jetzt ist eindeutig, dass das <code>else</code> zum äußeren <code>if</code> gehört, weil der innere Block mit seiner schließenden Klammer endet. Zugleich zeigt sie den Stil, den wir im Kurs verwenden: Jeder Zweig bekommt Klammern, auch wenn er nur eine Anweisung enthält. Das kostet eine Zeile, verhindert aber diese Fehlerklasse vollständig. Verschachtelungen mit mehr als zwei Ebenen werden schnell unübersichtlich; oft lassen sie sich mit einer verknüpften Bedingung oder mit <code>else if</code> auf der nächsten Folie flacher schreiben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="mehrfachauswahl-mit-else-if" class="slide level2">
+<h2>Mehrfachauswahl mit <code>else if</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">int</span> phase<span class="op">;</span>                         <span class="co">// Flugphase</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&gt;</span> <span class="fl">1000.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-3"><a aria-label="3"></a>    phase <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>                     <span class="co">// Anflug</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&gt;</span> <span class="fl">200.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-5"><a aria-label="5"></a>    phase <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>                     <span class="co">// Sinkflug</span></span>
+<span id="cb13-6"><a aria-label="6"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb13-7"><a aria-label="7"></a>    phase <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                     <span class="co">// Landung</span></span>
+<span id="cb13-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><code>abstand</code> in m</th>
+<th>2500</th>
+<th>1000</th>
+<th>500</th>
+<th>200</th>
+<th>50</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>phase</code></td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Oft gibt es mehr als zwei Möglichkeiten. Die Flugphase der Sonde soll hier aus dem Abstand über der Landezone bestimmt werden: über 1000 m Anflug, über 200 m Sinkflug, darunter Landung. Die Phasen sind als ganze Zahlen 1 bis 3 codiert; die Kommentare nennen ihre Bedeutung. In Termin 8 lernen Sie mit <code>enum</code> eine Möglichkeit, solchen Zahlen Namen zu geben.</p>
+<p>C hat dafür kein eigenes Schlüsselwort. Man setzt in den <code>else</code>-Zweig einfach die nächste <code>if</code>-Anweisung; geschrieben in einer Zeile als <code>else if</code> entsteht eine Kette. Ausgewertet wird von oben nach unten. Die erste Bedingung, die wahr ist, bestimmt den ausgeführten Zweig; alle folgenden werden übersprungen. Trifft keine Bedingung zu, läuft der abschließende <code>else</code>-Zweig. Er fängt alle übrigen Fälle auf und sorgt dafür, dass <code>phase</code> in jedem Fall einen Wert erhält.</p>
+<p>Die Tabelle zeigt das Ergebnis für einige Abstände, darunter die beiden Grenzwerte. Bei genau 1000 m ist <code>abstand &gt; 1000.0</code> falsch, aber <code>abstand &gt; 200.0</code> wahr: Phase 2. Bei genau 200 m sind beide Bedingungen falsch: Phase 3. Ob die Grenzwerte zur oberen oder unteren Phase gehören sollen, ist eine Festlegung der Anforderung; das Programm muss sie mit <code>&gt;</code> oder <code>&gt;=</code> genau so umsetzen. Beachten Sie auch, dass die zweite Bedingung nicht <code>abstand &gt; 200.0 &amp;&amp; abstand &lt;= 1000.0</code> lauten muss: Wer den zweiten Zweig erreicht, hat die erste Bedingung schon nicht erfüllt. Diese Eigenschaft der Kette ist praktisch, macht aber die Reihenfolge der Bedingungen wichtig, wie die nächste Folie zeigt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reihenfolge-in-der-kette" class="slide level2">
+<h2>Reihenfolge in der Kette</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&gt;</span> <span class="fl">200.0</span><span class="op">)</span> <span class="op">{</span>          <span class="co">// schwächere zuerst</span></span>
+<span id="cb14-2"><a aria-label="2"></a>    phase <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&gt;</span> <span class="fl">1000.0</span><span class="op">)</span> <span class="op">{</span>  <span class="co">// nie erreicht</span></span>
+<span id="cb14-4"><a aria-label="4"></a>    phase <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb14-6"><a aria-label="6"></a>    phase <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Jeder Abstand über 1000 m ist auch über 200 m: Phase 1 kommt nie vor</li>
+<li>Regel: von der engsten zur weitesten Bedingung prüfen</li>
+<li>Gegenprobe mit je einem Wert aus jedem Bereich</li>
+</ul>
+<aside class="notes">
+<p>Vertauscht man in der Kette die ersten beiden Bedingungen, übersetzt der Compiler das Programm ohne Warnung, aber es ist falsch. Ein Abstand von 2500 m erfüllt bereits die erste Bedingung <code>abstand &gt; 200.0</code> und landet in Phase 2. Die zweite Bedingung wird nur geprüft, wenn der Abstand höchstens 200 m beträgt; dann kann er nicht über 1000 m liegen. Der Zweig für Phase 1 ist damit unerreichbar.</p>
+<p>Die Ursache ist, dass die Bereiche der beiden Bedingungen ineinander liegen: Jeder Wert über 1000 erfüllt auch „über 200“. Bei solchen geschachtelten Schwellen muss die engste Bedingung, also die mit der höchsten Schwelle, zuerst stehen. Alternativ kann man jeden Bereich vollständig mit beiden Grenzen beschreiben, etwa <code>abstand &gt; 200.0 &amp;&amp; abstand &lt;= 1000.0</code>; dann ist die Reihenfolge gleichgültig, aber die Bedingungen werden länger, und man muss sorgfältig darauf achten, dass die Bereiche lückenlos aneinander anschließen.</p>
+<p>Den Fehler findet man zuverlässig mit einer einfachen Gegenprobe: Wählen Sie aus jedem Bereich einen Wert und verfolgen Sie, welcher Zweig ausgeführt wird. Für 2500 m ergibt die fehlerhafte Kette Phase 2 statt 1; damit ist der Fehler entdeckt. Diese Technik, für jeden Bereich und jede Grenze einen Testwert zu wählen, heißt Randwertanalyse; sie begegnet Ihnen in Termin 10 und im Labor 11 wieder.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abläufe-darstellen-struktogramm" class="slide level2">
+<h2>Abläufe darstellen: Struktogramm</h2>
+<p><img data-src="../assets/images/struktogramm_verzweigung.png" style="width:88.0%" alt="Zwei Struktogramme: links die Verzweigung des Fallschirm-Reglers mit den Zweigen „Schub = 5“ und „Schub = 0“ und dem gemeinsamen Block „Winkel = 0“; rechts die Flugphase als geschachtelte Verzweigung mit den Ergebnissen 1, 2 und 3."></p>
+<ul>
+<li>Jeder Block hat genau einen Eingang (oben) und einen Ausgang (unten)</li>
+<li>Verzweigung: Bedingung im Kopf, „ja“ links, „nein“ rechts; leerer Zweig: ∅</li>
+</ul>
+<aside class="notes">
+<p>Neben dem Programmablaufplan auf der Folie „<code>if</code> und <code>else</code>“ gibt es eine zweite verbreitete Darstellung für Abläufe: das Struktogramm, nach seinen Erfindern auch Nassi-Shneiderman-Diagramm genannt. Beide sind genormt, der Programmablaufplan in DIN 66001, das Struktogramm in DIN 66261. Ein Struktogramm besteht aus Rechtecken, die von oben nach unten durchlaufen werden. Eine einfache Anweisung ist ein Rechteck mit ihrem Text. Mehrere Anweisungen nacheinander sind übereinanderliegende Rechtecke, so wie „Winkel = 0“ im linken Diagramm unter der Verzweigung steht.</p>
+<p>Eine Verzweigung zeichnet man als Rechteck mit zwei Diagonalen: Oben im entstehenden Dreieck steht die Bedingung, links unten „ja“, rechts unten „nein“. Darunter teilt sich das Diagramm in zwei Spalten, die den beiden Zweigen entsprechen; am Ende der Spalten laufen sie wieder zur vollen Breite zusammen. Das linke Diagramm ist der Fallschirm-Regler aus Labor 1. Das rechte zeigt die Flugphase aus der Folie „Mehrfachauswahl mit <code>else if</code>“: Die <code>else if</code>-Kette erscheint als zweite Verzweigung im Nein-Zweig der ersten, genau so, wie C sie auch verarbeitet. Fehlt ein <code>else</code>-Zweig, bleibt die betreffende Spalte leer oder wird mit dem Zeichen ∅ für „keine Anweisung“ markiert. Die Breite der Spalten ist frei wählbar und richtet sich nach dem Platzbedarf.</p>
+<p>Gegenüber dem Programmablaufplan hat das Struktogramm eine wichtige Eigenschaft: Jeder Block hat genau einen Eingang oben und einen Ausgang unten. Beliebige Sprünge kreuz und quer, wie sie ein Programmablaufplan mit Pfeilen erlaubt, lassen sich nicht zeichnen. Ein Struktogramm erzwingt damit strukturierte Programmierung aus den Grundbausteinen Folge, Verzweigung und Wiederholung, und es lässt sich Zeile für Zeile in C übersetzen. Die Wiederholung lernen Sie in Termin 4 kennen. Im Übungsblatt zeichnen Sie ein Struktogramm für eine Bewertungskette; in der Klausur kann ein Struktogramm sowohl als Vorgabe für ein Programm als auch als gesuchte Darstellung vorkommen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="switch-auswahl-nach-einem-ganzzahligen-wert" class="slide level2">
+<h2><code>switch</code>: Auswahl nach einem ganzzahligen Wert</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="cf">switch</span> <span class="op">(</span>phase<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="cf">case</span> <span class="dv">1</span><span class="op">:</span></span>
+<span id="cb15-3"><a aria-label="3"></a>    printf<span class="op">(</span><span class="st">"Anflug"</span><span class="op">);</span></span>
+<span id="cb15-4"><a aria-label="4"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb15-5"><a aria-label="5"></a><span class="cf">case</span> <span class="dv">2</span><span class="op">:</span></span>
+<span id="cb15-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"Sinkflug"</span><span class="op">);</span></span>
+<span id="cb15-7"><a aria-label="7"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb15-8"><a aria-label="8"></a><span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
+<span id="cb15-9"><a aria-label="9"></a>    printf<span class="op">(</span><span class="st">"Landung"</span><span class="op">);</span></span>
+<span id="cb15-10"><a aria-label="10"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb15-11"><a aria-label="11"></a><span class="cf">default</span><span class="op">:</span></span>
+<span id="cb15-12"><a aria-label="12"></a>    printf<span class="op">(</span><span class="st">"unbekannt"</span><span class="op">);</span></span>
+<span id="cb15-13"><a aria-label="13"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb15-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Für die Ausgabe der Flugphase als Text wäre eine <code>else if</code>-Kette mit <code>phase == 1</code>, <code>phase == 2</code> und so weiter möglich. C bietet dafür eine übersichtlichere Anweisung: <code>switch</code>. In runden Klammern steht ein Ausdruck mit ganzzahligem Typ, etwa eine <code>int</code>-Variable (C17, Abschnitt 6.8.4.2). Im Block folgen Marken der Form <code>case Konstante:</code>. Das Programm springt zu der Marke, deren Konstante gleich dem Wert des Ausdrucks ist, und führt von dort an die Anweisungen aus.</p>
+<p>Die Anweisung <code>break</code> beendet die <code>switch</code>-Anweisung; das Programm macht mit der ersten Anweisung nach der schließenden Klammer weiter. Ohne <code>break</code> liefe es in die Anweisungen der nächsten Marke weiter, wie die folgende Folie zeigt. Die Marke <code>default</code> fängt alle Werte auf, für die keine <code>case</code>-Marke existiert. Fehlt sie und passt keine Marke, wird im Block nichts ausgeführt. Im Beispiel gibt <code>default</code> „unbekannt“ aus; eine Phase 0 oder 7 ist ein Programmfehler, und diese Ausgabe macht ihn sichtbar, statt ihn zu verschweigen. Das <code>break</code> hinter <code>default</code> ist nicht nötig, weil danach ohnehin der Block endet; viele Programmierrichtlinien verlangen es trotzdem, damit eine später angefügte Marke nicht versehentlich erreicht wird.</p>
+<p>Für <code>switch</code> gelten zwei Einschränkungen. Der Ausdruck muss ganzzahlig sein; <code>double</code>-Werte oder Zeichenketten sind nicht erlaubt. Die <code>case</code>-Werte müssen Konstanten sein, die der Compiler kennt, und dürfen nicht doppelt vorkommen. Bereiche wie „über 200“ lassen sich daher nicht als Marke schreiben. Erlaubt sind dagegen Zeichenkonstanten wie <code>case 'j':</code>, denn ein <code>char</code> ist eine ganze Zahl, wie Sie aus Termin 2 wissen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="break-und-durchfallen" class="slide level2">
+<h2><code>break</code> und Durchfallen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="cf">switch</span> <span class="op">(</span>stufe<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="cf">case</span> <span class="dv">0</span><span class="op">:</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    printf<span class="op">(</span><span class="st">"aus"</span><span class="op">);</span></span>
+<span id="cb16-4"><a aria-label="4"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="cf">case</span> <span class="dv">1</span><span class="op">:</span> <span class="cf">case</span> <span class="dv">2</span><span class="op">:</span> <span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
+<span id="cb16-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"bremst nicht"</span><span class="op">);</span>    <span class="co">// p &lt; g</span></span>
+<span id="cb16-7"><a aria-label="7"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb16-8"><a aria-label="8"></a><span class="cf">case</span> <span class="dv">4</span><span class="op">:</span> <span class="cf">case</span> <span class="dv">5</span><span class="op">:</span></span>
+<span id="cb16-9"><a aria-label="9"></a>    printf<span class="op">(</span><span class="st">"bremst"</span><span class="op">);</span>          <span class="co">// p &gt; g</span></span>
+<span id="cb16-10"><a aria-label="10"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb16-11"><a aria-label="11"></a><span class="cf">default</span><span class="op">:</span></span>
+<span id="cb16-12"><a aria-label="12"></a>    printf<span class="op">(</span><span class="st">"ungueltig"</span><span class="op">);</span></span>
+<span id="cb16-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fehlt ein <code>break</code>, läuft das Programm in die nächste Marke weiter. GCC warnt mit <code>-Wextra</code>: „this statement may fall through“.</p>
+<aside class="notes">
+<p>Die Marken einer <code>switch</code>-Anweisung sind nur Einsprungpunkte, keine abgeschlossenen Zweige. Nach dem Sprung führt das Programm alle folgenden Anweisungen im Block der Reihe nach aus, über weitere Marken hinweg, bis es auf ein <code>break</code> oder das Ende des Blocks trifft. Dieses Verhalten heißt Durchfallen, englisch fall-through.</p>
+<p>Gezielt eingesetzt ist das Durchfallen nützlich: Stehen mehrere Marken unmittelbar hintereinander, hier platzsparend in einer Zeile, teilen sie sich dieselben Anweisungen. Im Beispiel werden die Schubstufen nach ihrer Wirkung eingeteilt. Stufe <span class="math inline">\(p\)</span> beschleunigt die Sonde mit <span class="math inline">\(p\,\mathrm{m/s^2}\)</span> nach oben, die Fallbeschleunigung beträgt <span class="math inline">\(3{,}711\,\mathrm{m/s^2}\)</span>. Die Stufen 1 bis 3 bremsen deshalb einen Fall nicht, sie verlangsamen nur die Zunahme der Sinkgeschwindigkeit; erst die Stufen 4 und 5 bremsen. Für <code>stufe = 2</code> springt das Programm zur Marke <code>case 2:</code>, läuft über <code>case 3:</code> hinweg, gibt „bremst nicht“ aus und verlässt die Anweisung mit <code>break</code>.</p>
+<p>Unbeabsichtigt ist das Durchfallen ein häufiger Fehler: Fehlt nach <code>printf("aus")</code> das <code>break</code>, gibt das Programm für Stufe 0 „ausbremst nicht“ aus. GCC erkennt solche Stellen mit der Option <code>-Wextra</code>, die wir im Kurs immer verwenden, und warnt „this statement may fall through“. Aufeinanderfolgende Marken ohne Anweisung dazwischen wie <code>case 1: case 2:</code> lösen die Warnung nicht aus; sie gelten als offensichtlich beabsichtigt. Das haben wir mit GCC 13.3 geprüft. Die Kurzübung gleich zeigt, wie man das Durchfallen Schritt für Schritt verfolgt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="if-kette-oder-switch" class="slide level2">
+<h2><code>if</code>-Kette oder <code>switch</code>?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kriterium</th>
+<th><code>if</code> / <code>else if</code></th>
+<th><code>switch</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Art der Bedingung</td>
+<td>beliebig: Bereiche, Verknüpfungen</td>
+<td>Gleichheit mit Konstanten</td>
+</tr>
+<tr class="even">
+<td>Typ</td>
+<td>jeder, auch <code>double</code></td>
+<td>nur ganzzahlig</td>
+</tr>
+<tr class="odd">
+<td>typischer Einsatz</td>
+<td>Schwellwerte, Messgrößen</td>
+<td>Stufen, Phasen, Zustände, Menüs</td>
+</tr>
+<tr class="even">
+<td>unerwartete Werte</td>
+<td>letztes <code>else</code></td>
+<td><code>default</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Beide Anweisungen wählen zwischen mehreren Wegen; welche besser passt, hängt von der Art der Entscheidung ab. Die <code>if</code>-Kette ist allgemeiner. Sie prüft beliebige Bedingungen, also auch Bereiche wie „über 200 m“, Verknüpfungen mehrerer Größen und Gleitkommazahlen. Für Entscheidungen anhand von Messgrößen und Schwellwerten ist sie deshalb die richtige Wahl; die Flugphase nach dem Abstand ist ein Beispiel.</p>
+<p><code>switch</code> kann nur prüfen, ob ein ganzzahliger Wert gleich einer von mehreren Konstanten ist. Dafür ist es übersichtlicher, wenn viele einzelne Werte unterschieden werden müssen: Schubstufen, codierte Flugphasen, die Zustände eines Automaten oder die Auswahl in einem Menü. Ein Compiler kann <code>switch</code> außerdem oft effizienter übersetzen, etwa als Sprungtabelle; für die Programme dieses Kurses spielt das aber keine Rolle.</p>
+<p>Typisch ist auch die Kombination: Eine <code>if</code>-Kette bestimmt aus einem Messwert eine codierte Phase, und ein <code>switch</code> entscheidet anhand dieser Phase, was zu tun ist. Genau diese Aufteilung verwenden Sie in Labor 3 in der Zusatzaufgabe und ab Labor 9 im Zustandsautomaten. In beiden Fällen gehört ein Auffangzweig dazu, also das letzte <code>else</code> bzw. <code>default</code>, damit unerwartete Werte nicht stillschweigend übergangen werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzübung-switch-ohne-break" class="slide level2">
+<h2>Kurzübung: <code>switch</code> ohne <code>break</code></h2>
+<p><strong>Übungsblatt 3, Aufgabe 2</strong> · 5 min + 5 min Besprechung</p>
+<div style="font-size: 0.85em;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="cf">switch</span> <span class="op">(</span>stufe<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="cf">case</span> <span class="dv">0</span><span class="op">:</span></span>
+<span id="cb17-3"><a aria-label="3"></a>    printf<span class="op">(</span><span class="st">"aus "</span><span class="op">);</span></span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-5"><a aria-label="5"></a><span class="cf">case</span> <span class="dv">1</span><span class="op">:</span> <span class="cf">case</span> <span class="dv">2</span><span class="op">:</span> <span class="cf">case</span> <span class="dv">3</span><span class="op">:</span></span>
+<span id="cb17-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"schwach "</span><span class="op">);</span></span>
+<span id="cb17-7"><a aria-label="7"></a><span class="cf">case</span> <span class="dv">4</span><span class="op">:</span></span>
+<span id="cb17-8"><a aria-label="8"></a>    printf<span class="op">(</span><span class="st">"mittel "</span><span class="op">);</span></span>
+<span id="cb17-9"><a aria-label="9"></a><span class="cf">case</span> <span class="dv">5</span><span class="op">:</span></span>
+<span id="cb17-10"><a aria-label="10"></a>    printf<span class="op">(</span><span class="st">"voll "</span><span class="op">);</span></span>
+<span id="cb17-11"><a aria-label="11"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-12"><a aria-label="12"></a><span class="cf">default</span><span class="op">:</span></span>
+<span id="cb17-13"><a aria-label="13"></a>    printf<span class="op">(</span><span class="st">"ungueltig "</span><span class="op">);</span></span>
+<span id="cb17-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Welche Ausgabe entsteht für <code>stufe</code> = 0, 3, 4, 5 und 7? Korrigieren Sie: genau ein Wort je Stufe.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln, ohne Rechner. Verfolgen Sie für jeden Wert, zu welcher Marke das Programm springt und wo es den Block verlässt.</p>
+<p><em>Musterlösung:</em> a) Für <code>stufe = 0</code> springt das Programm zu <code>case 0:</code>, gibt „aus“ aus und verlässt den Block mit <code>break</code>. Für <code>stufe = 3</code> springt es zu <code>case 3:</code>, gibt „schwach“ aus, fällt mangels <code>break</code> durch zu <code>case 4:</code> und <code>case 5:</code> und gibt „schwach mittel voll“ aus; erst das <code>break</code> nach „voll“ beendet die Anweisung. Für <code>stufe = 4</code> erscheint entsprechend „mittel voll“, für <code>stufe = 5</code> nur „voll“. Für <code>stufe = 7</code> gibt es keine passende Marke, das Programm springt zu <code>default</code> und gibt „ungueltig“ aus. Die Werte haben wir mit GCC 13.3 nachgeprüft; GCC warnt dabei mit <code>-Wextra</code> zweimal vor dem Durchfallen.</p>
+<ol start="2" type="a">
+<li>Nach <code>printf("schwach ");</code> und nach <code>printf("mittel ");</code> fehlt je ein <code>break</code>. Mit diesen beiden Ergänzungen gibt jede Stufe genau ein Wort aus. Die Marken <code>case 1:</code> und <code>case 2:</code> brauchen kein <code>break</code>, denn sie sollen absichtlich dasselbe ausgeben wie Stufe 3.</li>
+</ol>
+<p><em>Typische Fehler:</em> annehmen, dass nur die Anweisungen „unter“ der passenden Marke ausgeführt werden; bei Stufe 7 nichts ausgeben, obwohl <code>default</code> existiert; in b) auch nach <code>case 1:</code> und <code>case 2:</code> ein <code>break</code> einfügen, wodurch diese Stufen gar nichts mehr ausgeben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="schwellwerte-und-hysterese" class="slide level2">
+<h2>Schwellwerte und Hysterese</h2>
+<p><strong>Bisher:</strong> Bedingungen und Verzweigungen; Ablauf für einzelne Eingaben vorhersagen.</p>
+<p><strong>Jetzt:</strong> Was geschieht, wenn eine Verzweigung immer wieder mit neuen Messwerten entscheidet?</p>
+<aside class="notes">
+<p>Bisher haben wir jede Verzweigung für einen einzelnen Satz von Eingaben betrachtet. Ein Regler entscheidet aber nicht einmal, sondern immer wieder: Ein Thermostat bei jeder neuen Temperaturmessung, die Steuerung der Sonde alle 0,1 s. Was dabei geschieht, hängt nicht nur von der Bedingung ab, sondern auch davon, wie sich der Messwert von Entscheidung zu Entscheidung verändert. In diesem Abschnitt kehren wir zur Einstiegsfrage zurück.</p>
+<p>Wir beginnen mit dem einfachsten Regler, dem Zweipunktregler mit einem Schwellwert, und verfolgen ihn an einer Messwertfolge. Dabei zeigt sich ein Problem, das in der Technik als Flattern bekannt ist; die Telemetrie der Sonde aus Labor 1 zeigt es ebenfalls. Die Lösung heißt Hysterese: zwei Schwellwerte und ein gespeicherter Schaltzustand. Sie ist ein Grundprinzip der Elektrotechnik und begegnet Ihnen in Thermostaten, Füllstandsregelungen, Schmitt-Triggern und Spannungsüberwachungen. Mit ihr beantworten wir die Einstiegsfrage und bereiten Labor 3 vor.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zweipunktregler-mit-einem-schwellwert" class="slide level2">
+<h2>Zweipunktregler mit einem Schwellwert</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>temp <span class="op">&lt;</span> <span class="fl">20.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb18-2"><a aria-label="2"></a>    heizung <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>    <span class="co">// ein</span></span>
+<span id="cb18-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb18-4"><a aria-label="4"></a>    heizung <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>    <span class="co">// aus</span></span>
+<span id="cb18-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Messgröße: <code>temp</code> in °C, Stellwert: <code>heizung</code> (0 oder 1)</li>
+<li>Schwellwert: <span class="math inline">\(20\,^\circ\mathrm{C}\)</span></li>
+<li>Der Abschnitt läuft bei <strong>jeder neuen Messung</strong> erneut</li>
+</ul>
+<aside class="notes">
+<p>Ein Zweipunktregler kennt nur zwei Stellwerte: ein oder aus, Vollgas oder kein Schub. Er vergleicht eine Messgröße mit einem Schwellwert und wählt danach den Stellwert. Die Regel aus der Einstiegsfrage lässt sich mit dem Wissen dieses Termins direkt hinschreiben: Liegt die gemessene Temperatur unter 20 °C, wird geheizt, sonst nicht. Die Variable <code>heizung</code> steht für den Stellwert, der an das Relais der Heizung weitergegeben wird; 1 bedeutet ein, 0 aus. Die Gliederung nennt einen solchen Regler auch Bang-Bang-Regler.</p>
+<p>Entscheidend ist die letzte Zeile der Folie. Der Codeabschnitt wird nicht einmal ausgeführt, sondern bei jeder neuen Messung, im Beispiel einmal pro Minute. Wie ein Programm einen Abschnitt wiederholt, lernen Sie in Termin 4; die Engine der Sonde tut es bereits, indem sie Ihre Steuerfunktion in jedem Simulationsschritt aufruft. Für die folgenden Überlegungen genügt die Vorstellung: Es kommt ein neuer Messwert, der Abschnitt läuft, ein neuer Stellwert entsteht.</p>
+<p>Der Regler hat eine bemerkenswerte Eigenschaft: Seine Entscheidung hängt nur vom aktuellen Messwert ab. Was er bei der vorigen Messung entschieden hat, spielt keine Rolle. Bei einer Temperatur von 19,9 °C heizt er, bei 20,0 °C nicht, egal ob die Heizung vorher an oder aus war. Ob das genügt, zeigt die Messwertfolge auf der nächsten Folie.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flattern-am-schwellwert" class="slide level2">
+<h2>Flattern am Schwellwert</h2>
+<p>Messwerte jede Minute (didaktische Annahme), Regel: ein unter <span class="math inline">\(20{,}0\,^\circ\mathrm{C}\)</span></p>
+<div style="font-size: 0.8em;">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Minute</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>°C</td>
+<td>20,2</td>
+<td>19,9</td>
+<td>20,1</td>
+<td>19,8</td>
+<td>20,0</td>
+<td>19,7</td>
+<td>19,4</td>
+<td>19,9</td>
+<td>20,3</td>
+<td>20,6</td>
+<td>20,4</td>
+<td>19,6</td>
+</tr>
+<tr class="even">
+<td>Heizung</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>7 Schaltvorgänge in 12 Minuten, davon 5 in den ersten 6 Minuten</li>
+<li>Ursache: Messwerte schwanken um die Schwelle</li>
+<li>Folgen: Verschleiß von Relais und Ventilen, Geräusche, Störungen</li>
+</ul>
+<aside class="notes">
+<p>Die Tabelle verfolgt den Regler über zwölf Minuten. Die Temperaturen sind eine didaktische Annahme: Der Raum liegt nahe bei 20 °C, und die Messwerte schwanken um einige Zehntel, wie in der Einstiegsfrage beschrieben. Der Einfachheit halber betrachten wir die Folge als gegeben; in Wirklichkeit würde die Heizung die Temperatur ihrerseits beeinflussen, aber träge, über viele Minuten. Vor der ersten Messung ist die Heizung aus.</p>
+<p>In Minute 1 liegen 20,2 °C an, nicht unter 20, also bleibt die Heizung aus. In Minute 2 schaltet sie bei 19,9 °C ein, in Minute 3 bei 20,1 °C wieder aus, und so weiter. Achten Sie auf Minute 5: Genau 20,0 °C sind nicht kleiner als 20,0, die Heizung geht aus. Zählen Sie die Wechsel zwischen 0 und 1, einschließlich des Wechsels von „aus“ vor Beginn auf „ein“ in Minute 2: Es sind sieben Schaltvorgänge in zwölf Minuten.</p>
+<p>Dieses schnelle Hin- und Herschalten nahe dem Schwellwert heißt Flattern. Seine Ursache ist nicht ein Fehler im Programm: Die Bedingung tut genau, was sie soll. Die Ursache liegt darin, dass schon kleinste Schwankungen des Messwerts die Schwelle überschreiten und jede Überschreitung sofort zu einer neuen Entscheidung führt. Die Folgen sind real: Ein Relais oder ein Ventil verschleißt mit jedem Schaltvorgang, ein Brenner zündet bei jedem Einschalten neu, und das ständige Klicken ist hörbar. In elektronischen Schaltungen erzeugt ein flatternder Ausgang Störimpulse. Ob wenigstens die Temperatur gut gehalten wird, spielt dafür keine Rolle; der Regler arbeitet unnötig hart.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flattern-im-lander" class="slide level2">
+<h2>Flattern im Lander</h2>
+<p>Fallschirm aus Labor 1, Telemetrie ab dem ersten Bremsen (Szenario 0):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a aria-label="1"></a>t =   5.3 s | V = -19.67 m/s | Schub = 0</span>
+<span id="cb19-2"><a aria-label="2"></a>t =   5.4 s | V = -20.04 m/s | Schub = 5</span>
+<span id="cb19-3"><a aria-label="3"></a>t =   5.5 s | V = -19.91 m/s | Schub = 0</span>
+<span id="cb19-4"><a aria-label="4"></a>t =   5.6 s | V = -20.28 m/s | Schub = 5</span>
+<span id="cb19-5"><a aria-label="5"></a>t =   5.7 s | V = -20.15 m/s | Schub = 5</span>
+<span id="cb19-6"><a aria-label="6"></a>t =   5.8 s | V = -20.02 m/s | Schub = 5</span>
+<span id="cb19-7"><a aria-label="7"></a>t =   5.9 s | V = -19.89 m/s | Schub = 0</span>
+<span id="cb19-8"><a aria-label="8"></a>t =   6.0 s | V = -20.27 m/s | Schub = 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>653 Wechsel der Schubstufe in 1319 Simulationsschritten bis zur Landung</p>
+<aside class="notes">
+<p>Die Sonde zeigt dasselbe Verhalten. Der Auszug stammt aus einem echten Lauf der Engine 2.0 mit dem Fallschirm-Regler aus Labor 1 im Szenario 0, übersetzt mit GCC 13.3 unter Linux. Wir haben dafür eine Telemetriezeile mit Zeit, Vertikalgeschwindigkeit und der gewählten Schubstufe ausgegeben. In jeder Zeile steht die Geschwindigkeit, die die Steuerung beim Aufruf erhält, und die Schubstufe, die sie daraufhin wählt.</p>
+<p>Bis 5,3 s fällt die Sonde frei. Bei 5,4 s unterschreitet sie erstmals −20 m/s, und die Steuerung gibt Vollgas. Mit Schubstufe 5 bleibt nach Abzug der Fallbeschleunigung eine Beschleunigung von <span class="math inline">\(5 - 3{,}711 = 1{,}289\,\mathrm{m/s^2}\)</span> nach oben; in einem Schritt von 0,1 s steigt die Geschwindigkeit dadurch um knapp 0,13 m/s. Schon im nächsten Schritt liegt sie mit −19,91 m/s wieder über der Schwelle, und der Schub geht aus. Ohne Schub nimmt die Sinkgeschwindigkeit um <span class="math inline">\(3{,}711 \cdot 0{,}1 \approx 0{,}37\,\mathrm{m/s}\)</span> pro Schritt zu, die Schwelle ist sofort wieder unterschritten. So geht es bis zur Landung weiter: 653 Wechsel bei 1319 Aufrufen, also fast jeder zweite Schritt.</p>
+<p>Hier verstärkt das Schrittverfahren das Flattern sogar: Jede Entscheidung wirkt einen ganzen Schritt lang, und schon die Wirkung eines einzigen Schritts reicht über die Schwelle hinaus. Eine reale Sonde würde ihr Triebwerk auf diese Weise im Abstand von Zehntelsekunden zünden und abschalten; kein Triebwerk hält das lange aus. Die Landung gelingt in der Simulation trotzdem, weil die Engine diesen Verschleiß nicht modelliert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hysterese-zwei-schwellwerte" class="slide level2">
+<h2>Hysterese: zwei Schwellwerte</h2>
+<p><img data-src="../assets/images/hysterese_kennlinie.png" style="width:62.0%" alt="Schaltkennlinie mit Hysterese: Die Heizung schaltet bei steigender Temperatur erst bei 20,5 °C aus und bei fallender Temperatur erst bei 19,5 °C ein."></p>
+<ul>
+<li>ein unter der <strong>Einschaltschwelle</strong> <span class="math inline">\(19{,}5\,^\circ\mathrm{C}\)</span>, aus über der <strong>Ausschaltschwelle</strong> <span class="math inline">\(20{,}5\,^\circ\mathrm{C}\)</span></li>
+<li>dazwischen: Schaltzustand <strong>bleibt</strong>, wie er ist</li>
+</ul>
+<aside class="notes">
+<p>Die Abhilfe besteht darin, zwei Schwellwerte zu verwenden. Die Heizung schaltet ein, wenn die Temperatur unter die Einschaltschwelle von 19,5 °C fällt, und aus, wenn sie die Ausschaltschwelle von 20,5 °C überschreitet. Liegt die Temperatur dazwischen, ändert der Regler nichts: War die Heizung an, bleibt sie an, war sie aus, bleibt sie aus. Den Abstand zwischen den Schwellen, hier 1 K, nennt man Hysteresebreite. Das Wort Hysterese stammt aus dem Griechischen und bedeutet „Zurückbleiben“: Der Ausgang hinkt der Eingangsänderung gewissermaßen hinterher.</p>
+<p>Die Abbildung zeigt die Schaltkennlinie. Waagrecht ist die gemessene Temperatur aufgetragen, senkrecht der Schaltzustand der Heizung mit den beiden Werten aus (0) und ein (1). Die Pfeile auf den waagrechten Linien zeigen, wie man zu den Schwellen gelangt; auf den Linien selbst kann sich die Temperatur in beide Richtungen bewegen, ohne dass etwas geschieht. Eine feste Richtung haben nur die senkrechten Sprünge. Ist die Heizung an und steigt die Temperatur, bewegt sich der Zustand auf der oberen Linie nach rechts, bis die Ausschaltschwelle überschritten ist; dort springt er auf „aus“. Fällt die Temperatur bei ausgeschalteter Heizung, läuft er auf der unteren Linie nach links bis zur Einschaltschwelle und springt dort auf „ein“. Zwischen 19,5 und 20,5 °C gibt es also zwei mögliche Zustände; welcher vorliegt, hängt von der Vorgeschichte ab.</p>
+<p>Dieselbe Kennlinie begegnet Ihnen in der Elektronik beim Schmitt-Trigger, einem Komparator mit Hysterese, der verrauschte Signale in saubere Rechtecksignale wandelt; die Heizungskennlinie entspricht dabei einem invertierenden Schmitt-Trigger, weil der Ausgang bei hohem Eingang aus ist. Das Prinzip ist dasselbe: Schwankungen, die kleiner als die Hysteresebreite sind, lösen keinen Schaltvorgang mehr aus. Die Breite wählt man deshalb größer als die zu erwartende Schwankung des Messwerts, aber so klein, dass die Regelgröße genau genug gehalten wird.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-schaltzustand-muss-gespeichert-werden" class="slide level2">
+<h2>Der Schaltzustand muss gespeichert werden</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a aria-label="1"></a><span class="dt">int</span> heizung <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>  <span class="co">// Anfang: aus</span></span>
+<span id="cb20-2"><a aria-label="2"></a></span>
+<span id="cb20-3"><a aria-label="3"></a><span class="co">// bei jeder neuen Messung temp:</span></span>
+<span id="cb20-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>temp <span class="op">&lt;</span> <span class="fl">19.5</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb20-5"><a aria-label="5"></a>    heizung <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>       <span class="co">// ein</span></span>
+<span id="cb20-6"><a aria-label="6"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>temp <span class="op">&gt;</span> <span class="fl">20.5</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb20-7"><a aria-label="7"></a>    heizung <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>       <span class="co">// aus</span></span>
+<span id="cb20-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb20-9"><a aria-label="9"></a><span class="co">// sonst: heizung bleibt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:42%;">
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph TD
+  A["aus (0), Anfang"] --&gt;|"unter 19,5 °C"| E["ein (1)"]
+  E --&gt;|"über 20,5 °C"| A
+  style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div></div>
+<ul>
+<li>kein <code>else</code> am Ende: im Zwischenbereich wird <strong>nichts</strong> zugewiesen</li>
+<li><code>heizung</code> muss ihren Wert von Messung zu Messung behalten</li>
+</ul>
+<aside class="notes">
+<p>Im Code wird aus der Kennlinie eine <code>else if</code>-Kette mit einer wichtigen Besonderheit: Es gibt keinen abschließenden <code>else</code>-Zweig. Liegt die Temperatur unter 19,5 °C, wird eingeschaltet; liegt sie über 20,5 °C, wird ausgeschaltet. Liegt sie dazwischen, ist keine Bedingung erfüllt, und es geschieht nichts. Die Variable <code>heizung</code> behält dann den Wert, den sie vorher hatte. Genau das ist die Hysterese.</p>
+<p>Daraus folgt eine Anforderung an das Programm: Die Variable <code>heizung</code> speichert jetzt nicht nur den Stellwert, sondern zugleich den Schaltzustand des Reglers, also das Gedächtnis seiner letzten Entscheidung. Sie muss ihren Wert von einer Messung zur nächsten behalten. Beim einfachen Regler der vorigen Folien war das gleichgültig, weil jede Messung den Wert neu festlegte. Außerdem braucht sie einen definierten Anfangszustand, hier „aus“; ohne Initialisierung wäre ihr Wert unbestimmt, wie Sie aus Termin 2 wissen. Wo eine Variable stehen muss, damit sie ihren Wert zwischen den Aufrufen einer Funktion behält, behandelt Termin 5 ausführlich; Labor 3 zeigt es vorab an der Flugzeit. Den Schaltzustand des Reglers nimmt Ihnen im Projekt dagegen die Engine ab, wie wir gleich sehen.</p>
+<p>Das Diagramm rechts zeigt denselben Regler als Zustandsdiagramm. Die beiden Kästen sind die Zustände „aus“ und „ein“; die Beschriftung „Anfang“ und die rote Umrandung kennzeichnen den Anfangszustand. Die Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Fehlt für einen Messwert ein passender Übergang, bleibt der Regler in seinem Zustand. Diese Darstellung heißt Zustandsautomat. In der Digitaltechnik begegnet sie Ihnen später als Schaltwerk (Termine 11 und 12), und in Termin 8 und Labor 9 programmieren Sie damit die Flugphasen der Sonde.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="beispiel-messwertfolge-mit-hysterese" class="slide level2">
+<h2>Beispiel: Messwertfolge mit Hysterese</h2>
+<div style="font-size: 0.8em;">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Minute</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>°C</td>
+<td>20,2</td>
+<td>19,9</td>
+<td>20,1</td>
+<td>19,8</td>
+<td>20,0</td>
+<td>19,7</td>
+<td>19,4</td>
+<td>19,9</td>
+<td>20,3</td>
+<td>20,6</td>
+<td>20,4</td>
+<td>19,6</td>
+</tr>
+<tr class="even">
+<td>ein Schwellwert</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Hysterese</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>1</td>
+<td>1</td>
+<td><strong>0</strong></td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Hysterese: 2 Schaltvorgänge statt 7</li>
+<li>Minute 12: <span class="math inline">\(19{,}6\,^\circ\mathrm{C}\)</span> liegt im Zwischenbereich, die Heizung bleibt aus</li>
+</ul>
+<aside class="notes">
+<p>Wir verfolgen dieselbe Messwertfolge mit dem Hysterese-Regler; die Heizung ist vor der ersten Messung aus. In den Minuten 1 bis 6 schwankt die Temperatur zwischen 19,7 und 20,2 °C, also innerhalb des Zwischenbereichs von 19,5 bis 20,5 °C. Keine der beiden Bedingungen ist erfüllt, die Heizung bleibt aus. Hier hat der einfache Regler bereits fünfmal geschaltet.</p>
+<p>In Minute 7 fällt die Temperatur auf 19,4 °C, unter die Einschaltschwelle: Die Heizung geht an. In den Minuten 8 und 9 liegt die Temperatur wieder im Zwischenbereich, die Heizung bleibt an; das ist der entscheidende Unterschied zum einfachen Regler, der bei 20,3 °C schon ausgeschaltet hätte. In Minute 10 überschreitet die Temperatur mit 20,6 °C die Ausschaltschwelle, die Heizung geht aus. In Minute 12 liegt sie mit 19,6 °C erneut im Zwischenbereich; weil die Heizung vorher aus war, bleibt sie aus. Insgesamt schaltet der Regler zweimal statt siebenmal.</p>
+<p>Der Preis dafür ist eine größere Schwankung der Regelgröße, also der Größe, die der Regler einstellen soll, hier der Raumtemperatur: Die Temperatur darf sich jetzt um die Hysteresebreite bewegen, bevor der Regler eingreift. Für eine Raumheizung ist ein halbes Grad nach oben oder unten unproblematisch. Allgemein wählt man die Hysteresebreite als Kompromiss zwischen der Zahl der Schaltvorgänge und der Genauigkeit, mit der die Regelgröße gehalten werden muss. Beachten Sie beim Tabellieren die Grenzwerte: Genau 19,5 °C wären nicht kleiner als die Einschaltschwelle und würden nicht einschalten; genau 20,5 °C würden nicht ausschalten. Diese Festlegung muss ebenso eindeutig sein wie beim einfachen Regler.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<p><strong>Beobachtung:</strong> Nahe <span class="math inline">\(20\,^\circ\mathrm{C}\)</span> schaltet die Heizung bei fast jeder Messung um: Sie <strong>flattert</strong>.</p>
+<p><strong>Ursache:</strong> Die Entscheidung hängt nur vom aktuellen Messwert ab; jede kleine Schwankung über die Schwelle schaltet.</p>
+<p><strong>Verbesserung:</strong> Hysterese mit zwei Schwellwerten, etwa ein unter <span class="math inline">\(19{,}5\,^\circ\mathrm{C}\)</span>, aus über <span class="math inline">\(20{,}5\,^\circ\mathrm{C}\)</span>; dazwischen bleibt der <strong>gespeicherte Schaltzustand</strong>.</p>
+<aside class="notes">
+<p>Damit lässt sich die Einstiegsfrage beantworten. Liegt die Raumtemperatur in der Nähe von 20 °C, schaltet die Heizung mit der ursprünglichen Regel sehr häufig: in unserem Beispiel siebenmal in zwölf Minuten, bei verrauschten Messwerten im Extremfall bei jeder Messung. Die erste Gruppe von Antworten, „die Temperatur pendelt sich ein, also ist alles gut“, ist damit korrigiert. Die Temperatur bleibt zwar nahe 20 °C, aber der Regler erreicht das mit unnötig vielen Schaltvorgängen. Die zugrunde liegende Fehlvorstellung war, dass eine einzelne <code>if</code>-<code>else</code>-Abfrage auf den aktuellen Messwert für eine stabile Regelung genügt.</p>
+<p>Die Verbesserungsvorschläge der zweiten Gruppe treffen das Problem teilweise. Seltener zu messen verringert die Zahl der Schaltvorgänge, macht den Regler aber auch träger, wenn sich die Temperatur wirklich ändert. Ein Mittelwert über mehrere Messungen glättet das Rauschen, was sinnvoll ist, löst aber das Flattern bei langsam schwankenden Werten nicht vollständig. Eine Mindestwartezeit nach jedem Schaltvorgang funktioniert und wird in der Praxis auch eingesetzt. Die übliche und einfachste Lösung ist jedoch die Hysterese: zwei Schwellwerte, zwischen denen der Regler seinen bisherigen Zustand beibehält.</p>
+<p>Programmiertechnisch ist die wichtigste Erkenntnis, dass ein Regler mit Hysterese ein Gedächtnis braucht. Seine Entscheidung hängt vom aktuellen Messwert und von seinem bisherigen Schaltzustand ab, und dieser Zustand muss gespeichert werden. Wer das versteht, versteht auch die Idee eines Zustandsautomaten, der Sie im weiteren Semester begleitet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hysterese-im-lander" class="slide level2">
+<h2>Hysterese im Lander</h2>
+<ul>
+<li>Messgröße: Vertikalgeschwindigkeit <code>vs</code>, Stellwert: Schubstufe 0 oder 5</li>
+<li>Einschaltschwelle <span class="math inline">\(-30\,\mathrm{m/s}\)</span>, Ausschaltschwelle <span class="math inline">\(-20\,\mathrm{m/s}\)</span></li>
+<li>Schaltzustand = aktuelle Schubstufe</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a aria-label="1"></a><span class="co">// Engine 2.0: *out_power enthält beim Aufruf die zuletzt</span></span>
+<span id="cb21-2"><a aria-label="2"></a><span class="co">// gültige Schubstufe. Wer nichts zuweist, behält sie.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Im Zwischenbereich nichts zuweisen</li>
+<li>Labor 3: Flattern in der Telemetrie nachweisen und mit Hysterese beseitigen</li>
+</ul>
+<aside class="notes">
+<p>Im Labor 3 übertragen Sie das Prinzip auf die Sonde. Die Messgröße ist die Vertikalgeschwindigkeit <code>vs</code>, der Stellwert die Schubstufe mit den beiden Werten 0 und 5. Die Schwellwerte sind im Laborblatt festgelegt: Vollgas, wenn die Sonde schneller als 30 m/s sinkt, also bei <code>vs</code> unter −30 m/s, und Schub aus, wenn sie langsamer als 20 m/s sinkt, also bei <code>vs</code> über −20 m/s. Achten Sie auf das Vorzeichen: Die Einschaltschwelle ist hier die negativere Zahl, weil „schneller sinken“ in C „kleineres <code>vs</code>“ heißt. Diese Übertragung von der Heizung auf die Sonde ist der eigenständige Denkschritt, den das Labor von Ihnen verlangt.</p>
+<p>Wo wird der Schaltzustand gespeichert? Bei der Sonde ist er die aktuelle Schubstufe selbst, und die Engine 2.0 hält sie für Sie fest: Beim Aufruf Ihrer Steuerfunktion enthält <code>*out_power</code> bereits die Schubstufe, die im vorigen Schritt gültig war; beim ersten Aufruf ist sie 0. Weisen Sie im Zwischenbereich nichts zu, bleibt sie erhalten, wie bei einem Stellglied, also dem Bauteil, das den Stellwert umsetzt, hier dem Triebwerk, das seine Stufe hält. Sie brauchen also keine eigene Variable für den Zustand; die Kette aus <code>if</code> und <code>else if</code> ohne abschließendes <code>else</code> genügt.</p>
+<p>Im Labor messen Sie den Unterschied selbst. Sie geben zuerst den Regler mit einem Schwellwert aus und weisen das Flattern in der Telemetrie nach, danach den Regler mit Hysterese, und vergleichen die Zahl der Schaltvorgänge, die Flugzeit und den Treibstoffverbrauch. Ergänzt werden eine Reserve-Warnung in der Telemetrie, ähnlich dem Beispiel „Von der Anforderung zur Bedingung“, und eine Erweiterung der Schaltbedingungen mit UND und ODER, damit die Sonde nur Schub gibt, solange Treibstoff vorhanden ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-hysterese-tabellieren-und-ergänzen" class="slide level2">
+<h2>Übung B: Hysterese tabellieren und ergänzen</h2>
+<p><strong>Übungsblatt 3, Aufgabe 3 a–c</strong> · Bearbeitung 12 min · Besprechung 8 min</p>
+<p>Lüfter eines Akkupacks: <strong>ein über 40 °C, aus unter 35 °C</strong></p>
+<ol type="a">
+<li>Schaltzustände für eine Messwertfolge: mit einem Schwellwert (ein über 40 °C) und mit Hysterese; Schaltvorgänge zählen</li>
+<li>Bedingungen im Code der Hysterese-Variante ergänzen</li>
+<li>Was ändert sich, wenn die Schwellen vertauscht werden?</li>
+<li>im Selbststudium: Hysteresebreite beurteilen</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Die Aufgabe überträgt die Hysterese auf einen Kühlregler. Anders als bei der Heizung wird hier bei hoher Temperatur eingeschaltet und bei niedriger ausgeschaltet; die Einschaltschwelle liegt also oberhalb der Ausschaltschwelle. Bearbeiten Sie die Teilaufgaben einzeln; die Messwertfolge und das Codegerüst stehen auf dem Blatt. Der Lüfter ist vor der ersten Messung aus.</p>
+<p><em>Musterlösung:</em> a) Messwerte in °C: 38, 41, 39, 40, 42, 37, 36, 34, 36, 41. Mit einem Schwellwert (ein, wenn über 40 °C, sonst aus): 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, also 5 Schaltvorgänge. Mit Hysterese (ein über 40 °C, aus unter 35 °C, dazwischen halten): 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, also 3 Schaltvorgänge. Bei 40 °C genau schaltet keiner der beiden Regler ein, weil die Bedingung „über 40“ streng ist.</p>
+<ol start="2" type="a">
+<li><p>Ergänzte Bedingungen: <code>if (temp &gt; 40.0) { luefter = 1; } else if (temp &lt; 35.0) { luefter = 0; }</code>, ohne abschließendes <code>else</code>.</p></li>
+<li><p>Werden die Schwellen vertauscht, also ein über 35 °C und aus unter 40 °C, überlappen sich die Bereiche: Zwischen 35 und 40 °C sind beide Bedingungen wahr. In der <code>else if</code>-Kette gewinnt dann die erste, der Lüfter schaltet ein; unter 35 °C schaltet er aus, über 40 °C ein. Der Regler verhält sich damit wie ein einfacher Zweipunktregler mit dem Schwellwert 35 °C: ohne Hysterese, mit Flattern um 35 °C.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> die Richtung vertauschen (bei hoher Temperatur ausschalten); im Zwischenbereich einen <code>else</code>-Zweig mit <code>luefter = 0</code> ergänzen, der die Hysterese aufhebt; bei 40 °C einschalten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<div style="font-size: 0.9em;">
+<ul>
+<li>Bedingungen liefern <code>int</code>: 1 wahr, 0 falsch; jeder Wert ungleich 0 gilt als wahr</li>
+<li>Vorrang: rechnen, vergleichen, <code>&amp;&amp;</code>, <code>||</code>; im Zweifel Klammern</li>
+<li>Kurzschlussauswertung: links zuerst, Abbruch, sobald das Ergebnis feststeht</li>
+<li>De Morgan: UND und ODER tauschen, Teile verneinen, Grenzen prüfen</li>
+<li><code>else if</code>-Kette: erste wahre Bedingung gewinnt; immer Klammern</li>
+<li><code>switch</code>: ganzzahlig, <code>break</code> setzen, <code>default</code> für Unerwartetes</li>
+<li>Hysterese: zwei Schwellwerte und gespeicherter Schaltzustand gegen Flattern</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Fassen wir zusammen. Eine Bedingung ist in C ein Ausdruck vom Typ <code>int</code>. Vergleiche und logische Verknüpfungen liefern 1 für wahr und 0 für falsch; als Bedingung akzeptiert C jeden Wert und deutet 0 als falsch, alles andere als wahr. Der Vorrang ist so gewählt, dass erst gerechnet, dann verglichen und dann verknüpft wird, wobei UND stärker bindet als ODER; mischen Sie beide, setzen Sie Klammern. UND und ODER werten ihren linken Operanden zuerst aus und überspringen den rechten, wenn das Ergebnis schon feststeht. Diese Kurzschlussauswertung nutzt man, um gefährliche Teilausdrücke wie eine Division abzusichern, etwa bei der Prüfung einer Eingabe.</p>
+<p>Eine zusammengesetzte Bedingung verneint man mit den De-Morgan-Regeln: UND und ODER vertauschen und jeden Teil verneinen, wobei sich <code>&lt;</code> in <code>&gt;=</code> umkehrt. Prüfen Sie umgeformte Bedingungen an ihren Grenzwerten. Typische Fehler wie <code>=</code> statt <code>==</code>, Vergleichsketten, <code>&amp;</code> statt <code>&amp;&amp;</code> oder ein Semikolon nach <code>if</code> übersetzt der Compiler, warnt aber mit <code>-Wall -Wextra</code>.</p>
+<p>Die <code>if</code>-Anweisung führt einen Block aus, wenn die Bedingung wahr ist, mit <code>else</code> sonst einen anderen. Eine <code>else if</code>-Kette wählt den ersten Zweig mit wahrer Bedingung; die Reihenfolge der Bedingungen ist deshalb wichtig. Ein <code>else</code> gehört zum nächsten <code>if</code> ohne <code>else</code>; Klammern schließen Missverständnisse aus. <code>switch</code> wählt nach einem ganzzahligen Wert; ohne <code>break</code> fällt das Programm in die nächste Marke durch.</p>
+<p>Ein Zweipunktregler mit nur einem Schwellwert flattert, wenn der Messwert um die Schwelle schwankt. Die Hysterese mit Ein- und Ausschaltschwelle behebt das; dazu muss der Regler seinen Schaltzustand speichern. Das war die Antwort auf die Einstiegsfrage.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-4" class="slide level2">
+<h2>Selbststudium bis Termin 4</h2>
+<p>Übungsblatt 3, Aufgaben 1 d), 3 d), 4 und 5 (ca. 65 min auf Papier, 15 min am Rechner):</p>
+<ul>
+<li>1 d) Werte von Ausdrücken mit Kurzschlussauswertung</li>
+<li>3 d) Hysteresebreite beurteilen</li>
+<li>4 Programm verfolgen: Verzweigungen für drei Eingaben</li>
+<li>5 Programm schreiben: Ladezustand einlesen, prüfen, bewerten; Struktogramm</li>
+<li>Vor Labor 3: Startcode laden, eigene <code>student_control.c</code> aus Labor 2 bereithalten, Teil A lesen (ca. 10 min)</li>
+</ul>
+<aside class="notes">
+<p>Wie das Übungsblatt 2 enthält das Übungsblatt 3 nur wenige Aufgaben in Klausurform. Aufgaben 1 a) bis c), 2 und 3 a) bis c) haben Sie in der Vorlesung bearbeitet. Teilaufgabe 1 d) verlangt den Wert einiger Ausdrücke für gegebene Variablen; achten Sie auf den Vorrang, auf den Unterschied zwischen <code>&amp;</code> und <code>&amp;&amp;</code> und darauf, welche Teile die Kurzschlussauswertung überspringt. Notieren Sie für jeden Teilausdruck Typ und Wert, wie in Termin 2 geübt. Teilaufgabe 3 d) verlangt eine Entwurfsentscheidung: Wie breit muss die Hysterese sein, wenn der Messwert schwankt?</p>
+<p>Aufgabe 4 verlangt, ein Programm mit verschachtelten Verzweigungen für drei Eingaben zu verfolgen und die exakte Ausgabe anzugeben. Aufgabe 5 ist eine Programmieraufgabe auf Papier: ein vollständiges Programm, das einen Akku-Ladezustand einliest, die Eingabe mit einer Bedingung mit ODER prüft und den Ladezustand mit einer <code>else if</code>-Kette bewertet; die Kette stellen Sie zusätzlich als Struktogramm dar. Schreiben Sie es zuerst ohne Rechner wie in der Klausur; übersetzen und testen Sie es danach mit den Testfällen auf dem Blatt, insbesondere an den Grenzwerten.</p>
+<p>Laden Sie vor Labor 3 das Startcode-Paket herunter. Das Labor setzt auf Ihrer Steuerung aus Labor 2 auf: Normalerweise kopieren Sie Ihre eigene <code>student_control.c</code> in das neue Paket und arbeiten dort weiter. Wer seinen Stand aus Labor 2 nicht vollständig hat, verwendet die Datei aus dem Paket, die den Pflichtstand von Labor 2 enthält. Lesen Sie Teil A des Laborblatts. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 3 „Der Fallschirm“: Zweipunktregler, Flattern nachweisen, Hysterese, Reserve-Warnung</li>
+<li>Termin 4 „Schleifen“: Anweisungen wiederholen mit <code>while</code>, <code>do</code>-<code>while</code> und <code>for</code></li>
+<li>Aus heute wird dort gebraucht: Bedingungen, denn jede Schleife läuft, solange eine Bedingung wahr ist</li>
+</ul>
+<p><strong>Vom Quelltext zum Programm → Daten und Kontrollstrukturen → …</strong></p>
+<aside class="notes">
+<p>Im Labor dieser Woche bauen Sie den Fallschirm-Regler aus Labor 1 zu einem richtigen Zweipunktregler aus. Sie weisen das Flattern in der Telemetrie nach, beseitigen es mit einer Hysterese, deren Schaltzustand die Engine für Sie bereithält, und ergänzen eine Reserve-Warnung, die erscheint, wenn der Treibstoff knapp wird. Dabei stellen Sie außerdem fest, dass die Flugzeit aus Labor 2 nur im freien Fall stimmt, und ersetzen sie durch eine gezählte Zeit.</p>
+<p>Termin 4 setzt den Abschnitt „Daten und Kontrollstrukturen“ fort und schließt ihn ab. Heute haben Sie gelernt, Anweisungen abhängig von einer Bedingung auszuführen oder zu überspringen. Termin 4 führt die Wiederholung ein: Eine Schleife führt einen Block aus, solange eine Bedingung wahr ist. Damit können Sie zum Beispiel eine Folge von Messwerten verarbeiten, wie wir sie heute von Hand tabelliert haben, oder vor dem Flug im Programm vorausberechnen, wann die Sonde den Boden erreicht. Alles, was Sie heute über Bedingungen gelernt haben, also Vergleiche, Verknüpfungen, Kurzschlussauswertung und die Prüfung an Grenzwerten, brauchen Sie dort für die Schleifenbedingungen wieder.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

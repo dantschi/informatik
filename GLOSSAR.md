@@ -96,7 +96,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Aufzählungstyp | Typ mit benannten ganzzahligen Konstanten, im Kurs vor allem für Zustände | Enum; enumeration | `enum` | T8 |
 | Undefiniertes Verhalten | Verhalten, für das der C-Standard keine Anforderungen stellt; das Ergebnis ist nicht vorhersagbar, und kein Compilerlauf belegt ein „richtiges“ Ergebnis | undefined behavior | Indexüberschreitung, Überlauf bei vorzeichenbehafteten Ganzzahlen | T2, T6 |
 
-## Ausdrücke sowie Ein- und Ausgabe
+## Ausdrücke, Bedingungen und Verzweigungen, Ein- und Ausgabe
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
@@ -115,13 +115,24 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Feldbreite | Mindestanzahl der ausgegebenen Zeichen; kürzere Ausgaben werden links mit Leerzeichen aufgefüllt, längere nicht abgeschnitten | field width | `%7.1f`: Breite 7 | T2 |
 | Genauigkeit | Bei `%f` die Anzahl der Nachkommastellen; gerundet wird nur die Darstellung, nicht der gespeicherte Wert | precision | `%.1f` | T2 |
 | Rückgabewert | Wert, den eine Funktion an den Aufrufer zurückgibt. Bei `scanf` die Anzahl der erfolgreich eingelesenen Werte oder `EOF`; bei `main` der Status an das Betriebssystem | return value | `if (scanf("%lf", &h) != 1)` | T2; Funktionen T5 |
+| Bedingung | Ausdruck, dessen Wert über eine Verzweigung oder Schleife entscheidet: 0 gilt als falsch, jeder andere Wert als wahr | condition | `if (vs < -20.0)` | T3 |
+| Wahrheitswert | Ergebnis eines Vergleichs oder einer logischen Verknüpfung; in C vom Typ `int` mit 1 (wahr) oder 0 (falsch). Seit C99 auch Typ `bool` aus `<stdbool.h>` | boolescher Wert; truth value | `fuel > 100` ergibt 1 oder 0 | T3 |
+| Vergleichsoperator | Operator, der zwei Werte vergleicht und einen Wahrheitswert liefert; `==` vergleicht, `=` weist zu | relationaler Operator bzw. Gleichheitsoperator; relational/equality operator | `<`, `<=`, `>`, `>=`, `==`, `!=` | T3 |
+| Logischer Operator | Verknüpft bzw. verneint Wahrheitswerte: UND (`&&`), ODER und NICHT (`!`); von den Bitoperatoren zu unterscheiden | logical operator | `fuel > 0 && vs < -20.0` | T3 |
+| Kurzschlussauswertung | UND und ODER werten den linken Operanden zuerst aus und den rechten nur, wenn das Ergebnis noch nicht feststeht; schützt etwa vor einer Division durch 0. Gilt nicht für `&` und das bitweise ODER | short-circuit evaluation | `n != 0 && summe / n > 50` | T3 |
+| De-Morgan-Regeln | Verneinung einer UND-Verknüpfung ist das ODER der Verneinungen und umgekehrt; bei Vergleichen kehrt sich jeder Operator um (`<` zu `>=`), was für alle Zahlen außer NaN gilt. Boolesche Algebra in der Digitaltechnik | De Morgan's laws | `!(a && b)` gleichwertig `!a` ODER `!b` | Digitaltechnik T3; hier T3 (Bedingungen in C) |
+| Verzweigung | Anweisung, die abhängig von einer Bedingung bzw. einem Wert einen von mehreren Programmteilen ausführt | Auswahl, Selektion; selection statement | `if`/`else`, `else if`, `switch` | T3 |
+| Hängendes `else` | Ein `else` gehört zum nächsten vorangehenden `if` ohne `else`, unabhängig von der Einrückung; im Kurs deshalb immer geschweifte Klammern | dangling else | — | T3 |
+| Durchfallen | In `switch` laufen ohne `break` die Anweisungen der folgenden Marken weiter; beabsichtigt nur bei aufeinanderfolgenden Marken ohne Anweisung | fall-through | `case 1: case 2:`; GCC-Warnung mit `-Wextra` | T3 |
+| Programmablaufplan | Grafische Darstellung eines Ablaufs mit Rechtecken (Anweisungen), Rauten (Entscheidungen) und Pfeilen; genormt in DIN 66001 | Flussdiagramm (Modulhandbuch); flowchart | — | T3 |
+| Struktogramm | Grafische Darstellung strukturierter Abläufe aus Blöcken mit je einem Eingang und einem Ausgang; Verzweigung als Rechteck mit zwei Diagonalen, leerer Zweig ∅; genormt in DIN 66261 | Nassi-Shneiderman-Diagramm | `if`/`else`, `else if`; Schleifen ab T4 | T3, T4 |
 
 ## Funktionen, Zeiger und Parameterübergabe
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
-| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5 |
-| Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5 |
+| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
+| Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
 | Stack-Frame | Speicherbereich auf dem Aufrufstapel für einen Funktionsaufruf mit Parametern, lokalen Variablen und Rücksprunginformation. Übliches Implementierungsmodell; der C-Standard schreibt keinen Stapel vor. Vom Stapel als Datenstruktur zu unterscheiden. | Aufrufrahmen; stack frame | — | T5 |
 | Zeiger | Variable, deren Wert die Adresse eines Objekts ist | Pointer | `double *p = &v;` | T7; als Vorgabe `*out_power` bereits in L1 |
 | Adressoperator | Einstelliger Operator, der die Adresse eines Objekts liefert. Zweistellig ist `&` das bitweise UND. | address-of operator | `&v` | T7; bei `scanf` bereits T2 |
@@ -134,12 +145,17 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L9 |
-| Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
+| Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert, mit Hysterese mit zwei | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
+| Schwellwert | Grenzwert, bei dessen Über- bzw. Unterschreiten ein Regler schaltet. Mit Hysterese: Einschaltschwelle und Ausschaltschwelle | Schwelle; threshold | `vs < -30.0` | T3, L3 |
+| Flattern | Schnelles Hin- und Herschalten eines Zweipunktreglers, wenn der Messwert um einen einzelnen Schwellwert schwankt. Nicht zu verwechseln mit dem Prellen mechanischer Schalter | chattering | — | T3, L3 |
+| Schaltzustand | Gespeicherter Stellwert eines Reglers mit Hysterese, der im Bereich zwischen den Schwellwerten erhalten bleibt; im Projekt die zuletzt gültige Schubstufe in `*out_power` | Zustand; state | `heizung`, `*out_power` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
 | Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
 | Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
 | Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
+| Telemetriezeile | Eine Ausgabezeile der Steuerung je Simulationsschritt mit festem Format; die Felder aus Labor 2 (Zeit, Höhe, Abstand, Vertikalgeschwindigkeit) stehen dauerhaft vorn, spätere Labore hängen Felder an | Telemetrie | `printf` in `student_control_logic` | L2 |
+| Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
 
 ## Qualität und Ausblick
 
