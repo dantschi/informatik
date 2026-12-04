@@ -9,10 +9,10 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Dieses Übungsblatt gehört zu Termin 2 „Daten & Operatoren“. Sie üben, ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umzurechnen und Datentypen nach Wertebereich zu wählen (Aufgabe 1), Typ und Wert von Ausdrücken mit Ganzzahldivision, Rest und gemischten Typen vorherzusagen (Aufgaben 2 und 4) sowie Ein- und Ausgaben mit `printf` und `scanf` zu schreiben und zu prüfen (Aufgaben 3 und 5).
+Dieses Übungsblatt gehört zu Termin 2 „Daten & Operatoren“. Sie üben, eine Dezimalzahl in das Format `double` nach IEEE 754 umzurechnen, ganze Zahlen zwischen Dezimal-, Dual- und Hexadezimaldarstellung umzurechnen, gesetzte Bits als Masken anzugeben und Datentypen nach Wertebereich zu wählen (Aufgabe 1), Typ und Wert von Ausdrücken mit Ganzzahldivision, Rest und gemischten Typen vorherzusagen (Aufgaben 2 und 4) sowie Ein- und Ausgaben mit `printf` und `scanf` zu schreiben und zu prüfen (Aufgaben 3 und 5).
 
-- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
-- **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 3 vorgesehen, zusammen etwa 50 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+- **Aufgaben 1 a)–c), 2 und 3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgabe 1 d) sowie Aufgaben 4 und 5** sind für das Selbststudium bis Termin 3 vorgesehen, zusammen etwa 55 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
 
 Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel); Aufgabe 5 ist umfangreicher als eine einzelne Klausuraufgabe. Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen zu Aufgabe 4 und 5 mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
 
@@ -20,9 +20,9 @@ Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel)
 
 ## Aufgabe 1: Zahlendarstellung und Wertebereiche (Übung A)
 
-a) Stellen Sie $6{,}25$ im Dualsystem dar und normalisieren Sie die Zahl zu $m \cdot 2^e$ mit $1 \le m < 2$. Welche Werte haben bei `double` das Vorzeichenbit, das Exponentenfeld (dezimal) und die ersten vier Bit des Mantissenfelds?
+a) Stellen Sie $-0{,}75$ im Dualsystem dar und normalisieren Sie den Betrag zu $m \cdot 2^e$ mit $1 \le m < 2$. Welche Werte haben bei `double` das Vorzeichenbit, das Exponentenfeld und das Mantissenfeld? Geben Sie das vollständige Bitmuster hexadezimal an.
 
-b) Wandeln Sie $201_{10}$ in die Dual- und in die Hexadezimaldarstellung um. Geben Sie den Rechenweg an und schreiben Sie den Wert als hexadezimales C-Literal.
+b) Wandeln Sie $201_{10}$ in die Dual- und in die Hexadezimaldarstellung um. Geben Sie den Rechenweg an und schreiben Sie den Wert als hexadezimales C-Literal. Welche Bits sind gesetzt? Geben Sie zu jedem gesetzten Bit die Maske an.
 
 c) Welchen Wert hat das Bitmuster aus b), wenn es als 8-Bit-Zahl im Zweierkomplement gedeutet wird?
 
@@ -38,7 +38,7 @@ d) Wählen Sie für jede Größe einen Typ aus `signed char`, `unsigned char`, `
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
-a) $6{,}25 = 4 + 2 + 0{,}25 = 110{,}01_2$, denn die zweite Stelle nach dem Komma hat das Gewicht $2^{-2} = 0{,}25$. Normalisiert: $110{,}01_2 = 1{,}1001_2 \cdot 2^2$, also $m = 1{,}1001_2$ und $e = 2$. Vorzeichenbit 0 (positiv); Exponentenfeld $2 + 1023 = 1025$; das Mantissenfeld enthält nur die Nachkommabits von $m$ und beginnt mit `1001`, danach folgen Nullen. Kontrolle: Das vollständige Bitmuster ist `0x4019000000000000` (mit GCC 13.3 und Python 3 geprüft).
+a) Das Vorzeichen ist negativ, also Vorzeichenbit 1. Betrag mit dem Multiplikationsverfahren: $0{,}75 \cdot 2 = 1{,}5 \to 1$, $0{,}5 \cdot 2 = 1{,}0 \to 1$, also $0{,}75 = 0{,}11_2$. Normalisiert wandert das Komma um eine Stelle nach rechts: $0{,}11_2 = 1{,}1_2 \cdot 2^{-1}$, also $m = 1{,}1_2$ und $e = -1$. Exponentenfeld $-1 + 1023 = 1022 = 011\,1111\,1110_2$; das Mantissenfeld enthält nur die Nachkommabits von $m$, also `1` und danach 51 Nullen. Aneinandergereiht ergibt sich `1 01111111110 1 0…0`; in Vierergruppen `1011 1111 1110 1000 0000 …`, hexadezimal `0xBFE8000000000000` (mit GCC 13.3 und Python 3 geprüft).
 
 b) Divisionsrestverfahren:
 
@@ -53,13 +53,13 @@ b) Divisionsrestverfahren:
 | $3 : 2$ | 1 | 1 |
 | $1 : 2$ | 0 | 1 |
 
-Von unten nach oben gelesen: $201_{10} = 1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`.
+Von unten nach oben gelesen: $201_{10} = 1100\,1001_2$. Vierergruppen: `1100` = C, `1001` = 9, also $\mathrm{C9}_{16}$. Probe: $12 \cdot 16 + 9 = 201$. Als C-Literal: `0xC9`. Gesetzt sind die Bits 7, 6, 3 und 0 (Zählung ab 0 von rechts); ihre Masken sind `0x80`, `0x40`, `0x08` und `0x01`. Zusammen ergeben sie wieder `0xC9`.
 
 c) Das höchstwertige Bit ist 1, die Zahl ist also negativ. Mit dem Gewicht −128: $-128 + 64 + 8 + 1 = -55$. Kürzer: vorzeichenloser Wert minus 256, $201 - 256 = -55$.
 
 d) Höhe 0 bis 3000: `short` (bis 32 767), weil `signed char` nur bis 127 und `unsigned char` nur bis 255 reicht. Schritte: $2\,\mathrm{h} = 7200\,\mathrm{s}$, bei 0,1 s je Schritt $72\,000$ Schritte; das übersteigt `short` (32 767), also `int`. Temperatur −120 bis +30: `signed char` (−128 bis 127); `unsigned char` scheidet wegen der negativen Werte aus. Akkuspannung: `double`, denn sie ist eine Messgröße mit Nachkommastellen. Vertretbar ist auch, sie ganzzahlig in Einheiten von 0,01 V zu speichern (0 bis 1260, also `short`), wenn das ausdrücklich begründet und im Namen vermerkt wird, etwa `spannung_cV`.
 
-*Typische Fehler:* in a) $0{,}25$ als $0{,}11_2$ oder $0{,}1_2$ schreiben, 1023 nicht addieren oder die führende 1 der Mantisse mit ins Mantissenfeld schreiben; Reste in der falschen Reihenfolge lesen; Vierergruppen von links bilden; in d) die Schrittanzahl nicht ausrechnen oder `unsigned short` (bis 65 535) für ausreichend halten; die Spannung als `int` in Volt speichern und damit die Nachkommastellen verlieren.
+*Typische Fehler:* in a) das Vorzeichen des Exponenten übersehen (Exponentenfeld 1024 statt 1022), 1023 nicht addieren, die führende 1 der Mantisse mit ins Mantissenfeld schreiben oder beim Zusammensetzen das Vorzeichenbit weglassen, wodurch sich alle Vierergruppen verschieben; in b) die Bits von links statt von rechts nummerieren; Reste in der falschen Reihenfolge lesen; Vierergruppen von links bilden; in d) die Schrittanzahl nicht ausrechnen oder `unsigned short` (bis 65 535) für ausreichend halten; die Spannung als `int` in Volt speichern und damit die Nachkommastellen verlieren.
 :::
 
 ## Aufgabe 2: Typ und Wert von Ausdrücken (Übung B)
@@ -298,7 +298,7 @@ c) Beide Operanden von `kapazitaet_mah / strom_ma` sind `int`, die Division ist 
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|---|---|---|
-| 1 | Gleitkommadarstellung erklären, Zahlen umrechnen, Typ nach Wertebereich wählen | Neue Zahl in Vorzeichen, Exponentenfeld und Mantissenfeld zerlegen (a); Umrechnung dezimal → dual/hexadezimal und Deutung im Zweierkomplement; Wertebereich aus einer Sachangabe berechnen (d) | 10 min + 5 min Besprechung |
+| 1 | Gleitkommadarstellung erklären, Zahlen umrechnen, Bitmasken angeben, Typ nach Wertebereich wählen | Umrechnungsverfahren der Folie auf eine Zahl mit negativem Exponenten übertragen, bis zum hexadezimalen Bitmuster (a); dezimal → dual/hexadezimal, gesetzte Bits als Masken und Deutung im Zweierkomplement (b, c); Wertebereich aus einer Sachangabe berechnen (d) | a)–c) 10 min + 5 min Besprechung; d) im Selbststudium, ca. 5 min |
 | 2 | Typ und Wert von Ausdrücken | Auswertungsreihenfolge und Umwandlung je Operator an neuen Ausdrücken; Vergleich c)/d) und e)/f) | 10 min + 5 min Besprechung |
 | 3 | Formatierte Ausgabe, Fehlerdiagnose | Feldbreiten aus einer Sollausgabe ableiten; vier Fehler finden, darunter einen, den der Compiler nicht meldet | 10 min + 5 min Besprechung |
 | 4 | Ablauf mit Ausgabe vorhersagen | Ganzzahldivision, Rest, Überlauf vorzeichenloser Typen, Zeichencode und Formatflags kombiniert | 20 min + 5 min am Rechner |
