@@ -15,7 +15,7 @@ Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite fasst Kursra
 ### Entscheidungen zur Umsetzung der Gliederung (bestätigt)
 
 1. **Vorlesung:** Die Gliederung sieht 3 UE je Thema vor. Die elf Themen belegen damit unverändert 33 UE. Die verbleibenden 3 UE bilden Termin 12 „Wiederholung & Klausurvorbereitung“, weil die Klausur 40 % der Modulnote ausmacht. Dieser Termin ergänzt die Gliederung, ohne ihre Themen oder deren Reihenfolge zu verändern.
-2. **Labor:** Grundlage ist das Blatt „Labor_mit_Testat“. Seine Projektphase mit Testat passt zur Prüfungsleistung „Entwurf“ (60 %). Die ausführlicheren Aufgabenbeschreibungen des Blatts „Labor“ werden übernommen, wo beide Blätter dieselbe Aufgabe beschreiben (Labor 1 bis 6). Die Zeigeraufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“ dient als Einstieg in Zeiger im zweiten Teil von Labor 6, den „Labor_mit_Testat“ als „Start Pointer-Intro“ vorsieht. Vorschlag vom 04.12.2026: Die beiden Doppeltermine (Labor 6 und 9 der Gliederung) werden auf je zwei Wochen mit eigener Aufgabenstellung verteilt; die Labore sind danach nach Wochen 1 bis 12 nummeriert, Inhalt und Reihenfolge der Gliederung bleiben (siehe [Durchgängiges Laborprojekt](#durchgängiges-laborprojekt-mars-lander)).
+2. **Labor:** Grundlage ist das Blatt „Labor_mit_Testat“. Seine Projektphase mit Testat passt zur Prüfungsleistung „Entwurf“ (60 %). Die ausführlicheren Aufgabenbeschreibungen des Blatts „Labor“ werden übernommen, wo beide Blätter dieselbe Aufgabe beschreiben (Labor 1 bis 6). Die Zeigeraufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“ dient als Einstieg in Zeiger im zweiten Teil von Labor 6, den „Labor_mit_Testat“ als „Start Pointer-Intro“ vorsieht. Seit 04.12.2026 (durchgängiger Laborplan): Die beiden Doppeltermine (Labor 6 und 9 der Gliederung) werden auf je zwei Wochen mit eigener Aufgabenstellung verteilt; die Labore sind danach nach Wochen 1 bis 12 nummeriert, Inhalt und Reihenfolge der Gliederung bleiben (siehe [Durchgängiges Laborprojekt](#durchgängiges-laborprojekt-mars-lander)).
 3. **Datenkorrektur:** Im Blatt „Vorlesung“ sind die Spalten von Termin 10 verschoben, vermutlich durch einen senkrechten Strich im Originaltext. Rekonstruiert: Inhalte „Bit-Manipulation (`|`, `&`, `<<`), Testen & Debugging, Präprozessor (`#define`)“, Projektbezug „Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank?“. Eine Kapitelangabe fehlt für diesen Termin.
 
 ## Zeitbudget
@@ -382,7 +382,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ## Durchgängiges Laborprojekt „Mars Lander“
 
-Planungsstand 04.12.2026, Vorschlag zur Bestätigung durch die Modulverantwortung. Grundlage sind die Laborblätter der Gliederung, die Laboranweisungen 1, 2, 4, 5, 6 und 8 sowie die Testataufgabe des Vorjahres und die Vorlesungstermine 1–12 dieses Plans.
+Planungsstand 04.12.2026. Am selben Tag von der Modulverantwortung bestätigt: Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter. Grundlage sind die Laborblätter der Gliederung, die Laboranweisungen 1, 2, 4, 5, 6 und 8 sowie die Testataufgabe des Vorjahres und die Vorlesungstermine 1–12 dieses Plans.
 
 ### Befunde aus dem Vorjahr
 
@@ -411,7 +411,7 @@ Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der S
 | Flight Recorder: Ringpuffer aus Strukturen, chronologische CSV-Ausgabe mit Rückwärtszeit | Labor 8 |
 | Flugphasen-Automat (Anflug, senkrechtes Sinken, Präzisionslandung) | Labor 9 und 10 |
 | Speichersparender Datensatz mit `int8_t` und Begrenzung des Wertebereichs | Labor 10 (Zusatz) |
-| Windausgleich mit gleitendem Mittelwert (Ringpuffer der Größe 5) | Labor 11, falls Seitenwind in Engine 2.0 aufgenommen wird |
+| Windausgleich mit gleitendem Mittelwert (Ringpuffer der Größe 5) | Labor 11 (Szenario 5) |
 | KI-Nutzung mit Protokoll und Code-Review im Einzelgespräch | Entwurf ab Labor 9, Testat in Labor 12 |
 
 ### Leitlinien
@@ -440,7 +440,7 @@ Festzulegen vor Labor 1. Die Engine v1.2 der Labore 1 und 2 enthält bereits das
 | Option `--szenario N` | vorgegebene Startzustände und Gelände (siehe unten) | Labor 3 |
 | Optionen `--start-x`, `--start-y`, `--treibstoff`, `--schwerkraft` | eigene Randfälle und Experimente ohne Eingriff in die Engine | Labor 1 (Zusatz), Labor 11 |
 | Maschinenlesbares Endergebnis | automatischer Testlauf aller Steuerungen im Testat | Labor 11 |
-| Optional: Seitenwind als Szenario-Parameter mit Messfunktion `wind_messen()`, standardmäßig 0 | zusätzliche Schwierigkeit für Projektwerkstatt und Testat, ohne die Physik zu ändern | Labor 11 (falls aufgenommen) |
+| Seitenwind als Szenario-Parameter (`--wind`) mit Messfunktion `wind_messen()`, standardmäßig 0 | zusätzliche Schwierigkeit für Projektwerkstatt und Testat; ohne Wind bleibt die Physik unverändert, das Windmodell wird beim Bau festgelegt und dokumentiert | Labor 11 |
 
 Vorgeschlagene öffentliche Szenarien:
 
@@ -451,7 +451,7 @@ Vorgeschlagene öffentliche Szenarien:
 | 2 | 1000 m links der Landezone, in Ruhe | Standardgelände | Horizontalflug nach rechts (Labor 10) |
 | 3 | 2000 m rechts der Landezone, mit Horizontalgeschwindigkeit | Standardgelände | Horizontalflug mit Abbremsen (Labor 10) |
 | 4 | wie 0 | zwei ebene Abschnitte unterschiedlicher Breite | Geländeanalyse und Auswahl der Landezone (Labor 6, 9) |
-| 5 (optional) | wie 2, mit Seitenwind | Standardgelände | Windausgleich (Labor 11) |
+| 5 | wie 2, mit Seitenwind | Standardgelände | Windausgleich (Labor 11) |
 
 Die Zahlenwerte werden beim Bau der Engine 2.0 durch Simulation so festgelegt, dass der Pflichtstand des jeweiligen Labors landen kann. Für das Testat legt die Modulverantwortung weitere, nicht veröffentlichte Startzustände fest, die über dieselben Optionen gestartet werden.
 
@@ -584,7 +584,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 - **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
 - **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
-- **Zusatz (falls Seitenwind in Engine 2.0 aufgenommen wird):** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
+- **Zusatz:** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
 - **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
 - **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
 - **Ergebnis:** Testprotokoll und eine Steuerung, die alle öffentlichen Szenarien besteht
@@ -635,7 +635,7 @@ Die bevorzugten Bezeichnungen, ihre Synonyme und die Zuordnung zu C-Sprachmittel
 
 ## Offene Punkte und nötige Entscheidungen
 
-Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Am 04.12.2026 vorgeschlagen und zu bestätigen: durchgängiger Laborplan mit zwölf Terminen und Engine 2.0 (siehe Punkt 11). Offen bleiben:
+Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Am 04.12.2026 bestätigt: durchgängiger Laborplan mit Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter (Umsetzung siehe Punkt 11). Offen bleiben:
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
 2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
@@ -647,4 +647,4 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden; Engine 2.0 schlägt einen Start über der Mitte der Landezone vor (Szenario 0).
 9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
 10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
-11. **Durchgängiger Laborplan und Engine 2.0:** Zu bestätigen sind (a) die Nummerierung der Labore nach Wochen 1–12, (b) die vorab festgelegte Schnittstelle mit `student_init()`, vorbelegten Stellwerten und Szenarien über Kommandozeilenoptionen, (c) der Verzicht auf Tastatureingaben in der Simulation, (d) ein Aufholstand mit dem Pflichtstand des vorherigen Labors in jedem Laborpaket bis Labor 8, (e) die Blackbox in Labor 8 mit Ausgabe über `stderr` statt über Dateifunktionen, (f) ob Seitenwind als optionaler Szenario-Parameter in Engine 2.0 aufgenommen wird. Nach Bestätigung werden die Engine 2.0 gebaut und die Pakete von Labor 1 und 2 darauf umgestellt, bevor weitere Labore entstehen.
+11. **Umsetzung Engine 2.0 und Anpassung von Labor 1 und 2:** vor allen weiteren Laboren. (a) Engine 2.0 bauen: `student_init()`, `student_finish()`, vorbelegte Stellwerte, Szenarien 0–5, Kommandozeilenoptionen, Seitenwind, maschinenlesbares Endergebnis. Die Physikzeilen in `run_simulation`, die Statuszeile und die Ergebnistexte bleiben wörtlich, weil Laborblatt 2 und die Folien sie zitieren; Szenario 0 liefert dieselben Werte wie bisher. (b) Pakete von Labor 1 und 2: neue Engine und neuer Header, leere Funktionen `student_init()` und `student_finish()` im Startcode, Selbsttests und `lab.json` anpassen (der Selbsttest von Labor 1 greift auf `START_X` und `run_simulation` der Engine zu). (c) Laborblatt 1: Zusatzaufgabe „Hacker Mode“ über `--schwerkraft` statt durch Ändern von `GRAVITY`; Zusatzaufgabe „Telemetrie“ ändert die Statuszeile der Engine und wird durch eine eigene Ausgabe in `student_init()` ersetzt; die Ausnahme „Engine nicht verändern (außer Level 3 und 4)“ entfällt; Hinweise auf Engine v1.2. (d) Laborblatt 2: Versionsangaben; Hinweis, dass ab Labor 3 in der eigenen Datei weitergearbeitet wird und jedes Paket einen Aufholstand enthält. (e) Folien Termin 1: Versionsangabe in der Abbildung der Simulation.
