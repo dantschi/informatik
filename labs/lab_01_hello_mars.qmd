@@ -208,7 +208,7 @@ Setzen Sie dies in C mit `if (...) { ... } else { ... }` um und entfernen Sie di
 ./lander --schwerkraft 9.81
 ```
 
-Alle Optionen zeigt `./lander --hilfe`. Müssen Sie nach dem Wechsel der Option neu übersetzen? Mit welchem Wert rechnet die Konstante `SCHWERKRAFT_MARS` in `mars_lander.h` weiter?
+Alle Optionen zeigt `./lander --hilfe`. Müssen Sie nach dem Wechsel der Option neu übersetzen? Ändert die Option den Wert der Konstante `SCHWERKRAFT_MARS` in `mars_lander.h`, und was bedeutet das für eine Steuerung, die später mit dieser Konstante rechnet?
 
 **Level 4 – Startmeldung.** Am Ende von `student_control.c` steht die Funktion `student_init()`. Die Engine ruft sie genau einmal vor dem ersten Simulationsschritt auf und übergibt den Startzustand. Lassen Sie dort Ihren Bordcomputer eine Startmeldung mit Ihrem Namen, der Starthöhe `y` und dem Treibstoff `fuel` ausgeben, etwa:
 
@@ -216,7 +216,13 @@ Alle Optionen zeigt `./lander --hilfe`. Müssen Sie nach dem Wechsel der Option 
 Pilot: Max Muster | Start in 2700 m Hoehe mit 1500 l Treibstoff
 ```
 
-Verwenden Sie `printf` mit den Platzhaltern `%.0f` (Gleitkommazahl ohne Nachkommastellen) und `%d` (ganze Zahl); Termin 2 behandelt sie ausführlich. Löschen Sie in `student_init()` die Zeilen `(void)y;` und `(void)fuel;`. Verzichten Sie in Ausgaben auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen. Warum gehört die Meldung in `student_init()` und nicht in `student_control_logic()`?
+`printf` kann Werte in einen Text einsetzen: Ein Platzhalter im Text markiert die Stelle, der Wert folgt nach dem Text, durch ein Komma getrennt. Mehrere Werte folgen in der Reihenfolge ihrer Platzhalter. `%.0f` steht für eine Gleitkommazahl ohne Nachkommastellen, `%d` für eine ganze Zahl; Termin 2 behandelt Platzhalter ausführlich. Ein Beispiel mit einem Wert:
+
+```c
+    printf("Start in %.0f m Hoehe\n", y);
+```
+
+Löschen Sie in `student_init()` die Zeilen `(void)y;` und `(void)fuel;`. Verzichten Sie in Ausgaben auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen. Setzen Sie die Anweisung anschließend probeweise an das Ende von `student_control_logic()` und starten Sie mit `--ohne-animation`: Was ändert sich, und warum gehört die Meldung in `student_init()`? Stellen Sie danach den vorherigen Stand wieder her.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil D**
@@ -235,7 +241,7 @@ Verwenden Sie `printf` mit den Platzhaltern `%.0f` (Gleitkommazahl ohne Nachkomm
 
 Die Sonde fällt frei, bis sie schneller als $20\,\mathrm{m/s}$ sinkt, und bremst dann mit Vollgas. Dadurch pendelt die Sinkgeschwindigkeit um $20\,\mathrm{m/s}$; die Sonde setzt nach etwa $132\,\mathrm{s}$ mit $20\,\mathrm{m/s}$ in der Landezone auf („ERFOLG! Der Adler ist gelandet!“, Resttreibstoff etwa $1030\,\mathrm{l}$). Der schnelle Wechsel zwischen 0 und 5 heißt Zweipunktregelung; sein „Flattern“ untersuchen Sie in Termin 3 und Labor 3.
 
-*Level 3:* Mit $1{,}62\,\mathrm{m/s^2}$ und ohne Schub schlägt die Sonde nach $56{,}7\,\mathrm{s}$ mit etwa $92\,\mathrm{m/s}$ auf; mit Vollgas steigt sie schneller als auf dem Mars ($5 - 1{,}62 = 3{,}38\,\mathrm{m/s^2}$) und ist nach $13{,}3\,\mathrm{s}$ außer Sicht. Mit $9{,}81\,\mathrm{m/s^2}$ reicht selbst Vollgas nicht: $5 - 9{,}81 = -4{,}81\,\mathrm{m/s^2}$, Absturz nach $32{,}9\,\mathrm{s}$. Die Option liest die Engine erst beim Programmstart; neu übersetzen müssen Sie nur, wenn Sie den Schub in `student_control.c` ändern. `SCHWERKRAFT_MARS` bleibt $3{,}711$: Eine Steuerung, die später mit dieser Konstante rechnet, passt bei geänderter Option nicht mehr zur simulierten Physik. Modell im Regler und tatsächliche Strecke müssen übereinstimmen.
+*Level 3:* Mit $1{,}62\,\mathrm{m/s^2}$ und ohne Schub schlägt die Sonde nach $56{,}7\,\mathrm{s}$ mit etwa $92\,\mathrm{m/s}$ auf; mit Vollgas steigt sie schneller als auf dem Mars ($5 - 1{,}62 = 3{,}38\,\mathrm{m/s^2}$) und ist nach $13{,}3\,\mathrm{s}$ außer Sicht. Mit $9{,}81\,\mathrm{m/s^2}$ schlägt die Sonde ohne Schub nach $23{,}0\,\mathrm{s}$ mit etwa $226\,\mathrm{m/s}$ auf, und selbst Vollgas reicht nicht: $5 - 9{,}81 = -4{,}81\,\mathrm{m/s^2}$, Absturz nach $32{,}9\,\mathrm{s}$. Die Option liest die Engine erst beim Programmstart; neu übersetzen müssen Sie nur, wenn Sie den Schub in `student_control.c` ändern. Die Option ändert `SCHWERKRAFT_MARS` nicht, die Konstante bleibt $3{,}711$: Eine Steuerung, die später mit dieser Konstante rechnet, passt bei geänderter Option nicht mehr zur simulierten Physik. Das Modell im Regler muss zur tatsächlichen Strecke passen.
 
 *Level 4:* Zum Beispiel
 
@@ -250,7 +256,7 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
 }
 ```
 
-Mit `--ohne-animation` steht die Meldung in der ersten Zeile der Ausgabe; mit Animation erscheint sie über „Startklar“ und verschwindet, sobald der Flug beginnt. `student_init()` läuft genau einmal, `student_control_logic()` dagegen in jedem Schritt: Dort erschiene die Meldung bei Vollgas 216-mal. Die Werte der Levels 1–3 wurden mit der Option `--ohne-animation` unter GCC 13.3 (Linux) ermittelt.
+Mit `--ohne-animation` steht die Meldung in der ersten Zeile der Ausgabe; mit Animation erscheint sie über „Startklar“ und verschwindet, sobald der Flug beginnt. `student_init()` läuft genau einmal, `student_control_logic()` dagegen in jedem Schritt: Dort erscheint die Meldung bei Vollgas 216-mal, und die Werte ändern sich von Zeile zu Zeile, weil die Funktion den jeweils aktuellen Zustand erhält. Eine Startmeldung gehört deshalb in `student_init()`. Die Werte der Levels 1–3 wurden mit der Option `--ohne-animation` unter GCC 13.3 (Linux) ermittelt.
 :::
 
 ## Ergebnissicherung
@@ -277,6 +283,7 @@ Zeigen Sie der Laborbetreuung:
 | Zeichen wie `←[H` statt der Animation | Ältere Windows-Konsole ohne ANSI-Unterstützung | Terminal in VS Code oder Windows Terminal verwenden |
 | Animation flackert oder läuft durch | Terminal zu klein für das 27 Zeilen hohe Bild | Terminal vergrößern (mindestens 28 Zeilen, 80 Spalten) |
 | `warning: unused parameter 'x'` | Eine `(void)`-Zeile wurde gelöscht, der Parameter aber noch nicht verwendet | Zeile wieder einfügen oder den Parameter verwenden |
+| `undefined reference to 'student_init'` bzw. `'student_finish'` | Eine der leeren Funktionen am Ende von `student_control.c` wurde gelöscht; die Engine ruft sie auf | Funktion aus dem Startcode wieder einfügen |
 
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}

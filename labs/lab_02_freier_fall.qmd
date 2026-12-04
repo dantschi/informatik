@@ -39,9 +39,9 @@ Die Simulation verwendet dieselbe Engine 2.0 wie Labor 1: Die Sonde startet in $
 1. Laden Sie [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen im Pfad, etwa neben das Projekt aus Labor 1 nach `C:\DHBW\Info1`.
 2. Lesen Sie Teil A. Wiederholen Sie bei Bedarf die Folien zu `printf` aus Termin 2.
 
-Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`, in der der Schub auf 0 steht. Neu ist die eigenständige Datei `fallrechner.c` für Teil D. Die Funktionen `student_init()` und `student_finish()` am Ende von `student_control.c` bleiben in diesem Labor leer.
+Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`, in der der Schub auf 0 steht. Neu ist die eigenständige Datei `fallrechner.c` für Teil D. Die Funktionen `student_init()` und `student_finish()` am Ende von `student_control.c` bleiben in diesem Labor leer, dürfen aber nicht gelöscht werden.
 
-Ihre `student_control.c` aus diesem Labor ist der Ausgangspunkt für alle folgenden Labore: Ab Labor 3 arbeiten Sie in Ihrer eigenen Datei weiter und ergänzen sie Labor für Labor. Falls Ihr Stand einmal unvollständig ist, enthält jedes Paket bis Labor 8 zusätzlich den Pflichtstand des vorherigen Labors (Aufholstand), mit dem Sie weiterarbeiten können.
+Ihre `student_control.c` aus diesem Labor ist der Ausgangspunkt für alle folgenden Labore: Ab Labor 3 arbeiten Sie in Ihrer eigenen Datei weiter und ergänzen sie Labor für Labor. Falls Ihr Stand einmal unvollständig ist, enthalten die Pakete der Labore 3 bis 8 zusätzlich den Pflichtstand des vorherigen Labors (Aufholstand), mit dem Sie weiterarbeiten können.
 
 ## Arbeitsweise im Labor
 
@@ -345,6 +345,7 @@ Zeigen Sie der Laborbetreuung:
 | `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Ihre Dateien selbst ein | Befehl aus Teil B genau übernehmen |
 | `test_telemetrie` schlägt fehl, obwohl die Ausgabe stimmt | Zwei `printf` mit je `\n`, fehlende Einheit, andere Nachkommastellen oder ein Vorzeichenfehler bei Zeit oder Abstand (`vs / g`, `boden_y - y`) | Eine Zeile je Aufruf, Format und Ausdrücke wie in Teil B |
 | Telemetrie fehlt in der Animation oder die Anzeige flackert | Terminal niedriger als 30 Zeilen | Terminal vergrößern oder `--ohne-animation` verwenden |
+| `./lander > telemetrie.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER; die Aufforderung steht in der Datei | ENTER drücken, am Ende ein zweites Mal; beim Umleiten immer `--ohne-animation` verwenden |
 | `telemetrie.txt` zeigt in einem anderen Editor Leerzeichen zwischen allen Zeichen | Windows PowerShell 5.1 schreibt umgeleitete Ausgaben als UTF-16 | Datei in VS Code öffnen |
 | `warning: unused parameter 'y'` bzw. `unused variable 'abstand'` | `(void)`-Zeile gelöscht, aber Größe nicht verwendet, oder Wert berechnet, aber nicht ausgegeben | Größe verwenden bzw. ausgeben |
 

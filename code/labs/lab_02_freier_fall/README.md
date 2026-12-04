@@ -21,11 +21,13 @@ lab_02_freier_fall/
 Engine und Schnittstelle sind dieselben wie in Labor 1. Verwenden Sie die neue
 `student_control.c` aus diesem Paket: Sie setzt den Schub auf 0 und enthält
 die TODOs in der Reihenfolge, die das Laborblatt voraussetzt. Die Funktionen
-`student_init()` und `student_finish()` am Dateiende bleiben leer.
+`student_init()` und `student_finish()` am Dateiende bleiben leer, dürfen
+aber nicht gelöscht werden.
 
 Ihre `student_control.c` aus diesem Labor entwickeln Sie ab Labor 3 Labor für
-Labor weiter. Jedes Paket bis Labor 8 enthält zusätzlich den Pflichtstand des
-vorherigen Labors (Aufholstand), falls Ihr eigener Stand unvollständig ist.
+Labor weiter. Die Pakete der Labore 3 bis 8 enthalten zusätzlich den
+Pflichtstand des vorherigen Labors (Aufholstand), falls Ihr eigener Stand
+unvollständig ist.
 
 ## Übersetzen und starten
 
@@ -43,9 +45,10 @@ In diesem Labor geben Sie in jedem Simulationsschritt (alle 0,1 s) eine Zeile
 aus. Mit `--ohne-animation` erscheinen diese Zeilen als fortlaufendes
 Protokoll, gefolgt vom Endergebnis. Mit `> telemetrie.txt` am Ende des
 Startbefehls schreiben Sie das Protokoll in eine Datei, die Sie in VS Code
-öffnen können. Ohne die Option läuft nach ENTER die Animation; Ihre Telemetrie
-erscheint dann unter der Statuszeile, wenn das Terminal mindestens 30 Zeilen
-hoch ist.
+öffnen können; verwenden Sie dabei immer `--ohne-animation`, sonst wartet das
+Programm auf ENTER, ohne dass Sie die Aufforderung sehen. Ohne die Option
+läuft nach ENTER die Animation; Ihre Telemetrie erscheint dann unter der
+Statuszeile, wenn das Terminal mindestens 30 Zeilen hoch ist.
 
 Der Fallrechner aus Teil D ist ein eigenes Programm:
 

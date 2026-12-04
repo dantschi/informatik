@@ -68,8 +68,9 @@ int main(void) {
     const char *failures[4];
     int count = 0;
 
-    // test_kein_schub: Im freien Fall bleiben Schub und Winkel 0.
-    int power = -1, angle = -999;
+    // test_kein_schub: Im freien Fall bleiben Schub und Winkel 0. Die Stellwerte
+    // sind vorbelegt wie in der Engine (zuletzt gültige Werte, hier 0).
+    int power = 0, angle = 0;
     puffer_leeren();
     student_control_logic(3000.0, 1234.57, 0.0, -12.34, 1500,
                           &power, &angle);

@@ -14,8 +14,8 @@
 // --- KONSTANTEN DER SIMULATION (Bedeutung von #define: Termin 10) ---
 #define SCHRITTWEITE 0.1            // Zeitschritt der Physik in s
 #define SCHWERKRAFT_MARS 3.711      // Fallbeschleunigung auf dem Mars in m/s^2
-#define LANDUNG_MAX_VS 40.0         // höchste zulässige Vertikalgeschwindigkeit beim Aufsetzen in m/s
-#define LANDUNG_MAX_HS 20.0         // höchste zulässige Horizontalgeschwindigkeit beim Aufsetzen in m/s
+#define LANDUNG_MAX_VS 40.0         // Betrag der Vertikalgeschwindigkeit beim Aufsetzen muss kleiner sein, in m/s
+#define LANDUNG_MAX_HS 20.0         // Betrag der Horizontalgeschwindigkeit beim Aufsetzen muss kleiner sein, in m/s
 #define LANDEZONE_MIN_BREITE 500.0  // ebene Abschnitte ab dieser Breite in m sind Landezonen
 #define GELAENDE_MAX 32             // höchstens so viele Geländepunkte
 
@@ -46,7 +46,8 @@ double wind_messen(void);
 // --- VON IHNEN ZU SCHREIBEN (in student_control.c) ---
 
 // Wird genau einmal vor dem ersten Simulationsschritt mit dem Startzustand
-// aufgerufen. Bis Labor 3 bleibt die Funktion leer.
+// aufgerufen. Im Pflichtteil nutzen Sie die Funktion ab Labor 4; bis dahin
+// bleibt sie leer, darf aber nicht fehlen.
 void student_init(double x, double y, double hs, double vs, int fuel);
 
 // Wird in jedem Simulationsschritt (alle 0,1 s Simulationszeit) aufgerufen.
@@ -59,12 +60,14 @@ void student_init(double x, double y, double hs, double vs, int fuel);
 //                mit p m/s^2 und verbraucht p Liter pro Sekunde)
 //   *out_angle : Neigung in Grad (-90 = nach rechts, +90 = nach links, 0 = gerade)
 // Beim Aufruf enthalten *out_power und *out_angle die zuletzt gültigen
-// Stellwerte. Weisen Sie nichts zu, bleiben sie erhalten wie bei einem
-// Stellglied, das seinen Wert hält.
+// Stellwerte, also die Werte des vorigen Schritts nach der Begrenzung durch
+// die Engine; beim ersten Aufruf sind beide 0. Weisen Sie nichts zu, bleiben
+// sie erhalten wie bei einem Stellglied, das seinen Wert hält.
 void student_control_logic(double x, double y, double hs, double vs, int fuel, int *out_power, int *out_angle);
 
 // Wird genau einmal nach dem Ende des Flugs aufgerufen; ergebnis ist eine
-// der Konstanten ERGEBNIS_... Bis Labor 7 bleibt die Funktion leer.
+// der Konstanten ERGEBNIS_... Bis Labor 7 bleibt die Funktion leer, darf
+// aber nicht fehlen.
 void student_finish(int ergebnis);
 
 #endif

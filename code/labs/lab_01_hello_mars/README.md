@@ -66,8 +66,8 @@ p m/s² nach oben; die Fallbeschleunigung beträgt 3,711 m/s². Bei Vollgas
 steigt die Sonde und verlässt den Bildschirm („MISSION FAILED: Signal
 verloren!“) – für Labor 1 ist das ein Erfolg, denn der Absturz ist verhindert.
 Die Funktionen `student_init()` und `student_finish()` am Ende der Datei
-bleiben leer; `student_init()` nutzt nur die Zusatzaufgabe Level 4. Die
-Zusatzaufgaben stehen im Laborblatt.
+bleiben leer, dürfen aber nicht gelöscht werden; nur die Zusatzaufgabe
+Level 4 nutzt `student_init()`. Die Zusatzaufgaben stehen im Laborblatt.
 
 ## Selbsttest
 
@@ -94,7 +94,8 @@ Nach Teil C lautet die Ausgabe:
 {"tests": 2, "failures": [], "errors": []}
 ```
 
-Der Selbsttest prüft nur diese beiden Punkte; er ersetzt nicht die
+Gibt Ihre Steuerung selbst etwas aus (Zusatzaufgabe Level 4), steht das vor
+dieser Zeile. Der Selbsttest prüft nur diese beiden Punkte; er ersetzt nicht die
 Beobachtung der Animation und Ihre Erklärung im Labor. Ändern Sie weder den
 Test noch die Engine; die Engine bleibt bis zum Testat dieselbe. Das Paket
 enthält keine Musterlösung.

@@ -6,6 +6,8 @@
 //
 // Ausgabe (eine Zeile JSON): {"tests": 2, "failures": [...], "errors": []}
 // "failures" nennt die nicht bestandenen Tests. Rückgabewert 0: alles bestanden.
+// Gibt Ihre Steuerung selbst etwas aus (Zusatzaufgabe Level 4), steht das
+// vor dieser Zeile.
 //
 // Die Engine wird hier direkt eingebunden, damit der Test die Simulation ohne
 // Animation aufrufen kann. Ihr main() wird dafür umbenannt.

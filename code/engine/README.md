@@ -36,6 +36,10 @@ erhalten, weil Laborblatt 2 und die Folien sie zitieren.
   positiv nach links. Schub und Neigung wirken sofort.
 - Semi-implizites Euler-Verfahren mit 0,1 s: erst Geschwindigkeit, dann
   Position. Bodenkontakt am Ende eines Schritts.
+- Gelände: Die Physik rechnet mit einer engineeigenen Kopie der
+  Geländepunkte; `terrain[]` ist nur die veröffentlichte Kopie für die
+  Steuerung. Schreibt eine Steuerung versehentlich in `terrain[]`, ändert das
+  weder Bodenhöhe noch Landezonen.
 - Gelandet: Aufsetzen auf einem ebenen Abschnitt von mindestens 500 m Breite
   mit |vs| < 40 m/s und |hs| < 20 m/s. Signalverlust außerhalb von
   0 ≤ x ≤ 7000 m oder oberhalb von 3000 m. Bei leerem Tank endet der Flug
@@ -57,17 +61,24 @@ erhalten, weil Laborblatt 2 und die Folien sie zitieren.
 --start-hs HS        Start-Horizontalgeschwindigkeit in m/s (-200 bis 200)
 --start-vs VS        Start-Vertikalgeschwindigkeit in m/s (-200 bis 200)
 --treibstoff L       Starttreibstoff in ganzen Litern (0 bis 9999)
---schwerkraft G      Fallbeschleunigung in m/s^2 (0 bis 30)
+--schwerkraft G      Fallbeschleunigung in m/s^2 (0.1 bis 30)
 --wind W             mittlere Windgeschwindigkeit w0 in m/s (-30 bis 30)
---ergebnis-json      zusätzlich das Ergebnis als JSON in der letzten Zeile
+--ergebnis-json      zusätzlich das Ergebnis als JSON-Zeile (letzte Zeile mit --ohne-animation)
 --hilfe              Übersicht
 ```
 
 Die übrigen Optionen überschreiben die Werte des gewählten Szenarios,
-unabhängig von der Reihenfolge. Ungültige Optionen oder Werte beenden das
-Programm mit einer Meldung auf `stderr` und Rückgabewert 2; sonst ist der
-Rückgabewert 0, auch bei einem Absturz. Im Animationsmodus wartet die Engine
-nach `student_init()` und am Ende auf ENTER.
+unabhängig von der Reihenfolge. Ungültige Optionen oder Werte und ein
+Startpunkt auf oder unter dem Gelände beenden das Programm mit einer Meldung
+auf `stderr` und Rückgabewert 2; sonst ist der Rückgabewert 0, auch bei einem
+Absturz. Im Animationsmodus wartet die Engine nach `student_init()` und am
+Ende auf ENTER; für automatische Läufe deshalb immer `--ohne-animation`
+angeben. Die untere Grenze der Schwerkraft schließt eine Endlosschleife aus:
+Mit g > 0 endet jeder Flug, weil Schub Treibstoff verbraucht.
+
+`--schwerkraft` ist für Experimente gedacht (Labor 1, Zusatz). Die Steuerung
+kann die eingestellte Schwerkraft nicht abfragen; Testprotokoll und Testat
+verwenden deshalb die Marsschwerkraft (Vorschlag, KURSPLAN offener Punkt 8).
 
 Beispiel für das Testat mit einem nicht veröffentlichten Startzustand:
 
@@ -112,7 +123,25 @@ gcc -std=c17 -Wall -Wextra -I. mars_lander_engine.c referenz/regler_ausbau.c -o 
 ./lander --ohne-animation --szenario 5
 ```
 
-Geprüft mit GCC 13.3 und Clang 18 unter Linux (auch mit
-`-fsanitize=address,undefined`) sowie MinGW-GCC 13 (nur übersetzt). Die
-Ergebnisse sind auf derselben Plattform reproduzierbar; zwischen Plattformen
-können sich `sin` und `cos` in der letzten Stelle unterscheiden.
+Geprüft unter Linux mit GCC 13.3 (auch mit `-fsanitize=address,undefined`)
+und Clang 18, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` bei
+`-O0` bis `-O3`; MinGW-GCC 13 nur übersetzt (ebenfalls `-O0` bis `-O3`), nicht
+ausgeführt. Die Ergebnisse sind auf derselben Plattform reproduzierbar;
+zwischen Plattformen können sich `sin` und `cos` in der letzten Stelle
+unterscheiden.
+
+## Versionen
+
+- **v1.1** (Vorjahr): Engine der Laboranweisungen des Vorjahres.
+- **v1.2** (erster Entwurf der Labore 1 und 2, nie an Studierende
+  ausgegeben): Korrekturen von v1.1 (Anzahl der Geländepunkte, Bodenkontakt an
+  der Geländehöhe, Verbrauch p l/s, `nanosleep`, ANSI-Ausgabe unter Windows,
+  `--ohne-animation`, Schub begrenzt durch Resttreibstoff).
+- **v2.0**: `student_init()` und `student_finish()`, vorbelegte Stellwerte,
+  Konstanten im Header, Szenarien 0–5 und Optionen, Seitenwind mit
+  `wind_messen()`, `--ergebnis-json`, Landezonenregel „ebener Abschnitt ab
+  500 m“ statt fester Grenzen, Start über der Mitte der Landezone
+  (x = 3000 m statt 2500 m), private Geländekopie für die Physik, Geländeende
+  bei x = 7000 m statt 6999 m, ENTER vor dem Start im Animationsmodus.
+  Physikzeilen, Statuszeile ohne Wind und Ergebnistexte sind wörtlich wie in
+  v1.2; Szenario 0 liefert dieselben Zahlenwerte.
