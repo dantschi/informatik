@@ -76,7 +76,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | 5 | 5 | Refactoring: Physikfunktionen in ein eigenes Modul, Regler nach Bremsweg | Funktionen | 2 | — | — |
 | 6 | 6 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden | Arrays & Strings | 2 | — | — |
 | 7 | 7 | Sanftes Aufsetzen: Ausgabeparameter und Schubrampe über Zeiger | Zeiger (Teil 1) | 2 | — | — |
-| 8 | 8 | Telemetrie-Paket: Daten in einem `struct` bündeln und per Zeiger an Funktionen übergeben | Zeiger (Teil 2) & Structs | 2 | — | — |
+| 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | — | — |
 | 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | — | — |
 | 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | — | — |
 | 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | — | — |

@@ -41,7 +41,7 @@ Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; i
 | 5 | 5 Funktionen & Modularisierung | 5 Refactoring: Der Flugcomputer | Termin 5 |
 | 6 | 6 Arrays & Strings | 6 Scan the Planet | Termin 6 |
 | 7 | 7 Zeiger (Pointers) Teil I | 7 Sanftes Aufsetzen | Termin 7 |
-| 8 | 8 Structs & Zeiger Teil II | 8 Telemetrie-Paket | Termin 8 |
+| 8 | 8 Structs & Zeiger Teil II | 8 Telemetrie-Paket und Blackbox | Termin 8 |
 | 9 | 9 Algorithmen | 9 Zustandsautomat, Projektstart | Termine 8 und 9 |
 | 10 | 10 Qualität & Hardwarenähe | 10 Projektwerkstatt 1: Horizontalflug | Termine 8–10 |
 | 11 | 11 Ausblick OOP (C++) | 11 Projektwerkstatt 2: Testen und Feinabstimmung | Termin 10 (Testen) |
@@ -382,7 +382,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ## Durchgängiges Laborprojekt „Mars Lander“
 
-Planungsstand 04.12.2026, Vorschlag zur Bestätigung durch die Modulverantwortung. Grundlage sind die Laborblätter der Gliederung, die Laboranweisungen 1, 2, 4, 5 und 6 des Vorjahres und die Vorlesungstermine 1–12 dieses Plans.
+Planungsstand 04.12.2026, Vorschlag zur Bestätigung durch die Modulverantwortung. Grundlage sind die Laborblätter der Gliederung, die Laboranweisungen 1, 2, 4, 5, 6 und 8 sowie die Testataufgabe des Vorjahres und die Vorlesungstermine 1–12 dieses Plans.
 
 ### Befunde aus dem Vorjahr
 
@@ -394,7 +394,25 @@ Die Laboranweisungen des Vorjahres zeigen, warum Änderungen während des Semest
 - **Eingaben in der Simulation:** `scanf`-Abfragen, Menüs mit `strcmp` und `exit(0)` in `student_init()` verhindern automatische Testläufe und das Testat mit festen Szenarien.
 - **Losgelöste Beispieldaten:** Labor 6 arbeitete mit erfundenen Strahlungswerten und einem 5×5-Raster statt mit dem Gelände `terrain[]`, das die Schnittstelle bereits bereitstellt.
 - **Fachliche Unstimmigkeiten:** Die Bremswegformel in Labor 5 verwendete $a_\text{netto} = 5 \cdot \text{Stufe} - 3{,}711$; in der Engine beschleunigt Stufe $p$ aber mit $p\,\mathrm{m/s^2}$. Labor 4 nannte einen Aufruf „alle 50 ms“, die Physik rechnet in Schritten von 0,1 s.
+- **Erneuter Tausch der Engine:** Labor 8 ersetzte Engine und Header durch eine „Arcade-Physik“ mit stärkeren Triebwerken, Atmosphäre, Wind, Zufallsgelände und neuen Abfragefunktionen. Schubstufen und Regler der früheren Labore passten danach nicht mehr.
+- **Testat ohne Bezug zur eigenen Steuerung:** Für das Testat „Flight Recorder“ ersetzten die Studierenden ihren bisherigen Code vollständig durch einen neuen Startcode.
 - **Wechsel des Beispiels:** Am Ende wechselte das Labor vom Mars Lander zu einem anderen Beispiel.
+
+Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der Stelle, an der die Vorlesung die nötigen Sprachmittel bereitstellt:
+
+| Idee aus dem Vorjahr | Ort im neuen Plan |
+|----------------------|-------------------|
+| Pair Programming mit Rollenwechsel | Labor 1–8 |
+| Telemetriezeile mit Feldbreiten | Labor 2 |
+| Zweipunktregler, Reserve-Warnung mit `&&`, Flugphase mit `switch` | Labor 3 |
+| Treibstoffprognose mit `for`, Sturzsimulation mit `while`, Balkengrafik mit innerer Schleife | Labor 4 |
+| Hilfsfunktionen mit Bodentest („Unit-Test“), Bremsweg, Modul mit Header und Include-Guard | Labor 5 |
+| Landezone im Gelände suchen, Zaunpfahlfehler, Mindestbreite der Zone | Labor 6 und 9 |
+| Flight Recorder: Ringpuffer aus Strukturen, chronologische CSV-Ausgabe mit Rückwärtszeit | Labor 8 |
+| Flugphasen-Automat (Anflug, senkrechtes Sinken, Präzisionslandung) | Labor 9 und 10 |
+| Speichersparender Datensatz mit `int8_t` und Begrenzung des Wertebereichs | Labor 10 (Zusatz) |
+| Windausgleich mit gleitendem Mittelwert (Ringpuffer der Größe 5) | Labor 11, falls Seitenwind in Engine 2.0 aufgenommen wird |
+| KI-Nutzung mit Protokoll und Code-Review im Einzelgespräch | Entwurf ab Labor 9, Testat in Labor 12 |
 
 ### Leitlinien
 
@@ -416,11 +434,13 @@ Festzulegen vor Labor 1. Die Engine v1.2 der Labore 1 und 2 enthält bereits das
 | `void student_control_logic(...)` mit unveränderten Parametern | wird alle 0,1 s Simulationszeit aufgerufen | Labor 1 |
 | `*out_power` und `*out_angle` beim Aufruf mit den aktuellen Stellwerten vorbelegt | ohne Zuweisung bleibt ein Stellwert erhalten wie bei einem Stellglied; ermöglicht die Hysterese in Labor 3 ohne `static` | Labor 3 |
 | `extern Point terrain[]`, `extern int terrain_points` | Geländeprofil als Punktliste, je Szenario verschieden | Labor 6 |
+| `void student_finish(int ergebnis)` mit Ergebniskonstanten im Header | wird einmal nach Landung, Absturz, Signalverlust oder leerem Tank aufgerufen; im Startcode leer | Labor 8 (Blackbox) |
 | Konstanten im Header: Fallbeschleunigung, Schrittweite, Grenzwerte für das Aufsetzen | gemeinsame Werte statt Zahlen im Code | Labor 3 |
 | Option `--ohne-animation` | Protokoll und Endergebnis ohne Grafik, für Tests | Labor 2 |
 | Option `--szenario N` | vorgegebene Startzustände und Gelände (siehe unten) | Labor 3 |
 | Optionen `--start-x`, `--start-y`, `--treibstoff`, `--schwerkraft` | eigene Randfälle und Experimente ohne Eingriff in die Engine | Labor 1 (Zusatz), Labor 11 |
 | Maschinenlesbares Endergebnis | automatischer Testlauf aller Steuerungen im Testat | Labor 11 |
+| Optional: Seitenwind als Szenario-Parameter mit Messfunktion `wind_messen()`, standardmäßig 0 | zusätzliche Schwierigkeit für Projektwerkstatt und Testat, ohne die Physik zu ändern | Labor 11 (falls aufgenommen) |
 
 Vorgeschlagene öffentliche Szenarien:
 
@@ -431,6 +451,7 @@ Vorgeschlagene öffentliche Szenarien:
 | 2 | 1000 m links der Landezone, in Ruhe | Standardgelände | Horizontalflug nach rechts (Labor 10) |
 | 3 | 2000 m rechts der Landezone, mit Horizontalgeschwindigkeit | Standardgelände | Horizontalflug mit Abbremsen (Labor 10) |
 | 4 | wie 0 | zwei ebene Abschnitte unterschiedlicher Breite | Geländeanalyse und Auswahl der Landezone (Labor 6, 9) |
+| 5 (optional) | wie 2, mit Seitenwind | Standardgelände | Windausgleich (Labor 11) |
 
 Die Zahlenwerte werden beim Bau der Engine 2.0 durch Simulation so festgelegt, dass der Pflichtstand des jeweiligen Labors landen kann. Für das Testat legt die Modulverantwortung weitere, nicht veröffentlichte Startzustände fest, die über dieselben Optionen gestartet werden.
 
@@ -445,8 +466,8 @@ Die Zahlenwerte werden beim Bau der Engine 2.0 durch Simulation so festgelegt, d
 | 5 | 5 | T5 | Physikfunktionen mit Spezifikation im Modul; Regler nach Bremsweg | `lander_physik.c`, `lander_physik.h` |
 | 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext | — |
 | 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
-| 8 | 8 | T8 | Sondenzustand und Landezone als Strukturen, Übergabe per Zeiger | `steuerung.h` |
-| 9 | 9 | T8, T9 | Zustandsautomat; Auswahl der Landezone durch Suche; Entwurf beginnt | — |
+| 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
+| 9 | 9 | T8, T9 | Zustandsautomat; Landezonen als Array von Strukturen, Auswahl durch Suche; Entwurf beginnt | — |
 | 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bitmaske | — |
 | 11 | 11 | T10 | Testprotokoll mit Randfällen; Feinabstimmung | eigenes Testprotokoll |
 | 12 | 12 | alle | Testat | — |
@@ -532,19 +553,20 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Ergebnis:** Landung mit Schubrampe; Selbsttest ruft beide Funktionen mit Adressen eigener Variablen auf
 - **Bezug zur Gliederung:** Teil 2 von Labor 6 der Gliederung („Start Pointer-Intro“) mit der Aufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“. Der Parametertyp ist `int *`, passend zu `out_power`.
 
-### Labor 8 – Telemetrie-Paket (Woche 8, 2 UE)
+### Labor 8 – Telemetrie-Paket und Blackbox (Woche 8, 2 UE)
 
-- **Voraussetzung:** Termin 8 (Strukturen, `->`, `const`-Zeiger, Aufzählungstypen)
-- **Pflichtkern:** Den Sondenzustand (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand über Grund) und die Landezone je in einer Struktur bündeln; Typen und Funktionsdeklarationen in `steuerung.h`. Eine Funktion aktualisiert den Zustand aus den Parametern der Engine, eine weitere gibt die Telemetriezeile über einen `const`-Zeiger aus. Die Ausgabeparameter aus Labor 7 werden zu einer Struktur zusammengefasst, die parallelen Arrays der ebenen Abschnitte aus Labor 6 zu einem Array von Strukturen.
-- **Zusatz:** Flugphase als `enum` statt als Zahl aus Labor 3
-- **Ausbaustufe:** Strukturen und `steuerung.h`; alle Funktionen der Steuerung arbeiten mit einem Zeiger auf den Zustand
-- **Didaktisches Ziel:** Komplexe Datenstrukturen; Übergabe großer Daten per Zeiger; Lese- und Schreibzugriff durch `const` unterscheiden
-- **Ergebnis:** Unveränderte Telemetrie und unverändertes Flugverhalten bei neuer Struktur (Regressionstest)
+- **Voraussetzung:** Termin 8 (Strukturen, `->`, `const`-Zeiger, Aufzählungstypen); Rest-Operator aus Termin 2, Schleifen aus Termin 4
+- **Pflichtkern:** (a) Den Sondenzustand (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand über Grund) in einer Struktur bündeln; Typen und Funktionsdeklarationen in `steuerung.h`. Eine Funktion aktualisiert den Zustand aus den Parametern der Engine, eine weitere gibt die Telemetriezeile über einen `const`-Zeiger aus. (b) Blackbox: Die letzten 50 s des Flugs (500 Datensätze bei 10 Schritten je Sekunde) in einem statischen Array von Strukturen als Ringpuffer speichern; in `student_finish()` chronologisch als CSV mit Rückwärtszeit ausgeben (0,0 = Ende des Flugs, −0,1 = ein Schritt davor). Die CSV-Zeilen gehen mit `fprintf(stderr, …)` auf einen eigenen Ausgabekanal und werden mit `2> blackbox.csv` in eine Datei umgeleitet; Dateifunktionen wie `fopen` sind nicht Teil der Vorlesung.
+- **Zusatz:** Flugphase als `enum` statt als Zahl aus Labor 3; Blackbox-Datei in einer Tabellenkalkulation darstellen
+- **Ausbaustufe:** Zustandsstruktur und `steuerung.h`; Blackbox, die nach jedem Flug die letzten 50 s liefert
+- **Didaktisches Ziel:** Komplexe Datenstrukturen; Übergabe großer Daten per Zeiger; Lese- und Schreibzugriff durch `const` unterscheiden; Ringpuffer mit Rest-Operator als typische Datenstruktur eingebetteter Systeme
+- **Ergebnis:** Unveränderte Telemetrie und unverändertes Flugverhalten bei neuer Struktur (Regressionstest); Selbsttest prüft Ringpuffer und Reihenfolge der Ausgabe, auch für Flüge kürzer als 50 s
+- **Bezug zum Vorjahr:** Der „Flight Recorder“ war im Vorjahr Testataufgabe mit eigenem Startcode. Hier wird er Teil der eigenen Steuerung und dient in Projektwerkstatt und Testat zur Analyse von Fehlversuchen.
 
 ### Labor 9 – Zustandsautomat, Projektstart (Woche 9, 2 UE)
 
 - **Voraussetzung:** Termin 8 (Zustandsautomat mit `enum` und `switch`); Termin 9 (lineare Suche, Minimum) in derselben Woche
-- **Pflichtkern:** Zustandsdiagramm mit Anfangszustand und Übergangsbedingungen für die Phasen Suche, Reiseflug und Landung (Gliederung: `SEARCH`, `CRUISE`, `LAND`) zeichnen und als Automat mit `enum` und `switch` umsetzen. In der Phase Suche wählt die Steuerung unter den ebenen Abschnitten den nächstgelegenen geeigneten aus (lineare Suche). Der Regler aus Labor 5 und 7 arbeitet in der Phase Landung weiter; die aktuelle Phase steht in der Telemetrie.
+- **Pflichtkern:** Zustandsdiagramm mit Anfangszustand und Übergangsbedingungen für die Phasen Suche, Reiseflug und Landung (Gliederung: `SEARCH`, `CRUISE`, `LAND`) zeichnen und als Automat mit `enum` und `switch` umsetzen. Die ebenen Abschnitte aus Labor 6 werden zu einem Array von Strukturen; in der Phase Suche wählt die Steuerung den nächstgelegenen Abschnitt mit ausreichender Mindestbreite aus (lineare Suche). Der Regler aus Labor 5 und 7 arbeitet in der Phase Landung weiter; die aktuelle Phase steht in der Telemetrie.
 - **Entwurf:** Beginn der bewerteten Projektarbeit; Bekanntgabe der Bewertungskriterien; ab hier Einzelarbeit
 - **Ausbaustufe:** Automat als Gerüst der Steuerung
 - **Didaktisches Ziel:** Architektur: weg vom „Spaghetti-Code“ hin zu strukturierter Zustandsverwaltung, wie in eingebetteten Systemen üblich
@@ -555,12 +577,14 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Voraussetzung:** Termine 8–10; Landezone aus Labor 6
 - **Pflichtkern:** Phase Reiseflug ausarbeiten: aus einer versetzten Startposition (Szenarien 2 und 3) zur gewählten Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“), dabei Höhe halten und vor der Zone die Horizontalgeschwindigkeit abbauen. Abstimmparameter wie Neigungswinkel und Schwellwerte als `#define`-Konstanten; Warnungen (Reserve, zu schnell, zu schräg) als Bitmaske in einem `unsigned char` sammeln und in der Telemetrie anzeigen.
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
+- **Zusatz:** Blackbox speichersparend: Neigungswinkel als `int8_t` mit Begrenzung auf den Wertebereich, Warnungen als Bitmaske im Datensatz (Termin 10, `<stdint.h>`)
 - **Ergebnis:** Landung in den Szenarien 0, 2 und 3
 
 ### Labor 11 – Projektwerkstatt 2: Testen und Feinabstimmung (Woche 11, 2 UE)
 
 - **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
-- **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
+- **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
+- **Zusatz (falls Seitenwind in Engine 2.0 aufgenommen wird):** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
 - **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
 - **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
 - **Ergebnis:** Testprotokoll und eine Steuerung, die alle öffentlichen Szenarien besteht
@@ -568,9 +592,9 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 ### Labor 12 – Review & Testat (Woche 12, 2 UE)
 
 - **Voraussetzung:** alle vorherigen Labortermine
-- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander mit nicht veröffentlichten Startzuständen automatisch getestet (über die Optionen der Engine, ohne Eingriff in den Code); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
+- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander mit nicht veröffentlichten Startzuständen automatisch getestet (über die Optionen der Engine, ohne Eingriff in den Code); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff? Die Blackbox liefert zu jedem Testflug die letzten 50 s; im Gespräch dient sie zur Analyse eines Fehlversuchs. Zum Entwurf gehört das KI-Protokoll nach den Kursregeln (Prompt, eigene Änderungen am KI-Code).
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
-- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
+- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
 ## Selbststudium (90 h)
 
@@ -623,4 +647,4 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden; Engine 2.0 schlägt einen Start über der Mitte der Landezone vor (Szenario 0).
 9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
 10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
-11. **Durchgängiger Laborplan und Engine 2.0:** Zu bestätigen sind (a) die Nummerierung der Labore nach Wochen 1–12, (b) die vorab festgelegte Schnittstelle mit `student_init()`, vorbelegten Stellwerten und Szenarien über Kommandozeilenoptionen, (c) der Verzicht auf Tastatureingaben in der Simulation, (d) ein Aufholstand mit dem Pflichtstand des vorherigen Labors in jedem Laborpaket bis Labor 8. Nach Bestätigung werden die Engine 2.0 gebaut und die Pakete von Labor 1 und 2 darauf umgestellt, bevor weitere Labore entstehen.
+11. **Durchgängiger Laborplan und Engine 2.0:** Zu bestätigen sind (a) die Nummerierung der Labore nach Wochen 1–12, (b) die vorab festgelegte Schnittstelle mit `student_init()`, vorbelegten Stellwerten und Szenarien über Kommandozeilenoptionen, (c) der Verzicht auf Tastatureingaben in der Simulation, (d) ein Aufholstand mit dem Pflichtstand des vorherigen Labors in jedem Laborpaket bis Labor 8, (e) die Blackbox in Labor 8 mit Ausgabe über `stderr` statt über Dateifunktionen, (f) ob Seitenwind als optionaler Szenario-Parameter in Engine 2.0 aufgenommen wird. Nach Bestätigung werden die Engine 2.0 gebaut und die Pakete von Labor 1 und 2 darauf umgestellt, bevor weitere Labore entstehen.
