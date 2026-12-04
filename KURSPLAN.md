@@ -15,7 +15,7 @@ Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite fasst Kursra
 ### Entscheidungen zur Umsetzung der Gliederung (bestätigt)
 
 1. **Vorlesung:** Die Gliederung sieht 3 UE je Thema vor. Die elf Themen belegen damit unverändert 33 UE. Die verbleibenden 3 UE bilden Termin 12 „Wiederholung & Klausurvorbereitung“, weil die Klausur 40 % der Modulnote ausmacht. Dieser Termin ergänzt die Gliederung, ohne ihre Themen oder deren Reihenfolge zu verändern.
-2. **Labor:** Grundlage ist das Blatt „Labor_mit_Testat“. Seine Projektphase mit Testat passt zur Prüfungsleistung „Entwurf“ (60 %). Die ausführlicheren Aufgabenbeschreibungen des Blatts „Labor“ werden übernommen, wo beide Blätter dieselbe Aufgabe beschreiben (Labor 1 bis 6). Die Zeigeraufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“ dient als Einstieg in Zeiger im zweiten Teil von Labor 6, den „Labor_mit_Testat“ als „Start Pointer-Intro“ vorsieht.
+2. **Labor:** Grundlage ist das Blatt „Labor_mit_Testat“. Seine Projektphase mit Testat passt zur Prüfungsleistung „Entwurf“ (60 %). Die ausführlicheren Aufgabenbeschreibungen des Blatts „Labor“ werden übernommen, wo beide Blätter dieselbe Aufgabe beschreiben (Labor 1 bis 6). Die Zeigeraufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“ dient als Einstieg in Zeiger im zweiten Teil von Labor 6, den „Labor_mit_Testat“ als „Start Pointer-Intro“ vorsieht. Seit 04.12.2026 (durchgängiger Laborplan): Die beiden Doppeltermine (Labor 6 und 9 der Gliederung) werden auf je zwei Wochen mit eigener Aufgabenstellung verteilt; die Labore sind danach nach Wochen 1 bis 12 nummeriert, Inhalt und Reihenfolge der Gliederung bleiben (siehe [Durchgängiges Laborprojekt](#durchgängiges-laborprojekt-mars-lander)).
 3. **Datenkorrektur:** Im Blatt „Vorlesung“ sind die Spalten von Termin 10 verschoben, vermutlich durch einen senkrechten Strich im Originaltext. Rekonstruiert: Inhalte „Bit-Manipulation (`|`, `&`, `<<`), Testen & Debugging, Präprozessor (`#define`)“, Projektbezug „Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank?“. Eine Kapitelangabe fehlt für diesen Termin.
 
 ## Zeitbudget
@@ -25,12 +25,12 @@ Die 60 UE Präsenz verteilen sich wie folgt:
 | Lehrform | Termine | Umfang |
 |----------|---------|-------:|
 | Vorlesung mit Übungsaufgaben | 11 Themen der Gliederung à 3 UE und Termin 12 mit 3 UE | 36 UE |
-| Labor | Labor 1–5, 7, 8 und 10 à 2 UE; Labor 6 und 9 à 4 UE | 24 UE |
+| Labor | Labor 1–12 à 2 UE, ein Termin je Woche | 24 UE |
 | **Summe** | | **60 UE** |
 
 ### Wochenraster
 
-Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; innerhalb einer Woche liegt das Labor nach der Vorlesung. Unter dieser Annahme ergibt sich die Laborverteilung zwingend aus den inhaltlichen Voraussetzungen. Labor 7 benötigt Strukturen aus Vorlesungstermin 8 und kann daher frühestens in Woche 8 stattfinden. Labor 6 erhält deshalb zwei Wochen: Arrays nach Termin 6 und den Einstieg in Zeiger nach Termin 7. Die Projektwerkstatt (Labor 9) erhält ebenfalls zwei Wochen, weil die horizontale Steuerung laut Gliederung anspruchsvoll ist und betreute Arbeitszeit benötigt.
+Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; innerhalb einer Woche liegt das Labor nach der Vorlesung. Labor $n$ setzt damit den Vorlesungstermin $n$ derselben Woche voraus. Ausnahmen ergeben sich aus der Gliederung: Der Zustandsautomat (Labor 9) stützt sich auf Termin 8 und nutzt die Suche aus Termin 9; die Projektwerkstatt (Labor 10 und 11) und das Testat (Labor 12) setzen alle bis dahin behandelten Inhalte voraus.
 
 | Woche | Vorlesung mit Übungen (3 UE) | Labor (2 UE) | Labor setzt voraus |
 |------:|------------------------------|--------------|--------------------|
@@ -39,15 +39,15 @@ Planungsannahme: zwölf Vorlesungswochen mit je 3 UE Vorlesung und 2 UE Labor; i
 | 3 | 3 Logik & Kontrollstrukturen | 3 Der Fallschirm | Termin 3 |
 | 4 | 4 Schleifen (Loops) | 4 Treibstoff-Vorhersage | Termin 4 |
 | 5 | 5 Funktionen & Modularisierung | 5 Refactoring: Der Flugcomputer | Termin 5 |
-| 6 | 6 Arrays & Strings | 6 Scan the Planet, Teil 1: Arrays | Termin 6 |
-| 7 | 7 Zeiger (Pointers) Teil I | 6 Scan the Planet, Teil 2: Einstieg in Zeiger | Termin 7 |
-| 8 | 8 Structs & Zeiger Teil II | 7 Telemetrie-Paket | Termine 7 und 8 |
-| 9 | 9 Algorithmen | 8 Zustandsautomat, Projektstart | Termin 8 |
-| 10 | 10 Qualität & Hardwarenähe | 9 Projektwerkstatt, Teil 1 | Termine 8 und 9 |
-| 11 | 11 Ausblick OOP (C++) | 9 Projektwerkstatt, Teil 2 | Termin 10 (Testen) |
-| 12 | 12 Wiederholung & Klausurvorbereitung | 10 Review & Testat | alle Labortermine |
+| 6 | 6 Arrays & Strings | 6 Scan the Planet | Termin 6 |
+| 7 | 7 Zeiger (Pointers) Teil I | 7 Sanftes Aufsetzen | Termin 7 |
+| 8 | 8 Structs & Zeiger Teil II | 8 Telemetrie-Paket und Blackbox | Termin 8 |
+| 9 | 9 Algorithmen | 9 Zustandsautomat, Projektstart | Termine 8 und 9 |
+| 10 | 10 Qualität & Hardwarenähe | 10 Projektwerkstatt 1: Horizontalflug | Termine 8–10 |
+| 11 | 11 Ausblick OOP (C++) | 11 Projektwerkstatt 2: Testen und Feinabstimmung | Termin 10 (Testen) |
+| 12 | 12 Wiederholung & Klausurvorbereitung | 12 Review & Testat | alle Labortermine |
 
-Weicht der Stundenplan vom Wochenraster ab, etwa mit Laborblöcken zu 4 UE, bleiben die Voraussetzungen in der letzten Spalte maßgeblich; die Reihenfolge der Labortermine ändert sich nicht.
+Weicht der Stundenplan vom Wochenraster ab, etwa mit Laborblöcken zu 4 UE, bleiben die Voraussetzungen in der letzten Spalte maßgeblich; die Reihenfolge der Labortermine ändert sich nicht. Zwei Labore in einem Block sind dann möglich, wenn beide Vorlesungstermine vorher liegen.
 
 ## Ablauf eines Vorlesungstermins
 
@@ -82,7 +82,7 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 
 ## Ablauf eines Labortermins
 
-Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betreute Bearbeitung 70 min, Ergebnissicherung 10 min (kurze Vorführung, offene Punkte für das Selbststudium). Labor 6 und 9 umfassen je zwei solche Einheiten in aufeinanderfolgenden Wochen. Alle Labortermine arbeiten am selben Projekt: Die Studierenden erweitern die Steuerung in `student_control.c`; die Simulation in `mars_lander_engine.c` und die Schnittstelle `mars_lander.h` bleiben unverändert. In den Laboren 1–7 ist Pair Programming erlaubt; da das Testat eine Einzelleistung ist, arbeitet ab Labor 8 jede Person an ihrem eigenen Entwurf (Austausch über Ideen erlaubt).
+Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betreute Bearbeitung 70 min, Ergebnissicherung 10 min (kurze Vorführung, offene Punkte für das Selbststudium). Jede Laborwoche hat genau einen Termin; Labor $n$ liegt in Woche $n$. Der Pflichtkern jedes Labors ist auf etwa 60 min Bearbeitung ausgelegt, Zusatzaufgaben füllen den Rest. In den Laboren 1–8 ist Pair Programming erlaubt; da das Testat eine Einzelleistung ist, arbeitet ab Labor 9 jede Person an ihrem eigenen Entwurf (Austausch über Ideen erlaubt).
 
 ## Abdeckung des Modulhandbuchs
 
@@ -92,7 +92,7 @@ Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betre
 | Software/Hardware, Betriebssystem, Netzwerk | T1 | Hardware/Software-Schnittstelle laut Gliederung; Betriebssystem und Netzwerk als kurzer Abschnitt in Termin 1 (bestätigter Vorschlag) |
 | Grundprinzipien von Sprachen (Compiler/Interpreter), Beispiele | T1, L1 | |
 | Datentypen, einfache Datenstrukturen | T2, T6, T8 | |
-| Entwurfsmethodik, Spezifikation | T5, T8, L8–L10 | Spezifikation von Funktionen, Zustandsautomat als Entwurfsmodell |
+| Entwurfsmethodik, Spezifikation | T5, T8, L9–L12 | Spezifikation von Funktionen, Zustandsautomat als Entwurfsmodell |
 | Sprachkonstrukte/Befehlssatz | T2–T8, T10 | |
 | Ein- und Ausgabe (Konsole) | T2, L2 | |
 | Programmkonstruktion – strukturierte Programmierung | T3–T5, L5 | |
@@ -100,11 +100,11 @@ Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betre
 | Stapel, Queue, Sortier- und Suchalgorithmen | T5, T9 | Suchen und Sortieren in T9; Stapel als Aufrufstapel (Stack-Frame) in T5; Stapel und Queue als Array-Beispiel auf dem Übungsblatt zu Termin 9 (bestätigter Vorschlag) |
 | Bibliotheken, Schnittstellen | T2, T5 | Standardbibliothek (`stdio.h`), Header-Dateien als Schnittstelle |
 | Objektorientierung | T11 | Ausblick |
-| Einfache Modellierung (Flussdiagramme, Struktogramme) | T3, T4, T8 | Struktogramme als Darstellungsform in den Übungen zu Termin 3 und 4 (bestätigter Vorschlag); Zustandsautomat in T8 und L8 als Modell |
+| Einfache Modellierung (Flussdiagramme, Struktogramme) | T3, T4, T8 | Struktogramme als Darstellungsform in den Übungen zu Termin 3 und 4 (bestätigter Vorschlag); Zustandsautomat in T8 und L9 als Modell |
 | Entwicklungsumgebung (SDK/IDE) | L1 | VS Code und GCC |
-| Test, Debugging | T10, L2, L10 | Debugging durch Ausgaben in L2, Randwertanalyse in T10, Integrationstest in L10 |
+| Test, Debugging | T10, L2, L5, L11, L12 | Debugging durch Ausgaben in L2, Unit-Tests in L5, Randwertanalyse in T10 und L11, Integrationstest in L12 |
 | Hochsprache C und/oder C++ | gesamter Kurs | C; C++ im Ausblick T11 |
-| Labor: Entwicklungsumgebung und Werkzeuge, einfache Problemstellungen mit 10–50 Codezeilen | L1–L10 | Die Laboraufgaben erweitern die Steuerung jeweils um kleine Abschnitte dieses Umfangs. |
+| Labor: Entwicklungsumgebung und Werkzeuge, einfache Problemstellungen mit 10–50 Codezeilen | L1–L12 | Die Laboraufgaben erweitern die Steuerung jeweils um kleine Abschnitte dieses Umfangs. |
 
 Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweise vor: Flussdiagramme und Struktogramme, die Queue sowie Betriebssystem und Netzwerk. Sie werden ohne zusätzliche Präsenzzeit innerhalb bestehender Termine behandelt, wie in der Tabelle angegeben; Themen und Reihenfolge der Gliederung bleiben unverändert.
 
@@ -151,7 +151,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - die Schritte Präprozessor, Compiler, Assembler und Linker beschreiben und Fehlermeldungen dem jeweiligen Schritt zuordnen;
   - begründen, warum ein übersetztes Programm an Prozessorarchitektur und Betriebssystem gebunden ist;
   - Compiler und Interpreter vergleichen und für einen Einsatzzweck begründet wählen.
-- **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Projekt „Mars Lander“, Prüfung (Entwurf 60 % als Einzelleistung mit Testat in Labor 10, Klausur 40 % mit 60 min ohne Hilfsmittel), KI-Regeln aus dem Vorjahr (Phasen, acht Regeln, zwei Studien), Installation bis Labor 1.
+- **Kursorganisation:** Aufteilung in Vorlesung mit Übungen und Labor, Projekt „Mars Lander“, Prüfung (Entwurf 60 % als Einzelleistung mit Testat in Labor 12, Klausur 40 % mit 60 min ohne Hilfsmittel), KI-Regeln aus dem Vorjahr (Phasen, acht Regeln, zwei Studien), Installation bis Labor 1.
 - **Einstiegsfrage:** Ein Kommilitone schickt Ihnen sein auf dem Windows-Laptop übersetztes Programm `lander.exe`. Läuft es auf einem Raspberry Pi mit Raspberry Pi OS? Was müsste er Ihnen stattdessen schicken?
   - Auflösung in zwei Schritten: (1/2) nach dem Abschnitt „Hardware und Software“ – anderer Befehlssatz (x86-64 bzw. ARM), anderes Dateiformat (PE bzw. ELF), andere Bibliotheken; (2/2) am Ende von „Vom Quelltext zum Programm“ – Quelltext weitergeben und auf dem Zielsystem oder mit einem Cross-Compiler übersetzen; die Engine wählt mit `#ifdef _WIN32` betriebssystemspezifischen Code. Annahme: kein Emulator.
   - Typische Fehlvorstellung: Ein Programm sei eine rechnerunabhängige Datei; allein die Dateiendung entscheide.
@@ -380,9 +380,103 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Typische Fehlvorstellung: Was der Compiler übersetzt, sei korrekt.
 - **Prüfungsbezug:** Unmittelbare Klausurvorbereitung.
 
+## Durchgängiges Laborprojekt „Mars Lander“
+
+Planungsstand 04.12.2026. Am selben Tag von der Modulverantwortung bestätigt: Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter. Grundlage sind die Laborblätter der Gliederung, die Laboranweisungen 1, 2, 4, 5, 6 und 8 sowie die Testataufgabe des Vorjahres und die Vorlesungstermine 1–12 dieses Plans.
+
+### Befunde aus dem Vorjahr
+
+Die Laboranweisungen des Vorjahres zeigen, warum Änderungen während des Semesters rückgängig gemacht werden mussten:
+
+- **Eingriffe in die Engine:** Studierende änderten `mars_lander_engine.c` selbst, etwa den Starttreibstoff („Zeile 165: `int fuel = 2500`“), die Schwerkraft und die Statuszeile, und mussten diese Änderungen später zurücknehmen.
+- **Schnittstelle mitten im Semester erweitert:** `student_init()` kam erst in Labor 4 als „neue System-Architektur“ hinzu; Engine und Startcode mussten getauscht werden. Vorher behalf sich Labor 2 mit `static`-Variablen und einer Abfrage per `scanf` innerhalb der Steuerfunktion.
+- **Inhalte vor der Vorlesung:** Labor 2 verlangte `if`, `&&`, `switch`, `static` und `sqrt`, die erst in den Terminen 3 und 5 behandelt werden.
+- **Eingaben in der Simulation:** `scanf`-Abfragen, Menüs mit `strcmp` und `exit(0)` in `student_init()` verhindern automatische Testläufe und das Testat mit festen Szenarien.
+- **Losgelöste Beispieldaten:** Labor 6 arbeitete mit erfundenen Strahlungswerten und einem 5×5-Raster statt mit dem Gelände `terrain[]`, das die Schnittstelle bereits bereitstellt.
+- **Fachliche Unstimmigkeiten:** Die Bremswegformel in Labor 5 verwendete $a_\text{netto} = 5 \cdot \text{Stufe} - 3{,}711$; in der Engine beschleunigt Stufe $p$ aber mit $p\,\mathrm{m/s^2}$. Labor 4 nannte einen Aufruf „alle 50 ms“, die Physik rechnet in Schritten von 0,1 s.
+- **Erneuter Tausch der Engine:** Labor 8 ersetzte Engine und Header durch eine „Arcade-Physik“ mit stärkeren Triebwerken, Atmosphäre, Wind, Zufallsgelände und neuen Abfragefunktionen. Schubstufen und Regler der früheren Labore passten danach nicht mehr.
+- **Testat ohne Bezug zur eigenen Steuerung:** Für das Testat „Flight Recorder“ ersetzten die Studierenden ihren bisherigen Code vollständig durch einen neuen Startcode.
+- **Wechsel des Beispiels:** Am Ende wechselte das Labor vom Mars Lander zu einem anderen Beispiel.
+
+Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der Stelle, an der die Vorlesung die nötigen Sprachmittel bereitstellt:
+
+| Idee aus dem Vorjahr | Ort im neuen Plan |
+|----------------------|-------------------|
+| Pair Programming mit Rollenwechsel | Labor 1–8 |
+| Telemetriezeile mit Feldbreiten | Labor 2 |
+| Zweipunktregler, Reserve-Warnung mit `&&`, Flugphase mit `switch` | Labor 3 |
+| Treibstoffprognose mit `for`, Sturzsimulation mit `while`, Balkengrafik mit innerer Schleife | Labor 4 |
+| Hilfsfunktionen mit Bodentest („Unit-Test“), Bremsweg, Modul mit Header und Include-Guard | Labor 5 |
+| Landezone im Gelände suchen, Zaunpfahlfehler, Mindestbreite der Zone | Labor 6 und 9 |
+| Flight Recorder: Ringpuffer aus Strukturen, chronologische CSV-Ausgabe mit Rückwärtszeit | Labor 8 |
+| Flugphasen-Automat (Anflug, senkrechtes Sinken, Präzisionslandung) | Labor 9 und 10 |
+| Speichersparender Datensatz mit `int8_t` und Begrenzung des Wertebereichs | Labor 10 (Zusatz) |
+| Windausgleich mit gleitendem Mittelwert (Ringpuffer der Größe 5) | Labor 11 (Szenario 5) |
+| KI-Nutzung mit Protokoll und Code-Review im Einzelgespräch | Entwurf ab Labor 9, Testat in Labor 12 |
+
+### Leitlinien
+
+1. **Ein Projekt für alle zwölf Termine.** Alle Labore einschließlich Entwurf und Testat arbeiten am Mars Lander. Neue Schwierigkeit entsteht durch Szenarien (Startposition, Treibstoff, Gelände), nicht durch ein neues Beispiel.
+2. **Schnittstelle von Anfang an vollständig.** Engine und `mars_lander.h` werden vor Semesterbeginn als Version 2.0 festgelegt und enthalten alles, was ein späteres Labor braucht. Danach ändert sich die Engine nicht mehr, und Studierende ändern sie nie. Experimente wie eine andere Schwerkraft laufen über Kommandozeilenoptionen.
+3. **Ausbaustufen statt Rücknahmen.** Jeder Pflichtkern hinterlässt eine Ausbaustufe, die in allen späteren Laboren erhalten bleibt (Übersicht unten). Spätere Labore strukturieren um (Funktionen, Module, Strukturen), nehmen aber keine Funktion zurück. Experimente, die nicht bleiben sollen (etwa Vollgas in Labor 1 oder `int` statt `double` in Labor 2), sind als Experiment gekennzeichnet und werden im selben Labor beendet.
+4. **Keine interaktive Eingabe in der Simulation.** Die Steuerung liest keine Tastatureingaben; Startbedingungen kommen über Szenarien. `scanf` üben die Studierenden in eigenständigen Programmen (Fallrechner in Labor 2) und auf den Übungsblättern.
+5. **Nur Vorausgesetztes verlangen.** Labor $n$ setzt höchstens die Vorlesungstermine bis $n$ voraus. Wo die Schnittstelle Sprachmittel früher zeigt (Zeiger in `*out_power` ab Labor 1, `Point` mit `.x` und `.y` in Labor 6), erklärt das Laborblatt die nötige Lesart lokal und verweist auf den späteren Termin.
+6. **Kumulative Selbsttests und Aufholstand.** Jeder Selbsttest prüft die neuen Anforderungen und die weiterhin gültigen Verträge früherer Labore: Telemetrieformat und Funktionen mit festgelegter Signatur. Jedes Laborpaket bis Labor 8 enthält den Pflichtstand des vorherigen Labors, damit niemand abgehängt wird; die eigene Datei bleibt der Normalfall.
+7. **Feste Telemetriezeile.** Die Felder aus Labor 2 stehen dauerhaft am Anfang der Zeile; spätere Labore hängen Felder hinten an. So bleiben Ausgaben, Protokolldateien und Selbsttests vergleichbar.
+
+### Schnittstelle und Engine Version 2.0
+
+Festzulegen vor Labor 1. Die Engine v1.2 der Labore 1 und 2 enthält bereits das Gelände; es fehlen der Initialisierungsaufruf, die Szenarien und die Vorbelegung der Stellwerte.
+
+| Element | Zweck | genutzt ab |
+|---------|-------|-----------|
+| `void student_init(double x, double y, double hs, double vs, int fuel)` | wird einmal vor dem ersten Schritt mit dem Startzustand aufgerufen; im Startcode leer | Labor 4 |
+| `void student_control_logic(...)` mit unveränderten Parametern | wird alle 0,1 s Simulationszeit aufgerufen | Labor 1 |
+| `*out_power` und `*out_angle` beim Aufruf mit den aktuellen Stellwerten vorbelegt | ohne Zuweisung bleibt ein Stellwert erhalten wie bei einem Stellglied; ermöglicht die Hysterese in Labor 3 ohne `static` | Labor 3 |
+| `extern Point terrain[]`, `extern int terrain_points` | Geländeprofil als Punktliste, je Szenario verschieden | Labor 6 |
+| `void student_finish(int ergebnis)` mit Ergebniskonstanten im Header | wird einmal nach Landung, Absturz, Signalverlust oder leerem Tank aufgerufen; im Startcode leer | Labor 8 (Blackbox) |
+| Konstanten im Header: Fallbeschleunigung, Schrittweite, Grenzwerte für das Aufsetzen | gemeinsame Werte statt Zahlen im Code | Labor 3 |
+| Option `--ohne-animation` | Protokoll und Endergebnis ohne Grafik, für Tests | Labor 2 |
+| Option `--szenario N` | vorgegebene Startzustände und Gelände (siehe unten) | Labor 3 |
+| Optionen `--start-x`, `--start-y`, `--treibstoff`, `--schwerkraft` | eigene Randfälle und Experimente ohne Eingriff in die Engine | Labor 1 (Zusatz), Labor 11 |
+| Maschinenlesbares Endergebnis | automatischer Testlauf aller Steuerungen im Testat | Labor 11 |
+| Seitenwind als Szenario-Parameter (`--wind`) mit Messfunktion `wind_messen()`, standardmäßig 0 | zusätzliche Schwierigkeit für Projektwerkstatt und Testat; ohne Wind bleibt die Physik unverändert, das Windmodell wird beim Bau festgelegt und dokumentiert | Labor 11 |
+
+Vorgeschlagene öffentliche Szenarien:
+
+| Nr. | Startzustand | Gelände | Zweck |
+|----:|--------------|---------|-------|
+| 0 | über der Mitte der Landezone, 2700 m, 1500 l, in Ruhe | Standardgelände | Labor 1–8, Labor 2 mit den Werten des Laborblatts |
+| 1 | wie 0, aber 300 l Treibstoff | Standardgelände | Reserve-Warnung, Bremsweg, sparsamer Regler (Labor 3–5) |
+| 2 | 1000 m links der Landezone, in Ruhe | Standardgelände | Horizontalflug nach rechts (Labor 10) |
+| 3 | 2000 m rechts der Landezone, mit Horizontalgeschwindigkeit | Standardgelände | Horizontalflug mit Abbremsen (Labor 10) |
+| 4 | wie 0 | zwei ebene Abschnitte unterschiedlicher Breite | Geländeanalyse und Auswahl der Landezone (Labor 6, 9) |
+| 5 | wie 2, mit Seitenwind | Standardgelände | Windausgleich (Labor 11) |
+
+Die Zahlenwerte werden beim Bau der Engine 2.0 durch Simulation so festgelegt, dass der Pflichtstand des jeweiligen Labors landen kann. Für das Testat legt die Modulverantwortung weitere, nicht veröffentlichte Startzustände fest, die über dieselben Optionen gestartet werden.
+
+### Ausbau der Steuerung über das Semester
+
+| Labor | Woche | Vorlesung | Neue Ausbaustufe, die bleibt | Neue Dateien |
+|------:|:-----:|-----------|-------------------------------|--------------|
+| 1 | 1 | T1 | Projekt übersetzt; Steuerfunktion setzt den Schub | — |
+| 2 | 2 | T2 | Telemetriezeile mit Zeit, Höhe, Abstand, Geschwindigkeit | `fallrechner.c` (eigenständig) |
+| 3 | 3 | T3 | Zweipunktregler mit Hysterese, Reserve-Warnung | — |
+| 4 | 4 | T4 | Vorflugprognose in `student_init()`: Reichweite des Treibstoffs, Aufprall ohne Bremsen | — |
+| 5 | 5 | T5 | Physikfunktionen mit Spezifikation im Modul; Regler nach Bremsweg | `lander_physik.c`, `lander_physik.h` |
+| 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext | — |
+| 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
+| 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
+| 9 | 9 | T8, T9 | Zustandsautomat; Landezonen als Array von Strukturen, Auswahl durch Suche; Entwurf beginnt | — |
+| 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bitmaske | — |
+| 11 | 11 | T10 | Testprotokoll mit Randfällen; Feinabstimmung | eigenes Testprotokoll |
+| 12 | 12 | alle | Testat | — |
+
+Der Übersetzungsbefehl ändert sich nur einmal, in Labor 5 um die Datei `lander_physik.c`; das ist dort Lernziel (getrennte Übersetzung, Termin 5).
+
 ## Labortermine im Detail
 
-Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ und „Labor“ der Gliederung. Voraussetzungen, Ergebnisse und Hinweise sind ergänzende Planung. Die Laboraufgaben werden am Rechner mit GCC bearbeitet; jedes Labor erweitert die Steuerung in `student_control.c`.
+Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ und „Labor“ der Gliederung; die beiden Doppeltermine der Gliederung (Labor 6 und 9) sind auf je zwei Wochen verteilt, sodass jede Woche eine eigene Aufgabenstellung hat. Voraussetzungen, Ausbaustufen, Ergebnisse und Hinweise sind ergänzende Planung. Die Laboraufgaben werden am Rechner mit GCC bearbeitet; Zuordnung zur Gliederung: Labor 1–5 unverändert, Labor 6 und 7 der Gliederung → Labor 6 (Arrays) und Labor 7 (Zeiger, Aufgabe „Sanftes Aufsetzen“ des Blatts „Labor“), Telemetrie-Paket → Labor 8, Zustandsautomat → Labor 9, Projektwerkstatt → Labor 10 und 11, Review & Testat → Labor 12.
 
 ### Labor 1 – „Hello Mars“ & Toolchain (Woche 1, 2 UE)
 
@@ -392,6 +486,8 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Didaktisches Ziel:** Die Werkzeugkette beherrschen; verstehen, dass mehrere Dateien zu einem Programm gebunden werden (Modularisierung)
 - **Arbeitsweise:** Teil A und B jede Person am eigenen Rechner, Teil C und D im Pair Programming; Übernahme auf den eigenen Rechner
 - **Ergebnis:** Lauffähige Werkzeugkette; Absturz verhindert, Selbsttest ohne `failures`; Erklärung, warum beide Quelldateien im Befehl stehen müssen
+- **Ausbaustufe:** Projekt übersetzt, Steuerfunktion setzt den Schub; Vollgas ist ein Experiment, das Labor 2 bewusst durch den freien Fall ersetzt
+- **Anpassung an Engine 2.0:** Startcode mit leerer Funktion `student_init()`; Zusatzaufgabe „Schwerkraft ändern“ über `--schwerkraft` statt über einen Eingriff in die Engine
 - **Hinweis:** Die Zeile `*out_power = 4` aus dem Vorjahreskommentar ist durch Vollgas 5 ersetzt (laut Laboranweisung des Vorjahres). Die Windows-Übersetzung wurde mit MinGW-GCC 13 geprüft, aber nicht ausgeführt.
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
@@ -403,76 +499,110 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Pflichtkern:** A (15 min), B (20 min), C Schritte 1–2 (15 min), D Schritte 1–3 (20 min), Ergebnissicherung (10 min); C Schritt 3, die Fragen D a) und b) sowie Teil E sind als „falls Zeit“ bzw. Zusatz gekennzeichnet
 - **Didaktisches Ziel:** Debugging durch Logging; verstehen, dass `double` für physikalische Größen nötig ist
 - **Arbeitsweise:** Pair Programming mit Rollenwechsel; Übernahme auf den eigenen Rechner
+- **Ausbaustufe:** Telemetriezeile mit Zeit, Höhe, Abstand und Geschwindigkeit; ihr Format bleibt in allen späteren Laboren am Anfang der Zeile
+- **Anpassung an Engine 2.0:** neue Engine und leere Funktion `student_init()` im Startcode; Szenario 0 liefert dieselben Werte wie bisher
 - **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten, Selbsttest ohne `failures`; Fallrechner, der ungültige Eingaben abweist; Begründung, warum `vs` nicht vom Typ `int` sein darf
 
 ### Labor 3 – Der Fallschirm (Woche 3, 2 UE)
 
-- **Voraussetzung:** Termin 3
-- **Aufgabe:** Zweipunktregler: „Wenn die Fallgeschwindigkeit $-40\,\mathrm{m/s}$ unterschreitet, Vollgas (Stufe 5; die Gliederung nennt 4), sonst 0“; Verhalten beobachten (mit Engine v1.2 harte Landung mit etwa $40\,\mathrm{m/s}$) und Flattern mit zwei Schwellwerten (Hysterese) vermeiden
-- **Didaktisches Ziel:** Erste einfache Regelungstechnik; Flattern eines Zweipunktreglers ohne Hysterese erkennen
-- **Ergebnis:** Regler mit Hysterese; Vergleich des Verhaltens mit und ohne Hysterese
+- **Voraussetzung:** Termin 3 (Bedingungen, `if`/`else`, `switch`, Hysterese)
+- **Pflichtkern:** Zweipunktregler: „Wenn die Vertikalgeschwindigkeit unter einen Schwellwert fällt, Vollgas (Stufe 5; die Gliederung nennt 4), sonst 0“. Verhalten im Szenario 0 beobachten, das Flattern ohne Hysterese in der Telemetrie nachweisen (Wechsel der Schubstufe in fast jedem Schritt) und mit zwei Schwellwerten beseitigen. Den Schaltzustand liefert die Vorbelegung von `*out_power`: Zwischen den Schwellwerten wird nichts zugewiesen, die Stufe bleibt. Reserve-Warnung: Unterschreitet `fuel` einen Grenzwert, hängt die Telemetrie „RESERVE“ an; Schub nur, solange Treibstoff vorhanden ist (`&&`).
+- **Zusatz:** Flugphase nach Höhe über Grund mit `if`/`else if` bestimmen und mit `switch` als Text ausgeben; Szenario 1 (wenig Treibstoff) fliegen und den Verbrauch mit und ohne Hysterese vergleichen.
+- **Ausbaustufe:** Regler in `student_control_logic`, Reserve-Warnung in der Telemetrie
+- **Didaktisches Ziel:** Erste Regelungstechnik; Bedingungen aus einer Anforderung formulieren; Flattern eines Zweipunktreglers erkennen und begründet beheben
+- **Ergebnis:** Landung im Szenario 0 mit zulässiger Geschwindigkeit; Telemetrieauszug, der das Flattern und seine Beseitigung zeigt; Selbsttest prüft Schaltschwellen und Hysterese mit festen Eingaben
+- **Bezug zum Vorjahr:** Reserve-Warnung, `&&` und `switch` aus dem früheren Labor 2 sind hierher verlegt, weil Termin 3 sie einführt. Die Reservegrenze kommt als Konstante statt per `scanf`.
 
 ### Labor 4 – Treibstoff-Vorhersage (Woche 4, 2 UE)
 
-- **Voraussetzung:** Termin 4
-- **Aufgabe:** Zu Beginn der Steuerfunktion mit einer `for`-Schleife vorausberechnen, ob der Treibstoff für 10 s Vollgas reicht bzw. wie lange er reicht; Warnung ausgeben, wenn der Treibstoff knapp wird
-- **Didaktisches Ziel:** Simulation in der Simulation; Schleifen für Berechnungen nutzen, nicht nur für den Programmablauf
-- **Ergebnis:** Vorhersagefunktion mit geprüftem Randfall „leerer Tank“
+- **Voraussetzung:** Termin 4 (`while`, `do`-`while`, `for`, verschachtelte Schleifen)
+- **Pflichtkern:** In `student_init()` vor dem Flug eine Vorflugprognose ausgeben: (a) mit einer `for`-Schleife, ob der Treibstoff für 10 s Vollgas reicht, und mit einer `while`-Schleife, wie lange er bei Vollgas insgesamt reicht; (b) mit einer `while`-Schleife einen freien Fall im Schrittverfahren der Engine (0,1 s, erst Geschwindigkeit, dann Höhe) bis zum Boden simulieren und die Aufprallgeschwindigkeit vorhersagen. Die Vorhersage für Szenario 0 muss mit dem in Labor 2 beobachteten Wert übereinstimmen.
+- **Zusatz:** Randfall leerer Tank (`--treibstoff 0`); mit `do`-`while` vorhersagen, wie viele Schritte Vollgas die Sonde braucht, um von −40 m/s auf 0 abzubremsen (mindestens ein Schritt); Höhenprofil der Prognose mit einer inneren Schleife als Balkendiagramm aus Zeichen
+- **Ausbaustufe:** Vorflugprognose in `student_init()`
+- **Didaktisches Ziel:** Simulation in der Simulation; Schleifen für Berechnungen nutzen, nicht nur für den Programmablauf; Abbruchbedingung und Randfall begründen
+- **Ergebnis:** Prognose mit geprüftem Randfall; Vergleich Prognose, Simulation und Handrechnung aus Labor 2
+- **Bezug zum Vorjahr:** Die Startfreigabe mit `do`-`while` und `scanf` entfällt (keine Eingabe in der Simulation); `do`-`while` wird stattdessen bei der Bremsprognose geübt. `student_init()` gibt es seit Labor 1, es wird hier nur erstmals gefüllt.
 
 ### Labor 5 – Refactoring: Der Flugcomputer (Woche 5, 2 UE)
 
-- **Voraussetzung:** Termin 5
-- **Aufgabe:** Die Logik in `student_control.c` wird unübersichtlich. Hilfsfunktionen auslagern, etwa `double get_braking_distance(double v)`, `int should_panic(double h)`, `get_acceleration()`, `check_safety()`
-- **Didaktisches Ziel:** Clean Code und Modularisierung; physikalische Formeln in Funktionen kapseln
-- **Ergebnis:** Gleiches Verhalten wie zuvor bei übersichtlicherer Struktur; jede Funktion mit kurzer Spezifikation
-- **Hinweis:** Physikalische Formeln mit Einheiten dokumentieren und auf Dimensionskonsistenz prüfen.
+- **Voraussetzung:** Termin 5 (Funktionen, Spezifikation, Gültigkeitsbereich, `static`, Header und Include-Guards)
+- **Pflichtkern:** Hilfsfunktionen mit festgelegten Signaturen und kurzer Spezifikation (Eingaben mit Einheiten, Rückgabe, Vorbedingung) schreiben, etwa Gesamtgeschwindigkeit, Abstand über Grund und Bremsweg $s = v^2 / (2\,(p - g))$ für Schubstufe $p$ (nur für $p > g$ definiert; sonst Fehlerwert laut Spezifikation). Die Funktionen in das Modul `lander_physik.c` mit Header `lander_physik.h` verschieben und Labor 2–4 auf sie umstellen; Regressionstest: Telemetrie und Prognose bleiben gleich. Danach den Regler verbessern: Bremsen erst, wenn der Abstand über Grund den Bremsweg plus Sicherheitsabstand unterschreitet.
+- **Zusatz:** Treibstoffverbrauch des neuen Reglers mit dem aus Labor 3 vergleichen (Szenarien 0 und 1); eigene Testfunktion für eine weitere Hilfsfunktion
+- **Ausbaustufe:** Modul `lander_physik.c/.h`; Regler nach Bremsweg. Der Übersetzungsbefehl enthält ab hier `lander_physik.c`.
+- **Didaktisches Ziel:** Clean Code und Modularisierung; physikalische Formeln mit Einheiten in Funktionen kapseln; Verhalten durch Tests absichern
+- **Ergebnis:** Gleiches oder besseres Flugverhalten bei übersichtlicherer Struktur; Selbsttest ruft die Funktionen mit festen Werten auf (Unit-Test)
+- **Bezug zum Vorjahr:** Die Bremswegformel ist an das Schubmodell der Engine angepasst (Stufe $p$ beschleunigt mit $p\,\mathrm{m/s^2}$; nur die Stufen 4 und 5 bremsen). Der Header heißt vorab festgelegt, damit der Selbsttest ihn einbinden kann.
 
-### Labor 6 – Scan the Planet (Wochen 6 und 7, 4 UE)
+### Labor 6 – Scan the Planet (Woche 6, 2 UE)
 
-- **Voraussetzung:** Teil 1 Termin 6; Teil 2 Termin 7
-- **Aufgabe Teil 1:** Das Array `terrain[]` ist über die Header-Datei freigegeben (`extern Point terrain[]`). Mit einer Schleife die Koordinaten der Landezone finden: zwei benachbarte Punkte mit gleichem `y`
-- **Aufgabe Teil 2 (Einstieg in Zeiger):** Verstehen, warum `*out_power = X` die Engine steuert; eine eigene Funktion mit Zeigerparameter schreiben, etwa `void soft_landing(double *current_pow)`, die den Schub schrittweise anpasst statt hart zu schalten (Aufgabe aus Labor 7 des Blatts „Labor“)
-- **Didaktisches Ziel:** Datenanalyse und Speicheradressierung verstehen; ein Array repräsentiert die reale Welt (Geländemodell); über Adressen auf Speicher eines anderen Programmteils schreiben wie auf ein Hardware-Register
-- **Ergebnis:** Funktion zur Bestimmung der Landezone; Schubrampe über Zeigerparameter
-- **Hinweis:** Typ von `out_power` und Parametertyp von `soft_landing` im Starter-Kit abgleichen.
+- **Voraussetzung:** Termin 6 (Arrays, Grenzen, Zeichenketten, `snprintf`); Zugriff auf `terrain[i].x` und `terrain[i].y` erklärt das Laborblatt lokal, Strukturen folgen in Termin 8
+- **Pflichtkern:** In `student_init()` das Gelände `terrain[]` auswerten: ebene Abschnitte finden (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`), in Arrays für linke Grenze, rechte Grenze und Höhe speichern und den breitesten als Landezone bestimmen. Eine Funktion für die Geländehöhe unter der Sonde (lineare Interpolation zwischen zwei Punkten) ersetzt die feste Bodenhöhe aus Labor 2 im Abstand über Grund. Ein Statustext für die Telemetrie entsteht mit `snprintf` in einem `char`-Array passender Größe.
+- **Zusatz:** Szenario 4 (zwei ebene Abschnitte) prüfen; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten in einem Array
+- **Ausbaustufe:** Geländeanalyse und Geländehöhe; Statustext in der Telemetrie
+- **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler („Zaunpfahlfehler“) vermeiden
+- **Ergebnis:** Landezone und Geländehöhe für Szenario 0 und 4 korrekt; Selbsttest prüft beide Funktionen mit vorgegebenen Geländen
+- **Bezug zum Vorjahr:** Echtes Gelände statt erfundener Strahlungs- und Rasterdaten. Das Kommandomenü mit `strcmp` entfällt; Zeichenketten werden für Statustexte genutzt.
 
-### Labor 7 – Telemetrie-Paket (Woche 8, 2 UE)
+### Labor 7 – Sanftes Aufsetzen (Woche 7, 2 UE)
 
-- **Voraussetzung:** Termine 7 und 8
-- **Aufgabe:** Die Daten der Sonde in einer Struktur `struct MarsLander` bündeln und per Zeiger an Funktionen übergeben
-- **Didaktisches Ziel:** Komplexe Datenstrukturen und Call-by-Reference
-- **Ergebnis:** Funktionen der Steuerung arbeiten mit einem Zeiger auf die Struktur
+- **Voraussetzung:** Termin 7 (Adressen, Zeigerparameter, Ausgabeparameter)
+- **Pflichtkern:** (a) Mit einem Speicherbild erklären, warum `*out_power = 5` den Schub in der Engine ändert. (b) Die Landezonensuche aus Labor 6 auf Ausgabeparameter umstellen: Die Funktion liefert linke und rechte Grenze sowie Höhe über Zeiger und meldet mit dem Rückgabewert, ob eine Zone gefunden wurde. (c) Eine Funktion schreiben, die eine Schubstufe über einen Zeigerparameter schrittweise an eine Zielstufe heranführt, höchstens eine Stufe je Schritt, und sie im Regler verwenden.
+- **Zusatz:** Flugzeit über Ausgabeparameter in Minuten und Sekunden zerlegen; Wirkung der Schubrampe auf die Landegeschwindigkeit messen
+- **Ausbaustufe:** Ausgabeparameter für die Landezone; Schubrampe im Regler
+- **Didaktisches Ziel:** Speicheradressierung verstehen; über Adressen auf Speicher eines anderen Programmteils schreiben wie auf ein Hardware-Register
+- **Ergebnis:** Landung mit Schubrampe; Selbsttest ruft beide Funktionen mit Adressen eigener Variablen auf
+- **Bezug zur Gliederung:** Teil 2 von Labor 6 der Gliederung („Start Pointer-Intro“) mit der Aufgabe „Sanftes Aufsetzen“ aus Labor 7 des Blatts „Labor“. Der Parametertyp ist `int *`, passend zu `out_power`.
 
-### Labor 8 – Zustandsautomat, Projektstart (Woche 9, 2 UE)
+### Labor 8 – Telemetrie-Paket und Blackbox (Woche 8, 2 UE)
 
-- **Voraussetzung:** Termin 8
-- **Aufgabe:** Projekt-Startschuss: Zustandsautomat mit `enum State { SEARCH, CRUISE, LAND }` implementieren; die Sonde reagiert je nach Phase unterschiedlich
+- **Voraussetzung:** Termin 8 (Strukturen, `->`, `const`-Zeiger, Aufzählungstypen); Rest-Operator aus Termin 2, Schleifen aus Termin 4
+- **Pflichtkern:** (a) Den Sondenzustand (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand über Grund) in einer Struktur bündeln; Typen und Funktionsdeklarationen in `steuerung.h`. Eine Funktion aktualisiert den Zustand aus den Parametern der Engine, eine weitere gibt die Telemetriezeile über einen `const`-Zeiger aus. (b) Blackbox: Die letzten 50 s des Flugs (500 Datensätze bei 10 Schritten je Sekunde) in einem statischen Array von Strukturen als Ringpuffer speichern; in `student_finish()` chronologisch als CSV mit Rückwärtszeit ausgeben (0,0 = Ende des Flugs, −0,1 = ein Schritt davor). Die CSV-Zeilen gehen mit `fprintf(stderr, …)` auf einen eigenen Ausgabekanal und werden mit `2> blackbox.csv` in eine Datei umgeleitet; Dateifunktionen wie `fopen` sind nicht Teil der Vorlesung.
+- **Zusatz:** Flugphase als `enum` statt als Zahl aus Labor 3; Blackbox-Datei in einer Tabellenkalkulation darstellen
+- **Ausbaustufe:** Zustandsstruktur und `steuerung.h`; Blackbox, die nach jedem Flug die letzten 50 s liefert
+- **Didaktisches Ziel:** Komplexe Datenstrukturen; Übergabe großer Daten per Zeiger; Lese- und Schreibzugriff durch `const` unterscheiden; Ringpuffer mit Rest-Operator als typische Datenstruktur eingebetteter Systeme
+- **Ergebnis:** Unveränderte Telemetrie und unverändertes Flugverhalten bei neuer Struktur (Regressionstest); Selbsttest prüft Ringpuffer und Reihenfolge der Ausgabe, auch für Flüge kürzer als 50 s
+- **Bezug zum Vorjahr:** Der „Flight Recorder“ war im Vorjahr Testataufgabe mit eigenem Startcode. Hier wird er Teil der eigenen Steuerung und dient in Projektwerkstatt und Testat zur Analyse von Fehlversuchen.
+
+### Labor 9 – Zustandsautomat, Projektstart (Woche 9, 2 UE)
+
+- **Voraussetzung:** Termin 8 (Zustandsautomat mit `enum` und `switch`); Termin 9 (lineare Suche, Minimum) in derselben Woche
+- **Pflichtkern:** Zustandsdiagramm mit Anfangszustand und Übergangsbedingungen für die Phasen Suche, Reiseflug und Landung (Gliederung: `SEARCH`, `CRUISE`, `LAND`) zeichnen und als Automat mit `enum` und `switch` umsetzen. Die ebenen Abschnitte aus Labor 6 werden zu einem Array von Strukturen; in der Phase Suche wählt die Steuerung den nächstgelegenen Abschnitt mit ausreichender Mindestbreite aus (lineare Suche). Der Regler aus Labor 5 und 7 arbeitet in der Phase Landung weiter; die aktuelle Phase steht in der Telemetrie.
+- **Entwurf:** Beginn der bewerteten Projektarbeit; Bekanntgabe der Bewertungskriterien; ab hier Einzelarbeit
+- **Ausbaustufe:** Automat als Gerüst der Steuerung
 - **Didaktisches Ziel:** Architektur: weg vom „Spaghetti-Code“ hin zu strukturierter Zustandsverwaltung, wie in eingebetteten Systemen üblich
-- **Ergebnis:** Zustandsdiagramm mit Anfangszustand und Übergangsbedingungen; Gerüst des Automaten im Code
-- **Entwurf:** Beginn der bewerteten Projektarbeit; Bekanntgabe der Bewertungskriterien
+- **Ergebnis:** Zustandsdiagramm und Automat; Landung im Szenario 0 über die Phasen Suche und Landung
 
-### Labor 9 – Projektwerkstatt (Wochen 10 und 11, 4 UE)
+### Labor 10 – Projektwerkstatt 1: Horizontalflug (Woche 10, 2 UE)
 
-- **Voraussetzung:** Termine 8 und 9; Landezone aus Labor 6
-- **Aufgabe:** Horizontale Steuerung: Die Startposition wird verändert (etwa `START_X` auf 5000); die Sonde muss zur Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“); betreute Zeit für Entwicklung und Feinabstimmung. Da der Entwurf eine Einzelleistung ist, arbeitet jede Person an ihrer eigenen Steuerung (die Gliederung sah Gruppenarbeit vor).
+- **Voraussetzung:** Termine 8–10; Landezone aus Labor 6
+- **Pflichtkern:** Phase Reiseflug ausarbeiten: aus einer versetzten Startposition (Szenarien 2 und 3) zur gewählten Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“), dabei Höhe halten und vor der Zone die Horizontalgeschwindigkeit abbauen. Abstimmparameter wie Neigungswinkel und Schwellwerte als `#define`-Konstanten; Warnungen (Reserve, zu schnell, zu schräg) als Bitmaske in einem `unsigned char` sammeln und in der Telemetrie anzeigen.
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
-- **Ergebnis:** Steuerung landet von mehreren Startpositionen; eigene Testfälle mit Randbedingungen
-- **Hinweis:** Teil 2 nach Termin 10 für systematische Tests mit Randwerten nutzen.
+- **Zusatz:** Blackbox speichersparend: Neigungswinkel als `int8_t` mit Begrenzung auf den Wertebereich, Warnungen als Bitmaske im Datensatz (Termin 10, `<stdint.h>`)
+- **Ergebnis:** Landung in den Szenarien 0, 2 und 3
 
-### Labor 10 – Review & Testat (Woche 12, 2 UE)
+### Labor 11 – Projektwerkstatt 2: Testen und Feinabstimmung (Woche 11, 2 UE)
+
+- **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
+- **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
+- **Zusatz:** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
+- **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
+- **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
+- **Ergebnis:** Testprotokoll und eine Steuerung, die alle öffentlichen Szenarien besteht
+
+### Labor 12 – Review & Testat (Woche 12, 2 UE)
 
 - **Voraussetzung:** alle vorherigen Labortermine
-- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander an verschiedenen Startpositionen getestet (die Lehrenden ändern dazu `START_X`, `START_Y` bzw. `START_FUEL` in der Engine); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff?
+- **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander mit nicht veröffentlichten Startzuständen automatisch getestet (über die Optionen der Engine, ohne Eingriff in den Code); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff? Die Blackbox liefert zu jedem Testflug die letzten 50 s; im Gespräch dient sie zur Analyse eines Fehlversuchs. Zum Entwurf gehört das KI-Protokoll nach den Kursregeln (Prompt, eigene Änderungen am KI-Code).
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
-- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Bestätigt ist, dass die Gespräche bereits in Teil 2 der Projektwerkstatt (Woche 11) beginnen; damit stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
+- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
 ## Selbststudium (90 h)
 
 | Anteil | Umfang | Inhalt |
 |--------|-------:|--------|
 | Nachbereitung der Vorlesung und Übungsblätter | 30 h | 2,5 h je Vorlesungstermin |
-| Vor- und Nachbereitung der Labortermine 1–7 | 14 h | 2 h je Labortermin: Installation, Fertigstellen der Laboraufgaben |
-| Entwurf: Projektarbeit „Mars Lander“ | 26 h | Implementierung, Tests und Feinabstimmung zwischen Labor 8 und Labor 10, Vorbereitung des Testats |
+| Vor- und Nachbereitung der Labortermine 1–8 | 16 h | 2 h je Labortermin: Installation, Fertigstellen der Laboraufgaben |
+| Entwurf: Projektarbeit „Mars Lander“ | 24 h | Implementierung, Tests und Feinabstimmung zwischen Labor 9 und Labor 12, Vorbereitung des Testats |
 | Klausurvorbereitung | 20 h | Probeklausur vor Termin 12, Wiederholung der Aufgabentypen |
 | **Summe** | **90 h** | |
 
@@ -480,9 +610,9 @@ Die Aufteilung ist eine Planungsannahme und anhand tatsächlicher Bearbeitungsze
 
 ## Prüfungsbezug
 
-Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (60 %) und Klausur (40 %) benotet. Festgelegt sind: Klausur 60 min ohne Hilfsmittel; Entwurf als Einzelleistung mit Testat in Labor 10. Die Bewertungskriterien des Entwurfs sind ein bestätigter Vorschlag:
+Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (60 %) und Klausur (40 %) benotet. Festgelegt sind: Klausur 60 min ohne Hilfsmittel; Entwurf als Einzelleistung mit Testat in Labor 12. Die Bewertungskriterien des Entwurfs sind ein bestätigter Vorschlag:
 
-- **Entwurf (60 %, Einzelleistung):** Steuerung für das Projekt „Mars Lander“ (Labor 8–10) mit Testat in Labor 10. Bewertungskriterien: Funktion unter verschiedenen Startbedingungen, Struktur (Funktionen, Strukturen, Zustandsautomat), Tests und Codequalität, Code-Erklärung und kleine Änderung im Testatgespräch; KI-Nutzung nach den Kursregeln mit Protokoll.
+- **Entwurf (60 %, Einzelleistung):** Steuerung für das Projekt „Mars Lander“ (Labor 9–12) mit Testat in Labor 12. Bewertungskriterien: Funktion unter verschiedenen Startbedingungen, Struktur (Funktionen, Strukturen, Zustandsautomat), Tests und Codequalität, Code-Erklärung und kleine Änderung im Testatgespräch; KI-Nutzung nach den Kursregeln mit Protokoll.
 - **Klausur (40 %):** 60 min, ohne Hilfsmittel, schriftlich ohne Rechner. Offene Aufgaben überwiegen: Ausdrücke auswerten, Abläufe verfolgen, kurze Funktionen schreiben, Fehler finden.
 
 | Lernziel (README) | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
@@ -490,11 +620,11 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 | 1 Rechneraufbau und Werkzeugkette | T1 | L1 | Klausur | Übersetzungsschritte und Fehlermeldungen zuordnen |
 | 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Umwandlungsangaben, Dezimalzahl ins 32-Bit-Format nach IEEE 754 umrechnen |
 | 3 Verzweigungen und Schleifen | T3, T4 | L3, L4 | Klausur, Entwurf | Ablauf in Wertetabelle verfolgen, Bedingungen und Schleifen schreiben |
-| 4 Funktionen und Parameterübergabe | T5, T7 | L5, L6 | Klausur, Entwurf | Ausgabe bei Aufrufen bestimmen, Speicherbilder, Funktion nach Spezifikation |
-| 5 Arrays, Strings, Strukturen, Aufzählungstypen | T6, T8 | L6, L7 | Klausur, Entwurf | Datenstruktur entwerfen, Array verarbeiten, Grenzfehler erkennen |
+| 4 Funktionen und Parameterübergabe | T5, T7 | L5, L7 | Klausur, Entwurf | Ausgabe bei Aufrufen bestimmen, Speicherbilder, Funktion nach Spezifikation |
+| 5 Arrays, Strings, Strukturen, Aufzählungstypen | T6, T8 | L6, L8 | Klausur, Entwurf | Datenstruktur entwerfen, Array verarbeiten, Grenzfehler erkennen |
 | 6 Suchen und Sortieren | T9 | L9 | Klausur | Verfahren von Hand ausführen, Vergleiche zählen, Funktion schreiben |
-| 7 Testen und Bitoperationen | T10 | L9, L10 | Klausur, Entwurf | Testfälle mit Randwerten, Bitmasken |
-| 8 Steuerung als Zustandsautomat | T8 | L8–L10 | Entwurf | Projekt mit Code-Erklärung im Testat |
+| 7 Testen und Bitoperationen | T10 | L10–L12 | Klausur, Entwurf | Testfälle mit Randwerten, Bitmasken |
+| 8 Steuerung als Zustandsautomat | T8 | L9–L12 | Entwurf | Projekt mit Code-Erklärung im Testat |
 | 9 Kapselung | T11 | — | Klausur | Verständnisfrage |
 
 Die Übungen in der Vorlesung und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Wiederholungsquiz dienen der Begriffssicherung und ersetzen diese Aufgaben nicht. Eine Probeklausur ist vorgesehen (Besprechung in Termin 12).
@@ -505,15 +635,16 @@ Die bevorzugten Bezeichnungen, ihre Synonyme und die Zuordnung zu C-Sprachmittel
 
 ## Offene Punkte und nötige Entscheidungen
 
-Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Offen bleiben:
+Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Am 04.12.2026 bestätigt: durchgängiger Laborplan mit Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter (Umsetzung siehe Punkt 11). Offen bleiben:
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
-2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 9 (Teil 2) und Labor 10 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
+2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
 4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
 5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
-8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden.
+8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden; Engine 2.0 schlägt einen Start über der Mitte der Landezone vor (Szenario 0).
 9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
 10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
+11. **Umsetzung Engine 2.0 und Anpassung von Labor 1 und 2:** vor allen weiteren Laboren. (a) Engine 2.0 bauen: `student_init()`, `student_finish()`, vorbelegte Stellwerte, Szenarien 0–5, Kommandozeilenoptionen, Seitenwind, maschinenlesbares Endergebnis. Die Physikzeilen in `run_simulation`, die Statuszeile und die Ergebnistexte bleiben wörtlich, weil Laborblatt 2 und die Folien sie zitieren; Szenario 0 liefert dieselben Werte wie bisher. (b) Pakete von Labor 1 und 2: neue Engine und neuer Header, leere Funktionen `student_init()` und `student_finish()` im Startcode, Selbsttests und `lab.json` anpassen (der Selbsttest von Labor 1 greift auf `START_X` und `run_simulation` der Engine zu). (c) Laborblatt 1: Zusatzaufgabe „Hacker Mode“ über `--schwerkraft` statt durch Ändern von `GRAVITY`; Zusatzaufgabe „Telemetrie“ ändert die Statuszeile der Engine und wird durch eine eigene Ausgabe in `student_init()` ersetzt; die Ausnahme „Engine nicht verändern (außer Level 3 und 4)“ entfällt; Hinweise auf Engine v1.2. (d) Laborblatt 2: Versionsangaben; Hinweis, dass ab Labor 3 in der eigenen Datei weitergearbeitet wird und jedes Paket einen Aufholstand enthält. (e) Folien Termin 1: Versionsangabe in der Abbildung der Simulation.

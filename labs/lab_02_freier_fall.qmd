@@ -43,7 +43,7 @@ Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`
 
 ## Arbeitsweise im Labor
 
-Sie arbeiten wie in Labor 1 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+Sie arbeiten wie in Labor 1 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
 ## Teil A: Telemetrie ausgeben
 

@@ -19,7 +19,7 @@ Die Vorlesung führt vom Aufbau eines Rechners und dem Weg vom Quelltext zum aus
 | Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine; Programmierkenntnisse werden nicht vorausgesetzt. Überschneidungen mit Digitaltechnik (T4EIT1010): Dualsystem, Zweierkomplement und weitere Codierungen sowie Boolesche Algebra behandelt die Digitaltechnik; Informatik I wiederholt sie mit Bezug zu C. Gleitkommazahlen werden nur in Informatik I eingeführt. |
 | Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte): Präsenz 60 h, Selbststudium 90 h. Die Präsenzzeit umfasst 60 Unterrichtseinheiten (UE) à 45 min: 36 UE Vorlesung mit Übungen (12 Termine à 3 UE) und 24 UE Labor (10 Labortermine). |
 | Lehrformen | Vorlesung, Übung, Labor |
-| Prüfungsform und Hilfsmittel | Kombinierte Prüfung, benotet: Entwurf 60 % und Klausur 40 %. Der Entwurf ist Ihre Steuerung im Laborprojekt „Mars Lander“, eine Einzelleistung mit Testat in Labor 10. Die Klausur dauert 60 min und wird ohne Hilfsmittel geschrieben. |
+| Prüfungsform und Hilfsmittel | Kombinierte Prüfung, benotet: Entwurf 60 % und Klausur 40 %. Der Entwurf ist Ihre Steuerung im Laborprojekt „Mars Lander“, eine Einzelleistung mit Testat in Labor 12. Die Klausur dauert 60 min und wird ohne Hilfsmittel geschrieben. |
 | Technische Voraussetzungen | Programmiersprache C nach dem Standard C17, übersetzt mit GCC und den Optionen `-std=c17 -Wall -Wextra`; C++ nur im Ausblick (Termin 11). Eigener Laptop mit GCC und Visual Studio Code, Installation vor Labor 1 (Anleitung im Laborblatt 1). Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
 | Modulvorgaben | Modulhandbuch T4EIT1002 Informatik I (Computer Science I), Studienbereich Technik, DHBW Stuttgart: formale Angaben, Lehr- und Prüfungsformen, Workload, Qualifikationsziele, Inhalte und Literatur. Fassung bzw. Stand noch zu ergänzen. Themen und Reihenfolge folgen der Gliederung des Vorjahres. |
 
@@ -65,20 +65,22 @@ Die Präsenzzeit verteilt sich auf **36 UE Vorlesung mit Übungen** und **24 UE 
 
 ### Labor (24 UE)
 
-Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine lokale Simulation einer Landesonde. Labor 1 bis 7 wenden die Sprachmittel aus der Vorlesung Schritt für Schritt im Projekt an; ab Labor 8 entsteht der Entwurf, den Sie im Testat als Einzelleistung vorführen und erklären.
+Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine lokale Simulation einer Landesonde. Alle zwölf Labortermine arbeiten am selben Projekt: Labor 1 bis 8 erweitern Ihre Steuerung Schritt für Schritt mit den Sprachmitteln aus der Vorlesung, ohne dass frühere Teile wieder entfernt werden; ab Labor 9 entsteht der Entwurf, den Sie im Testat als Einzelleistung vorführen und erklären.
 
 | Labor | Woche | Aufgabe im Projekt „Mars Lander“ | Thema | UE | Anleitung | Startcode |
 |------:|:-----:|------------------------------------------|--------------------|---:|:---------:|:---------:|
 | 1 | 1 | „Hello Mars“ & Toolchain: einrichten, übersetzen, erste Ausgabe | Einführung & Setup | 2 | [Anleitung](labs/lab_01_hello_mars.pdf) · [Lösung](labs/lab_01_hello_mars-musterloesung.pdf) | [ZIP](labs/lab_01_hello_mars-startcode.zip) |
 | 2 | 2 | Der freie Fall: Telemetrie mit `printf` protokollieren | Variablen & Datentypen | 2 | [Anleitung](labs/lab_02_freier_fall.pdf) · [Lösung](labs/lab_02_freier_fall-musterloesung.pdf) | [ZIP](labs/lab_02_freier_fall-startcode.zip) |
 | 3 | 3 | Der Fallschirm: Zweipunktregelung mit `if`/`else`, Flattern durch Hysterese vermeiden | Verzweigungen | 2 | — | — |
-| 4 | 4 | Treibstoff-Vorhersage: Restflugzeit mit Schleifen abschätzen | Schleifen | 2 | — | — |
-| 5 | 5 | Refactoring: Code in Funktionen gliedern | Funktionen | 2 | — | — |
-| 6 | 6–7 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden, Einstieg in Zeiger | Arrays & Zeiger (Teil 1) | 4 | — | — |
-| 7 | 8 | Telemetrie-Paket: Daten in einem `struct` bündeln und per Zeiger an Funktionen übergeben | Zeiger (Teil 2) & Structs | 2 | — | — |
-| 8 | 9 | Projektstart: Zustandsautomat mit `enum` | Zustandsautomaten (State Machine) | 2 | — | — |
-| 9 | 10–11 | Projektwerkstatt: horizontale Steuerung und Feinabstimmung mit Betreuung | Algorithmen & Workshop | 4 | — | — |
-| 10 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | — | — |
+| 4 | 4 | Treibstoff-Vorhersage: Vorflugprognose mit Schleifen | Schleifen | 2 | — | — |
+| 5 | 5 | Refactoring: Physikfunktionen in ein eigenes Modul, Regler nach Bremsweg | Funktionen | 2 | — | — |
+| 6 | 6 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden | Arrays & Strings | 2 | — | — |
+| 7 | 7 | Sanftes Aufsetzen: Ausgabeparameter und Schubrampe über Zeiger | Zeiger (Teil 1) | 2 | — | — |
+| 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | — | — |
+| 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | — | — |
+| 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | — | — |
+| 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | — | — |
+| 12 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | — | — |
 | | | **Summe** | | **24** | | |
 
 **Hinweise:** Folien im Browser öffnen (Speaker View: Taste **S**). Handout-PDF = Folieninhalt mit Skriptnotizen. Quelltexte unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
