@@ -10,33 +10,6 @@ Auf dieser Seite finden Sie Folien, Handouts, Übungsblätter und Laboranleitung
 
 Die Vorlesung führt vom Aufbau eines Rechners und dem Weg vom Quelltext zum ausführbaren Programm über Datentypen, Kontrollstrukturen und Funktionen bis zu Arrays, Zeigern, Strukturen und ersten Algorithmen in der Programmiersprache C. Im Labor wenden Sie jedes neue Sprachmittel unmittelbar an: Schritt für Schritt entsteht im Projekt „Mars Lander“ die Steuerung einer simulierten Landesonde, die Sie zum Abschluss vorführen und erklären.
 
-## Kursrahmen und Lernziele
-
-| Rahmen | Angaben zur Veranstaltung |
-|--------|---------------------------|
-| Studiengang und Studienrichtung | Elektrotechnik und Informationstechnik, Studienrichtung Elektronik |
-| Semester | 1. Studienjahr, Moduldauer ein Semester (Modulhandbuch). Das konkrete Semester ist noch festzulegen. |
-| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine; Programmierkenntnisse werden nicht vorausgesetzt. Überschneidungen mit Digitaltechnik (T4EIT1010): Dualsystem, Zweierkomplement und weitere Codierungen sowie Boolesche Algebra behandelt die Digitaltechnik; Informatik I wiederholt sie mit Bezug zu C. Gleitkommazahlen werden nur in Informatik I eingeführt. |
-| Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte): Präsenz 60 h, Selbststudium 90 h. Die Präsenzzeit umfasst 60 Unterrichtseinheiten (UE) à 45 min: 36 UE Vorlesung mit Übungen (12 Termine à 3 UE) und 24 UE Labor (10 Labortermine). |
-| Lehrformen | Vorlesung, Übung, Labor |
-| Prüfungsform und Hilfsmittel | Kombinierte Prüfung, benotet: Entwurf 60 % und Klausur 40 %. Der Entwurf ist Ihre Steuerung im Laborprojekt „Mars Lander“, eine Einzelleistung mit Testat in Labor 12. Die Klausur dauert 60 min und wird ohne Hilfsmittel geschrieben. |
-| Technische Voraussetzungen | Programmiersprache C nach dem Standard C17, übersetzt mit GCC und den Optionen `-std=c17 -Wall -Wextra`; C++ nur im Ausblick (Termin 11). Eigener Laptop mit GCC und Visual Studio Code, Installation vor Labor 1 (Anleitung im Laborblatt 1). Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
-| Modulvorgaben | Modulhandbuch T4EIT1002 Informatik I (Computer Science I), Studienbereich Technik, DHBW Stuttgart: formale Angaben, Lehr- und Prüfungsformen, Workload, Qualifikationsziele, Inhalte und Literatur. Fassung bzw. Stand noch zu ergänzen. Themen und Reihenfolge folgen der Gliederung des Vorjahres. |
-
-Die folgenden Lernziele konkretisieren die Fach- und Methodenkompetenzen des Modulhandbuchs. Nach Abschluss der Veranstaltung können Sie:
-
-1. den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und beschreiben, wie Präprozessor, Compiler und Linker aus mehreren Quelldateien ein ausführbares Programm erzeugen.
-2. für die Größen einer technischen Aufgabe geeignete Datentypen wählen, das Ergebnis von Ausdrücken einschließlich Ganzzahldivision und Typumwandlung vorhersagen sowie Werte formatiert ein- und ausgeben.
-3. Abläufe mit Verzweigungen und Schleifen strukturiert formulieren, in C implementieren und ihr Verhalten für gegebene Eingaben einschließlich Randfällen bestimmen.
-4. Programme in Funktionen mit klar spezifizierten Schnittstellen zerlegen und dabei Gültigkeitsbereich und Lebensdauer von Variablen sowie Wertübergabe und Übergabe von Adressen über Zeiger unterscheiden.
-5. Daten mit Arrays, Strings, Strukturen und Aufzählungstypen modellieren, über Zeiger auf sie zugreifen und Zugriffe außerhalb gültiger Grenzen als Fehler erkennen.
-6. lineare und binäre Suche sowie ein einfaches Sortierverfahren anwenden, implementieren und ihren Aufwand vergleichen.
-7. Programme mit Normal- und Randfällen systematisch testen, Fehler eingrenzen und einzelne Bits mit Bitoperatoren setzen, löschen und prüfen.
-8. eine Steuerung als Zustandsautomat entwerfen, eigenständig implementieren und testen und den eigenen Code fachlich erklären.
-9. den Grundgedanken der Kapselung in der objektorientierten Programmierung am Unterschied zwischen einer C-Struktur und einer C++-Klasse erläutern.
-
-Die ausführliche Planung der Termine mit Ablauf, Einstiegsfragen, Übungen, Literaturbezug und Prüfungsbezug steht für Lehrende im [Kursplan](KURSPLAN.md).
-
 ## Kursübersicht
 
 Der rote Faden der Veranstaltung:
@@ -115,10 +88,6 @@ Zur Vertiefung der Programmiersprache C empfohlen:
 | **Visual Studio Code** | Editor und Entwicklungsumgebung im Labor, ab Labor 1 | [code.visualstudio.com](https://code.visualstudio.com/) |
 | **Starter-Kit „Mars Lander“** | Simulation (`mars_lander_engine.c`), Schnittstelle (`mars_lander.h`) und Ihre Steuerung (`student_control.c`) für alle Labortermine | [ZIP](labs/lab_01_hello_mars-startcode.zip) |
 | **QuizAcademy** | Wiederholungsquiz zu Beginn jedes Termins ab Termin 2 | Zugang über die Lehrveranstaltung |
-
-### Kursglossar
-
-Das [Kursglossar](GLOSSAR.md) erklärt die bevorzugten Fachbegriffe, ihre Bedeutung und die Zuordnung zu Synonymen, englischen Bezeichnungen und C-Sprachmitteln. Diese Bezeichnungen gelten gemeinsam für Folien, Übungen, Labor und Quiz.
 
 ### Programmieraufgaben mit Startcode
 
