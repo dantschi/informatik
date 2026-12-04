@@ -133,7 +133,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
-| Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L8 |
+| Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L9 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
 | Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
@@ -146,7 +146,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Bitoperator | Verknüpft bzw. verschiebt die einzelnen Bits ganzzahliger Operanden; von den logischen Operatoren UND (`&&`), ODER und NICHT (`!`) zu unterscheiden, die Wahrheitswerte verknüpfen | bitwise operator | UND `&`, ODER, XOR `^`, Komplement `~`, Schieben `<<` und `>>` | T10 |
-| Testen | Ausführen eines Programms mit festgelegten Eingaben und erwarteten Ergebnissen, um Fehler zu finden | test | — | T10; Integrationstest L10 |
+| Testen | Ausführen eines Programms mit festgelegten Eingaben und erwarteten Ergebnissen, um Fehler zu finden | test | — | T10; Integrationstest L12 |
 | Randwertanalyse | Auswahl von Testfällen an und neben den Grenzen zulässiger Eingaben, etwa leerer Tank | boundary value analysis | — | T10 |
 | Debugging | Eingrenzen und Beheben der Ursache eines gefundenen Fehlers, etwa mit Ausgaben („Logging“) oder schrittweiser Ausführung | Fehlersuche | `printf`-Ausgaben, Debugger | L2 (Logging), T10 |
 | Kapselung | Daten sind nur über definierte Methoden zugänglich, die gültige Zustände (Invarianten) sichern | encapsulation | C++: `class` mit `private` und `public` | T11 |

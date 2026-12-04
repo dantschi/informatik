@@ -31,7 +31,7 @@ Benötigt werden ein eigener Laptop, das Startcode-Paket [lab_01_hello_mars-star
 
 ## Vorbereitung zu Hause: Installation und Hello World
 
-Erledigen Sie diese Schritte **vor** dem Labortermin auf Ihrem eigenen Rechner. Das Projekt „Mars Lander“ ist Grundlage des Entwurfs, den Sie in Labor 10 als Einzelleistung vorführen; jede Person braucht deshalb eine funktionierende Werkzeugkette.
+Erledigen Sie diese Schritte **vor** dem Labortermin auf Ihrem eigenen Rechner. Das Projekt „Mars Lander“ ist Grundlage des Entwurfs, den Sie in Labor 12 als Einzelleistung vorführen; jede Person braucht deshalb eine funktionierende Werkzeugkette.
 
 **1. Compiler installieren** (je nach Betriebssystem):
 
@@ -91,7 +91,7 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 - *Navigator*: liest mit, sucht Fehler, behält das Ziel im Blick und schlägt Lösungen vor.
 - Nach jeder Teilaufgabe, spätestens alle 10 Minuten, wechseln die Rollen; der Laptop wandert weiter. Der Driver tippt nichts, was der Navigator nicht versteht.
 
-Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 10 ist eine Einzelleistung: Jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 12 ist eine Einzelleistung: Jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
 ## Teil A: Projekt vorbereiten
 
