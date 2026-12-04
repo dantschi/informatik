@@ -315,12 +315,14 @@ if (n != 0 & summe / n > 2) { … }  // (3)
 if (vs < -20.0); { … }             // (4)
 ```
 
-| Fehler | Folge | GCC `-Wall` |
-|---|---|---|
-| (1) Zuweisung statt Vergleich | `stufe` wird 5, Bedingung immer wahr | Warnung |
-| (2) Kette statt UND | `(0 < hoehe) < 1000`: immer wahr | Warnung |
-| (3) `&` statt `&&` | keine Kurzschlussauswertung: Division durch 0 | Warnung |
-| (4) Semikolon nach `if` | leere Anweisung; Block läuft immer | Warnung |
+| Fehler | Folge |
+|---|---|
+| (1) `=` statt `==` | `stufe` wird 5, Bedingung immer wahr |
+| (2) Vergleichskette | `(0 < hoehe) < 1000`: immer wahr |
+| (3) `&` statt `&&` | keine Kurzschlussauswertung: Division durch 0 |
+| (4) `;` nach `if` | leere Anweisung; Block läuft immer |
+
+GCC 13.3 warnt mit `-Wall` in allen vier Fällen.
 
 ::: notes
 Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Programm. Keine tut, was gemeint war. GCC 13.3 warnt mit `-Wall` bei allen vier; die Warnungen haben wir mit diesem Code nachgeprüft. Lesen Sie Warnungen deshalb immer, auch wenn das Programm entsteht.
