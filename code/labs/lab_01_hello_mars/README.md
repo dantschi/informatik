@@ -12,7 +12,7 @@ lab_01_hello_mars/
   README.md                     diese Anleitung
   starter/hello.c               Hello-World-Programm zum Test der Installation
   starter/mars_lander.h         Schnittstelle zwischen Simulator und Steuerung
-  starter/mars_lander_engine.c  Simulator ("Engine") – nicht verändern
+  starter/mars_lander_engine.c  Simulator ("Engine") v2.0 – nicht verändern
   starter/student_control.c     Ihre Steuerung – hier arbeiten Sie
   tests/pruefe_labor01.c        Selbsttest – nicht verändern
 ```
@@ -49,11 +49,13 @@ gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
 Der Compiler soll ohne Meldungen durchlaufen. Ziehen Sie das Terminal vor dem Start möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Animation. `-lm` bindet die
 Mathematikbibliothek für `sin` und `cos` ein; unter Linux ist die Angabe
 nötig, unter Windows und macOS schadet sie nicht. Im Ausgangszustand stürzt
-die Sonde ab, weil `student_control.c` noch keinen Schub gibt. Nach dem Ende
-der Animation beenden Sie das Programm mit ENTER.
+die Sonde ab, weil `student_control.c` noch keinen Schub gibt. Der Flug
+beginnt nach der Meldung „Startklar“ mit ENTER; nach dem Ende der Animation
+beenden Sie das Programm ebenfalls mit ENTER.
 
 Mit `./lander --ohne-animation` läuft dieselbe Simulation ohne Animation und
-zeigt nur das Endergebnis.
+zeigt nur das Endergebnis. Weitere Optionen, etwa für eine andere
+Schwerkraft, zeigt `./lander --hilfe`.
 
 ## Schritt 3: Ihre Aufgabe
 
@@ -63,7 +65,9 @@ Bearbeiten Sie ausschließlich `starter/student_control.c`. Beim Kommentar
 p m/s² nach oben; die Fallbeschleunigung beträgt 3,711 m/s². Bei Vollgas
 steigt die Sonde und verlässt den Bildschirm („MISSION FAILED: Signal
 verloren!“) – für Labor 1 ist das ein Erfolg, denn der Absturz ist verhindert.
-Die Zusatzaufgaben stehen im Laborblatt.
+Die Funktionen `student_init()` und `student_finish()` am Ende der Datei
+bleiben leer; `student_init()` nutzt nur die Zusatzaufgabe Level 4. Die
+Zusatzaufgaben stehen im Laborblatt.
 
 ## Selbsttest
 
@@ -92,5 +96,5 @@ Nach Teil C lautet die Ausgabe:
 
 Der Selbsttest prüft nur diese beiden Punkte; er ersetzt nicht die
 Beobachtung der Animation und Ihre Erklärung im Labor. Ändern Sie weder den
-Test noch die Engine (Ausnahme: Zusatzaufgaben Level 3 und 4 im Laborblatt mit
-anschließender Rücknahme der Änderung). Das Paket enthält keine Musterlösung.
+Test noch die Engine; die Engine bleibt bis zum Testat dieselbe. Das Paket
+enthält keine Musterlösung.

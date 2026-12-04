@@ -55,12 +55,12 @@ Jeder Vorlesungstermin folgt ab Termin 2 demselben Muster: ein kurzes Quiz zum v
 
 ::: {style="font-size: 0.5em; line-height: 1.05;"}
 ```text
---- DHBW MARS LANDER SIMULATION v1.2 ---
+--- DHBW MARS LANDER SIMULATION v2.0 ---
 
 
 
 
-                            A
+                                  A
 
 
 

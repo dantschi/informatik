@@ -91,7 +91,7 @@ Die Simulation aus Labor 1 übergibt Ihrer Steuerung alle 0,1 s den Zustand der 
 Welche Größen brauchen Nachkommastellen, welche nicht? Warum?
 
 ::: notes
-Bevor wir in die Datentypen einsteigen, lohnt ein Blick auf das Projekt. Aus Labor 1 kennen Sie die Funktion `student_control_logic`: Die Simulation ruft sie alle 0,1 s auf, übergibt den aktuellen Zustand der Sonde, und Ihre Steuerung legt die Schubstufe fest. Die Tabelle zeigt vier dieser Größen mit den Namen, unter denen sie im Programm erscheinen (die Schubstufe gibt Ihre Steuerung vor), und die Werte der ersten Schritte im freien Fall, berechnet nach dem Schrittverfahren der Engine v1.2 und auf zwei Nachkommastellen gerundet.
+Bevor wir in die Datentypen einsteigen, lohnt ein Blick auf das Projekt. Aus Labor 1 kennen Sie die Funktion `student_control_logic`: Die Simulation ruft sie alle 0,1 s auf, übergibt den aktuellen Zustand der Sonde, und Ihre Steuerung legt die Schubstufe fest. Die Tabelle zeigt vier dieser Größen mit den Namen, unter denen sie im Programm erscheinen (die Schubstufe gibt Ihre Steuerung vor), und die Werte der ersten Schritte im freien Fall, berechnet nach dem Schrittverfahren der Engine und auf zwei Nachkommastellen gerundet.
 
 Die Höhe `y` und die Vertikalgeschwindigkeit `vs` (positiv nach oben, negativ beim Sinken) ändern sich in jedem Schritt um Bruchteile. Bei der Fallbeschleunigung des Mars von $3{,}711\,\mathrm{m/s^2}$ ändert sich `vs` in 0,1 s um $-0{,}3711\,\mathrm{m/s}$; die Höhe sinkt im ersten Schritt nur um etwa 0,04 m. Der Tankinhalt `fuel` wird dagegen in ganzen Litern gemeldet, und die Schubstufe, die Ihre Steuerung über `out_power` zurückgibt, kann nur die Werte 0 bis 5 annehmen; eine Stufe 2,7 gibt es nicht.
 

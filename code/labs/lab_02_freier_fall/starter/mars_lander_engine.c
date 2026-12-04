@@ -1,25 +1,50 @@
 // =====================================================================
-// DHBW MARS LANDER SIMULATION v1.2 – der Simulator ("Engine")
+// DHBW MARS LANDER SIMULATION v2.0 – der Simulator ("Engine")
 // Laborprojekt Informatik I (T4EIT1002), DHBW Stuttgart, CC BY 4.0
 //
-// Diese Datei verändern Sie im Labor NICHT. Ausnahmen sind nur die
-// Zusatzaufgaben Level 3 ("Hacker Mode") und Level 4 ("Telemetrie") in
-// Labor 1; stellen Sie danach den Originalzustand wieder her.
-// Lehrende können den Startzustand über START_X, START_Y und START_FUEL ändern.
+// Diese Datei verändern Sie im Labor NICHT. Sie bleibt von Labor 1 bis zum
+// Testat dieselbe. Startzustand, Gelände, Schwerkraft und Wind wählen Sie
+// über Kommandozeilenoptionen (Übersicht: ./lander --hilfe).
 //
 // Sprache: C17 (ISO/IEC 9899:2018). Übersetzen zusammen mit Ihrer Steuerung:
 //   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
-// Starten:
-//   ./lander                    Animation im Terminal (Windows: .\lander.exe)
-//   ./lander --ohne-animation   nur Endergebnis, z. B. für automatische Tests
+// Starten (Windows: .\lander.exe statt ./lander):
+//   ./lander                      Animation im Terminal, Szenario 0
+//   ./lander --ohne-animation     ohne Grafik, nur Ausgaben und Endergebnis
+//   ./lander --szenario 4         Startzustand und Gelände von Szenario 4
 //
 // Modell (didaktische Vereinfachung): Die Sonde ist ein Massepunkt. Schub
 // und Neigung wirken sofort; die Masse bleibt trotz Treibstoffverbrauch
 // gleich. Die Bewegung wird in Schritten von 0,1 s berechnet; Bodenkontakt
 // wird jeweils am Ende eines Schritts geprüft. Schubstufe p (0 ... 5)
 // beschleunigt mit p m/s^2 und verbraucht p Liter Treibstoff pro Sekunde.
+// Gelandet ist die Sonde, wenn sie auf einem ebenen Geländeabschnitt von
+// mindestens 500 m Breite mit |vs| < 40 m/s und |hs| < 20 m/s aufsetzt.
 //
-// Änderungen gegenüber v1.1 (Vorjahr):
+// Wind (nur mit --wind oder Szenario 5): Der Wind beschleunigt die Sonde
+// waagrecht mit WIND_FAKTOR * w. Vereinfachung: Die Kraft hängt nur von
+// der Windgeschwindigkeit w ab, nicht von der Geschwindigkeit der Sonde.
+// w schwankt um den Mittelwert w0: w = w0 * (1 + 0,25 * sin(2 pi t / 7 s))
+// plus eine Störung von höchstens +-1 m/s aus einem festen Pseudozufalls-
+// generator, damit jeder Lauf gleich verläuft. Ohne Wind ist w = 0 und die
+// Physik identisch mit v1.2.
+//
+// Änderungen gegenüber v1.2 (erster Entwurf der Labore 1 und 2):
+// - Neue Funktionen der Steuerung: student_init() vor dem ersten Schritt,
+//   student_finish() nach dem Ende des Flugs.
+// - *out_power und *out_angle enthalten beim Aufruf die zuletzt gültigen
+//   Stellwerte (bisher immer 0).
+// - Szenarien 0 bis 5 und Optionen für Startzustand, Treibstoff,
+//   Schwerkraft und Wind; Option --ergebnis-json für automatische Tests.
+// - Szenario 0 startet über der Mitte der Landezone (x = 3000 m statt
+//   2500 m); Höhe, Treibstoff und Physik sind unverändert.
+// - Landezone ist jeder ebene Abschnitt ab 500 m Breite statt fester
+//   Grenzen 2500 ... 3500 m (im Standardgelände dasselbe Stück).
+// - Konstanten für Schwerkraft, Schrittweite und Landegrenzen im Header.
+// - Im Animationsmodus wartet die Simulation vor dem Start auf ENTER,
+//   damit Ausgaben von student_init() lesbar bleiben.
+//
+// Änderungen in v1.2 gegenüber v1.1 (Vorjahr):
 // - terrain_points wird aus der Arraygröße berechnet (bisher 10 statt 9
 //   Punkte: Lesezugriff hinter das Array-Ende, undefiniertes Verhalten).
 // - Bodenkontakt an der Geländehöhe statt erst bei y = 0.
@@ -27,7 +52,6 @@
 // - Warten mit nanosleep (POSIX) statt usleep: übersetzt mit -std=c17
 //   ohne Warnung. Unter Windows wird die ANSI-Ausgabe der Konsole aktiviert.
 // - Option --ohne-animation; die Simulation steckt in run_simulation().
-// - Startzustand als Konstanten START_X, START_Y, START_FUEL.
 // - Schub höchstens so groß, wie der verbleibende Treibstoff erlaubt.
 // - Bildschirm löschen per ANSI-Steuerzeichen statt system("cls"/"clear").
 // =====================================================================
@@ -38,6 +62,7 @@
 
 #include <stdio.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include "mars_lander.h"
@@ -69,20 +94,16 @@ static void hide_cursor(void) { printf("\033[?25l"); }
 static void show_cursor(void) { printf("\033[?25h"); }
 static void move_cursor_home(void) { printf("\033[H"); } // Springt nach oben links
 
-// --- KONSTANTEN ---
-#define GRAVITY 3.711        // Fallbeschleunigung auf dem Mars in m/s^2
+// --- KONSTANTEN DER ENGINE (gemeinsame Konstanten stehen in mars_lander.h) ---
 #define WIDTH 80             // Breite der Anzeige in Zeichen
 #define HEIGHT 25            // Höhe der Anzeige in Zeilen
 #define MAX_X 7000.0         // Breite der Welt in m
 #define MAX_Y 3000.0         // Höhe der Welt in m
 #define PI 3.14159265358979323846
-#define LANDING_X_MIN 2500.0 // Landezone (flaches Geländestück)
-#define LANDING_X_MAX 3500.0
-#define MAX_LANDING_VS 40.0  // höchste zulässige Geschwindigkeit beim Aufsetzen in m/s
-#define MAX_LANDING_HS 20.0
-#define START_X 2500.0       // Startzustand der Sonde
-#define START_Y 2700.0
-#define START_FUEL 1500      // Liter
+#define WIND_FAKTOR 0.05     // Beschleunigung durch Wind je m/s Windgeschwindigkeit, in 1/s
+#define WIND_PERIODE 7.0     // Periode der Böen in s
+#define WIND_STARTWERT 20261u // Startwert des Pseudozufallsgenerators
+#define SZENARIO_ANZAHL 6
 
 // --- ANSI-FARBCODES ---
 #define ANSI_RED     "\033[31m"
@@ -91,12 +112,29 @@ static void move_cursor_home(void) { printf("\033[H"); } // Springt nach oben li
 #define ANSI_RESET   "\033[0m"
 
 // --- GELÄNDE ---
-Point terrain[] = {
+// Standardgelände (Szenarien 0 bis 3 und 5): eine Landezone 2500 ... 3500 m.
+static const Point gelaende_standard[] = {
     {0, 1000}, {1000, 2000}, {1500, 1500}, {2000, 1000},
     {2500, 100}, {3500, 100}, // Landezone
     {4000, 800}, {5500, 1500}, {6999, 800}
 };
-int terrain_points = (int)(sizeof terrain / sizeof terrain[0]);
+// Gelände von Szenario 4: drei ebene Abschnitte; der linke ist mit 300 m zu
+// schmal, Landezonen sind 2200 ... 2800 m und 4300 ... 5500 m.
+static const Point gelaende_szenario4[] = {
+    {0, 1500}, {800, 900}, {1100, 900}, {1700, 1600},
+    {2200, 300}, {2800, 300}, {3400, 1000}, {3800, 700},
+    {4300, 200}, {5500, 200}, {6200, 1300}, {6999, 900}
+};
+#define PUNKTE(feld) ((int)(sizeof feld / sizeof feld[0]))
+
+// Aktuelles Gelände, sichtbar für die Steuerung (mars_lander.h). Vorbelegt mit
+// dem Standardgelände; run_simulation() übernimmt das Gelände des Szenarios.
+Point terrain[GELAENDE_MAX] = {
+    {0, 1000}, {1000, 2000}, {1500, 1500}, {2000, 1000},
+    {2500, 100}, {3500, 100},
+    {4000, 800}, {5500, 1500}, {6999, 800}
+};
+int terrain_points = PUNKTE(gelaende_standard);
 
 // Geländehöhe an der Stelle x: lineare Interpolation zwischen zwei Punkten.
 static double ground_height(double x) {
@@ -109,18 +147,96 @@ static double ground_height(double x) {
     return 0.0; // außerhalb des beschriebenen Geländes
 }
 
-// --- ERGEBNIS EINER SIMULATION ---
+// Liegt x auf einem ebenen Abschnitt, der mindestens LANDEZONE_MIN_BREITE breit
+// ist? An einem Geländepunkt zählen beide angrenzenden Abschnitte.
+static int in_landing_zone(double x) {
+    for (int i = 0; i < terrain_points - 1; i++) {
+        if (x >= terrain[i].x && x <= terrain[i + 1].x
+            && terrain[i].y == terrain[i + 1].y
+            && terrain[i + 1].x - terrain[i].x >= LANDEZONE_MIN_BREITE) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// --- KONFIGURATION EINES FLUGS ---
+typedef struct {
+    int szenario;
+    double start_x, start_y;    // Startposition in m
+    double start_hs, start_vs;  // Startgeschwindigkeit in m/s
+    int treibstoff;             // Starttreibstoff in Litern
+    double schwerkraft;         // Fallbeschleunigung in m/s^2
+    double wind;                // mittlere Windgeschwindigkeit w0 in m/s
+    const Point *gelaende;
+    int gelaende_punkte;
+} SimConfig;
+
+// Startzustand und Gelände der öffentlichen Szenarien 0 bis 5.
+static int szenario_laden(int nr, SimConfig *cfg) {
+    SimConfig c = {
+        .szenario = nr, .start_x = 3000.0, .start_y = 2700.0,
+        .start_hs = 0.0, .start_vs = 0.0, .treibstoff = 1500,
+        .schwerkraft = SCHWERKRAFT_MARS, .wind = 0.0,
+        .gelaende = gelaende_standard, .gelaende_punkte = PUNKTE(gelaende_standard)
+    };
+    switch (nr) {
+    case 0: // über der Mitte der Landezone, in Ruhe
+        break;
+    case 1: // wie 0, aber knapper Treibstoff
+        c.treibstoff = 300;
+        break;
+    case 2: // 1500 m links der Mitte der Landezone, in Ruhe
+        c.start_x = 1500.0;
+        break;
+    case 3: // 2500 m rechts der Mitte, schon auf dem Weg nach links
+        c.start_x = 5500.0;
+        c.start_hs = -30.0;
+        break;
+    case 4: // wie 0, aber Gelände mit drei ebenen Abschnitten
+        c.gelaende = gelaende_szenario4;
+        c.gelaende_punkte = PUNKTE(gelaende_szenario4);
+        break;
+    case 5: // wie 2, mit Seitenwind von rechts
+        c.start_x = 1500.0;
+        c.wind = -6.0;
+        break;
+    default:
+        return 0;
+    }
+    *cfg = c;
+    return 1;
+}
+
+// --- ERGEBNIS EINER SIMULATION (Werte wie ERGEBNIS_... in mars_lander.h) ---
 typedef enum {
-    RESULT_LANDED,
-    RESULT_CRASHED,
-    RESULT_SIGNAL_LOST,
-    RESULT_OUT_OF_FUEL
+    RESULT_LANDED = ERGEBNIS_GELANDET,
+    RESULT_CRASHED = ERGEBNIS_ABSTURZ,
+    RESULT_SIGNAL_LOST = ERGEBNIS_SIGNAL_VERLOREN,
+    RESULT_OUT_OF_FUEL = ERGEBNIS_TREIBSTOFF_LEER
 } SimResult;
 
 typedef struct {
     double t, x, y, hs, vs; // Zeit in s, Position in m, Geschwindigkeit in m/s
     int fuel, power, angle;
+    double wind;            // Windgeschwindigkeit im letzten Schritt in m/s
 } SimState;
+
+// --- WIND ---
+static double current_wind = 0.0;           // Rückgabewert von wind_messen()
+static uint32_t wind_random = WIND_STARTWERT;
+
+double wind_messen(void) {
+    return current_wind;
+}
+
+// Windgeschwindigkeit zur Zeit t für den Mittelwert w0 (siehe Dateikopf).
+static double compute_wind(double w0, double t) {
+    if (w0 == 0.0) { return 0.0; }
+    wind_random = wind_random * 1664525u + 1013904223u;          // LCG modulo 2^32
+    double noise = (double)(wind_random >> 8) / 8388608.0 - 1.0;  // -1 <= noise < 1
+    return w0 * (1.0 + 0.25 * sin(2.0 * PI * t / WIND_PERIODE)) + noise;
+}
 
 // --- EXPLOSIONS-ANIMATION ---
 static void show_explosion(double crash_x, double crash_y) {
@@ -183,36 +299,61 @@ static void draw_scene(double ship_x, double ship_y) {
 
     // 4. Ausgabe (OHNE CLEAR SCREEN): nach oben links springen und überschreiben
     move_cursor_home();
-    printf("--- DHBW MARS LANDER SIMULATION v1.2 ---\n");
+    printf("--- DHBW MARS LANDER SIMULATION v2.0 ---\n");
     for (int i = 0; i < HEIGHT; i++) {
         printf("%s\n", buffer[i]);
     }
 }
 
-static void print_status(const SimState *s) {
+static void print_status(const SimState *s, int with_wind) {
     // Die Leerzeichen am Ende löschen Reste von längeren alten Zahlen
-    printf("H: %4.0fm | V-Speed: %5.1f | Fuel: %4d | Schub: %d | Ang: %3d      \n",
-           s->y, s->vs, s->fuel, s->power, s->angle);
+    if (with_wind) {
+        printf("H: %4.0fm | V-Speed: %5.1f | Fuel: %4d | Schub: %d | Ang: %3d | Wind: %+5.1f      \n",
+               s->y, s->vs, s->fuel, s->power, s->angle, s->wind);
+    } else {
+        printf("H: %4.0fm | V-Speed: %5.1f | Fuel: %4d | Schub: %d | Ang: %3d      \n",
+               s->y, s->vs, s->fuel, s->power, s->angle);
+    }
 }
 
 // --- SIMULATION ---
-// Führt einen Flug vom Startzustand bis zum Ende durch. Mit animated != 0
-// wird jeder Schritt im Terminal gezeichnet, sonst läuft alles ohne Ausgabe.
-static SimResult run_simulation(int animated, SimState *end) {
-    SimState s = { 0.0, START_X, START_Y, 0.0, 0.0, START_FUEL, 0, 0 };
+// Führt einen Flug mit der Konfiguration cfg vom Startzustand bis zum Ende
+// durch. Mit animated != 0 wird jeder Schritt im Terminal gezeichnet, sonst
+// läuft alles ohne eigene Ausgabe der Engine.
+static SimResult run_simulation(const SimConfig *cfg, int animated, SimState *end) {
+    SimState s = {
+        .t = 0.0, .x = cfg->start_x, .y = cfg->start_y, .hs = cfg->start_hs,
+        .vs = cfg->start_vs, .fuel = cfg->treibstoff, .power = 0, .angle = 0, .wind = 0.0
+    };
     long fuel_tenths = 10L * s.fuel;  // Treibstoff intern in 0,1 Liter
-    double dt_physics = 0.1;          // Physik rechnet mit 0,1-s-Schritten
+    double dt_physics = SCHRITTWEITE; // Physik rechnet mit 0,1-s-Schritten
     int dt_wait_ms = 50;              // Anzeige: 50 ms pro Schritt -> doppelte Echtzeit
+    int with_wind = cfg->wind != 0.0;
     SimResult result;
+
+    // Gelände des Szenarios übernehmen, Wind zurücksetzen
+    terrain_points = cfg->gelaende_punkte;
+    for (int i = 0; i < terrain_points; i++) { terrain[i] = cfg->gelaende[i]; }
+    wind_random = WIND_STARTWERT;
+    current_wind = compute_wind(cfg->wind, s.t);
+    s.wind = current_wind;
 
     if (animated) {
         enable_ansi();
+        printf("--- DHBW MARS LANDER SIMULATION v2.0 --- Szenario %d ---\n", cfg->szenario);
+        fflush(stdout);
+    }
+    student_init(s.x, s.y, s.hs, s.vs, s.fuel);
+    if (animated) {
+        printf("\nStartklar. Druecken Sie ENTER, um den Flug zu starten...");
+        fflush(stdout);
+        getchar();
         hide_cursor();
         printf("\033[2J");  // Bildschirm einmal zu Beginn löschen
     }
 
     for (;;) {
-        int req_power = 0, req_angle = 0;
+        int req_power = s.power, req_angle = s.angle;  // zuletzt gültige Stellwerte
         student_control_logic(s.x, s.y, s.hs, s.vs, s.fuel, &req_power, &req_angle);
 
         // Stellwerte auf den zulässigen Bereich begrenzen
@@ -226,7 +367,8 @@ static SimResult run_simulation(int animated, SimState *end) {
 
         double rad = s.angle * (PI / 180.0);
         double a_x = -sin(rad) * s.power;
-        double a_y = cos(rad) * s.power - GRAVITY;
+        double a_y = cos(rad) * s.power - cfg->schwerkraft;
+        if (with_wind) { a_x += WIND_FAKTOR * s.wind; }
 
         // Physik-Update (Euler-Verfahren: erst Geschwindigkeit, dann Position)
         s.hs += a_x * dt_physics;
@@ -245,8 +387,8 @@ static SimResult run_simulation(int animated, SimState *end) {
         double ground = ground_height(s.x);
         if (s.y <= ground) {
             s.y = ground;
-            int in_zone = s.x >= LANDING_X_MIN && s.x <= LANDING_X_MAX;
-            result = (in_zone && fabs(s.vs) < MAX_LANDING_VS && fabs(s.hs) < MAX_LANDING_HS)
+            int in_zone = in_landing_zone(s.x);
+            result = (in_zone && fabs(s.vs) < LANDUNG_MAX_VS && fabs(s.hs) < LANDUNG_MAX_HS)
                      ? RESULT_LANDED : RESULT_CRASHED;
             break;
         }
@@ -256,18 +398,22 @@ static SimResult run_simulation(int animated, SimState *end) {
         }
         if (animated) {
             draw_scene(s.x, s.y);
-            print_status(&s);
+            print_status(&s, with_wind);
             fflush(stdout);
             wait_ms(dt_wait_ms);
         }
+        current_wind = compute_wind(cfg->wind, s.t);  // Wind für den nächsten Schritt
+        s.wind = current_wind;
     }
 
     if (animated) {
         draw_scene(s.x, s.y);
-        print_status(&s);
+        print_status(&s, with_wind);
         if (result == RESULT_CRASHED) { show_explosion(s.x, s.y); }
         show_cursor();
+        fflush(stdout);
     }
+    student_finish((int)result);
     *end = s;
     return result;
 }
@@ -279,8 +425,8 @@ static void print_result(SimResult result, const SimState *s) {
         break;
     case RESULT_CRASHED:
         printf("\n>>> CRASH! <<<\n");
-        if (fabs(s->vs) >= MAX_LANDING_VS) { printf("Grund: Zu schnell (Max vertikal 40).\n"); }
-        else if (fabs(s->hs) >= MAX_LANDING_HS) { printf("Grund: Zu schnell (Max horizontal 20).\n"); }
+        if (fabs(s->vs) >= LANDUNG_MAX_VS) { printf("Grund: Zu schnell (Max vertikal 40).\n"); }
+        else if (fabs(s->hs) >= LANDUNG_MAX_HS) { printf("Grund: Zu schnell (Max horizontal 20).\n"); }
         else { printf("Grund: Landezone verfehlt.\n"); }
         break;
     case RESULT_SIGNAL_LOST:
@@ -294,12 +440,106 @@ static void print_result(SimResult result, const SimState *s) {
            s->t, s->x, s->y, s->hs, s->vs, s->fuel);
 }
 
+// Ergebnis als eine JSON-Zeile, immer die letzte Zeile der Ausgabe.
+static void print_result_json(SimResult result, const SimState *s, const SimConfig *cfg) {
+    static const char *names[] = { "gelandet", "absturz", "signal_verloren", "treibstoff_leer" };
+    printf("{\"ergebnis\": \"%s\", \"code\": %d, \"szenario\": %d, \"zeit\": %.1f, "
+           "\"x\": %.2f, \"y\": %.2f, \"hs\": %.2f, \"vs\": %.2f, \"treibstoff\": %d}\n",
+           names[result], (int)result, cfg->szenario, s->t, s->x, s->y, s->hs, s->vs, s->fuel);
+}
+
+// --- KOMMANDOZEILE ---
+static void print_usage(FILE *out) {
+    fprintf(out,
+        "Aufruf: ./lander [Optionen]   (Windows: .\\lander.exe [Optionen])\n"
+        "  --ohne-animation     ohne Grafik: nur Ausgaben der Steuerung und Endergebnis\n"
+        "  --szenario N         Startzustand und Gelaende von Szenario N (0 bis 5, Standard 0)\n"
+        "  --start-x X          Startposition x in m (0 bis 7000)\n"
+        "  --start-y Y          Starthoehe in m (0 bis 3000)\n"
+        "  --start-hs HS        Start-Horizontalgeschwindigkeit in m/s (-200 bis 200)\n"
+        "  --start-vs VS        Start-Vertikalgeschwindigkeit in m/s (-200 bis 200)\n"
+        "  --treibstoff L       Starttreibstoff in ganzen Litern (0 bis 9999)\n"
+        "  --schwerkraft G      Fallbeschleunigung in m/s^2 (0 bis 30, Mars 3.711)\n"
+        "  --wind W             mittlere Windgeschwindigkeit in m/s, positiv nach rechts (-30 bis 30)\n"
+        "  --ergebnis-json      zusaetzlich das Ergebnis als JSON in der letzten Zeile\n"
+        "  --hilfe              diese Uebersicht\n"
+        "Zahlen mit Dezimalpunkt, z. B. --schwerkraft 1.62. Die uebrigen Optionen\n"
+        "ueberschreiben die Werte des Szenarios, unabhaengig von der Reihenfolge.\n");
+}
+
+// Liest eine Zahl aus text; gibt 1 zurück, wenn text vollständig eine Zahl
+// im Bereich min ... max ist.
+static int parse_number(const char *text, double min, double max, double *value) {
+    char *rest;
+    double v = strtod(text, &rest);
+    if (rest == text || *rest != '\0' || !(v >= min && v <= max)) { return 0; }
+    *value = v;
+    return 1;
+}
+
+static int is_integer(double v) {
+    return v == floor(v);
+}
+
 // --- HAUPTPROGRAMM ---
 int main(int argc, char *argv[]) {
-    int animated = !(argc > 1 && strcmp(argv[1], "--ohne-animation") == 0);
+    int animated = 1, json = 0;
+    double szenario = 0.0;
+    double start_x = 0.0, start_y = 0.0, start_hs = 0.0, start_vs = 0.0;
+    double treibstoff = 0.0, schwerkraft = 0.0, wind = 0.0;
+    int set_x = 0, set_y = 0, set_hs = 0, set_vs = 0, set_fuel = 0, set_g = 0, set_wind = 0;
+
+    for (int i = 1; i < argc; i++) {
+        const char *opt = argv[i];
+        const char *val = (i + 1 < argc) ? argv[i + 1] : NULL;
+        int ok = 1;
+        if (strcmp(opt, "--ohne-animation") == 0) { animated = 0; continue; }
+        if (strcmp(opt, "--ergebnis-json") == 0) { json = 1; continue; }
+        if (strcmp(opt, "--hilfe") == 0) { print_usage(stdout); return 0; }
+        if (val == NULL) {
+            ok = 0;
+        } else if (strcmp(opt, "--szenario") == 0) {
+            ok = parse_number(val, 0, SZENARIO_ANZAHL - 1, &szenario) && is_integer(szenario);
+        } else if (strcmp(opt, "--start-x") == 0) {
+            ok = set_x = parse_number(val, 0.0, MAX_X, &start_x);
+        } else if (strcmp(opt, "--start-y") == 0) {
+            ok = set_y = parse_number(val, 0.0, MAX_Y, &start_y);
+        } else if (strcmp(opt, "--start-hs") == 0) {
+            ok = set_hs = parse_number(val, -200.0, 200.0, &start_hs);
+        } else if (strcmp(opt, "--start-vs") == 0) {
+            ok = set_vs = parse_number(val, -200.0, 200.0, &start_vs);
+        } else if (strcmp(opt, "--treibstoff") == 0) {
+            ok = set_fuel = parse_number(val, 0.0, 9999.0, &treibstoff) && is_integer(treibstoff);
+        } else if (strcmp(opt, "--schwerkraft") == 0) {
+            ok = set_g = parse_number(val, 0.0, 30.0, &schwerkraft);
+        } else if (strcmp(opt, "--wind") == 0) {
+            ok = set_wind = parse_number(val, -30.0, 30.0, &wind);
+        } else {
+            ok = 0;
+        }
+        if (!ok) {
+            fprintf(stderr, "Unbekannte Option oder ungueltiger Wert: %s%s%s\n\n",
+                    opt, val != NULL ? " " : "", val != NULL ? val : "");
+            print_usage(stderr);
+            return 2;
+        }
+        i++;  // Wert der Option überspringen
+    }
+
+    SimConfig cfg;
+    szenario_laden((int)szenario, &cfg);
+    if (set_x) { cfg.start_x = start_x; }
+    if (set_y) { cfg.start_y = start_y; }
+    if (set_hs) { cfg.start_hs = start_hs; }
+    if (set_vs) { cfg.start_vs = start_vs; }
+    if (set_fuel) { cfg.treibstoff = (int)treibstoff; }
+    if (set_g) { cfg.schwerkraft = schwerkraft; }
+    if (set_wind) { cfg.wind = wind; }
+
     SimState end;
-    SimResult result = run_simulation(animated, &end);
+    SimResult result = run_simulation(&cfg, animated, &end);
     print_result(result, &end);
+    if (json) { print_result_json(result, &end, &cfg); }
 
     if (animated) {
         printf("\nDruecken Sie ENTER zum Beenden...");

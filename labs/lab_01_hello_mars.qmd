@@ -97,7 +97,7 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 
 1. Laden Sie [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen, etwa `C:\DHBW\Info1`. Arbeiten Sie nicht innerhalb des ZIP-Archivs.
 2. Prüfen Sie, dass im Unterordner `lab_01_hello_mars/starter` diese Dateien liegen:
-   - `mars_lander_engine.c` – der Simulator („Engine“), **nicht verändern** (Ausnahme: Level 3 und 4 in Teil D),
+   - `mars_lander_engine.c` – der Simulator („Engine“), **nicht verändern**; er bleibt bis zum Testat derselbe,
    - `student_control.c` – Ihre Steuerung, **hier arbeiten Sie**,
    - `mars_lander.h` – die Schnittstelle zwischen beiden,
    - `hello.c` – das Hello-World-Programm aus der Vorbereitung.
@@ -113,7 +113,7 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
    ```
 
    GCC übersetzt beide Quelldateien und bindet sie mit dem Linker zur ausführbaren Datei `lander` (Windows: `lander.exe`). `-lm` bindet die Mathematikbibliothek ein, aus der die Engine `sin` und `cos` verwendet; unter Linux ist die Angabe nötig, unter Windows und macOS schadet sie nicht. Der Befehl soll ohne jede Meldung zurückkehren.
-3. Ziehen Sie das Terminal möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Anzeige. Starten Sie das Programm: `./lander` (Windows: `.\lander.exe`). Beenden Sie es nach der Animation mit ENTER.
+3. Ziehen Sie das Terminal möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Anzeige. Starten Sie das Programm: `./lander` (Windows: `.\lander.exe`). Die Simulation meldet „Startklar“ und beginnt nach ENTER; nach der Animation beenden Sie das Programm ebenfalls mit ENTER.
 4. Beobachten Sie: Die Sonde „A“ fällt und zerschellt. Ihre Steuerung in `student_control.c` gibt noch keinen Schub.
 5. Erzeugen Sie zwei Fehler bewusst und lesen Sie die Meldungen:
    - Übersetzen Sie nur Ihre Datei: `gcc -std=c17 -Wall -Wextra student_control.c -o lander`
@@ -201,9 +201,22 @@ WENN vs < -20.0 DANN Schub = 5 SONST Schub = 0
 
 Setzen Sie dies in C mit `if (...) { ... } else { ... }` um und entfernen Sie die nun überflüssige Zeile `(void)vs;`.
 
-**Level 3 – Hacker Mode.** Nur zum Lernen; im Projekt bleibt die Engine unverändert. Ändern Sie in `mars_lander_engine.c` die Zeile `#define GRAVITY 3.711` auf $1{,}62$ (Mond) oder $9{,}81$ (Erde), übersetzen Sie neu und vergleichen Sie das Flugverhalten. Stellen Sie anschließend $3{,}711$ wieder her.
+**Level 3 – Andere Welten.** Die Engine kennt Optionen für Experimente, ohne dass Sie ihren Code ändern. Starten Sie die Simulation mit der Fallbeschleunigung des Mondes bzw. der Erde und vergleichen Sie das Flugverhalten ohne Schub und mit Vollgas:
 
-**Level 4 – Telemetrie.** Ändern Sie in der Funktion `print_status` der Engine die Statuszeile: Fügen Sie Ihren Namen hinzu und zeigen Sie die Geschwindigkeit mit drei Nachkommastellen an. Stellen Sie danach den Originalzustand wieder her.
+```bash
+./lander --schwerkraft 1.62
+./lander --schwerkraft 9.81
+```
+
+Alle Optionen zeigt `./lander --hilfe`. Müssen Sie nach dem Wechsel der Option neu übersetzen? Mit welchem Wert rechnet die Konstante `SCHWERKRAFT_MARS` in `mars_lander.h` weiter?
+
+**Level 4 – Startmeldung.** Am Ende von `student_control.c` steht die Funktion `student_init()`. Die Engine ruft sie genau einmal vor dem ersten Simulationsschritt auf und übergibt den Startzustand. Lassen Sie dort Ihren Bordcomputer eine Startmeldung mit Ihrem Namen, der Starthöhe `y` und dem Treibstoff `fuel` ausgeben, etwa:
+
+```text
+Pilot: Max Muster | Start in 2700 m Hoehe mit 1500 l Treibstoff
+```
+
+Verwenden Sie `printf` mit den Platzhaltern `%.0f` (Gleitkommazahl ohne Nachkommastellen) und `%d` (ganze Zahl); Termin 2 behandelt sie ausführlich. Löschen Sie in `student_init()` die Zeilen `(void)y;` und `(void)fuel;`. Verzichten Sie in Ausgaben auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen. Warum gehört die Meldung in `student_init()` und nicht in `student_control_logic()`?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil D**
@@ -222,19 +235,22 @@ Setzen Sie dies in C mit `if (...) { ... } else { ... }` um und entfernen Sie di
 
 Die Sonde fällt frei, bis sie schneller als $20\,\mathrm{m/s}$ sinkt, und bremst dann mit Vollgas. Dadurch pendelt die Sinkgeschwindigkeit um $20\,\mathrm{m/s}$; die Sonde setzt nach etwa $132\,\mathrm{s}$ mit $20\,\mathrm{m/s}$ in der Landezone auf („ERFOLG! Der Adler ist gelandet!“, Resttreibstoff etwa $1030\,\mathrm{l}$). Der schnelle Wechsel zwischen 0 und 5 heißt Zweipunktregelung; sein „Flattern“ untersuchen Sie in Termin 3 und Labor 3.
 
-*Level 3:* Mit $1{,}62\,\mathrm{m/s^2}$ und ohne Schub schlägt die Sonde nach $56{,}7\,\mathrm{s}$ mit etwa $92\,\mathrm{m/s}$ auf; mit Vollgas steigt sie schneller als auf dem Mars ($5 - 1{,}62 = 3{,}38\,\mathrm{m/s^2}$) und ist nach $13{,}3\,\mathrm{s}$ außer Sicht. Mit $9{,}81\,\mathrm{m/s^2}$ reicht selbst Vollgas nicht: $5 - 9{,}81 = -4{,}81\,\mathrm{m/s^2}$, Absturz nach $32{,}9\,\mathrm{s}$. Die Konstante wirkt überall, wo der Präprozessor `GRAVITY` ersetzt; nach der Änderung muss neu übersetzt werden.
+*Level 3:* Mit $1{,}62\,\mathrm{m/s^2}$ und ohne Schub schlägt die Sonde nach $56{,}7\,\mathrm{s}$ mit etwa $92\,\mathrm{m/s}$ auf; mit Vollgas steigt sie schneller als auf dem Mars ($5 - 1{,}62 = 3{,}38\,\mathrm{m/s^2}$) und ist nach $13{,}3\,\mathrm{s}$ außer Sicht. Mit $9{,}81\,\mathrm{m/s^2}$ reicht selbst Vollgas nicht: $5 - 9{,}81 = -4{,}81\,\mathrm{m/s^2}$, Absturz nach $32{,}9\,\mathrm{s}$. Die Option liest die Engine erst beim Programmstart; neu übersetzen müssen Sie nur, wenn Sie den Schub in `student_control.c` ändern. `SCHWERKRAFT_MARS` bleibt $3{,}711$: Eine Steuerung, die später mit dieser Konstante rechnet, passt bei geänderter Option nicht mehr zur simulierten Physik. Modell im Regler und tatsächliche Strecke müssen übereinstimmen.
 
 *Level 4:* Zum Beispiel
 
 ```c
-    printf("Pilot: Max Muster | H: %4.0fm | V-Speed: %7.3f"
-           " | Fuel: %4d | Schub: %d | Ang: %3d      \n",
-           s->y, s->vs, s->fuel, s->power, s->angle);
+void student_init(double x, double y, double hs, double vs, int fuel) {
+    (void)x;
+    (void)hs;
+    (void)vs;
+
+    printf("Pilot: Max Muster | Start in %.0f m Hoehe mit %d l Treibstoff\n",
+           y, fuel);
+}
 ```
 
-Zwei direkt aufeinanderfolgende Zeichenketten fügt der Compiler zu einer zusammen; so bleibt die Zeile im Editor kurz.
-
-`%7.3f` gibt eine Gleitkommazahl mit drei Nachkommastellen in mindestens sieben Zeichen Breite aus. Die Werte der Levels 1–3 wurden mit der Option `--ohne-animation` unter GCC 13.3 (Linux) ermittelt.
+Mit `--ohne-animation` steht die Meldung in der ersten Zeile der Ausgabe; mit Animation erscheint sie über „Startklar“ und verschwindet, sobald der Flug beginnt. `student_init()` läuft genau einmal, `student_control_logic()` dagegen in jedem Schritt: Dort erschiene die Meldung bei Vollgas 216-mal. Die Werte der Levels 1–3 wurden mit der Option `--ohne-animation` unter GCC 13.3 (Linux) ermittelt.
 :::
 
 ## Ergebnissicherung
@@ -265,9 +281,9 @@ Zeigen Sie der Laborbetreuung:
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}
 
-*Lernziel und Denkschritt:* Teil B verbindet die Werkzeugkette aus Termin 1 mit eigener Beobachtung; der Denkschritt in Teil B b) ist die Zuordnung einer realen Meldung zu Compiler oder Linker (Transfer von Übung B der Vorlesung auf eigene Fehler). Teil C ist ein bewusst kleiner Einstieg; Teil D vertieft mit Bezug zu Termin 2 (Präprozessor, `printf`) und Termin 3 (Verzweigung).
+*Lernziel und Denkschritt:* Teil B verbindet die Werkzeugkette aus Termin 1 mit eigener Beobachtung; der Denkschritt in Teil B b) ist die Zuordnung einer realen Meldung zu Compiler oder Linker (Transfer von Übung B der Vorlesung auf eigene Fehler). Teil C ist ein bewusst kleiner Einstieg; Teil D vertieft mit Bezug zu Termin 2 (`printf` mit Platzhaltern) und Termin 3 (Verzweigung); Level 3 und 4 zeigen, dass Experimente über Optionen und die Funktion `student_init()` laufen, nicht über Eingriffe in die Engine.
 
 *Zeit und Anspruch (Schätzung):* Der größte Zeitbedarf entsteht erfahrungsgemäß bei der Installation unter Windows; deshalb ist sie als Vorbereitung ausgelagert. Planen Sie zu Beginn 5 Minuten für Rückfragen zur Installation ein und halten Sie die Tabelle der Fehlerquellen bereit. Wer ohne funktionierende Installation kommt, beginnt im Pair Programming am Rechner einer anderen Person und installiert mit Betreuung nach. Das Laborblatt muss den Studierenden vor Labor 1 vorliegen (Kurswebsite oder Lernplattform).
 
-*Engine:* Die Engine v1.2 korrigiert gegenüber dem Vorjahr die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt an der Geländehöhe und den Treibstoffverbrauch ($p$ Liter pro Sekunde); die Änderungen sind im Kopf der Datei dokumentiert. Startcode, Referenzlösung und Selbsttest werden beim Build mit GCC 13 unter Linux geprüft; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt.
+*Engine:* Labor 1 verwendet die Engine 2.0, die bis zum Testat unverändert bleibt; Schnittstelle, Szenarien, Optionen und Referenzregler beschreibt `code/engine/README.md` im Repository. Gegenüber dem Vorjahr korrigiert sie unter anderem die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt an der Geländehöhe und den Treibstoffverbrauch ($p$ Liter pro Sekunde); die Änderungen sind im Kopf der Datei dokumentiert. Die Sonde startet in Szenario 0 über der Mitte der Landezone ($x = 3000\,\mathrm{m}$); alle Zahlenwerte dieses Blatts sind mit der Engine 2.0 nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build mit GCC 13 unter Linux geprüft; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt.
 :::

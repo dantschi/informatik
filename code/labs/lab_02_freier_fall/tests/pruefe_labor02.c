@@ -71,7 +71,7 @@ int main(void) {
     // test_kein_schub: Im freien Fall bleiben Schub und Winkel 0.
     int power = -1, angle = -999;
     puffer_leeren();
-    student_control_logic(2500.0, 1234.57, 0.0, -12.34, 1500,
+    student_control_logic(3000.0, 1234.57, 0.0, -12.34, 1500,
                           &power, &angle);
     if (power != 0 || angle != 0) {
         failures[count++] = "test_kein_schub";
