@@ -194,20 +194,24 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 3 – Logik & Kontrollstrukturen
 
+- **Materialien:** [Folien](vorlesungen/03_logik_kontrollstrukturen.qmd) (39 Folien), [Übungsblatt 3](labs/uebungen/lab_03_logik_kontrollstrukturen.qmd), [Quiz zu Termin 3](quizacademy/termin_03.csv) (Einsatz zu Beginn von Termin 4); Abbildungen aus `code/abbildungen/` (Schaltkennlinie mit Hysterese, Struktogramme)
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 55 · Übungen 50 · Abschluss 10 min
 - **Inhalte:** Boolesche Logik und Algebra; Verzweigungen (`if`, `switch`); Hysterese und Schwellwerte
 - **Projektbezug:** Der Fallschirm-Regler: Logik für das Zünden der Triebwerke; „Flattern“ durch saubere Bedingungen verhindern
 - **Lernziele:** Die Studierenden können
   - Bedingungen mit Vergleichs- und logischen Operatoren formulieren, die Wahrheitswerte in C (0 und ungleich 0) sowie die Kurzschlussauswertung berücksichtigen und Bedingungen mit den De-Morgan-Regeln umformen;
-  - Verzweigungen mit `if`/`else` und `switch` implementieren und den Ablauf für gegebene Eingaben vorhersagen;
+  - Verzweigungen mit `if`/`else` und `switch` implementieren, als Struktogramm darstellen und den Ablauf für gegebene Eingaben vorhersagen;
   - eine Zweipunktregelung mit Hysterese (zwei Schwellwerte, gespeicherter Schaltzustand) entwerfen und ihr Verhalten an einer Folge von Messwerten prüfen.
 - **Einstiegsfrage:** Eine Heizung schaltet ein, sobald die Raumtemperatur unter $20\,^\circ\mathrm{C}$ fällt, und aus, sobald sie $20\,^\circ\mathrm{C}$ erreicht. Was beobachten Sie in der Nähe von $20\,^\circ\mathrm{C}$, und wie würden Sie die Regel verbessern?
   - Auflösung: Schon kleine Schwankungen und Messrauschen überschreiten die Schwelle ständig; die Heizung schaltet in schneller Folge ein und aus („Flattern“). Mit zwei Schwellwerten, etwa ein unter $19{,}5\,^\circ\mathrm{C}$ und aus über $20{,}5\,^\circ\mathrm{C}$, hängt die Entscheidung im Zwischenbereich vom bisherigen Zustand ab (Hysterese); das Programm muss sich diesen Zustand merken.
   - Typische Fehlvorstellung: Eine einzelne `if`-`else`-Abfrage auf den aktuellen Messwert genüge für eine stabile Regelung.
 - **Theorie mit eingestreuten Übungen:**
   1. Wahrheitswerte in C, Vergleichs- und logische Operatoren, Vorrang, Kurzschlussauswertung, De-Morgan-Regeln (25 min) → Übung A: Bedingungen aus Textanforderungen formulieren und vereinfachen; Fehler wie `=` statt `==` und `&` statt `&&` finden (20 min)
-  2. `if`/`else`, Verschachtelung, `switch` mit `break` und `default` (15 min) → Kurzübung: Ablauf eines `switch` ohne `break` vorhersagen (10 min)
+  2. `if`/`else` mit Programmablaufplan, Verschachtelung und hängendes `else`, `else if`-Kette und Reihenfolge der Bedingungen, Struktogramm (DIN 66261), `switch` mit `break` und `default` (15 min) → Kurzübung: Ablauf eines `switch` ohne `break` vorhersagen (10 min)
   3. Schwellwerte, Flattern und Hysterese; Auflösung der Einstiegsfrage (15 min) → Übung B: Für eine Messwertfolge die Schaltzustände mit einem und mit zwei Schwellwerten tabellieren und den Code der Hysterese-Variante ergänzen (20 min)
+- **Zeitreserve:** Bei Zeitmangel werden die Folien „Gleitkommazahlen vergleichen“ und „`if`-Kette oder `switch`?“ nur kurz gezeigt; der Einstieg mit Lernweg, Lernzielen und Projektbezug (5 min) geht vom Abschluss ab.
+- **Selbststudium:** Übungsblatt 3, Aufgabe 1 d) (Ausdrücke mit Kurzschlussauswertung), 4 (Programm mit Verzweigungen verfolgen, hängendes `else` und Durchfallen finden) und 5 (Ladezustand einlesen, prüfen und bewerten, Struktogramm), zusammen etwa 60 min auf Papier und 15 min am Rechner; vor Labor 3 Startcode laden und die eigene `student_control.c` aus Labor 2 bereithalten
+- **Übungen:** bewusst wenige, klausurähnliche Aufgaben ohne Rechner; Übung B überträgt die Hysterese von der Heizung der Folien auf einen Kühlregler mit umgekehrter Schaltrichtung. Struktogramme kommen als Darstellungsform in Aufgabe 5 d) vor (Abdeckung „Einfache Modellierung“ des Modulhandbuchs, Fortsetzung mit Schleifen in Termin 4).
 - **Fachliche Festlegungen:** Die Gliederung spricht in Labor 3 von „Hysterese-Problemen“. Gemeint ist das Flattern eines Zweipunktreglers ohne Hysterese; Folien und Laboranleitung verwenden diese präzisere Formulierung.
 - **Abstimmung:** Boolesche Algebra und De-Morgan-Regeln behandelt Digitaltechnik (T4EIT1010, Termin 3); hier liegt der Schwerpunkt auf Bedingungen in C.
 - **Literatur (Gliederung):** Kap. 3 Logische Werte & Operationen, Kap. 6 Operatoren & Ausdrücke, Kap. 7 Anweisungen & Kontrollstrukturen (Selektion)
