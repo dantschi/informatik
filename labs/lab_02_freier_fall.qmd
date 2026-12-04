@@ -32,14 +32,16 @@ Pflicht sind die Teile A, B und D sowie die Schritte 1 und 2 von Teil C. Mit „
 
 Benötigt werden Ihr Laptop mit der Installation aus Labor 1, das Startcode-Paket [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) und Termin 2 der Vorlesung (Datentypen, Ausdrücke, `printf` und `scanf`). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
 
-Die Simulation verwendet dieselbe Engine v1.2 wie Labor 1: Die Sonde startet in $2700\,\mathrm{m}$ Höhe in Ruhe über der Landezone, die in $100\,\mathrm{m}$ Höhe liegt. Die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$, einen Luftwiderstand gibt es nicht. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$.
+Die Simulation verwendet dieselbe Engine 2.0 wie Labor 1: Die Sonde startet in $2700\,\mathrm{m}$ Höhe in Ruhe über der Mitte der Landezone, die in $100\,\mathrm{m}$ Höhe liegt. Die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$, einen Luftwiderstand gibt es nicht. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$.
 
 ## Vorbereitung zu Hause
 
 1. Laden Sie [lab_02_freier_fall-startcode.zip](lab_02_freier_fall-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen im Pfad, etwa neben das Projekt aus Labor 1 nach `C:\DHBW\Info1`.
 2. Lesen Sie Teil A. Wiederholen Sie bei Bedarf die Folien zu `printf` aus Termin 2.
 
-Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`, in der der Schub auf 0 steht. Neu ist die eigenständige Datei `fallrechner.c` für Teil D.
+Das Paket enthält dieselbe Engine wie Labor 1 und eine neue `student_control.c`, in der der Schub auf 0 steht. Neu ist die eigenständige Datei `fallrechner.c` für Teil D. Die Funktionen `student_init()` und `student_finish()` am Ende von `student_control.c` bleiben in diesem Labor leer, dürfen aber nicht gelöscht werden.
+
+Ihre `student_control.c` aus diesem Labor ist der Ausgangspunkt für alle folgenden Labore: Ab Labor 3 arbeiten Sie in Ihrer eigenen Datei weiter und ergänzen sie Labor für Labor. Falls Ihr Stand einmal unvollständig ist, enthalten die Pakete der Labore 3 bis 8 zusätzlich den Pflichtstand des vorherigen Labors (Aufholstand), mit dem Sie weiterarbeiten können.
 
 ## Arbeitsweise im Labor
 
@@ -78,7 +80,7 @@ Was Ihre Funktion mit `printf` ausgibt, erscheint deshalb einmal je Schritt.
    ./lander --ohne-animation > telemetrie.txt
    ```
 
-4. Starten Sie zum Vergleich mit Animation (`./lander`). Ihre Zeile erscheint unter der Statuszeile der Engine, wenn das Terminal mindestens 30 Zeilen hoch ist.
+4. Starten Sie zum Vergleich mit Animation (`./lander`, Start mit ENTER). Ihre Zeile erscheint unter der Statuszeile der Engine, wenn das Terminal mindestens 30 Zeilen hoch ist.
 
 a) Wie viele Telemetriezeilen entstehen bis zum Aufprall? Warum passt diese Zahl zu der Flugzeit im Endergebnis?
 
@@ -343,6 +345,7 @@ Zeigen Sie der Laborbetreuung:
 | `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Ihre Dateien selbst ein | Befehl aus Teil B genau übernehmen |
 | `test_telemetrie` schlägt fehl, obwohl die Ausgabe stimmt | Zwei `printf` mit je `\n`, fehlende Einheit, andere Nachkommastellen oder ein Vorzeichenfehler bei Zeit oder Abstand (`vs / g`, `boden_y - y`) | Eine Zeile je Aufruf, Format und Ausdrücke wie in Teil B |
 | Telemetrie fehlt in der Animation oder die Anzeige flackert | Terminal niedriger als 30 Zeilen | Terminal vergrößern oder `--ohne-animation` verwenden |
+| `./lander > telemetrie.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER; die Aufforderung steht in der Datei | ENTER drücken, am Ende ein zweites Mal; beim Umleiten immer `--ohne-animation` verwenden |
 | `telemetrie.txt` zeigt in einem anderen Editor Leerzeichen zwischen allen Zeichen | Windows PowerShell 5.1 schreibt umgeleitete Ausgaben als UTF-16 | Datei in VS Code öffnen |
 | `warning: unused parameter 'y'` bzw. `unused variable 'abstand'` | `(void)`-Zeile gelöscht, aber Größe nicht verwendet, oder Wert berechnet, aber nicht ausgegeben | Größe verwenden bzw. ausgeben |
 
@@ -353,5 +356,5 @@ Zeigen Sie der Laborbetreuung:
 
 *Pflichtkern und Zeit (Schätzung):* Pflicht sind A, B, C 1–2 und D 1–3 (zusammen etwa 70 min einschließlich Ergebnissicherung); C 3, die Fragen D a) und b) sowie Teil E sind als „falls Zeit“ bzw. Zusatz gekennzeichnet. Teil A und B enthalten die meiste Schreibarbeit und erfahrungsgemäß die meisten Formatfehler; planen Sie dort Rundgänge ein. Die negative Null in Frage B b) tritt bei der naheliegenden Schreibweise `-vs / g` auf und ist als Beobachtungsanlass gedacht, nicht als Fangfrage; sie ist in den Fehlerquellen dokumentiert. Wer Teil C nicht schafft, sollte zumindest das Gedankenexperiment (Schritt 2) mündlich beantworten, da es Gegenstand der Ergebnissicherung ist.
 
-*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine v1.2, `--ohne-animation`); die Handrechnungen wurden unabhängig mit Python nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build geprüft. Die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt; macOS ist nicht geprüft. Die Beobachtung zu `%d` für `double` (Teil C c) ist undefiniertes Verhalten und nur für Linux auf x86-64 belegt.
+*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, Szenario 0, `--ohne-animation`; identisch mit dem ersten Entwurf v1.2); die Handrechnungen wurden unabhängig mit Python nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build geprüft. Die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, aber nicht ausgeführt; macOS ist nicht geprüft. Die Beobachtung zu `%d` für `double` (Teil C c) ist undefiniertes Verhalten und nur für Linux auf x86-64 belegt.
 :::

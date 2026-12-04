@@ -20,3 +20,21 @@ void student_control_logic(double x, double y, double hs, double vs,
     *out_power = 0;   // freier Fall: kein Schub
     *out_angle = 0;
 }
+
+// --- ERST IN SPÄTEREN LABOREN ---
+// Die Engine ruft diese beiden Funktionen einmal vor und einmal nach dem Flug
+// auf. Sie bleiben vorerst leer, dürfen aber nicht gelöscht werden, sonst
+// meldet der Linker "undefined reference". student_init() nutzen Sie ab
+// Labor 4, student_finish() ab Labor 8.
+
+void student_init(double x, double y, double hs, double vs, int fuel) {
+    (void)x;
+    (void)y;
+    (void)hs;
+    (void)vs;
+    (void)fuel;
+}
+
+void student_finish(int ergebnis) {
+    (void)ergebnis;
+}

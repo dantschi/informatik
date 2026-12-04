@@ -12,7 +12,7 @@ Labor 1.
 lab_02_freier_fall/
   README.md                     diese Anleitung
   starter/mars_lander.h         Schnittstelle (wie in Labor 1)
-  starter/mars_lander_engine.c  Simulator v1.2 – nicht verändern
+  starter/mars_lander_engine.c  Simulator v2.0 – nicht verändern
   starter/student_control.c     Ihre Steuerung – Teile A bis C
   starter/fallrechner.c         eigenständiges Programm – Teil D
   tests/pruefe_labor02.c        Selbsttest – nicht verändern
@@ -20,7 +20,14 @@ lab_02_freier_fall/
 
 Engine und Schnittstelle sind dieselben wie in Labor 1. Verwenden Sie die neue
 `student_control.c` aus diesem Paket: Sie setzt den Schub auf 0 und enthält
-die TODOs in der Reihenfolge, die das Laborblatt voraussetzt.
+die TODOs in der Reihenfolge, die das Laborblatt voraussetzt. Die Funktionen
+`student_init()` und `student_finish()` am Dateiende bleiben leer, dürfen
+aber nicht gelöscht werden.
+
+Ihre `student_control.c` aus diesem Labor entwickeln Sie ab Labor 3 Labor für
+Labor weiter. Die Pakete der Labore 3 bis 8 enthalten zusätzlich den
+Pflichtstand des vorherigen Labors (Aufholstand), falls Ihr eigener Stand
+unvollständig ist.
 
 ## Übersetzen und starten
 
@@ -38,8 +45,10 @@ In diesem Labor geben Sie in jedem Simulationsschritt (alle 0,1 s) eine Zeile
 aus. Mit `--ohne-animation` erscheinen diese Zeilen als fortlaufendes
 Protokoll, gefolgt vom Endergebnis. Mit `> telemetrie.txt` am Ende des
 Startbefehls schreiben Sie das Protokoll in eine Datei, die Sie in VS Code
-öffnen können. Ohne die Option läuft die Animation; Ihre Telemetrie erscheint
-dann unter der Statuszeile, wenn das Terminal mindestens 30 Zeilen hoch ist.
+öffnen können; verwenden Sie dabei immer `--ohne-animation`, sonst wartet das
+Programm auf ENTER, ohne dass Sie die Aufforderung sehen. Ohne die Option
+läuft nach ENTER die Animation; Ihre Telemetrie erscheint dann unter der
+Statuszeile, wenn das Terminal mindestens 30 Zeilen hoch ist.
 
 Der Fallrechner aus Teil D ist ein eigenes Programm:
 
@@ -79,7 +88,8 @@ Nach den Teilen A, B und D lautet die Ausgabe:
 
 Der Test bindet Ihre beiden Dateien direkt ein und leitet `printf` in einen
 Puffer um. Verwenden Sie für Ihre Ausgaben deshalb `printf` und lassen Sie die
-Funktionsköpfe (`student_control_logic`, `int main(void)`) unverändert. Er legt
+Funktionsköpfe (`student_control_logic`, `student_init`, `student_finish`,
+`int main(void)`) unverändert. Er legt
 kurzzeitig die Datei `pruefe_eingabe.txt` an. Der Selbsttest prüft nur diese
 vier Punkte; er ersetzt nicht Ihre Beobachtungen und Erklärungen im Labor. Das
 Paket enthält keine Musterlösung.

@@ -120,7 +120,7 @@ Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweis
 ### Werkzeuge
 
 - GCC als Compiler und Linker mit `-std=c17 -Wall -Wextra`, Visual Studio Code mit der Erweiterung „C/C++“ als Editor; Installation vor Labor 1 nach der Anleitung im Laborblatt 1 (Windows: w64devkit, macOS: Command Line Tools, Linux: Paket `gcc`). Die Programmierprojekte werden beim Build mit GCC 13 unter Ubuntu 24.04 geprüft (`scripts/setup.sh --system-deps` installiert `gcc`); ein Debugger wird in Termin 10 festgelegt.
-- Starter-Kit „Mars Lander“ unter `code/labs/lab_01_hello_mars/`: `mars_lander_engine.c` (Simulation v1.2), `mars_lander.h` (Schnittstelle), `student_control.c` (Steuerung der Studierenden), `hello.c` und ein Selbsttest. Übersetzen mit `gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`. Die Engine v1.2 korrigiert gegenüber dem Vorjahr die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt (Geländehöhe statt $y = 0$), den Treibstoffverbrauch (Schubstufe $p$ entspricht $p$ Liter pro Sekunde statt pro 0,1-s-Schritt) und die Übersetzbarkeit mit `-std=c17`; die Änderungen stehen im Dateikopf.
+- Starter-Kit „Mars Lander“ unter `code/labs/lab_01_hello_mars/`: `mars_lander_engine.c` (Simulation v2.0), `mars_lander.h` (Schnittstelle), `student_control.c` (Steuerung der Studierenden), `hello.c` und ein Selbsttest. Kanonische Quelle von Engine und Header ist `code/engine/`; jedes Laborpaket enthält eine unveränderte Kopie, was ein Test des Repositorys prüft. Übersetzen mit `gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`. Die Engine korrigiert gegenüber dem Vorjahr (v1.1) die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt (Geländehöhe statt $y = 0$), den Treibstoffverbrauch (Schubstufe $p$ entspricht $p$ Liter pro Sekunde statt pro 0,1-s-Schritt) und die Übersetzbarkeit mit `-std=c17`; die Änderungen stehen im Dateikopf.
 - Schubstufen laut Schnittstelle 0 bis 5 (5 = Vollgas), Winkel $-90^\circ$ bis $+90^\circ$. Die Gliederung nennt in Labor 3 noch Vollgas als Stufe 4; maßgeblich ist die Schnittstelle.
 - Wiederholungsquiz zu Beginn jedes Vorlesungstermins ab Termin 2 mit QuizAcademy (`quizacademy/termin_NN.csv`).
 - Dateikonvention: Übungsblätter zur Vorlesung unter `labs/uebungen/lab_NN_<thema>.qmd` (NN = Vorlesungstermin), Laboranleitungen direkt unter `labs/lab_NN_<thema>.qmd` (NN = Labortermin) mit Startcode unter `code/labs/lab_NN_<thema>/`.
@@ -426,34 +426,43 @@ Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der S
 
 ### Schnittstelle und Engine Version 2.0
 
-Festzulegen vor Labor 1. Die Engine v1.2 der Labore 1 und 2 enthält bereits das Gelände; es fehlen der Initialisierungsaufruf, die Szenarien und die Vorbelegung der Stellwerte.
+Umgesetzt am 04.12.2026 in `code/engine/`; Schnittstelle, Optionen, Windmodell und Referenzregler beschreibt `code/engine/README.md`. Gegenüber dem ersten Entwurf v1.2 der Labore 1 und 2 kamen der Initialisierungs- und der Abschlussaufruf, die Szenarien, die Optionen und die Vorbelegung der Stellwerte hinzu. Die Physikzeilen, die Statuszeile und die Ergebnistexte sind unverändert; Szenario 0 liefert dieselben Zahlenwerte wie v1.2, nur die Startposition liegt jetzt in der Mitte der Landezone ($x = 3000\,\mathrm{m}$ statt am linken Rand).
 
 | Element | Zweck | genutzt ab |
 |---------|-------|-----------|
-| `void student_init(double x, double y, double hs, double vs, int fuel)` | wird einmal vor dem ersten Schritt mit dem Startzustand aufgerufen; im Startcode leer | Labor 4 |
+| `void student_init(double x, double y, double hs, double vs, int fuel)` | wird einmal vor dem ersten Schritt mit dem Startzustand aufgerufen; im Startcode leer. Im Animationsmodus wartet die Engine danach auf ENTER, damit Ausgaben lesbar bleiben. Ab Labor 4 leiten die Selbsttests Ausgaben aus `student_init()` um (wie `pruefe_labor02.c`), damit die JSON-Zeile des Tests eindeutig bleibt | Labor 1 (Zusatz), Labor 4 |
 | `void student_control_logic(...)` mit unveränderten Parametern | wird alle 0,1 s Simulationszeit aufgerufen | Labor 1 |
 | `*out_power` und `*out_angle` beim Aufruf mit den aktuellen Stellwerten vorbelegt | ohne Zuweisung bleibt ein Stellwert erhalten wie bei einem Stellglied; ermöglicht die Hysterese in Labor 3 ohne `static` | Labor 3 |
 | `extern Point terrain[]`, `extern int terrain_points` | Geländeprofil als Punktliste, je Szenario verschieden | Labor 6 |
 | `void student_finish(int ergebnis)` mit Ergebniskonstanten im Header | wird einmal nach Landung, Absturz, Signalverlust oder leerem Tank aufgerufen; im Startcode leer | Labor 8 (Blackbox) |
 | Konstanten im Header: Fallbeschleunigung, Schrittweite, Grenzwerte für das Aufsetzen | gemeinsame Werte statt Zahlen im Code | Labor 3 |
-| Option `--ohne-animation` | Protokoll und Endergebnis ohne Grafik, für Tests | Labor 2 |
+| Option `--ohne-animation` | Protokoll und Endergebnis ohne Grafik, für Tests | Labor 1 |
 | Option `--szenario N` | vorgegebene Startzustände und Gelände (siehe unten) | Labor 3 |
-| Optionen `--start-x`, `--start-y`, `--treibstoff`, `--schwerkraft` | eigene Randfälle und Experimente ohne Eingriff in die Engine | Labor 1 (Zusatz), Labor 11 |
-| Maschinenlesbares Endergebnis | automatischer Testlauf aller Steuerungen im Testat | Labor 11 |
-| Seitenwind als Szenario-Parameter (`--wind`) mit Messfunktion `wind_messen()`, standardmäßig 0 | zusätzliche Schwierigkeit für Projektwerkstatt und Testat; ohne Wind bleibt die Physik unverändert, das Windmodell wird beim Bau festgelegt und dokumentiert | Labor 11 |
+| Optionen `--start-x`, `--start-y`, `--start-hs`, `--start-vs`, `--treibstoff`, `--schwerkraft` mit Bereichsprüfung; Übersicht mit `--hilfe` | eigene Randfälle und Experimente ohne Eingriff in die Engine; sie überschreiben die Werte des gewählten Szenarios. Ein Startpunkt auf oder unter dem Gelände wird abgelehnt. `--schwerkraft` dient nur Experimenten (Labor 1): Die Steuerung kann die eingestellte Schwerkraft nicht abfragen, deshalb verwenden Testprotokoll und Testat die Marsschwerkraft (Vorschlag, siehe offener Punkt 8) | Labor 1 (Zusatz), Labor 11 |
+| Option `--ergebnis-json`: Endergebnis zusätzlich als JSON-Zeile, mit `--ohne-animation` die letzte Zeile der Ausgabe (Ergebnis, Code, Szenario, Zeit, Endzustand); ungültige Optionen enden mit Rückgabewert 2 | automatischer Testlauf aller Steuerungen im Testat | Labor 11 |
+| Seitenwind als Szenario-Parameter (`--wind W`) mit Messfunktion `wind_messen()`, standardmäßig 0 | Windbeschleunigung $0{,}05\,\mathrm{s^{-1}} \cdot w$ mit $w = w_0\,(1 + 0{,}25 \sin(2\pi t / 7\,\mathrm{s}))$ plus einer deterministischen Störung von höchstens $\pm 1\,\mathrm{m/s}$ je Schritt (vereinfacht: unabhängig von der Geschwindigkeit der Sonde). Ohne Wind ist die Physik unverändert; die Statuszeile zeigt den Wind nur, wenn er gesetzt ist | Labor 11 |
 
-Vorgeschlagene öffentliche Szenarien:
+Öffentliche Szenarien (`--szenario N`), kalibriert mit den Referenzreglern in `code/engine/referenz/`:
 
 | Nr. | Startzustand | Gelände | Zweck |
 |----:|--------------|---------|-------|
-| 0 | über der Mitte der Landezone, 2700 m, 1500 l, in Ruhe | Standardgelände | Labor 1–8, Labor 2 mit den Werten des Laborblatts |
-| 1 | wie 0, aber 300 l Treibstoff | Standardgelände | Reserve-Warnung, Bremsweg, sparsamer Regler (Labor 3–5) |
-| 2 | 1000 m links der Landezone, in Ruhe | Standardgelände | Horizontalflug nach rechts (Labor 10) |
-| 3 | 2000 m rechts der Landezone, mit Horizontalgeschwindigkeit | Standardgelände | Horizontalflug mit Abbremsen (Labor 10) |
-| 4 | wie 0 | zwei ebene Abschnitte unterschiedlicher Breite | Geländeanalyse und Auswahl der Landezone (Labor 6, 9) |
-| 5 | wie 2, mit Seitenwind | Standardgelände | Windausgleich (Labor 11) |
+| 0 | $x = 3000\,\mathrm{m}$ (Mitte der Landezone), $2700\,\mathrm{m}$, $1500\,\mathrm{l}$, in Ruhe | Standardgelände, Landezone 2500–3500 m in 100 m Höhe | Labor 1–8, Labor 2 mit den Werten des Laborblatts |
+| 1 | wie 0, aber $300\,\mathrm{l}$ Treibstoff | Standardgelände | Reserve-Warnung, Bremsweg, sparsamer Regler (Labor 3–5) |
+| 2 | $x = 1500\,\mathrm{m}$ (1000 m links der Landezone), in Ruhe | Standardgelände | Horizontalflug nach rechts (Labor 10) |
+| 3 | $x = 5500\,\mathrm{m}$ (2000 m rechts der Landezone), $h_s = -30\,\mathrm{m/s}$ | Standardgelände | Horizontalflug mit Abbremsen (Labor 10) |
+| 4 | wie 0 | drei ebene Abschnitte: 800–1100 m (300 m, zu schmal), 2200–2800 m in 300 m Höhe, 4300–5500 m in 200 m Höhe; Start über einem Hang | Geländeanalyse und Auswahl der Landezone (Labor 6, 9, 10) |
+| 5 | wie 2, mit Seitenwind $w_0 = -6\,\mathrm{m/s}$ (von rechts) | Standardgelände | Windausgleich (Labor 11) |
 
-Die Zahlenwerte werden beim Bau der Engine 2.0 durch Simulation so festgelegt, dass der Pflichtstand des jeweiligen Labors landen kann. Für das Testat legt die Modulverantwortung weitere, nicht veröffentlichte Startzustände fest, die über dieselben Optionen gestartet werden.
+Ergebnisse der Kalibrierung (GCC 13.3, Linux). Der Test `tests/test_mars_lander_engine.py` prüft Ergebnis, Flugzeit und Resttreibstoff aller Einträge sowie die Windfälle; er läuft mit den übrigen Tests in der CI und wird übersprungen, wenn kein `gcc` vorhanden ist:
+
+| Regler | Sz. 0 | Sz. 1 | Sz. 2–5 |
+|--------|-------|-------|---------|
+| Fallschirm aus Labor 1 (Vollgas unter $-20\,\mathrm{m/s}$) | gelandet nach 131,9 s, 1030 l Rest | Treibstoff leer in 1019 m Höhe | – |
+| Hysterese wie Labor 3 (Vollgas unter $-38$, aus über $-30\,\mathrm{m/s}$) | gelandet, 1235 l Rest | gelandet, 35 l Rest | Absturz: Landezone verfehlt bzw. zu schnell horizontal |
+| Bremsweg wie Labor 5 | gelandet, 1323 l Rest | gelandet, 123 l Rest | Absturz wie oben |
+| Ausbau wie Labor 10/11 (Zonenwahl, Horizontalflug, Windvorsteuerung) | gelandet | gelandet, 103 l Rest | alle gelandet, 1143–1243 l Rest |
+
+Szenario 1 trennt Regler nach der Flugdauer: Im senkrechten Flug beträgt der Verbrauch $V = g\,T - |v_\text{Aufsetzen}|$ (Liter, $T$ in s), unabhängig davon, wie der Regler schaltet. Wer wie der Fallschirm-Regler langsam sinkt, fliegt lange und verbraucht zu viel; wer lange schnell fällt und spät bremst, kommt mit 300 l aus. Eine Hysterese spart also keinen Treibstoff, sie verhindert das Flattern. Die Szenarien 2–5 verlangen Horizontalflug bzw. Zonenwahl. Ohne Windvorsteuerung landet der Ausbau-Regler in Szenario 5 ebenfalls (1163 l Rest), weil die Rückführung der Horizontalgeschwindigkeit den Wind ausregelt; ein Regler ohne diese Rückführung driftet dagegen ab (Hysterese in Szenario 0 mit `--wind -6`: Absturz bei $x = 2275\,\mathrm{m}$ mit $-20{,}8\,\mathrm{m/s}$ seitwärts). Die Referenzregler dienen nur der Kalibrierung und sind nicht die Musterlösungen der Labore. Für das Testat legt die Modulverantwortung weitere, nicht veröffentlichte Startzustände fest, die über dieselben Optionen gestartet werden.
 
 ### Ausbau der Steuerung über das Semester
 
@@ -482,12 +491,12 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 - **Materialien:** [Laborblatt 1](labs/lab_01_hello_mars.qmd) mit Installationsanleitung, Hello World und Musterlösung; Startcode [code/labs/lab_01_hello_mars/](code/labs/lab_01_hello_mars/README.md)
 - **Voraussetzung:** Termin 1; Installation von GCC und VS Code mit Hello World vorab im Selbststudium
-- **Aufgabe:** Teil A Projekt vorbereiten; Teil B übersetzen und binden (`gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`), Absturz beobachten, Linker- und Compilerfehler bewusst erzeugen; Teil C `*out_power = 5` setzen (Vollgas), Selbsttest; Teil D Zusatzaufgaben (Schwebeflug, Fallschirm mit `if`, Schwerkraft ändern, Telemetrie)
+- **Aufgabe:** Teil A Projekt vorbereiten; Teil B übersetzen und binden (`gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`), Absturz beobachten, Linker- und Compilerfehler bewusst erzeugen; Teil C `*out_power = 5` setzen (Vollgas), Selbsttest; Teil D Zusatzaufgaben (Schwebeflug, Fallschirm mit `if`, andere Schwerkraft über `--schwerkraft`, Startmeldung in `student_init()`)
 - **Didaktisches Ziel:** Die Werkzeugkette beherrschen; verstehen, dass mehrere Dateien zu einem Programm gebunden werden (Modularisierung)
 - **Arbeitsweise:** Teil A und B jede Person am eigenen Rechner, Teil C und D im Pair Programming; Übernahme auf den eigenen Rechner
 - **Ergebnis:** Lauffähige Werkzeugkette; Absturz verhindert, Selbsttest ohne `failures`; Erklärung, warum beide Quelldateien im Befehl stehen müssen
 - **Ausbaustufe:** Projekt übersetzt, Steuerfunktion setzt den Schub; Vollgas ist ein Experiment, das Labor 2 bewusst durch den freien Fall ersetzt
-- **Anpassung an Engine 2.0:** Startcode mit leerer Funktion `student_init()`; Zusatzaufgabe „Schwerkraft ändern“ über `--schwerkraft` statt über einen Eingriff in die Engine
+- **Anpassung an Engine 2.0 (umgesetzt):** Startcode mit leeren Funktionen `student_init()` und `student_finish()`; Zusatzaufgabe Level 3 über `--schwerkraft` statt über einen Eingriff in die Engine, Level 4 als Startmeldung in `student_init()` statt einer geänderten Statuszeile
 - **Hinweis:** Die Zeile `*out_power = 4` aus dem Vorjahreskommentar ist durch Vollgas 5 ersetzt (laut Laboranweisung des Vorjahres). Die Windows-Übersetzung wurde mit MinGW-GCC 13 geprüft, aber nicht ausgeführt.
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
@@ -500,14 +509,14 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Didaktisches Ziel:** Debugging durch Logging; verstehen, dass `double` für physikalische Größen nötig ist
 - **Arbeitsweise:** Pair Programming mit Rollenwechsel; Übernahme auf den eigenen Rechner
 - **Ausbaustufe:** Telemetriezeile mit Zeit, Höhe, Abstand und Geschwindigkeit; ihr Format bleibt in allen späteren Laboren am Anfang der Zeile
-- **Anpassung an Engine 2.0:** neue Engine und leere Funktion `student_init()` im Startcode; Szenario 0 liefert dieselben Werte wie bisher
+- **Anpassung an Engine 2.0 (umgesetzt):** neue Engine und leere Funktionen `student_init()` und `student_finish()` im Startcode; Szenario 0 liefert dieselben Werte wie v1.2; Hinweis auf das Weiterarbeiten in der eigenen Datei und den Aufholstand
 - **Ergebnis:** Formatierte Telemetrieausgabe mit Einheiten, Selbsttest ohne `failures`; Fallrechner, der ungültige Eingaben abweist; Begründung, warum `vs` nicht vom Typ `int` sein darf
 
 ### Labor 3 – Der Fallschirm (Woche 3, 2 UE)
 
 - **Voraussetzung:** Termin 3 (Bedingungen, `if`/`else`, `switch`, Hysterese)
 - **Pflichtkern:** Zweipunktregler: „Wenn die Vertikalgeschwindigkeit unter einen Schwellwert fällt, Vollgas (Stufe 5; die Gliederung nennt 4), sonst 0“. Verhalten im Szenario 0 beobachten, das Flattern ohne Hysterese in der Telemetrie nachweisen (Wechsel der Schubstufe in fast jedem Schritt) und mit zwei Schwellwerten beseitigen. Den Schaltzustand liefert die Vorbelegung von `*out_power`: Zwischen den Schwellwerten wird nichts zugewiesen, die Stufe bleibt. Reserve-Warnung: Unterschreitet `fuel` einen Grenzwert, hängt die Telemetrie „RESERVE“ an; Schub nur, solange Treibstoff vorhanden ist (`&&`).
-- **Zusatz:** Flugphase nach Höhe über Grund mit `if`/`else if` bestimmen und mit `switch` als Text ausgeben; Szenario 1 (wenig Treibstoff) fliegen und den Verbrauch mit und ohne Hysterese vergleichen.
+- **Zusatz:** Flugphase nach Höhe über Grund mit `if`/`else if` bestimmen und mit `switch` als Text ausgeben; Szenario 1 (wenig Treibstoff) mit verschiedenen Schaltschwellen fliegen und den Verbrauch vergleichen: Im senkrechten Flug gilt $V = g\,T - |v_\text{Aufsetzen}|$ (in Litern, da Stufe $p$ je Sekunde $p$ Liter verbraucht und mit $p\,\mathrm{m/s^2}$ beschleunigt); wer langsam sinkt, verbraucht mehr.
 - **Ausbaustufe:** Regler in `student_control_logic`, Reserve-Warnung in der Telemetrie
 - **Didaktisches Ziel:** Erste Regelungstechnik; Bedingungen aus einer Anforderung formulieren; Flattern eines Zweipunktreglers erkennen und begründet beheben
 - **Ergebnis:** Landung im Szenario 0 mit zulässiger Geschwindigkeit; Telemetrieauszug, der das Flattern und seine Beseitigung zeigt; Selbsttest prüft Schaltschwellen und Hysterese mit festen Eingaben
@@ -521,7 +530,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Ausbaustufe:** Vorflugprognose in `student_init()`
 - **Didaktisches Ziel:** Simulation in der Simulation; Schleifen für Berechnungen nutzen, nicht nur für den Programmablauf; Abbruchbedingung und Randfall begründen
 - **Ergebnis:** Prognose mit geprüftem Randfall; Vergleich Prognose, Simulation und Handrechnung aus Labor 2
-- **Bezug zum Vorjahr:** Die Startfreigabe mit `do`-`while` und `scanf` entfällt (keine Eingabe in der Simulation); `do`-`while` wird stattdessen bei der Bremsprognose geübt. `student_init()` gibt es seit Labor 1, es wird hier nur erstmals gefüllt.
+- **Bezug zum Vorjahr:** Die Startfreigabe mit `do`-`while` und `scanf` entfällt (keine Eingabe in der Simulation); `do`-`while` wird stattdessen bei der Bremsprognose geübt. `student_init()` gibt es seit Labor 1 (dort nur in einer Zusatzaufgabe genutzt) und wird hier erstmals im Pflichtteil gefüllt.
 
 ### Labor 5 – Refactoring: Der Flugcomputer (Woche 5, 2 UE)
 
@@ -537,7 +546,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 - **Voraussetzung:** Termin 6 (Arrays, Grenzen, Zeichenketten, `snprintf`); Zugriff auf `terrain[i].x` und `terrain[i].y` erklärt das Laborblatt lokal, Strukturen folgen in Termin 8
 - **Pflichtkern:** In `student_init()` das Gelände `terrain[]` auswerten: ebene Abschnitte finden (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`), in Arrays für linke Grenze, rechte Grenze und Höhe speichern und den breitesten als Landezone bestimmen. Eine Funktion für die Geländehöhe unter der Sonde (lineare Interpolation zwischen zwei Punkten) ersetzt die feste Bodenhöhe aus Labor 2 im Abstand über Grund. Ein Statustext für die Telemetrie entsteht mit `snprintf` in einem `char`-Array passender Größe.
-- **Zusatz:** Szenario 4 (zwei ebene Abschnitte) prüfen; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten in einem Array
+- **Zusatz:** Szenario 4 (drei ebene Abschnitte, einer zu schmal) prüfen; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten in einem Array
 - **Ausbaustufe:** Geländeanalyse und Geländehöhe; Statustext in der Telemetrie
 - **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler („Zaunpfahlfehler“) vermeiden
 - **Ergebnis:** Landezone und Geländehöhe für Szenario 0 und 4 korrekt; Selbsttest prüft beide Funktionen mit vorgegebenen Geländen
@@ -641,10 +650,10 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
 4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
-5. **Engine v1.2:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17) durch den Lehrenden prüfen; sie verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
-6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 geprüft; Ausführung unter Windows und macOS (Clang) steht aus.
+5. **Engine 2.0:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17), das Windmodell und die Szenarienwerte durch den Lehrenden prüfen; die Korrekturen verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
+6. **Startcode unter Windows und macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft; Ausführung unter Windows und macOS steht aus, ebenso ein Lauf der Animation in der Windows-Konsole.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
-8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Der Start liegt mit `START_X` = 2500 genau am linken Rand der Landezone; eine Landung gelingt nur ohne seitliche Bewegung. Beides ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden; Engine 2.0 schlägt einen Start über der Mitte der Landezone vor (Szenario 0).
+8. **Engine-Regeln:** Bei leerem Tank endet die Simulation wie in v1.1 mit „Treibstoff leer“, auch in der Luft; der Selbsttest wertet das nicht als Absturz. Soll die Sonde stattdessen weiterfallen (relevant für Labor 4)? Das gilt auch für `--treibstoff 0`: Der Flug endet nach 0,1 s. Die Regel ist bewusst unverändert aus v1.1 übernommen und vom Lehrenden zu entscheiden; eine Änderung wäre vor Labor 1 nötig, weil die Engine danach eingefroren ist. Ebenso vor Labor 1 zu entscheiden: ob `--schwerkraft` auf Experimente beschränkt bleibt (Vorschlag) oder die Schnittstelle eine Abfragefunktion für die eingestellte Schwerkraft erhält. Erledigt: Szenario 0 startet über der Mitte der Landezone.
 9. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
 10. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
-11. **Umsetzung Engine 2.0 und Anpassung von Labor 1 und 2:** vor allen weiteren Laboren. (a) Engine 2.0 bauen: `student_init()`, `student_finish()`, vorbelegte Stellwerte, Szenarien 0–5, Kommandozeilenoptionen, Seitenwind, maschinenlesbares Endergebnis. Die Physikzeilen in `run_simulation`, die Statuszeile und die Ergebnistexte bleiben wörtlich, weil Laborblatt 2 und die Folien sie zitieren; Szenario 0 liefert dieselben Werte wie bisher. (b) Pakete von Labor 1 und 2: neue Engine und neuer Header, leere Funktionen `student_init()` und `student_finish()` im Startcode, Selbsttests und `lab.json` anpassen (der Selbsttest von Labor 1 greift auf `START_X` und `run_simulation` der Engine zu). (c) Laborblatt 1: Zusatzaufgabe „Hacker Mode“ über `--schwerkraft` statt durch Ändern von `GRAVITY`; Zusatzaufgabe „Telemetrie“ ändert die Statuszeile der Engine und wird durch eine eigene Ausgabe in `student_init()` ersetzt; die Ausnahme „Engine nicht verändern (außer Level 3 und 4)“ entfällt; Hinweise auf Engine v1.2. (d) Laborblatt 2: Versionsangaben; Hinweis, dass ab Labor 3 in der eigenen Datei weitergearbeitet wird und jedes Paket einen Aufholstand enthält. (e) Folien Termin 1: Versionsangabe in der Abbildung der Simulation.
+11. **Umsetzung Engine 2.0 und Anpassung von Labor 1 und 2:** am 04.12.2026 umgesetzt (Engine und Referenzregler in `code/engine/`, Pakete, Laborblätter 1 und 2, Abbildung in Termin 1). Offen ist nur die Prüfung durch den Lehrenden (Punkte 5, 6 und 8).
