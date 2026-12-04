@@ -43,7 +43,7 @@ erhalten, weil Laborblatt 2 und die Folien sie zitieren.
 - Gelandet: Aufsetzen auf einem ebenen Abschnitt von mindestens 500 m Breite
   mit |vs| < 40 m/s und |hs| < 20 m/s. Signalverlust außerhalb von
   0 ≤ x ≤ 7000 m oder oberhalb von 3000 m. Bei leerem Tank endet der Flug
-  sofort mit „Treibstoff leer“ (wie in v1.1, siehe KURSPLAN, offener Punkt 8).
+  sofort mit „Treibstoff leer“, wie in v1.1 (entschieden am 04.12.2026).
 - Wind (nur mit `--wind` oder Szenario 5): zusätzliche Beschleunigung
   0,05 s⁻¹ · w in x-Richtung mit w = w0 · (1 + 0,25 · sin(2π t / 7 s)) plus
   einer Störung von höchstens ±1 m/s je Schritt aus einem linearen
@@ -78,7 +78,7 @@ Mit g > 0 endet jeder Flug, weil Schub Treibstoff verbraucht.
 
 `--schwerkraft` ist für Experimente gedacht (Labor 1, Zusatz). Die Steuerung
 kann die eingestellte Schwerkraft nicht abfragen; Testprotokoll und Testat
-verwenden deshalb die Marsschwerkraft (Vorschlag, KURSPLAN offener Punkt 8).
+verwenden deshalb die Marsschwerkraft (entschieden am 04.12.2026).
 
 Beispiel für das Testat mit einem nicht veröffentlichten Startzustand:
 
