@@ -1,0 +1,326 @@
+---
+title: "Übungsblatt 3: Logik und Kontrollstrukturen"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 3 „Logik & Kontrollstrukturen“. Sie üben, Bedingungen aus Anforderungen zu formulieren, mit den De-Morgan-Regeln zu verneinen und fehlerhafte Bedingungen zu korrigieren (Aufgabe 1), den Ablauf von `switch`-Anweisungen und verschachtelten Verzweigungen vorherzusagen (Aufgaben 2 und 4), eine Zweipunktregelung mit Hysterese an einer Messwertfolge zu prüfen (Aufgabe 3) sowie ein kurzes Programm mit Eingabeprüfung und Fallunterscheidung zu schreiben und als Struktogramm darzustellen (Aufgabe 5).
+
+- **Aufgaben 1 a)–c), 2 und 3 a)–c)** werden im Termin als Übung A, Kurzübung und Übung B bearbeitet und besprochen.
+- **Aufgaben 1 d) und 3 d) sowie Aufgaben 4 und 5** sind für das Selbststudium bis Termin 4 vorgesehen, zusammen etwa 65 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel); Aufgabe 5 ist umfangreicher als eine einzelne Klausuraufgabe. Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen zu Aufgabe 4 und 5 mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit. Die Variablen aus dem Projekt „Mars Lander“ haben folgende Typen und Bedeutungen: `double abstand` (Abstand über der Landezone in m, wie in der Telemetrie aus Labor 2), `double vs` (Vertikalgeschwindigkeit in m/s, positiv nach oben, negativ beim Sinken), `int fuel` (Treibstoff in l) und `int stufe` (Schubstufe 0 bis 5).
+
+## Aufgabe 1: Bedingungen formulieren und prüfen (Übung A)
+
+a) Formulieren Sie jede Anforderung als C-Bedingung.
+
+1. Die Sonde sinkt schneller als 30 m/s.
+2. Der Abstand liegt zwischen 200 m und 1000 m; beide Grenzen gehören zum Bereich.
+3. Eine Warnung erscheint, wenn der Tank leer ist oder wenn die Sonde näher als 50 m an der Landezone ist und dabei schneller als 10 m/s sinkt.
+
+b) Formulieren Sie mit den De-Morgan-Regeln die Bedingung, unter der die Warnung aus a) 3. **nicht** erscheint, ohne `!`. Beschreiben Sie Ihr Ergebnis in einem Satz.
+
+c) Jede Zeile soll die angegebene Bedeutung umsetzen, enthält aber einen Fehler. Geben Sie zu jeder Zeile an, was sie tatsächlich bewirkt, und korrigieren Sie sie. Bei welchen Zeilen erwarten Sie eine Warnung von GCC mit `-Wall -Wextra`, bei welchen nicht?
+
+1. `if (fuel = 0)` – gemeint: Der Tank ist leer.
+2. `if (-30.0 < vs < -20.0)` – gemeint: `vs` liegt zwischen −30 m/s und −20 m/s.
+3. `if (vs > 30.0)` – gemeint: Die Sonde sinkt schneller als 30 m/s.
+4. `if (stufe == 4 || 5)` – gemeint: Die Schubstufe ist 4 oder 5.
+5. `if (!fuel > 10)` – gemeint: Es sind nicht mehr als 10 l im Tank.
+
+d) Gegeben ist `int a = 0, b = 3, c = 2;`. Geben Sie den Wert jedes Ausdrucks an. Kennzeichnen Sie Teilausdrücke, die wegen der Kurzschlussauswertung nicht ausgewertet werden.
+
+1. `a && b / a > 1`
+2. `!a + b`
+3. `a < b < c`
+4. `c & 1` und `c && 1`
+5. `b > c || b / a > 0`
+6. `!(a || c > b)`
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+1. `vs < -30.0`. Beim Sinken ist `vs` negativ; schneller als 30 m/s sinken heißt, `vs` ist kleiner als −30.
+2. `abstand >= 200.0 && abstand <= 1000.0`.
+3. `fuel == 0 || (abstand < 50.0 && vs < -10.0)`. Wegen des Vorrangs von UND vor ODER sind die Klammern nicht nötig, sie verdeutlichen aber die Absicht; GCC empfiehlt sie mit `-Wall`.
+
+b) Gesucht ist die Verneinung von a) 3. Nach De Morgan wird das äußere ODER zum UND, und die verneinte UND-Verknüpfung in der Klammer wird ihrerseits zum ODER; jeder Vergleich kehrt sich um: `fuel != 0 && (abstand >= 50.0 || vs >= -10.0)`. Die Klammern sind jetzt nötig, weil UND stärker bindet als ODER. In Worten: Keine Warnung erscheint, wenn Treibstoff vorhanden ist und die Sonde entweder noch mindestens 50 m entfernt ist oder höchstens 10 m/s sinkt. Probe an einer Grenze: Bei `abstand = 50.0` ist die Warnungsbedingung falsch (nicht näher als 50 m), die Verneinung wahr.
+
+c)
+
+1. `fuel = 0` ist eine Zuweisung: `fuel` wird auf 0 gesetzt, der Wert des Ausdrucks ist 0, die Bedingung also immer falsch. Korrektur: `if (fuel == 0)`.
+2. Der Ausdruck wird als `(-30.0 < vs) < -20.0` gelesen. Der linke Vergleich liefert 0 oder 1, und keiner der beiden Werte ist kleiner als −20; die Bedingung ist nie wahr. Korrektur: `if (vs > -30.0 && vs < -20.0)`.
+3. Die Bedingung prüft, ob die Sonde schneller als 30 m/s steigt. Korrektur: `if (vs < -30.0)`.
+4. Der rechte Operand des ODER ist die Zahl 5, kein Vergleich. 5 ist ungleich 0 und gilt als wahr; die Bedingung ist für jede Stufe wahr. Korrektur: `if (stufe == 4 || stufe == 5)` oder `if (stufe >= 4)`, da es keine Stufe über 5 gibt.
+5. `!` bindet stärker als `>`: `(!fuel) > 10`. `!fuel` ist 0 oder 1, die Bedingung ist nie wahr. Korrektur: `if (fuel <= 10)` oder `if (!(fuel > 10))`.
+
+GCC 13.3 warnt mit `-Wall -Wextra` bei den Zeilen 1, 2 und 5 (u. a. „suggest parentheses around assignment used as truth value“, „comparisons like 'X<=Y<=Z' do not have their mathematical meaning“, „logical not is only applied to the left hand side of comparison“). Zeile 3 und Zeile 4 übersetzt GCC ohne Warnung: Zeile 3 ist ein inhaltlicher Fehler, Zeile 4 ist formal korrektes C, weil jede Zahl als Wahrheitswert zulässig ist.
+
+d) Alle Werte sind vom Typ `int` und wurden mit GCC 13.3 nachgeprüft.
+
+1. 0. `a` ist 0, also falsch; das Ergebnis des UND steht fest, `b / a > 1` wird nicht ausgewertet. Ohne Kurzschlussauswertung wäre das eine Division durch 0.
+2. 4. `!` bindet stärker als `+`: `(!a) + b = 1 + 3`.
+3. 1. `(a < b) < c` = `1 < 2` = 1, obwohl mathematisch $0 < 3 < 2$ falsch ist.
+4. `c & 1` ist 0, weil $2 = 10_2$ im niederwertigsten Bit eine 0 hat (Bitoperator); `c && 1` ist 1, weil beide Operanden ungleich 0 sind.
+5. 1. `b > c` ist wahr, das Ergebnis des ODER steht fest; `b / a > 0` wird nicht ausgewertet.
+6. 1. `c > b` ist `2 > 3` = 0, `a || 0` ist 0, `!0` ist 1.
+
+*Typische Fehler:* in a) 1. `vs > 30.0` oder `vs < 30.0`; in a) 2. die Kette `200 <= abstand <= 1000`; in b) die Klammern vergessen oder nur das äußere ODER umkehren; in c) 4. die Zeile für richtig halten, weil sie sich wie der Satz liest; in d) 3. den mathematischen Wahrheitswert angeben; in d) 4. `&` und `&&` für gleichwertig halten.
+:::
+
+## Aufgabe 2: `switch` ohne `break` (Kurzübung)
+
+```c
+switch (stufe) {
+case 0:
+    printf("aus ");
+    break;
+case 1: case 2: case 3:
+    printf("schwach ");
+case 4:
+    printf("mittel ");
+case 5:
+    printf("voll ");
+    break;
+default:
+    printf("ungueltig ");
+}
+```
+
+a) Welche Ausgabe erzeugt der Ausschnitt für `stufe` = 0, 3, 4, 5 und 7?
+
+b) Ergänzen Sie den Ausschnitt so, dass jede Stufe genau ein Wort ausgibt. Die Stufen 1, 2 und 3 sollen weiterhin „schwach“ ausgeben.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Mit GCC 13.3 nachgeprüft:
+
+| `stufe` | Ausgabe | Begründung |
+|---|---|---|
+| 0 | `aus` | Sprung zu `case 0:`, `break` beendet die Anweisung |
+| 3 | `schwach mittel voll` | Sprung zu `case 3:`, Durchfallen über `case 4:` und `case 5:` bis zum `break` |
+| 4 | `mittel voll` | Sprung zu `case 4:`, Durchfallen zu `case 5:` |
+| 5 | `voll` | Sprung zu `case 5:`, dann `break` |
+| 7 | `ungueltig` | keine passende Marke, Sprung zu `default` |
+
+b) Nach `printf("schwach ");` und nach `printf("mittel ");` je ein `break;` einfügen. Die Marken `case 1: case 2: case 3:` bleiben ohne `break` dazwischen, damit die drei Stufen dieselbe Ausgabe teilen. GCC warnt mit `-Wextra` vor den beiden fehlenden `break` („this statement may fall through“), nicht aber vor den zusammengefassten Marken.
+
+*Typische Fehler:* nur die Anweisungen der passenden Marke ausführen; für Stufe 7 keine Ausgabe angeben; in b) auch zwischen `case 1:` und `case 2:` ein `break` setzen.
+:::
+
+## Aufgabe 3: Hysterese (Übung B)
+
+Der Lüfter eines Akkupacks kühlt, wenn die Zellen zu warm werden. Ein Zweipunktregler schaltet ihn ein, wenn die gemessene Temperatur **über 40 °C** liegt (Einschaltschwelle), und aus, wenn sie **unter 35 °C** liegt (Ausschaltschwelle). Dazwischen behält der Lüfter seinen Schaltzustand. Vor der ersten Messung ist der Lüfter aus. Gemessen wird einmal pro Minute:
+
+| Minute | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Temperatur in °C | 38 | 41 | 39 | 40 | 42 | 37 | 36 | 34 | 36 | 41 |
+
+a) Geben Sie für jede Minute den Schaltzustand des Lüfters (0 = aus, 1 = ein) an, und zwar (i) für einen Regler mit nur einem Schwellwert, der einschaltet, wenn die Temperatur über 40 °C liegt, und sonst ausschaltet, und (ii) für den Regler mit Hysterese. Wie oft schaltet jeder Regler?
+
+b) Ergänzen Sie die Bedingungen (1) und (2), sodass der Code den Regler mit Hysterese umsetzt.
+
+```c
+int luefter = 0;   // Schaltzustand: 0 = aus, 1 = ein
+
+// wird bei jeder neuen Messung temp (in °C, double) ausgeführt:
+if (/* (1) */) {
+    luefter = 1;
+} else if (/* (2) */) {
+    luefter = 0;
+}
+```
+
+c) Ein Kollege vertauscht die beiden Schwellwerte und setzt (1) `temp > 35.0` und (2) `temp < 40.0` ein. Wie verhält sich der Regler dann? Begründen Sie mit der Messwertfolge aus a).
+
+d) *Selbststudium:* Um die Zellen genauer auf Temperatur zu halten, schlägt eine Kollegin Einschaltschwelle 40 °C und Ausschaltschwelle 39,5 °C vor. Der Temperaturfühler schwankt bei konstanter Temperatur um bis zu ±1 °C. Beurteilen Sie den Vorschlag und schlagen Sie eine begründete Hysteresebreite vor.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a)
+
+| Minute | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Temperatur in °C | 38 | 41 | 39 | 40 | 42 | 37 | 36 | 34 | 36 | 41 |
+| (i) ein Schwellwert | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| (ii) Hysterese | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
+
+(i) schaltet fünfmal (Minuten 2, 3, 5, 6, 10), (ii) dreimal (Minuten 2, 8, 10). Bei genau 40 °C (Minute 4) schaltet keiner der Regler ein, weil „über 40 °C“ streng gemeint ist; der Hysterese-Regler bleibt eingeschaltet, weil 40 °C im Zwischenbereich liegt. In Minute 9 liegen 36 °C ebenfalls im Zwischenbereich; der Lüfter bleibt aus, weil er in Minute 8 ausgeschaltet wurde.
+
+b) (1) `temp > 40.0`, (2) `temp < 35.0`. Es darf kein abschließender `else`-Zweig folgen: Im Zwischenbereich wird nichts zugewiesen, `luefter` behält seinen Wert.
+
+c) Mit (1) `temp > 35.0` und (2) `temp < 40.0` schaltet der Regler bei jeder Temperatur über 35 °C ein, denn die erste Bedingung wird zuerst geprüft. Die zweite Bedingung wird nur erreicht, wenn `temp <= 35.0` ist, und ist dann immer wahr. Der Regler ist damit ein Zweipunktregler mit dem einen Schwellwert 35 °C und ohne Hysterese. Für die Folge aus a): 1, 1, 1, 1, 1, 1, 1, 0, 1, 1. Der Lüfter läuft fast immer und flattert, sobald die Temperatur um 35 °C schwankt (Minuten 8 und 9). Allgemein: Bei einer Hysterese müssen die Bereiche der beiden Bedingungen getrennt sein; die Einschaltbedingung eines Kühlreglers liegt oberhalb der Ausschaltbedingung.
+
+d) Die Hysteresebreite von 0,5 K ist kleiner als die Schwankung des Fühlers von bis zu 2 K (von −1 °C bis +1 °C). Liegt die Temperatur nahe 40 °C, überschreiten die Messwerte beide Schwellen abwechselnd, und der Lüfter flattert wie bei einem einzigen Schwellwert. Die Hysteresebreite muss größer sein als die Schwankung des Messwerts, hier also deutlich über 2 K, etwa 40 °C und 37 °C oder wie bisher 40 °C und 35 °C. Je kleiner die Breite, desto genauer wird die Temperatur gehalten, desto häufiger schaltet aber der Lüfter; die Wahl ist ein Kompromiss zwischen Genauigkeit und Zahl der Schaltvorgänge.
+
+*Typische Fehler:* die Richtung der Kühlung mit der Heizung aus der Vorlesung verwechseln; im Zwischenbereich `luefter = 0` setzen; den Anfangszustand vergessen und in Minute 1 „ein“ angeben; bei 40 °C einschalten.
+:::
+
+## Aufgabe 4: Programm verfolgen (Selbststudium)
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    double abstand;
+    int fuel;
+    if (scanf("%lf %d", &abstand, &fuel) != 2) {
+        printf("Eingabefehler\n");
+        return 1;
+    }
+    int phase;
+    if (abstand > 1000.0) {
+        phase = 1;
+    } else if (abstand > 200.0) {
+        phase = 2;
+    } else {
+        phase = 3;
+    }
+    if (fuel < 100 && phase != 3) {
+        printf("Reserve ");
+    }
+    switch (phase) {
+    case 1:
+        printf("Anflug");
+        break;
+    case 2:
+        printf("Sinkflug");
+    case 3:
+        printf("Landung");
+        break;
+    }
+    if (fuel > 0)
+        if (abstand < 50.0)
+            printf(" Aufsetzen");
+    else
+        printf(" Tank leer");
+    printf("\n");
+    return 0;
+}
+```
+
+a) Geben Sie die vollständige Ausgabe für die Eingaben `1500 80`, `500 300` und `30 120` an.
+
+b) Zwei Stellen verhalten sich vermutlich anders, als die Einrückung bzw. die Ausgabetexte nahelegen. Benennen Sie sie und korrigieren Sie sie so, dass die Einrückung stimmt und jede Phase genau einen Text ausgibt.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Mit GCC 13.3 nachgeprüft:
+
+| Eingabe | Ausgabe | Begründung |
+|---|---|---|
+| `1500 80` | `Reserve Anflug Tank leer` | Phase 1; `fuel < 100` und Phase ungleich 3: „Reserve “; `case 1:`; `fuel > 0` ist wahr, `abstand < 50.0` falsch, der `else`-Zweig des **inneren** `if` gibt „ Tank leer“ aus |
+| `500 300` | `SinkflugLandung Tank leer` | Phase 2; keine Reserve; `case 2:` ohne `break` fällt durch zu `case 3:`; Ende wie oben |
+| `30 120` | `Landung Aufsetzen` | Phase 3; keine Reserve; `case 3:`; beide Bedingungen am Ende wahr |
+
+b) (1) In `case 2:` fehlt `break;`, deshalb erscheint in Phase 2 „SinkflugLandung“; nach `printf("Sinkflug");` gehört ein `break;`. (2) Das `else` gehört nicht, wie eingerückt, zum äußeren `if (fuel > 0)`, sondern zum inneren `if (abstand < 50.0)` (hängendes `else`). Das Programm meldet deshalb „ Tank leer“, obwohl Treibstoff vorhanden ist, und bei leerem Tank gar nichts. Korrektur mit Klammern, so wie die Einrückung es zeigt:
+
+```c
+    if (fuel > 0) {
+        if (abstand < 50.0) {
+            printf(" Aufsetzen");
+        }
+    } else {
+        printf(" Tank leer");
+    }
+```
+
+Danach lauten die Ausgaben `Reserve Anflug`, `Sinkflug` und `Landung Aufsetzen`. GCC warnt mit `-Wall` „suggest explicit braces to avoid ambiguous 'else'“ und mit `-Wextra` vor dem Durchfallen.
+
+*Typische Fehler:* das `else` dem äußeren `if` zuordnen und „ Tank leer“ weglassen; für `500 300` nur „Sinkflug“ angeben; die Leerzeichen in „Reserve “ und „ Tank leer“ übersehen.
+:::
+
+## Aufgabe 5: Ladezustand bewerten (Selbststudium)
+
+a) Schreiben Sie ein vollständiges C-Programm, das
+
+- mit der Aufforderung `Ladezustand in %: ` einen ganzzahligen Ladezustand in Prozent einliest,
+- bei einer Eingabe, die keine Zahl ist oder außerhalb von 0 bis 100 liegt, `Ungueltige Eingabe` ausgibt und mit Rückgabewert 1 endet; verwenden Sie dafür **eine** Bedingung,
+- sonst den Ladezustand bewertet und in der Form `Ladezustand 45 %: ok` ausgibt: ab 80 % `voll`, ab 30 % `ok`, ab 10 % `niedrig`, darunter `kritisch`.
+
+b) Geben Sie für die Bewertung Testfälle mit erwarteter Ausgabe an, die jeden Zweig und jede Grenze abdecken, dazu drei ungültige Eingaben.
+
+c) Formulieren Sie die Prüfung aus a) einmal als Bedingung für eine **gültige** Eingabe (ohne `!`) und zeigen Sie mit den De-Morgan-Regeln, dass sie die Verneinung Ihrer Bedingung aus a) ist. Warum muss der Aufruf von `scanf` in beiden Fassungen ganz links stehen?
+
+d) Zeichnen Sie das Struktogramm der Bewertung aus a), also der Anweisungen nach der Eingabeprüfung.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a)
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int prozent = 0;   // Ladezustand in %
+
+    printf("Ladezustand in %%: ");
+    if (scanf("%d", &prozent) != 1 || prozent < 0 || prozent > 100) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+
+    printf("Ladezustand %d %%: ", prozent);
+    if (prozent >= 80) {
+        printf("voll\n");
+    } else if (prozent >= 30) {
+        printf("ok\n");
+    } else if (prozent >= 10) {
+        printf("niedrig\n");
+    } else {
+        printf("kritisch\n");
+    }
+    return 0;
+}
+```
+
+`%%` gibt ein Prozentzeichen aus. Die Kette prüft von der höchsten Schwelle abwärts; jede spätere Bedingung gilt nur noch für Werte unterhalb der vorigen Schwelle.
+
+b) Mit GCC 13.3 ausgeführt (Ausgabe jeweils nach der Aufforderung):
+
+| Eingabe | Ausgabe | Rückgabewert |
+|---|---|---|
+| `100`, `80` | `Ladezustand 100 %: voll` bzw. `… 80 %: voll` | 0 |
+| `79`, `30` | `… 79 %: ok` bzw. `… 30 %: ok` | 0 |
+| `29`, `10` | `… 29 %: niedrig` bzw. `… 10 %: niedrig` | 0 |
+| `9`, `0` | `… 9 %: kritisch` bzw. `… 0 %: kritisch` | 0 |
+| `101`, `-1`, `abc` | `Ungueltige Eingabe` | 1 |
+
+Grenzwerte sind die Schwellen selbst und der Wert direkt darunter. Auffällig, aber kein Fehler im Sinn der Aufgabe: Die Eingabe `45.7` ergibt `Ladezustand 45 %: ok`, weil `%d` am Punkt aufhört zu lesen (vgl. Labor 2, Teil D).
+
+c) Gültig: `scanf("%d", &prozent) == 1 && prozent >= 0 && prozent <= 100`. Nach De Morgan ist die Verneinung von `A && B && C` gleich `!A || !B || !C`; die Verneinungen der Teile sind `scanf(…) != 1`, `prozent < 0` und `prozent > 100`, das ist genau die Bedingung aus a). `scanf` muss links stehen, weil erst der Aufruf `prozent` mit der Eingabe belegt; die Kurzschlussauswertung garantiert, dass die Vergleiche nur nach erfolgreichem Lesen ausgewertet werden. Stünden die Vergleiche vorn, würden sie den Anfangswert 0 prüfen, der gültig ist; erst danach würde `scanf` aufgerufen, und der eingelesene Wert würde gar nicht mehr geprüft. Die Eingabe 150 würde dann akzeptiert.
+
+d) Struktogramm in der Schreibweise der Vorlesung: Die `else if`-Kette erscheint als Verzweigung im Nein-Zweig der vorigen Verzweigung.
+
+![](../../assets/images/struktogramm_ladezustand.png){fig-alt="Struktogramm der Bewertung: Ausgabeblock, darunter drei geschachtelte Verzweigungen mit den Bedingungen prozent >= 80, >= 30 und >= 10 und den Ausgaben voll, ok, niedrig und kritisch." width=75%}
+
+*Typische Fehler:* zwei getrennte Prüfungen statt einer Bedingung; `prozent > 0` statt `>= 0`; die Kette von unten nach oben mit `>=` aufbauen, sodass jeder gültige Wert schon im ersten Zweig landet; `%` im Formatstring nicht verdoppeln (GCC warnt mit `-Wall`).
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|---|---|---|
+| 1 | Bedingungen formulieren, verneinen, prüfen | Anforderungen mit Vorzeichenkonvention und Grenzen übersetzen (a); De Morgan auf eine geschachtelte Bedingung anwenden, die nicht auf den Folien steht (b); fünf Fehler mit Folge diagnostizieren, darunter zwei, die der Compiler nicht meldet (c); Vorrang und Kurzschlussauswertung an neuen Ausdrücken (d) | a)–c) 12 min + 8 min Besprechung; d) im Selbststudium, ca. 10 min |
+| 2 | Ablauf von `switch` vorhersagen | Durchfallen über mehrere Marken verfolgen; gezielte Korrektur ohne die Zusammenfassung der Marken zu zerstören | 5 min + 5 min Besprechung |
+| 3 | Zweipunktregelung mit Hysterese prüfen und entwerfen | Hysterese von der Heizung (Vorlesung) auf einen Kühlregler mit umgekehrter Schaltrichtung übertragen; Wirkung vertauschter Schwellen begründen; Hysteresebreite aus der Messschwankung begründen (d) | a)–c) 12 min + 8 min Besprechung; d) im Selbststudium, ca. 5 min |
+| 4 | Ablauf verschachtelter Verzweigungen vorhersagen | `else if`, verknüpfte Bedingung, Durchfallen und hängendes `else` in einem Programm kombiniert; Absicht aus der Einrückung erkennen | 15 min + 5 min am Rechner |
+| 5 | Kurzes Programm schreiben, Ablauf darstellen | Eingabeprüfung mit Kurzschlussauswertung, `else if`-Kette in richtiger Reihenfolge und Testfälle an Grenzen selbstständig zusammenführen; De Morgan anwenden; die Kette als geschachteltes Struktogramm darstellen | 35 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Bedingungen, Messwertfolgen und Programme unterscheiden sich von den Beispielen auf den Inhaltsfolien: Aufgabe 3 kehrt die Schaltrichtung gegenüber der Heizung um, Aufgabe 5 verbindet die Eingabeprüfung aus der Folie „Beispiel: Eingabe prüfen“ mit einer neuen Bewertungskette. Aufgabe 1 d) 1. und 5. hängen mit undefiniertem Verhalten zusammen; als Lösung wird nur verlangt, die übersprungene Division durch 0 zu erkennen, nicht eine bestimmte Programmreaktion. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::
