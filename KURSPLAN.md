@@ -501,7 +501,7 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 - **Ergebnis:** Lauffähige Werkzeugkette; Absturz verhindert, Selbsttest ohne `failures`; Erklärung, warum beide Quelldateien im Befehl stehen müssen
 - **Ausbaustufe:** Projekt übersetzt, Steuerfunktion setzt den Schub; Vollgas ist ein Experiment, das Labor 2 bewusst durch den freien Fall ersetzt
 - **Anpassung an Engine 2.0 (umgesetzt):** Startcode mit leeren Funktionen `student_init()` und `student_finish()`; Zusatzaufgabe Level 3 über `--schwerkraft` statt über einen Eingriff in die Engine, Level 4 als Startmeldung in `student_init()` statt einer geänderten Statuszeile
-- **Hinweis:** Die Zeile `*out_power = 4` aus dem Vorjahreskommentar ist durch Vollgas 5 ersetzt (laut Laboranweisung des Vorjahres). Unter Windows (w64devkit, Terminal in VS Code) vom Lehrenden am 04.12.2026 ausgeführt: Startcode läuft, Animation bei großem Terminal stabil.
+- **Hinweis:** Die Zeile `*out_power = 4` aus dem Vorjahreskommentar ist durch Vollgas 5 ersetzt (laut Laboranweisung des Vorjahres). Unter Windows (w64devkit, Terminal in VS Code) vom Lehrenden am 04.12.2026 ausgeführt: Startcode mit Startmeldung „Startklar“ und Selbsttest laufen, Animation bei großem Terminal stabil.
 
 ### Labor 2 – Der freie Fall (Woche 2, 2 UE)
 
@@ -657,7 +657,7 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
 4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
 5. **Engine 2.0:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17), das Windmodell und die Szenarienwerte durch den Lehrenden prüfen; die Korrekturen verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
-6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 und Animation laufen, bei großem Terminal stabil. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
+6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 mit Startmeldung, Animation (bei großem Terminal stabil) und Selbsttest laufen. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
 8. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
 9. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
