@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="172" viewBox="0 0 780 172" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 16px; } .titel { font-size: 14px; fill: #656D76; }</style>
+<rect width="780" height="172" fill="#FFFFFF"/>
+<text x="20" y="24" text-anchor="start" class="titel">kopfgesteuert (while)</text>
+<rect x="20" y="40" width="236" height="124" fill="#FFFFFF" stroke="#E2001A" stroke-width="2"/>
+<text x="30" y="66" text-anchor="start">solange fuel &gt;= 4</text>
+<rect x="48" y="80" width="208" height="42" fill="#FFFFFF" stroke="#656D76" stroke-width="2"/>
+<text x="152.0" y="107.0" text-anchor="middle">fuel = fuel − 4</text>
+<rect x="48" y="122" width="208" height="42" fill="#FFFFFF" stroke="#656D76" stroke-width="2"/>
+<text x="152.0" y="149.0" text-anchor="middle">sek = sek + 1</text>
+<text x="272" y="24" text-anchor="start" class="titel">fußgesteuert (do-while)</text>
+<rect x="272" y="40" width="236" height="124" fill="#FFFFFF" stroke="#E2001A" stroke-width="2"/>
+<text x="282" y="150" text-anchor="start">solange n ≠ 0</text>
+<rect x="300" y="40" width="208" height="42" fill="#FFFFFF" stroke="#656D76" stroke-width="2"/>
+<text x="404.0" y="67.0" text-anchor="middle">n = n / 10</text>
+<rect x="300" y="82" width="208" height="42" fill="#FFFFFF" stroke="#656D76" stroke-width="2"/>
+<text x="404.0" y="109.0" text-anchor="middle">z = z + 1</text>
+<text x="524" y="24" text-anchor="start" class="titel">Zählschleife (for)</text>
+<rect x="524" y="40" width="236" height="82" fill="#FFFFFF" stroke="#E2001A" stroke-width="2"/>
+<text x="534" y="66" text-anchor="start">für i = 0 bis n − 1</text>
+<rect x="552" y="80" width="208" height="42" fill="#FFFFFF" stroke="#656D76" stroke-width="2"/>
+<text x="656.0" y="107.0" text-anchor="middle">summe = summe + wert[i]</text>
+</svg>

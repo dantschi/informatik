@@ -124,6 +124,15 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Verzweigung | Anweisung, die abhängig von einer Bedingung bzw. einem Wert einen von mehreren Programmteilen ausführt | Auswahl, Selektion; selection statement | `if`/`else`, `else if`, `switch` | T3 |
 | Hängendes `else` | Ein `else` gehört zum nächsten vorangehenden `if` ohne `else`, unabhängig von der Einrückung; im Kurs deshalb immer geschweifte Klammern | dangling else | — | T3 |
 | Durchfallen | In `switch` laufen ohne `break` die Anweisungen der folgenden Marken weiter; beabsichtigt nur bei aufeinanderfolgenden Marken ohne Anweisung | fall-through | `case 1: case 2:`; GCC-Warnung mit `-Wextra` | T3 |
+| Schleife | Anweisung, die einen Rumpf wiederholt, solange eine Bedingung gilt; mit Verzweigung und Folge eine der drei Grundstrukturen | Wiederholung, Iteration; loop | `while`, `do`-`while`, `for` | T4 |
+| Kopfgesteuerte Schleife | Prüft die Bedingung vor jedem Durchlauf und kann keinmal laufen | Wiederholung mit vorausgehender Prüfung (DIN 66261); pre-test loop | `while`, `for` | T4 |
+| Fußgesteuerte Schleife | Prüft die Bedingung nach jedem Durchlauf und läuft mindestens einmal | Wiederholung mit nachfolgender Prüfung (DIN 66261); post-test loop | `do { … } while (…);` | T4 |
+| Zählschleife | Kopfgesteuerte Schleife mit Startwert, Bedingung und Schritt eines Zählers im Schleifenkopf | for-Schleife | `for (int i = 0; i < n; i++)` | T4 |
+| Wertetabelle | Tabelle mit einer Zeile je Prüfung der Schleifenbedingung: Werte vor der Prüfung, Ergebnis, Werte nach dem Durchlauf; Werkzeug zum Verfolgen von Schleifen | Ablauftabelle; trace table | — | T4 |
+| Off-by-one-Fehler | Schleife läuft genau einmal zu oft oder zu selten, meist durch Verwechseln von `<` und `<=` oder des Startwerts | Zaunpfahlfehler; off-by-one error | — | T4 |
+| Abnehmende Größe | Ganzzahliger Ausdruck, der nicht negativ ist, solange die Schleife läuft, und in jedem Durchlauf um mindestens 1 sinkt; begründet die Terminierung | Variante; loop variant | — | T4 |
+| Inkrement, Dekrement | Erhöhen bzw. Verringern um 1. Postfix (`i++`) liefert den alten, Präfix (`++i`) den neuen Wert. Im Kurs nur als eigene Anweisung oder im `for`-Kopf; `i = i++` ist undefiniert | increment, decrement | `++`, `--` | T4 |
+| Berechnungsschleife | Schleife innerhalb eines Simulationsschritts, die etwas ausrechnet und enden muss; Gegenstück zur Simulationsschleife | innere Schleife | Vorflugprognose in `student_init()` | T4, L4 |
 | Programmablaufplan | Grafische Darstellung eines Ablaufs mit Rechtecken (Anweisungen), Rauten (Entscheidungen) und Pfeilen; genormt in DIN 66001 | Flussdiagramm (Modulhandbuch); flowchart | — | T3 |
 | Struktogramm | Grafische Darstellung strukturierter Abläufe aus Blöcken mit je einem Eingang und einem Ausgang; Verzweigung als Rechteck mit zwei Diagonalen, leerer Zweig ∅; genormt in DIN 66261 | Nassi-Shneiderman-Diagramm | `if`/`else`, `else if`; Schleifen ab T4 | T3, T4 |
 
