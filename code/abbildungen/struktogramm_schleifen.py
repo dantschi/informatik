@@ -6,7 +6,7 @@ Aufruf aus dem Repository-Stamm:
 
 Links kopfgesteuerte Schleife (while, Wiederholung mit vorausgehender Prüfung),
 Mitte fußgesteuerte Schleife (do-while, nachfolgende Prüfung), rechts Zählschleife (for). Die Beispiele
-stammen aus der Vorlesung: Tank leeren, Ziffern zählen, Messwerte summieren.
+stammen aus der Vorlesung: Tank leeren, Ziffern zählen, Countdown.
 Zusätzlich entsteht struktogramm_einsen.svg für die Musterlösung von
 Übungsblatt 4, Aufgabe 4 b); auch diese Datei mit svg_zu_png.js umwandeln.
 """
@@ -20,8 +20,8 @@ EINZUG = 28    # Breite des linken Balkens
 BLOCK = 42     # Höhe eines Anweisungsblocks
 
 
-def rechteck(x, y, b, h, farbe=GRAU):
-    return (f'<rect x="{x}" y="{y}" width="{b}" height="{h}" fill="#FFFFFF" '
+def rechteck(x, y, b, h, farbe=GRAU, fuellung="#FFFFFF"):
+    return (f'<rect x="{x}" y="{y}" width="{b}" height="{h}" fill="{fuellung}" '
             f'stroke="{farbe}" stroke-width="2"/>')
 
 
@@ -32,9 +32,10 @@ def text(x, y, inhalt, anker="middle", klasse=""):
 
 def schleife(x, y, b, bedingung, rumpf, vorne=True):
     """Schleife als Rahmen mit linkem Balken; Bedingungszeile oben (vorne)
-    oder unten (hinten), Rumpf eingerückt rechts daneben."""
+    oder unten (hinten), Rumpf eingerückt rechts daneben. Der rote Rahmen
+    wird zuletzt gezeichnet, damit die Rumpfblöcke ihn nicht überdecken."""
     h = BAND + BLOCK * len(rumpf)
-    teile = [rechteck(x, y, b, h, ROT)]
+    teile = []
     y_rumpf = y + BAND if vorne else y
     y_band = y if vorne else y + BLOCK * len(rumpf)
     teile.append(text(x + 10, y_band + 26, bedingung, "start"))
@@ -42,6 +43,7 @@ def schleife(x, y, b, bedingung, rumpf, vorne=True):
         yy = y_rumpf + i * BLOCK
         teile.append(rechteck(x + EINZUG, yy, b - EINZUG, BLOCK))
         teile.append(text(x + EINZUG + (b - EINZUG) / 2, yy + BLOCK / 2 + 6, anweisung))
+    teile.append(rechteck(x, y, b, h, ROT, "none"))
     return teile
 
 
@@ -55,12 +57,12 @@ def main():
     ]
     y, b = 40, 236
     spalten = [
-        (20, "kopfgesteuert (while)", "solange fuel &gt;= 4",
-         ["fuel = fuel − 4", "sek = sek + 1"], True),
+        (20, "kopfgesteuert (while)", "solange fuel ≥ 4",
+         ["fuel = fuel − 4", "sekunden = sekunden + 1"], True),
         (272, "fußgesteuert (do-while)", "solange n ≠ 0",
-         ["n = n / 10", "z = z + 1"], False),
-        (524, "Zählschleife (for)", "für i = 0 bis n − 1",
-         ["summe = summe + wert[i]"], True),
+         ["n = n / 10", "ziffern = ziffern + 1"], False),
+        (524, "Zählschleife (for)", "für i = 10 abwärts bis 1",
+         ["Ausgabe i"], True),
     ]
     for x, titel, bedingung, rumpf, vorne in spalten:
         teile.append(text(x, 24, titel, "start", "titel"))
@@ -77,7 +79,7 @@ def block(x, y, b, inhalt):
 
 
 def einsen():
-    """Musterlösung Übungsblatt 4, Aufgabe 4 b): Einsen im Dualcode zählen."""
+    """Musterlösung Übungsblatt 4, Aufgabe 4 b): Einsen der Dualdarstellung zählen."""
     breite, hoehe = 420, 2 * 20 + 4 * BLOCK + BAND
     teile = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{breite}" height="{hoehe}" '

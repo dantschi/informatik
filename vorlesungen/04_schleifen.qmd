@@ -18,7 +18,7 @@ Ein Tank enthält **50 l**, das Triebwerk verbraucht **4 l pro Sekunde**.
 Ein Programm simuliert Sekunde für Sekunde und zieht jeweils 4 l ab, *solange der Tank nicht leer ist*.
 
 - Wie viele Sekunden lang ist der volle Verbrauch gedeckt?
-- Wie würden Sie die Bedingung „Tank nicht leer“ formulieren?
+- Mit welcher Bedingung zählt das Programm genau diese Sekunden? Und was geschieht mit der Bedingung „Tankinhalt ungleich 0“?
 
 Notieren Sie Zahl und Bedingung mit einer kurzen Begründung.
 
@@ -27,7 +27,7 @@ Notieren Sie Zahl und Bedingung mit einer kurzen Begründung.
 
 Für die Frage brauchen Sie nur Grundrechenarten und die Bedingungen aus Termin 3. Der Ablauf „Sekunde für Sekunde 4 l abziehen, solange der Tank nicht leer ist“ ist eine Wiederholung, wie Sie sie aus dem Alltag kennen: Man wiederholt einen Schritt, bis eine Bedingung nicht mehr erfüllt ist. Neu ist nur die Frage, wie man diese Bedingung so genau formuliert, dass ein Rechner sie prüfen kann.
 
-Erwartbar sind für die Zahl die Antworten 12, 12,5 und 13 Sekunden. Wer 50 durch 4 teilt, erhält 12,5 und muss entscheiden, was mit der halben Sekunde geschieht. Für die Bedingung schlagen die meisten „Tankinhalt ungleich 0“ oder „Tankinhalt größer als 0“ vor, in C also `fuel != 0` oder `fuel > 0`. Hinter der ersten Formulierung steckt eine verbreitete Fehlvorstellung: Ein Zähler, der nach unten läuft, treffe die Null zuverlässig. Annahme der Frage: Der Tankinhalt ist eine ganze Zahl in Litern, und in jedem Schritt werden genau 4 l abgezogen; gibt der Tank keine vollen 4 l mehr her, ist der volle Verbrauch nicht mehr gedeckt.
+Erwartbar sind für die Zahl die Antworten 12, 12,5 und 13 Sekunden. Wer 50 durch 4 teilt, erhält 12,5 und muss entscheiden, was mit der halben Sekunde geschieht. Für die Bedingung schlagen viele die wörtliche Übersetzung von „Tank nicht leer“ vor, in C also `fuel > 0`. Zur Bedingung `fuel != 0` vermuten die meisten, sie wirke genauso. Dahinter steckt eine verbreitete Fehlvorstellung: Ein Zähler, der nach unten läuft, treffe die Null zuverlässig. Annahme der Frage: Der Tankinhalt ist eine ganze Zahl in Litern, und in jedem Schritt werden genau 4 l abgezogen; gibt der Tank keine vollen 4 l mehr her, ist der volle Verbrauch nicht mehr gedeckt. Die Frage zielt also auf zwei Dinge: Die Vorgabe „nicht leer“ und die Anforderung „volle 4 l“ sind nicht dasselbe, und eine Bedingung auf genau 0 ist riskant.
 
 Die Frage führt direkt in das Thema dieses Termins. Programme müssen Schritte wiederholen: Messwerte verarbeiten, Simulationsschritte rechnen, Eingaben prüfen. C bietet dafür drei Schleifen, und bei jeder entscheidet eine Bedingung, wann die Wiederholung endet. Halten Sie Ihre Zahl und Ihre Bedingung fest; wir prüfen beide mit einer Wertetabelle, sobald die `while`-Schleife eingeführt ist.
 :::
@@ -45,7 +45,7 @@ Roter Faden: **Vom Quelltext zum Programm → Daten und Kontrollstrukturen → �
 ::: notes
 In Termin 3 haben Sie gelernt, Anweisungen abhängig von einer Bedingung auszuführen oder zu überspringen. Heute kommt die dritte Grundstruktur der strukturierten Programmierung hinzu: die Wiederholung. Mit Folge, Verzweigung und Wiederholung lässt sich jedes Programm aufbauen. Damit schließt dieser Termin den Abschnitt „Daten und Kontrollstrukturen“ des roten Fadens ab; in Termin 5 beginnt der Abschnitt über Funktionen.
 
-Der Weg führt in drei Schritten. Zuerst lernen Sie die beiden Schleifen kennen, die wiederholen, solange eine Bedingung gilt: die kopfgesteuerte `while`-Schleife, die vor jedem Durchlauf prüft, und die fußgesteuerte `do`-`while`-Schleife, die nach jedem Durchlauf prüft. Dabei lernen Sie, eine Schleife in einer Wertetabelle zu verfolgen und zu begründen, warum sie endet. Danach folgt die `for`-Schleife für Zählvorgänge, dazu `break` und `continue` und verschachtelte Schleifen. Zum Schluss geht es um Schleifen, die absichtlich nie enden, wie die Simulationsschleife der Engine, und um solche, die versehentlich nie enden.
+Der Weg führt in drei Schritten. Zuerst lernen Sie die beiden Schleifen kennen, die wiederholen, solange eine Bedingung gilt: die kopfgesteuerte `while`-Schleife, die vor jedem Durchlauf prüft, und die fußgesteuerte `do`-`while`-Schleife, die nach jedem Durchlauf prüft. Dabei lernen Sie, eine Schleife in einer Wertetabelle zu verfolgen und zu begründen, warum sie endet. Danach folgt die `for`-Schleife für Zählvorgänge mit verschachtelten Schleifen. Zum Schluss geht es um Schleifen, die absichtlich nie enden, wie die Simulationsschleife der Engine, um den Ausstieg mit `break` und um Schleifen, die versehentlich nie enden. Alle Ausgaben, Wertetabellen und Durchlaufzahlen auf den Folien dieses Termins haben wir mit GCC 13.3 nachgeprüft.
 
 *Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, `while` und `do`-`while` 20, Übung A 20, `for` 15, Übung B 20, Endlosschleifen 15, Übung C 15, Abschluss 5 min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „`for` und `while` sind gleichwertig“, „Schleifen als Struktogramm“ und „Beispiel: Eingabe wiederholen“ nur kurz und verweisen auf das Handout.
 :::
@@ -54,16 +54,16 @@ Der Weg führt in drei Schritten. Zuerst lernen Sie die beiden Schleifen kennen,
 
 Am Ende dieses Termins können Sie
 
-- für eine Wiederholung die passende Schleife wählen und sie mit `while`, `do`-`while` oder `for` formulieren,
-- die Ausführung einer Schleife in einer Wertetabelle verfolgen und die Anzahl der Durchläufe sowie die Endwerte bestimmen, einschließlich Off-by-one-Fehlern,
+- für eine Wiederholung die passende Schleife wählen und sie mit `while`, `do`-`while` oder `for` formulieren, auch verschachtelt, mit `break` und als Struktogramm,
+- die Ausführung einer Schleife in einer Wertetabelle verfolgen und die Anzahl der Durchläufe sowie die Endwerte bestimmen, einschließlich Off-by-one-Fehlern und `++` in Bedingungen,
 - begründen, warum eine Schleife endet, und eine beabsichtigte Endlosschleife von einer fehlerhaften unterscheiden.
 
 ::: notes
-Das erste Lernziel betrifft die Wahl der Schleife. C kennt drei Schleifen, die sich in ihrer Ausdruckskraft nicht unterscheiden; jede lässt sich in jede andere umschreiben. Sie unterscheiden sich aber darin, welche Absicht sie ausdrücken: Eine `for`-Schleife sagt „zähle“, eine `while`-Schleife sagt „wiederhole, solange ein Zustand gilt“, eine `do`-`while`-Schleife sagt „tue es mindestens einmal“. Wer die passende Form wählt, schreibt Code, den andere auf Anhieb verstehen.
+Das erste Lernziel betrifft die Wahl der Schleife. C kennt drei Schleifen, die sich in ihrer Ausdruckskraft nicht unterscheiden; jede lässt sich in jede andere umschreiben. Sie unterscheiden sich aber darin, welche Absicht sie ausdrücken: Eine `for`-Schleife sagt „zähle“, eine `while`-Schleife sagt „wiederhole, solange ein Zustand gilt“, eine `do`-`while`-Schleife sagt „tue es mindestens einmal“. Wer die passende Form wählt, schreibt Code, den andere auf Anhieb verstehen. Dazu gehören verschachtelte Schleifen, der vorzeitige Ausstieg mit `break` und die Darstellung als Struktogramm, das Sie aus Termin 3 kennen.
 
-Das zweite Lernziel ist für die Klausur zentral. Eine typische Aufgabe zeigt eine Schleife und fragt, wie oft sie läuft, welche Werte die Variablen am Ende haben oder was ausgegeben wird. Das beantworten Sie sicher mit einer Wertetabelle, in der Sie Durchlauf für Durchlauf die Werte notieren. Besonders häufig sind Fehler um genau einen Durchlauf, sogenannte Off-by-one-Fehler, etwa wenn `<` und `<=` verwechselt werden.
+Das zweite Lernziel ist für die Klausur zentral. Eine typische Aufgabe zeigt eine Schleife und fragt, wie oft sie läuft, welche Werte die Variablen am Ende haben oder was ausgegeben wird. Das beantworten Sie sicher mit einer Wertetabelle, in der Sie Durchlauf für Durchlauf die Werte notieren. Besonders häufig sind Fehler um genau einen Durchlauf, sogenannte Off-by-one-Fehler, etwa wenn `<` und `<=` verwechselt werden. Eine weitere Klausurfalle sind die Operatoren `++` und `--` innerhalb einer Bedingung.
 
-Das dritte Lernziel betrifft die Terminierung. Eine Schleife, die nie endet, lässt ein Programm hängen. Sie lernen ein einfaches Argument, mit dem man begründet, dass eine Schleife endet, und Sie lernen die Ausnahme kennen: Die Simulationsschleife der Engine und die Hauptschleife jedes Steuergeräts sollen absichtlich nie von selbst enden. Im Labor 4 dieser Woche schreiben Sie innerhalb dieser Simulationsschleife eigene Berechnungsschleifen für eine Vorflugprognose.
+Das dritte Lernziel betrifft die Terminierung. Eine Schleife, die nie endet, lässt ein Programm hängen. Sie lernen ein einfaches Argument, mit dem man begründet, dass eine Schleife endet, und Sie lernen die Ausnahme kennen: Die Simulationsschleife der Engine und die Hauptschleife jedes Steuergeräts sollen absichtlich nie von selbst enden. Im Labor 4 dieser Woche schreiben Sie eigene Berechnungsschleifen, die enden müssen: Sie rechnen vor dem Start der Simulationsschleife eine Vorflugprognose.
 :::
 
 ## Die Engine wiederholt
@@ -85,11 +85,11 @@ for (;;) {
 - Wann endet diese Wiederholung?
 
 ::: notes
-Seit Labor 1 arbeiten Sie mit einer Schleife, ohne sie selbst geschrieben zu haben. In Labor 2 gab Ihre Steuerung im freien Fall 374 Telemetriezeilen aus, eine je Aufruf. Ausgelöst hat diese Aufrufe die Engine: In der Funktion `run_simulation` steht eine Schleife, die in jedem Durchlauf Ihre Steuerfunktion aufruft, danach 0,1 s Physik rechnet und dann prüft, ob der Flug vorbei ist. Der Ausschnitt auf der Folie ist stark vereinfacht; die tatsächliche Schleife prüft zusätzlich den Signalverlust und den leeren Tank. Die Auslassungszeichen `…` kennzeichnen weggelassene Teile; der Ausschnitt ist so nicht übersetzbar.
+Seit Labor 1 arbeiten Sie mit einer Schleife, ohne sie selbst geschrieben zu haben. In Labor 2 gab Ihre Steuerung im freien Fall 374 Telemetriezeilen aus, eine je Aufruf. Ausgelöst hat diese Aufrufe die Engine: In der Funktion `run_simulation` steht eine Schleife, die in jedem Durchlauf Ihre Steuerfunktion aufruft, danach 0,1 s Physik rechnet und dann prüft, ob der Flug vorbei ist. Der Ausschnitt auf der Folie ist stark vereinfacht; die tatsächliche Schleife prüft zusätzlich den Signalverlust und den leeren Tank. Die Auslassungszeichen `…` kennzeichnen weggelassene Teile; der Ausschnitt ist so nicht übersetzbar. `s.y` ist die Höhe der Sonde, `ground` die Höhe des Geländes darunter; die Schreibweise mit dem Punkt erklären wir am Ende des Termins.
 
 Zwei Dinge fallen auf. Erstens hat der Schleifenkopf `for (;;)` gar keine Bedingung; diese Schreibweise bedeutet „wiederhole ohne Ende“. Zweitens endet die Schleife trotzdem, und zwar mit `break`, sobald die Sonde den Boden erreicht. Diese Form, eine absichtlich endlose Schleife mit einem Ausstieg im Inneren, heißt in der Gliederung Game Loop; wir nennen sie Simulationsschleife. Jedes Steuergerät, jedes Spiel und jeder Server arbeitet mit einer solchen Hauptschleife.
 
-Heute lernen Sie, solche Schleifen selbst zu schreiben und zu verstehen. Am Ende des Termins kehren wir zur Simulationsschleife zurück und unterscheiden sie von den kleineren Berechnungsschleifen, die innerhalb eines Schritts etwas ausrechnen. Genau solche Berechnungsschleifen schreiben Sie in Labor 4 für eine Vorhersage, wie lange der Treibstoff reicht und wann die Sonde ohne Bremsen aufschlagen würde.
+Heute lernen Sie, solche Schleifen selbst zu schreiben und zu verstehen. Am Ende des Termins kehren wir zur Simulationsschleife zurück und unterscheiden sie von den kleineren Berechnungsschleifen, die etwas ausrechnen und enden müssen, sei es vor dem Flug oder innerhalb eines Schritts. Genau solche Berechnungsschleifen schreiben Sie in Labor 4 vor dem Flug für eine Vorhersage, wie lange der Treibstoff reicht und wann die Sonde ohne Bremsen aufschlagen würde.
 :::
 
 ## Wiederholen mit `while` und `do`-`while`
@@ -150,15 +150,15 @@ while (n > 0) {
     summe = summe + n % 10;   // letzte Ziffer
     n = n / 10;               // letzte Ziffer entfernen
 }
-printf("Quersumme: %d\n", summe);   // 19
+printf("Quersumme: %d\n", summe);   // 13
 ```
 
 - Anzahl der Durchläufe = Anzahl der Ziffern: vorher **unbekannt**
 
 ::: notes
-Die Quersumme ist die Summe aller Ziffern einer Zahl, für 4711 also $4 + 7 + 1 + 1 = 19$. Bevor Sie das Programm lesen, überlegen Sie: Wie oft muss eine Schleife dafür wiederholen? Bei 123 dreimal, bei 4711 viermal, bei 12345 fünfmal. Die Anzahl der Durchläufe hängt von der Zahl ab und ist beim Schreiben des Programms nicht bekannt. Genau dafür ist die `while`-Schleife gedacht: Sie zählt nicht, sondern wiederholt, solange ein Zustand gilt, hier „es sind noch Ziffern übrig“.
+Die Quersumme ist die Summe aller Ziffern einer Zahl, für 4711 also $4 + 7 + 1 + 1 = 13$. Bevor Sie das Programm lesen, überlegen Sie: Wie oft muss eine Schleife dafür wiederholen? Bei 123 dreimal, bei 4711 viermal, bei 12345 fünfmal. Die Anzahl der Durchläufe hängt von der Zahl ab und ist beim Schreiben des Programms nicht bekannt. Genau dafür ist die `while`-Schleife gedacht: Sie zählt nicht, sondern wiederholt, solange ein Zustand gilt, hier „es sind noch Ziffern übrig“.
 
-Das Programm nutzt zwei Operatoren aus Termin 2. Der Rest `n % 10` liefert die letzte Ziffer einer positiven ganzen Zahl, bei 4711 also 1. Die Ganzzahldivision `n / 10` entfernt diese Ziffer, aus 4711 wird 471. Im Rumpf wird zuerst die letzte Ziffer zur Summe addiert und dann entfernt. Danach prüft die Schleife erneut, ob noch Ziffern übrig sind, also ob `n` größer als 0 ist. Sind alle Ziffern verarbeitet, ist `n` gleich 0, die Bedingung ist falsch, und die Schleife endet. Das Programm gibt 19 aus; das haben wir mit GCC 13.3 nachgeprüft.
+Das Programm nutzt zwei Operatoren aus Termin 2. Der Rest `n % 10` liefert die letzte Ziffer einer positiven ganzen Zahl, bei 4711 also 1. Die Ganzzahldivision `n / 10` entfernt diese Ziffer, aus 4711 wird 471. Im Rumpf wird zuerst die letzte Ziffer zur Summe addiert und dann entfernt. Danach prüft die Schleife erneut, ob noch Ziffern übrig sind, also ob `n` größer als 0 ist. Sind alle Ziffern verarbeitet, ist `n` gleich 0, die Bedingung ist falsch, und die Schleife endet. Das Programm gibt 13 aus.
 
 Beachten Sie den Randfall `n = 0`. Die Bedingung ist dann schon zu Beginn falsch, der Rumpf läuft nie, und die Quersumme bleibt 0. Das ist richtig, denn die Quersumme von 0 ist 0. Für negative Zahlen ist das Programm nicht gedacht: Die Bedingung `n > 0` ist sofort falsch, und es gibt 0 aus. Wer negative Zahlen zulassen will, muss das ausdrücklich behandeln. Die Frage, ob eine Schleife überhaupt läuft, gehört zu jeder Schleife dazu.
 :::
@@ -168,12 +168,12 @@ Beachten Sie den Randfall `n = 0`. Die Bedingung ist dann schon zu Beginn falsch
 | Prüfung | `n` | `n > 0` | `summe` nach dem Durchlauf | `n` nach dem Durchlauf |
 |---:|---:|:---:|---:|---:|
 | 1 | 4711 | wahr | 1 | 471 |
-| 2 | 471 | wahr | 8 | 47 |
-| 3 | 47 | wahr | 15 | 4 |
-| 4 | 4 | wahr | 19 | 0 |
+| 2 | 471 | wahr | 2 | 47 |
+| 3 | 47 | wahr | 9 | 4 |
+| 4 | 4 | wahr | 13 | 0 |
 | 5 | 0 | falsch | – | – |
 
-4 Durchläufe, aber **5 Prüfungen**; am Ende `n = 0`, `summe = 19`
+4 Durchläufe, aber **5 Prüfungen**; am Ende `n = 0`, `summe = 13`
 
 ::: notes
 Eine Wertetabelle ist das wichtigste Werkzeug, um eine Schleife zu verstehen, zu prüfen und in der Klausur Fragen zu ihr zu beantworten. Man legt für jede Variable, die sich in der Schleife ändert, eine Spalte an und für jede Prüfung der Bedingung eine Zeile. In jeder Zeile notiert man den Wert vor der Prüfung, das Ergebnis der Bedingung und, falls der Rumpf läuft, die Werte nach dem Durchlauf. Die neue Zeile beginnt mit den Werten, mit denen die vorige aufgehört hat.
@@ -200,7 +200,7 @@ Eine Wertetabelle zeigt, dass eine Schleife für eine bestimmte Eingabe endet. F
 
 Bei der Quersumme ist `n` selbst die abnehmende Größe. Solange die Bedingung `n > 0` gilt, ist `n` positiv, also nicht negativ. In jedem Durchlauf wird `n` durch `n / 10` ersetzt, und für jede positive ganze Zahl ist der Quotient kleiner als die Zahl selbst. Damit sinkt `n` in jedem Durchlauf um mindestens 1, und die Schleife endet für jede Eingabe. Für 4711 sinkt `n` sogar viel schneller, weil jeder Durchlauf eine Ziffer entfernt.
 
-Warum verlangt das Argument eine ganze Zahl? Eine Gleitkommazahl kann unendlich oft kleiner werden, ohne eine Grenze zu unterschreiten, etwa wenn sie in jedem Schritt halbiert wird. Bei Gleitkommagrößen braucht man deshalb ein anderes Argument, etwa einen Zähler, der die Durchläufe begrenzt. Das Argument beweist übrigens nur, dass die Schleife endet, nicht, dass sie das Richtige berechnet. Für die Einstiegsfrage nutzen wir es auf der nächsten Folie.
+Warum verlangt das Argument eine ganze Zahl? Eine reelle Zahl kann unendlich oft kleiner werden, ohne eine Grenze zu unterschreiten, etwa wenn sie in jedem Schritt halbiert wird. Ein `double` hat zwar nur endlich viele Werte, doch wegen der Rundung kann er stehen bleiben, statt weiter zu sinken: `u = 0.9 * u` verändert einen sehr kleinen Wert irgendwann nicht mehr. Bei Gleitkommagrößen braucht man deshalb ein anderes Argument, etwa eine ganzzahlige Hilfsgröße oder einen Zähler, der die Durchläufe begrenzt. Das Argument beweist übrigens nur, dass die Schleife endet, nicht, dass sie das Richtige berechnet. Für die Einstiegsfrage nutzen wir es auf der nächsten Folie.
 :::
 
 ## Auflösung der Einstiegsfrage
@@ -220,11 +220,11 @@ while (fuel >= 4) {         // nicht: fuel != 0
 - Abnehmende Größe für `fuel >= 4`: `fuel` selbst, sinkt um 4
 
 ::: notes
-Jetzt lässt sich die Einstiegsfrage beantworten. Der volle Verbrauch ist 12 Sekunden lang gedeckt: Nach 12 Sekunden sind 48 l verbraucht, 2 l bleiben übrig, und die reichen für eine weitere volle Sekunde nicht. Wer 12,5 s angegeben hat, hat richtig geteilt, aber übersehen, dass die Simulation in ganzen Sekunden rechnet; 13 s wäre eine Sekunde, in der nur 2 statt 4 l zur Verfügung stehen.
+Jetzt lässt sich die Einstiegsfrage beantworten. Der volle Verbrauch ist 12 Sekunden lang gedeckt: Nach 12 Sekunden sind 48 l verbraucht, 2 l bleiben übrig, und die reichen für eine weitere volle Sekunde nicht. Wer 12,5 s angegeben hat, hat richtig geteilt, aber übersehen, dass die Simulation in ganzen Sekunden rechnet; 13 s wäre eine Sekunde, in der nur 2 statt 4 l zur Verfügung stehen. Die Engine rechnet dagegen in Schritten von 0,1 s; dort reichen 50 l bei Stufe 4 für 12,5 s. Die 12 s gelten also für das Modell der Frage mit ganzen Sekunden.
 
-Wichtiger ist die Bedingung. Mit `fuel != 0` läuft die Schleife so: 50, 46, 42, und so weiter bis 6 und 2. Im nächsten Durchlauf springt der Wert von 2 auf −2, die Null wird übersprungen. Die Bedingung `fuel != 0` ist für −2 wahr, ebenso für −6, −10 und alle weiteren Werte; die Schleife endet nicht regulär. Weil `fuel` ein vorzeichenbehafteter `int` ist, würde der Wert nach sehr vielen Durchläufen den Wertebereich unterschreiten, was nach Termin 2 undefiniertes Verhalten ist. Mit `fuel > 0` würde die Schleife zwar enden, aber erst nach 13 Durchläufen und mit −2 l im Tank, weil auch der Durchlauf mit nur 2 l mitgezählt würde. Richtig ist die Bedingung, die genau das ausdrückt, was gefragt ist: Der Tank gibt noch volle 4 l her, also `fuel >= 4`.
+Wichtiger ist die Bedingung. Mit `fuel != 0` läuft die Schleife so: 50, 46, 42, und so weiter bis 6 und 2. Im nächsten Durchlauf springt der Wert von 2 auf −2, die Null wird übersprungen. Die Bedingung `fuel != 0` ist für −2 wahr, ebenso für −6, −10 und alle weiteren Werte; die Schleife endet nicht regulär. Weil `fuel` ein vorzeichenbehafteter `int` ist, würde der Wert nach sehr vielen Durchläufen den Wertebereich unterschreiten, was nach Termin 2 undefiniertes Verhalten ist. Mit `fuel > 0` endet die Schleife. Diese Bedingung setzt „Tank nicht leer“ wörtlich richtig um, zählt aber 13 Durchläufe und endet mit −2 l im Tank, weil auch die Sekunde mit nur 2 l mitgezählt wird. Gefragt war aber nach den Sekunden mit vollem Verbrauch. Richtig ist deshalb die Bedingung, die genau diese Anforderung ausdrückt: Der Tank gibt noch volle 4 l her, also `fuel >= 4`. Die Lehre daraus: Eine Schleifenbedingung leitet man aus der Anforderung ab, nicht aus einer umgangssprachlichen Beschreibung.
 
-Mit dem Argument der vorigen Folie lässt sich die Terminierung begründen: `fuel` ist eine ganze Zahl, die nicht negativ ist, solange `fuel >= 4` gilt, und die in jedem Durchlauf um 4 sinkt. Die anfängliche Vorstellung, eine Bedingung auf genau 0 erkenne einen leeren Tank zuverlässig, ist damit korrigiert: Sie funktioniert nur, wenn der Zähler die 0 garantiert trifft, etwa in Schritten von 1. Formulieren Sie Abbruchbedingungen deshalb mit `<`, `<=`, `>` oder `>=` statt mit `==` oder `!=`.
+Mit dem Argument der vorigen Folie lässt sich die Terminierung begründen: `fuel` ist eine ganze Zahl, die nicht negativ ist, solange `fuel >= 4` gilt, und die in jedem Durchlauf um 4 sinkt. Die anfängliche Vorstellung, eine Bedingung auf genau 0 erkenne einen leeren Tank zuverlässig, ist damit korrigiert: Sie funktioniert nur, wenn der Zähler die 0 garantiert trifft, etwa in Schritten von 1. Formulieren Sie Schleifenbedingungen deshalb mit `<`, `<=`, `>` oder `>=` statt mit `==` oder `!=`.
 :::
 
 ## Typische Fehler bei `while`
@@ -278,7 +278,9 @@ Die `do`-`while`-Schleife prüft ihre Bedingung erst am Ende eines Durchlaufs (C
 
 Das Semikolon nach `while (Bedingung)` ist Pflicht und wird oft vergessen, weil `while`- und `for`-Köpfe kein Semikolon haben. Merken Sie sich: Die `do`-`while`-Schleife ist eine vollständige Anweisung, und Anweisungen enden mit einem Semikolon. Eine zweite Falle: Eine Variable, die erst im Rumpf deklariert wird, gibt es in der Bedingung nicht mehr, weil ihr Gültigkeitsbereich an der schließenden Klammer endet. Variablen, die die Bedingung braucht, deklariert man deshalb vor der Schleife.
 
-Das Beispiel zählt die Ziffern einer nicht negativen ganzen Zahl. Für 4711 läuft die Schleife viermal: 471, 47, 4, 0. Interessant ist der Randfall 0: Die Zahl 0 hat eine Ziffer, und genau das liefert die fußgesteuerte Schleife, weil sie einmal läuft, bevor sie die Bedingung prüft. Eine `while`-Schleife mit derselben Bedingung würde für 0 gar nicht laufen und 0 Ziffern melden. Hier passt die `do`-`while`-Schleife zur Aufgabe; die Werte haben wir mit GCC 13.3 geprüft.
+Das Beispiel zählt die Ziffern einer nicht negativen ganzen Zahl. Für 4711 läuft die Schleife viermal: 471, 47, 4, 0. Interessant ist der Randfall 0: Die Zahl 0 hat eine Ziffer, und genau das liefert die fußgesteuerte Schleife, weil sie einmal läuft, bevor sie die Bedingung prüft. Eine `while`-Schleife mit derselben Bedingung würde für 0 gar nicht laufen und 0 Ziffern melden. Hier passt die `do`-`while`-Schleife zur Aufgabe.
+
+In einer Wertetabelle für eine fußgesteuerte Schleife beginnt jede Zeile mit dem Durchlauf: Man notiert zuerst die Werte nach dem Rumpf und dann das Ergebnis der Prüfung, die mit genau diesen Werten erfolgt. Für 4711 lauten die Zeilen `n` = 471, `ziffern` = 1, wahr; 47, 2, wahr; 4, 3, wahr; 0, 4, falsch. Hier gibt es so viele Prüfungen wie Durchläufe, nicht eine mehr.
 :::
 
 ## `while` oder `do`-`while`?
@@ -328,7 +330,7 @@ Zähler um 1 zu erhöhen oder zu verringern ist in Schleifen so häufig, dass C 
 
 Steht der Operator in einem größeren Ausdruck, kommt es auf seine Stellung an. Beim Postfix-Inkrement `i++` ist der Wert des Ausdrucks der alte Wert von `i`; erst danach wird `i` erhöht. Beim Präfix-Inkrement `++i` wird `i` zuerst erhöht, und der Wert des Ausdrucks ist der neue Wert. Im Beispiel erhält `a` den alten Wert 5, danach ist `i` gleich 6. In der nächsten Zeile wird `i` zuerst auf 7 erhöht, und `b` erhält 7. Solche Zeilen müssen Sie lesen können, weil sie in fremdem Code und in Klausuraufgaben vorkommen.
 
-In eigenem Code verwenden wir `++` und `--` nur als eigenständige Anweisung oder im Kopf einer `for`-Schleife. Der Grund ist eine Regel des C-Standards: Wird dieselbe Variable in einem Ausdruck verändert und ohne festgelegte Reihenfolge noch einmal verwendet oder verändert, ist das Verhalten undefiniert (C17, Abschnitt 6.5, Absatz 2). `i = i++;` ist so ein Fall; ebenso `a[i] = i++;` oder `printf("%d %d", i, i++);`. Verschiedene Compiler oder Optimierungsstufen liefern verschiedene Ergebnisse, und keines davon ist „richtig“. Wer `++` nur allein verwendet, gerät gar nicht erst in diese Lage.
+In eigenem Code verwenden wir `++` und `--` nur als eigenständige Anweisung oder im Kopf einer `for`-Schleife. Der Grund ist eine Regel des C-Standards: Wird dieselbe Variable in einem Ausdruck verändert und ohne festgelegte Reihenfolge noch einmal verwendet oder verändert, ist das Verhalten undefiniert (C17, Abschnitt 6.5, Absatz 2). `i = i++;` ist so ein Fall, ebenso `printf("%d %d", i, i++);`. Verschiedene Compiler oder Optimierungsstufen liefern verschiedene Ergebnisse, und keines davon ist „richtig“. Wer `++` nur allein verwendet, gerät gar nicht erst in diese Lage.
 :::
 
 ## Übung A: Wertetabellen
@@ -348,7 +350,7 @@ Wertetabelle mit einer Zeile je Prüfung. Ohne Rechner.
 
 b) `int n = 5, k = 0; do { n = n - 2; k++; } while (n > 0);`: Nach den Durchläufen ist `n` gleich 3, 1, −1; die Prüfungen mit 3 und 1 sind wahr, mit −1 falsch. Ergebnis: 3 Durchläufe, `n = -1`, `k = 3`. Beginnt `n` mit 0, läuft die fußgesteuerte Schleife trotzdem einmal: `n = -2`, `k = 1`. Eine `while`-Schleife mit derselben Bedingung liefe gar nicht, `k` bliebe 0.
 
-c) `int i = 0; while (i++ < 3) { printf("%d ", i); }`: Verglichen wird der alte Wert, erhöht wird danach. Prüfungen mit 0, 1, 2 wahr, ausgegeben werden die neuen Werte 1, 2, 3; die Prüfung mit 3 ist falsch, erhöht aber trotzdem auf 4. Ausgabe `1 2 3`, danach `i = 4`. Mit `++i < 3` wird zuerst erhöht: Vergleiche mit 1 und 2 wahr, Ausgabe `1 2`, der Vergleich mit 3 ist falsch, danach `i = 3`. Alle Werte haben wir mit GCC 13.3 geprüft. Die Bedingung `i++ < 3` ist erlaubt und wohldefiniert, weil `i` nur einmal vorkommt; in eigenem Code schreiben wir den Zähler trotzdem lieber getrennt.
+c) `int i = 0; while (i++ < 3) { printf("%d ", i); }`: Verglichen wird der alte Wert, erhöht wird danach. Prüfungen mit 0, 1, 2 wahr, ausgegeben werden die neuen Werte 1, 2, 3; die Prüfung mit 3 ist falsch, erhöht aber trotzdem auf 4. Ausgabe `1 2 3`, danach `i = 4`. Mit `++i < 3` wird zuerst erhöht: Vergleiche mit 1 und 2 wahr, Ausgabe `1 2`, der Vergleich mit 3 ist falsch, danach `i = 3`. Die Bedingung `i++ < 3` ist erlaubt und wohldefiniert, weil `i` nur einmal vorkommt; in eigenem Code schreiben wir den Zähler trotzdem lieber getrennt.
 
 *Typische Fehler:* in a) den Durchlauf mit `i = 27` mitzählen; in b) bei `n = 0` „kein Durchlauf“ angeben; in c) übersehen, dass auch die letzte, falsche Prüfung `i` noch erhöht.
 :::
@@ -364,7 +366,7 @@ c) `int i = 0; while (i++ < 3) { printf("%d ", i); }`: Verglichen wird der alte 
 
 Mit `while` lässt sich diese Reihe ohne Weiteres erzeugen: Zähler vor der Schleife anlegen, in der Bedingung prüfen, im Rumpf erhöhen. Die drei Angaben stehen dann aber an drei verschiedenen Stellen, und gerade die Erhöhung am Ende des Rumpfs wird leicht vergessen, wie der Fehler (2) auf der Folie „Typische Fehler bei `while`“ gezeigt hat. Die `for`-Schleife fasst alle drei Angaben im Schleifenkopf zusammen. Sie ist deshalb die übliche Form für Zählvorgänge, bei denen die Zahl der Durchläufe vorher feststeht oder ein Zähler im Mittelpunkt steht.
 
-In diesem Abschnitt lernen Sie die `for`-Schleife, ihre Gleichwertigkeit mit `while`, typische Fehler beim Zählen, die Anweisungen `break` und `continue` und verschachtelte Schleifen. Zum Schluss stellen wir alle drei Schleifen als Struktogramm dar. Übung B fragt für mehrere Schleifenköpfe, ob und nach wie vielen Durchläufen sie enden.
+In diesem Abschnitt lernen Sie die `for`-Schleife, ihre Gleichwertigkeit mit `while`, typische Fehler beim Zählen und verschachtelte Schleifen. Zum Schluss stellen wir alle drei Schleifen als Struktogramm dar. In Übung B entscheiden Sie für mehrere Schleifenköpfe, ob und nach wie vielen Durchläufen sie enden, und schreiben selbst eine verschachtelte Zählschleife.
 :::
 
 ## Die `for`-Schleife
@@ -387,7 +389,7 @@ printf("Liftoff!\n");
 ::: notes
 Der Kopf der `for`-Schleife enthält in runden Klammern drei Teile, getrennt durch Semikolons (C17, Abschnitt 6.8.5.3). Die Initialisierung wird genau einmal vor der Schleife ausgeführt; meist legt sie die Zählvariable an. Die Bedingung wird vor jedem Durchlauf geprüft, genau wie bei `while`; die `for`-Schleife ist also ebenfalls kopfgesteuert und kann keinmal laufen. Der Schritt wird nach jedem Durchlauf ausgeführt, unmittelbar vor der nächsten Prüfung; meist erhöht oder verringert er den Zähler.
 
-Das Beispiel ist der Countdown für den Start der Sonde. Die Initialisierung legt `int i = 10` an. Die Bedingung `i > 0` ist für 10 bis 1 wahr, und der Schritt `i--` verringert den Zähler nach jedem Durchlauf. Ausgegeben werden also die Zahlen 10 bis 1, danach ist `i` gleich 0, die Bedingung ist falsch, und nach der Schleife erscheint „Liftoff!“. Die Ausgabe unter dem Code haben wir mit GCC 13.3 erzeugt.
+Das Beispiel ist der Countdown für den Start der Sonde. Die Initialisierung legt `int i = 10` an. Die Bedingung `i > 0` ist für 10 bis 1 wahr, und der Schritt `i--` verringert den Zähler nach jedem Durchlauf. Ausgegeben werden also die Zahlen 10 bis 1, danach ist `i` gleich 0, die Bedingung ist falsch, und nach der Schleife erscheint „Liftoff!“.
 
 Eine Besonderheit hat die Zählvariable: Wird sie wie hier im Schleifenkopf deklariert, existiert sie nur innerhalb der Schleife. Nach der schließenden Klammer kennt der Compiler `i` nicht mehr. Das ist meist erwünscht, weil der Zähler außerhalb nichts zu suchen hat. Braucht man den Endwert nach der Schleife, etwa um zu wissen, bei welchem Wert abgebrochen wurde, deklariert man die Variable vor der Schleife und lässt die Initialisierung im Kopf weg oder schreibt nur `i = 10`. Diese Schreibweise mit `int` im Kopf gibt es seit C99.
 :::
@@ -395,22 +397,25 @@ Eine Besonderheit hat die Zählvariable: Wird sie wie hier im Schleifenkopf dekl
 ## `for` und `while` sind gleichwertig
 
 ```c
-for (A; B; C) {          // ist gleichwertig zu:   A;
-    Rumpf;               //                        while (B) {
-}                        //                            Rumpf;
-                         //                            C;
-                         //                        }
+for (A; B; C) {
+    Rumpf;
+}
+// ist gleichwertig zu:
+{
+    A;
+    while (B) {
+        Rumpf;
+        C;
+    }
+}
 ```
 
 - Faustregel: `for` zum Zählen, `while` für Zustände
-- Ausnahme: `continue` springt in `for` zum Schritt `C`, in `while` direkt zur Bedingung
 
 ::: notes
-Jede `for`-Schleife lässt sich in eine `while`-Schleife umschreiben und umgekehrt. Die Umformung zeigt die Folie, links die `for`-Schleife, rechts in den Kommentaren die gleichwertige `while`-Schleife: Die Initialisierung `A` wandert vor die Schleife, die Bedingung `B` in den Kopf der `while`-Schleife, und der Schritt `C` ans Ende des Rumpfs. Beide Schleifen sind damit gleich mächtig; welche man wählt, ist eine Frage der Lesbarkeit. Die Faustregel lautet: `for`, wenn die Zahl der Durchläufe feststeht oder ein Zähler im Mittelpunkt steht, `while`, wenn ein Zustand im Mittelpunkt steht und die Zahl der Durchläufe offen ist.
+Jede `for`-Schleife lässt sich in eine `while`-Schleife umschreiben und umgekehrt. Die Umformung zeigt die Folie, oben die `for`-Schleife, darunter die gleichwertige `while`-Schleife: Die Initialisierung `A` wandert vor die Schleife, die Bedingung `B` in den Kopf der `while`-Schleife, und der Schritt `C` ans Ende des Rumpfs. Die äußeren geschweiften Klammern sorgen dafür, dass eine in `A` deklarierte Zählvariable wie bei `for` nach der Schleife nicht mehr sichtbar ist. Beide Schleifen sind damit gleich mächtig; welche man wählt, ist eine Frage der Lesbarkeit. Die Faustregel lautet: `for`, wenn die Zahl der Durchläufe feststeht oder ein Zähler im Mittelpunkt steht, `while`, wenn ein Zustand im Mittelpunkt steht und die Zahl der Durchläufe offen ist.
 
-Die Faustregel ist kein Gesetz. Die Quersumme lässt sich auch als `for (; n > 0; n = n / 10)` schreiben: ohne Initialisierung, mit der Bedingung in der Mitte und dem Entfernen der letzten Ziffer als Schritt. Das zeigt, dass der Schritt nicht immer `i++` sein muss, sondern jede Anweisung sein darf, die zur Wiederholung gehört. Ob diese Form lesbarer ist als die `while`-Fassung, ist Geschmackssache.
-
-Eine Ausnahme verdient Aufmerksamkeit, weil sie beim Umschreiben Fehler erzeugt: die Anweisung `continue`, die wir gleich einführen. Sie beendet den aktuellen Durchlauf vorzeitig. In einer `for`-Schleife springt sie zum Schritt `C`, der Zähler wird also trotzdem erhöht. In der umgeschriebenen `while`-Schleife steht `C` aber am Ende des Rumpfs, und `continue` springt direkt zur Bedingung, an `C` vorbei. Enthält die Schleife ein `continue`, wird aus einer korrekten `for`-Schleife beim mechanischen Umschreiben leicht eine Endlosschleife.
+Die Faustregel ist kein Gesetz. Die Quersumme lässt sich auch als `for (; n > 0; n = n / 10)` schreiben: ohne Initialisierung, mit der Bedingung in der Mitte und dem Entfernen der letzten Ziffer als Schritt. Das zeigt, dass der Schritt nicht immer `i++` sein muss, sondern jede Anweisung sein darf, die zur Wiederholung gehört, und dass Teile des Kopfs fehlen dürfen. Ob diese Form lesbarer ist als die `while`-Fassung, ist Geschmackssache. Eine Ausnahme von der Gleichwertigkeit beim mechanischen Umschreiben lernen Sie im letzten Abschnitt mit der Anweisung `continue` kennen.
 :::
 
 ## Typische Fehler beim Zählen
@@ -434,38 +439,9 @@ Auch bei `for`-Schleifen gibt es wiederkehrende Fehler. (1) ist das „Semikolon
 
 (2) und (3) sind Off-by-one-Fehler, also Fehler um genau einen Durchlauf; im Deutschen spricht man auch vom Zaunpfahlfehler, weil ein Zaun von 10 m mit einem Pfahl je Meter 11 Pfähle braucht, nicht 10. Soll eine Schleife zehnmal laufen, zählt man entweder von 0 bis 9 mit `i < 10` oder von 1 bis 10 mit `i <= 10`. Die Mischformen sind falsch: Von 1 an mit `< 10` sind es 9 Durchläufe, von 0 an mit `<= 10` sind es 11. In C ist das Zählen ab 0 mit `<` die übliche Form, weil die Plätze eines Arrays, die Termin 6 einführt, ab 0 nummeriert sind; dort ist ein Durchlauf zu viel kein harmloser Fehler, sondern ein Zugriff auf Speicher, der nicht zum Array gehört.
 
-Die Anzahl der Durchläufe einer Zählschleife mit Schrittweite 1 berechnet man als Endwert minus Startwert, bei `<=` plus 1. Bei anderen Schrittweiten zählt man am sichersten die Werte in einer kurzen Wertetabelle.
+Die Anzahl der Durchläufe einer aufwärts zählenden Schleife mit Schrittweite 1 berechnet man als Grenze in der Bedingung minus Startwert, bei `<=` plus 1, und mindestens 0: `for (int i = 3; i < 10; i++)` läuft $10 - 3 = 7$-mal. Bei anderen Schrittweiten zählt man am sichersten die Werte in einer kurzen Wertetabelle.
 
-(4) Der Zähler wird zusätzlich im Rumpf verändert. Das ist erlaubt, macht den Ablauf aber schwer nachvollziehbar, weil der Kopf nicht mehr die ganze Wahrheit sagt. Wer Werte überspringen oder vorzeitig aufhören will, verwendet `continue` bzw. `break` oder gleich eine `while`-Schleife.
-:::
-
-## `break` und `continue`
-
-```c
-// break: erste Messung über dem Grenzwert suchen
-int i;
-for (i = 0; i < anzahl; i++) {
-    scanf("%lf", &wert);
-    if (wert > grenze) {
-        break;               // Schleife sofort verlassen
-    }
-}
-
-// continue: ungültige Messwerte überspringen
-for (int k = 0; k < 10; k++) {
-    if (scanf("%lf", &wert) != 1 || wert < 0.0) {
-        continue;            // weiter mit k++
-    }
-    summe = summe + wert;
-}
-```
-
-::: notes
-Zwei Anweisungen verändern den Ablauf einer Schleife von innen. `break` beendet die Schleife sofort; das Programm macht nach der schließenden Klammer der Schleife weiter, und der Rest des aktuellen Durchlaufs entfällt. Man verwendet es wie eine Notbremse: wenn man gefunden hat, was man sucht, oder wenn ein Fehler weiteres Wiederholen sinnlos macht. Im ersten Beispiel liest die Schleife höchstens `anzahl` Messwerte und bricht beim ersten Wert über dem Grenzwert ab. Weil `i` vor der Schleife deklariert ist, steht der Index des Treffers danach noch zur Verfügung; ist `i` gleich `anzahl`, wurde kein Wert gefunden. Die Beispiele lassen die Deklaration der übrigen Variablen und die Prüfung von `scanf` im ersten Fall weg; es sind Ausschnitte.
-
-`continue` beendet nur den aktuellen Durchlauf. In einer `for`-Schleife springt es zum Schritt, hier `k++`, in `while` und `do`-`while` zur Bedingung. Im zweiten Beispiel werden zehn Messwerte gelesen; Eingaben, die keine Zahl oder negativ sind, werden übersprungen und nicht zur Summe addiert. Das kennen Sie aus Termin 3: Die Kurzschlussauswertung sorgt dafür, dass `wert < 0.0` nur nach erfolgreichem Lesen geprüft wird. Achtung: Ist die Eingabe keine Zahl, bleibt sie im Eingabepuffer und wird beim nächsten `scanf` erneut gefunden; die Schleife endet hier trotzdem, weil sie nach zehn Durchläufen aufhört.
-
-Zwei Regeln für beide Anweisungen: Sie wirken nur auf die innerste Schleife, in der sie stehen. Ein `break` in einer inneren Schleife beendet nicht die äußere; dafür braucht man eine zusätzliche Variable. Und in einer `switch`-Anweisung innerhalb einer Schleife beendet `break` nur das `switch`, nicht die Schleife.
+(4) Der Zähler wird zusätzlich im Rumpf verändert. Das ist erlaubt, macht den Ablauf aber schwer nachvollziehbar, weil der Kopf nicht mehr die ganze Wahrheit sagt. Wer Werte überspringen oder vorzeitig aufhören will, verwendet eine `while`-Schleife oder die Anweisungen `continue` und `break`, die der letzte Abschnitt einführt.
 :::
 
 ## Verschachtelte Schleifen: unabhängig
@@ -491,11 +467,11 @@ Die innere Schleife läuft bei **jedem** Durchlauf der äußeren vollständig: $
 ::: notes
 Der Rumpf einer Schleife darf selbst eine Schleife enthalten. Man spricht von verschachtelten Schleifen. Die innere Schleife läuft bei jedem Durchlauf der äußeren vollständig von vorn bis hinten. Ein Bild dafür ist eine Uhr: Der Stundenzeiger rückt erst einen Schritt weiter, wenn der Minutenzeiger eine ganze Runde gemacht hat.
 
-Im Beispiel sind die beiden Schleifen unabhängig voneinander: Die Grenze der inneren Schleife ist eine feste Zahl. Die äußere Schleife zählt die Zeilen, die innere die Spalten. Für jede der 3 Zeilen gibt die innere Schleife 5 Sterne aus, insgesamt also $3 \cdot 5 = 15$ Sterne. Die Ausgabe darunter haben wir mit GCC 13.3 erzeugt.
+Im Beispiel sind die beiden Schleifen unabhängig voneinander: Die Grenze der inneren Schleife ist eine feste Zahl. Die äußere Schleife zählt die Zeilen, die innere die Spalten. Für jede der 3 Zeilen gibt die innere Schleife 5 Sterne aus, insgesamt also $3 \cdot 5 = 15$ Sterne.
 
 Achten Sie auf `printf("\n")`: Es gehört zur äußeren Schleife, steht aber nach der inneren. So entsteht nach jeder Zeile ein Zeilenumbruch. Stünde es in der inneren Schleife, käme jeder Stern auf eine eigene Zeile, insgesamt 15 Zeilen mit je einem Stern; stünde es nach der äußeren Schleife, kämen alle 15 Sterne in eine einzige Zeile. Solche Verwechslungen sind einer der häufigsten Fehler bei verschachtelten Schleifen und lassen sich mit sauberer Einrückung und geschweiften Klammern vermeiden.
 
-Die Engine zeichnet die Animation genau so: In `draw_scene` läuft eine äußere Schleife über die Zeilen des Bildschirms und eine innere über die Spalten, wie bei einem Röhrenfernseher, der das Bild zeilenweise aufbaut.
+Auch die Engine verschachtelt Schleifen: In `draw_scene` läuft eine äußere Schleife über die Spalten des Bildschirms und für jede Spalte eine innere über die Zeilen unterhalb der Geländelinie, die mit Zeichen für den Boden gefüllt werden.
 :::
 
 ## Verschachtelte Schleifen: abhängig
@@ -522,7 +498,7 @@ Durchläufe des inneren Rumpfs: $1 + 2 + 3 + 4 = 10$
 ::: notes
 Hier hängt die innere Schleife von der äußeren ab: Ihre Grenze ist keine feste Zahl mehr, sondern der Zähler `z` der äußeren Schleife. Die innere Schleife läuft bis `s <= z`, also in Zeile 0 einmal, in Zeile 1 zweimal, in Zeile 2 dreimal und in Zeile 3 viermal. Es entsteht ein Dreieck mit $1 + 2 + 3 + 4 = 10$ Sternen.
 
-Wie oft der Rumpf einer verschachtelten Schleife insgesamt läuft, bestimmt man allgemein, indem man für jeden Wert des äußeren Zählers die Durchläufe der inneren Schleife zählt und diese Anzahlen addiert. Bei unabhängigen Schleifen ist das ein einfaches Produkt, bei abhängigen eine Summe, die sich wie hier oft mit einer Formel zusammenfassen lässt: $1 + 2 + \ldots + n = n(n+1)/2$. Genau das verlangt Übung B.
+Wie oft der Rumpf einer verschachtelten Schleife insgesamt läuft, bestimmt man allgemein, indem man für jeden Wert des äußeren Zählers die Durchläufe der inneren Schleife zählt und diese Anzahlen addiert. Bei unabhängigen Schleifen ist das ein einfaches Produkt, bei abhängigen eine Summe, die sich wie hier oft mit einer Formel zusammenfassen lässt: $1 + 2 + \ldots + n = n(n+1)/2$. In Übung B schreiben Sie selbst eine abhängige Verschachtelung.
 
 Abhängige Verschachtelungen sind keine Spielerei. Sie kommen überall vor, wo jedes Element mit jedem späteren verglichen wird, etwa beim Sortieren in Termin 9. Die Zahl der Durchläufe wächst dann ungefähr mit dem Quadrat der Anzahl der Elemente, was Termin 9 unter dem Stichwort Komplexität aufgreift. In Labor 4 zeichnen Sie in einer Zusatzaufgabe ein Höhenprofil als Balkendiagramm aus Zeichen; dort bestimmt ein berechneter Wert, wie viele Zeichen eine Zeile erhält.
 :::
@@ -537,28 +513,39 @@ Abhängige Verschachtelungen sind keine Spielerei. Sie kommen überall vor, wo j
 ::: notes
 In Termin 3 haben Sie das Struktogramm für Folgen und Verzweigungen kennengelernt. Für Schleifen kennt die Norm DIN 66261 eigene Symbole. Eine Schleife ist ein Rahmen, der links einen senkrechten Balken hat; rechts daneben steht eingerückt der Rumpf, der aus beliebigen weiteren Blöcken bestehen kann. Der Balken bedeutet: Alles, was er umschließt, wird wiederholt.
 
-Bei der kopfgesteuerten Schleife, links, steht die Bedingung im oberen Teil des Rahmens, vor dem Rumpf; das entspricht `while`. Das Beispiel ist die Tank-Schleife aus der Einstiegsfrage. Bei der fußgesteuerten Schleife, in der Mitte, steht die Bedingung im unteren Teil, nach dem Rumpf; das entspricht `do`-`while`, hier das Zählen der Ziffern. Die Zählschleife, rechts, wird wie eine kopfgesteuerte Schleife gezeichnet, nur dass die Bedingung als Zählbereich formuliert ist, etwa „für i = 0 bis n − 1“; das entspricht einer `for`-Schleife. Die Summe der Werte `wert[i]` ist ein Vorgriff auf Arrays aus Termin 6.
+Bei der kopfgesteuerten Schleife, links, steht die Bedingung im oberen Teil des Rahmens, vor dem Rumpf; das entspricht `while`. Das Beispiel ist die Tank-Schleife aus der Einstiegsfrage. Bei der fußgesteuerten Schleife, in der Mitte, steht die Bedingung im unteren Teil, nach dem Rumpf; das entspricht `do`-`while`, hier das Zählen der Ziffern. Die Zählschleife, rechts, wird wie eine kopfgesteuerte Schleife gezeichnet, nur dass die Bedingung als Zählbereich formuliert ist, hier „für i = 10 abwärts bis 1“; das entspricht der `for`-Schleife des Countdowns.
 
-Die Bedingung wird im Struktogramm üblicherweise als „solange …“ formuliert, also als Bedingung zum Weitermachen, genau wie in C. Manche Lehrbücher schreiben bei der fußgesteuerten Schleife „bis …“ mit der umgekehrten Bedingung; achten Sie darauf, welche Konvention eine Aufgabe verwendet. Wir schreiben immer „solange“. Wie in Termin 3 gilt: Jeder Block hat genau einen Eingang und einen Ausgang. Ein `break` aus der Mitte einer Schleife lässt sich im Struktogramm deshalb nur umständlich darstellen; das ist einer der Gründe, `break` sparsam zu verwenden. Auf dem Übungsblatt zeichnen Sie ein Struktogramm zu einer Schleife.
+Die Bedingung wird im Struktogramm üblicherweise als „solange …“ formuliert, also als Bedingung zum Weitermachen, genau wie in C. Manche Lehrbücher schreiben bei der fußgesteuerten Schleife „bis …“ mit der umgekehrten Bedingung; achten Sie darauf, welche Konvention eine Aufgabe verwendet. Wir schreiben immer „solange“. Wie in Termin 3 gilt: Jeder Block hat genau einen Eingang und einen Ausgang. Für den vorzeitigen Ausstieg aus der Mitte einer Schleife, den Sie im letzten Abschnitt mit `break` kennenlernen, und für eine Schleife ohne Bedingung sieht die Norm zwar eigene Symbole vor; wir verwenden sie im Kurs nicht. Ein Ablauf bleibt am übersichtlichsten, wenn jede Schleife über ihre Bedingung verlassen wird; das ist einer der Gründe, `break` sparsam zu verwenden. Auf dem Übungsblatt zeichnen Sie ein Struktogramm zu einer Schleife.
 :::
 
-## Übung B: Endet die Schleife?
+## Übung B: Zählschleifen
 
 **Übungsblatt 4, Aufgabe 2** · Bearbeitung 12 min · Besprechung 8 min
 
-a) Vier Schleifenköpfe: Endet die Schleife? Wenn ja, nach wie vielen Durchläufen, und welche Werte nimmt der Zähler an?
-b) Wie oft läuft der innere Rumpf einer abhängigen Verschachtelung?
+a) Vier Schleifenköpfe: Endet die Schleife? Wenn ja, nach wie vielen Durchläufen, und welche Werte nimmt der Zähler an? Bei einer Endlosschleife: Warum bleibt die Bedingung wahr?
+b) Zwei verschachtelte `for`-Schleifen schreiben, die ein Zahlenmuster ausgeben
 
-Begründen Sie bei einer Endlosschleife, warum die Bedingung wahr bleibt.
+Ohne Rechner.
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Teilaufgaben einzeln. Nutzen Sie für jede Schleife eine kurze Wertetabelle der Zählerwerte. Vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn.
+*Ablauf:* Bearbeiten Sie die Teilaufgaben einzeln. Nutzen Sie in a) für jede Schleife eine kurze Wertetabelle der Zählerwerte. Schreiben Sie b) auf Papier und prüfen Sie Ihre Lösung, indem Sie sie für `n = 2` von Hand ausführen. Vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn.
 
-*Musterlösung:* a) (1) `for (int i = 0; i < 10; i += 3)`: Werte 0, 3, 6, 9, also 4 Durchläufe; die Prüfung mit 12 ist falsch. `i += 3` ist die Kurzform aus Termin 2 für `i = i + 3`. (2) `for (int i = 10; i >= 0; i -= 2)`: Werte 10, 8, 6, 4, 2, 0, also 6 Durchläufe; die Prüfung mit −2 ist falsch. (3) `for (int i = 1; i != 10; i += 2)`: Die Werte 1, 3, 5, 7, 9, 11, … sind alle ungerade und überspringen die 10; die Bedingung bleibt wahr. Die Schleife endet nicht regulär; nach sehr vielen Durchläufen überschreitet `i` den Wertebereich von `int`, was undefiniert ist. (4) `for (double x = 0.0; x != 1.0; x += 0.1)`: 0,1 ist im Dualsystem nicht exakt darstellbar (Termin 2). Nach zehn Additionen ist `x` gleich 0,9999999999999999 und nicht 1,0; danach wächst `x` weiter und trifft 1,0 nie. Die Schleife endet nicht. Gemessen mit GCC 13.3; die Begründung gilt für jede Darstellung nach IEEE 754.
+*Musterlösung:* a) (1) `for (int i = 0; i < 10; i += 3)`: Werte 0, 3, 6, 9, also 4 Durchläufe; die Prüfung mit 12 ist falsch. `i += 3` ist die Kurzform aus Termin 2 für `i = i + 3`. (2) `for (int i = 10; i >= 0; i -= 2)`: Werte 10, 8, 6, 4, 2, 0, also 6 Durchläufe; die Prüfung mit −2 ist falsch. (3) `for (int i = 1; i != 10; i += 2)`: Die Werte 1, 3, 5, 7, 9, 11, … sind alle ungerade und überspringen die 10; die Bedingung bleibt wahr. Die Schleife endet nicht regulär; nach sehr vielen Durchläufen überschreitet `i` den Wertebereich von `int`, was undefiniert ist. (4) `for (double x = 0.0; x != 1.0; x += 0.1)`: Verlassen kann man sich auf ein Ende nach zehn Durchläufen nicht. 0,1 ist im Dualsystem nicht exakt darstellbar (Termin 2), und jede Addition wird gerundet; ob die Summe den Wert 1,0 exakt trifft, hängt von diesen Rundungen ab. Tatsächlich ist `x` bei `double` nach zehn Additionen gleich 0,9999999999999999; danach wächst `x` über 1 hinaus und trifft 1,0 nie, die Schleife endet nicht. Bei `float` ergäbe sich 1,0000001, ebenfalls nicht 1.
 
-b) `for (int a = 0; a < 4; a++) { for (int b = a; b < 4; b++) { zaehler++; } }`: Für `a` = 0, 1, 2, 3 läuft die innere Schleife 4, 3, 2 bzw. 1 Mal, insgesamt 10 Mal. Allgemein für `n` statt 4: $n + (n-1) + \ldots + 1 = n(n+1)/2$.
+b) Eine mögliche Lösung:
 
-*Typische Fehler:* in (1) 3 oder 5 Durchläufe angeben; in (2) die 0 vergessen; in (3) und (4) „endet nach 5 bzw. 10 Durchläufen“, weil der Zähler die Grenze „ungefähr“ erreicht. Die Lehre aus (3) und (4): Abbruchbedingungen mit `<`, `<=`, `>`, `>=` formulieren und Gleitkommazähler vermeiden; besser einen ganzzahligen Zähler verwenden und den Gleitkommawert daraus berechnen, etwa `x = k * 0.1`.
+```c
+for (int z = n; z >= 1; z--) {        // Zeilen n, ..., 1
+    for (int s = z; s >= 1; s--) {    // Zahlen z, ..., 1
+        printf("%d ", s);
+    }
+    printf("\n");
+}
+```
+
+Die äußere Schleife zählt die Zeilen abwärts, die innere hängt von ihr ab und gibt in Zeile `z` die Zahlen von `z` bis 1 aus. Für `n = 0` ist die Bedingung `z >= 1` sofort falsch, und es erscheint nichts. Andere Lösungen sind richtig, wenn sie dasselbe ausgeben, etwa mit einer äußeren Schleife von 0 bis `n - 1` und dem Startwert `n - z` innen.
+
+*Typische Fehler:* in (1) die Prüfung mit 12 als Durchlauf zählen oder die 0 übersehen; in (2) die 0 vergessen; in (3) und (4) „endet nach 5 bzw. 10 Durchläufen“, weil der Zähler die Grenze „ungefähr“ erreicht; in b) `printf("\n")` in die innere Schleife setzen, innen immer bei `n` beginnen (Rechteck statt Dreieck) oder mit `z > 1` die letzte Zeile verlieren. Die Lehre aus (3) und (4): Schleifenbedingungen mit `<`, `<=`, `>`, `>=` formulieren und Gleitkommazähler vermeiden. Auch `x < 1.0` hilft nicht zuverlässig: Mit 0,9999999999999999 läuft die Schleife dann elfmal. Richtig ist ein ganzzahliger Zähler, aus dem man den Gleitkommawert berechnet, etwa `x = k * 0.1`.
 :::
 
 ## Gewollte und ungewollte Endlosschleifen
@@ -570,38 +557,14 @@ b) `for (int a = 0; a < 4; a++) { for (int b = a; b < 4; b++) { zaehler++; } }`:
 ::: notes
 Bisher war eine Schleife, die nie endet, immer ein Fehler. Das stimmt nicht allgemein. Ein Steuergerät in einem Fahrzeug, die Firmware einer Waschmaschine oder ein Webserver haben keinen natürlichen Endpunkt; sie wiederholen dieselbe Folge von Schritten, solange sie mit Strom versorgt werden. Ihre äußerste Schleife ist absichtlich endlos. Auch die Simulationsschleife der Engine ist so gebaut, nur dass sie einen Ausstieg hat, wenn der Flug vorbei ist.
 
-In diesem Abschnitt lernen Sie, wie man eine beabsichtigte Endlosschleife schreibt, und Sie sehen die Simulationsschleife der Engine genauer an. Innerhalb dieser großen Schleife laufen kleinere Berechnungsschleifen, die enden müssen; diese Unterscheidung ist der Kern von Labor 4. Danach sammeln wir Muster ungewollter Endlosschleifen, damit Sie sie erkennen, bevor Ihr Programm hängt. Übung C verlangt eine Schleife, die eine Messreihe bis zu einem Abbruchwert verarbeitet, einschließlich des Randfalls, dass gar kein Messwert kommt.
+In diesem Abschnitt lernen Sie, wie man eine beabsichtigte Endlosschleife schreibt, und Sie sehen die Simulationsschleife der Engine genauer an. Verlassen wird sie mit `break`; diese Anweisung und ihr Gegenstück `continue` folgen direkt danach. Neben der großen Schleife gibt es kleinere Berechnungsschleifen, die enden müssen, ob sie vor dem Flug oder innerhalb eines Schritts laufen; diese Unterscheidung ist der Kern von Labor 4. Danach sammeln wir Muster ungewollter Endlosschleifen, damit Sie sie erkennen, bevor Ihr Programm hängt. Übung C verlangt eine Schleife, die eine Messreihe bis zu einem Abbruchwert verarbeitet, einschließlich des Randfalls, dass gar kein Messwert kommt.
 :::
 
-## Beabsichtigte Endlosschleife
-
-```c
-for (;;) {          // oder: while (1)
-    messen();
-    entscheiden();
-    stellen();
-    if (abbruch) {
-        break;      // einziger Ausgang
-    }
-}
-```
-
-- Fehlt die Bedingung im `for`-Kopf, gilt sie als wahr
-- Alle drei Teile des Kopfs sind optional: `for (; i < n; )` wirkt wie `while (i < n)`
-
-::: notes
-Eine beabsichtigte Endlosschleife schreibt man in C üblicherweise als `for (;;)` oder als `while (1)`. Beim `for`-Kopf sind alle drei Teile optional; fehlt die Bedingung, behandelt der Compiler sie als wahr (C17, Abschnitt 6.8.5.3). Die Schleife läuft dann, bis sie von innen verlassen wird, etwa mit `break` oder `return`, oder bis das Programm von außen beendet wird. `while (1)` drückt dasselbe aus, denn 1 ist immer wahr. Welche Form man wählt, ist Gewohnheit; die Engine verwendet `for (;;)`.
-
-Der Ausschnitt zeigt das Grundmuster eines Steuerprogramms, wie es in Mikrocontrollern und Steuergeräten läuft: messen, entscheiden, stellen, und das immer wieder. Die drei Funktionsaufrufe sind Platzhalter für Schritte, die Sie ab Termin 5 als eigene Funktionen schreiben können; der Ausschnitt ist so nicht übersetzbar. Die Abbruchprüfung mit `break` ist der einzige Ausgang. Bei echten Steuergeräten fehlt sie oft ganz, weil das Gerät einfach läuft, bis der Strom abgeschaltet wird.
-
-Die anderen beiden Teile des Kopfs lässt man aus anderen Gründen weg. Ohne Initialisierung schreibt man `for (; i < n; i++)`, wenn die Zählvariable schon existiert und nach der Schleife noch gebraucht wird. Ohne Schritt schreibt man `for (int i = 0; i < n; )`, wenn der Zähler nicht in jedem Durchlauf weiterrücken soll. Fehlen Initialisierung und Schritt, ist `for (; Bedingung; )` dasselbe wie `while (Bedingung)`; dann ist `while` die klarere Schreibweise.
-:::
-
-## Die Simulationsschleife der Engine
+## Beabsichtigte Endlosschleife: die Simulationsschleife
 
 ```c
 // mars_lander_engine.c, run_simulation (vereinfacht)
-for (;;) {
+for (;;) {                  // ohne Bedingung: endlos
     student_control_logic(s.x, s.y, s.hs, s.vs,
                           s.fuel, &req_power, &req_angle);
     // Stellwerte begrenzen, Beschleunigung berechnen …
@@ -613,35 +576,72 @@ for (;;) {
 }
 ```
 
+- Fehlt die Bedingung im `for`-Kopf, gilt sie als wahr; gleichwertig: `while (1)`
+
 ::: notes
-Hier ist die Simulationsschleife der Engine 2.0 etwas genauer, gekürzt auf die Teile, die für den Ablauf wichtig sind; ausgelassen sind unter anderem die Begrenzung der Stellwerte, die horizontale Bewegung, der Wind, der Signalverlust und die Animation. Die Schleife ist absichtlich endlos. In jedem Durchlauf ruft sie zuerst Ihre Steuerfunktion auf, die die Schubstufe festlegt. Danach rechnet sie die Bewegung um einen Schritt von 0,1 s weiter: erst die Geschwindigkeit, dann mit der neuen Geschwindigkeit die Höhe, wie Sie es in Labor 2 untersucht haben. Die Schreibweise `s.vs` bedeutet „das Feld `vs` der Struktur `s`“; Strukturen behandelt Termin 8.
+Eine beabsichtigte Endlosschleife schreibt man in C üblicherweise als `for (;;)` oder als `while (1)`. Beim `for`-Kopf sind alle drei Teile optional; fehlt die Bedingung, behandelt der Compiler sie als wahr (C17, Abschnitt 6.8.5.3). Die Schleife läuft dann, bis sie von innen verlassen wird, etwa mit `break` oder `return`, oder bis das Programm von außen beendet wird. `while (1)` drückt dasselbe aus, denn 1 ist immer wahr. Welche Form man wählt, ist Gewohnheit; die Engine verwendet `for (;;)`. Fehlen dagegen nur Initialisierung und Schritt, ist `for (; Bedingung; )` dasselbe wie `while (Bedingung)`; dann ist `while` die klarere Schreibweise.
 
-Am Ende des Durchlaufs prüft die Engine, ob der Flug vorbei ist. Hat die Sonde den Boden erreicht oder ist der Tank leer, legt sie das Ergebnis fest und verlässt die Schleife mit `break`. Diese Abbruchprüfungen stehen im Rumpf, nicht im Kopf, weil es mehrere Gründe für das Ende gibt und jeder Grund ein anderes Ergebnis hat: gelandet, abgestürzt, Signal verloren oder Treibstoff leer.
+Das Grundmuster eines Steuerprogramms, wie es in Mikrocontrollern und Steuergeräten läuft, heißt messen, entscheiden, stellen, und das immer wieder. Bei echten Steuergeräten fehlt ein Ausgang oft ganz, weil das Gerät einfach läuft, bis der Strom abgeschaltet wird. Die Simulationsschleife der Engine 2.0 folgt diesem Muster mit einem Ausgang am Ende des Flugs. Der Ausschnitt ist auf die Teile gekürzt, die für den Ablauf wichtig sind; ausgelassen sind unter anderem die Begrenzung der Stellwerte, die horizontale Bewegung, der Wind, der Signalverlust und die Animation. Die Auslassungszeichen `…` kennzeichnen weggelassene Teile; der Ausschnitt ist so nicht übersetzbar.
 
-Warum endet diese Schleife, obwohl ihr Kopf keine Bedingung hat? Für jeden denkbaren Flug lässt sich das nicht mit einer abnehmenden Größe beweisen; eine Steuerung, die die Sonde genau in der Schwebe hielte, würde den Flug verlängern. Der Treibstoff wirkt aber als abnehmende Größe: Jede Schubstufe größer als 0 verbraucht Treibstoff, und ohne Schub fällt die Sonde, bis sie den Boden erreicht. Damit endet in der Engine jeder Flug, wie in der Engine-Dokumentation begründet. Bei einem Steuergerät ohne Abbruch wäre eine solche Begründung gar nicht gewollt.
+In jedem Durchlauf ruft die Schleife zuerst Ihre Steuerfunktion auf, die die Schubstufe festlegt. Die Schreibweise `s.vs` bedeutet „das Feld `vs` der Struktur `s`“; Strukturen behandelt Termin 8. `&req_power` übergibt der Funktion die Adresse der Variablen `req_power`, damit Ihre Steuerung dort die gewünschte Schubstufe hineinschreiben kann; Adressen und Zeiger behandelt Termin 7, die Parameter kennen Sie aus Labor 1 als `out_power` und `out_angle`. Danach rechnet die Engine die Bewegung um einen Schritt von 0,1 s weiter: erst die Geschwindigkeit, dann mit der neuen Geschwindigkeit die Höhe, wie Sie es in Labor 2 untersucht haben.
+
+Am Ende des Durchlaufs prüft die Engine, ob der Flug vorbei ist. Hat die Sonde den Boden erreicht oder ist der Tank leer, legt sie das Ergebnis fest und verlässt die Schleife mit `break`. `fuel_tenths` ist der Tankinhalt in Zehntellitern; die Engine rechnet intern so genau und gibt Ihrer Steuerung ganze Liter weiter. Diese Abbruchprüfungen stehen im Rumpf, nicht im Kopf, weil es mehrere Gründe für das Ende gibt und jeder Grund ein anderes Ergebnis hat: gelandet, abgestürzt, Signal verloren oder Treibstoff leer.
+
+Warum endet diese Schleife, obwohl ihr Kopf keine Bedingung hat? Mit einer einzigen abnehmenden Größe im Sinne unserer Definition lässt sich das nicht zeigen, denn in Schritten ohne Schub sinkt der Treibstoff nicht. Die Begründung hat zwei Teile: Die Zahl der Schritte mit Schub ist durch den Treibstoff begrenzt, weil jede Schubstufe größer als 0 Treibstoff verbraucht. In Schritten ohne Schub sinkt die Vertikalgeschwindigkeit um $3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s}$, sodass die Sonde schließlich den Boden erreicht. Damit endet in der Engine jeder Flug, wie in der Engine-Dokumentation begründet. Bei einem Steuergerät ohne Abbruch wäre eine solche Begründung gar nicht gewollt.
+:::
+
+## Vorzeitig aussteigen: `break` und `continue`
+
+```c
+// break: erste Messung über dem Grenzwert
+int i;
+for (i = 0; i < anzahl; i++) {
+    scanf("%lf", &wert);
+    if (wert > grenze) {
+        break;           // Schleife verlassen
+    }
+}
+// continue: ungültige Werte überspringen
+for (int k = 0; k < 10; k++) {
+    if (scanf("%lf", &wert) != 1 || wert < 0.0) {
+        continue;        // weiter mit k++
+    }
+    summe = summe + wert;
+}
+```
+
+Achtung: In `while` springt `continue` direkt zur Bedingung, an einer Erhöhung am Rumpfende vorbei.
+
+::: notes
+Die Simulationsschleife verlässt man mit `break`. Diese Anweisung und ihr Gegenstück `continue` verändern den Ablauf jeder Schleife von innen. `break` beendet die Schleife sofort; das Programm macht nach der schließenden Klammer der Schleife weiter, und der Rest des aktuellen Durchlaufs entfällt. Man verwendet es wie eine Notbremse: wenn man gefunden hat, was man sucht, oder wenn ein Fehler weiteres Wiederholen sinnlos macht. Im ersten Beispiel liest die Schleife höchstens `anzahl` Messwerte und bricht beim ersten Wert über dem Grenzwert ab. Weil `i` vor der Schleife deklariert ist, steht der Index des Treffers danach noch zur Verfügung; ist `i` gleich `anzahl`, wurde kein Wert gefunden. Die Beispiele lassen die Deklaration der übrigen Variablen und die Prüfung von `scanf` im ersten Fall weg; es sind Ausschnitte.
+
+`continue` beendet nur den aktuellen Durchlauf. In einer `for`-Schleife springt es zum Schritt, hier `k++`, in `while` und `do`-`while` zur Bedingung. Im zweiten Beispiel werden zehn Messwerte gelesen; Eingaben, die keine Zahl oder negativ sind, werden übersprungen und nicht zur Summe addiert. Das kennen Sie aus Termin 3: Die Kurzschlussauswertung sorgt dafür, dass `wert < 0.0` nur nach erfolgreichem Lesen geprüft wird. Achtung: Ist die Eingabe keine Zahl, bleibt sie im Eingabepuffer und wird beim nächsten `scanf` erneut gefunden; die Schleife endet hier trotzdem, weil sie nach zehn Durchläufen aufhört.
+
+Die Zeile unter dem Code betrifft die Gleichwertigkeit von `for` und `while` aus dem vorigen Abschnitt. Schreibt man eine `for`-Schleife mit `continue` mechanisch in eine `while`-Schleife um, steht der Schritt am Ende des Rumpfs. `continue` springt dann direkt zur Bedingung, an der Erhöhung vorbei, und aus einer korrekten `for`-Schleife wird leicht eine Endlosschleife. Wer umschreibt, muss die Erhöhung vor jedes `continue` setzen.
+
+Zwei Regeln für beide Anweisungen: Sie wirken nur auf die innerste Schleife, in der sie stehen. Ein `break` in einer inneren Schleife beendet nicht die äußere; dafür braucht man eine zusätzliche Variable. Und in einer `switch`-Anweisung innerhalb einer Schleife beendet `break` nur das `switch`, nicht die Schleife.
 :::
 
 ## Berechnungsschleife: Simulation in der Simulation
 
 ```c
-// Wie lange fällt die Sonde frei, bis sie schneller
-// als 20 m/s sinkt?
-double v = 0.0;          // Vertikalgeschwindigkeit in m/s
+// Freier Fall: wann ist vs = -20 m/s erreicht?
+double vs = 0.0;         // Vertikalgeschwindigkeit in m/s
 int schritte = 0;
-while (v > -20.0) {
-    v = v - 3.711 * 0.1;   // ein Schritt von 0,1 s
+while (vs > -20.0) {
+    vs = vs - 3.711 * 0.1;   // ein Schritt von 0,1 s
     schritte++;
 }
 printf("nach %.1f s\n", schritte * 0.1);   // 5.4 s
 ```
 
-- Läuft **innerhalb** eines Schritts der Simulationsschleife und muss enden
-- Labor 4: Vorflugprognose in `student_init()`
+- Muss enden, ob sie vor dem Flug oder innerhalb eines Schritts läuft
+- Labor 4: Vorflugprognose in `student_init()`, **vor** der Simulationsschleife
 
 ::: notes
-Innerhalb eines Programms mit einer Simulationsschleife gibt es oft kleinere Schleifen, die etwas ausrechnen. Wir nennen sie Berechnungsschleifen. Anders als die Simulationsschleife müssen sie enden, und zwar schnell, denn solange sie rechnen, steht die Simulation still.
+Neben der Simulationsschleife gibt es oft kleinere Schleifen, die etwas ausrechnen. Wir nennen sie Berechnungsschleifen. Anders als die Simulationsschleife müssen sie enden, und zwar schnell: Laufen sie innerhalb eines Schritts, steht die Simulation still, solange sie rechnen; laufen sie wie in Labor 4 vor dem Flug, verzögern sie den Start.
 
-Das Beispiel beantwortet eine Frage, die Sie aus Termin 3 kennen: Nach welcher Zeit unterschreitet die frei fallende Sonde die Schwelle des Fallschirm-Reglers, also −20 m/s? Die Schleife ahmt das Schrittverfahren der Engine nach: In jedem Durchlauf nimmt die Geschwindigkeit um $3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s}$ ab, und ein Zähler zählt die Schritte. Sobald `v` nicht mehr größer als −20 ist, endet die Schleife. Das Ergebnis, 54 Schritte oder 5,4 s, stimmt mit der Telemetrie aus Termin 3 überein: Dort gab der Fallschirm-Regler bei 5,4 s zum ersten Mal Vollgas. Wir haben beides mit GCC 13.3 nachgeprüft. Die abnehmende Größe ist hier keine Variable, sondern die Zahl der noch fehlenden Schritte bis −20 m/s; weil `v` in jedem Schritt um denselben Betrag sinkt, ist sie begrenzt.
+Das Beispiel beantwortet eine Frage, die Sie aus Termin 3 kennen: Nach welcher Zeit unterschreitet die frei fallende Sonde die Schwelle des Fallschirm-Reglers, also −20 m/s? Die Schleife ahmt das Schrittverfahren der Engine nach: In jedem Durchlauf nimmt die Geschwindigkeit um $3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s}$ ab, und ein Zähler zählt die Schritte. Sobald `vs` nicht mehr größer als −20 ist, endet die Schleife. Das Ergebnis, 54 Schritte oder 5,4 s, stimmt mit der Telemetrie aus Termin 3 überein: Dort gab der Fallschirm-Regler bei 5,4 s zum ersten Mal Vollgas. Abnehmende Größe ist die Zahl der noch fehlenden Schritte, $\lceil (v_s + 20\,\mathrm{m/s}) / 0{,}3711\,\mathrm{m/s} \rceil$: Sie ist positiv, solange `vs > -20.0` gilt, und sinkt mit jedem Schritt um 1, weil `vs` jedes Mal um 0,3711 m/s abnimmt; die Rundungsfehler der Gleitkommarechnung ändern daran hier nichts.
 
 Eine solche Rechnung, die einen Teil der Simulation im Voraus durchspielt, nennen wir Simulation in der Simulation. Genau das tun Sie in Labor 4: In `student_init()`, die einmal vor dem Flug läuft, sagen Sie mit Schleifen voraus, wie lange der Treibstoff bei Vollgas reicht und wann und wie schnell die Sonde ohne Bremsen aufschlagen würde. Die Vorhersage muss mit den Werten übereinstimmen, die Sie in Labor 2 beobachtet haben.
 :::
@@ -663,7 +663,7 @@ Das erste Muster kennen Sie aus der Einstiegsfrage: Ein Zähler, der in Schritte
 
 Das dritte ist die `unsigned`-Falle. Eine Anzahl kann nicht negativ sein, also liegt `unsigned` nahe. Ein Countdown bis einschließlich 0 mit `i >= 0` endet dann aber nie: Nach 0 kommt bei `unsigned int` durch die Rechnung modulo $2^{32}$ der größte Wert 4 294 967 295 (bei 32 Bit), und der ist wieder größer oder gleich 0. GCC warnt mit `-Wextra`: „comparison of unsigned expression in '>= 0' is always true“. Abhilfe: Für Countdowns, die bis 0 laufen, `int` verwenden.
 
-Das vierte Muster betrifft Eingaben. Liest eine Schleife so lange, bis ein gültiger Wert eingegeben wurde, und die Eingabe ist keine Zahl, dann liefert `scanf` 0, verändert `stufe` nicht und lässt die Zeichen im Eingabepuffer. Beim nächsten Durchlauf scheitert `scanf` an denselben Zeichen, und die Schleife läuft endlos, ohne auf eine neue Eingabe zu warten. Das haben wir mit GCC 13.3 und der Eingabe `abc` nachvollzogen. Die nächste Folie zeigt die Abhilfe.
+Das vierte Muster betrifft Eingaben. Liest eine Schleife so lange, bis ein gültiger Wert eingegeben wurde, und die Eingabe ist keine Zahl, dann liefert `scanf` 0, verändert `stufe` nicht und lässt die Zeichen im Eingabepuffer. Beim nächsten Durchlauf scheitert `scanf` an denselben Zeichen, und die Schleife läuft endlos, ohne auf eine neue Eingabe zu warten. Die nächste Folie zeigt die Abhilfe.
 
 Das fünfte Muster fasst die Fehler von der `while`-Folie zusammen. Beim Entwurf jeder Schleife hilft die Frage: Welche Größe nimmt ab, und erreicht sie sicher die Grenze, an der die Bedingung falsch wird?
 :::
@@ -692,17 +692,18 @@ Das Einlesen einer Eingabe, bis sie gültig ist, ist der klassische Einsatz der 
 
 Entscheidend ist der erste Teil der Bedingung, `gelesen == 1`. Er unterscheidet zwei Fälle, die eine einfache Bereichsprüfung vermischt: Eine Zahl wurde gelesen, ist aber ungültig, dann wird erneut gefragt; oder es wurde gar keine Zahl gelesen, dann endet die Schleife sofort, und das Programm meldet einen Eingabefehler. Ohne diese Unterscheidung entstünde die Endlosschleife aus der vorigen Folie. Die Kurzschlussauswertung aus Termin 3 sorgt dafür, dass der Bereich nur geprüft wird, wenn wirklich eine Zahl gelesen wurde.
 
-Mit den Eingaben 7, −1 und 3 wiederholt die Schleife zweimal und endet mit `stufe = 3`; mit `abc` endet sie nach dem ersten Durchlauf mit der Meldung. Beides haben wir mit GCC 13.3 ausgeführt. Eine robustere Fassung würde nach einer ungültigen Eingabe den Rest der Zeile verwerfen und erneut fragen; dafür braucht man eine weitere Schleife mit `getchar`, die hier aus Platzgründen fehlt. In der Simulation verwenden wir keine Eingaben, wie im Kursplan festgelegt; das Muster gehört in eigenständige Programme wie den Fallrechner aus Labor 2.
+Mit den Eingaben 7, −1 und 3 wiederholt die Schleife zweimal und endet mit `stufe = 3`; mit `abc` endet sie nach dem ersten Durchlauf mit der Meldung. Eine robustere Fassung würde nach einer ungültigen Eingabe den Rest der Zeile verwerfen und erneut fragen; dafür braucht man eine weitere Schleife mit `getchar`, die hier aus Platzgründen fehlt. In der Simulation verwenden wir keine Eingaben, wie im Kursplan festgelegt; das Muster gehört in eigenständige Programme wie den Fallrechner aus Labor 2.
 :::
 
 ## Übung C: Summe einer Messreihe
 
 **Übungsblatt 4, Aufgabe 3** · Bearbeitung 10 min · Besprechung 5 min
 
-Füllstände in l werden nacheinander eingegeben; ein **negativer Wert** beendet die Reihe.
+Füllstände in l werden nacheinander eingegeben; ein **negativer Wert** oder eine ungültige Eingabe beendet die Reihe.
 
 a) Schleife schreiben: Anzahl, Summe und Mittelwert
 b) Randfall: Der erste Wert ist bereits negativ. Was gibt Ihr Programm aus?
+c) Dieselbe Schleife als `for (;;)` mit `break`
 
 Auf Papier, wie in der Klausur.
 
@@ -726,11 +727,25 @@ if (anzahl > 0) {
 }
 ```
 
-Die Bedingung verbindet das Lesen und die Prüfung des Abbruchwerts; die Kurzschlussauswertung prüft `wert` nur nach erfolgreichem Lesen. Eine kopfgesteuerte Schleife passt, weil die Reihe auch leer sein darf. Abnehmende Größe ist die Zahl der noch nicht gelesenen Eingaben; endet die Eingabe, liefert `scanf` `EOF`, und die Schleife endet ebenfalls. Für die Eingaben 12.5, 10, 8.5 und −1 lautet die Ausgabe `3 Werte, Summe 31.0 l, Mittel 10.3 l`.
+Die Bedingung verbindet das Lesen und die Prüfung des Abbruchwerts; die Kurzschlussauswertung prüft `wert` nur nach erfolgreichem Lesen. Eine kopfgesteuerte Schleife passt, weil die Reihe auch leer sein darf. Gleichwertig ist eine Fassung, die den ersten Wert vor der Schleife und jeden weiteren am Ende des Rumpfs liest. Abnehmende Größe ist die Zahl der noch nicht gelesenen Eingaben; endet die Eingabe, liefert `scanf` `EOF`, und die Schleife endet ebenfalls. Für die Eingaben 12.5, 10, 8.5 und −1 lautet die Ausgabe `3 Werte, Summe 31.0 l, Mittel 10.3 l`.
 
-b) Ist der erste Wert negativ, läuft der Rumpf nie, `anzahl` bleibt 0, und das Programm gibt `keine Messwerte` aus. Ohne die Abfrage `anzahl > 0` würde es `summe / anzahl` mit `anzahl = 0` berechnen: Weil `summe` ein `double` ist, ergäbe das 0,0/0 = NaN, also eine sinnlose Ausgabe wie `-nan`. Eine `do`-`while`-Schleife wäre hier falsch, weil sie den Abbruchwert mitverarbeiten würde.
+b) Ist der erste Wert negativ, läuft der Rumpf nie, `anzahl` bleibt 0, und das Programm gibt `keine Messwerte` aus. Ohne die Abfrage `anzahl > 0` würde es `summe / anzahl` mit `anzahl = 0` berechnen. Nach dem C-Standard allein ist eine Division durch 0 undefiniert; mit Gleitkommazahlen nach IEEE 754, wie auf unseren Rechnern, ergibt 0,0/0 den Wert NaN, und es erscheint eine sinnlose Ausgabe wie `nan` oder `-nan`. Eine einfache `do`-`while`-Schleife, die liest und dann addiert, würde den Abbruchwert mitverarbeiten; man bräuchte im Rumpf eine zusätzliche Prüfung.
 
-*Typische Fehler:* den Abbruchwert mitzählen; `anzahl` oder `summe` nicht initialisieren; die leere Reihe nicht behandeln; `%f` statt `%lf` in `scanf`.
+c)
+
+```c
+for (;;) {
+    if (scanf("%lf", &wert) != 1 || wert < 0.0) {
+        break;
+    }
+    summe = summe + wert;
+    anzahl++;
+}
+```
+
+Die Bedingung von a) steht hier verneint im Rumpf; nach De Morgan aus Termin 3 wird aus `== 1 && wert >= 0.0` die Prüfung `!= 1 || wert < 0.0`. Beide Fassungen sind richtig. Die `while`-Fassung zeigt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; die Fassung mit `break` lohnt sich, wenn es mehrere Ausstiege gibt, wie in der Simulationsschleife.
+
+*Typische Fehler:* den Abbruchwert mitzählen; `anzahl` oder `summe` nicht initialisieren; die leere Reihe nicht behandeln; `%f` statt `%lf` in `scanf`; in c) die Bedingung nicht verneinen.
 :::
 
 ## Zusammenfassung
@@ -741,28 +756,28 @@ b) Ist der erste Wert negativ, läuft der Rumpf nie, `anzahl` bleibt 0, und das 
 - `for`: kopfgesteuerte Zählschleife; Initialisierung, Bedingung und Schritt im Kopf
 - `break`: Schleife sofort verlassen; `continue`: Durchlauf überspringen
 - Wertetabelle: eine Zeile je Prüfung; Off-by-one beachten
-- Terminierung: ganzzahlige abnehmende Größe; Abbruch mit `<`, `>` statt `==`, `!=`
+- Terminierung: ganzzahlige abnehmende Größe; Schleifenbedingung mit `<`, `>` statt `==`, `!=`
 - Simulationsschleife absichtlich endlos, Berechnungsschleifen müssen enden
 :::
 
 ::: notes
 Fassen wir zusammen. C hat drei Schleifen. Die `while`-Schleife prüft ihre Bedingung vor jedem Durchlauf und kann deshalb auch keinmal laufen; sie passt, wenn ein Zustand über das Weitermachen entscheidet und die Zahl der Durchläufe offen ist, wie bei der Quersumme. Die `do`-`while`-Schleife prüft nach jedem Durchlauf und läuft mindestens einmal; sie passt, wenn erst der Rumpf den Wert erzeugt, den die Bedingung prüft, etwa bei einer Eingabe. Die `for`-Schleife ist eine kopfgesteuerte Schleife, die Startwert, Bedingung und Schritt im Kopf zusammenfasst; sie passt zum Zählen. Alle drei lassen sich ineinander umschreiben. `break` verlässt die innerste Schleife sofort, `continue` überspringt den Rest des aktuellen Durchlaufs.
 
-Eine Schleife verfolgen Sie in einer Wertetabelle mit einer Zeile je Prüfung; eine kopfgesteuerte Schleife prüft einmal öfter, als sie läuft. Off-by-one-Fehler vermeiden Sie, indem Sie ab 0 mit `<` oder ab 1 mit `<=` zählen. Dass eine Schleife endet, begründen Sie mit einer ganzzahligen Größe, die nicht negativ bleibt und in jedem Durchlauf sinkt. Abbruchbedingungen formulieren Sie mit Größenvergleichen statt mit Gleichheit, damit ein übersprungener Endwert nicht zur Endlosschleife führt; das war die Antwort auf die Einstiegsfrage.
+Eine Schleife verfolgen Sie in einer Wertetabelle mit einer Zeile je Prüfung; eine kopfgesteuerte Schleife prüft einmal öfter, als sie läuft. Off-by-one-Fehler vermeiden Sie, indem Sie ab 0 mit `<` oder ab 1 mit `<=` zählen. Dass eine Schleife endet, begründen Sie mit einer ganzzahligen Größe, die nicht negativ bleibt und in jedem Durchlauf sinkt. Schleifenbedingungen formulieren Sie mit Größenvergleichen statt mit Gleichheit, damit ein übersprungener Endwert nicht zur Endlosschleife führt; das war die Antwort auf die Einstiegsfrage.
 
-Die Simulationsschleife der Engine ist absichtlich endlos und wird mit `break` verlassen, wenn der Flug vorbei ist. Innerhalb eines Schritts laufen Berechnungsschleifen, die enden müssen. Diese Unterscheidung brauchen Sie im Labor 4.
+Die Simulationsschleife der Engine ist absichtlich endlos und wird mit `break` verlassen, wenn der Flug vorbei ist. Berechnungsschleifen müssen dagegen enden, ob sie vor dem Flug oder innerhalb eines Schritts laufen. Diese Unterscheidung brauchen Sie im Labor 4.
 :::
 
 ## Selbststudium bis Termin 5
 
 Übungsblatt 4, Aufgaben 4 und 5 (ca. 60 min auf Papier, 15 min am Rechner):
 
-- 4 Einsen im Dualcode zählen: Wertetabelle, Struktogramm, Terminierung
+- 4 Einsen der Dualdarstellung zählen: Wertetabelle, Struktogramm, Terminierung
 - 5 Programm schreiben: Kondensatorentladung bis unter 1 V
 - Vor Labor 4: Startcode laden, eigene `student_control.c` aus Labor 3 bereithalten, Teil A lesen (ca. 10 min)
 
 ::: notes
-Wie die bisherigen Übungsblätter enthält Übungsblatt 4 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie in der Vorlesung bearbeitet. Aufgabe 4 überträgt die Quersumme auf das Dualsystem aus Termin 2: Ein kurzes Programm zählt die Einsen in der Dualdarstellung einer Zahl. Sie verfolgen es in einer Wertetabelle, zeichnen sein Struktogramm und begründen mit einer abnehmenden Größe, dass es endet. Achten Sie auf den Randfall 0.
+Wie die bisherigen Übungsblätter enthält Übungsblatt 4 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie in der Vorlesung bearbeitet. Aufgabe 4 überträgt die Quersumme auf das Dualsystem aus Termin 2: Ein kurzes Programm zählt die Einsen in der Dualdarstellung einer Zahl. Sie verfolgen es in einer Wertetabelle, zeichnen sein Struktogramm und begründen mit einer abnehmenden Größe, dass es endet. Achten Sie auf den Randfall 0; die letzte Teilaufgabe zeigt eine ähnliche Schleife, bei der genau dieser Randfall zur Endlosschleife führt.
 
 Aufgabe 5 ist eine Programmieraufgabe auf Papier mit Bezug zur Elektrotechnik. Ein vereinfachtes Modell beschreibt die Entladung eines Kondensators in festen Zeitschritten; Ihr Programm liest die Anfangsspannung ein, prüft sie und zählt die Schritte, bis die Spannung unter 1 V gefallen ist. Dazu gehören eine Begründung, warum die Schleife endet, und Testfälle an den Grenzen. Schreiben Sie das Programm zuerst ohne Rechner; übersetzen und testen Sie es danach.
 
