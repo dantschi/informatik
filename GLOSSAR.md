@@ -82,7 +82,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Datentyp | Legt Wertebereich, Darstellung und zulässige Operationen eines Werts fest. Die Breite von `int` ist implementierungsabhängig. | data type | `int`, `double`, `char`, `uint8_t` | T2 |
 | Variable | Benannter Speicherplatz mit festem Datentyp, dessen Wert sich zur Laufzeit ändern kann | variable | `double hoehe = 2700.0;` | T2 |
 | Deklaration | Führt einen Bezeichner mit seinem Typ ein; eine Variablendeklaration im Block legt im Kurs zugleich den Speicherplatz an (Definition) | declaration | `int stufe;` | T2 |
-| Initialisierung | Erster Wert, den eine Variable bei ihrer Definition erhält; von der späteren Zuweisung zu unterscheiden. Lokale Variablen ohne Initialisierung haben einen unbestimmten Wert | initialization | `int stufe = 0;` | T2 |
+| Initialisierung | Erster Wert, den eine Variable bei ihrer Definition erhält; von der späteren Zuweisung zu unterscheiden. Lokale Variablen ohne Initialisierung haben einen unbestimmten Wert. Ausnahme im Sprachgebrauch: Der erste Teil eines `for`-Kopfs heißt auch dann Initialisierung, wenn er nur zuweist (`i = 0`) | initialization | `int stufe = 0;` | T2; `for`-Kopf T4 |
 | Bezeichner | Name einer Variablen, Funktion oder eines Typs; Groß- und Kleinschreibung werden unterschieden | Name; identifier | `hoehe`, `boden_y` | T2 |
 | Literal | Wert, der unmittelbar im Quelltext steht | Konstante (im C-Standard: constant); literal | `178`, `0xB2`, `2.5`, `'A'` | T2 |
 | Wertebereich | Menge der Werte, die ein Datentyp darstellen kann | range | `INT_MIN`, `INT_MAX` aus `<limits.h>` | T2 |
@@ -124,6 +124,17 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Verzweigung | Anweisung, die abhängig von einer Bedingung bzw. einem Wert einen von mehreren Programmteilen ausführt | Auswahl, Selektion; selection statement | `if`/`else`, `else if`, `switch` | T3 |
 | Hängendes `else` | Ein `else` gehört zum nächsten vorangehenden `if` ohne `else`, unabhängig von der Einrückung; im Kurs deshalb immer geschweifte Klammern | dangling else | — | T3 |
 | Durchfallen | In `switch` laufen ohne `break` die Anweisungen der folgenden Marken weiter; beabsichtigt nur bei aufeinanderfolgenden Marken ohne Anweisung | fall-through | `case 1: case 2:`; GCC-Warnung mit `-Wextra` | T3 |
+| Schleife | Anweisung, die einen Rumpf wiederholt, solange eine Bedingung gilt; mit Verzweigung und Folge eine der drei Grundstrukturen | Wiederholung, Iteration; loop | `while`, `do`-`while`, `for` | T4 |
+| Kopfgesteuerte Schleife | Prüft die Bedingung vor jedem Durchlauf und kann keinmal laufen | Wiederholung mit vorausgehender Prüfung (DIN 66261); pre-test loop | `while`, `for` | T4 |
+| Fußgesteuerte Schleife | Prüft die Bedingung nach jedem Durchlauf und läuft mindestens einmal | Wiederholung mit nachfolgender Prüfung (DIN 66261); post-test loop | `do { … } while (…);` | T4 |
+| Zählschleife | Kopfgesteuerte Schleife mit Startwert, Bedingung und Schritt eines Zählers im Schleifenkopf; in C meist mit `for` geschrieben, doch nicht jede `for`-Schleife zählt | – | `for (int i = 0; i < n; i++)` | T4 |
+| Schleifenbedingung | Bedingung, unter der eine Schleife einen weiteren Durchlauf ausführt (Fortsetzungsbedingung); ihre Verneinung ist das Abbruchkriterium. Nicht „Abbruchbedingung“ nennen | Fortsetzungsbedingung | `while (fuel >= 4)` | T4 |
+| Wertetabelle | Tabelle mit einer Zeile je Prüfung der Schleifenbedingung: Werte vor der Prüfung, Ergebnis, Werte nach dem Durchlauf; Werkzeug zum Verfolgen von Schleifen | Ablauftabelle; trace table | — | T4 |
+| Off-by-one-Fehler | Schleife läuft genau einmal zu oft oder zu selten, meist durch Verwechseln von `<` und `<=` oder des Startwerts | Zaunpfahlfehler; off-by-one error | — | T4 |
+| Abnehmende Größe | Ganzzahliger Ausdruck, der nicht negativ ist, solange die Schleife läuft, und in jedem Durchlauf um mindestens 1 sinkt; begründet die Terminierung | Variante; loop variant | — | T4 |
+| Inkrement, Dekrement | Erhöhen bzw. Verringern um 1. Postfix (`i++`) liefert den alten, Präfix (`++i`) den neuen Wert. Im Kurs nur als eigene Anweisung oder im `for`-Kopf; `i = i++` ist undefiniert | increment, decrement | `++`, `--` | T4 |
+| Berechnungsschleife | Schleife, die etwas ausrechnet und enden muss, ob sie vor dem Flug oder innerhalb eines Simulationsschritts läuft; Gegenstück zur Simulationsschleife. Nicht „innere Schleife“ nennen; das ist die innere Schleife einer Verschachtelung | – | Vorflugprognose in `student_init()`, vor der Simulationsschleife | T4, L4 |
+| Vorflugprognose | Vorhersage, die die Steuerung einmal vor dem Flug in `student_init()` mit Berechnungsschleifen erstellt: ob der Treibstoff für 10 s Vollgas reicht, Brenndauer bei Vollgas, freier Fall bis zum Boden | Simulation in der Simulation (Umschreibung) | `student_init()` | T4 (angekündigt), L4 |
 | Programmablaufplan | Grafische Darstellung eines Ablaufs mit Rechtecken (Anweisungen), Rauten (Entscheidungen) und Pfeilen; genormt in DIN 66001 | Flussdiagramm (Modulhandbuch); flowchart | — | T3 |
 | Struktogramm | Grafische Darstellung strukturierter Abläufe aus Blöcken mit je einem Eingang und einem Ausgang; Verzweigung als Rechteck mit zwei Diagonalen, leerer Zweig ∅; genormt in DIN 66261 | Nassi-Shneiderman-Diagramm | `if`/`else`, `else if`; Schleifen ab T4 | T3, T4 |
 
@@ -131,7 +142,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
-| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
+| Gültigkeitsbereich | Bereich des Quelltexts, in dem ein Name sichtbar ist; von der Lebensdauer zu unterscheiden | Sichtbarkeit; scope | Block (lokal), Datei (global) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) und T4 (Zählvariable im `for`-Kopf, Variable im Rumpf einer `do`-`while`-Schleife) |
 | Lebensdauer | Zeitraum der Programmausführung, in dem ein Objekt Speicher belegt | lifetime; storage duration | automatisch (lokal), statisch (global, `static`) | T5; Vorgriff in L3 (Variable außerhalb der Funktion) |
 | Stack-Frame | Speicherbereich auf dem Aufrufstapel für einen Funktionsaufruf mit Parametern, lokalen Variablen und Rücksprunginformation. Übliches Implementierungsmodell; der C-Standard schreibt keinen Stapel vor. Vom Stapel als Datenstruktur zu unterscheiden. | Aufrufrahmen; stack frame | — | T5 |
 | Zeiger | Variable, deren Wert die Adresse eines Objekts ist | Pointer | `double *p = &v;` | T7; als Vorgabe `*out_power` bereits in L1 |
@@ -150,7 +161,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Flattern | Schnelles Hin- und Herschalten eines Zweipunktreglers, wenn der Messwert um einen einzelnen Schwellwert schwankt. Nicht zu verwechseln mit dem Prellen mechanischer Schalter | chattering | — | T3, L3 |
 | Schaltzustand | Gespeicherter Stellwert eines Reglers mit Hysterese, der im Bereich zwischen den Schwellwerten erhalten bleibt; im Projekt die zuletzt gültige Schubstufe in `*out_power` | Zustand; state | `heizung`, `*out_power` | T3, L3 |
 | Hysterese | Schaltverhalten mit zwei Schwellwerten: Im Bereich zwischen ihnen hängt der Ausgang vom bisherigen Schaltzustand ab. Verhindert das Flattern eines Zweipunktreglers. Mit „Hysterese-Problemen“ meint die Gliederung in Labor 3 das Flattern ohne Hysterese. | hysteresis | gespeicherter Zustand und zwei Vergleiche | T3, L3 |
-| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von inneren Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
+| Simulationsschleife | Beabsichtigte Endlosschleife, die die Simulation Zeitschritt für Zeitschritt fortschreibt; von Berechnungsschleifen zu unterscheiden | Game Loop (Gliederung); Hauptschleife | Schleife in `run_simulation` (`mars_lander_engine.c`) | T4 |
 | Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
 | Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |

@@ -1,0 +1,335 @@
+---
+title: "Übungsblatt 4: Schleifen"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 4 „Schleifen“. Sie üben, Schleifen in Wertetabellen zu verfolgen und dabei Durchläufe, Endwerte und den Unterschied zwischen Präfix- und Postfix-Inkrement zu bestimmen (Aufgabe 1), zu entscheiden, ob und nach wie vielen Durchläufen eine Schleife endet, und verschachtelte Zählschleifen zu schreiben (Aufgabe 2), Schleifen mit Abbruchwert und Randfällen zu schreiben, auch als beabsichtigte Endlosschleife mit `break` (Aufgaben 3 und 5), sowie eine Schleife als Struktogramm darzustellen und ihre Terminierung mit einer abnehmenden Größe zu begründen oder zu widerlegen (Aufgaben 4 und 5).
+
+- **Aufgaben 1, 2 und 3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 5 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel); Aufgabe 5 ist umfangreicher als eine einzelne Klausuraufgabe. Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit; `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Eine Wertetabelle enthält eine Zeile je Prüfung der Schleifenbedingung mit den Werten der Variablen vor der Prüfung, dem Ergebnis der Prüfung und gegebenenfalls den Werten nach dem Durchlauf.
+
+## Aufgabe 1: Wertetabellen (Übung A)
+
+Erstellen Sie für jeden Ausschnitt eine Wertetabelle. Geben Sie die Anzahl der Durchläufe, die Endwerte der Variablen und gegebenenfalls die Ausgabe an.
+
+a)
+
+```c
+int i = 1, s = 0;
+while (i < 20) {
+    s = s + i;
+    i = i * 3;
+}
+```
+
+b) Was ändert sich, wenn `n` zu Beginn den Wert 0 hat?
+
+```c
+int n = 5, k = 0;
+do {
+    n = n - 2;
+    k++;
+} while (n > 0);
+```
+
+c) Geben Sie für beide Ausschnitte die Ausgabe und den Wert von `i` nach der Schleife an.
+
+```c
+int i = 0;
+while (i++ < 3) {
+    printf("%d ", i);
+}
+```
+
+```c
+int i = 0;
+while (++i < 3) {
+    printf("%d ", i);
+}
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+Alle Werte wurden mit GCC 13.3 nachgeprüft.
+
+a)
+
+| Prüfung | `i` | `i < 20` | `s` danach | `i` danach |
+|---:|---:|:---:|---:|---:|
+| 1 | 1 | wahr | 1 | 3 |
+| 2 | 3 | wahr | 4 | 9 |
+| 3 | 9 | wahr | 13 | 27 |
+| 4 | 27 | falsch | – | – |
+
+3 Durchläufe, 4 Prüfungen; am Ende `i = 27`, `s = 13`.
+
+b) Die fußgesteuerte Schleife prüft nach dem Durchlauf:
+
+| Durchlauf | `n` danach | `k` danach | `n > 0` |
+|---:|---:|---:|:---:|
+| 1 | 3 | 1 | wahr |
+| 2 | 1 | 2 | wahr |
+| 3 | −1 | 3 | falsch |
+
+3 Durchläufe; am Ende `n = -1`, `k = 3`. Mit `n = 0` zu Beginn läuft die Schleife trotzdem einmal, weil erst danach geprüft wird: `n = -2`, `k = 1`. Eine `while`-Schleife mit derselben Bedingung liefe gar nicht; `k` bliebe 0.
+
+c) Postfix `i++ < 3`: Verglichen wird der alte Wert, danach wird erhöht; ausgegeben wird der neue Wert.
+
+| Prüfung | `i` vorher | Vergleich | `i` danach | Ausgabe |
+|---:|---:|:---:|---:|:---:|
+| 1 | 0 | 0 < 3 wahr | 1 | `1 ` |
+| 2 | 1 | 1 < 3 wahr | 2 | `2 ` |
+| 3 | 2 | 2 < 3 wahr | 3 | `3 ` |
+| 4 | 3 | 3 < 3 falsch | 4 | – |
+
+Ausgabe `1 2 3`, danach `i = 4`: Auch die letzte, falsche Prüfung erhöht `i`.
+
+Präfix `++i < 3`: Erst wird erhöht, dann verglichen. Prüfungen mit 1 und 2 sind wahr, die mit 3 falsch. Ausgabe `1 2`, danach `i = 3`.
+
+*Typische Fehler:* in a) den Wert 27 als Durchlauf mitzählen; in b) für `n = 0` „kein Durchlauf“ angeben; in c) übersehen, dass die letzte Prüfung beim Postfix-Inkrement `i` noch erhöht.
+:::
+
+## Aufgabe 2: Zählschleifen (Übung B)
+
+a) Entscheiden Sie für die Schleifenköpfe 1 bis 3, ob die Schleife endet. Wenn ja: Wie oft läuft der Rumpf, und welche Werte nimmt der Zähler im Rumpf an? Wenn nein: Begründen Sie, warum die Bedingung wahr bleibt. Begründen Sie für 4., ob man sich darauf verlassen kann, dass die Schleife nach zehn Durchläufen endet. Der Rumpf verändert den Zähler jeweils nicht.
+
+1. `for (int i = 0; i < 10; i += 3)`
+2. `for (int i = 10; i >= 0; i -= 2)`
+3. `for (int i = 1; i != 10; i += 2)`
+4. `for (double x = 0.0; x != 1.0; x += 0.1)`
+
+b) Schreiben Sie mit zwei verschachtelten `for`-Schleifen einen Programmausschnitt, der für eine Variable `int n` mit `n >= 1` das folgende Muster ausgibt, hier für `n = 4`. Ein Leerzeichen am Zeilenende ist zulässig. Was gibt Ihr Ausschnitt für `n = 0` aus?
+
+```text
+4 3 2 1
+3 2 1
+2 1
+1
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+1. Endet nach 4 Durchläufen mit `i` = 0, 3, 6, 9; die Prüfung mit 12 ist falsch. `i += 3` bedeutet `i = i + 3`.
+2. Endet nach 6 Durchläufen mit `i` = 10, 8, 6, 4, 2, 0; die Prüfung mit −2 ist falsch.
+3. Endet nicht regulär. `i` durchläuft die ungeraden Zahlen 1, 3, 5, 7, 9, 11, … und trifft die 10 nie; die Bedingung `i != 10` bleibt wahr. Nach sehr vielen Durchläufen überschreitet `i` den Wertebereich von `int`; das ist undefiniertes Verhalten.
+4. Nein. 0,1 ist im Dualsystem nicht exakt darstellbar, und jede Addition wird gerundet. Ob die Summe nach zehn Additionen genau 1,0 ergibt, hängt von diesen Rundungen ab; darauf darf sich ein Programm nicht verlassen. Tatsächlich ist `x` mit `double` nach zehn Additionen gleich 0,9999999999999999 (mit GCC 13.3 ausgegeben); danach wächst `x` über 1 hinaus und ist nie exakt 1,0, die Schleife endet nicht.
+
+Abhilfe für 3: ein Größenvergleich `i < 10`. Abhilfe für 4: ein ganzzahliger Zähler, aus dem der Gleitkommawert berechnet wird: `for (int k = 0; k < 10; k++) { double x = k * 0.1; … }`. Der Größenvergleich `x < 1.0` genügt bei 4. nicht: Weil `x` nach zehn Additionen knapp unter 1 liegt, liefe die Schleife elfmal (mit GCC 13.3 nachgeprüft).
+
+b) Eine mögliche Lösung:
+
+```c
+for (int z = n; z >= 1; z--) {        // Zeilen n, ..., 1
+    for (int s = z; s >= 1; s--) {    // Zahlen z, ..., 1
+        printf("%d ", s);
+    }
+    printf("\n");
+}
+```
+
+Die äußere Schleife zählt die Zeilen abwärts; die innere hängt von ihr ab und gibt in Zeile `z` die Zahlen von `z` bis 1 aus. `printf("\n")` steht nach der inneren Schleife, aber noch in der äußeren. Für `n = 0` ist `z >= 1` sofort falsch: Es erscheint nichts. Andere Lösungen mit gleicher Ausgabe sind ebenso richtig, etwa eine äußere Schleife von 0 bis `n - 1` mit dem Startwert `n - z` innen. Mit GCC 13.3 für `n` = 4 und 0 nachgeprüft.
+
+*Typische Fehler:* in 1. die Prüfung mit 12 als fünften Durchlauf zählen oder die 0 übersehen; in 2. die 0 vergessen; in 3. „endet nach 5 Durchläufen“; in 4. „endet nach 10 Durchläufen“; in b) `printf("\n")` in der inneren Schleife, innen immer bei `n` beginnen (Rechteck statt Dreieck) oder mit `z > 1` die letzte Zeile verlieren.
+:::
+
+## Aufgabe 3: Summe einer Messreihe (Übung C)
+
+Ein Programm liest nacheinander Füllstände in Litern (Typ `double`) mit `scanf` ein. Ein negativer Wert oder eine ungültige Eingabe beendet die Messreihe; dieser Abbruchwert gehört nicht zur Messreihe.
+
+a) Schreiben Sie den Programmausschnitt, der die Werte liest und danach Anzahl, Summe und Mittelwert ausgibt, etwa `3 Werte, Summe 31.0 l, Mittel 10.3 l` für die Eingaben `12.5 10 8.5 -1`.
+
+b) Was gibt Ihr Programm aus, wenn der erste Wert bereits negativ ist? Warum ist eine `do`-`while`-Schleife hier weniger geeignet?
+
+c) Formulieren Sie Ihre Schleife aus a) als beabsichtigte Endlosschleife `for (;;)` mit `break`. Welche Fassung finden Sie lesbarer?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a)
+
+```c
+double wert, summe = 0.0;
+int anzahl = 0;
+while (scanf("%lf", &wert) == 1 && wert >= 0.0) {
+    summe = summe + wert;
+    anzahl++;
+}
+if (anzahl > 0) {
+    printf("%d Werte, Summe %.1f l, Mittel %.1f l\n",
+           anzahl, summe, summe / anzahl);
+} else {
+    printf("keine Messwerte\n");
+}
+```
+
+Die Bedingung verbindet das Lesen mit der Prüfung des Abbruchwerts; wegen der Kurzschlussauswertung wird `wert >= 0.0` nur nach erfolgreichem Lesen geprüft. Gleichwertig ist eine Fassung, die den ersten Wert vor der Schleife und jeden weiteren am Ende des Rumpfs liest. Mit GCC 13.3 ausgeführt: Die Eingaben `12.5 10 8.5 -1` ergeben `3 Werte, Summe 31.0 l, Mittel 10.3 l`.
+
+b) Bei einem negativen ersten Wert läuft der Rumpf nie, und das Programm gibt `keine Messwerte` aus. Ohne die Abfrage `anzahl > 0` würde `summe / anzahl` mit `anzahl = 0` berechnet. Nach dem C-Standard allein ist das undefiniert; mit Gleitkommazahlen nach IEEE 754 ergibt 0,0/0 den Wert NaN, ausgegeben als `-nan` (Linux auf x86-64) oder `nan`. Eine einfache `do`-`while`-Schleife, die liest und dann addiert, würde den ersten Wert verarbeiten, bevor sie prüft, und damit auch einen negativen Abbruchwert in Anzahl und Summe aufnehmen; sie bräuchte im Rumpf eine zusätzliche Prüfung.
+
+c)
+
+```c
+for (;;) {
+    if (scanf("%lf", &wert) != 1 || wert < 0.0) {
+        break;
+    }
+    summe = summe + wert;
+    anzahl++;
+}
+```
+
+Die Schleifenbedingung aus a) steht verneint im Rumpf; nach De Morgan wird aus `scanf(…) == 1 && wert >= 0.0` die Prüfung `scanf(…) != 1 || wert < 0.0`. Beide Fassungen sind richtig. Die `while`-Fassung nennt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; `for (;;)` mit `break` lohnt sich bei mehreren Ausstiegen, wie in der Simulationsschleife der Engine. Jede begründete Einschätzung ist zulässig.
+
+*Typische Fehler:* den Abbruchwert mitzählen; `summe` oder `anzahl` nicht initialisieren; die leere Messreihe nicht behandeln; `%f` statt `%lf` bei `scanf`; in c) die Bedingung nicht oder falsch verneinen (`&&` beibehalten).
+:::
+
+## Aufgabe 4: Einsen in der Dualdarstellung (Selbststudium)
+
+Der Ausschnitt zählt die Einsen in der Dualdarstellung einer nicht negativen ganzen Zahl `n`:
+
+```c
+int einsen = 0;
+while (n > 0) {
+    einsen = einsen + n % 2;
+    n = n / 2;
+}
+printf("%d\n", einsen);
+```
+
+a) Erstellen Sie die Wertetabelle für `n = 13`. Vergleichen Sie das Ergebnis mit der Dualdarstellung von 13.
+
+b) Zeichnen Sie das Struktogramm des Ausschnitts.
+
+c) Begründen Sie mit einer abnehmenden Größe, dass die Schleife für jedes `n >= 0` endet.
+
+d) Welche Ergebnisse liefert der Ausschnitt für `n = 0` und `n = 256`, und wie viele Durchläufe sind es jeweils? Wie hängt die Zahl der Durchläufe mit der Dualdarstellung von `n` zusammen?
+
+e) Ein ähnlicher Ausschnitt soll eine Zahl `n >= 0` so lange halbieren, wie sie gerade ist:
+
+```c
+while (n % 2 == 0) {
+    n = n / 2;
+}
+```
+
+Welches Ergebnis liefert er für `n = 12`? Für welche Eingabe endet die Schleife nicht? Warum lässt sich das Argument aus c) hier nicht übertragen, und wie beheben Sie den Fehler?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+| Prüfung | `n` | `n > 0` | `n % 2` | `einsen` danach | `n` danach |
+|---:|---:|:---:|---:|---:|---:|
+| 1 | 13 | wahr | 1 | 1 | 6 |
+| 2 | 6 | wahr | 0 | 1 | 3 |
+| 3 | 3 | wahr | 1 | 2 | 1 |
+| 4 | 1 | wahr | 1 | 3 | 0 |
+| 5 | 0 | falsch | – | – | – |
+
+Ausgabe 3. $13 = 1101_2$ enthält drei Einsen. Die Reste `n % 2` sind die Dualziffern von rechts nach links, wie beim Divisionsrestverfahren aus Termin 2.
+
+b) Struktogramm in der Schreibweise der Vorlesung:
+
+![](../../assets/images/struktogramm_einsen.png){fig-alt="Struktogramm: Block einsen = 0, darunter eine kopfgesteuerte Schleife solange n > 0 mit den Blöcken einsen = einsen + n % 2 und n = n / 2, darunter der Block Ausgabe einsen." width=55%}
+
+c) Abnehmende Größe ist `n` selbst. Solange die Bedingung `n > 0` gilt, ist `n` nicht negativ. In jedem Durchlauf wird `n` durch `n / 2` ersetzt, und für `n > 0` gilt `n / 2 < n`; `n` sinkt also um mindestens 1. Eine nicht negative ganze Zahl kann nicht unbegrenzt sinken, also endet die Schleife nach höchstens `n` Durchläufen, tatsächlich sogar nach so vielen, wie `n` Dualstellen hat.
+
+d) `n = 0`: Die Bedingung ist sofort falsch, 0 Durchläufe, Ausgabe 0 (richtig: 0 hat keine Einsen). `n = 256` $= 1\,0000\,0000_2$: 9 Durchläufe, Ausgabe 1. Die Zahl der Durchläufe ist die Anzahl der Dualstellen ohne führende Nullen, für `n > 0` also $\lfloor \log_2 n \rfloor + 1$; geprüft mit GCC 13.3 auch für 1, 6 und 255 (1, 3 und 8 Durchläufe).
+
+e) Für `n = 12`: 12 → 6 → 3; die Prüfung mit 3 ist falsch, Ergebnis 3 nach 2 Durchläufen. Für `n = 0` endet die Schleife nicht: `0 % 2` ist 0, die Bedingung also wahr, und `0 / 2` ist wieder 0; der Zustand ändert sich nie. Das Argument aus c) stützte sich darauf, dass die Bedingung `n > 0` garantiert und für `n > 0` gilt `n / 2 < n`. Die Bedingung `n % 2 == 0` garantiert `n > 0` aber nicht, und für `n = 0` sinkt `n` nicht. Abhilfe: `while (n > 0 && n % 2 == 0)`; dann gilt das Argument aus c) wieder, und für `n = 0` läuft die Schleife gar nicht. Mit GCC 13.3 nachgeprüft (für `n = 0` mit begrenzter Durchlaufzahl).
+
+*Typische Fehler:* die letzte Prüfung mit `n = 0` weglassen; im Struktogramm die Bedingung unten zeichnen (fußgesteuert); als abnehmende Größe `einsen` angeben, das zunimmt; in e) eine ungerade Zahl als Problemfall nennen (dort läuft die Schleife gar nicht) oder den Fall `n = 0` übersehen.
+:::
+
+## Aufgabe 5: Entladung eines Kondensators (Selbststudium)
+
+Ein vereinfachtes Modell beschreibt die Entladung eines Kondensators in Zeitschritten von 1 ms: In jedem Schritt sinkt die Spannung auf 90 % ihres vorigen Werts.
+
+a) Schreiben Sie ein vollständiges C-Programm, das
+
+- mit der Aufforderung `Anfangsspannung in V: ` eine Spannung vom Typ `double` einliest,
+- bei einer ungültigen Eingabe oder einer Spannung kleiner oder gleich 0 V `Ungueltige Eingabe` ausgibt und mit Rückgabewert 1 endet,
+- sonst zählt, nach wie vielen Schritten die Spannung erstmals unter 1 V liegt, und das Ergebnis in der Form `Unter 1 V nach 24 ms (U = 0.957 V)` ausgibt.
+
+b) Geben Sie Testfälle mit erwarteter Ausgabe an: einen gewöhnlichen Fall, den Grenzfall 1 V, einen Fall unter 1 V und zwei ungültige Eingaben.
+
+c) Begründen Sie, dass Ihre Schleife für jede gültige Eingabe endet. Hinweis: `u` ist keine ganze Zahl; finden Sie eine ganzzahlige Größe, die in jedem Durchlauf um mindestens 1 sinkt.
+
+d) Was geschähe, wenn das Programm statt bis unter 1 V bis auf 0 V zählen sollte?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a)
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    double u = 0.0;     // Spannung in V
+    int schritte = 0;   // Zeitschritte zu je 1 ms
+
+    printf("Anfangsspannung in V: ");
+    if (scanf("%lf", &u) != 1 || u <= 0.0) {
+        printf("Ungueltige Eingabe\n");
+        return 1;
+    }
+    while (u >= 1.0) {
+        u = 0.9 * u;
+        schritte++;
+    }
+    printf("Unter 1 V nach %d ms (U = %.3f V)\n", schritte, u);
+    return 0;
+}
+```
+
+Die kopfgesteuerte Schleife passt, weil eine Anfangsspannung unter 1 V keinen Schritt braucht.
+
+b) Mit GCC 13.3 ausgeführt (Ausgabe nach der Aufforderung):
+
+| Eingabe | Ausgabe | Rückgabewert |
+|---|---|---|
+| `12` | `Unter 1 V nach 24 ms (U = 0.957 V)` | 0 |
+| `1` | `Unter 1 V nach 1 ms (U = 0.900 V)` | 0 |
+| `0.8` | `Unter 1 V nach 0 ms (U = 0.800 V)` | 0 |
+| `0`, `-3`, `abc` | `Ungueltige Eingabe` | 1 |
+
+Kontrolle für 12 V: $12 \cdot 0{,}9^{k} < 1$ gilt ab $k > \ln 12 / \ln(1/0{,}9) \approx 23{,}6$, also $k = 24$. Bei genau 1 V ist `u >= 1.0` wahr, es folgt ein Schritt.
+
+c) Solange die Schleife läuft, gilt $u \ge 1\,\mathrm{V}$, und ein Schritt verringert $u$ um $0{,}1 \cdot u \ge 0{,}1\,\mathrm{V}$. Die ganzzahlige Größe $\lfloor 10 \cdot u \rfloor$, also die Spannung in ganzen Zehntelvolt, sinkt damit in jedem Durchlauf um mindestens 1 und ist nicht negativ. Die Schleife endet deshalb nach höchstens $10 \cdot U_0$ Durchläufen. Für $U_0 = 12\,\mathrm{V}$ sind es tatsächlich 24. Das gilt für jede endliche Eingabe. Hinweis für Lehrende: `scanf` liest auch `inf` oder `1e999` als unendlich und `nan` als NaN; mit unendlich endet die Schleife nicht, mit NaN gibt das Programm `U = nan V` aus. Verlangt ist das nicht; eine robuste Prüfung wäre etwa `!(u > 0.0 && u < 1.0e6)`.
+
+d) Mathematisch erreicht $U_0 \cdot 0{,}9^k$ nie 0; die Bedingung `u > 0.0` bliebe für jede endliche Schrittzahl wahr, und das Argument aus c) gilt nicht mehr, weil die Abnahme $0{,}1 \cdot u$ beliebig klein wird. Auch im Rechner endet die Schleife nicht: `u` wird zwar immer kleiner, erreicht aber nie 0. Im Bereich der kleinsten darstellbaren `double`-Werte rundet `0.9 * u` wieder auf `u`; mit GCC 13.3 bleibt `u` ab 12 V nach 7074 Schritten bei etwa $2{,}5 \cdot 10^{-323}$ stehen, und die Schleife läuft weiter. Sinnvoll ist immer eine Schwelle größer als 0 oder eine feste Höchstzahl von Schritten.
+
+*Modellhinweis:* Ein Faktor 0,9 je Millisekunde entspricht einer exponentiellen Entladung mit der Zeitkonstante $\tau = -1\,\mathrm{ms} / \ln 0{,}9 \approx 9{,}5\,\mathrm{ms}$. Das Modell ist eine didaktische Vereinfachung; Bauteilwerte sind nicht angegeben.
+
+*Typische Fehler:* `u > 1.0` statt `u >= 1.0`: Bei genau 1 V meldet das Programm dann `Unter 1 V nach 0 ms (U = 1.000 V)`, obwohl 1 V nicht unter 1 V liegt; `%f` statt `%lf`; die Prüfung `u <= 0.0` vergessen, sodass eine negative Spannung zu 0 Schritten führt.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|---|---|---|
+| 1 | Schleifen in Wertetabellen verfolgen | Multiplikation statt Zählen (a), Randfall der fußgesteuerten Schleife (b), Präfix und Postfix in der Bedingung einschließlich der letzten Prüfung (c) | 12 min + 8 min Besprechung |
+| 2 | Terminierung beurteilen, Durchläufe zählen, Zählschleifen schreiben | übersprungener Endwert und Gleitkommazähler als neue Fälle der Vorlesungsmuster; abhängige Verschachtelung abwärts zählend selbst schreiben, Randfall `n = 0` | 12 min + 8 min Besprechung |
+| 3 | Schleife mit Abbruchwert schreiben; beabsichtigte Endlosschleife | Lesen und Prüfen in einer Bedingung, leere Messreihe, Wahl der Schleifenform begründen; Bedingung für `break` verneinen | 10 min + 5 min Besprechung; c) bei Zeitmangel im Selbststudium |
+| 4 | Schleife verfolgen, darstellen, Terminierung begründen oder widerlegen | Quersumme der Vorlesung auf Basis 2 übertragen; Struktogramm; Randfälle 0 und Zweierpotenz; in e) erkennen, dass die Bedingung die abnehmende Größe nicht mehr absichert | 25 min + 5 min am Rechner |
+| 5 | Kurzes Programm schreiben, Terminierung begründen | Eingabeprüfung, kopfgesteuerte Schleife, Grenzfall 1 V; ganzzahlige abnehmende Größe für eine Gleitkommarechnung konstruieren | 35 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Schleifen und Situationen unterscheiden sich von den Beispielen der Folien; Aufgabe 4 überträgt die Quersumme ins Dualsystem und prüft in e) das Terminierungsargument an einer Schleife, für die es versagt; Aufgabe 5 bringt einen Anwendungsfall aus der Elektrotechnik. Aufgabe 2 b) übernimmt die Schreibübung zu verschachtelten Schleifen aus den Vorjahresfolien (Zahlen statt Sterne) in abgewandelter Form. Struktogramme kommen in Aufgabe 4 b) vor (Abdeckung „Einfache Modellierung“). Aufgabe 2 a) 3. berührt undefiniertes Verhalten; verlangt wird nur die Feststellung, dass die Schleife nicht regulär endet. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::
