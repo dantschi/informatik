@@ -214,8 +214,8 @@ int main(void) {
     }
 
     // test_prognose_10s: 10 s Vollgas sind 100 Schritte zu je 0,5 l. 1500 l
-    // reichen, genau 50 l auch (danach ist der Tank leer); 42 l reichen
-    // nicht, der Tank ist nach 84 Schritten leer.
+    // reichen; geprüft wird außerdem der Grenzfall aus Teil B a) des
+    // Laborblatts und ein Tank, der vor Ablauf der 10 s leer ist (42 l).
     prognose(2700.0, 0.0, 1500);
     int p1 = enthaelt("10 s Vollgas: reicht\n");
     prognose(2700.0, 0.0, 50);

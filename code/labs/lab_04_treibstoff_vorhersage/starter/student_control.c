@@ -11,7 +11,7 @@
 // Starten Sie mit
 //   ./lander --ohne-animation
 
-// Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;

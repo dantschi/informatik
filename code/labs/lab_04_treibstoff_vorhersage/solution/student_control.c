@@ -3,7 +3,7 @@
 
 // Labor 4: Treibstoff-Vorhersage – Referenzlösung (Teile A bis D)
 
-// Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;
@@ -89,15 +89,16 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     double g = SCHWERKRAFT_MARS;       // Fallbeschleunigung in m/s^2
     double boden_y = 100.0;            // Höhe der Landezone in m
     double h = y;                      // Höhe in m
-    double v = vs;                     // Vertikalgeschwindigkeit in m/s
+    double vy = vs;                    // Vertikalgeschwindigkeit in m/s,
+                                       // positiv nach oben (wie vs)
     double t = 0.0;                    // Fallzeit in s
     while (h > boden_y) {
-        v = v - g * dt;                // erst die Geschwindigkeit,
-        h = h + v * dt;                // dann die Höhe mit dem neuen v
+        vy = vy - g * dt;              // erst die Geschwindigkeit,
+        h = h + vy * dt;               // dann die Höhe mit dem neuen vy
         t = t + dt;
     }
     printf("  Freier Fall bis zum Boden: %.1f s, Aufprall mit %.1f m/s\n",
-           t, 0.0 - v);
+           t, 0.0 - vy);
 }
 
 // --- ERST IN SPÄTEREN LABOREN ---

@@ -774,14 +774,14 @@ Die Simulationsschleife der Engine ist absichtlich endlos und wird mit `break` v
 
 - 4 Einsen der Dualdarstellung zählen: Wertetabelle, Struktogramm, Terminierung
 - 5 Programm schreiben: Kondensatorentladung bis unter 1 V
-- Vor Labor 4: Startcode laden, eigene `student_control.c` aus Labor 3 bereithalten, Teil A lesen (ca. 10 min)
+- Vor Labor 4: Startcode laden, eigene `student_control.c` aus Labor 3 und Programm aus Labor 2 bereithalten, Teil A lesen (ca. 10 min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 4 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie in der Vorlesung bearbeitet. Aufgabe 4 überträgt die Quersumme auf das Dualsystem aus Termin 2: Ein kurzes Programm zählt die Einsen in der Dualdarstellung einer Zahl. Sie verfolgen es in einer Wertetabelle, zeichnen sein Struktogramm und begründen mit einer abnehmenden Größe, dass es endet. Achten Sie auf den Randfall 0; die letzte Teilaufgabe zeigt eine ähnliche Schleife, bei der genau dieser Randfall zur Endlosschleife führt.
 
 Aufgabe 5 ist eine Programmieraufgabe auf Papier mit Bezug zur Elektrotechnik. Ein vereinfachtes Modell beschreibt die Entladung eines Kondensators in festen Zeitschritten; Ihr Programm liest die Anfangsspannung ein, prüft sie und zählt die Schritte, bis die Spannung unter 1 V gefallen ist. Dazu gehören eine Begründung, warum die Schleife endet, und Testfälle an den Grenzen. Schreiben Sie das Programm zuerst ohne Rechner; übersetzen und testen Sie es danach.
 
-Laden Sie vor Labor 4 das Startcode-Paket herunter. Wie in Labor 3 arbeiten Sie normalerweise mit Ihrer eigenen `student_control.c` weiter; das Paket enthält den Pflichtstand von Labor 3 als Aufholstand. Lesen Sie Teil A des Laborblatts. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+Laden Sie vor Labor 4 das Startcode-Paket herunter. Wie in Labor 3 arbeiten Sie normalerweise mit Ihrer eigenen `student_control.c` weiter; das Paket enthält den Pflichtstand von Labor 3 als Aufholstand. Prüfen Sie außerdem, dass Ihr Programm aus Labor 2 noch startet; in Labor 4 vergleichen Sie Ihre Prognose damit. Lesen Sie Teil A des Laborblatts. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
 
 ## Ausblick

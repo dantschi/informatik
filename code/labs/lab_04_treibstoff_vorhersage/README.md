@@ -34,6 +34,12 @@ TODO-Markierungen in Ihrer eigenen Datei finden.
 Ob Ihr Stand vollständig ist, zeigt der Selbsttest (unten): Vor Beginn der
 Arbeit darf er keinen der acht Tests aus Labor 3 melden.
 
+Für den Vergleich in Teil D brauchen Sie außerdem Ihr Programm aus Labor 2
+(`lab_02_freier_fall/starter/lander`). Fehlt es, kopieren Sie die
+mitgelieferte `student_control.c` aus dem Paket von Labor 3 (Pflichtstand von
+Labor 2 mit Schub 0) in den Ordner `lab_02_freier_fall/starter` und übersetzen
+Sie dort mit dem Befehl aus Labor 2.
+
 ## Übersetzen und starten
 
 Wechseln Sie im Terminal in den Ordner `starter`. Die Befehle verwenden die
@@ -88,7 +94,7 @@ der Test absichtlich fünf offene Punkte und endet mit Rückgabewert 1:
 | `test_landung` | der Flug in Szenario 0 endet mit einer Landung |
 | `test_init_flugzeit` | nach `student_init()` beginnt die nächste Telemetriezeile mit `t =   0.0 s`, auch wenn vorher schon geflogen wurde |
 | `test_kopfzeile` | die Prognose beginnt mit `Vorflugprognose`; für `y = 1234.57`, `vs = -12.34` und 321 l stehen `1234.6 m`, `-12.3 m/s` und `321 l` in dieser Zeile |
-| `test_prognose_10s` | 1500 l und genau 50 l: `10 s Vollgas: reicht`; 42 l: `10 s Vollgas: reicht nicht, leer nach 8.4 s` |
+| `test_prognose_10s` | 1500 l: `10 s Vollgas: reicht`; der Grenzfall aus Teil B a) des Laborblatts; 42 l: `10 s Vollgas: reicht nicht, leer nach 8.4 s` |
 | `test_brenndauer` | `Brenndauer bei Vollgas: 300.0 s` für 1500 l, `0.6 s` für 3 l, `0.0 s` für 0 l |
 | `test_freier_fall` | `Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s` aus 2700 m in Ruhe; `22.0 s` und `81.6 m/s` aus 1000 m in Ruhe; `17.3 s` und `84.2 m/s` aus 1000 m mit `vs = -20` |
 
