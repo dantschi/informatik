@@ -200,11 +200,11 @@ Als begleitende Literatur dient das Lehrbuch von Herold, Lurz, Wohlrab und Hopf 
 Übung A und B: Übungsblatt 1, Aufgaben 1 und 2 · Selbststudium: Aufgaben 3–8
 
 ::: notes
-Nach dem organisatorischen Teil beginnt der fachliche. Der heutige Termin verfolgt eine einzige große Frage: Was passiert eigentlich, wenn ein Rechner ein Programm ausführt, und wie kommt das Programm dorthin? Wir beginnen mit einer Einordnung, was Informatik überhaupt ist und was ein Algorithmus ist. Dann schauen wir in den Rechner hinein: Wie sind Prozessor und Speicher aufgebaut, und wie arbeitet der Prozessor ein Programm Befehl für Befehl ab? Im dritten Abschnitt geht es um die Schichten zwischen Hardware und Software, also um Befehlssatz, Betriebssystem und Netzwerk. Im vierten Abschnitt verfolgen wir den Weg vom Quelltext über Compiler und Linker zur ausführbaren Datei.
+Nach dem organisatorischen Teil beginnt der fachliche. Der heutige Termin verfolgt eine einzige große Frage: Was passiert eigentlich, wenn ein Rechner ein Programm ausführt, und wie kommt das Programm dorthin? Wir beginnen mit einer Einordnung, was Informatik überhaupt ist und was ein Algorithmus ist. Dann schauen wir in den Rechner hinein: Wie sind Prozessor und Speicher aufgebaut, und wie arbeitet der Prozessor ein Programm Befehl für Befehl ab? Im dritten Abschnitt geht es um die Schichten zwischen Hardware und Software, also um Befehlssatz und Betriebssystem. Im vierten Abschnitt verfolgen wir den Weg vom Quelltext über Compiler und Linker zur ausführbaren Datei.
 
 Die Pfeile zeigen, wann Sie selbst arbeiten. Nach dem Abschnitt „Aufbau eines Rechners“ verfolgen Sie in Übung A, das ist Aufgabe 1 des Übungsblatts 1, ein kleines Programm auf einem Modellrechner. Nach dem Abschnitt „Vom Quelltext zum Programm“ ordnen Sie in Übung B, Aufgabe 2, echte Fehlermeldungen des Compilers zu. Die Aufgaben 3 bis 8 sind für das Selbststudium bis Termin 2 gedacht; auf den passenden Folien finden Sie einen Hinweis darauf.
 
-*Zeitplan (Moderation):* Einstiegsfrage 10 min, Organisation 15 min, Abschnitt 1 etwa 8 min, Abschnitt 2 etwa 20 min plus Übung A 15 min, Abschnitt 3 etwa 12 min, Abschnitt 4 etwa 25 min plus Übung B 20 min, Abschluss 10 min. Bei Zeitmangel lassen sich die Folien „Informatik und ihre Teilgebiete“, „Rechner im Netzwerk“, „Programmierparadigmen“ und „Bibliotheken, Binden und Laden“ auf ihre Kernaussage kürzen; die Details stehen im Handout.
+*Zeitplan (Moderation):* Einstiegsfrage 10 min, Organisation 15 min, Abschnitt 1 etwa 8 min, Abschnitt 2 etwa 20 min plus Übung A 15 min, Abschnitt 3 etwa 12 min, Abschnitt 4 etwa 25 min plus Übung B 20 min, Abschluss 10 min. Bei Zeitmangel lassen sich die Folien „Informatik und ihre Teilgebiete“, „Programmierparadigmen“ und „Bibliotheken, Binden und Laden“ auf ihre Kernaussage kürzen; die Details stehen im Handout.
 :::
 
 ## Termin 1: Lernziele
@@ -516,7 +516,7 @@ Frage dieses Abschnitts: Welche Schichten liegen zwischen einem C-Programm und d
 ::: notes
 Wir haben gesehen, wie ein Prozessor Maschinenbefehle ausführt. Niemand schreibt aber heute Programme als Folge von Hexadezimalzahlen. Zwischen der Anweisung, die Sie in C schreiben, und den Transistoren, die am Ende schalten, liegen mehrere Schichten. Jede Schicht verbirgt die Einzelheiten der darunterliegenden und bietet der darüberliegenden eine einfachere Sicht. Dieses Prinzip heißt Abstraktion und ist eines der wichtigsten Werkzeuge der Informatik.
 
-In diesem Abschnitt betrachten wir die Schichten eines Rechners, die Rolle des Befehlssatzes als Schnittstelle zwischen Hardware und Software sowie die Aufgaben von Betriebssystem und Netzwerk. Am Ende können wir den ersten Teil der Einstiegsfrage beantworten: Warum läuft eine übersetzte Datei nicht auf jedem Rechner?
+In diesem Abschnitt betrachten wir die Schichten eines Rechners, die Rolle des Befehlssatzes als Schnittstelle zwischen Hardware und Software sowie die Aufgaben des Betriebssystems. Am Ende können wir den ersten Teil der Einstiegsfrage beantworten: Warum läuft eine übersetzte Datei nicht auf jedem Rechner?
 :::
 
 ## Schichten eines Rechners
@@ -578,21 +578,6 @@ Viele dieser Dienste erreichen Programme über Bibliotheken: Sammlungen fertig �
 Für unsere Einstiegsfrage ist ein weiterer Punkt wichtig. Eine ausführbare Datei enthält nicht nur Maschinencode, sondern auch Verwaltungsinformationen: wo der Code beginnt, welche Bibliotheken nachgeladen werden müssen und wie der Speicher eingeteilt wird. Das Format dieser Datei legt das Betriebssystem fest. Windows verwendet das Format PE, Portable Executable; die Dateien enden meist auf `.exe`. Linux verwendet ELF, das Executable and Linkable Format, macOS das Format Mach-O. Unter Linux und macOS haben ausführbare Dateien meist keine Endung.
 
 Die Endung ist dabei nur ein Hinweis für Menschen und Dateimanager. Ob eine Datei ausführbar ist, entscheidet ihr Inhalt. Eine `.exe`-Datei umzubenennen, ändert weder ihr Format noch den enthaltenen Maschinencode.
-:::
-
-## Rechner im Netzwerk
-
-- Rechner tauschen Daten über Netzwerke aus: kabelgebunden, per Funk, im Fahrzeug über Busse wie CAN
-- Protokolle legen Format und Ablauf des Austauschs fest, z. B. TCP/IP im Internet.
-- Häufiges Muster: Client fragt an, Server antwortet – etwa beim Herunterladen des Startcodes
-- Ein Programm kann auf einem anderen Rechner liegen als die Daten, die es verarbeitet.
-
-::: notes
-Ein einzelner Rechner ist heute die Ausnahme; fast alle Rechner sind vernetzt. Ein Netzwerk verbindet Rechner, damit sie Daten austauschen können: über Kabel, per Funk oder, in Fahrzeugen und Maschinen, über Feldbusse wie CAN. Damit die beteiligten Rechner einander verstehen, folgen sie Protokollen. Ein Protokoll legt fest, wie Nachrichten aufgebaut sind und in welcher Reihenfolge sie ausgetauscht werden. Im Internet ist das die Protokollfamilie TCP/IP; darauf setzen weitere Protokolle auf, etwa HTTP für Webseiten.
-
-Ein häufiges Muster ist das Client-Server-Prinzip. Ein Rechner, der Client, stellt eine Anfrage; ein anderer, der Server, beantwortet sie. Wenn Sie den Startcode für das Labor von der Kurswebsite herunterladen, ist Ihr Browser der Client und der Webserver liefert die Datei. Für das Betriebssystem ist der Netzwerkanschluss ein Peripheriegerät wie jedes andere; Programme greifen über Dienste des Betriebssystems darauf zu.
-
-Netzwerke sind nicht Schwerpunkt von Informatik I; sie werden in späteren Modulen behandelt. Für das heutige Bild genügt die Einordnung: Auch das Netzwerk ist eine Schicht, die Einzelheiten verbirgt. Und es ist der Weg, auf dem Programme und Quelltexte zwischen Rechnern weitergegeben werden – womit wir wieder bei der Einstiegsfrage sind.
 :::
 
 ## Zurück zur Einstiegsfrage (1/2)
