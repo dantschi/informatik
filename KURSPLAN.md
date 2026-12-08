@@ -89,7 +89,7 @@ Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betre
 | Inhalt laut Modulhandbuch | Termin(e) bzw. Labor | Hinweis |
 |---------------------------|----------------------|---------|
 | Begrifflichkeiten, Ziele; Einführung in Rechnersysteme | T1 | |
-| Software/Hardware, Betriebssystem, Netzwerk | T1 | Hardware/Software-Schnittstelle laut Gliederung; Betriebssystem und Netzwerk als kurzer Abschnitt in Termin 1 (bestätigter Vorschlag) |
+| Software/Hardware, Betriebssystem, Netzwerk | T1 | Hardware/Software-Schnittstelle laut Gliederung; Betriebssystem als kurzer Abschnitt in Termin 1 (bestätigter Vorschlag). Die Folie zu Rechnern im Netzwerk wurde am 08.12.2026 auf Wunsch des Lehrenden entfernt; Netzwerk ist damit nicht mehr abgedeckt |
 | Grundprinzipien von Sprachen (Compiler/Interpreter), Beispiele | T1, L1 | |
 | Datentypen, einfache Datenstrukturen | T2, T6, T8 | |
 | Entwurfsmethodik, Spezifikation | T5, T8, L9–L12 | Spezifikation von Funktionen, Zustandsautomat als Entwurfsmodell |
@@ -106,7 +106,7 @@ Ein Labortermin zu 2 UE umfasst 90 min: Einführung in die Aufgabe 10 min, betre
 | Hochsprache C und/oder C++ | gesamter Kurs | C; C++ im Ausblick T11 |
 | Labor: Entwicklungsumgebung und Werkzeuge, einfache Problemstellungen mit 10–50 Codezeilen | L1–L12 | Die Laboraufgaben erweitern die Steuerung jeweils um kleine Abschnitte dieses Umfangs. |
 
-Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweise vor: Flussdiagramme und Struktogramme, die Queue sowie Betriebssystem und Netzwerk. Sie werden ohne zusätzliche Präsenzzeit innerhalb bestehender Termine behandelt, wie in der Tabelle angegeben; Themen und Reihenfolge der Gliederung bleiben unverändert.
+Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweise vor: Flussdiagramme und Struktogramme, die Queue sowie Betriebssystem und Netzwerk. Sie werden ohne zusätzliche Präsenzzeit innerhalb bestehender Termine behandelt, wie in der Tabelle angegeben, mit Ausnahme des Netzwerks (siehe Tabelle); Themen und Reihenfolge der Gliederung bleiben unverändert.
 
 ## Literatur, Werkzeuge und Sprachannahmen
 
@@ -141,9 +141,9 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 1 – Einführung & Architektur
 
-- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (49 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
+- **Materialien:** [Folien](vorlesungen/01_einfuehrung_architektur.qmd) (48 Inhaltsfolien), [Übungsblatt 1](labs/uebungen/lab_01_einfuehrung_architektur.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Ablauf:** Einstiegsfrage 10 · Kursorganisation mit KI-Regeln 15 · Theorie 65 · Übungen 35 · Abschluss 10 min. Die Einstiegsfrage ist die erste Inhaltsfolie; die Organisation folgt danach.
-- **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker); zusätzlich kurz Betriebssystem und Netzwerk (bestätigter Vorschlag) und Programmierparadigmen (aus den Folien des Vorjahres)
+- **Inhalte:** Von-Neumann-Architektur; Hardware/Software-Schnittstelle; vom Quellcode zur ausführbaren Datei (Compiler, Linker); zusätzlich kurz Betriebssystem (bestätigter Vorschlag) und Programmierparadigmen (aus den Folien des Vorjahres)
 - **Projektbezug:** Setup & Toolchain: verstehen, warum es `.c`- und `.h`-Dateien gibt und wie der Compiler (`gcc`) daraus ein Programm baut
 - **Lernziele:** Die Studierenden können
   - den Aufbau eines Rechners nach dem Von-Neumann-Modell erklären und angeben, wo Programm und Daten während der Ausführung liegen;
@@ -157,7 +157,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Typische Fehlvorstellung: Ein Programm sei eine rechnerunabhängige Datei; allein die Dateiendung entscheide.
 - **Theorie mit eingestreuten Übungen:**
   1. Was ist Informatik (Teilgebiete, Kurzfrage Labyrinth, Algorithmus) und Aufbau eines Rechners (EVA, gespeichertes Programm, Von-Neumann-Architektur, Speicher, Register, Befehlszyklus, Modellrechner mit Beispiel) → Übung A, Aufgabe 1: Befehlszyklus von Hand, Speicherzugriffe zählen, Befehl oder Datum (15 min einschließlich Besprechung); danach Von-Neumann-Flaschenhals und Harvard-Architektur
-  2. Hardware und Software: Schichtenmodell, Befehlssatz, Betriebssystem und Dateiformate, Netzwerk, Auflösung (1/2)
+  2. Hardware und Software: Schichtenmodell, Befehlssatz, Betriebssystem und Dateiformate, Auflösung (1/2)
   3. Vom Quelltext zum Programm: Problem bis Maschinenprogramm, Programmiersprachen, Paradigmen, Compiler und Interpreter, Werkzeugkette von GCC mit gemessenen Zwischenergebnissen, mehrere Quelldateien, Header, Bibliotheken und Lader, Fehlerarten → Übung B, Aufgabe 2: sechs echte GCC- bzw. MinGW-Meldungen, die nicht auf den Folien stehen, zuordnen; getrennte Übersetzung in einem anderen Projekt (20 min einschließlich Besprechung); Auflösung (2/2)
 - **Selbststudium:** Übungsblatt 1, Aufgaben 3–7 etwa 2 h (Flaschenhals im Zeitmodell, Schichten und Kompatibilität, Compiler oder Interpreter, Compiler Explorer, Werkzeugkette ausprobieren), Vertiefung Aufgabe 8 (Modellrechner programmieren) etwa 25 min; Installation und Hello World vor Labor 1 (etwa 45 min)
 - **Fachliche Festlegungen:** Modellrechner didaktisch erdacht (8 Bit, Adressen 00–0F, LOAD/ADD/STORE/HALT, PC wird beim Holen erhöht). Zahlen zu Präprozessor- und Assemblerausgabe, Dateigrößen und Maschinenbefehlen wurden mit GCC 13.3 unter Ubuntu 24.04 (x86-64) bzw. dem Cross-Compiler GCC 13.3 für AArch64 tatsächlich erzeugt und als systemabhängig gekennzeichnet.
@@ -657,7 +657,7 @@ Die bevorzugten Bezeichnungen, ihre Synonyme und die Zuordnung zu C-Sprachmittel
 
 ## Offene Punkte und nötige Entscheidungen
 
-Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Am 04.12.2026 bestätigt: durchgängiger Laborplan mit Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter; Engine 2.0 und die Anpassung von Labor 1 und 2 sind umgesetzt (Engine und Referenzregler in `code/engine/`). Am 04.12.2026 entschieden: Bei leerem Tank endet der Flug wie in v1.1 sofort mit „Treibstoff leer“, auch in der Luft und bei `--treibstoff 0` nach dem ersten Schritt; der Selbsttest von Labor 1 wertet das nicht als Absturz. `--schwerkraft` dient nur Experimenten; Testprotokoll und Testat verwenden die Marsschwerkraft, eine Abfragefunktion für die eingestellte Schwerkraft entfällt. Offen bleiben:
+Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat“, Termin 12 als Wiederholung, Wochenraster, Prüfungsrahmen (Klausur 60 min ohne Hilfsmittel, Testat als Einzelleistung), Behandlung der Lücken gegenüber dem Modulhandbuch, Werkzeuge und C17, Starter-Kit im Repository, Wiederholungsquiz mit QuizAcademy und die Dateikonvention. Am 03.12.2026 entschieden: keine Kapitelzuordnung zum Lehrbuch; Abgrenzung zur Digitaltechnik bei der Zahlendarstellung (siehe Termin 2). Am 04.12.2026 entschieden: Termin 2 beginnt mit Variablen und Datentypen; die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754 ist klausurrelevant; Bitmasken bleiben in Termin 10. Am 04.12.2026 bestätigt: durchgängiger Laborplan mit Engine 2.0, Aufholstand bis Labor 8 und Seitenwind als Szenario-Parameter; Engine 2.0 und die Anpassung von Labor 1 und 2 sind umgesetzt (Engine und Referenzregler in `code/engine/`). Am 04.12.2026 entschieden: Bei leerem Tank endet der Flug wie in v1.1 sofort mit „Treibstoff leer“, auch in der Luft und bei `--treibstoff 0` nach dem ersten Schritt; der Selbsttest von Labor 1 wertet das nicht als Absturz. `--schwerkraft` dient nur Experimenten; Testprotokoll und Testat verwenden die Marsschwerkraft, eine Abfragefunktion für die eingestellte Schwerkraft entfällt. Am 08.12.2026 entschieden: Die Folie „Rechner im Netzwerk“ entfällt in Termin 1; der Inhalt „Netzwerk“ des Modulhandbuchs ist damit nicht mehr abgedeckt. Offen bleiben:
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
 2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
