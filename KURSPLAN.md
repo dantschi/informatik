@@ -55,7 +55,7 @@ Jeder Vorlesungstermin umfasst 3 UE = 135 min reine Lehrzeit; Pausen sind nicht 
 
 | Phase | Dauer | Inhalt |
 |-------|------:|--------|
-| Wiederholungsquiz | 10 min | Quizfragen in QuizAcademy zum vorherigen Termin (Datei `quizacademy/termin_NN.csv` des vorherigen Termins), mit kurzer Besprechung häufiger Fehler. In Termin 1 stattdessen Kursorganisation. |
+| Wiederholungsquiz | 10 min | Sieben kurze Quizfragen in QuizAcademy (30 s je Frage) zum vorherigen Termin (Datei `quizacademy/termin_NN.csv` des vorherigen Termins), mit kurzer Besprechung häufiger Fehler. In Termin 1 stattdessen Kursorganisation. |
 | Einstiegsfrage | 10 min | Aktivierende Frage nach den [Folienregeln](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung); Vermutungen mit Begründung sammeln, Auflösung im Verlauf oder im Abschluss |
 | Theorie mit eingestreuten Übungen | 105 min | Zwei bis drei Blöcke aus Theorie und unmittelbar folgender Übungsaufgabe mit Besprechung |
 | Abschluss | 10 min | Rückgriff auf die Einstiegsfrage, Zusammenfassung, Hinweis auf Übungsblatt und kommendes Labor |
