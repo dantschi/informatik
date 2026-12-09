@@ -30,6 +30,10 @@ Formuliere die nötigen Voraussetzungen so, dass unter ihnen genau eine Option r
 
 Prüfe fachabhängige Annahmen nach den [einschlägigen Fachregeln](../FACHREGELN.md). Nenne insbesondere Wortbreite, Vorzeicheninterpretation, Anfangszustand oder Zeitmodell, wenn sie über die richtige Antwort entscheiden und nicht bereits im Kurskontext eindeutig festgelegt sind. Code mit undefiniertem Verhalten darf keine vermeintlich eindeutig vorhersagbare Ausgabe als richtige Antwort voraussetzen.
 
+## Bearbeitungszeit
+
+In QuizAcademy haben die Studierenden je Frage nur 30 Sekunden. Frage und alle vier Antworten müssen in dieser Zeit gelesen und entschieden werden können: Frage möglichst unter 120 Zeichen, Antworten kurz (Richtwert unter 60 Zeichen), zusammen etwa 300 Zeichen. Keine längeren Codeausschnitte, Speicherbelegungen oder Befehlstabellen in der Frage und keine mehrschrittigen Rechnungen; ein Denkschritt je Frage. Die Erläuterung gehört nicht zur Frage und darf ausführlicher sein.
+
 ## Antwortgestaltung
 
 Richtige Antworten dürfen nicht systematisch durch Länge, Detailgrad, Grammatik oder wiederkehrende Zusätze erkennbar sein. Formuliere alle Optionen als vergleichbar präzise, in sich abgeschlossene Aussagen. Nutze keine feste Längenquote und verlängere falsche Optionen nicht künstlich. Verteile die Positionen der richtigen Antworten ohne auffälliges Muster.
