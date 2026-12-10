@@ -35,7 +35,8 @@ double abstand_ueber_grund(double y);
 //               g = SCHWERKRAFT_MARS.
 //               Fehlerwert -1.0, wenn stufe <= g: Die Stufen 0 bis 3
 //               bremsen nicht, die Sonde wird mit ihnen nie langsamer.
-// Vorbedingung: v >= 0 (wird nicht geprüft)
+// Vorbedingungen: stufe > g (geprüft, sonst Fehlerwert -1.0);
+//                 v >= 0 (nicht geprüft, Aufrufer verantwortlich)
 double bremsweg(double v, int stufe);
 
 #endif

@@ -82,7 +82,9 @@ diff vorher_sz0.txt nachher_sz0.txt
 
 `diff` gibt bei gleichen Dateien nichts aus. Unter Windows vergleichen Sie in
 PowerShell mit `fc.exe vorher_sz0.txt nachher_sz0.txt` (Meldung „Keine
-Unterschiede gefunden“); schreiben Sie dort `fc.exe`, nicht `fc`. Erzeugen
+Unterschiede gefunden“); schreiben Sie dort `fc.exe`, nicht `fc`. `diff` ist
+in PowerShell eine Abkürzung für einen anderen Befehl (`Compare-Object`), der
+nur die beiden Dateinamen ausgibt; verwenden Sie dort nicht `diff`. Erzeugen
 Sie beide Dateien im selben Terminal, weil Windows PowerShell 5.1 umgeleitete
 Ausgaben als UTF-16 speichert, andere Terminals nicht.
 
@@ -124,9 +126,9 @@ jeder geprüften Geschwindigkeit bereits bremst.
 | `test_freier_fall` | `Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s` aus 2700 m in Ruhe sowie zwei Starts aus 1000 m |
 | `test_gesamtgeschwindigkeit` | Unit-Test: `(3, -4)` ergibt 5, `(0, -50)` und `(-30, 40)` ergeben 50, `(0, 0)` ergibt 0 |
 | `test_abstand_ueber_grund` | Unit-Test: `1234.57` ergibt `1134.57`, `100` ergibt 0, `40` ergibt `-60` |
-| `test_bremsweg` | Unit-Test: `(40, 5)` ergibt 620,636 m, `(40, 4)` 2768,166 m, `(69.4, 5)` 1868,254 m, `(0, 5)` 0 m |
+| `test_bremsweg` | Unit-Test: `(40, 5)`, `(40, 4)` und `(69.4, 5)` gegen die Formel aus `lander_physik.h` mit Toleranz 0,001 m (rechnen Sie die Werte zuerst selbst in Ihrer Testfalltabelle), `(0, 5)` ergibt 0 m |
 | `test_bremsweg_fehlerwert` | Unit-Test: Stufen 0 bis 3 liefern bei 40 m/s den Fehlerwert `-1.0` |
-| `test_bremspunkt` | kein Schub bei 2600 m Abstand und 50 m/s sowie bei 1550 m Abstand und 60 m/s; Vollgas bei 1450 m Abstand und 60 m/s (Sicherheitsabstand 100 m) |
+| `test_bremspunkt` | kein Schub bei 2600 m Abstand und 50 m/s sowie bei 1550 m Abstand und 60 m/s; Vollgas bei 1450 m Abstand und 60 m/s (Sicherheitsabstand 100 m; akzeptiert werden etwa 55 bis 150 m) |
 | `test_landung_szenario_1` | der Flug in Szenario 1 (300 l) endet mit einer Landung |
 
 Nach den Teilen A bis D lautet die Ausgabe:

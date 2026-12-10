@@ -195,9 +195,10 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Bitoperator | Verknüpft bzw. verschiebt die einzelnen Bits ganzzahliger Operanden; von den logischen Operatoren UND (`&&`), ODER und NICHT (`!`) zu unterscheiden, die Wahrheitswerte verknüpfen | bitwise operator | UND `&`, ODER, XOR `^`, Komplement `~`, Schieben `<<` und `>>` | T10 |
 | Testen | Ausführen eines Programms mit festgelegten Eingaben und erwarteten Ergebnissen, um Fehler zu finden | test | — | T10; Integrationstest L12 |
+| Testfall | Festgelegte Eingabe mit erwartetem Ergebnis, etwa in einer Testfalltabelle; gewöhnliche Fälle, Randfälle und verletzte Vorbedingungen | test case | `bremsweg(40, 5)` ≈ 620,6 m | T5, L5 |
 | Unit-Test | Prüfung einer einzelnen Funktion durch Aufrufe mit festen Eingaben und Vergleich mit erwarteten Ergebnissen, bei Gleitkommawerten mit Toleranz | Modultest; unit test | Selbsttest ab L5 | T5, L5 |
 | Refactoring | Umbau der Struktur eines Programms, etwa durch Auslagern wiederholter Rechnungen in Funktionen oder Module, ohne sein Verhalten zu ändern; abgesichert durch Regressionstests | Umstrukturierung | — | T5, L5 |
-| Regressionstest | Prüfung, dass sich nach einer Änderung, etwa einem Umbau in Funktionen, das bisherige Verhalten nicht verändert hat; etwa durch Vergleich der Ausgaben vor und nach dem Umbau | regression test | `diff` bzw. `fc` auf zwei Protokolldateien | L5 |
+| Regressionstest | Prüfung, dass sich nach einer Änderung, etwa einem Umbau in Funktionen, das bisherige Verhalten nicht verändert hat; etwa durch Vergleich der Ausgaben vor und nach dem Umbau | regression test | `diff` bzw. `fc.exe` auf zwei Protokolldateien | L5 |
 | Randwertanalyse | Auswahl von Testfällen an und neben den Grenzen zulässiger Eingaben, etwa leerer Tank | boundary value analysis | — | T10 |
 | Debugging | Eingrenzen und Beheben der Ursache eines gefundenen Fehlers, etwa mit Ausgaben („Logging“) oder schrittweiser Ausführung | Fehlersuche | `printf`-Ausgaben, Debugger | L2 (Logging), T10 |
 | Kapselung | Daten sind nur über definierte Methoden zugänglich, die gültige Zustände (Invarianten) sichern | encapsulation | C++: `class` mit `private` und `public` | T11 |

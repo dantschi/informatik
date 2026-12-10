@@ -27,7 +27,7 @@
 // erreicht; erst danach regelt der Zweipunktregler aus Labor 3. Die
 // Reglertests aus Labor 3 rufen die Steuerung deshalb 50 m über der
 // Landezone auf, wo die Sonde bei jeder geprüften Geschwindigkeit (ab
-// 19,9 m/s, Bremsweg ab 153 m) schon bremst; nur die Formatprüfung bleibt in
+// 15 m/s, Bremsweg ab 87 m) schon bremst, unabhängig vom Sicherheitsabstand; nur die Formatprüfung bleibt in
 // 1234,57 m Höhe.
 //
 // Hinweis für Lehrende: Die Engine steht vor allen anderen Includes, weil sie
@@ -215,7 +215,7 @@ int main(void) {
     steuern(Y_BREMSEN, -50.0, 99, 0, &w1);
     int r1 = eine_zeile() && enthaelt("RESERVE")
              && steht_hinter("m/s", "Schub = 5");
-    steuern(Y_BREMSEN, -10.0, 100, 5, &w2);
+    steuern(Y_BREMSEN, -15.0, 100, 5, &w2);
     int r2 = eine_zeile() && !enthaelt("RESERVE")
              && steht_hinter("m/s", "Schub = 0");
     if (!r1 || !r2) {
@@ -324,7 +324,7 @@ int main(void) {
     // wenn sie schneller als 30 m/s sinkt. Bei 60 m/s beträgt der Bremsweg
     // mit Vollgas 1396.4 m, mit 100 m Sicherheitsabstand 1496.4 m: Bei
     // 1550 m Abstand kein Schub, bei 1450 m Vollgas. 2600 m Abstand bei
-    // 50 m/s liegen weit über dem Bremspunkt (969.8 m + 100 m).
+    // 50 m/s liegen weit über dem Bremspunkt (969.7 m + 100 m).
     int s1 = steuern(2700.0, -50.0, 1500, 0, &w1);
     int s2 = steuern(1650.0, -60.0, 1500, 0, &w1);
     int s3 = steuern(1550.0, -60.0, 1500, 0, &w1);
