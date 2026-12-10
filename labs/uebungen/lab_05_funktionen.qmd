@@ -1,0 +1,425 @@
+---
+title: "Übungsblatt 5: Funktionen und Modularisierung"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 5 „Funktionen & Modularisierung“. Sie üben, Funktionen nach einer Spezifikation zu schreiben und mit Testfällen zu prüfen (Aufgaben 1 und 4), Funktionsaufrufe mit Stack-Frames zu verfolgen und dabei gleichnamige, globale und `static`-Variablen zu unterscheiden (Aufgabe 2) sowie ein Programm auf Header- und Quelldateien aufzuteilen und Fehlermeldungen beim Arbeiten mit Modulen dem richtigen Werkzeug zuzuordnen (Aufgaben 3 und 5).
+
+- **Aufgaben 1, 2 und 3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 6 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit; `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Eine Spezifikation steht als Kommentar über der Funktion und nennt jeden Parameter mit Bedeutung und Einheit, den Rückgabewert mit Einheit, die Vorbedingungen und das Verhalten bei verletzter Vorbedingung.
+
+## Aufgabe 1: Einheiten umrechnen (Übung A)
+
+Die Telemetrie Ihrer Steuerung gibt Geschwindigkeiten in m/s aus. Für einen Bericht sollen sie zusätzlich in km/h angegeben werden, und Grenzwerte aus einem Lastenheft liegen in km/h vor.
+
+a) Schreiben Sie je eine Funktion für die Umrechnung von m/s in km/h und von km/h in m/s, jeweils mit Spezifikation. Wählen Sie Namen, die sagen, was die Funktion liefert.
+
+b) Eine Kommilitonin schlägt vor, die Funktionen gleich die umgerechnete Geschwindigkeit mit `printf` ausgeben zu lassen. Begründen Sie mit zwei Argumenten, warum Ihre Funktionen den Wert zurückgeben sollten.
+
+c) Geben Sie zwei Testaufrufe mit erwartetem Ergebnis an, darunter einen, der beide Funktionen nacheinander verwendet. Wie vergleichen Sie das Ergebnis mit dem erwarteten Wert?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+```c
+// ms_zu_kmh: Geschwindigkeit von m/s in km/h umrechnen
+//   v_ms  Geschwindigkeit in m/s, beliebiges Vorzeichen
+//   Rückgabe: dieselbe Geschwindigkeit in km/h
+//   Vorbedingung: keine
+double ms_zu_kmh(double v_ms) {
+    return v_ms * 3.6;
+}
+
+// kmh_zu_ms: Geschwindigkeit von km/h in m/s umrechnen
+//   v_kmh  Geschwindigkeit in km/h, beliebiges Vorzeichen
+//   Rückgabe: dieselbe Geschwindigkeit in m/s
+//   Vorbedingung: keine
+double kmh_zu_ms(double v_kmh) {
+    return v_kmh / 3.6;
+}
+```
+
+Der Faktor folgt aus $1\,\mathrm{m/s} = 3600\,\mathrm{m/h} = 3{,}6\,\mathrm{km/h}$. Die Funktionen haben keine Vorbedingung; auch negative Werte, etwa eine Sinkgeschwindigkeit in der Vorzeichenkonvention der Engine, werden richtig umgerechnet. Dass es keine Vorbedingung gibt, ist selbst eine Aussage der Spezifikation.
+
+b) Erstens kann der Aufrufer einen zurückgegebenen Wert weiterverwenden: ihn mit einem Grenzwert vergleichen, in einer Formel einsetzen oder in einem selbst gewählten Format ausgeben. Eine ausgebende Funktion legt das Format fest und taugt nur für die Anzeige; in der Steuerung würde jede zusätzliche Ausgabe außerdem das feste Telemetrieformat stören. Zweitens lässt sich nur eine zurückgebende Funktion mit festen Werten prüfen, indem man ihr Ergebnis im Programm mit dem erwarteten Wert vergleicht.
+
+c) Etwa `ms_zu_kmh(10.0)` mit erwartetem Ergebnis $36{,}0$ und `kmh_zu_ms(ms_zu_kmh(25.0))` mit erwartetem Ergebnis $25{,}0$ (Hin- und Rückrechnung). Weil $3{,}6$ und Zwischenergebnisse im Dualsystem nicht exakt darstellbar sind, vergleicht man mit einer Toleranz, etwa `if (r < 35.999 || r > 36.001)`, nicht mit `==`. Mit GCC 13.3 nachgeprüft: `ms_zu_kmh(10.0)` liefert 36.0, die Rückrechnung 25.0.
+
+*Typische Fehler:* Multiplikation und Division vertauschen; Rückgabetyp `int`; Konstante als `36 / 10`, die als Ganzzahldivision 3 ergibt; Spezifikation ohne Einheiten.
+:::
+
+## Aufgabe 2: Stack-Frames (Übung B)
+
+```c
+#include <stdio.h>
+
+int zaehler = 0;
+
+int quadratsumme(int a, int b) {
+    int s = a * a + b * b;
+    zaehler = zaehler + 1;
+    return s;                          // (*)
+}
+
+int pruefe(int a) {
+    static int aufrufe = 0;
+    int s = a - 10;
+    aufrufe = aufrufe + 1;
+    int q = quadratsumme(s, aufrufe);
+    return q + aufrufe;
+}
+
+int main(void) {
+    int a = 13;
+    int s = pruefe(a);
+    printf("%d %d %d\n", a, s, zaehler);
+    s = pruefe(s);
+    printf("%d %d %d\n", a, s, zaehler);
+    return 0;
+}
+```
+
+a) Zeichnen Sie den Aufrufstapel in dem Moment, in dem das Programm zum ersten Mal die mit `(*)` markierte Zeile erreicht: alle Stack-Frames mit Funktionsnamen, Parametern und lokalen Variablen und ihren Werten. Tragen Sie die globale Variable und die `static`-Variable mit ihren Werten daneben ein. Kennzeichnen Sie noch nicht belegte Variablen mit `?`.
+
+b) Bestimmen Sie die Ausgabe des Programms.
+
+c) Was gibt das Programm aus, wenn das Schlüsselwort `static` fehlt? Begründen Sie.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Beim ersten Erreichen von `(*)` liegen drei Frames auf dem Stapel, oben der aktive:
+
+| Frame | Parameter und lokale Variablen |
+|---|---|
+| `quadratsumme` (aktiv) | `a = 3`, `b = 1`, `s = 10` |
+| `pruefe` | `a = 13`, `s = 3`, `q = ?` |
+| `main` | `a = 13`, `s = ?` |
+
+Außerhalb des Stapels: `zaehler = 1` (global), `aufrufe = 1` (`static` in `pruefe`). Die Namen `a` und `s` gibt es in drei Frames; es sind sechs verschiedene Variablen. `pruefe` hat `s = 13 - 10 = 3` berechnet und `aufrufe` auf 1 erhöht; `quadratsumme` hat $3^2 + 1^2 = 10$ berechnet und `zaehler` erhöht. `q` in `pruefe` und `s` in `main` erhalten ihre Werte erst nach den Rückgaben.
+
+b)
+
+```text
+13 11 1
+13 7 2
+```
+
+Erster Aufruf `pruefe(13)`: `quadratsumme(3, 1)` liefert 10, `pruefe` gibt $10 + 1 = 11$ zurück; `zaehler` ist 1. Das `a` in `main` bleibt 13, weil `pruefe` nur eine Kopie erhält. Zweiter Aufruf `pruefe(11)`: `aufrufe` hat noch den Wert 1 vom ersten Aufruf und wird 2, `s = 1`, `quadratsumme(1, 2)` liefert $1 + 4 = 5$, `pruefe` gibt $5 + 2 = 7$ zurück; `zaehler` ist 2. Mit GCC 13.3 ausgeführt.
+
+c) Ohne `static` ist `aufrufe` eine gewöhnliche lokale Variable, die bei jedem Aufruf neu mit 0 angelegt wird und deshalb immer 1 ist. Der erste Aufruf ändert sich nicht; der zweite rechnet `quadratsumme(1, 1)` $= 2$ und gibt $2 + 1 = 3$ zurück. Ausgabe: `13 11 1` und `13 3 2` (mit GCC 13.3 nachgeprüft). `zaehler` ist global und zählt weiter.
+
+*Typische Fehler:* das `a` von `main` als verändert annehmen; `aufrufe` beim zweiten Aufruf wieder bei 0 beginnen lassen; die globale und die `static`-Variable in einen Frame zeichnen; den Frame von `quadratsumme` mit den Namen `s` und `aufrufe` statt `a` und `b` beschriften.
+:::
+
+## Aufgabe 3: Ein Programm aufteilen (Übung C)
+
+Das folgende Programm steht in einer einzigen Datei `umrechnen.c`:
+
+```c
+#include <stdio.h>
+
+// Geschwindigkeit von m/s in km/h; v_ms in m/s
+double ms_zu_kmh(double v_ms) {
+    return v_ms * 3.6;
+}
+
+// Geschwindigkeit von km/h in m/s; v_kmh in km/h
+double kmh_zu_ms(double v_kmh) {
+    return v_kmh / 3.6;
+}
+
+int main(void) {
+    printf("%.1f km/h\n", ms_zu_kmh(-28.6));
+    printf("%.2f m/s\n", kmh_zu_ms(100.0));
+    return 0;
+}
+```
+
+a) Teilen Sie das Programm auf die Dateien `einheiten.h`, `einheiten.c` und `main.c` auf. Der Header erhält einen Include-Guard. Geben Sie den vollständigen Inhalt aller drei Dateien an.
+
+b) Geben Sie den Befehl an, der das Programm übersetzt und zu `umrechnen` bindet.
+
+c) Welche Meldung erscheint, wenn `einheiten.c` im Befehl fehlt? Welches Werkzeug meldet sie, und warum übersetzt `main.c` trotzdem fehlerfrei?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a)
+
+```c
+// einheiten.h
+#ifndef EINHEITEN_H
+#define EINHEITEN_H
+
+// Geschwindigkeit von m/s in km/h; v_ms in m/s
+double ms_zu_kmh(double v_ms);
+
+// Geschwindigkeit von km/h in m/s; v_kmh in km/h
+double kmh_zu_ms(double v_kmh);
+
+#endif
+```
+
+```c
+// einheiten.c
+#include "einheiten.h"
+
+double ms_zu_kmh(double v_ms) {
+    return v_ms * 3.6;
+}
+
+double kmh_zu_ms(double v_kmh) {
+    return v_kmh / 3.6;
+}
+```
+
+```c
+// main.c
+#include <stdio.h>
+#include "einheiten.h"
+
+int main(void) {
+    printf("%.1f km/h\n", ms_zu_kmh(-28.6));
+    printf("%.2f m/s\n", kmh_zu_ms(100.0));
+    return 0;
+}
+```
+
+Der Header enthält nur Prototypen mit ihren Spezifikationen, keine Definitionen. `einheiten.c` bindet den eigenen Header ein, damit der Compiler Prototyp und Definition vergleicht; `stdio.h` braucht sie nicht, weil sie nichts ausgibt. `main.c` bindet `stdio.h` für `printf` und `einheiten.h` für die Umrechnungen ein. Ausgabe des Programms: `-103.0 km/h` und `27.78 m/s`.
+
+b) `gcc -std=c17 -Wall -Wextra main.c einheiten.c -o umrechnen`. Der Header steht nicht im Befehl; er wird über `#include` eingebunden.
+
+c) Der Linker meldet `undefined reference to 'ms_zu_kmh'` und ebenso für `kmh_zu_ms`, gefolgt von `collect2: error: ld returned 1 exit status`. `main.c` übersetzt fehlerfrei, weil der Compiler für jeden Aufruf nur die Deklaration aus dem Header braucht. Erst beim Binden fehlt die Definition. Alle Meldungen mit GCC 13.3 nachvollzogen.
+
+*Typische Fehler:* Definitionen in den Header schreiben; `einheiten.h` in den Befehl aufnehmen; `#include <einheiten.h>` mit spitzen Klammern, sodass der Header im Projektverzeichnis nicht gefunden wird; Include-Guard ohne `#endif`; die Spezifikation nur in der `.c`-Datei, wo der Nutzer des Moduls sie nicht liest.
+:::
+
+## Aufgabe 4: Funktion nach Spezifikation (Selbststudium)
+
+Eine Leuchtdiode (LED) wird über einen Vorwiderstand an einer Versorgungsspannung $U_B$ betrieben. Damit durch die LED der Strom $I_F$ fließt, an ihr die Flussspannung $U_F$ abfällt, muss der Vorwiderstand $R = (U_B - U_F) / I_F$ betragen.
+
+```c
+// led_vorwiderstand: Vorwiderstand einer LED berechnen
+//   u_b  Versorgungsspannung in V
+//   u_f  Flussspannung der LED in V
+//   i_f  gewünschter Strom durch die LED in A
+//   Rückgabe: Vorwiderstand in Ohm
+//   Vorbedingung: u_b > u_f und i_f > 0
+//   Bei verletzter Vorbedingung: Rückgabe -1.0
+double led_vorwiderstand(double u_b, double u_f, double i_f);
+```
+
+a) Schreiben Sie die Definition der Funktion.
+
+b) Geben Sie fünf Testfälle mit erwartetem Ergebnis an: zwei gewöhnliche Fälle, einen Fall nahe der Grenze der Vorbedingung und zwei Fälle mit verletzter Vorbedingung, je einen für jede Teilbedingung.
+
+c) Warum eignet sich $-1{,}0$ als Fehlerwert, $0{,}0$ dagegen nicht?
+
+d) Eine zweite Funktion soll die Verlustleistung im Vorwiderstand, $P = (U_B - U_F) \cdot I_F$, berechnen. Schreiben Sie ihre Spezifikation. Kann sie dieselbe Vorbedingung und denselben Fehlerwert verwenden?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+```c
+double led_vorwiderstand(double u_b, double u_f, double i_f) {
+    if (u_b <= u_f || i_f <= 0.0) {
+        return -1.0;                     // Vorbedingung verletzt
+    }
+    return (u_b - u_f) / i_f;
+}
+```
+
+Die Bedingung im `if` ist die Verneinung der Vorbedingung `u_b > u_f && i_f > 0.0` nach De Morgan aus Termin 3. Sie wird vor der Division geprüft, damit für `i_f = 0` nicht durch 0 geteilt wird.
+
+b) Mit GCC 13.3 nachgeprüft:
+
+| Aufruf | Erwartetes Ergebnis | Art |
+|---|---|---|
+| `led_vorwiderstand(5.0, 2.0, 0.020)` | 150 Ω | gewöhnlich |
+| `led_vorwiderstand(12.0, 3.2, 0.020)` | 440 Ω | gewöhnlich |
+| `led_vorwiderstand(2.1, 2.0, 0.001)` | 100 Ω | nahe der Grenze |
+| `led_vorwiderstand(2.0, 2.0, 0.020)` | −1,0 | `u_b > u_f` verletzt |
+| `led_vorwiderstand(5.0, 2.0, 0.0)` | −1,0 | `i_f > 0` verletzt |
+
+Gleitkommaergebnisse werden mit Toleranz verglichen, etwa auf $\pm 10^{-6}\,\Omega$; im dritten Fall ergibt die Rechnung wegen der Rundung von $2{,}1 - 2{,}0$ nicht exakt 100. Den Fehlerwert kann man exakt vergleichen, weil die Funktion die Konstante $-1{,}0$ unverändert zurückgibt.
+
+c) Ein Widerstand ist nie negativ; jeder gültige Aufruf liefert einen Wert größer als 0. Der Fehlerwert $-1{,}0$ ist deshalb von jedem echten Ergebnis eindeutig zu unterscheiden. $0{,}0$ dagegen ist ein physikalisch möglicher Grenzwert, nämlich ein Kurzschluss, und kommt als Ergebnis eines gültigen Aufrufs zumindest annähernd vor; der Aufrufer könnte einen Fehler nicht sicher erkennen.
+
+d) Etwa:
+
+```c
+// led_verlustleistung: Leistung im Vorwiderstand einer LED
+//   u_b  Versorgungsspannung in V
+//   u_f  Flussspannung der LED in V
+//   i_f  Strom durch die LED in A
+//   Rückgabe: Verlustleistung in W
+//   Vorbedingung: u_b > u_f und i_f > 0
+//   Bei verletzter Vorbedingung: Rückgabe -1.0
+double led_verlustleistung(double u_b, double u_f, double i_f);
+```
+
+Ja: Die Vorbedingung beschreibt dieselbe Schaltung, und eine Leistung in einem Widerstand ist für gültige Eingaben positiv, sodass $-1{,}0$ wieder eindeutig ist. Eine Begründung, die die Vorbedingung lockert, etwa `i_f >= 0` mit dem Ergebnis 0 W, ist ebenfalls richtig, solange die Spezifikation es ausdrücklich sagt. Beispiel: $(5 - 2)\,\mathrm{V} \cdot 0{,}02\,\mathrm{A} = 0{,}06\,\mathrm{W}$.
+
+*Modellhinweis:* Die Rechnung nimmt eine feste Flussspannung an; reale LEDs haben eine Kennlinie, und der berechnete Widerstand wird auf einen Normwert gerundet. Für die Aufgabe ist das ohne Bedeutung.
+
+*Typische Fehler:* Division vor der Prüfung der Vorbedingung; `&&` statt `||` in der Fehlerprüfung, sodass nur der Fall „beide verletzt“ erkannt wird; nur gewöhnliche Testfälle; Fehlerwert ohne Begründung.
+:::
+
+## Aufgabe 5: Fehlersuche mit zwei Dateien (Selbststudium)
+
+Ein Programm besteht aus drei Dateien:
+
+```c
+// messung.h
+double mittelwert(double a, double b);
+
+double betrag(double x) {
+    if (x < 0.0) {
+        return -x;
+    }
+    return x;
+}
+```
+
+```c
+// messung.c
+#include "messung.h"
+
+int mittelwert(double a, double b) {
+    return (a + b) / 2;
+}
+```
+
+```c
+// main.c
+#include <stdio.h>
+#include "messung.h"
+
+int main(void) {
+    double m = mittelwert(3.0, 4.0);
+    printf("%.2f %.2f\n", m, betrag(-m));
+    printf("%.2f\n", abweichung(m, 3.0));
+    return 0;
+}
+```
+
+Der Befehl `gcc -std=c17 -Wall -Wextra main.c messung.c -o messung` liefert (gekürzt):
+
+```text
+main.c:8:22: warning: implicit declaration of function 'abweichung'
+messung.c:4:5: error: conflicting types for 'mittelwert';
+               have 'int(double,  double)'
+```
+
+Nach Behebung des Fehlers in `messung.c` liefert derselbe Befehl unter anderem:
+
+```text
+messung.c:(.text+0x0): multiple definition of `betrag';
+                       main.c:(.text+0x0): first defined here
+main.c:(.text+0xc6): undefined reference to `abweichung'
+collect2: error: ld returned 1 exit status
+```
+
+a) Ordnen Sie jede Meldung dem Werkzeug zu, das sie erzeugt, und erklären Sie ihre Ursache.
+
+b) Beheben Sie alle Fehler. `abweichung(a, b)` soll den Betrag der Differenz $|a - b|$ liefern; schreiben Sie dafür eine Spezifikation und nutzen Sie `betrag`. Geben Sie die korrigierten Dateien an.
+
+c) Ein Kommilitone meint, ein Include-Guard in `messung.h` hätte den Fehler `multiple definition of 'betrag'` verhindert. Hat er recht? Begründen Sie.
+
+d) Was gibt das korrigierte Programm aus?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a)
+
+| Meldung | Werkzeug | Ursache |
+|---|---|---|
+| `implicit declaration of function 'abweichung'` | Compiler (Warnung), beim Übersetzen von `main.c` | `abweichung` ist nirgends deklariert |
+| `conflicting types for 'mittelwert'` | Compiler (Fehler), beim Übersetzen von `messung.c` | Prototyp im Header mit `double`, Definition mit `int` |
+| `multiple definition of 'betrag'` | Linker | Die Definition steht im Header; jede einbindende `.c`-Datei enthält eine eigene Definition |
+| `undefined reference to 'abweichung'` | Linker | Es gibt einen Aufruf, aber keine Definition |
+
+Die Compilermeldungen nennen Datei, Zeile und Spalte; die Linkermeldungen nennen Objektdateien und Abschnitte wie `.text` und enden mit `ld returned 1 exit status`. Die Linkerfehler erscheinen erst, wenn beide Dateien fehlerfrei übersetzt sind. Die vollständige Ausgabe enthält zusätzlich eine Warnung zum Format in Zeile 8, weil der Compiler für die nicht deklarierte Funktion den Rückgabetyp `int` annimmt.
+
+b)
+
+```c
+// messung.h
+#ifndef MESSUNG_H
+#define MESSUNG_H
+
+// Mittelwert zweier Messwerte a, b (gleiche Einheit)
+double mittelwert(double a, double b);
+
+// Betrag von x
+double betrag(double x);
+
+// Betrag der Differenz a - b, Einheit wie a und b
+double abweichung(double a, double b);
+
+#endif
+```
+
+```c
+// messung.c
+#include "messung.h"
+
+double mittelwert(double a, double b) {
+    return (a + b) / 2.0;
+}
+
+double betrag(double x) {
+    if (x < 0.0) {
+        return -x;
+    }
+    return x;
+}
+
+double abweichung(double a, double b) {
+    return betrag(a - b);
+}
+```
+
+`main.c` bleibt unverändert. `betrag` wandert als Definition in `messung.c`; im Header bleibt nur der Prototyp. Der Rückgabetyp von `mittelwert` ist an den Prototyp angeglichen. Mit `int` wäre zudem das Ergebnis 3,5 zu 3 abgeschnitten worden. `/ 2.0` statt `/ 2` ist hier nicht nötig, weil `a + b` schon `double` ist, macht die Absicht aber deutlich.
+
+c) Nein. Ein Include-Guard verhindert, dass derselbe Header *in derselben Übersetzungseinheit* zweimal verarbeitet wird. Hier wird `messung.h` in zwei verschiedenen Übersetzungseinheiten je einmal eingebunden, in `main.c` und in `messung.c`. Jede enthält danach eine eigene Definition von `betrag`, und erst der Linker bemerkt die doppelte Definition. Abhilfe ist allein, die Definition aus dem Header zu nehmen. Der Include-Guard gehört trotzdem in jeden Header.
+
+d) Ausgabe des korrigierten Programms, mit GCC 13.3 ausgeführt:
+
+```text
+3.50 3.50
+0.50
+```
+
+*Typische Fehler:* alle Meldungen dem Compiler zuschreiben; `betrag` in beiden `.c`-Dateien definieren; den Include-Guard für die Lösung von c) halten; `abweichung` ohne Prototyp im Header definieren.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|---|---|---|
+| 1 | Funktion spezifizieren und implementieren | eigene Namen und Spezifikation ohne Vorbedingung; Rückgabe statt Ausgabe begründen; Testfall mit Hin- und Rückrechnung, Vergleich mit Toleranz | 10 min + 5 min Besprechung |
+| 2 | Stack-Frames skizzieren, Gültigkeitsbereich und Lebensdauer ableiten | drei Frames mit gleichnamigen Variablen; globale und `static`-Variable außerhalb des Stapels; Wirkung von `static` beim zweiten Aufruf | 12 min + 8 min Besprechung |
+| 3 | Programm in Header und Quelldateien aufteilen | entscheiden, was in den Header gehört und wer welchen Header einbindet; Linkerfehler bei fehlender Datei erklären | 10 min + 5 min Besprechung |
+| 4 | Funktion nach Spezifikation schreiben, Testfälle wählen | Vorbedingung mit zwei Teilen verneinen; Grenz- und Fehlerfälle; Eignung eines Fehlerwerts begründen; Spezifikation selbst schreiben | 25 min + 5 min am Rechner |
+| 5 | Fehlermeldungen dem Werkzeug zuordnen, Module korrigieren | Reihenfolge von Compiler- und Linkerfehlern; Fehlvorstellung, ein Include-Guard verhindere doppelte Definitionen über Dateigrenzen | 30 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen andere Funktionen (Gesamtgeschwindigkeit, Fallzeit, kinetische Energie); Aufgabe 1 überträgt das Muster auf eine Umrechnung ohne Vorbedingung, Aufgabe 4 auf eine Funktion aus der Elektrotechnik mit zusammengesetzter Vorbedingung. Aufgabe 2 kombiniert alle Variablenarten des zweiten Abschnitts in einem Programm. Aufgabe 5 verwendet echte, gekürzte Meldungen von GCC 13.3 unter Linux; unter Windows mit MinGW-GCC lauten die Linkermeldungen ähnlich, die Abschnittsangaben können abweichen. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::
