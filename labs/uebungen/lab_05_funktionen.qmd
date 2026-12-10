@@ -9,7 +9,7 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Dieses Übungsblatt gehört zu Termin 5 „Funktionen & Modularisierung“. Sie üben, Funktionen nach einer Spezifikation zu schreiben und mit Testfällen zu prüfen (Aufgaben 1 und 4), Funktionsaufrufe mit Stack-Frames zu verfolgen und dabei gleichnamige, globale und `static`-Variablen zu unterscheiden (Aufgabe 2) sowie ein Programm auf Header- und Quelldateien aufzuteilen und Fehlermeldungen beim Arbeiten mit Modulen dem richtigen Werkzeug zuzuordnen (Aufgaben 3 und 5).
+Dieses Übungsblatt gehört zu Termin 5 „Funktionen & Modularisierung“. Sie üben, Funktionen mit Vorbedingung und Fehlerwert zu spezifizieren, zu schreiben und mit Testfällen zu prüfen (Aufgaben 1 und 4), Funktionsaufrufe mit Stack-Frames zu verfolgen und dabei gleichnamige, globale und `static`-Variablen zu unterscheiden (Aufgabe 2) sowie ein Programm auf Header- und Quelldateien aufzuteilen und Fehlermeldungen beim Arbeiten mit Modulen dem richtigen Werkzeug zuzuordnen (Aufgaben 3 und 5).
 
 - **Aufgaben 1, 2 und 3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
 - **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 6 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
@@ -18,15 +18,13 @@ Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel)
 
 **Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit; `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Eine Spezifikation steht als Kommentar über der Funktion und nennt jeden Parameter mit Bedeutung und Einheit, den Rückgabewert mit Einheit, die Vorbedingungen und das Verhalten bei verletzter Vorbedingung.
 
-## Aufgabe 1: Einheiten umrechnen (Übung A)
+## Aufgabe 1: Funktionen spezifizieren (Übung A)
 
-Die Telemetrie Ihrer Steuerung gibt Geschwindigkeiten in m/s aus. Für einen Bericht sollen sie zusätzlich in km/h angegeben werden, und Grenzwerte aus einem Lastenheft liegen in km/h vor.
+a) Schreiben Sie eine Funktion `ms_zu_kmh`, die eine Geschwindigkeit von m/s in km/h umrechnet, mit Spezifikation.
 
-a) Schreiben Sie je eine Funktion für die Umrechnung von m/s in km/h und von km/h in m/s, jeweils mit Spezifikation. Wählen Sie Namen, die sagen, was die Funktion liefert.
+b) Eine Funktion `brenndauer(int fuel, int stufe)` soll berechnen, wie lange ein Treibstoffvorrat von `fuel` Litern bei der Schubstufe `stufe` reicht; Stufe $p$ verbraucht $p\,\mathrm{l/s}$, es gibt die Stufen 0 bis 5. Entscheiden Sie, welche Eingaben zulässig sind und was bei Stufe 0 gelten soll. Schreiben Sie die Spezifikation mit Vorbedingung und Fehlerwert und danach die Funktion.
 
-b) Eine Kommilitonin schlägt vor, die Funktionen gleich die umgerechnete Geschwindigkeit mit `printf` ausgeben zu lassen. Begründen Sie mit zwei Argumenten, warum Ihre Funktionen den Wert zurückgeben sollten.
-
-c) Geben Sie zwei Testaufrufe mit erwartetem Ergebnis an, darunter einen, der beide Funktionen nacheinander verwendet. Wie vergleichen Sie das Ergebnis mit dem erwarteten Wert?
+c) Geben Sie für `brenndauer` drei Testaufrufe mit erwartetem Ergebnis an, darunter einen Randfall und einen Aufruf mit verletzter Vorbedingung. Wie vergleichen Sie jeweils das Ergebnis mit dem erwarteten Wert?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
@@ -41,23 +39,41 @@ a)
 double ms_zu_kmh(double v_ms) {
     return v_ms * 3.6;
 }
+```
 
-// kmh_zu_ms: Geschwindigkeit von km/h in m/s umrechnen
-//   v_kmh  Geschwindigkeit in km/h, beliebiges Vorzeichen
-//   Rückgabe: dieselbe Geschwindigkeit in m/s
-//   Vorbedingung: keine
-double kmh_zu_ms(double v_kmh) {
-    return v_kmh / 3.6;
+Der Faktor folgt aus $1\,\mathrm{m/s} = 3600\,\mathrm{m/h} = 3{,}6\,\mathrm{km/h}$. Die Funktion hat keine Vorbedingung; auch eine negative Vertikalgeschwindigkeit in der Vorzeichenkonvention der Engine wird richtig umgerechnet. Dass es keine Vorbedingung gibt, ist selbst eine Aussage der Spezifikation.
+
+b)
+
+```c
+// brenndauer: wie lange ein Vorrat bei fester Stufe reicht
+//   fuel   Treibstoff in l
+//   stufe  Schubstufe; Verbrauch stufe l/s
+//   Rückgabe: Brenndauer in s
+//   Vorbedingung: fuel >= 0 und 1 <= stufe <= 5
+//   Bei verletzter Vorbedingung: Rückgabe -1.0
+double brenndauer(int fuel, int stufe) {
+    if (fuel < 0 || stufe < 1 || stufe > 5) {
+        return -1.0;
+    }
+    return (double)fuel / stufe;
 }
 ```
 
-Der Faktor folgt aus $1\,\mathrm{m/s} = 3600\,\mathrm{m/h} = 3{,}6\,\mathrm{km/h}$. Die Funktionen haben keine Vorbedingung; auch negative Werte, etwa eine Sinkgeschwindigkeit in der Vorzeichenkonvention der Engine, werden richtig umgerechnet. Dass es keine Vorbedingung gibt, ist selbst eine Aussage der Spezifikation.
+Bei Stufe 0 wird nichts verbraucht; der Vorrat reicht unbegrenzt, und dafür gibt es keinen sinnvollen endlichen Rückgabewert. Die Vorbedingung schließt Stufe 0 deshalb aus, ebenso Stufen über 5 und einen negativen Vorrat. Eine Spezifikation, die Stufe 0 zulässt und einen eigenen, dokumentierten Wert dafür festlegt, ist ebenfalls richtig, wenn sich dieser Wert von allen gültigen Ergebnissen unterscheidet. Die Bedingung im `if` ist die Verneinung der Vorbedingung nach De Morgan (Termin 3). Der Cast `(double)` ist nötig, weil `fuel / stufe` eine Ganzzahldivision wäre: Für 42 l bei Stufe 5 ergäbe sie 8 statt 8,4 (Termin 2).
 
-b) Erstens kann der Aufrufer einen zurückgegebenen Wert weiterverwenden: ihn mit einem Grenzwert vergleichen, in einer Formel einsetzen oder in einem selbst gewählten Format ausgeben. Eine ausgebende Funktion legt das Format fest und taugt nur für die Anzeige; in der Steuerung würde jede zusätzliche Ausgabe außerdem das feste Telemetrieformat stören. Zweitens lässt sich nur eine zurückgebende Funktion mit festen Werten prüfen, indem man ihr Ergebnis im Programm mit dem erwarteten Wert vergleicht.
+c) Mit GCC 13.3 nachgeprüft:
 
-c) Etwa `ms_zu_kmh(10.0)` mit erwartetem Ergebnis $36{,}0$ und `kmh_zu_ms(ms_zu_kmh(25.0))` mit erwartetem Ergebnis $25{,}0$ (Hin- und Rückrechnung). Weil $3{,}6$ und Zwischenergebnisse im Dualsystem nicht exakt darstellbar sind, vergleicht man mit einer Toleranz, etwa `if (r < 35.999 || r > 36.001)`, nicht mit `==`. Mit GCC 13.3 nachgeprüft: `ms_zu_kmh(10.0)` liefert 36.0, die Rückrechnung 25.0.
+| Aufruf | Erwartetes Ergebnis | Art |
+|---|---|---|
+| `brenndauer(1500, 5)` | 300,0 s | gewöhnlich; wie die Prognose aus Labor 4 |
+| `brenndauer(42, 4)` | 10,5 s | gewöhnlich |
+| `brenndauer(0, 5)` | 0,0 s | Randfall leerer Tank |
+| `brenndauer(42, 0)` | −1,0 | Vorbedingung verletzt |
 
-*Typische Fehler:* Multiplikation und Division vertauschen; Rückgabetyp `int`; Konstante als `36 / 10`, die als Ganzzahldivision 3 ergibt; Spezifikation ohne Einheiten.
+Gleitkommaergebnisse vergleicht man mit einer Toleranz, etwa `if (t < 10.499 || t > 10.501)`; den Fehlerwert kann man exakt vergleichen, weil die Funktion die Konstante −1,0 unverändert zurückgibt. Die Funktion rechnet mit gleichmäßigem Verbrauch; Labor 4 rechnete in Schritten von 0,1 s und kommt für ganze Liter bei Vollgas auf dieselben Werte.
+
+*Typische Fehler:* in a) Multiplikation und Division vertauschen; in b) Ganzzahldivision ohne Cast; Stufe 0 zulassen und durch 0 teilen; `&&` statt `||` in der Prüfung, sodass nur „alles verletzt“ erkannt wird; Fehlerwert 0,0, der mit dem leeren Tank verwechselt würde; Spezifikation ohne Einheiten; in c) nur gewöhnliche Fälle.
 :::
 
 ## Aufgabe 2: Stack-Frames (Übung B)
@@ -154,6 +170,8 @@ b) Geben Sie den Befehl an, der das Programm übersetzt und zu `umrechnen` binde
 
 c) Welche Meldung erscheint, wenn `einheiten.c` im Befehl fehlt? Welches Werkzeug meldet sie, und warum übersetzt `main.c` trotzdem fehlerfrei?
 
+d) Ein Kommilitone schreibt die beiden Funktionsdefinitionen statt der Prototypen in `einheiten.h`, mit Include-Guard. Außer `main.c` bindet eine zweite Quelldatei `anzeige.c` den Header ein. Was meldet der Build, und welches Werkzeug? Hilft der Include-Guard?
+
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
@@ -164,10 +182,16 @@ a)
 #ifndef EINHEITEN_H
 #define EINHEITEN_H
 
-// Geschwindigkeit von m/s in km/h; v_ms in m/s
+// ms_zu_kmh: Geschwindigkeit von m/s in km/h umrechnen
+//   v_ms  Geschwindigkeit in m/s, beliebiges Vorzeichen
+//   Rückgabe: dieselbe Geschwindigkeit in km/h
+//   Vorbedingung: keine
 double ms_zu_kmh(double v_ms);
 
-// Geschwindigkeit von km/h in m/s; v_kmh in km/h
+// kmh_zu_ms: Geschwindigkeit von km/h in m/s umrechnen
+//   v_kmh  Geschwindigkeit in km/h, beliebiges Vorzeichen
+//   Rückgabe: dieselbe Geschwindigkeit in m/s
+//   Vorbedingung: keine
 double kmh_zu_ms(double v_kmh);
 
 #endif
@@ -198,11 +222,13 @@ int main(void) {
 }
 ```
 
-Der Header enthält nur Prototypen mit ihren Spezifikationen, keine Definitionen. `einheiten.c` bindet den eigenen Header ein, damit der Compiler Prototyp und Definition vergleicht; `stdio.h` braucht sie nicht, weil sie nichts ausgibt. `main.c` bindet `stdio.h` für `printf` und `einheiten.h` für die Umrechnungen ein. Ausgabe des Programms: `-103.0 km/h` und `27.78 m/s`.
+Der Header enthält nur Prototypen mit ihren Spezifikationen, keine Definitionen; die knappen Kommentare des Ausgangsprogramms sind dabei zu vollständigen Spezifikationen ergänzt. `einheiten.c` bindet den eigenen Header ein, damit der Compiler Prototyp und Definition vergleicht; `stdio.h` braucht sie nicht, weil sie nichts ausgibt. `main.c` bindet `stdio.h` für `printf` und `einheiten.h` für die Umrechnungen ein. Ausgabe des Programms: `-103.0 km/h` und `27.78 m/s`.
 
 b) `gcc -std=c17 -Wall -Wextra main.c einheiten.c -o umrechnen`. Der Header steht nicht im Befehl; er wird über `#include` eingebunden.
 
-c) Der Linker meldet `undefined reference to 'ms_zu_kmh'` und ebenso für `kmh_zu_ms`, gefolgt von `collect2: error: ld returned 1 exit status`. `main.c` übersetzt fehlerfrei, weil der Compiler für jeden Aufruf nur die Deklaration aus dem Header braucht. Erst beim Binden fehlt die Definition. Alle Meldungen mit GCC 13.3 nachvollzogen.
+c) Der Linker meldet `undefined reference to 'ms_zu_kmh'` und ebenso für `kmh_zu_ms`, gefolgt von `collect2: error: ld returned 1 exit status`. `main.c` übersetzt fehlerfrei, weil der Compiler für jeden Aufruf nur die Deklaration aus dem Header braucht. Erst beim Binden fehlt die Definition.
+
+d) Jede der beiden Übersetzungseinheiten `main.c` und `anzeige.c` enthält nach dem Präprozessor eine eigene Definition beider Funktionen. Der Linker meldet `multiple definition of 'ms_zu_kmh'` und ebenso für `kmh_zu_ms`. Der Include-Guard hilft nicht: Er verhindert nur, dass der Header innerhalb einer Übersetzungseinheit zweimal verarbeitet wird; hier wird er in jeder Datei nur einmal eingebunden. Abhilfe ist allein, die Definitionen in `einheiten.c` zu verschieben. Alle Meldungen mit GCC 13.3 nachvollzogen.
 
 *Typische Fehler:* Definitionen in den Header schreiben; `einheiten.h` in den Befehl aufnehmen; `#include <einheiten.h>` mit spitzen Klammern, sodass der Header im Projektverzeichnis nicht gefunden wird; Include-Guard ohne `#endif`; die Spezifikation nur in der `.c`-Datei, wo der Nutzer des Moduls sie nicht liest.
 :::
@@ -258,7 +284,7 @@ b) Mit GCC 13.3 nachgeprüft:
 
 Gleitkommaergebnisse werden mit Toleranz verglichen, etwa auf $\pm 10^{-6}\,\Omega$; im dritten Fall ergibt die Rechnung wegen der Rundung von $2{,}1 - 2{,}0$ nicht exakt 100. Den Fehlerwert kann man exakt vergleichen, weil die Funktion die Konstante $-1{,}0$ unverändert zurückgibt.
 
-c) Ein Widerstand ist nie negativ; jeder gültige Aufruf liefert einen Wert größer als 0. Der Fehlerwert $-1{,}0$ ist deshalb von jedem echten Ergebnis eindeutig zu unterscheiden. $0{,}0$ dagegen ist ein physikalisch möglicher Grenzwert, nämlich ein Kurzschluss, und kommt als Ergebnis eines gültigen Aufrufs zumindest annähernd vor; der Aufrufer könnte einen Fehler nicht sicher erkennen.
+c) Ein Widerstand ist nie negativ; jeder gültige Aufruf liefert einen Wert größer als 0. Der Fehlerwert $-1{,}0$ liegt außerhalb dieses Bereichs und ist auch bei einem Vergleich mit Toleranz eindeutig. $0\,\Omega$ ist dagegen der Grenzwert für $U_B \to U_F$ und wäre bei einer etwas weiteren Vorbedingung `u_b >= u_f` ein gültiges Ergebnis. Ein Aufrufer, der Ergebnisse mit Toleranz vergleicht, könnte einen Fehlerwert 0 außerdem nicht von einem sehr kleinen, gültigen Widerstand unterscheiden.
 
 d) Etwa:
 
@@ -318,7 +344,7 @@ int main(void) {
 }
 ```
 
-Der Befehl `gcc -std=c17 -Wall -Wextra main.c messung.c -o messung` liefert (gekürzt):
+Der Befehl `gcc -std=c17 -Wall -Wextra main.c messung.c -o messung` liefert mit GCC 13.3 (gekürzt):
 
 ```text
 main.c:8:22: warning: implicit declaration of function 'abweichung'
@@ -326,7 +352,7 @@ messung.c:4:5: error: conflicting types for 'mittelwert';
                have 'int(double,  double)'
 ```
 
-Nach Behebung des Fehlers in `messung.c` liefert derselbe Befehl unter anderem:
+Nach Behebung des Fehlers in `messung.c` liefert derselbe Befehl unter anderem die folgenden Meldungen. Mit GCC ab Version 14 oder mit Clang ist schon der Aufruf von `abweichung` ohne Deklaration ein Fehler; die Meldungen erscheinen dann in anderer Reihenfolge.
 
 ```text
 messung.c:(.text+0x0): multiple definition of `betrag';
@@ -339,7 +365,7 @@ a) Ordnen Sie jede Meldung dem Werkzeug zu, das sie erzeugt, und erklären Sie i
 
 b) Beheben Sie alle Fehler. `abweichung(a, b)` soll den Betrag der Differenz $|a - b|$ liefern; schreiben Sie dafür eine Spezifikation und nutzen Sie `betrag`. Geben Sie die korrigierten Dateien an.
 
-c) Ein Kommilitone meint, ein Include-Guard in `messung.h` hätte den Fehler `multiple definition of 'betrag'` verhindert. Hat er recht? Begründen Sie.
+c) Nach Ihrer Korrektur enthält `messung.h` nur noch Prototypen. Eine Kollegin legt einen weiteren Header `filter.h` an, der `messung.h` einbindet; `main.c` bindet danach `messung.h` und `filter.h` ein. Was geschieht ohne Include-Guard in `messung.h`, was mit? Wann wird ein fehlender Include-Guard zum Fehler?
 
 d) Was gibt das korrigierte Programm aus?
 
@@ -355,7 +381,7 @@ a)
 | `multiple definition of 'betrag'` | Linker | Die Definition steht im Header; jede einbindende `.c`-Datei enthält eine eigene Definition |
 | `undefined reference to 'abweichung'` | Linker | Es gibt einen Aufruf, aber keine Definition |
 
-Die Compilermeldungen nennen Datei, Zeile und Spalte; die Linkermeldungen nennen Objektdateien und Abschnitte wie `.text` und enden mit `ld returned 1 exit status`. Die Linkerfehler erscheinen erst, wenn beide Dateien fehlerfrei übersetzt sind. Die vollständige Ausgabe enthält zusätzlich eine Warnung zum Format in Zeile 8, weil der Compiler für die nicht deklarierte Funktion den Rückgabetyp `int` annimmt.
+Die Compilermeldungen nennen Datei, Zeile und Spalte; die Linkermeldungen nennen Objektdateien und Abschnitte wie `.text` und enden mit `ld returned 1 exit status`. Die Linkerfehler erscheinen erst, wenn beide Dateien fehlerfrei übersetzt sind. Die vollständige Ausgabe enthält zusätzlich eine Warnung zum Format in Zeile 8, weil der Compiler für die nicht deklarierte Funktion den Rückgabetyp `int` annimmt. Ab GCC 14 und mit Clang ist der Aufruf ohne Deklaration bereits ein Fehler beim Übersetzen; die Linkermeldungen erscheinen dann erst, wenn `abweichung` deklariert ist. Wer die Aufgabe am Rechner nachvollzieht, sieht deshalb je nach Compiler eine andere Reihenfolge.
 
 b)
 
@@ -364,13 +390,18 @@ b)
 #ifndef MESSUNG_H
 #define MESSUNG_H
 
-// Mittelwert zweier Messwerte a, b (gleiche Einheit)
+// mittelwert: Mittelwert zweier Messwerte
+//   a, b  Messwerte in derselben Einheit
+//   Rückgabe: (a + b) / 2 in dieser Einheit
 double mittelwert(double a, double b);
 
-// Betrag von x
+// betrag: Betrag einer Zahl
+//   x  beliebiger Wert; Rückgabe: |x|
 double betrag(double x);
 
-// Betrag der Differenz a - b, Einheit wie a und b
+// abweichung: Betrag der Differenz zweier Messwerte
+//   a, b  Messwerte in derselben Einheit
+//   Rückgabe: |a - b| in dieser Einheit
 double abweichung(double a, double b);
 
 #endif
@@ -398,7 +429,7 @@ double abweichung(double a, double b) {
 
 `main.c` bleibt unverändert. `betrag` wandert als Definition in `messung.c`; im Header bleibt nur der Prototyp. Der Rückgabetyp von `mittelwert` ist an den Prototyp angeglichen. Mit `int` wäre zudem das Ergebnis 3,5 zu 3 abgeschnitten worden. `/ 2.0` statt `/ 2` ist hier nicht nötig, weil `a + b` schon `double` ist, macht die Absicht aber deutlich.
 
-c) Nein. Ein Include-Guard verhindert, dass derselbe Header *in derselben Übersetzungseinheit* zweimal verarbeitet wird. Hier wird `messung.h` in zwei verschiedenen Übersetzungseinheiten je einmal eingebunden, in `main.c` und in `messung.c`. Jede enthält danach eine eigene Definition von `betrag`, und erst der Linker bemerkt die doppelte Definition. Abhilfe ist allein, die Definition aus dem Header zu nehmen. Der Include-Guard gehört trotzdem in jeden Header.
+c) Ohne Include-Guard steht der Text von `messung.h` in der Übersetzungseinheit `main.c` zweimal, einmal direkt und einmal über `filter.h`. Das ist hier ohne Folgen: Prototypen dürfen beliebig oft wiederholt werden, solange sie übereinstimmen; mit GCC 13.3 nachgeprüft. Mit Include-Guard wird der Inhalt beim zweiten Einbinden übersprungen. Zum Fehler wird ein fehlender Guard, sobald der Header etwas enthält, das in einer Übersetzungseinheit nur einmal stehen darf, etwa eine Typdefinition wie `Point` in `mars_lander.h`. Deshalb gehört der Guard in jeden Header. Vor der doppelten Definition von `betrag` aus a) hätte er dagegen nicht geschützt, weil dort zwei verschiedene Übersetzungseinheiten je eine Definition enthielten.
 
 d) Ausgabe des korrigierten Programms, mit GCC 13.3 ausgeführt:
 
@@ -407,7 +438,7 @@ d) Ausgabe des korrigierten Programms, mit GCC 13.3 ausgeführt:
 0.50
 ```
 
-*Typische Fehler:* alle Meldungen dem Compiler zuschreiben; `betrag` in beiden `.c`-Dateien definieren; den Include-Guard für die Lösung von c) halten; `abweichung` ohne Prototyp im Header definieren.
+*Typische Fehler:* alle Meldungen dem Compiler zuschreiben; `betrag` in beiden `.c`-Dateien definieren; annehmen, ein Include-Guard verhindere doppelte Definitionen in verschiedenen Dateien; annehmen, doppelt eingebundene Prototypen seien ein Fehler; `abweichung` ohne Prototyp im Header definieren.
 :::
 
 ::: {.content-visible when-profile="solution"}
@@ -415,11 +446,11 @@ d) Ausgabe des korrigierten Programms, mit GCC 13.3 ausgeführt:
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|---|---|---|
-| 1 | Funktion spezifizieren und implementieren | eigene Namen und Spezifikation ohne Vorbedingung; Rückgabe statt Ausgabe begründen; Testfall mit Hin- und Rückrechnung, Vergleich mit Toleranz | 10 min + 5 min Besprechung |
+| 1 | Funktion spezifizieren und implementieren | Vorbedingung selbst festlegen (Stufe 0, Stufen über 5, negativer Vorrat), Fehlerwert wählen, Ganzzahldivision erkennen; Randfall und Fehlerfall testen | 10 min + 5 min Besprechung |
 | 2 | Stack-Frames skizzieren, Gültigkeitsbereich und Lebensdauer ableiten | drei Frames mit gleichnamigen Variablen; globale und `static`-Variable außerhalb des Stapels; Wirkung von `static` beim zweiten Aufruf | 12 min + 8 min Besprechung |
-| 3 | Programm in Header und Quelldateien aufteilen | entscheiden, was in den Header gehört und wer welchen Header einbindet; Linkerfehler bei fehlender Datei erklären | 10 min + 5 min Besprechung |
+| 3 | Programm in Header und Quelldateien aufteilen | entscheiden, was in den Header gehört und wer welchen Header einbindet; Linkerfehler bei fehlender Datei erklären; Definitionen im Header über zwei Dateien beurteilen | 13 min + 5 min Besprechung |
 | 4 | Funktion nach Spezifikation schreiben, Testfälle wählen | Vorbedingung mit zwei Teilen verneinen; Grenz- und Fehlerfälle; Eignung eines Fehlerwerts begründen; Spezifikation selbst schreiben | 25 min + 5 min am Rechner |
-| 5 | Fehlermeldungen dem Werkzeug zuordnen, Module korrigieren | Reihenfolge von Compiler- und Linkerfehlern; Fehlvorstellung, ein Include-Guard verhindere doppelte Definitionen über Dateigrenzen | 30 min + 10 min am Rechner |
+| 5 | Fehlermeldungen dem Werkzeug zuordnen, Module korrigieren | Reihenfolge von Compiler- und Linkerfehlern; beurteilen, wann ein fehlender Include-Guard schadet und wann nicht | 30 min + 10 min am Rechner |
 
-Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen andere Funktionen (Gesamtgeschwindigkeit, Fallzeit, kinetische Energie); Aufgabe 1 überträgt das Muster auf eine Umrechnung ohne Vorbedingung, Aufgabe 4 auf eine Funktion aus der Elektrotechnik mit zusammengesetzter Vorbedingung. Aufgabe 2 kombiniert alle Variablenarten des zweiten Abschnitts in einem Programm. Aufgabe 5 verwendet echte, gekürzte Meldungen von GCC 13.3 unter Linux; unter Windows mit MinGW-GCC lauten die Linkermeldungen ähnlich, die Abschnittsangaben können abweichen. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen andere Funktionen (Gesamtgeschwindigkeit, Fallzeit, kinetische Energie); Aufgabe 1 verlangt, eine Vorbedingung selbst festzulegen, Aufgabe 4 überträgt das Muster auf eine Funktion aus der Elektrotechnik mit vorgegebener, zusammengesetzter Vorbedingung. Aufgabe 3 d) behandelt im Termin die Fehlvorstellung, ein Include-Guard verhindere doppelte Definitionen über Dateigrenzen; Aufgabe 5 c) ergänzt im Selbststudium, wann ein fehlender Guard schadet. Aufgabe 2 kombiniert alle Variablenarten des zweiten Abschnitts in einem Programm. Aufgabe 5 verwendet echte, gekürzte Meldungen von GCC 13.3 unter Linux; unter Windows mit MinGW-GCC lauten die Linkermeldungen ähnlich, die Abschnittsangaben können abweichen. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
 :::

@@ -53,7 +53,7 @@ Mit Termin 4 haben Sie alle Kontrollstrukturen kennengelernt: Folge, Verzweigung
 
 Der Weg führt in drei Schritten. Zuerst lernen Sie, Funktionen mit Parametern und Rückgabewert zu schreiben und aufzurufen, und wie man mit einer Spezifikation festhält, was eine Funktion leisten soll. Danach sehen Sie, was bei einem Aufruf im Speicher geschieht: Jeder Aufruf erhält einen eigenen Bereich auf dem Aufrufstapel. Daraus folgen der Gültigkeitsbereich und die Lebensdauer von Variablen und die Antwort auf die Einstiegsfrage. Zum Schluss verteilen Sie ein Programm auf eine Header-Datei und mehrere Quelldateien, so wie die Engine und Ihre Steuerung schon seit Labor 1 aufgeteilt sind. Alle Ausgaben, Fehlermeldungen und Werte auf den Folien dieses Termins haben wir mit GCC 13.3 nachgeprüft.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Funktionen 20, Übung A 15, Aufrufstapel 20, Übung B 20, Module 15, Übung C 15, Abschluss 5 min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Eine Funktion prüfen“, „Globale Variablen über Dateigrenzen: `extern`“ und „Getrennt übersetzen“ nur kurz und verweisen auf das Handout.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Funktionen 20, Übung A 15, Aufrufstapel 20, Übung B 20, Module 15, Übung C 15, Abschluss 5 min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Getrennt übersetzen“ und „Typische Fehler mit Modulen“, die Inhalte aus Termin 1 wiederholen, sowie „Globale Variablen über Dateigrenzen: `extern`“ nur kurz und verweisen auf das Handout. „Eine Funktion prüfen“ bleibt; Übung A und Labor 5 bauen darauf auf.
 :::
 
 ## Termin 5: Lernziele
@@ -92,6 +92,8 @@ Stellen Sie sich vor, Ihre Steuerung soll den Betrag der Geschwindigkeit an drei
 Der Code enthält einen Fehler, der beim Kopieren entstanden ist: In der dritten Zeile steht `vs * hs` statt `vs * vs`. Der Compiler meldet nichts, denn auch die falsche Formel ist gültiges C. Solche Fehler entstehen fast zwangsläufig, wenn dieselbe Rechnung an mehreren Stellen von Hand geschrieben wird. Und selbst ohne Tippfehler bleibt ein Problem: Soll die Rechnung später geändert werden, etwa für eine dreidimensionale Bewegung, muss man jede Stelle finden und gleich ändern.
 
 Die Abhilfe ist ein Grundsatz, der unter dem englischen Kürzel DRY bekannt ist, „Don't repeat yourself“: Jede Rechnung, jede Regel soll im Programm genau einmal stehen. Dafür schreibt man eine Funktion, gibt ihr einen sprechenden Namen und ruft sie an allen drei Stellen auf. Eine Änderung oder Korrektur erfolgt dann an einer einzigen Stelle. Außerdem wird der Code lesbarer: `gesamtgeschwindigkeit(hs, vs)` sagt, was berechnet wird, die Formel nur, wie. Genau diese Funktion schreiben wir im ersten Abschnitt.
+
+Den Code so umzubauen, dass die Rechnung in einer Funktion steht und die drei Stellen sie aufrufen, nennt man Refactoring: Man ändert die Struktur eines Programms, ohne sein Verhalten zu ändern. Ob das gelungen ist, zeigt ein Regressionstest: Man speichert die Ausgabe vor dem Umbau, etwa die Telemetrie in einer Datei, und vergleicht sie mit der Ausgabe danach; sie muss Zeichen für Zeichen gleich sein. Genau so gehen Sie in Labor 5 vor. Hier würde der Umbau den Kopierfehler in der dritten Zeile sogar beheben, das Verhalten an dieser Stelle also bewusst ändern; auch das zeigt ein Vergleich der Ausgaben.
 :::
 
 ## Funktionen schreiben und aufrufen
@@ -144,7 +146,7 @@ Ein Aufruf besteht aus dem Namen der Funktion und den Argumenten in runden Klamm
 
 Der Ablauf hat vier Schritte. Zuerst werden die Argumente ausgewertet. Dann erhält jeder Parameter eine Kopie seines Arguments; der Parameter ist von da an eine eigene Variable der Funktion. Diese Übergabeart heißt Wertübergabe, englisch Call-by-Value, und ist in C die einzige. Danach läuft der Rumpf, bis er auf `return` trifft. Schließlich kehrt das Programm an die Stelle des Aufrufs zurück, und der Rückgabewert tritt an die Stelle des Aufrufs im Ausdruck. Hier wird $\sqrt{3^2 + (-4)^2} = 5$ der Variablen `v` zugewiesen.
 
-Behalten Sie den zweiten Schritt im Kopf. Er ist der Schlüssel zur Einstiegsfrage: Was die Funktion mit ihrem Parameter macht, betrifft nur die Kopie.
+Behalten Sie den zweiten Schritt im Kopf und prüfen Sie damit noch einmal Ihre Antwort auf die Einstiegsfrage. Auflösen werden wir sie im nächsten Abschnitt mit einem Bild des Speichers.
 :::
 
 ## `void`, `return` und mehrere Ausgänge
@@ -167,7 +169,7 @@ int vorzeichen(double x) {          // drei Ausgänge
 ::: notes
 Nicht jede Funktion berechnet ein Ergebnis. Manche bewirken etwas, etwa eine Ausgabe auf dem Bildschirm. Für sie gibt es den Rückgabetyp `void`, das heißt „nichts“. Ihre Steuerfunktion `student_control_logic` ist eine solche Funktion: Sie liefert keinen Wert, sondern schreibt die Stellwerte über die Zeiger `out_power` und `out_angle`, die Sie in Termin 7 genauer kennenlernen. Eine `void`-Funktion endet an ihrer schließenden Klammer; mit `return;` ohne Wert kann sie vorher beendet werden, wie hier bei ausreichendem Tankinhalt. Eine Funktion ohne Parameter schreibt man in C mit `(void)` als Parameterliste, wie bei `int main(void)`.
 
-Eine Funktion darf mehrere `return`-Anweisungen haben; die erste, die erreicht wird, beendet die Funktion. `vorzeichen` liefert 1, −1 oder 0. Wichtig ist, dass jede Funktion mit Rückgabewert auf jedem Weg ein `return` mit Wert erreicht. Fehlt in `vorzeichen` die letzte Zeile, erreicht die Funktion für `x` gleich 0 ihr Ende ohne Rückgabewert. Wird der Rückgabewert dann verwendet, ist das Verhalten undefiniert. GCC warnt mit `-Wall`: „control reaches end of non-void function“. Nehmen Sie diese Warnung immer ernst.
+Eine Funktion darf mehrere `return`-Anweisungen haben; die erste, die erreicht wird, beendet die Funktion. `vorzeichen` liefert 1, −1 oder 0. Wichtig ist, dass jede Funktion mit Rückgabewert auf jedem Weg ein `return` mit Wert erreicht. Fehlt in `vorzeichen` die letzte Zeile, erreicht die Funktion für `x` gleich 0 (und für den Wert NaN) ihr Ende ohne Rückgabewert. Wird der Rückgabewert dann verwendet, ist das Verhalten undefiniert. GCC warnt mit `-Wall`: „control reaches end of non-void function“. Nehmen Sie diese Warnung immer ernst.
 :::
 
 ## Rückgeben statt ausgeben
@@ -213,7 +215,7 @@ double fallzeit(double h) {
 ::: notes
 Wer eine Funktion aufruft, will den Rumpf nicht lesen müssen. Er braucht eine knappe, vollständige Beschreibung: Welche Eingaben erwartet die Funktion, in welchen Einheiten, was liefert sie zurück, und unter welchen Bedingungen darf man sie aufrufen? Diese Beschreibung heißt Spezifikation. Sie ist vergleichbar mit dem Datenblatt eines Bauteils: Wer einen Spannungsregler einsetzt, liest Eingangsspannungsbereich, Ausgangsspannung und Grenzwerte im Datenblatt, nicht im Schaltplan des Chips.
 
-Wir schreiben die Spezifikation als Kommentar direkt über die Funktion. Sie nennt jeden Parameter mit Bedeutung und Einheit, den Rückgabewert mit Einheit und die Vorbedingungen. Eine Vorbedingung ist eine Bedingung an die Eingaben, die vor dem Aufruf erfüllt sein muss, damit die Funktion ein sinnvolles Ergebnis liefern kann. Hier ist das $h \ge 0$, denn eine negative Fallhöhe ist physikalisch sinnlos, und die Wurzel aus einer negativen Zahl liefert in C den Wert NaN.
+Wir schreiben die Spezifikation als Kommentar direkt über die Funktion. Sie nennt jeden Parameter mit Bedeutung und Einheit, den Rückgabewert mit Einheit und die Vorbedingungen. Eine Vorbedingung ist eine Bedingung an die Eingaben, die vor dem Aufruf erfüllt sein muss, damit die Funktion ein sinnvolles Ergebnis liefern kann. Hier ist das $h \ge 0$, denn eine negative Fallhöhe ist physikalisch sinnlos, und die Wurzel aus einer negativen Zahl ist ein Bereichsfehler, der auf unseren Rechnern mit Gleitkommazahlen nach IEEE 754 den Wert NaN liefert.
 
 Die Spezifikation legt auch fest, was bei einer verletzten Vorbedingung geschieht. Hier gibt die Funktion den Fehlerwert −1,0 zurück, einen Wert, den eine echte Fallzeit nie annehmen kann. Der Aufrufer kann ihn prüfen. Diese Technik verwenden auch viele Bibliotheksfunktionen; `scanf` liefert etwa `EOF`. Die Alternative ist, die Vorbedingung nur zu dokumentieren und die Verantwortung beim Aufrufer zu lassen; dann muss die Spezifikation das ausdrücklich sagen. Für Labor 5 sind die Spezifikationen der Physikfunktionen vorgegeben; dort lernen Sie auch den Fehlerwert des Bremswegs kennen.
 :::
@@ -241,15 +243,13 @@ Wie in Termin 4 bei der Gleitkommaschleife gilt: Gleitkommaergebnisse vergleicht
 Gute Testfälle decken mindestens drei Arten von Eingaben ab: einen gewöhnlichen Fall, einen Randfall an der Grenze der Vorbedingung, hier $h = 0$ mit dem Ergebnis 0, und eine verletzte Vorbedingung. Die Selbsttests Ihrer Labore arbeiten genau so: Sie rufen Ihre Funktionen mit festen Werten auf und vergleichen. In Labor 5 sehen Sie das zum ersten Mal für Funktionen, die Sie selbst geschrieben haben.
 :::
 
-## Übung A: Einheiten umrechnen
+## Übung A: Funktionen spezifizieren
 
 **Übungsblatt 5, Aufgabe 1** · Bearbeitung 10 min · Besprechung 5 min
 
-Telemetriewerte in m/s sollen auch in km/h angezeigt werden.
-
-a) Spezifikation und Funktion für m/s → km/h und km/h → m/s
-b) Begründen Sie, warum beide Funktionen zurückgeben statt auszugeben.
-c) Zwei Testaufrufe mit erwartetem Ergebnis
+a) `ms_zu_kmh`: Geschwindigkeit von m/s in km/h, mit Spezifikation
+b) `brenndauer(fuel, stufe)`: Treibstoff `fuel` in l, Verbrauch `stufe` l/s. Welche Eingaben sind zulässig, was gilt bei Stufe 0? Spezifikation mit Vorbedingung und Fehlerwert, dann die Funktion
+c) Drei Testaufrufe mit erwartetem Ergebnis, einer mit verletzter Vorbedingung
 
 Auf Papier, ohne Rechner.
 
@@ -259,26 +259,39 @@ Auf Papier, ohne Rechner.
 *Musterlösung:* a)
 
 ```c
-// ms_zu_kmh: Geschwindigkeit von m/s in km/h
-//   v_ms  Geschwindigkeit in m/s (beliebiges Vorzeichen)
+// ms_zu_kmh: Geschwindigkeit von m/s in km/h umrechnen
+//   v_ms  Geschwindigkeit in m/s, beliebiges Vorzeichen
 //   Rückgabe: dieselbe Geschwindigkeit in km/h
+//   Vorbedingung: keine
 double ms_zu_kmh(double v_ms) {
     return v_ms * 3.6;
 }
+```
 
-// kmh_zu_ms: Geschwindigkeit von km/h in m/s
-double kmh_zu_ms(double v_kmh) {
-    return v_kmh / 3.6;
+Der Faktor ergibt sich aus $1\,\mathrm{m/s} = 3600\,\mathrm{m/h} = 3{,}6\,\mathrm{km/h}$. Eine Vorbedingung gibt es nicht; auch eine negative Vertikalgeschwindigkeit wird richtig umgerechnet. Dass es keine gibt, ist selbst eine Aussage der Spezifikation.
+
+b)
+
+```c
+// brenndauer: wie lange ein Vorrat bei fester Stufe reicht
+//   fuel   Treibstoff in l
+//   stufe  Schubstufe; Verbrauch stufe l/s
+//   Rückgabe: Brenndauer in s
+//   Vorbedingung: fuel >= 0 und 1 <= stufe <= 5
+//   Bei verletzter Vorbedingung: Rückgabe -1.0
+double brenndauer(int fuel, int stufe) {
+    if (fuel < 0 || stufe < 1 || stufe > 5) {
+        return -1.0;
+    }
+    return (double)fuel / stufe;
 }
 ```
 
-Der Faktor ergibt sich aus $1\,\mathrm{m/s} = 3600\,\mathrm{m/h} = 3{,}6\,\mathrm{km/h}$. Eine Vorbedingung gibt es nicht; auch negative Geschwindigkeiten, etwa beim Sinken, werden richtig umgerechnet. Das ist selbst eine Aussage der Spezifikation.
+Bei Stufe 0 wird kein Treibstoff verbraucht; der Vorrat reicht unbegrenzt, und dafür gibt es keinen sinnvollen endlichen Rückgabewert. Deshalb schließt die Vorbedingung Stufe 0 aus, ebenso Stufen über 5, die es nicht gibt, und einen negativen Vorrat. Der Fehlerwert −1,0 ist eindeutig, weil eine echte Brenndauer nie negativ ist. Der Cast `(double)` ist nötig: `fuel / stufe` wäre eine Ganzzahldivision und lieferte für 42 l bei Stufe 5 den Wert 8 statt 8,4 (Termin 2).
 
-b) Die Umrechnung wird an verschiedenen Stellen gebraucht: in der Telemetrie, in Vergleichen mit Grenzwerten und in weiteren Rechnungen. Eine ausgebende Funktion ließe sich nur für die Anzeige verwenden, mit festem Format, und sie würde in der Steuerung das feste Telemetrieformat stören. Außerdem lässt sich nur eine zurückgebende Funktion mit festen Werten testen.
+c) `brenndauer(1500, 5)` liefert 300,0 s, denselben Wert wie Ihre Prognose aus Labor 4; `brenndauer(42, 4)` liefert 10,5 s; `brenndauer(42, 0)` liefert −1,0. Ein guter Randfall ist `brenndauer(0, 5)` mit 0,0 s. Gleitkommaergebnisse vergleicht man mit Toleranz, den Fehlerwert exakt. Die Funktion rechnet mit gleichmäßigem Verbrauch; Labor 4 rechnete in Schritten von 0,1 s und kommt für ganze Liter bei Vollgas auf dieselben Werte.
 
-c) Etwa `ms_zu_kmh(10.0)` liefert 36,0 und `kmh_zu_ms(36.0)` liefert 10,0; mit einer Toleranz prüfen, weil 3,6 im Dualsystem nicht exakt darstellbar ist. Ein guter zusätzlicher Test ist die Hin- und Rückrechnung: `kmh_zu_ms(ms_zu_kmh(v))` muss bis auf Rundung `v` ergeben.
-
-*Typische Fehler:* Multiplikation und Division vertauschen; `int` als Typ; `printf` statt `return`; Ganzzahlkonstante wie `36 / 10`, die zu 3 wird.
+*Typische Fehler:* in a) Multiplikation und Division vertauschen; in b) Ganzzahldivision ohne Cast; Stufe 0 zulassen und durch 0 teilen; `&&` statt `||` in der Prüfung der Vorbedingung; Fehlerwert 0,0, der mit einem leeren Tank verwechselt würde; in c) nur gewöhnliche Fälle testen.
 :::
 
 ## Aufrufstapel und Gültigkeitsbereich
@@ -331,7 +344,7 @@ Jeder Funktionsaufruf erhält einen eigenen Speicherbereich, den Stack-Frame. Da
 
 Die vier Momentaufnahmen zeigen den Ablauf. (1) `main` läuft; sein Frame enthält `m`, `v` und `e`, wobei `e` noch nicht belegt ist. (2) `main` ruft `kinetische_energie(m, v)` auf. Ein neuer Frame entsteht, mit eigenen Variablen `m`, `v` und `e`, die nur zufällig genauso heißen wie die von `main`; die Parameter erhalten Kopien der Argumente. (3) Diese Funktion ruft `quadrat(v)` auf; der dritte Frame enthält `x = 20`. (4) `quadrat` gibt 400 zurück, ihr Frame verschwindet; `kinetische_energie` berechnet $0{,}5 \cdot 600 \cdot 400 = 120\,000$ und gibt das zurück, auch ihr Frame verschwindet. Übrig ist `main` mit `e = 120000`.
 
-Eine Einordnung ist wichtig: Der C-Standard schreibt keinen Stapel vor. Er legt nur fest, wie lange Variablen existieren. Stack-Frames sind das Implementierungsmodell, das praktisch alle Compiler verwenden, und das beste Werkzeug, um Aufrufe von Hand zu verfolgen. Den Aufrufstapel unterscheiden wir vom Stapel als Datenstruktur, den Sie später im Kurs kennenlernen.
+Eine Einordnung ist wichtig: Der C-Standard schreibt keinen Stapel vor. Er legt nur fest, wie lange Variablen existieren. Stack-Frames sind das Implementierungsmodell, das praktisch alle Compiler verwenden, und das beste Werkzeug, um Aufrufe von Hand zu verfolgen. Mit Optimierung darf der Compiler kleine Funktionen auch direkt einbetten oder Variablen nur in Registern halten; das Modell beschreibt dann weiterhin das Verhalten, nicht zwingend den tatsächlichen Speicher. Den Aufrufstapel unterscheiden wir vom Stapel als Datenstruktur, den Sie später im Kurs kennenlernen. Übrigens darf eine Funktion sich auch selbst aufrufen; jeder dieser Aufrufe erhält einen eigenen Frame. Diese Rekursion ist nicht Gegenstand des Kurses und nicht klausurrelevant. Sie zeigt aber, dass der Stapel begrenzt ist: Ruft sich eine Funktion ohne Ende selbst auf, ist der Speicher irgendwann voll, und das Programm stürzt ab.
 :::
 
 ## Auflösung der Einstiegsfrage
@@ -355,7 +368,7 @@ a = verdopple(a);              // a = 10
 ::: notes
 Jetzt lässt sich die Einstiegsfrage beantworten. Das Programm gibt 5 aus. Beim Aufruf `verdopple(a)` entsteht ein Frame für `verdopple` mit dem Parameter `x`, der eine Kopie des Werts von `a` erhält, also 5. Die Zuweisung `x = 2 * x` ändert `x` im Frame von `verdopple` auf 10. Danach endet die Funktion, ihr Frame wird entfernt, und mit ihm verschwindet die 10. Die Variable `a` im Frame von `main` wurde nie berührt; `printf` gibt 5 aus.
 
-Wer 10 erwartet hat, hat angenommen, dass `x` nur ein anderer Name für `a` ist. In C ist das nie so: Ein Parameter ist immer eine eigene Variable mit einer Kopie des Arguments. Das ist kein Mangel, sondern ein Schutz. Eine Funktion kann die Variablen ihres Aufrufers nicht versehentlich verändern, und wer einen Aufruf liest, weiß, dass `a` danach unverändert ist.
+Wer einen Übersetzungsfehler erwartet hat: Das Programm ist gültiges C, und eine Funktion darf ihren Parameter verändern; GCC übersetzt es ohne Warnung. Wer 10 erwartet hat, hat angenommen, dass `x` nur ein anderer Name für `a` ist. In C ist das nie so: Ein Parameter ist immer eine eigene Variable mit einer Kopie des Arguments. Das ist kein Mangel, sondern ein Schutz. Eine Funktion kann die Variablen ihres Aufrufers nicht versehentlich verändern, und wer einen Aufruf liest, weiß, dass `a` danach unverändert ist.
 
 Soll eine Funktion trotzdem einen neuen Wert für `a` liefern, ist der Rückgabewert der übliche Weg: Die Funktion gibt den neuen Wert zurück, und der Aufrufer weist ihn ausdrücklich zu, wie in der unteren Fassung. Dann ist im Code sichtbar, dass `a` sich ändert. Wie eine Funktion direkt auf eine Variable des Aufrufers zugreifen kann, indem sie deren Adresse erhält, zeigt Termin 7; genau so arbeiten `scanf` und die Parameter `out_power` und `out_angle` Ihrer Steuerfunktion.
 :::
@@ -373,7 +386,7 @@ Soll eine Funktion trotzdem einen neuen Wert für `a` liefern, ist der Rückgabe
 ::: notes
 Zwei Begriffe beschreiben, wo und wann es eine Variable gibt, und man sollte sie auseinanderhalten. Der Gültigkeitsbereich ist ein Begriff über den Quelltext: der Bereich, in dem ein Name sichtbar ist und verwendet werden kann. Die Lebensdauer ist ein Begriff über die Ausführung: der Zeitraum, in dem die Variable Speicher belegt und ihren Wert behält.
 
-Parameter und lokale Variablen, also Variablen, die in einer Funktion oder einem Block definiert sind, sind nur in diesem Block sichtbar. Ihre Lebensdauer ist ein Aufruf: Sie entstehen mit dem Frame und verschwinden mit ihm. Wird die Funktion erneut aufgerufen, entstehen sie neu; der alte Wert ist verloren. Eine Variable im Rumpf einer Schleife entsteht sogar in jedem Durchlauf neu, wie Sie es in Termin 4 bei der `do`-`while`-Schleife gesehen haben. Globale Variablen werden außerhalb jeder Funktion definiert. Sie sind in der ganzen Datei ab ihrer Definition sichtbar und existieren während des ganzen Programmlaufs. Ihre Variable `flugzeit` aus Labor 3 ist eine solche Variable; deshalb behält sie ihren Wert von einem Aufruf der Steuerfunktion zum nächsten.
+Parameter und lokale Variablen, also Variablen, die in einer Funktion oder einem Block definiert sind, sind nur in diesem Block sichtbar. Ihre Lebensdauer ist ein Aufruf: Sie entstehen mit dem Frame und verschwinden mit ihm. Wird die Funktion erneut aufgerufen, entstehen sie neu; der alte Wert ist verloren. In Termin 4 haben Sie bei der `do`-`while`-Schleife gesehen, dass der Gültigkeitsbereich einer Variablen aus dem Rumpf an dessen schließender Klammer endet; ebenso endet ihre Lebensdauer: Eine Variable im Rumpf einer Schleife entsteht in jedem Durchlauf neu. Globale Variablen werden außerhalb jeder Funktion definiert. Sie sind in der ganzen Datei ab ihrer Definition sichtbar und existieren während des ganzen Programmlaufs. Ihre Variable `flugzeit` aus Labor 3 ist eine solche Variable; deshalb behält sie ihren Wert von einem Aufruf der Steuerfunktion zum nächsten.
 
 Die mittlere Zeile kombiniert beides: Eine lokale Variable mit dem Schlüsselwort `static` ist nur in ihrer Funktion sichtbar, lebt aber wie eine globale den ganzen Programmlauf; dazu gleich mehr. Ein wichtiger Unterschied betrifft die Anfangswerte: Lokale Variablen ohne Initialisierung haben einen unbestimmten Wert, globale und statische werden mit 0 belegt, wenn man ihnen keinen Wert gibt. Verlassen Sie sich trotzdem nicht darauf, sondern initialisieren Sie jede Variable ausdrücklich.
 :::
@@ -458,13 +471,49 @@ Ein Programm mit zwei Funktionen, gleichnamigen lokalen Variablen, einer globale
 
 a) Stack-Frames zum markierten Zeitpunkt zeichnen
 b) Ausgabe bestimmen und begründen
+c) Was ändert sich ohne `static`?
 
 Ohne Rechner.
 
 ::: notes
 *Ablauf:* Zeichnen Sie die Frames wie in der Abbildung „Der Aufrufstapel“ als Kästen übereinander, mit Funktionsname und allen Parametern und lokalen Variablen mit ihren Werten. Globale und `static`-Variablen zeichnen Sie daneben, weil sie nicht im Frame liegen. Danach bestimmen Sie die Ausgabe und vergleichen mit Ihrer Nachbarin oder Ihrem Nachbarn.
 
-*Musterlösung:* Programm und vollständige Lösung stehen auf dem Übungsblatt in der Musterlösung zu Aufgabe 2. Besprechen Sie vor allem, warum die gleichnamigen Variablen verschiedene Werte haben und warum die `static`-Variable beim zweiten Aufruf ihren alten Wert hat.
+*Programm (Übungsblatt 5, Aufgabe 2):*
+
+```c
+#include <stdio.h>
+
+int zaehler = 0;
+
+int quadratsumme(int a, int b) {
+    int s = a * a + b * b;
+    zaehler = zaehler + 1;
+    return s;                          // (*)
+}
+
+int pruefe(int a) {
+    static int aufrufe = 0;
+    int s = a - 10;
+    aufrufe = aufrufe + 1;
+    int q = quadratsumme(s, aufrufe);
+    return q + aufrufe;
+}
+
+int main(void) {
+    int a = 13;
+    int s = pruefe(a);
+    printf("%d %d %d\n", a, s, zaehler);
+    s = pruefe(s);
+    printf("%d %d %d\n", a, s, zaehler);
+    return 0;
+}
+```
+
+*Musterlösung:* a) Beim ersten Erreichen von `(*)` liegen drei Frames auf dem Stapel: oben `quadratsumme` mit `a = 3`, `b = 1`, `s = 10`, darunter `pruefe` mit `a = 13`, `s = 3`, `q = ?`, ganz unten `main` mit `a = 13`, `s = ?`. Außerhalb des Stapels stehen `zaehler = 1` und `aufrufe = 1`. Die Namen `a` und `s` bezeichnen in drei Frames sechs verschiedene Variablen.
+
+b) Ausgabe `13 11 1` und `13 7 2`. Erster Aufruf: `quadratsumme(3, 1)` liefert 10, `pruefe` gibt $10 + 1 = 11$ zurück. Zweiter Aufruf `pruefe(11)`: `aufrufe` wird 2, `s = 1`, `quadratsumme(1, 2)` liefert 5, Rückgabe 7. Das `a` in `main` bleibt 13.
+
+c) Ohne `static` ist `aufrufe` bei jedem Aufruf neu 0 und dann 1. Der zweite Aufruf rechnet `quadratsumme(1, 1)` $= 2$ und gibt 3 zurück: Ausgabe `13 11 1` und `13 3 2`. Alle Werte mit GCC 13.3 ausgeführt. Besprechen Sie vor allem, warum die gleichnamigen Variablen verschiedene Werte haben und warum die `static`-Variable beim zweiten Aufruf ihren alten Wert hat.
 :::
 
 ## Programme in Module aufteilen
@@ -504,7 +553,7 @@ Der Compiler liest eine Datei von oben nach unten. Trifft er auf einen Aufruf, m
 
 Eine Funktionsdeklaration, auch Prototyp genannt, ist der Kopf der Funktion mit einem Semikolon statt des Rumpfs. Sie sagt dem Compiler: Es gibt eine Funktion mit diesem Namen, diesen Parametertypen und diesem Rückgabetyp; der Rumpf folgt woanders. Die Definition ist die vollständige Funktion mit Rumpf. Eine Funktion darf beliebig oft deklariert, aber im ganzen Programm nur einmal definiert werden. Prototyp und Definition müssen in Rückgabetyp und Parametertypen übereinstimmen; die Namen der Parameter im Prototyp sind für den Compiler ohne Bedeutung, für den Leser aber eine wichtige Information.
 
-Fehlt der Prototyp, meldet GCC 13 beim Aufruf die Warnung „implicit declaration of function 'fallzeit'“. Aus historischen Gründen nimmt er dann an, dass die Funktion `int` zurückgibt, und meldet an der späteren Definition mit `double` den Fehler „conflicting types“. Ab GCC 14 ist schon die fehlende Deklaration ein Fehler. Auch `#include <math.h>` ist nichts anderes als eine Sammlung solcher Prototypen, hier unter anderem für `sqrt`. Eine mögliche Ordnung in einer Datei: oben die Includes, dann die Prototypen aller eigenen Funktionen, dann `main`, unten die Definitionen. So sieht man oben auf einen Blick, welche Funktionen es gibt.
+Fehlt der Prototyp, meldet GCC 13 beim Aufruf die Warnung „implicit declaration of function 'fallzeit'“. Seit C99 gehört eine solche implizite Deklaration nicht mehr zur Sprache; GCC 13 lässt sie aus Kompatibilität mit altem Code nur mit einer Warnung durch. Aus historischen Gründen nimmt er dann an, dass die Funktion `int` zurückgibt, und meldet an der späteren Definition mit `double` den Fehler „conflicting types“. Ab GCC 14 ist schon die fehlende Deklaration ein Fehler. Auch `#include <math.h>` ist nichts anderes als eine Sammlung solcher Prototypen, hier unter anderem für `sqrt`. Eine mögliche Ordnung in einer Datei: oben die Includes, dann die Prototypen aller eigenen Funktionen, dann `main`, unten die Definitionen. So sieht man oben auf einen Blick, welche Funktionen es gibt.
 :::
 
 ## Ein Modul: Schnittstelle und Implementierung
@@ -531,7 +580,7 @@ double gesamtgeschwindigkeit(double hs, double vs) {
 ::: notes
 Ein Modul fasst zusammengehörige Funktionen in zwei Dateien zusammen. Die Header-Datei mit der Endung `.h` ist die Schnittstelle: Sie enthält die Prototypen mit ihren Spezifikationen und sagt, was das Modul anbietet. Die Quelldatei mit der Endung `.c` ist die Implementierung: Sie enthält die Definitionen und sagt, wie das Modul es tut. Wer das Modul nutzt, braucht nur den Header zu lesen.
 
-Die Quelldatei bindet ihren eigenen Header ein. Das hat einen guten Grund: Dann vergleicht der Compiler Prototyp und Definition und meldet jeden Widerspruch, etwa einen anderen Parametertyp, sofort. Die Zeilen mit `#ifndef`, `#define` und `#endif` sind ein Include-Guard; was sie bewirken, zeigt die übernächste Folie. Beachten Sie die Anführungszeichen bei `#include "lander_physik.h"`: Mit Anführungszeichen sucht der Präprozessor zuerst im Verzeichnis der einbindenden Datei, mit spitzen Klammern nur in den Systemverzeichnissen der Standardbibliothek.
+Die Quelldatei bindet ihren eigenen Header ein. Das hat einen guten Grund: Dann vergleicht der Compiler Prototyp und Definition und meldet jeden Widerspruch, etwa einen anderen Parametertyp, sofort. Die Zeilen mit `#ifndef`, `#define` und `#endif` sind ein Include-Guard; was sie bewirken, zeigt die übernächste Folie. Beachten Sie die Anführungszeichen bei `#include "lander_physik.h"`; den Unterschied zu spitzen Klammern zeigt die übernächste Folie. Die Kommentare auf der Folie sind gekürzt; der Header im Labor enthält zu jeder Funktion eine vollständige Spezifikation.
 
 Genau dieses Modul legen Sie in Labor 5 an. Der Header `lander_physik.h` ist dort vorgegeben und enthält außer `gesamtgeschwindigkeit` weitere Funktionen für den Abstand über der Landezone und den Bremsweg; die Implementierung schreiben Sie selbst.
 :::
@@ -563,7 +612,8 @@ Im Labor ist der Befehl mit `-std=c17 -Wall -Wextra` ergänzt; die Auslassungsze
 ## Was `#include` wirklich tut
 
 - Der Präprozessor ersetzt die Zeile durch den **Text** der Datei.
-- `"datei.h"`: zuerst im Verzeichnis der einbindenden Datei, `<datei.h>`: Systemverzeichnisse
+- `"datei.h"`: zuerst im Verzeichnis der einbindenden Datei, dann wie `<…>`
+- `<datei.h>`: mit `-I` angegebene und Systemverzeichnisse
 - Der Compiler sieht danach eine einzige, lange Datei.
 
 ```bash
@@ -573,9 +623,11 @@ gcc -E student_control.c | tail -20   # Ergebnis ansehen
 ::: notes
 `#include` ist keine Verknüpfung von Dateien und kein Import im Sinne anderer Programmiersprachen, sondern eine reine Textersetzung. Der Präprozessor, den Sie in Termin 1 als ersten Schritt der Werkzeugkette kennengelernt haben, ersetzt die Zeile durch den vollständigen Inhalt der angegebenen Datei, bevor der Compiler überhaupt beginnt. Enthält die eingebundene Datei selbst `#include`-Zeilen, werden auch diese ersetzt. Der Compiler bekommt am Ende eine einzige lange Datei zu sehen, die Übersetzungseinheit.
 
+Bei Anführungszeichen sucht der Präprozessor zuerst im Verzeichnis der einbindenden Datei und danach wie bei spitzen Klammern; bei spitzen Klammern sucht er in den mit `-I` angegebenen Verzeichnissen und den Systemverzeichnissen, nicht im Verzeichnis der Datei. Eigene Header schreibt man deshalb mit Anführungszeichen. Die Selbsttests der Labore übersetzen Sie mit `-I.`, damit auch eine Suche nach spitzen Klammern das aktuelle Verzeichnis einschließt.
+
 Mit der Option `-E` hält GCC nach dem Präprozessor an und gibt das Ergebnis aus. Sie können sich so ansehen, was aus Ihrer Steuerung wird: Am Anfang stehen Hunderte Zeilen aus `stdio.h`, danach die Prototypen aus `mars_lander.h` und `lander_physik.h`, ganz am Ende Ihr eigener Code. Der Befehl `tail -20` zeigt nur die letzten 20 Zeilen; unter Windows lassen Sie ihn weg und leiten die Ausgabe mit `> vorverarbeitet.txt` in eine Datei um.
 
-Aus der Textersetzung folgen zwei Regeln. Erstens gehören in einen Header nur Deklarationen, keine Definitionen von Funktionen oder Variablen, denn der Text landet in jeder Datei, die ihn einbindet. Zweitens muss ein Header damit zurechtkommen, mehrmals in dieselbe Datei eingebunden zu werden. Darum geht es auf der nächsten Folie.
+Aus der Textersetzung folgen zwei Regeln. Erstens gehören in einen Header Deklarationen, Typdefinitionen und Konstanten wie `#define LANDEZONE_HOEHE 100.0`, aber keine Definitionen von Funktionen oder Variablen, denn der Text landet in jeder Datei, die ihn einbindet. Zweitens muss ein Header damit zurechtkommen, mehrmals in dieselbe Datei eingebunden zu werden. Darum geht es auf der nächsten Folie.
 :::
 
 ## Include-Guards
@@ -589,11 +641,11 @@ Aus der Textersetzung folgen zwei Regeln. Erstens gehören in einen Header nur D
 #endif                    // 2. Mal: übersprungen
 ```
 
-- Wird ein Header mit einer Typdefinition zweimal eingebunden: `conflicting types for 'Point'`
+- `mars_lander.h` ohne Guard zweimal eingebunden: `conflicting types for 'Point'`
 - Name des Guards: Dateiname in Großbuchstaben, `.` wird `_`
 
 ::: notes
-In größeren Programmen bindet eine Datei einen Header oft mehrmals ein, ohne es zu merken: direkt und zusätzlich über einen anderen Header, der ihn ebenfalls einbindet. Für Prototypen wäre das harmlos, denn eine Funktion darf mehrfach gleich deklariert werden. Enthält der Header aber eine Typdefinition, wie `mars_lander.h` mit dem Strukturtyp `Point` für das Gelände, dann steht die Definition nach der Textersetzung zweimal in derselben Datei, und der Compiler meldet einen Fehler. Mit einem Testheader ohne Guard haben wir das nachvollzogen: GCC meldet „conflicting types“. Strukturtypen behandelt Termin 8; hier genügt es zu wissen, dass sie in Headern vorkommen.
+In größeren Programmen bindet eine Datei einen Header oft mehrmals ein, ohne es zu merken: direkt und zusätzlich über einen anderen Header, der ihn ebenfalls einbindet. Für Prototypen wäre das harmlos, denn eine Funktion darf mehrfach gleich deklariert werden. Enthält der Header aber eine Typdefinition, wie `mars_lander.h` mit dem Strukturtyp `Point` für das Gelände, dann steht die Definition nach der Textersetzung zweimal in derselben Datei, und der Compiler meldet einen Fehler. Mit einer Kopie von `mars_lander.h` ohne Guard haben wir das nachvollzogen: GCC meldet „conflicting types for 'Point'“. Allgemein gilt: Prototypen, `extern`-Deklarationen und gleichlautende `#define` dürfen in einer Übersetzungseinheit mehrfach stehen, Definitionen von Strukturen, Aufzählungen und Variablen nur einmal. Strukturtypen behandelt Termin 8; hier genügt es zu wissen, dass sie in Headern vorkommen. Include-Guards verhindern außerdem, dass sich zwei Header gegenseitig endlos einbinden.
 
 Ein Include-Guard verhindert die doppelte Verarbeitung mit drei Präprozessor-Anweisungen. `#ifndef NAME` bedeutet „falls `NAME` noch nicht definiert ist“; dann wird der Text bis `#endif` verarbeitet. Gleich in der zweiten Zeile wird `NAME` mit `#define` definiert. Beim zweiten Einbinden ist `NAME` definiert, und der Präprozessor überspringt den ganzen Inhalt. Als Name verwendet man üblicherweise den Dateinamen in Großbuchstaben mit Unterstrichen, damit er im Projekt eindeutig ist. `mars_lander.h` verwendet `MARS_LANDER_H`, `lander_physik.h` verwendet `LANDER_PHYSIK_H`.
 
@@ -603,41 +655,41 @@ Schreiben Sie in jeden Header einen Include-Guard, auch wenn er zunächst nur Pr
 ## Globale Variablen über Dateigrenzen: `extern`
 
 ```c
-// flugzeit.h
-extern double flugzeit;        // Deklaration: kein Speicher
+// mars_lander.h (Engine)
+extern int terrain_points;     // Deklaration: kein Speicher
 
-// flugzeit.c
-double flugzeit = 0.0;         // Definition: genau einmal
+// mars_lander_engine.c
+int terrain_points = …;        // Definition: genau einmal
 
-// andere .c-Datei
-#include "flugzeit.h"
-… flugzeit = flugzeit + SCHRITTWEITE; …
+// student_control.c (ab Labor 6)
+#include "mars_lander.h"
+… if (terrain_points > 2) { … } …
 ```
 
-- `static` außerhalb einer Funktion: nur in dieser Datei sichtbar
+- `static` außerhalb einer Funktion: andere Dateien erreichen den Namen nicht
 
 ::: notes
-Funktionen werden über Prototypen in anderen Dateien bekannt gemacht. Für globale Variablen gibt es dasselbe Prinzip mit dem Schlüsselwort `extern`. Die Zeile `extern double flugzeit;` ist eine Deklaration: Sie sagt dem Compiler, dass es irgendwo im Programm eine globale Variable dieses Namens und Typs gibt, legt aber keinen Speicher an. Genau eine Quelldatei enthält die Definition ohne `extern`, die den Speicher anlegt und den Anfangswert festlegt. Der Linker verbindet alle Verwendungen mit dieser einen Definition.
+Funktionen werden über Prototypen in anderen Dateien bekannt gemacht. Für globale Variablen gibt es dasselbe Prinzip mit dem Schlüsselwort `extern`. Das Beispiel stammt aus der Engine: Die Zeile `extern int terrain_points;` in `mars_lander.h` ist eine Deklaration. Sie sagt dem Compiler, dass es irgendwo im Programm eine globale Variable dieses Namens und Typs gibt, legt aber keinen Speicher an. Genau eine Quelldatei, hier `mars_lander_engine.c`, enthält die Definition ohne `extern`, die den Speicher anlegt und den Anfangswert festlegt; die Auslassungszeichen stehen für den Anfangswert, die Zahl der Geländepunkte. Der Linker verbindet alle Verwendungen mit dieser einen Definition. Ab Labor 6 liest Ihre Steuerung die Variable, ebenso das Geländeprofil `terrain`, das auf dieselbe Weise mit `extern Point terrain[];` deklariert ist.
 
-Die `extern`-Deklaration gehört in den Header, die Definition in eine `.c`-Datei. Stünde die Definition im Header, entstünde in jeder einbindenden Datei eine eigene Definition, und der Linker meldete „multiple definition of `flugzeit'“. In Labor 6 begegnet Ihnen das Muster wieder: `mars_lander.h` deklariert das Geländeprofil mit `extern Point terrain[];`, definiert ist es in der Engine.
+Die `extern`-Deklaration gehört in den Header, die Definition in eine `.c`-Datei. Stünde die Definition im Header, entstünde in jeder einbindenden Datei eine eigene Definition, und der Linker meldete „multiple definition of `terrain_points'“. Für eigene Programme gilt weiter, was die Folie über globale Variablen sagt: Gemeinsame Variablen über mehrere Dateien sind die Ausnahme.
 
-Umgekehrt kann man eine globale Variable oder Funktion vor anderen Dateien verbergen, indem man ihr außerhalb einer Funktion `static` voranstellt. Das ist die zweite Bedeutung von `static`: Der Name ist dann nur in seiner eigenen Datei sichtbar. Hilfsfunktionen eines Moduls, die nicht zur Schnittstelle gehören, schreibt man so. Wie bei globalen Variablen gilt: Was mehrere Dateien teilen, sollte möglichst über Funktionen laufen, nicht über gemeinsame Variablen.
+Umgekehrt kann man eine globale Variable oder Funktion vor anderen Dateien verbergen, indem man ihr außerhalb einer Funktion `static` voranstellt. Das ist die zweite Bedeutung von `static`: Andere Dateien erreichen den Namen dann auch mit einer `extern`-Deklaration oder einem Prototyp nicht, weil der Linker ihn nicht mit anderen Dateien verbindet. Hilfsfunktionen eines Moduls, die nicht zur Schnittstelle gehören, schreibt man so. Wie bei globalen Variablen gilt: Was mehrere Dateien teilen, sollte möglichst über Funktionen laufen, nicht über gemeinsame Variablen.
 :::
 
 ## Getrennt übersetzen
 
 ```bash
-gcc -std=c17 -Wall -c lander_physik.c    # → .o
-gcc -std=c17 -Wall -c student_control.c
-gcc -std=c17 -Wall -c mars_lander_engine.c
-gcc *.o -o lander -lm                    # binden
+gcc -std=c17 -Wall -Wextra -c lander_physik.c
+gcc -std=c17 -Wall -Wextra -c student_control.c
+gcc -std=c17 -Wall -Wextra -c mars_lander_engine.c
+gcc *.o -o lander -lm          # nur binden
 ```
 
 - Nach einer Änderung in `lander_physik.c`: nur diese Datei neu übersetzen, dann binden
 - Nach einer Änderung im Header: alle Dateien neu übersetzen, die ihn einbinden
 
 ::: notes
-Bisher haben Sie alle Quelldateien in einem einzigen `gcc`-Aufruf übersetzt und gebunden. Intern übersetzt GCC dabei jede Datei getrennt in eine Objektdatei und bindet sie danach. Mit der Option `-c`, die Sie aus Termin 1 kennen, hält GCC nach dem Übersetzen an und hinterlässt die Objektdatei mit der Endung `.o`. Der letzte Befehl übersetzt nichts mehr, sondern bindet nur die Objektdateien und die Mathematikbibliothek zu einem Programm. Unter Windows heißt das Programm `lander.exe`, und `*.o` funktioniert im Terminal von VS Code ebenso.
+Bisher haben Sie alle Quelldateien in einem einzigen `gcc`-Aufruf übersetzt und gebunden. Intern übersetzt GCC dabei jede Datei getrennt in eine Objektdatei und bindet sie danach. Mit der Option `-c`, die Sie aus Termin 1 kennen, hält GCC nach dem Übersetzen an und hinterlässt die Objektdatei mit der Endung `.o`. Der letzte Befehl übersetzt nichts mehr, sondern bindet nur die Objektdateien und die Mathematikbibliothek zu einem Programm. Unter Windows heißt das Programm `lander.exe`; der Platzhalter `*.o` funktioniert in der Kommandozeile von w64devkit wie unter Linux und macOS.
 
 Getrenntes Übersetzen spart bei großen Projekten viel Zeit: Ändert man nur `lander_physik.c`, muss man nur diese Datei neu übersetzen und dann neu binden; die anderen Objektdateien bleiben gültig. Ändert man dagegen einen Header, muss jede Datei neu übersetzt werden, die ihn einbindet, denn sein Text ist in jede dieser Übersetzungseinheiten hineinkopiert worden. Das kennen Sie aus Übung B zu Termin 1, in der Sie getrennte Übersetzung an einem anderen Projekt betrachtet haben.
 
@@ -670,11 +722,37 @@ Ein Programm mit zwei Umrechnungsfunktionen und `main` in einer Datei
 a) Auf `einheiten.h`, `einheiten.c` und `main.c` aufteilen, mit Include-Guard
 b) Übersetzungsbefehl angeben
 c) Welche Meldung erscheint, wenn `einheiten.c` im Befehl fehlt?
+d) Definitionen im Header, zwei Dateien binden ihn ein: Was passiert? Hilft der Guard?
 
 ::: notes
 *Ablauf:* Schreiben Sie die drei Dateien auf Papier. Achten Sie darauf, was in den Header gehört und was nicht, und wer welchen Header einbindet.
 
-*Musterlösung:* Die vollständigen Dateien stehen in der Musterlösung zu Aufgabe 3 auf dem Übungsblatt. Kernpunkte: Der Header enthält Include-Guard, Prototypen und Spezifikationen; `einheiten.c` bindet `einheiten.h` ein und enthält die Definitionen; `main.c` bindet `stdio.h` und `einheiten.h` ein. Übersetzt wird mit `gcc -std=c17 -Wall -Wextra main.c einheiten.c -o umrechnen`. Fehlt `einheiten.c`, meldet der Linker „undefined reference to `ms_zu_kmh'“ für jede verwendete Funktion.
+*Musterlösung:* a) Kurzform; die vollständigen Dateien mit Spezifikationen stehen in der Musterlösung zu Aufgabe 3 auf dem Übungsblatt.
+
+```c
+// einheiten.h
+#ifndef EINHEITEN_H
+#define EINHEITEN_H
+double ms_zu_kmh(double v_ms);     // mit Spezifikation
+double kmh_zu_ms(double v_kmh);
+#endif
+
+// einheiten.c
+#include "einheiten.h"
+double ms_zu_kmh(double v_ms) { return v_ms * 3.6; }
+double kmh_zu_ms(double v_kmh) { return v_kmh / 3.6; }
+
+// main.c
+#include <stdio.h>
+#include "einheiten.h"
+int main(void) { … }               // unverändert
+```
+
+b) `gcc -std=c17 -Wall -Wextra main.c einheiten.c -o umrechnen`; der Header steht nicht im Befehl.
+
+c) Fehlt `einheiten.c`, meldet der Linker „undefined reference to `ms_zu_kmh'“ und ebenso für `kmh_zu_ms`. `main.c` übersetzt fehlerfrei, weil der Compiler nur die Deklarationen braucht.
+
+d) Stehen die Definitionen im Header und binden `main.c` und eine zweite Datei `anzeige.c` ihn ein, enthält jede der beiden Übersetzungseinheiten eine eigene Definition. Der Linker meldet „multiple definition of `ms_zu_kmh'“ und ebenso für `kmh_zu_ms`. Ein Include-Guard hilft nicht: Er verhindert nur die doppelte Verarbeitung innerhalb einer Übersetzungseinheit, und hier wird der Header in jeder Datei nur einmal eingebunden. Mit GCC 13.3 nachvollzogen.
 
 *Typische Fehler:* Funktionsdefinitionen in den Header schreiben; den Header in den Übersetzungsbefehl aufnehmen; spitze Klammern statt Anführungszeichen beim eigenen Header; `einheiten.c` bindet den eigenen Header nicht ein.
 :::
