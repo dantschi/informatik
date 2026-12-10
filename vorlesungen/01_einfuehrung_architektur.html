@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="de"><head>
 <link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -297,7 +297,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb1-24"><a aria-label="24"></a>###########################.              .#####################################</span>
 <span id="cb1-25"><a aria-label="25"></a>############################.            .######################################</span>
 <span id="cb1-26"><a aria-label="26"></a>#############################............#######################################</span>
-<span id="cb1-27"><a aria-label="27"></a>H: 2431m | V-Speed: -44.5 | Fuel: 1500 | Schub: 0 | Ang:   0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-27"><a aria-label="27"></a>H: 2431m | V-Speed: -44.5 | Fuel: 1500 | Schub: 0 | Ang:   0</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Im Labor programmieren Sie die Steuerung einer Landesonde: Schub und Neigung so wählen, dass sie sicher in der Landezone aufsetzt.</p>
 <aside class="notes">
@@ -1611,11 +1611,11 @@ graph LR
 <span id="cb2-4"><a aria-label="4"></a><span class="op">{</span></span>
 <span id="cb2-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Hello, World!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb2-6"><a aria-label="6"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb2-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-E</span> hello.c <span class="at">-o</span> hello.i</span>
 <span id="cb3-2"><a aria-label="2"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-S</span> hello.c <span class="at">-o</span> hello.s</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-c</span> hello.c <span class="at">-o</span> hello.o</span>
-<span id="cb3-4"><a aria-label="4"></a><span class="fu">gcc</span> hello.o <span class="at">-o</span> hello</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-4"><a aria-label="4"></a><span class="fu">gcc</span> hello.o <span class="at">-o</span> hello</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Am kleinsten denkbaren Programm sehen wir uns die Werkzeugkette jetzt Schritt für Schritt an. Oben steht <code>hello.c</code>, das Programm aus der Installationsanleitung für Labor 1. Die erste Zeile bindet mit <code>#include</code> die Datei <code>stdio.h</code> der Standardbibliothek ein; sie enthält die Deklaration der Ausgabefunktion <code>printf</code>. Danach folgt die Funktion <code>main</code>. Mit ihr beginnt jedes C-Programm: Wenn das Betriebssystem das Programm gestartet hat, ruft die Startroutine der C-Laufzeitbibliothek <code>main</code> auf. <code>void</code> in den Klammern bedeutet, dass <code>main</code> hier keine Parameter erhält, und <code>int</code> davor, dass sie eine ganze Zahl zurückgibt. Im Rumpf gibt <code>printf</code> den Text aus; <code>\n</code> steht für einen Zeilenumbruch. <code>return 0;</code> beendet <code>main</code> und meldet dem Betriebssystem den Wert 0, der üblicherweise „erfolgreich beendet“ bedeutet. Die Einzelheiten von Datentypen und Ausgabe behandelt Termin 2.</p>
 <p>Die vier Befehle darunter lassen GCC nach jedem Schritt anhalten, wie es die Tabelle der vorigen Folie beschreibt: Mit <code>-E</code> entsteht der vorverarbeitete Quelltext <code>hello.i</code>, mit <code>-S</code> die Assemblerdatei <code>hello.s</code>, mit <code>-c</code> die Objektdatei <code>hello.o</code>. Der letzte Befehl übergibt die Objektdatei nur noch dem Linker, der daraus die ausführbare Datei <code>hello</code> erzeugt. Unter Windows heißt sie <code>hello.exe</code>. Im Alltag schreibt man nur den letzten Schritt mit der Quelldatei, also <code>gcc hello.c -o hello</code>; GCC erledigt die Zwischenschritte dann still und legt die Zwischendateien gar nicht erst ab. Was die einzelnen Dateien enthalten, zeigt die nächste Folie.</p>
@@ -1711,7 +1711,7 @@ graph LR
 <span id="cb4-8"><a aria-label="8"></a>        <span class="dt">int</span> <span class="op">*</span>out_power<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>out_angle<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb4-9"><a aria-label="9"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb4-10"><a aria-label="10"></a>    <span class="op">*</span>out_angle <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb4-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Deklaration: Name, Parameter, Rückgabetyp – für den Compiler</li>
 <li>Definition: der Rumpf – genau einmal im Programm, gefunden vom Linker</li>
@@ -1858,7 +1858,7 @@ graph LR
 <li>Den <strong>Quelltext</strong> – übersetzt wird auf dem Raspberry Pi selbst:</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="fu">gcc</span> <span class="at">-std</span><span class="op">=</span>c17 <span class="at">-Wall</span> <span class="at">-Wextra</span> mars_lander_engine.c <span class="dt">\</span></span>
-<span id="cb5-2"><a aria-label="2"></a>    student_control.c <span class="at">-o</span> lander <span class="at">-lm</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a aria-label="2"></a>    student_control.c <span class="at">-o</span> lander <span class="at">-lm</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Alternative: auf dem Laptop mit einem Cross-Compiler für ARM und Linux übersetzen.</li>
 <li>Voraussetzung: Der Quelltext nutzt nur, was es auf beiden Systemen gibt – die Engine wählt mit <code>#ifdef _WIN32</code> den passenden Code.</li>
@@ -2352,12 +2352,12 @@ graph LR
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Kopiert");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Kopiert");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",

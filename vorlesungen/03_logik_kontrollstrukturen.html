@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="de"><head>
 <link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -325,7 +325,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb1-2"><a aria-label="2"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>   <span class="co">// Vollgas</span></span>
 <span id="cb1-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb1-4"><a aria-label="4"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">// Schub aus</span></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die Sonde landet mit etwa <span class="math inline">\(20\,\mathrm{m/s}\)</span> Sinkgeschwindigkeit.</li>
 <li>Was macht der Schub, während die Sonde mit <span class="math inline">\(20\,\mathrm{m/s}\)</span> sinkt?</li>
@@ -376,7 +376,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb2-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> fuel <span class="op">&gt;</span> <span class="dv">100</span><span class="op">,</span> fuel <span class="op">&gt;</span> <span class="dv">500</span><span class="op">);</span>  <span class="co">// 1 0</span></span>
 <span id="cb2-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>fuel<span class="op">)</span> <span class="op">{</span>                 <span class="co">// wie: fuel != 0</span></span>
 <span id="cb2-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Tank nicht leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>&lt;stdbool.h&gt;</code> (seit C99): Typ <code>bool</code> mit <code>true</code> und <code>false</code></li>
 </ul>
@@ -473,7 +473,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span> <span class="op">&amp;&amp;</span> fuel <span class="op">&gt;</span> <span class="dv">0</span>       <span class="co">// schnell und Tank nicht leer</span></span>
 <span id="cb3-2"><a aria-label="2"></a>fuel <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> hoehe <span class="op">&lt;</span> <span class="fl">10.0</span>    <span class="co">// leer oder fast am Boden</span></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="op">!(</span>stufe <span class="op">==</span> <span class="dv">0</span><span class="op">)</span>                <span class="co">// Schub nicht aus</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">!(</span>stufe <span class="op">==</span> <span class="dv">0</span><span class="op">)</span>                <span class="co">// Schub nicht aus</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Einzelne Vergleiche genügen selten. Die Sonde soll nur bremsen, wenn sie schnell sinkt und noch Treibstoff hat; eine Warnung soll erscheinen, wenn der Tank leer ist oder die Sonde den Boden fast erreicht. Dafür gibt es drei logische Operatoren. Das logische UND <code>&amp;&amp;</code> liefert 1, wenn beide Operanden wahr sind, sonst 0. Das logische ODER, geschrieben mit zwei senkrechten Strichen <code>||</code>, liefert 1, wenn mindestens einer der beiden Operanden wahr ist; es ist also ein einschließendes Oder, kein „entweder … oder“. Das logische NICHT <code>!</code> ist einstellig und kehrt einen Wahrheitswert um: <code>!0</code> ist 1, und <code>!x</code> ist 0 für jeden Wert <code>x</code> ungleich 0.</p>
 <p>Wie die Vergleiche liefern auch die logischen Operatoren immer einen <code>int</code> mit dem Wert 0 oder 1, und wie bei Bedingungen gilt jeder Operand ungleich 0 als wahr. <code>3 &amp;&amp; 7</code> ergibt also 1. Für zwei Operanden lässt sich das vollständig in einer Wahrheitstabelle mit vier Zeilen aufschreiben: UND ist nur für wahr und wahr wahr, ODER nur für falsch und falsch falsch. Solche Tabellen begegnen Ihnen in der Digitaltechnik bei der Booleschen Algebra wieder.</p>
@@ -501,7 +501,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb4-6"><a aria-label="6"></a>         &amp;   (dann ^, |; Termin 10)   links nach rechts</span>
 <span id="cb4-7"><a aria-label="7"></a>         &amp;&amp;                           links nach rechts</span>
 <span id="cb4-8"><a aria-label="8"></a>         ||                           links nach rechts</span>
-<span id="cb4-9"><a aria-label="9"></a>niedrig  =   +=   -=   *=   /=        rechts nach links</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-9"><a aria-label="9"></a>niedrig  =   +=   -=   *=   /=        rechts nach links</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>hoehe - 100.0 &lt; 50.0 &amp;&amp; vs &lt; -10.0 || fuel == 0</code> bedeutet <code>((hoehe - 100.0 &lt; 50.0) &amp;&amp; (vs &lt; -10.0)) || (fuel == 0)</code></p>
 <aside class="notes">
 <p>Die Vorrangtabelle aus Termin 2 wächst um die neuen Operatoren; die Übersicht zeigt die Operatoren dieses Kurses von stark nach schwach bindend. Wie dort bestimmt der Vorrang nur, wie ein Ausdruck geklammert wird, nicht die zeitliche Reihenfolge der Auswertung; die legen UND und ODER mit der Kurzschlussauswertung auf der übernächsten Folie selbst fest. Die Bitoperatoren <code>&amp;</code>, <code>^</code> und das bitweise ODER, die Termin 10 behandelt, stehen zwischen den Gleichheitsvergleichen und dem logischen UND; das ist für einen typischen Fehler später wichtig. Das NICHT steht mit den anderen einstelligen Operatoren ganz oben. Darunter folgen wie bekannt Punkt- und Strichrechnung. Erst danach kommen die Vergleiche, wobei die Größenvergleiche etwas stärker binden als <code>==</code> und <code>!=</code>. Unter den Vergleichen stehen UND und ODER, und zwar UND über ODER, so wie in der Booleschen Algebra die Konjunktion vor der Disjunktion ausgewertet wird. Ganz unten bleiben die Zuweisungen.</p>
@@ -528,7 +528,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li><p><code>a || b</code>: Ist <code>a</code> wahr, ist das Ergebnis 1; <code>b</code> wird nicht ausgewertet</p></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="co">// keine Division durch 0:</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> summe <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">50</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> summe <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">50</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Die logischen Operatoren UND und ODER haben eine Eigenschaft, die sie von allen bisherigen Operatoren unterscheidet: Sie legen die Reihenfolge der Auswertung fest. Der linke Operand wird immer zuerst vollständig ausgewertet (C17, Abschnitte 6.5.13 und 6.5.14). Steht danach das Ergebnis schon fest, wird der rechte Operand gar nicht mehr ausgewertet. Für UND ist das der Fall, wenn der linke Operand falsch ist, denn dann ist das Ganze falsch, egal was rechts steht. Für ODER ist es der Fall, wenn der linke Operand wahr ist. Man nennt das Kurzschlussauswertung, englisch short-circuit evaluation.</p>
 <p>Das ist mehr als eine Optimierung. Man nutzt die Kurzschlussauswertung, um gefährliche Ausdrücke abzusichern. Im Beispiel soll ein Mittelwert <code>summe / n</code> nur dann mit 50 verglichen werden, wenn überhaupt Werte vorliegen. Ist <code>n</code> gleich 0, ist der linke Operand falsch, und die Division wird nicht ausgeführt. Eine ganzzahlige Division durch 0 wäre undefiniertes Verhalten; das Programm könnte abstürzen. Die Reihenfolge ist dabei entscheidend: <code>summe / n &gt; 50 &amp;&amp; n != 0</code> schützt nicht, weil die Division zuerst ausgewertet würde.</p>
@@ -554,7 +554,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb6-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>h<span class="op">)</span> <span class="op">!=</span> <span class="dv">1</span> <span class="op">||</span> h <span class="op">&lt;=</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb6-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb6-6"><a aria-label="6"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -609,7 +609,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb7-2"><a aria-label="2"></a>hoehe <span class="op">&lt;</span> <span class="fl">200.0</span> <span class="op">||</span> hoehe <span class="op">&gt;</span> <span class="fl">1000.0</span>       <span class="co">// gleichwertig</span></span>
 <span id="cb7-3"><a aria-label="3"></a></span>
 <span id="cb7-4"><a aria-label="4"></a><span class="op">!(</span>fuel <span class="op">==</span> <span class="dv">0</span> <span class="op">||</span> vs <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span>              <span class="co">// Verneinung</span></span>
-<span id="cb7-5"><a aria-label="5"></a>fuel <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> vs <span class="op">&lt;=</span> <span class="fl">0.0</span>                <span class="co">// gleichwertig</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-5"><a aria-label="5"></a>fuel <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> vs <span class="op">&lt;=</span> <span class="fl">0.0</span>                <span class="co">// gleichwertig</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Einzelvergleiche kehren sich um: <code>&lt;</code> wird zu <code>&gt;=</code>, <code>==</code> zu <code>!=</code>.</p>
 <aside class="notes">
 <p>Häufig braucht man das Gegenteil einer Bedingung: Eine Warnung soll erscheinen, wenn die Höhe nicht im zulässigen Bereich liegt, oder eine Schleife soll laufen, solange ein Abbruchkriterium nicht erfüllt ist. Man kann einfach <code>!( … )</code> um die ganze Bedingung schreiben. Lesbarer ist es oft, die Verneinung in die Bedingung hineinzuziehen. Dafür gelten die De-Morgan-Regeln, benannt nach dem britischen Mathematiker Augustus De Morgan. In der Schreibweise der Booleschen Algebra, die Ihnen in der Digitaltechnik begegnet, stehen sie in der ersten Zeile: <span class="math inline">\(\wedge\)</span> bedeutet UND, <span class="math inline">\(\vee\)</span> ODER, und ein Strich über einem Ausdruck bedeutet NICHT. Darunter stehen dieselben Regeln in C. In Worten: Die Verneinung eines UND ist das ODER der Verneinungen, und die Verneinung eines ODER ist das UND der Verneinungen. Man vertauscht also UND und ODER und verneint jeden einzelnen Teil.</p>
@@ -657,7 +657,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Gleitkommazahlen vergleichen</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
 <span id="cb8-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>summe <span class="op">==</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>             <span class="co">// falsch: 0</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>summe <span class="op">-</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span> <span class="co">// wahr: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>summe <span class="op">-</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span> <span class="co">// wahr: 1</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>==</code> und <code>!=</code> mit <code>double</code> nur für exakt darstellbare Werte</li>
 <li>Toleranz passend zur Größe wählen (<code>fabs</code> aus <code>&lt;math.h&gt;</code>)</li>
@@ -684,7 +684,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>stufe <span class="op">=</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>               <span class="co">// (1)</span></span>
 <span id="cb9-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span><span class="dv">0</span> <span class="op">&lt;</span> hoehe <span class="op">&lt;</span> <span class="dv">1000</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>        <span class="co">// (2)</span></span>
 <span id="cb9-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">!=</span> <span class="dv">0</span> <span class="op">&amp;</span> summe <span class="op">/</span> n <span class="op">&gt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>  <span class="co">// (3)</span></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">);</span> <span class="op">{</span> … <span class="op">}</span>             <span class="co">// (4)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">);</span> <span class="op">{</span> … <span class="op">}</span>             <span class="co">// (4)</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -790,7 +790,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb10-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb10-4"><a aria-label="4"></a>    <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb10-5"><a aria-label="5"></a><span class="op">}</span></span>
-<span id="cb10-6"><a aria-label="6"></a><span class="op">*</span>out_angle <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-6"><a aria-label="6"></a><span class="op">*</span>out_angle <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Bedingung in runden Klammern</li>
 <li>Block in geschweiften Klammern</li>
@@ -839,13 +839,13 @@ graph TD
 <span id="cb11-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span></span>
 <span id="cb11-3"><a aria-label="3"></a>        <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
 <span id="cb11-4"><a aria-label="4"></a><span class="cf">else</span>                        <span class="co">// gehört zum inneren if!</span></span>
-<span id="cb11-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Tank leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-5"><a aria-label="5"></a>    printf<span class="op">(</span><span class="st">"Tank leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ein <code>else</code> gehört zum <strong>nächsten vorangehenden</strong> <code>if</code> ohne <code>else</code>. Abhilfe: immer Klammern.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>fuel <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb12-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span> <span class="op">{</span> <span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="op">}</span></span>
 <span id="cb12-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb12-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Tank leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb12-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Die <code>if</code>-Anweisung ist selbst eine Anweisung und darf deshalb in einem Zweig einer anderen <code>if</code>-Anweisung stehen. Man spricht von Verschachtelung. Im oberen Beispiel wollte die Programmiererin ausdrücken: Wenn Treibstoff vorhanden ist, prüfe die Geschwindigkeit; sonst melde „Tank leer“. Die Einrückung des <code>else</code> unter dem äußeren <code>if</code> zeigt diese Absicht.</p>
 <p>Der Compiler liest die Einrückung aber nicht. Für ihn gilt die Regel des C-Standards: Ein <code>else</code> gehört zum lexikalisch nächsten vorangehenden <code>if</code>, das noch kein <code>else</code> hat (C17, Abschnitt 6.8.4.1). Hier ist das das innere <code>if</code>. Das Programm meldet deshalb „Tank leer“, wenn Treibstoff vorhanden ist und die Sonde nicht schnell sinkt, und meldet bei leerem Tank gar nichts. Dieser Fehler heißt hängendes <code>else</code>, englisch dangling else. GCC warnt mit <code>-Wall</code> „suggest explicit braces to avoid ambiguous ‘else’“, aber nicht jeder Compiler tut das.</p>
@@ -871,7 +871,7 @@ graph TD
 <span id="cb13-5"><a aria-label="5"></a>    phase <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>                     <span class="co">// Sinkflug</span></span>
 <span id="cb13-6"><a aria-label="6"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb13-7"><a aria-label="7"></a>    phase <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                     <span class="co">// Landung</span></span>
-<span id="cb13-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -918,7 +918,7 @@ graph TD
 <span id="cb14-4"><a aria-label="4"></a>    phase <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb14-5"><a aria-label="5"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb14-6"><a aria-label="6"></a>    phase <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb14-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Jeder Abstand über 1000 m ist auch über 200 m: Phase 1 kommt nie vor</li>
 <li>Regel: von der engsten zur weitesten Bedingung prüfen</li>
@@ -978,7 +978,7 @@ graph TD
 <span id="cb15-11"><a aria-label="11"></a><span class="cf">default</span><span class="op">:</span></span>
 <span id="cb15-12"><a aria-label="12"></a>    printf<span class="op">(</span><span class="st">"unbekannt"</span><span class="op">);</span></span>
 <span id="cb15-13"><a aria-label="13"></a>    <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb15-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Für die Ausgabe der Flugphase als Text wäre eine <code>else if</code>-Kette mit <code>phase == 1</code>, <code>phase == 2</code> und so weiter möglich. C bietet dafür eine übersichtlichere Anweisung: <code>switch</code>. In runden Klammern steht ein Ausdruck mit ganzzahligem Typ, etwa eine <code>int</code>-Variable (C17, Abschnitt 6.8.4.2). Im Block folgen Marken der Form <code>case Konstante:</code>. Das Programm springt zu der Marke, deren Konstante gleich dem Wert des Ausdrucks ist, und führt von dort an die Anweisungen aus.</p>
 <p>Die Anweisung <code>break</code> beendet die <code>switch</code>-Anweisung; das Programm macht mit der ersten Anweisung nach der schließenden Klammer weiter. Ohne <code>break</code> liefe es in die Anweisungen der nächsten Marke weiter, wie die folgende Folie zeigt. Die Marke <code>default</code> fängt alle Werte auf, für die keine <code>case</code>-Marke existiert. Fehlt sie und passt keine Marke, wird im Block nichts ausgeführt. Im Beispiel gibt <code>default</code> „unbekannt“ aus; eine Phase 0 oder 7 ist ein Programmfehler, und diese Ausgabe macht ihn sichtbar, statt ihn zu verschweigen. Das <code>break</code> hinter <code>default</code> ist nicht nötig, weil danach ohnehin der Block endet; viele Programmierrichtlinien verlangen es trotzdem, damit eine später angefügte Marke nicht versehentlich erreicht wird.</p>
@@ -1009,7 +1009,7 @@ graph TD
 <span id="cb16-10"><a aria-label="10"></a>    <span class="cf">break</span><span class="op">;</span></span>
 <span id="cb16-11"><a aria-label="11"></a><span class="cf">default</span><span class="op">:</span></span>
 <span id="cb16-12"><a aria-label="12"></a>    printf<span class="op">(</span><span class="st">"ungueltig"</span><span class="op">);</span></span>
-<span id="cb16-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Fehlt ein <code>break</code>, läuft das Programm in die nächste Marke weiter. GCC warnt mit <code>-Wextra</code>: „this statement may fall through“.</p>
 <aside class="notes">
 <p>Die Marken einer <code>switch</code>-Anweisung sind nur Einsprungpunkte, keine abgeschlossenen Zweige. Nach dem Sprung führt das Programm alle folgenden Anweisungen im Block der Reihe nach aus, über weitere Marken hinweg, bis es auf ein <code>break</code> oder das Ende des Blocks trifft. Dieses Verhalten heißt Durchfallen, englisch fall-through.</p>
@@ -1098,7 +1098,7 @@ graph TD
 <span id="cb17-11"><a aria-label="11"></a>    <span class="cf">break</span><span class="op">;</span></span>
 <span id="cb17-12"><a aria-label="12"></a><span class="cf">default</span><span class="op">:</span></span>
 <span id="cb17-13"><a aria-label="13"></a>    printf<span class="op">(</span><span class="st">"ungueltig "</span><span class="op">);</span></span>
-<span id="cb17-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Welche Ausgabe entsteht für <code>stufe</code> = 0, 3, 4, 5 und 7? Korrigieren Sie: genau ein Wort je Stufe.</p>
 <aside class="notes">
@@ -1145,7 +1145,7 @@ graph TD
 <span id="cb18-2"><a aria-label="2"></a>    heizung <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>    <span class="co">// ein</span></span>
 <span id="cb18-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb18-4"><a aria-label="4"></a>    heizung <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>    <span class="co">// aus</span></span>
-<span id="cb18-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Messgröße: <code>temp</code> in °C, Stellwert: <code>heizung</code> (0 oder 1)</li>
 <li>Schwellwert: <span class="math inline">\(20\,^\circ\mathrm{C}\)</span></li>
@@ -1269,7 +1269,7 @@ graph TD
 <span id="cb19-5"><a aria-label="5"></a>t =   5.7 s | V = -20.15 m/s | Schub = 5</span>
 <span id="cb19-6"><a aria-label="6"></a>t =   5.8 s | V = -20.02 m/s | Schub = 5</span>
 <span id="cb19-7"><a aria-label="7"></a>t =   5.9 s | V = -19.89 m/s | Schub = 0</span>
-<span id="cb19-8"><a aria-label="8"></a>t =   6.0 s | V = -20.27 m/s | Schub = 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-8"><a aria-label="8"></a>t =   6.0 s | V = -20.27 m/s | Schub = 5</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>653 Wechsel der Schubstufe in 1319 Simulationsschritten bis zur Landung</p>
 <aside class="notes">
 <p>Die Sonde zeigt dasselbe Verhalten. Der Auszug stammt aus einem echten Lauf der Engine 2.0 mit dem Fallschirm-Regler aus Labor 1 im Szenario 0, übersetzt mit GCC 13.3 unter Linux. Wir haben dafür eine Telemetriezeile mit Zeit, Vertikalgeschwindigkeit und der gewählten Schubstufe ausgegeben. In jeder Zeile steht die Geschwindigkeit, die die Steuerung beim Aufruf erhält, und die Schubstufe, die sie daraufhin wählt.</p>
@@ -1322,7 +1322,7 @@ graph TD
 <span id="cb20-6"><a aria-label="6"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>temp <span class="op">&gt;</span> <span class="fl">20.5</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb20-7"><a aria-label="7"></a>    heizung <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>       <span class="co">// aus</span></span>
 <span id="cb20-8"><a aria-label="8"></a><span class="op">}</span></span>
-<span id="cb20-9"><a aria-label="9"></a><span class="co">// sonst: heizung bleibt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-9"><a aria-label="9"></a><span class="co">// sonst: heizung bleibt</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:42%;">
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="cell-output-display">
@@ -1496,7 +1496,7 @@ graph TD
 <li>Schaltzustand = aktuelle Schubstufe</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a aria-label="1"></a><span class="co">// Engine 2.0: *out_power enthält beim Aufruf die zuletzt</span></span>
-<span id="cb21-2"><a aria-label="2"></a><span class="co">// gültige Schubstufe. Wer nichts zuweist, behält sie.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-2"><a aria-label="2"></a><span class="co">// gültige Schubstufe. Wer nichts zuweist, behält sie.</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Im Zwischenbereich nichts zuweisen</li>
 <li>Labor 3: Flattern in der Telemetrie nachweisen und mit Hysterese beseitigen</li>
@@ -2020,12 +2020,12 @@ graph TD
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Kopiert");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Kopiert");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",

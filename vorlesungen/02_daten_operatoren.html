@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="de"><head>
 <link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -421,7 +421,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span>          <span class="co">// Deklaration mit Initialisierung</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="dt">double</span> hoehe_m <span class="op">=</span> <span class="fl">2700.0</span><span class="op">;</span></span>
 <span id="cb1-3"><a aria-label="3"></a><span class="dt">int</span> schritte<span class="op">;</span>             <span class="co">// ohne Initialisierung</span></span>
-<span id="cb1-4"><a aria-label="4"></a>schritte <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>             <span class="co">// Zuweisung</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a aria-label="4"></a>schritte <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>             <span class="co">// Zuweisung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Variable: benannter Speicherplatz mit Typ und Wert</li>
 <li>Der Typ legt fest, welche Werte möglich sind und wie viel Speicher belegt wird</li>
@@ -711,7 +711,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">int</span> status <span class="op">=</span> <span class="bn">0xB2</span><span class="op">;</span>              <span class="co">// Literal mit Präfix 0x</span></span>
 <span id="cb2-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// 178</span></span>
 <span id="cb2-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%x\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>         <span class="co">// b2</span></span>
-<span id="cb2-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>     <span class="co">// 0xB2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>     <span class="co">// 0xB2</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Hexadezimales Literal: Präfix <code>0x</code> bzw. <code>0X</code>; derselbe Wert wie <code>178</code></li>
 <li>Ausgabe: <code>%x</code> bzw. <code>%X</code> hexadezimal, <code>%d</code> dezimal</li>
@@ -939,11 +939,11 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb3-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"INT_MAX = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MAX<span class="op">);</span></span>
 <span id="cb3-7"><a aria-label="7"></a>    printf<span class="op">(</span><span class="st">"INT_MIN = </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> INT_MIN<span class="op">);</span></span>
 <span id="cb3-8"><a aria-label="8"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb3-9"><a aria-label="9"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-9"><a aria-label="9"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ausgabe (GCC 13.3, Ubuntu 24.04, x86-64):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a aria-label="1"></a>int: 4 Byte</span>
 <span id="cb4-2"><a aria-label="2"></a>INT_MAX = 2147483647</span>
-<span id="cb4-3"><a aria-label="3"></a>INT_MIN = -2147483648</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a aria-label="3"></a>INT_MIN = -2147483648</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Weil die Größen der Typen von der Plattform abhängen, bietet C zwei Werkzeuge, um sie im Programm zu ermitteln. Der Operator <code>sizeof</code> liefert die Größe eines Typs oder einer Variablen in Byte, und zwar schon beim Übersetzen. Sein Ergebnis hat den vorzeichenlosen Typ <code>size_t</code>; für die Ausgabe mit <code>printf</code> ist deshalb die Umwandlungsangabe <code>%zu</code> vorgesehen. Die Header-Datei <code>&lt;limits.h&gt;</code> definiert Konstanten mit den Grenzen der Ganzzahltypen, etwa <code>INT_MAX</code> und <code>INT_MIN</code> für <code>int</code> oder <code>UCHAR_MAX</code> für <code>unsigned char</code>.</p>
 <p>Das Programm wurde mit GCC 13.3 unter Ubuntu 24.04 auf einem x86-64-Rechner übersetzt und ausgeführt; die Ausgabe ist darunter abgedruckt. Sie bestätigt die Tabelle der vorigen Folie: <code>int</code> belegt dort 4 Byte = 32 Bit, und der Wertebereich reicht von <span class="math inline">\(-2^{31} = -2\,147\,483\,648\)</span> bis <span class="math inline">\(2^{31} - 1 = 2\,147\,483\,647\)</span>. Auf einer anderen Plattform kann die Ausgabe abweichen. Das Programm ist gerade deshalb nützlich: Es zeigt Ihnen die tatsächlichen Werte Ihres Systems, ohne dass Sie Dokumentation suchen müssen.</p>
@@ -966,7 +966,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb5-2"><a aria-label="2"></a>z <span class="op">=</span> z <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// z == 0 (modulo 256)</span></span>
 <span id="cb5-3"><a aria-label="3"></a></span>
 <span id="cb5-4"><a aria-label="4"></a><span class="dt">int</span> a <span class="op">=</span> INT_MAX<span class="op">;</span></span>
-<span id="cb5-5"><a aria-label="5"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// undefiniertes Verhalten</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a aria-label="5"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// undefiniertes Verhalten</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Vorzeichenlos: Rechnung modulo <span class="math inline">\(2^n\)</span></li>
 <li>Vorzeichenbehaftet (<code>int</code>, <code>long</code>): <strong>undefiniertes Verhalten</strong>, auch wenn ein Testlauf „passt“</li>
@@ -1163,7 +1163,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <section id="gleitkommazahlen-sind-nicht-exakt" class="slide level2">
 <h2>Gleitkommazahlen sind nicht exakt</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">double</span> a <span class="op">=</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span><span class="op">;</span></span>
-<span id="cb6-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.17f\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span>    <span class="co">// 0.30000000000000004</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.17f\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span>    <span class="co">// 0.30000000000000004</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><span class="math inline">\(0{,}1 = 0{,}0\overline{0011}_2\)</span>: periodisch, wie <span class="math inline">\(\tfrac{1}{3} = 0{,}333\ldots\)</span> im Dezimalsystem</li>
 <li>Gespeichert wird der nächstgelegene darstellbare Wert</li>
@@ -1308,7 +1308,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <span id="cb7-2"><a aria-label="2"></a>fuel <span class="op">=</span> fuel <span class="op">-</span> <span class="dv">4</span><span class="op">;</span>        <span class="co">// erst 1500 - 4, dann speichern</span></span>
 <span id="cb7-3"><a aria-label="3"></a><span class="dt">double</span> vs <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
 <span id="cb7-4"><a aria-label="4"></a>vs <span class="op">=</span> vs <span class="op">-</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>  <span class="co">// vs ist jetzt -0.3711</span></span>
-<span id="cb7-5"><a aria-label="5"></a>vs <span class="op">-=</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>      <span class="co">// Kurzform: vs = vs - (3.711 * 0.1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-5"><a aria-label="5"></a>vs <span class="op">-=</span> <span class="fl">3.711</span> <span class="op">*</span> <span class="fl">0.1</span><span class="op">;</span>      <span class="co">// Kurzform: vs = vs - (3.711 * 0.1)</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>=</code> ist keine mathematische Gleichung, sondern eine Anweisung</li>
 <li>Ablauf: rechte Seite vollständig auswerten, Ergebnis in die Variable links schreiben</li>
@@ -1559,7 +1559,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Umwandlung bei der Zuweisung</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">int</span> h <span class="op">=</span> <span class="fl">2699.9</span><span class="op">;</span>     <span class="co">// h == 2699: abgeschnitten</span></span>
 <span id="cb8-2"><a aria-label="2"></a><span class="dt">int</span> k <span class="op">=</span> <span class="op">-</span><span class="fl">3.7</span><span class="op">;</span>       <span class="co">// k == -3: Richtung 0</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="dt">double</span> d <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>       <span class="co">// d == 7.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a aria-label="3"></a><span class="dt">double</span> d <span class="op">=</span> <span class="dv">7</span><span class="op">;</span>       <span class="co">// d == 7.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Zuweisung wandelt den Wert in den Typ der Variablen links um</li>
 <li><code>double</code> → <code>int</code>: Abschneiden Richtung 0, kein Runden</li>
@@ -1587,7 +1587,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">,</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
 <span id="cb9-2"><a aria-label="2"></a><span class="dt">double</span> v1 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// 3.5</span></span>
 <span id="cb9-3"><a aria-label="3"></a><span class="dt">double</span> v2 <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)(</span>strecke <span class="op">/</span> zeit<span class="op">);</span>   <span class="co">// 3.0</span></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="dt">double</span> v3 <span class="op">=</span> strecke <span class="op">/</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>zeit<span class="op">;</span>     <span class="co">// 3.5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a aria-label="4"></a><span class="dt">double</span> v3 <span class="op">=</span> strecke <span class="op">/</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>zeit<span class="op">;</span>     <span class="co">// 3.5</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Cast <code>(typ)ausdruck</code>: Wert ausdrücklich in <code>typ</code> umwandeln</li>
 <li>Der Cast bindet stärker als <code>/</code>: in <code>v1</code> wird nur <code>strecke</code> umgewandelt</li>
@@ -1613,7 +1613,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <section id="auflösung-der-einstiegsfrage" class="slide level2">
 <h2>Auflösung der Einstiegsfrage</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="dt">int</span> strecke <span class="op">=</span> <span class="dv">7</span><span class="op">,</span> zeit <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>    <span class="co">// in km und h</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="dt">double</span> v <span class="op">=</span> strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// v enthält 3.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a aria-label="2"></a><span class="dt">double</span> v <span class="op">=</span> strecke <span class="op">/</span> zeit<span class="op">;</span>     <span class="co">// v enthält 3.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -1655,7 +1655,7 @@ graph LR
 <section id="beispiel-typ-und-wert-schritt-für-schritt" class="slide level2">
 <h2>Beispiel: Typ und Wert Schritt für Schritt</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">17</span><span class="op">;</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="dt">double</span> r <span class="op">=</span> n <span class="op">/</span> <span class="dv">4</span> <span class="op">+</span> n <span class="op">%</span> <span class="dv">4</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-2"><a aria-label="2"></a><span class="dt">double</span> r <span class="op">=</span> n <span class="op">/</span> <span class="dv">4</span> <span class="op">+</span> n <span class="op">%</span> <span class="dv">4</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1784,8 +1784,8 @@ graph LR
 <h2><code>printf</code>: Formatstring und Argumente</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.567</span><span class="op">;</span></span>
 <span id="cb12-2"><a aria-label="2"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1180</span><span class="op">;</span></span>
-<span id="cb12-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"Hoehe: </span><span class="sc">%f</span><span class="st"> m, Tank: </span><span class="sc">%d</span><span class="st"> l</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a aria-label="1"></a>Hoehe: 2450.567000 m, Tank: 1180 l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"Hoehe: </span><span class="sc">%f</span><span class="st"> m, Tank: </span><span class="sc">%d</span><span class="st"> l</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a aria-label="1"></a>Hoehe: 2450.567000 m, Tank: 1180 l</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Formatstring: Text mit Umwandlungsangaben (<code>%…</code>)</li>
 <li>Angaben werden der Reihe nach durch die Argumente ersetzt</li>
@@ -1894,7 +1894,7 @@ graph LR
 <span id="cb14-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%05d</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">42</span><span class="op">);</span>          <span class="co">// |00042|</span></span>
 <span id="cb14-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="op">-</span><span class="fl">12.34</span><span class="op">);</span>     <span class="co">// |-12.3|</span></span>
 <span id="cb14-5"><a aria-label="5"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%+.1f</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">);</span>        <span class="co">// |+3.0|</span></span>
-<span id="cb14-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%.3e</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>    <span class="co">// |2.451e+03|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"|</span><span class="sc">%.3e</span><span class="st">|</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> <span class="fl">2450.567</span><span class="op">);</span>    <span class="co">// |2.451e+03|</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Breite: Mindestanzahl Zeichen, rechtsbündig aufgefüllt</li>
 <li>Genauigkeit bei <code>%f</code>, <code>%e</code>: Nachkommastellen, gerundet</li>
@@ -1921,10 +1921,10 @@ graph LR
 <h2>Beispiel: Messwerte als Tabelle</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">" Nr |  U in V</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb15-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="fl">3.3</span><span class="op">);</span></span>
-<span id="cb15-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="fl">12.05</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%3d</span><span class="st"> | </span><span class="sc">%7.2f\n</span><span class="st">"</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="fl">12.05</span><span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a aria-label="1"></a> Nr |  U in V</span>
 <span id="cb16-2"><a aria-label="2"></a>  1 |    3.30</span>
-<span id="cb16-3"><a aria-label="3"></a> 12 |   12.05</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-3"><a aria-label="3"></a> 12 |   12.05</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Breiten der Kopfzeile und der Werte aufeinander abstimmen</li>
 <li>Einheit einmal im Kopf oder hinter jedem Wert</li>
@@ -1950,12 +1950,12 @@ graph LR
 <h2>Umwandlungsangabe passt nicht zum Typ</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">2450.5</span><span class="op">;</span></span>
 <span id="cb17-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span>     <span class="co">// falscher Typ</span></span>
-<span id="cb17-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>        <span class="co">// Argument fehlt</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>        <span class="co">// Argument fehlt</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>GCC 13.3 mit <code>-Wall</code> (gekürzt):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a aria-label="1"></a>f.c:5:14: warning: format '%d' expects argument</span>
 <span id="cb18-2"><a aria-label="2"></a>    of type 'int', but argument 2 has type 'double'</span>
 <span id="cb18-3"><a aria-label="3"></a>f.c:6:16: warning: format '%f' expects a matching</span>
-<span id="cb18-4"><a aria-label="4"></a>    'double' argument</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-4"><a aria-label="4"></a>    'double' argument</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Ausgabe in beiden Fällen undefiniert</li>
 <li><code>-Wall</code> prüft Formate: Warnungen ernst nehmen</li>
@@ -1981,7 +1981,7 @@ graph LR
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">int</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb19-2"><a aria-label="2"></a><span class="dt">double</span> hoehe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
 <span id="cb19-3"><a aria-label="3"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">);</span>      <span class="co">// ganze Zahl in stufe</span></span>
-<span id="cb19-4"><a aria-label="4"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">);</span>     <span class="co">// double: %lf, nicht %f</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-4"><a aria-label="4"></a>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%lf</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>hoehe<span class="op">);</span>     <span class="co">// double: %lf, nicht %f</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>scanf</code> liest Text von der Standardeingabe und wandelt ihn um</li>
 <li>Übergeben wird die <strong>Adresse</strong> der Variablen: <code>&amp;stufe</code></li>
@@ -2013,7 +2013,7 @@ graph LR
 <span id="cb20-4"><a aria-label="4"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb20-5"><a aria-label="5"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb20-6"><a aria-label="6"></a><span class="op">}</span></span>
-<span id="cb20-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Eingelesen: </span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Eingelesen: </span><span class="sc">%.1f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> hoehe<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -2140,7 +2140,7 @@ graph LR
 <span id="cb21-10"><a aria-label="10"></a>    <span class="dt">double</span> dauer_s <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span>fuel <span class="op">/</span> stufe<span class="op">;</span></span>
 <span id="cb21-11"><a aria-label="11"></a>    printf<span class="op">(</span><span class="st">"Brenndauer: </span><span class="sc">%.1f</span><span class="st"> s</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> dauer_s<span class="op">);</span></span>
 <span id="cb21-12"><a aria-label="12"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb21-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Eingabe <code>1180 3</code> → <code>Brenndauer: 393.3 s</code> (ohne Cast: <code>393.0 s</code>)</p>
 <aside class="notes">
 <p>Das Beispiel verbindet alle Teile des Termins. Die Engine verbraucht bei Schubstufe <span class="math inline">\(p\)</span> genau <span class="math inline">\(p\)</span> Liter Treibstoff pro Sekunde. Wie lange reicht ein Tankinhalt bei konstanter Schubstufe? Die Brenndauer ist <span class="math inline">\(t = V / q\)</span> mit dem Tankinhalt <span class="math inline">\(V\)</span> in Litern und dem Verbrauch <span class="math inline">\(q = p \cdot 1\,\mathrm{l/s}\)</span> bei der (einheitenlosen) Schubstufe <span class="math inline">\(p\)</span>; die Einheit ergibt sich zu <span class="math inline">\(\mathrm{l} / (\mathrm{l/s}) = \mathrm{s}\)</span>.</p>
@@ -2165,7 +2165,7 @@ graph LR
 <li>Schreiben Sie einen <code>printf</code>-Aufruf, der diese Zeilen erzeugt:</li>
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb22-1"><a aria-label="1"></a>t =   3.0 s | H =  2682.7 m | V =  -11.1 m/s</span>
-<span id="cb22-2"><a aria-label="2"></a>t =  37.4 s | H =   100.0 m | V = -138.8 m/s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-2"><a aria-label="2"></a>t =  37.4 s | H =   100.0 m | V = -138.8 m/s</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="2" type="a">
 <li>Ändern Sie ihn so, dass auch positive Geschwindigkeiten ein Vorzeichen zeigen.</li>
 <li>Finden und korrigieren Sie vier Fehler im Programm auf dem Blatt. Welche meldet der Compiler?</li>
@@ -2656,12 +2656,12 @@ graph LR
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Kopiert");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Kopiert");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",
