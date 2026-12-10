@@ -66,6 +66,15 @@ install_tar "$toolchain_dir/node-$NODE_VERSION" "$toolchain_dir/downloads/node-$
   "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz"
 install_tar "$toolchain_dir/texlive-$TEXLIVE_VERSION" "$toolchain_dir/downloads/tinytex-$TEXLIVE_VERSION.tar.xz" "$TEXLIVE_SHA256" \
   "https://github.com/rstudio/tinytex-releases/releases/download/v$TEXLIVE_VERSION/TinyTeX-linux-x86_64-v$TEXLIVE_VERSION.tar.xz"
+tex_dir="$toolchain_dir/texlive-$TEXLIVE_VERSION"
+for entry in $TEXLIVE_EXTRA_PACKAGES; do
+  package="${entry%%:*}" digest="${entry#*:}"
+  [[ ! -f "$tex_dir/.extra-$package-$digest" ]] || continue
+  archive="$toolchain_dir/downloads/texlive-$TEXLIVE_VERSION-$package.tar.xz"
+  download "$TEXLIVE_EXTRA_URL/$package.tar.xz" "$archive" "$digest"
+  "$tex_dir/bin/x86_64-linux/tlmgr" install --no-depends --file "$archive" >/dev/null
+  touch "$tex_dir/.extra-$package-$digest"
+done
 chrome_dir="$toolchain_dir/chrome-$CHROME_VERSION"
 if [[ ! -f "$chrome_dir/.installed-sha256" ]] || [[ "$(cat "$chrome_dir/.installed-sha256")" != "$CHROME_SHA256" ]]; then
   [[ ! -e "$chrome_dir" ]] || { echo "Unrecognized installation: $chrome_dir" >&2; exit 1; }
@@ -105,7 +114,7 @@ node --version
 "$QUARTO_CHROMIUM" --version
 lualatex --version | head -1
 rsvg-convert --version
-for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf; do
+for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf hyph-de-1996.tex ngerman.ldf luatexbase.sty ctablestack.sty selnolig.sty; do
   kpsewhich "$package" >/dev/null || { echo "Missing package in pinned TeX bundle: $package" >&2; exit 1; }
 done
 echo 'Toolchain ready. Run: source scripts/activate.sh'

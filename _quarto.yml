@@ -6,6 +6,10 @@ project:
     - "vorlesungen/"
     - "!labs/"
 
+# Dokumentsprache: deutsche Silbentrennung und Beschriftungen in PDF und HTML
+# (Pakete hyphen-german und luatexbase über scripts/setup.sh)
+lang: de
+
 # WaveDrom + PlantUML (Kroki) via quarto-livefigures; Mermaid bleibt Quarto-nativ.
 # Syntax: ```{.wavedrom} / ```{.plantuml} — Klassenform mit Punkt (siehe AGENTS.md, Diagramm-Entscheidungsbaum).
 filters:

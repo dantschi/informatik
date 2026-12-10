@@ -1,6 +1,9 @@
 project:
   type: default
 
+# Dokumentsprache wie im Hauptprojekt (eigenes Projekt, erbt _quarto.yml nicht)
+lang: de
+
 format:
   pdf:
     toc: false
