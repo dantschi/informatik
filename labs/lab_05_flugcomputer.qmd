@@ -1,0 +1,570 @@
+---
+title: "Labor 5: Refactoring – Der Flugcomputer"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Ihr Bordcomputer ist in vier Laboren gewachsen: Telemetrie, Zweipunktregler mit Hysterese, Reserve-Warnung und Vorflugprognose stehen in zwei langen Funktionen, und die Höhe der Landezone steht an zwei Stellen als Zahl im Code. Heute räumen Sie auf, ohne das Verhalten zu ändern. Einen solchen Umbau der Struktur bei gleichem Verhalten nennt man **Refactoring**. Sie schreiben drei Physikfunktionen nach einer vorgegebenen Spezifikation in ein eigenes Modul, stellen die Steuerung darauf um und weisen mit einem Vergleich der Ausgaben nach, dass sich nichts geändert hat. Danach nutzen Sie die neue Funktion `bremsweg()` für einen besseren Regler: Die Sonde fällt frei, solange es gefahrlos geht, und bremst erst am Bremspunkt. Damit reichen in Szenario 1 auch $300\,\mathrm{l}$ Treibstoff.
+
+Nach diesem Labor können Sie
+
+- Funktionen nach einer Spezifikation mit Einheiten, Rückgabewert, Vorbedingung und Fehlerwert implementieren und ihre Ergebnisse mit einer Handrechnung prüfen,
+- ein Programm aus mehreren Quelldateien mit einer gemeinsamen Header-Datei übersetzen, getrennt übersetzen und binden sowie die Meldung des Linkers bei fehlender Definition erklären,
+- einen Umbau mit einem Regressionstest absichern und erklären, was eine gleiche Ausgabe belegt und was nicht,
+- einen Regler mit einer spezifizierten Funktion entwerfen und sein Verhalten mit Telemetrie und Handrechnung beurteilen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand übernehmen, Selbsttest, Ausgaben sichern, Testfalltabelle | zu Hause, ca. 15 min |
+| A | Physikfunktionen nach Spezifikation | 15 min |
+| B | Steuerung auf das Modul umstellen, Regressionstest | 15 min |
+| C | Getrennt übersetzen und binden | 10 min |
+| D | Regler nach Bremsweg | 20 min |
+| E | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis D. Mit „falls Zeit“ markierte Fragen und Teil E bearbeiten Sie, wenn Sie früher fertig sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre `student_control.c` aus Labor 4, das Startcode-Paket [lab_05_flugcomputer-startcode.zip](lab_05_flugcomputer-startcode.zip) und Termin 5 der Vorlesung (Funktionen mit Parametern und Rückgabewert, Spezifikation, Deklaration und Definition, Header-Dateien mit `#include` und Include-Guard). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 4. In Szenario 0 startet die Sonde in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben und verbraucht $p\,\mathrm{l/s}$; die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$ und ruft Ihre Steuerung vor jedem Schritt auf. Als Landung zählt ein Aufsetzen in der Landezone mit weniger als $40\,\mathrm{m/s}$ Vertikalgeschwindigkeit.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_05_flugcomputer-startcode.zip](lab_05_flugcomputer-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 4, etwa nach `C:\DHBW\Info1`.
+2. Kopieren Sie Ihre eigene `student_control.c` aus Labor 4 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferte Datei, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_05_flugcomputer/starter
+   cp ../../lab_04_treibstoff_vorhersage/starter/student_control.c .
+   ```
+
+3. Prüfen Sie Ihren Stand mit dem Selbsttest dieses Labors. Neu ist, dass `lander_physik.c` im Befehl steht (Abschnitt über das Modul unten):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor05.c lander_physik.c -o pruefe -lm
+   ./pruefe
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows starten Sie den Test mit `.\pruefe.exe`. Mit einem vollständigen Stand aus Labor 4 meldet er genau sechs `failures`, die zu den Aufgaben von heute gehören:
+
+   - `test_gesamtgeschwindigkeit` und `test_abstand_ueber_grund`,
+   - `test_bremsweg` und `test_bremsweg_fehlerwert`,
+   - `test_bremspunkt` und `test_landung_szenario_1`.
+
+   Erscheint zusätzlich einer der 13 Tests aus Labor 2 bis 4 (etwa `test_freier_fall`) oder lässt sich der Test nicht übersetzen, ist Ihr Stand unvollständig. Verwenden Sie dann die mitgelieferte `student_control.c` aus dem ZIP-Archiv: Sie ist der Aufholstand, also der Pflichtstand von Labor 4, und enthält zusätzlich TODOs für dieses Labor.
+4. Sichern Sie die Ausgaben Ihres jetzigen Stands für den Regressionstest in Teil B. Übersetzen Sie dafür mit dem Befehl aus Labor 4; Ihre Steuerung verwendet das neue Modul noch nicht:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+   ./lander --ohne-animation > vorher_sz0.txt
+   ./lander --ohne-animation --szenario 1 > vorher_sz1.txt
+   ```
+
+   Unter Windows lautet der Programmaufruf `.\lander.exe --ohne-animation > vorher_sz0.txt`. Erzeugen Sie die Dateien im Terminal von VS Code, das Sie auch im Labor verwenden (Begründung in Teil B). Die letzte Zeile von `vorher_sz0.txt` meldet die Landung nach $106{,}6\,\mathrm{s}$ mit $1133\,\mathrm{l}$ Rest, `vorher_sz1.txt` endet mit einem Absturz. Ändern Sie diese beiden Dateien danach nicht mehr.
+5. Lesen Sie den Abschnitt über das Modul `lander_physik` und die Datei `lander_physik.h`. Rechnen Sie mit dem Taschenrechner aus, welche Werte die Funktionen nach ihrer Spezifikation liefern müssen, und notieren Sie die Ergebnisse mit Einheit in einer Testfalltabelle, also je Zeile einen Aufruf und sein erwartetes Ergebnis (ein Testfall), für diese Aufrufe: `gesamtgeschwindigkeit(3.0, -4.0)`, `gesamtgeschwindigkeit(-30.0, 40.0)`, `abstand_ueber_grund(1234.57)`, `abstand_ueber_grund(40.0)`, `bremsweg(40.0, 5)`, `bremsweg(40.0, 4)`, `bremsweg(69.4, 5)`, `bremsweg(0.0, 5)` und `bremsweg(40.0, 3)`. Den Wert für `bremsweg(40.0, 5)` finden Sie zur Kontrolle im Abschnitt über das Modul.
+
+Teil A ergänzen Sie in `lander_physik.c`, die Teile B und D in `student_control.c`. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihrer eigenen Datei.
+
+## Arbeitsweise im Labor
+
+Sie arbeiten wie in den Laboren 1 bis 4 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in den Dateien einer Person; die andere Person übernimmt am Ende `student_control.c` und `lander_physik.c` in ihr eigenes Paket, denn Labor 6 baut auf beiden auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+
+## Das Modul `lander_physik`
+
+Ein Modul besteht in C aus einer Quelldatei mit den Definitionen der Funktionen und einer Header-Datei mit ihren Deklarationen, der Schnittstelle (Termin 5). Jede Quelldatei, die die Funktionen aufruft oder definiert, bindet die Header-Datei mit `#include` ein; der Präprozessor fügt ihren Text dort ein.
+
+| Datei | Inhalt | Rolle |
+|-------|--------|-------|
+| `lander_physik.h` | Konstante `LANDEZONE_HOEHE`, drei Deklarationen mit Spezifikation | Schnittstelle, vorgegeben; nur mit `#include` eingebunden |
+| `lander_physik.c` | Definitionen der drei Funktionen, heute Platzhalter | Ihre Arbeit in Teil A |
+| `student_control.c` | Steuerung, Telemetrie, Vorflugprognose | ruft ab Teil B die Funktionen auf |
+| `mars_lander_engine.c` | Simulation | unverändert; braucht das Modul nicht |
+
+Die Header-Datei ist vorgegeben, weil der Selbsttest sie einbindet; ändern Sie die drei Deklarationen nicht. Die erste Zeile nach dem Include-Guard lautet
+
+```c
+#define LANDEZONE_HOEHE 100.0   // Höhe der Landezone in m (bis Labor 6 fest)
+```
+
+Der Präprozessor ersetzt den Namen `LANDEZONE_HOEHE` vor dem Übersetzen überall durch `100.0`, wie `SCHWERKRAFT_MARS` aus `mars_lander.h`; Einzelheiten zu `#define` folgen in Termin 10. In Labor 6 bestimmt die Steuerung die Landezone aus dem Gelände. Die drei Funktionen rechnen nur: Sie geben nichts aus, sondern liefern ihr Ergebnis als Rückgabewert.
+
+| Funktion | Eingaben | Rückgabe | Vorbedingung |
+|----------|----------|----------|--------------|
+| `gesamtgeschwindigkeit(hs, vs)` | Horizontal- und Vertikalgeschwindigkeit in m/s | Betrag $\sqrt{h_s^2 + v_s^2}$ in m/s | keine |
+| `abstand_ueber_grund(y)` | Höhe in m | $y - 100\,\mathrm{m}$, negativ unter der Landezone | keine |
+| `bremsweg(v, stufe)` | Sinkgeschwindigkeit $v$ in m/s, Schubstufe $p$ | Weg in m bis zum Stillstand | $p > g$, geprüft, sonst Fehlerwert $-1{,}0$; $v \ge 0$, nicht geprüft |
+
+Die Spezifikation von `bremsweg` in `lander_physik.h`:
+
+```c
+// Bremsweg bis zum Stillstand bei konstanter Schubstufe.
+// Eingaben:     v      Sinkgeschwindigkeit in m/s (Betrag, positiv nach
+//                      unten)
+//               stufe  Schubstufe; Stufe p beschleunigt mit p m/s^2
+// Rückgabe:     Weg in m, nach dem die Sonde mit Stufe stufe von v auf 0
+//               abgebremst ist: v * v / (2 * (stufe - g)) mit
+//               g = SCHWERKRAFT_MARS.
+//               Fehlerwert -1.0, wenn stufe <= g: Die Stufen 0 bis 3
+//               bremsen nicht, die Sonde wird mit ihnen nie langsamer.
+// Vorbedingungen: stufe > g (geprüft, sonst Fehlerwert -1.0);
+//                 v >= 0 (nicht geprüft, Aufrufer verantwortlich)
+double bremsweg(double v, int stufe);
+```
+
+Die Formel folgt aus dem Schubmodell der Engine. Stufe $p$ beschleunigt mit $p\,\mathrm{m/s^2}$ nach oben, die Schwerkraft mit $g$ nach unten; netto bremst die Sonde mit $a = p - g$. Bei konstanter Verzögerung sinkt die Geschwindigkeit gleichmäßig von $v$ auf 0 und beträgt im Mittel $v/2$; das Bremsen dauert $v/a$. Der Bremsweg ist deshalb
+$$
+s = \frac{v}{2} \cdot \frac{v}{a} = \frac{v^2}{2\,(p - g)}, \qquad \text{Einheit: } \frac{(\mathrm{m/s})^2}{\mathrm{m/s^2}} = \mathrm{m}.
+$$
+Beispiel: Mit Vollgas aus $40\,\mathrm{m/s}$ ergibt sich $s = (40\,\mathrm{m/s})^2 / (2 \cdot 1{,}289\,\mathrm{m/s^2}) = 1600 / 2{,}578\,\mathrm{m} \approx 620{,}6\,\mathrm{m}$. Für $p \le g$ ist $a \le 0$: Die Sonde wird nie langsamer, ein Bremsweg existiert nicht. Die Funktion liefert dann den Fehlerwert $-1{,}0$.
+
+In der Bedingung `stufe <= g` ist `stufe` vom Typ `int`, `g` vom Typ `double`. Wie bei jedem gemischten Ausdruck wandelt der Compiler den `int`-Wert für den Vergleich in `double` um (implizite Umwandlung, Termin 2): `3 <= 3.711` ist wahr, `4 <= 3.711` falsch. Ebenso ist `stufe - g` ein `double`-Wert.
+
+Für `gesamtgeschwindigkeit` brauchen Sie die Quadratwurzel `sqrt()` aus der Mathematikbibliothek. Ihre Deklaration steht in der Header-Datei `<math.h>`, die `lander_physik.c` bereits einbindet; die Option `-lm` am Ende des Befehls bindet die Bibliothek dazu. Die Funktion `gesamtgeschwindigkeit` brauchen Sie ab Labor 10 für den Horizontalflug; heute implementieren und testen Sie sie.
+
+Der Selbsttest enthält vier **Unit-Tests** (auch Modultests): Sie rufen eine einzelne Funktion mit festen Eingaben auf und vergleichen das Ergebnis mit dem erwarteten Wert, ganz ohne Flug. Weil Gleitkommazahlen viele Dezimalbrüche nur näherungsweise darstellen, vergleicht der Test nicht auf exakte Gleichheit, sondern mit einer Toleranz von $0{,}001$. Ein **Regressionstest** vergleicht dagegen die Ausgabe eines Programms nach einer Änderung mit der gespeicherten Ausgabe vor der Änderung; er findet unbeabsichtigte Änderungen des Verhaltens (Regression, Rückschritt). Systematisches Testen ist Thema von Termin 10.
+
+## Teil A: Physikfunktionen nach Spezifikation
+
+1. Öffnen Sie in VS Code den Ordner `lab_05_flugcomputer/starter` und darin `lander_physik.c`. Die drei Funktionen sind Platzhalter, die sich übersetzen lassen, aber $0{,}0$ liefern. Ersetzen Sie in jeder Funktion die Zeilen mit `(void)` und `return 0.0;` durch die Berechnung nach der Spezifikation in `lander_physik.h`:
+   - `gesamtgeschwindigkeit` mit `sqrt`,
+   - `abstand_ueber_grund` mit der Konstanten `LANDEZONE_HOEHE` statt einer Zahl,
+   - `bremsweg`: Legen Sie zuerst die Fallbeschleunigung als `double`-Variable mit Einheitenkommentar an. Prüfen Sie dann den Fehlerfall und geben Sie dort $-1{,}0$ zurück. Berechnen Sie sonst die Nettoverzögerung, ebenfalls als `double`, und geben Sie den Weg zurück.
+2. Führen Sie den Selbsttest aus (Befehl aus der Vorbereitung). Die vier Tests `test_gesamtgeschwindigkeit`, `test_abstand_ueber_grund`, `test_bremsweg` und `test_bremsweg_fehlerwert` prüfen unter anderem die Aufrufe Ihrer Testfalltabelle und sind jetzt erfüllt; `test_bremspunkt` und `test_landung_szenario_1` bleiben bis Teil D.
+
+a) Für welche Schubstufen liefert `bremsweg` einen Weg, für welche den Fehlerwert? Woran erkennt der Aufrufer den Fehler, und warum ist $-1{,}0$ dafür eindeutig? Warum gibt die Funktion keine Fehlermeldung mit `printf` aus?
+
+b) *Falls Zeit:* Vergleichen Sie `bremsweg(40.0, 4)` und `bremsweg(40.0, 5)` aus Ihrer Testfalltabelle. Warum ist der Unterschied so groß, obwohl sich die Stufen nur um 1 unterscheiden?
+
+c) Die Vorbedingung $v \ge 0$ prüft die Funktion nicht. Was liefert sie für `v = -40.0`, und wer ist dafür verantwortlich, dass die Vorbedingung erfüllt ist? *Falls Zeit:* Schreiben Sie probeweise `int g = SCHWERKRAFT_MARS;` statt `double g`. Was meldet der Selbsttest, und warum? Stellen Sie danach `double` wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+```c
+double gesamtgeschwindigkeit(double hs, double vs) {
+    return sqrt(hs * hs + vs * vs);
+}
+
+double abstand_ueber_grund(double y) {
+    return y - LANDEZONE_HOEHE;
+}
+
+double bremsweg(double v, int stufe) {
+    double g = SCHWERKRAFT_MARS;   // Fallbeschleunigung in m/s^2
+    // Gemischter Vergleich: stufe wird für den Vergleich in double
+    // umgewandelt, 3 <= 3.711 ist wahr, 4 <= 3.711 falsch.
+    if (stufe <= g) {
+        return -1.0;               // Fehlerwert: Stufe bremst nicht
+    }
+    double a = stufe - g;          // Nettoverzögerung in m/s^2
+    return v * v / (2.0 * a);
+}
+```
+
+Testfalltabelle (Handrechnung, gerundet):
+
+| Aufruf | Rechnung | Ergebnis |
+|--------|----------|---------:|
+| `gesamtgeschwindigkeit(3.0, -4.0)` | $\sqrt{9 + 16}$ | $5\,\mathrm{m/s}$ |
+| `gesamtgeschwindigkeit(-30.0, 40.0)` | $\sqrt{900 + 1600}$ | $50\,\mathrm{m/s}$ |
+| `abstand_ueber_grund(1234.57)` | $1234{,}57 - 100$ | $1134{,}57\,\mathrm{m}$ |
+| `abstand_ueber_grund(40.0)` | $40 - 100$ | $-60\,\mathrm{m}$ |
+| `bremsweg(40.0, 5)` | $1600 / (2 \cdot 1{,}289)$ | $620{,}6\,\mathrm{m}$ |
+| `bremsweg(40.0, 4)` | $1600 / (2 \cdot 0{,}289)$ | $2768{,}2\,\mathrm{m}$ |
+| `bremsweg(69.4, 5)` | $4816{,}36 / 2{,}578$ | $1868{,}3\,\mathrm{m}$ |
+| `bremsweg(0.0, 5)` | $0 / 2{,}578$ | $0\,\mathrm{m}$ |
+| `bremsweg(40.0, 3)` | $3 \le 3{,}711$ | $-1{,}0$ (Fehlerwert) |
+
+Nach Teil A meldet der Selbsttest nur noch `test_bremspunkt` und `test_landung_szenario_1`.
+
+a) Einen Weg liefern nur die Stufen 4 und 5, denn nur für sie ist $p > g$; die Stufen 0 bis 3 (auch negative Werte) liefern $-1{,}0$. Ein gültiger Bremsweg ist $v^2 / (2a)$ mit $v^2 \ge 0$ und $a > 0$, also nie negativ. Der Aufrufer erkennt den Fehler deshalb an einem negativen Rückgabewert, etwa mit `if (s < 0.0)`; kein gültiges Ergebnis kann mit dem Fehlerwert verwechselt werden. Eine Ausgabe mit `printf` wäre aus zwei Gründen falsch: Der Aufrufer bekäme keinen Wert, mit dem er rechnen oder vergleichen kann, und die Meldung erschiene mitten in der Telemetrie bzw. im Ergebnis des Selbsttests. Ob und wie ein Fehler gemeldet wird, entscheidet der Aufrufer (Termin 5, Übung A).
+
+b) Die Nettoverzögerung ist der Unterschied zwischen Schub und Schwerkraft: Stufe 5 bremst netto mit $1{,}289\,\mathrm{m/s^2}$, Stufe 4 nur mit $0{,}289\,\mathrm{m/s^2}$, also $4{,}46$-mal schwächer. Der Bremsweg ist umgekehrt proportional zur Nettoverzögerung und deshalb $4{,}46$-mal so lang ($2768{,}2$ statt $620{,}6\,\mathrm{m}$). Die Stufen verhalten sich nicht wie 4 zu 5, weil der größte Teil des Schubs die Schwerkraft ausgleicht.
+
+c) Für `v = -40.0` liefert die Funktion $620{,}6\,\mathrm{m}$ wie für $40\,\mathrm{m/s}$, weil $v^2$ das Vorzeichen verliert. Physikalisch ist das sinnlos: Bei $v < 0$ steigt die Sonde. Die Spezifikation verlangt $v \ge 0$ als Vorbedingung; für ihre Einhaltung ist der Aufrufer verantwortlich (Vertrag zwischen Funktion und Aufrufer). Die Steuerung in Teil D ruft `bremsweg` deshalb nur mit $v \ge 0$ auf. Mit `int g` schneidet die Initialisierung $3{,}711$ zu 3 ab (Labor 2, Teil C). Der Vergleich liefert für die Stufen 0 bis 3 zufällig noch den Fehlerwert, aber die Nettoverzögerung ist $5 - 3 = 2$ statt $1{,}289\,\mathrm{m/s^2}$: `bremsweg(40.0, 5)` ergibt $400\,\mathrm{m}$, und der Selbsttest meldet `test_bremsweg`, nach Teil D zusätzlich `test_bremspunkt`, `test_landung` und `test_landung_szenario_1`. GCC 13 warnt mit `-Wall -Wextra` nicht; Clang 18 warnt „implicit conversion from 'double' to 'int' changes value from 3.711 to 3“. Mit dem Regler aus Teil D bremst die Sonde damit zu spät und stürzt in Szenario 0 mit $-46{,}0\,\mathrm{m/s}$ ab.
+
+*Typische Fehler:* Ohne den Faktor 2 (`v * v / a`) ergibt sich $1241{,}3\,\mathrm{m}$. `v * v / 2 * a` ergibt $1031{,}2\,\mathrm{m}$: `/` und `*` haben gleichen Vorrang und werden von links nach rechts zusammengefasst, gerechnet wird also $(v^2/2) \cdot a$ (Termin 2). Mit `int a = stufe - g;` wird $1{,}289$ zu 1 abgeschnitten, das ergibt $800\,\mathrm{m}$. Alle drei meldet der Selbsttest als `test_bremsweg`. Ohne Fehlerfall liefert die Formel für Stufe 3 den negativen Weg $-1125{,}2\,\mathrm{m}$ und für Stufe 0 $-215{,}6\,\mathrm{m}$; das meldet `test_bremsweg_fehlerwert`, obwohl die Sonde später normal landet, weil der Regler nur Stufe 5 verwendet. Ein Unit-Test findet also Fehler, die im Flug nicht auffallen. Ein Betrag in `abstand_ueber_grund` (`fabs(y - LANDEZONE_HOEHE)`) widerspricht der Spezifikation; nach Teil B endet damit die Prognoseschleife nie, und der Selbsttest hängt.
+:::
+
+## Teil B: Steuerung auf das Modul umstellen
+
+Jetzt verwendet Ihre Steuerung das Modul. Das Verhalten soll dabei gleich bleiben; ob es das tut, zeigt der Regressionstest mit den Ausgaben aus der Vorbereitung.
+
+1. Binden Sie in `student_control.c` unter `#include "mars_lander.h"` die Schnittstelle des Moduls ein:
+
+   ```c
+   #include "lander_physik.h"
+   ```
+
+   Anführungszeichen stehen für eigene Header-Dateien im Projektordner, spitze Klammern für die Header-Dateien des Systems wie `<stdio.h>`.
+2. Ersetzen Sie in `student_control_logic` die Berechnung des Abstands mit `boden_y` durch einen Aufruf und löschen Sie die Zeile mit `boden_y`:
+
+   ```c
+   double abstand = abstand_ueber_grund(y);   // über der Landezone in m
+   ```
+
+3. Löschen Sie in `student_init()` die Variable `boden_y` des freien Falls (Labor 4, Teil D) und formulieren Sie die Bedingung der `while`-Schleife mit dem Abstand: Die Schleife läuft, solange `abstand_ueber_grund(h)` größer als 0 ist.
+4. Übersetzen Sie mit dem neuen Befehl. Ab heute gehört `lander_physik.c` zum Programm:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+5. Speichern Sie die Ausgabe von Szenario 0 und vergleichen Sie sie mit der Datei aus der Vorbereitung:
+
+   ```bash
+   ./lander --ohne-animation > nachher_sz0.txt
+   diff vorher_sz0.txt nachher_sz0.txt
+   ```
+
+   `diff` gibt bei gleichen Dateien nichts aus, sonst die abweichenden Zeilen. Unter Windows schreiben Sie in PowerShell `.\lander.exe --ohne-animation > nachher_sz0.txt` und vergleichen mit `fc.exe vorher_sz0.txt nachher_sz0.txt`; bei gleichen Dateien meldet es „Keine Unterschiede gefunden“ (englisches Windows: „no differences encountered“). Schreiben Sie dort `fc.exe`, denn `fc` allein ist in PowerShell eine Abkürzung für einen anderen Befehl (`Format-Custom`); ebenso ist `diff` in PowerShell ein anderer Befehl (`Compare-Object`), der nur die beiden Dateinamen ausgibt. Windows PowerShell 5.1 speichert umgeleitete Ausgaben als UTF-16, andere Terminals nicht; deshalb müssen beide Dateien im selben Terminal entstehen. Alternativ markieren Sie beide Dateien im Explorer von VS Code und wählen im Kontextmenü „Compare Selected“. *Falls Zeit:* Vergleichen Sie ebenso Szenario 1 mit `vorher_sz1.txt`.
+6. Führen Sie den Selbsttest aus. Bis Teil D meldet er weiterhin `test_bremspunkt` und `test_landung_szenario_1`.
+
+a) Was belegt es, dass der Vergleich keinen Unterschied findet, und was nicht? Warum dürfen Sie hier sogar eine Byte für Byte gleiche Ausgabe erwarten, obwohl mit Gleitkommazahlen gerechnet wird?
+
+b) Lassen Sie `lander_physik.c` im Befehl aus Schritt 4 probeweise weg. Was wird gemeldet, und meldet es der Compiler oder der Linker (Labor 1)? Warum lässt sich `student_control.c` trotzdem übersetzen? Übersetzen Sie danach wieder mit dem vollständigen Befehl.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+Geänderte Zeilen in `student_control.c` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+#include <stdio.h>
+#include "mars_lander.h"
+#include "lander_physik.h"    // Labor 5: Schnittstelle des Physikmoduls
+```
+
+```c
+    double abstand = abstand_ueber_grund(y);   // über der Landezone in m
+```
+
+```c
+    while (abstand_ueber_grund(h) > 0.0) {
+```
+
+`diff` gibt nichts aus, `fc.exe` meldet keine Unterschiede. Gemessen sind Szenario 0 (1073 Zeilen) und Szenario 1 (989 Zeilen) sowie fünf weitere Starts (`--treibstoff 0`, `--treibstoff 42`, `--start-y 1000 --start-vs -20`, `--start-vs 30`, `--szenario 4`) Byte für Byte gleich. Der Selbsttest meldet `test_bremspunkt` und `test_landung_szenario_1`.
+
+a) Für die verglichenen Starts erzeugt das umgebaute Programm genau dieselbe Prognose und Telemetrie wie vorher; der Umbau hat das Verhalten in diesen Läufen nicht verändert. Nicht belegt ist, dass das für alle Startzustände gilt; ein Test zeigt nur die geprüften Fälle. Ebenso wenig belegt der Vergleich, dass das alte Verhalten richtig war: Ein Regressionstest vergleicht nur mit dem früheren Stand. Die Richtigkeit der neuen Funktionen prüfen die Unit-Tests aus Teil A. Byte für Byte gleich ist die Ausgabe, weil das Programm dieselben Rechenoperationen in derselben Reihenfolge mit denselben `double`-Werten ausführt: `abstand_ueber_grund(y)` rechnet `y - 100.0` wie vorher `y - boden_y`. Die Bedingung `h - 100.0 > 0.0` ist für endliche `double`-Werte genau dann wahr, wenn `h > 100.0` gilt; nach IEEE 754 ist die Differenz zweier verschiedener Zahlen nie 0 und hat das richtige Vorzeichen. Die Schleife endet also nach demselben Schritt. Hätte der Umbau die Reihenfolge von Rechenschritten geändert, könnten Rundungen die letzte Stelle verschieben und `diff` Unterschiede melden, die erst begründet werden müssten.
+
+b) Der Linker meldet „undefined reference to `abstand_ueber_grund'“, zweimal (aus `student_control_logic` und `student_init`), und „ld returned 1 exit status“; es entsteht kein Programm. Der Compiler übersetzt jede Quelldatei für sich und braucht dafür nur die Deklaration aus `lander_physik.h`: Name, Parametertypen und Rückgabetyp genügen, um den Aufruf zu übersetzen. Es fehlt erst beim Binden die Definition, also der Maschinencode der Funktion. Dasselbe Fehlerbild kennen Sie aus Labor 1, als eine Quelldatei im Befehl fehlte.
+
+*Typische Fehler:* `#include <lander_physik.h>` mit spitzen Klammern führt zu „fatal error: lander_physik.h: No such file or directory“, weil dann nur die Systemverzeichnisse durchsucht werden. Bleibt `boden_y` stehen, warnt GCC „unused variable 'boden_y'“. Meldet der Vergleich jede Zeile als verschieden, obwohl die Zeilen gleich aussehen, sind die beiden Dateien in verschiedenen Terminals mit verschiedener Kodierung entstanden. Eine Schleifenbedingung `abstand_ueber_grund(h) >= 0.0` ist gleichwertig, solange die Höhe nicht genau $100\,\mathrm{m}$ erreicht; in den gemessenen Läufen blieb die Ausgabe gleich.
+:::
+
+## Teil C: Getrennt übersetzen und binden
+
+Ihr Befehl aus Teil B übersetzt drei Quelldateien und bindet sie in einem Aufruf. Intern übersetzt GCC jede Quelldatei für sich in eine Objektdatei und ruft danach den Linker auf (Termin 1, Labor 1). Mit der Option `-c` hört GCC nach dem Übersetzen auf, und Sie können beide Schritte einzeln ausführen.
+
+1. Übersetzen Sie die drei Quelldateien, ohne zu binden, und lassen Sie sich die neuen Dateien anzeigen:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra -c mars_lander_engine.c student_control.c lander_physik.c
+   ls *.o
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Es entstehen die Objektdateien `mars_lander_engine.o`, `student_control.o` und `lander_physik.o`, auch unter Windows mit w64devkit.
+2. Binden Sie die Objektdateien zum Programm und starten Sie es einmal:
+
+   ```bash
+   gcc mars_lander_engine.o student_control.o lander_physik.o -o lander -lm
+   ./lander --ohne-animation
+   ```
+
+   Das Endergebnis ist dasselbe wie in Teil B.
+
+a) Warum steht `lander_physik.h` in keinem der beiden Befehle? In welche Übersetzungen gelangt ihr Text?
+
+b) Sie ändern nur den Rumpf von `bremsweg`. Welche zwei Befehle genügen, um das Programm neu zu erzeugen? Welche Quelldateien müssen Sie neu übersetzen, wenn sich `lander_physik.h` ändert, und warum nicht die Engine? *Falls Zeit:* Probieren Sie den ersten Fall aus.
+
+c) Der Selbsttest bindet `lander_physik.h` zweimal ein: direkt und noch einmal über die Datei `student_control.c`. Was bewirken die Zeilen `#ifndef LANDER_PHYSIK_H`, `#define LANDER_PHYSIK_H` und `#endif` beim zweiten Mal? *Falls Zeit:* Würde der Include-Guard auch helfen, wenn jemand den Rumpf von `abstand_ueber_grund` statt der Deklaration in die Header-Datei schreibt (und ihn aus `lander_physik.c` löscht)? *Falls Zeit:* Sagen Sie das Ergebnis voraus, probieren Sie es mit dem Befehl aus Teil B aus und stellen Sie den Stand wieder her.
+
+d) *Falls Zeit:* Löschen Sie in `student_control.c` die Zeile `#include "lander_physik.h"` und übersetzen Sie nur diese Datei:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra -c student_control.c
+   ```
+
+   Was meldet GCC? Warum braucht der Compiler die Deklaration vor dem Aufruf? Starten Sie aus diesem Stand kein Programm, und stellen Sie die Zeile danach wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+Nach Schritt 1 liegen drei Objektdateien im Ordner. Das gebundene Programm landet wie in Teil B nach $106{,}6\,\mathrm{s}$ mit $1133\,\mathrm{l}$ Rest; der Regler ist noch der aus Labor 4.
+
+a) Eine Header-Datei wird nicht selbst übersetzt. Der Präprozessor fügt ihren Text mit `#include` in jede Quelldatei ein, die sie einbindet, hier in `student_control.c` und `lander_physik.c`. Sie wird also zweimal mitübersetzt, einmal in jeder Übersetzung. Weil sie nur Deklarationen und eine Konstante enthält, erzeugt sie selbst keinen Maschinencode.
+
+b) Nach einer Änderung an `bremsweg` genügen
+
+```bash
+gcc -std=c17 -Wall -Wextra -c lander_physik.c
+gcc mars_lander_engine.o student_control.o lander_physik.o -o lander -lm
+```
+
+Die beiden anderen Objektdateien bleiben gültig, denn ihr Quelltext hat sich nicht geändert. Ändert sich `lander_physik.h`, müssen alle Quelldateien neu übersetzt werden, die sie einbinden: `student_control.c` und `lander_physik.c` (und der Selbsttest). Die Engine bindet den Header nicht ein und bleibt unverändert. Bei großen Programmen spart das viel Zeit; Werkzeuge wie `make` verfolgen diese Abhängigkeiten automatisch (nicht Teil des Kurses).
+
+c) Beim ersten Einbinden ist `LANDER_PHYSIK_H` noch nicht definiert; der Präprozessor verarbeitet den Inhalt und definiert dabei den Namen. Beim zweiten Mal ist `#ifndef` falsch, und der Präprozessor überspringt alles bis `#endif`. Ohne Guard meldet hier übrigens weder GCC 13 noch Clang 18 etwas (auch nicht mit `-pedantic`), weil C wiederholte gleiche Funktionsdeklarationen und eine wiederholte gleiche Makrodefinition erlaubt. Sobald ein Header Typen definiert, etwa eine Struktur (Termin 8), führt doppeltes Einbinden zu „redefinition of 'struct …'“ bzw. „conflicting types“. Gegen einen Rumpf in der Header-Datei hilft der Guard nicht: Er wirkt nur innerhalb einer Übersetzung. `student_control.c` und `lander_physik.c` werden getrennt übersetzt; jede Übersetzung enthält dann eine eigene Definition, und der Linker meldet „multiple definition of `abstand_ueber_grund'“. Bleibt der Rumpf zusätzlich in `lander_physik.c` stehen, meldet schon der Compiler „redefinition of 'abstand_ueber_grund'“. Deshalb gehören in die Header-Datei nur Deklarationen, in die Quelldatei die Definitionen.
+
+d) GCC 13 meldet „warning: implicit declaration of function 'abstand_ueber_grund' [-Wimplicit-function-declaration]“, Clang 18 bricht mit „error: call to undeclared function 'abstand_ueber_grund'; ISO C99 and later do not support implicit function declarations“ ab, ebenso GCC ab Version 14. Seit C99 darf eine Funktion nicht ohne vorherige Deklaration aufgerufen werden; ältere C-Fassungen nahmen dann den Rückgabetyp `int` an. Ohne Deklaration weiß der Compiler nicht, dass die Funktion `double` liefert, und kann den Aufruf nicht richtig übersetzen. Ein mit GCC 13 trotz Warnung erzeugtes Programm hat undefiniertes Verhalten; im Versuch hing es vor dem Start in der Prognoseschleife. Deshalb bindet jede Datei, die die Funktionen aufruft, die Header-Datei ein, und `lander_physik.c` bindet sie ebenfalls ein, damit der Compiler Deklaration und Definition vergleichen kann (bei einem Widerspruch meldet er „conflicting types“).
+:::
+
+## Teil D: Regler nach Bremsweg
+
+Ihr Zweipunktregler hält die Sinkgeschwindigkeit ab etwa $8\,\mathrm{s}$ zwischen $20$ und $30\,\mathrm{m/s}$. Der Flug dauert deshalb lange: Jede Sekunde, in der der Schub die Schwerkraft ausgleicht, kostet Treibstoff, und in Szenario 1 reicht er nicht (Labor 3). Sparsamer ist es, so lange frei zu fallen wie möglich und rechtzeitig mit Vollgas zu bremsen. Wie viel Weg das Bremsen braucht, liefert `bremsweg(v, 5)`. Den Punkt, an dem die Sonde zu bremsen beginnt, nennen wir **Bremspunkt**:
+
+> Die Sonde fällt frei (Schub 0), solange sie sinkt und ihr Abstand über der Landezone größer ist als der Bremsweg mit Vollgas plus ein Sicherheitsabstand von $100\,\mathrm{m}$. Ab dem Bremspunkt regelt der Zweipunktregler mit Hysterese aus Labor 3 unverändert.
+
+| Bedingung, geprüft von oben nach unten | neuer Stellwert |
+|------------------------------------------|-----------------|
+| $v \ge 0$ und Abstand $>$ `bremsweg(v, 5)` $+ 100\,\mathrm{m}$ | 0 (freier Fall) |
+| sonst, falls $v_s < -30\,\mathrm{m/s}$ und Treibstoff vorhanden | 5 |
+| sonst, falls $v_s > -20\,\mathrm{m/s}$ oder Tank leer | 0 |
+| sonst | unverändert: der bisherige Schaltzustand |
+
+Dabei ist $v = -v_s$ die Sinkgeschwindigkeit aus Labor 2, positiv nach unten.
+
+1. Legen Sie in `student_control_logic` unter dem Abstand zwei Variablen mit Einheitenkommentar an: den Sicherheitsabstand `sicherheit` mit dem Wert `100.0` und die Sinkgeschwindigkeit `v`, die Sie wie in Labor 2 als `0.0 - vs` berechnen.
+2. Schreiben Sie vor Ihren Zweipunktregler eine neue Verzweigung mit der Bedingung aus der ersten Tabellenzeile, die den Schub auf 0 setzt. Aus dem bisherigen `if` des Reglers wird `else if`; die übrigen Zweige bleiben unverändert. Schreiben Sie `v >= 0.0` als ersten Teil der Bedingung.
+3. Übersetzen Sie (Befehl aus Teil B) und speichern Sie beide Szenarien:
+
+   ```bash
+   ./lander --ohne-animation > telemetrie_sz0.txt
+   ./lander --ohne-animation --szenario 1 > telemetrie_sz1.txt
+   ```
+
+   Beide Flüge enden mit „ERFOLG! Der Adler ist gelandet!“.
+4. Führen Sie den Selbsttest aus. Er meldet keine `failures` mehr.
+
+a) Suchen Sie in `telemetrie_sz0.txt` die erste Zeile mit `Schub = 5` (Strg+F). Prüfen Sie mit Ihrer Testfalltabelle von Hand, dass in dieser Zeile der Abstand höchstens `bremsweg(v, 5)` plus $100\,\mathrm{m}$ beträgt, in der Zeile davor aber größer ist. Rechnen Sie mit der angezeigten Geschwindigkeit.
+
+b) Ab wann entscheidet die Hysterese aus Labor 3, und warum setzt die Sonde mit $20$ bis $30\,\mathrm{m/s}$ auf, obwohl `bremsweg` den Weg bis zum Stillstand berechnet? *Falls Zeit:* Bei welchen Flugzeiten wechselt der Schub in Szenario 0? Suchen Sie dazu mit Strg+F nach `Schub = 0` und `Schub = 5`.
+
+c) Vergleichen Sie für Szenario 0 und 1 Ihren Stand aus Labor 4 (letzte Zeilen von `vorher_sz0.txt` und `vorher_sz1.txt`) mit dem neuen Regler: Ende des Flugs, Flugzeit, Vertikalgeschwindigkeit beim Aufsetzen und Resttreibstoff.
+
+d) Warum muss `v >= 0.0` links von `&&` stehen? Wann ist `v` negativ, und welchen Schub gibt der Regler dann?
+
+e) *Falls Zeit:* Setzen Sie den Sicherheitsabstand probeweise auf 0 und fliegen Sie Szenario 0. Landet die Sonde? Erklären Sie das Ergebnis mit Frage b), und begründen Sie, warum ein Sicherheitsabstand trotzdem sinnvoll ist. Stellen Sie danach $100\,\mathrm{m}$ wieder her; der Selbsttest erwartet einen Sicherheitsabstand in dieser Größenordnung.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+Regler in `student_control_logic`, identisch mit der Referenzlösung des Startcode-Projekts; Telemetrie, Flugzeit und Prognose sind unverändert:
+
+```c
+    double abstand = abstand_ueber_grund(y);   // über der Landezone in m
+    int reserve = 100;            // Reservegrenze in l
+    double sicherheit = 100.0;    // Sicherheitsabstand in m
+    double v = 0.0 - vs;          // Sinkgeschwindigkeit in m/s, positiv
+                                  // nach unten
+
+    // Labor 5, Teil D: freier Fall bis zum Bremspunkt. v >= 0.0 steht
+    // vorn, damit bremsweg() nur mit erfüllter Vorbedingung aufgerufen
+    // wird (Kurzschlussauswertung). Ab dem Bremspunkt regelt der
+    // Zweipunktregler mit Hysterese aus Labor 3: Vollgas unter -30 m/s,
+    // Schub aus über -20 m/s, dazwischen keine Zuweisung (*out_power
+    // behält den Stellwert); Schub nur, solange Treibstoff vorhanden ist.
+    if (v >= 0.0 && abstand > bremsweg(v, 5) + sicherheit) {
+        *out_power = 0;
+    } else if (vs < -30.0 && fuel > 0) {
+        *out_power = 5;
+    } else if (vs > -20.0 || fuel <= 0) {
+        *out_power = 0;
+    }
+    *out_angle = 0;
+```
+
+Szenario 0: gelandet nach $66{,}3\,\mathrm{s}$ mit V-Speed $-22{,}0\,\mathrm{m/s}$ und $1276\,\mathrm{l}$ Rest. Szenario 1: derselbe Flug, RESERVE ab $t = 61{,}6\,\mathrm{s}$, gelandet nach $66{,}3\,\mathrm{s}$ mit $-22{,}0\,\mathrm{m/s}$ und $76\,\mathrm{l}$ Rest. Der Selbsttest meldet `{"tests": 19, "failures": [], "errors": []}`.
+
+a) Die erste Zeile mit `Schub = 5`:
+
+```text
+t =  18.7 s | H =  2047.7 m | Abstand =  1947.7 m | V =   -69.4 m/s | Schub = 5
+```
+
+`bremsweg(69.4, 5)` $\approx 1868{,}3\,\mathrm{m}$, plus $100\,\mathrm{m}$ ergibt $1968{,}3\,\mathrm{m}$; der Abstand $1947{,}7\,\mathrm{m}$ ist kleiner, die Sonde bremst. In der Zeile davor ($t = 18{,}6\,\mathrm{s}$, Abstand $1954{,}6\,\mathrm{m}$, $V = -69{,}0\,\mathrm{m/s}$) gilt $69^2 / 2{,}578 + 100 \approx 1946{,}8\,\mathrm{m} < 1954{,}6\,\mathrm{m}$: freier Fall. Die Rundung der angezeigten Geschwindigkeit auf $0{,}1\,\mathrm{m/s}$ verschiebt den Bremsweg um höchstens etwa $v / a \cdot 0{,}05\,\mathrm{m/s} \approx 2{,}7\,\mathrm{m}$ und ändert keine der beiden Entscheidungen. Kontrolle mit dem kontinuierlichen Modell: Freier Fall auf $v$ braucht $v^2/(2g)$, Bremsen $v^2/(2a)$; aus $v^2/(2g) + v^2/(2a) + 100\,\mathrm{m} = 2600\,\mathrm{m}$ folgen $v \approx 69{,}2\,\mathrm{m/s}$ nach $v/g \approx 18{,}6\,\mathrm{s}$ bei einem Abstand von $1955{,}5\,\mathrm{m}$. Dieser Bremspunkt liegt zwischen den Aufrufen bei $18{,}6$ und $18{,}7\,\mathrm{s}$; die Steuerung erkennt ihn beim nächsten Aufruf. Dass die Simulation etwas tiefer ist als das kontinuierliche Modell, liegt am Schrittverfahren (Labor 4, Teil D).
+
+b) Der Schub wechselt dreimal: bei $18{,}7\,\mathrm{s}$ auf 5, bei $57{,}1\,\mathrm{s}$ auf 0 ($-19{,}9\,\mathrm{m/s}$, Abstand $235{,}7\,\mathrm{m}$) und bei $59{,}9\,\mathrm{s}$ wieder auf 5 ($-30{,}3\,\mathrm{m/s}$, Abstand $164{,}9\,\mathrm{m}$) bis zum Aufsetzen. Ab dem Bremspunkt entscheidet die Hysterese: Schon das Vollgas bei $-69{,}4\,\mathrm{m/s}$ setzt der Zweig `vs < -30.0` des Zweipunktreglers. Das Bremsen dauert $(69{,}4 - 19{,}9) / 1{,}289\,\mathrm{s} \approx 38{,}4\,\mathrm{s}$, passend zu $18{,}7 + 38{,}4 = 57{,}1\,\mathrm{s}$. `bremsweg` rechnet bis zum Stillstand, die Hysterese schaltet aber schon über $-20\,\mathrm{m/s}$ ab. Zu diesem Zeitpunkt bleiben rund `bremsweg(20.0, 5)` $\approx 155\,\mathrm{m}$ plus der Sicherheitsabstand übrig; gemessen sind es $235{,}7\,\mathrm{m}$, etwas weniger, weil der Bremspunkt einen Schritt zu spät erkannt wird. Den Rest des Wegs legt die Sonde wie in Labor 3 mit 20 bis $30\,\mathrm{m/s}$ zurück.
+
+c)
+
+| | Labor 4, Sz. 0 | Labor 5, Sz. 0 | Labor 4, Sz. 1 | Labor 5, Sz. 1 |
+|---|---|---|---|---|
+| Ende | gelandet | gelandet | Absturz (zu schnell) | gelandet |
+| Flugzeit | $106{,}6\,\mathrm{s}$ | $66{,}3\,\mathrm{s}$ | $98{,}1\,\mathrm{s}$ | $66{,}3\,\mathrm{s}$ |
+| V-Speed beim Aufsetzen | $-28{,}6\,\mathrm{m/s}$ | $-22{,}0\,\mathrm{m/s}$ | $-64{,}5\,\mathrm{m/s}$ | $-22{,}0\,\mathrm{m/s}$ |
+| Rest | $1133\,\mathrm{l}$ | $1276\,\mathrm{l}$ | $0\,\mathrm{l}$ | $76\,\mathrm{l}$ |
+
+Der neue Regler verbraucht $224\,\mathrm{l}$ statt $367\,\mathrm{l}$, landet in beiden Szenarien und setzt langsamer auf als vorher. In Szenario 1 schaltete der alte Regler bei $0{,}5\,\mathrm{l}$ Rest ab (`fuel` ganzzahlig), und die Sonde fiel aus $574\,\mathrm{m}$ Höhe (Labor 3, Teil D).
+
+d) `bremsweg` setzt $v \ge 0$ voraus. Bei `&&` wird der rechte Operand nur ausgewertet, wenn der linke wahr ist (Kurzschlussauswertung, Termin 3). So wird `bremsweg` nur mit erfüllter Vorbedingung aufgerufen. Negativ ist `v`, wenn die Sonde steigt (`vs > 0`), etwa nach einem Start mit `--start-vs 10`. Dann ist die erste Bedingung falsch, und der Zweipunktregler entscheidet; wegen `vs > -20.0` setzt er den Schub auf 0, die Sonde steigt also ohne Schub weiter und fällt danach. Stünde `v >= 0.0` rechts, würde `bremsweg` mit verletzter Vorbedingung aufgerufen. Hier ginge das zufällig gut, weil die Bedingung insgesamt trotzdem falsch würde; der Vertrag wäre aber verletzt, und eine andere Implementierung von `bremsweg` dürfte dann beliebig reagieren.
+
+e) Mit Sicherheitsabstand 0 landet die Sonde nach $63{,}9\,\mathrm{s}$ mit $-27{,}1\,\mathrm{m/s}$ und $1290\,\mathrm{l}$ Rest (Szenario 1: $90\,\mathrm{l}$). Sie bremst ab $19{,}0\,\mathrm{s}$, schaltet bei $58{,}6\,\mathrm{s}$ in $141{,}9\,\mathrm{m}$ Abstand ab und setzt wieder mit der Hysterese auf. Sie landet, weil die Hysterese das Bremsen schon bei $-20\,\mathrm{m/s}$ beendet und damit rund $155\,\mathrm{m}$ vor dem berechneten Stillstand (Frage b). Ein Sicherheitsabstand ist trotzdem sinnvoll, weil das Modell nicht genau stimmt. Die Steuerung erkennt den Bremspunkt bis zu einem Schritt zu spät; bei $70\,\mathrm{m/s}$ wächst der Bremsweg in einem Schritt um etwa $20\,\mathrm{m}$. Ohne Abstand unterbricht der Regler das Bremsen sogar einmal ($47{,}0\,\mathrm{s}$, ein Schritt ohne Schub), weil der Abstand knapp über dem Bremsweg liegt. Außerdem begrenzt die Engine den Schub bei fast leerem Tank, und ab Labor 6 liegt der Boden nicht mehr überall in $100\,\mathrm{m}$ Höhe. Ein größerer Abstand kostet dagegen Treibstoff, weil die Sonde länger langsam fliegt.
+
+*Typische Fehler:* Am häufigsten wird der neue Zweig vor den Regler gesetzt, das alte erste `if` des Zweipunktreglers aber nicht zu `else if` gemacht. Dann überschreibt der Zweipunktregler den freien Fall; Szenario 0 landet fast wie in Labor 4 nach $93{,}3\,\mathrm{s}$, Szenario 1 stürzt ab (Selbsttest: `test_bremspunkt`, `test_landung_szenario_1`). Ein abschließendes `else` statt des letzten `else if` hebt die Hysterese auf (Selbsttest: `test_ausschalten`, `test_hysterese`). Wer unterhalb des Bremspunkts nur noch Vollgas gibt, statt den Zweipunktregler zu behalten, verliert die Hysterese ganz; in Szenario 0 steigt die Sonde dann wieder auf und meldet nach $138{,}6\,\mathrm{s}$ „Signal verloren“. `bremsweg(v, 4)` im Regler lässt die Sonde viel zu früh bremsen; Szenario 1 endet dann mit einem Absturz (`test_bremspunkt`, `test_landung_szenario_1`). Ein anderer Sicherheitsabstand als $100\,\mathrm{m}$ landet zwar ($50\,\mathrm{m}$: $1284\,\mathrm{l}$, $200\,\mathrm{m}$: $1273\,\mathrm{l}$ Rest in Szenario 0), der Selbsttest meldet aber `test_bremspunkt`.
+:::
+
+## Teil E: Zusatzaufgaben für Schnelle
+
+**Level 1 – Treibstoffbilanz.** Erklären Sie den Verbrauch aus Frage D c) mit der Bilanz aus Labor 3, Teil E: Im senkrechten Flug gilt $V = g\,T - |v_\text{Aufsetzen}|$ in Litern, mit der Flugzeit $T$ in s. Rechnen Sie den Verbrauch für den Regler aus Labor 4 und den neuen Regler nach und vergleichen Sie mit den gemessenen Resten. Warum spart der neue Regler Treibstoff, obwohl er mit Vollgas bremst?
+
+**Level 2 – Eigene Hilfsfunktion mit Testfunktion.** Ergänzen Sie das Modul um eine Funktion `bremszeit` mit Spezifikation: Zeit in s, bis die Sonde aus der Sinkgeschwindigkeit $v$ mit Stufe $p$ steht, also $v/(p - g)$, mit demselben Fehlerwert wie `bremsweg`. Die Deklaration mit Spezifikation gehört unter die drei vorgegebenen Deklarationen in `lander_physik.h`, die Definition in `lander_physik.c`. Schreiben Sie dazu ein eigenes Testprogramm `test_physik.c` mit einer Funktion `test_bremszeit()`, die `bremszeit` mit drei festen Werten einschließlich des Fehlerfalls prüft und 1 (bestanden) oder 0 liefert; `main` gibt das Ergebnis aus. Übersetzen Sie es mit `gcc -std=c17 -Wall -Wextra test_physik.c lander_physik.c -o test_physik -lm`. Warum lässt sich `lander_physik.c` ohne Engine und ohne `student_control.c` zu einem Programm binden? Vergleichen Sie `bremszeit(40.0, 5)` mit der Bremsprognose aus Labor 4, Teil E (311 Schritte, $31{,}1\,\mathrm{s}$). Der Selbsttest muss weiterhin ohne `failures` durchlaufen.
+
+**Level 3 – Bremspunkt vorhersagen.** Ergänzen Sie die Vorflugprognose um eine Schleife, die wie in Labor 4, Teil D den freien Fall Schritt für Schritt vorausrechnet, bis die Steuerung zu bremsen beginnt; verwenden Sie dafür `abstand_ueber_grund` und `bremsweg` mit derselben Bedingung wie Ihr Regler. Hängen Sie die Zeile `  Bremsbeginn nach ... s in ... m Hoehe mit ... m/s` an. Stimmt die Vorhersage für Szenario 0 und für `--start-y 1000 --start-vs -20` mit der Telemetrie überein? Für welche Startzustände wäre die Zeile irreführend?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil E**
+
+*Level 1:* Ein Schritt mit Stufe $p$ ändert die Vertikalgeschwindigkeit um $(p - g)\,\Delta t$ und verbraucht $p\,\Delta t$ Liter; jeder Liter ändert die Geschwindigkeit also um $1\,\mathrm{m/s}$ nach oben, die Schwerkraft in der Zeit $T$ um $g\,T$ nach unten. Labor 4: $3{,}711 \cdot 106{,}6 - 28{,}6 \approx 367{,}0\,\mathrm{l}$, Rest $1500 - 367 = 1133\,\mathrm{l}$. Labor 5: $3{,}711 \cdot 66{,}3 - 22{,}0 \approx 224{,}0\,\mathrm{l}$, Rest $1276\,\mathrm{l}$ bzw. in Szenario 1 $300 - 224 = 76\,\mathrm{l}$. Beide Rechnungen stimmen mit der Messung überein. Der Verbrauch hängt nur von der Flugzeit und der Aufsetzgeschwindigkeit ab, nicht davon, wann der Regler schaltet. Der neue Regler spart, weil die Sonde $40{,}3\,\mathrm{s}$ kürzer fliegt: Sie fällt lange schnell und gleicht die Schwerkraft nur am Ende aus. Mit $300\,\mathrm{l}$ reicht der Treibstoff in Szenario 1 für höchstens $T \approx (300 + |v_\text{Aufsetzen}|) / 3{,}711\,\mathrm{s} \approx 87\,\mathrm{s}$; der Regler aus Labor 4 bräuchte über $100\,\mathrm{s}$. Zum Vergleich landet der Regler mit den Schwellwerten $-38/-30\,\mathrm{m/s}$ aus Labor 3, Teil E in Szenario 1 nach $80{,}8\,\mathrm{s}$ mit $35\,\mathrm{l}$ Rest, aber mit $-35{,}3\,\mathrm{m/s}$ knapp an der Grenze; der neue Regler ist sparsamer und setzt langsamer auf.
+
+*Level 2:* In `lander_physik.h` unter den drei vorgegebenen Deklarationen:
+
+```c
+// Bremszeit bis zum Stillstand bei konstanter Schubstufe.
+// Eingaben:     v      Sinkgeschwindigkeit in m/s (Betrag)
+//               stufe  Schubstufe
+// Rückgabe:     Zeit in s bis v = 0: v / (stufe - g); Fehlerwert -1.0,
+//               wenn stufe <= g
+// Vorbedingung: v >= 0 (wird nicht geprüft)
+double bremszeit(double v, int stufe);
+```
+
+In `lander_physik.c`:
+
+```c
+double bremszeit(double v, int stufe) {
+    double g = SCHWERKRAFT_MARS;   // Fallbeschleunigung in m/s^2
+    if (stufe <= g) {
+        return -1.0;               // Fehlerwert: Stufe bremst nicht
+    }
+    return v / (stufe - g);        // Zeit in s
+}
+```
+
+Testprogramm `test_physik.c`:
+
+```c
+#include <math.h>
+#include <stdio.h>
+#include "lander_physik.h"
+
+// Prüft bremszeit mit festen Werten; liefert 1, wenn alle stimmen.
+static int test_bremszeit(void) {
+    int ok = 1;
+    if (fabs(bremszeit(40.0, 5) - 31.032) > 0.001) { ok = 0; }
+    if (fabs(bremszeit(0.0, 5) - 0.0) > 0.001) { ok = 0; }
+    if (fabs(bremszeit(40.0, 3) - (-1.0)) > 0.001) { ok = 0; }
+    return ok;
+}
+
+int main(void) {
+    if (test_bremszeit()) {
+        printf("test_bremszeit: bestanden\n");
+        return 0;
+    }
+    printf("test_bremszeit: FEHLER\n");
+    return 1;
+}
+```
+
+Ausgabe: `test_bremszeit: bestanden`, Rückgabewert 0. Das Programm lässt sich ohne Engine binden, weil `lander_physik.c` nur `sqrt` aus der Mathematikbibliothek braucht und die Konstante `SCHWERKRAFT_MARS` aus `mars_lander.h`. Die dort deklarierten Engine-Namen wie `terrain` verwendet das Modul nicht, also sucht der Linker sie nicht. Genau das macht ein Modul wiederverwendbar. `bremszeit(40.0, 5)` ergibt $40 / 1{,}289\,\mathrm{s} \approx 31{,}03\,\mathrm{s}$; die Schleife aus Labor 4 zählt ganze Schritte, bis die Geschwindigkeit nicht mehr negativ ist, also $\lceil 310{,}3 \rceil = 311$ Schritte $= 31{,}1\,\mathrm{s}$. `test_physik.c` darf nicht im Befehl des Selbsttests stehen; zwei Dateien mit `main` meldet der Linker als „multiple definition of `main'“. Die zusätzliche Deklaration im Header stört den Selbsttest nicht.
+
+*Level 3:* In `student_init()` hinter der Ausgabe des freien Falls:
+
+```c
+    // Wann beginnt der Regler zu bremsen? Dieselbe Bedingung wie in
+    // student_control_logic, dasselbe Schrittverfahren wie Teil D.
+    double sicherheit = 100.0;         // Sicherheitsabstand in m
+    h = y;
+    vy = vs;
+    t = 0.0;
+    while (vy > 0.0
+           || abstand_ueber_grund(h) > bremsweg(0.0 - vy, 5) + sicherheit) {
+        vy = vy - g * dt;
+        h = h + vy * dt;
+        t = t + dt;
+    }
+    printf("  Bremsbeginn nach %.1f s in %.1f m Hoehe mit %.1f m/s\n",
+           t, h, 0.0 - vy);
+```
+
+Ausgabe in Szenario 0: `Bremsbeginn nach 18.7 s in 2047.7 m Hoehe mit 69.4 m/s`, genau wie die erste Telemetriezeile mit Vollgas; für `--start-y 1000 --start-vs -20` ebenfalls übereinstimmend `5.5 s`, `832.9 m`, `40.4 m/s`. Die Bedingung ist die Fortsetzungsbedingung des freien Falls: weiterrechnen, solange die Sonde steigt oder über dem Bremspunkt ist. Mit `vy > 0.0 ||` wird `bremsweg` auch hier nur mit $v \ge 0$ aufgerufen, und ein steigender Start (`--start-vs 10`: $21{,}4\,\mathrm{s}$) wird richtig vorhergesagt. Die Schleife endet, weil der Abstand im Fall abnimmt und der Bremsweg wächst. Irreführend wäre die Zeile für tiefe Starts, bei denen der Bremspunkt mit weniger als $30\,\mathrm{m/s}$ erreicht wird, etwa `--start-y 300`: Die Zeile meldet den Bremsbeginn nach $3{,}8\,\mathrm{s}$ mit $14{,}1\,\mathrm{m/s}$, die Hysterese gibt aber erst unter $-30\,\mathrm{m/s}$ Vollgas, gemessen bei $8{,}1\,\mathrm{s}$. Der Selbsttest bleibt ohne `failures`, weil er nur die festgelegten Zeilen sucht.
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihre Funktionen in `lander_physik.c`, Ihre Testfalltabelle und dass der Selbsttest keine `failures` meldet,
+2. das Ergebnis Ihres Regressionstests aus Teil B und die Stelle in `student_control.c`, an der die Steuerung den Abstand berechnet,
+3. die Landungen in Szenario 0 und 1 mit dem Bremspunkt und Ihre Handrechnung dazu (Frage D a),
+4. und erklären Sie in einem Satz, warum in `lander_physik.h` nur Deklarationen stehen und welches Werkzeug sich meldet, wenn `lander_physik.c` im Befehl fehlt.
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `undefined reference to 'abstand_ueber_grund'` (oder einer anderen Physikfunktion), beim Programm oder beim Selbsttest | Eine Quelldatei fehlt im Befehl | Befehl aus Teil B bzw. aus der Vorbereitung genau übernehmen |
+| `implicit declaration of function` bzw. `call to undeclared function` | `#include "lander_physik.h"` fehlt oder Funktionsname falsch geschrieben | Teil B, Schritt 1 genau übernehmen; ein trotz Warnung erzeugtes Programm nicht starten |
+| `lander_physik.h: No such file or directory` | Spitze Klammern statt Anführungszeichen, oder das Terminal steht im falschen Ordner | `#include "lander_physik.h"`; mit `ls` prüfen, dass Sie im Ordner `starter` sind |
+| `multiple definition of ...` | Eine Funktion ist mehr als einmal definiert | Funktionsrümpfe nur in `lander_physik.c` |
+| `conflicting types for 'bremsweg'` | Funktionskopf in `lander_physik.c` passt nicht zur Deklaration, etwa `int v` | Funktionskopf aus `lander_physik.h` übernehmen |
+| `test_bremsweg` schlägt fehl | Formel falsch umgesetzt: Faktor 2, Klammern oder Typ der Nettoverzögerung | Rechnung Schritt für Schritt mit der Testfalltabelle vergleichen |
+| `test_bremsweg_fehlerwert` schlägt fehl, die Sonde landet aber | Fehlerfall `stufe <= g` nicht abgefragt | Zuerst den Fehlerfall prüfen und `-1.0` zurückgeben |
+| Selbsttest hängt ohne JSON-Zeile, Programm hängt vor dem Start | `abstand_ueber_grund` wird nie kleiner oder gleich 0, etwa mit einem Betrag (`fabs`); die Prognoseschleife endet nicht | Mit Strg+C abbrechen; Spezifikation: negativ unter der Landezone |
+| `warning: unused variable 'boden_y'` | Alte Variable nicht gelöscht | Zeile löschen |
+| `diff` bzw. `fc.exe` meldet jede Zeile als verschieden, obwohl sie gleich aussehen | Vorher- und Nachher-Datei in verschiedenen Terminals erzeugt (Kodierung) | Beide Dateien im selben Terminal erzeugen; notfalls die Vorher-Datei mit dem Befehl aus Labor 4 neu erzeugen, solange der Regler aus Teil D noch fehlt |
+| `fc` meldet in PowerShell einen Fehler zu `Format-Custom` | `fc` ist dort eine Abkürzung für einen anderen Befehl | `fc.exe` schreiben |
+| `diff` zeigt in PowerShell nur die beiden Dateinamen mit `=>` bzw. `<=` | `diff` ist dort eine Abkürzung für `Compare-Object` | `fc.exe` verwenden |
+| `test_einschalten`, `test_ausschalten` oder `test_hysterese` erscheinen nach Teil D | Zweipunktregler durch den neuen Zweig ersetzt oder `else` statt `else if` | Neue Bedingung vor den unveränderten Regler setzen (Tabelle in Teil D) |
+| `test_bremspunkt` schlägt fehl | Erstes `if` des Zweipunktreglers nicht zu `else if` gemacht, Sicherheitsabstand deutlich anders als $100\,\mathrm{m}$ oder Bremsweg mit einer anderen Stufe als 5; meldet der Selbsttest auch `test_bremsweg`, zuerst diesen beheben | Regel aus Teil D genau umsetzen |
+| `multiple definition of 'student_control_logic'` oder `of 'main'` beim Selbsttest | Zusätzliche Datei im Befehl: `student_control.c` (der Test bindet sie selbst ein) bzw. `mars_lander_engine.c` oder `test_physik.c` | Befehl aus der Vorbereitung genau übernehmen |
+| `conflicting types for ...` nur beim Selbsttest | Eigener Name außerhalb der Funktionen stimmt mit einem Namen der Engine überein | Anderen Namen wählen |
+| `./lander > telemetrie.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A setzt eine vorgegebene Spezifikation um, einschließlich Fehlerwert und nicht geprüfter Vorbedingung; die Denkschritte sind die Handrechnung vor dem Test (Testfalltabelle in der Vorbereitung), die Begründung, warum $-1{,}0$ eindeutig ist und warum die Funktion zurückgibt statt auszugeben (a), die Deutung der Nettoverzögerung (b) und die Verantwortung für die Vorbedingung (c). Die gemischte Bedingung `stufe <= g` ist im Abschnitt über das Modul erklärt; das Experiment mit `int g` verbindet sie mit dem Abschneiden aus Labor 2. Teil B ist der Refactoring-Schritt aus dem Kursplan mit Regressionstest; Frage a) trennt, was eine gleiche Ausgabe belegt, von dem, was sie nicht belegt, b) ordnet die Linkermeldung der fehlenden Definition zu. Teil C macht die getrennte Übersetzung sichtbar (Termin 5, Lernziel 3) und lässt Abhängigkeiten bestimmen (b) sowie Wirkung und Grenze des Include-Guards erklären (c: nur innerhalb einer Übersetzung, kein Schutz vor „multiple definition“); d) zeigt, wozu die Deklaration vor dem Aufruf dient. Teil D nutzt die spezifizierte Funktion für eine Entwurfsentscheidung; die Denkschritte sind die Handprüfung des Bremspunkts (a), das Zusammenspiel von Bremspunkt und Hysterese (b), der Vergleich mit Labor 4 (c) und die Kurzschlussauswertung als Schutz einer Vorbedingung (d). Teil E erklärt den Verbrauch mit der Bilanzgleichung aus Labor 3, lässt einen eigenen Unit-Test schreiben (Zusatzaufgabe laut Kursplan) und das Modul in einem zweiten Programm wiederverwenden, und kombiniert Modul und Vorflugprognose.
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (15 min), B (15 min), C (10 min) und D (20 min), zusammen 60 min, und die Ergebnissicherung (10 min). Gegenüber Labor 4, das als zu knapp zurückgemeldet wurde, ist der Pflichtteil verkleinert: rund 18 Übersetzungs- und Programmläufe im Labor (Labor 4: etwa 25 bis 30) und elf kurze schriftliche Antworten, meist in ein bis zwei Sätzen; D c) ist eine Tabelle aus Messwerten. Das Sichern der Vorher-Ausgaben und die Testfalltabelle sind in die Vorbereitung verlagert. „Falls Zeit“ sind A b), das `int g`-Experiment in A c), der Vergleich von Szenario 1 in B, das Ausprobieren in C b), der zweite Teil von C c) (Rumpf im Header, wiederholt Übung C d) aus Termin 5), C d), die Schaltzeitpunkte in D b) und D e); Teil E ist Zusatz. Teil D bleibt der zeitkritische Teil; kalibrieren Sie die Schätzung nach dem ersten Durchgang. Die meisten Schwierigkeiten erwarten wir in Teil A beim Fehlerfall und bei Klammern bzw. Datentyp der Nettoverzögerung sowie in Teil D beim Einfügen der neuen Bedingung vor dem Zweipunktregler (`else if`-Kette). Prüfen Sie in den ersten Minuten, dass alle Paare die sechs erwarteten `failures` sehen und die Dateien `vorher_sz0.txt` und `vorher_sz1.txt` besitzen; fehlen sie, erzeugen die Paare sie vor Teil B mit dem Stand aus Labor 4 bzw. dem Aufholstand und dem Befehl aus Labor 4. Zwischenstände des Selbsttests: Ausgangszustand sechs `failures`; nach A nur `test_bremspunkt` und `test_landung_szenario_1`; nach B und C unverändert; nach D keine.
+
+*Neuer Regler und Verträge aus Labor 3:* Die neue Regel setzt eine Phase freien Falls vor den Zweipunktregler. Die Hysterese mit $-30/-20\,\mathrm{m/s}$ bleibt als zweite Phase ab dem Bremspunkt unverändert erhalten (Leitlinie 3: keine Funktion wird zurückgenommen; der Regler aus Labor 3 wird zum Baustein des neuen Reglers). Die Selbsttests von Labor 3 und 4 rufen die Steuerung in $1234{,}57\,\mathrm{m}$ Höhe auf ($1134{,}6\,\mathrm{m}$ Abstand). Dort fällt der neue Regler bei allen geprüften Geschwindigkeiten frei, denn schon für $50\,\mathrm{m/s}$ liegt der Bremspunkt bei $969{,}7 + 100\,\mathrm{m}$. Mit der Referenzlösung melden die Selbsttests von Labor 3 und 4 deshalb `test_einschalten`, `test_ausschalten`, `test_hysterese` und `test_reserve` (gemessen); sie prüfen den alten Vertrag „Hysterese in jeder Höhe“, der nicht mehr gilt. Der Selbsttest von Labor 5 prüft den weiterhin gültigen Vertrag „Hysterese ab dem Bremspunkt“: Die vier Reglertests aus Labor 3, `test_kein_treibstoff` und `test_reserve` rufen die Steuerung $50\,\mathrm{m}$ über der Landezone auf (`y = 150`). Dort liegt der Bremspunkt für jede geprüfte Geschwindigkeit ab $15\,\mathrm{m/s}$ höher (`bremsweg(15, 5)` $\approx 87{,}3\,\mathrm{m}$), unabhängig vom Sicherheitsabstand; Schwellwerte, Grenzfälle, Treibstoffbedingung und Reserve-Feld werden wörtlich wie in Labor 3 geprüft. Die Formatprüfung der Telemetrie bleibt in $1234{,}57\,\mathrm{m}$ Höhe. Neu prüft `test_bremspunkt` die Phase des freien Falls (kein Schub bei $2600\,\mathrm{m}$ Abstand und $50\,\mathrm{m/s}$ sowie bei $1550\,\mathrm{m}$ und $60\,\mathrm{m/s}$, Vollgas bei $1450\,\mathrm{m}$ und $60\,\mathrm{m/s}$); er akzeptiert Sicherheitsabstände zwischen etwa $54$ und $153\,\mathrm{m}$ und erkennt einen Bremsweg mit Stufe 4. Eine Variante, die das Bremsen nach dem Bremspunkt nicht mehr unterbricht (freier Fall nur bei `*out_power == 0`, wie im Kalibrierregler), besteht den Test ebenfalls und fliegt in Szenario 0 und 1 identisch. Den Studierenden erklärt das README des Pakets, warum die Reglertests in $150\,\mathrm{m}$ Höhe laufen.
+
+*Kalibrierung und Kursplan:* Der Kursplan nennt für „Bremsweg wie Labor 5“ $1323\,\mathrm{l}$ bzw. $123\,\mathrm{l}$ Rest. Diese Werte stammen vom Kalibrierregler `code/engine/referenz/regler_bremsweg.c`, der nicht die Musterlösung ist: Er rechnet den Bremsweg bis $30\,\mathrm{m/s}$ statt bis zum Stillstand, mit $20\,\mathrm{m}$ Reserve und regelt danach mit den Stufen 5 und 3. Die Musterlösung dieses Labors verwendet den spezifizierten Bremsweg bis zum Stillstand, $100\,\mathrm{m}$ Sicherheitsabstand und die Hysterese aus Labor 3 und landet in beiden Szenarien nach $66{,}3\,\mathrm{s}$ mit $-22{,}0\,\mathrm{m/s}$ ($1276\,\mathrm{l}$ bzw. $76\,\mathrm{l}$ Rest).
+
+*Grenzen des Selbsttests:* Er prüft nicht, ob `student_control.c` die Modulfunktionen tatsächlich verwendet; wer `y - 100.0` stehen lässt, besteht ihn. Lassen Sie sich deshalb in der Ergebnissicherung die Stelle zeigen. Ein fehlendes `#include "lander_physik.h"` in `student_control.c` fällt im Selbsttest nicht auf, weil der Test den Header selbst vor `student_control.c` einbindet; beim Programm warnt GCC 13 nur. Der Include-Guard wird nicht geprüft, weil der Header vorgegeben ist und doppeltes Einbinden dieses Headers auch ohne Guard keine Meldung erzeugt. `bremsweg(vs, 5)` statt `bremsweg(v, 5)` verletzt die Vorbedingung, liefert aber denselben Wert und besteht den Test (GCC warnt dann „unused variable 'v'“, falls `v` angelegt ist).
+
+*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit den Codeständen der Musterlösung, dem Aufholstand (Labor 4) bzw. den genannten Varianten; die Handrechnungen und die kontinuierliche Kontrolle des Bremspunkts wurden mit Python nachgerechnet. Der Regressionstest wurde für einen Zwischenstand nach Teil B mit `cmp` für sieben Starts geprüft. Startcode (Aufholstand und Platzhalter), Referenzlösung, Selbsttest sowie die getrennte Übersetzung werden beim Build geprüft. Der Selbsttest wurde zusätzlich gegen Fehlvarianten geprüft: Bremsweg ohne Faktor 2, `v * v / 2 * a`, `int a`, `int g`, Fehlerwert vergessen bzw. 0, Gesamtgeschwindigkeit ohne `sqrt` bzw. als Summe der Beträge, Abstand als Betrag (Test hängt), Regler mit Stufe 4, Sicherheitsabstand 0, 50 und $200\,\mathrm{m}$, Regler ohne Hysterese, `else` statt `else if`, Prognose bis $0\,\mathrm{m}$. Die Meldungen zu fehlendem `lander_physik.c`, fehlendem Include, spitzen Klammern, Rumpf im Header und fehlendem Include-Guard wurden mit GCC 13.3 und Clang 18 erzeugt; das Verhalten von GCC ab Version 14 bei impliziter Deklaration (Fehler statt Warnung) stammt aus den Versionshinweisen von GCC 14 und wurde nicht ausgeführt. Startcode, Referenzlösung, Selbsttest und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 mit `-std=c17 -Wall -Wextra -Werror -pedantic` ohne Meldung und laufen ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert. Der Code dieses Labors, `fc.exe` (einschließlich des Wortlauts seiner Meldung) und das Verhalten von `fc` in PowerShell wurden unter Windows nicht ausgeführt. macOS ist nicht geprüft.
+
+*Begriffe:* Das Blatt führt Refactoring, Modul, Unit-Test, Regressionstest, Testfall, Bremspunkt und Fehlerwert lokal ein; alle stehen auch im Kursglossar. Für die Tabelle der erwarteten Funktionswerte verwendet es bewusst „Testfalltabelle“, weil „Wertetabelle“ im Kurs die Ablaufverfolgung einer Schleife bezeichnet (Termin 4).
+:::
