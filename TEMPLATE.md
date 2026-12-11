@@ -119,7 +119,7 @@ code/labs/lab_01_hello_mars/
   tests/
 ```
 
-In diesem Kurs ist das [C-Projekt zu Labor 1](code/labs/lab_01_hello_mars/README.md) das Beispiel (C17, geprüft mit GCC 13; das Python-Beispiel des Templates wurde ersetzt). Es demonstriert übersetzbaren Startcode mit einem TODO, eine Referenzlösung mit gleichen Schnittstellen und einen Selbsttest in C mit JSON-Ergebnisprotokoll. Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
+In diesem Kurs ist das [C-Projekt zu Labor 1](code/labs/lab_01_hello_mars/README.md) das Beispiel (C17, geprüft mit GCC 13; das Python-Beispiel des Templates wurde ersetzt). Es demonstriert übersetzbaren Startcode mit einem TODO, eine Referenzlösung mit gleichen Schnittstellen und Prüfungen beim Build (Übersetzen mit `-Werror`, Läufe ohne Eingabe). Prüfprogramme für Studierende enthalten die Labore dieses Kurses bewusst nicht (siehe `code/labs/AGENTS.md`). Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
 
 ### Anleitung und Ausgangszustand
 

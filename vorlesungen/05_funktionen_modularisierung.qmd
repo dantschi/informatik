@@ -240,7 +240,7 @@ Eine Funktion mit Rückgabewert lässt sich prüfen, ohne das ganze Programm lau
 
 Wie in Termin 4 bei der Gleitkommaschleife gilt: Gleitkommaergebnisse vergleicht man nicht auf exakte Gleichheit, sondern prüft, ob sie in einem kleinen Bereich um den erwarteten Wert liegen. Der Fehlerwert −1,0 dagegen ist ein exakt darstellbarer Wert, den die Funktion unverändert zurückgibt; hier ist der Vergleich mit `!=` zuverlässig.
 
-Gute Testfälle decken mindestens drei Arten von Eingaben ab: einen gewöhnlichen Fall, einen Randfall an der Grenze der Vorbedingung, hier $h = 0$ mit dem Ergebnis 0, und eine verletzte Vorbedingung. Die Selbsttests Ihrer Labore arbeiten genau so: Sie rufen Ihre Funktionen mit festen Werten auf und vergleichen. In Labor 5 sehen Sie das zum ersten Mal für Funktionen, die Sie selbst geschrieben haben.
+Gute Testfälle decken mindestens drei Arten von Eingaben ab: einen gewöhnlichen Fall, einen Randfall an der Grenze der Vorbedingung, hier $h = 0$ mit dem Ergebnis 0, und eine verletzte Vorbedingung. So prüfen Sie in Labor 5 auch Ihre eigenen Funktionen: Sie rufen sie vorübergehend mit festen Werten auf, geben die Ergebnisse mit `printf` aus und vergleichen sie mit Ihrer Handrechnung.
 :::
 
 ## Übung A: Funktionen spezifizieren
@@ -623,7 +623,7 @@ gcc -E student_control.c | tail -20   # Ergebnis ansehen
 ::: notes
 `#include` ist keine Verknüpfung von Dateien und kein Import im Sinne anderer Programmiersprachen, sondern eine reine Textersetzung. Der Präprozessor, den Sie in Termin 1 als ersten Schritt der Werkzeugkette kennengelernt haben, ersetzt die Zeile durch den vollständigen Inhalt der angegebenen Datei, bevor der Compiler überhaupt beginnt. Enthält die eingebundene Datei selbst `#include`-Zeilen, werden auch diese ersetzt. Der Compiler bekommt am Ende eine einzige lange Datei zu sehen, die Übersetzungseinheit.
 
-Bei Anführungszeichen sucht der Präprozessor zuerst im Verzeichnis der einbindenden Datei und danach wie bei spitzen Klammern; bei spitzen Klammern sucht er in den mit `-I` angegebenen Verzeichnissen und den Systemverzeichnissen, nicht im Verzeichnis der Datei. Eigene Header schreibt man deshalb mit Anführungszeichen. Die Selbsttests der Labore übersetzen Sie mit `-I.`, damit auch eine Suche nach spitzen Klammern das aktuelle Verzeichnis einschließt.
+Bei Anführungszeichen sucht der Präprozessor zuerst im Verzeichnis der einbindenden Datei und danach wie bei spitzen Klammern; bei spitzen Klammern sucht er in den mit `-I` angegebenen Verzeichnissen und den Systemverzeichnissen, nicht im Verzeichnis der Datei. Eigene Header schreibt man deshalb mit Anführungszeichen. Mit der Option `-I.` schließt auch die Suche nach spitzen Klammern das aktuelle Verzeichnis ein.
 
 Mit der Option `-E` hält GCC nach dem Präprozessor an und gibt das Ergebnis aus. Sie können sich so ansehen, was aus Ihrer Steuerung wird: Am Anfang stehen Hunderte Zeilen aus `stdio.h`, danach die Prototypen aus `mars_lander.h` und `lander_physik.h`, ganz am Ende Ihr eigener Code. Der Befehl `tail -20` zeigt nur die letzten 20 Zeilen; unter Windows lassen Sie ihn weg und leiten die Ausgabe mit `> vorverarbeitet.txt` in eine Datei um.
 

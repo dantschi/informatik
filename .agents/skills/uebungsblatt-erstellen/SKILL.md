@@ -100,6 +100,14 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 
 ## Zusätzlicher Ablauf für Programmieraufgaben
 
+In diesem Kurs (Informatik I, Projekt „Mars Lander“) gehen die Festlegungen im
+Abschnitt „Aufbau der Labore im Kurs Informatik I“ von `code/labs/AGENTS.md` den
+folgenden allgemeinen Schritten vor: Teil A ist ein neues, einfaches,
+eigenständiges Programm zu den neuen Themen, erst danach folgt der Mars Lander;
+Laborblatt und Paket enthalten keine Prüfprogramme (keine Selbsttests, kein
+`tests/`), sondern erwartete Ausgaben. Die Schritte zu öffentlichen Tests und
+JSON-Testprotokollen entfallen dann; `lab.json` prüft Übersetzen und Läufe ohne Eingabe.
+
 1. Lege `code/labs/lab_NN_thema/` passend zur Blattkennung an. Lies bei vorhandenen
    Projekten zuerst README, Manifest und Code; erhalte Struktur und Schnittstellen.
 2. Entwickle Aufgabenstellung, öffentliche Tests und Referenzlösung gemeinsam.

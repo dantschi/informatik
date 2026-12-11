@@ -8,7 +8,7 @@ Dieser Ordner ist kein Laborpaket und wird nicht als ZIP ausgeliefert.
 
 Die Engine bleibt ab Labor 1 bis zum Testat unverändert. Änderungen nur vor
 Semesterbeginn: hier ändern, in alle Pakete kopieren, Laborblätter und
-Selbsttests prüfen.
+erwartete Ausgaben prüfen.
 
 ```bash
 for d in ../labs/*/starter; do cp mars_lander_engine.c mars_lander.h "$d"/; done
@@ -127,7 +127,7 @@ Geprüft unter Linux mit GCC 13.3 (auch mit `-fsanitize=address,undefined`)
 und Clang 18, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` bei
 `-O0` bis `-O3`; MinGW-GCC 13 übersetzt (ebenfalls `-O0` bis `-O3`). Unter Windows
 (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am
-04.12.2026 ausgeführt, einschließlich Startmeldung mit ENTER und Selbsttest; die
+04.12.2026 ausgeführt, einschließlich Startmeldung mit ENTER; die
 Animation läuft bei ausreichend großem Terminal stabil. macOS ist nicht geprüft. Die Ergebnisse sind auf derselben Plattform reproduzierbar;
 zwischen Plattformen können sich `sin` und `cos` in der letzten Stelle
 unterscheiden.
