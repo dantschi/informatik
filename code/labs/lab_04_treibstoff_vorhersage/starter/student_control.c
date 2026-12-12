@@ -6,9 +6,9 @@
 // Diese Datei ist der Aufholstand: der Pflichtstand von Labor 3 (Teile A bis
 // D) mit den TODOs für Labor 4. Haben Sie Labor 3 vollständig bearbeitet,
 // arbeiten Sie stattdessen mit Ihrer eigenen student_control.c weiter
-// (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt (Teile A
-// bis D); alle Ergänzungen gehören in student_init() am Ende der Datei.
-// Starten Sie mit
+// (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt: Teil A
+// betrifft verlustleistung.c, die Teile B bis D diese Datei; alle
+// Ergänzungen gehören in student_init() am Ende der Datei. Starten Sie mit
 //   ./lander --ohne-animation
 
 // Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
@@ -58,10 +58,11 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)vs;
     (void)fuel;
 
-    // TODO Teil A: flugzeit auf 0.0 setzen (ohne "double" davor) und die
-    //              Kopfzeile der Prognose mit dem Startzustand ausgeben.
-    // TODO Teil B: dt, verbrauch und rest anlegen; mit einer for-Schleife
-    //              über 100 Schritte prüfen, ob 10 s Vollgas reichen.
+    // TODO Teil B: flugzeit auf 0.0 setzen (ohne "double" davor) und die
+    //              Kopfzeile der Prognose mit dem Startzustand ausgeben;
+    //              dann dt, verbrauch und rest anlegen und mit einer
+    //              for-Schleife über 100 Schritte prüfen, ob 10 s Vollgas
+    //              reichen.
     // TODO Teil C: mit einer while-Schleife die Brenndauer bei Vollgas
     //              zählen.
     // TODO Teil D: mit einer while-Schleife den freien Fall bis zur

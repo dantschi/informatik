@@ -11,11 +11,10 @@ Labor 1.
 ```text
 lab_02_freier_fall/
   README.md                     diese Anleitung
+  starter/fallrechner.c         eigenständiges Programm – Teil A
   starter/mars_lander.h         Schnittstelle (wie in Labor 1)
   starter/mars_lander_engine.c  Simulator v2.0 – nicht verändern
-  starter/student_control.c     Ihre Steuerung – Teile A bis C
-  starter/fallrechner.c         eigenständiges Programm – Teil D
-  tests/pruefe_labor02.c        Selbsttest – nicht verändern
+  starter/student_control.c     Ihre Steuerung – Teile B bis D
 ```
 
 Engine und Schnittstelle sind dieselben wie in Labor 1. Verwenden Sie die neue
@@ -29,14 +28,37 @@ Labor weiter. Die Pakete der Labore 3 bis 8 enthalten zusätzlich den
 Pflichtstand des vorherigen Labors (Aufholstand), falls Ihr eigener Stand
 unvollständig ist.
 
-## Übersetzen und starten
+Die Befehle verwenden die Schreibweise für macOS und Linux; unter Windows
+starten Sie Programme in PowerShell mit `.\programm.exe`.
 
-Wechseln Sie im Terminal in den Ordner `starter`. Die Befehle verwenden die
-Schreibweise für macOS und Linux; unter Windows starten Sie Programme in
-PowerShell mit `.\programm.exe`.
+## Teil A: Fallrechner
+
+Der Fallrechner ist ein eigenes Programm mit eigener Funktion `main`. Er liest
+eine Fallhöhe in Metern ein und berechnet Fallzeit und Aufprallgeschwindigkeit
+im freien Fall auf dem Mars.
 
 ```bash
 cd lab_02_freier_fall/starter
+gcc -std=c17 -Wall -Wextra fallrechner.c -o fallrechner -lm
+./fallrechner
+```
+
+Im Ausgangszustand gibt das Programm nur die Eingabeaufforderung aus. Nach
+den TODOs A1 bis A3 erwartete Ausgaben (nach `Fallhoehe in m: `):
+
+| Eingabe | Ausgabe | Rückgabewert |
+|---|---|---|
+| `2600` | `Fallzeit: 37.4 s, Aufprall mit 138.9 m/s` | 0 |
+| `100` | `Fallzeit: 7.3 s, Aufprall mit 27.2 m/s` | 0 |
+| `0` | `Fallzeit: 0.0 s, Aufprall mit 0.0 m/s` | 0 |
+| `abc` | `Ungueltige Eingabe` | 1 |
+
+Den Rückgabewert zeigt unter Linux und macOS `echo $?` an, in PowerShell
+`$LASTEXITCODE`.
+
+## Teile B bis D: Telemetrie im Mars Lander
+
+```bash
 gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
 ./lander --ohne-animation
 ```
@@ -50,46 +72,16 @@ Programm auf ENTER, ohne dass Sie die Aufforderung sehen. Ohne die Option
 läuft nach ENTER die Animation; Ihre Telemetrie erscheint dann unter der
 Statuszeile, wenn das Terminal mindestens 30 Zeilen hoch ist.
 
-Der Fallrechner aus Teil D ist ein eigenes Programm:
+Nach Teil C beginnt das Protokoll mit diesen Zeilen; die Zeile für
+t = 10.0 s ist die 101. Zeile:
 
-```bash
-gcc -std=c17 -Wall -Wextra fallrechner.c -o fallrechner -lm
-./fallrechner
+```text
+t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
+t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s
+t =   0.2 s | H =  2699.9 m | Abstand =  2599.9 m | V =    -0.7 m/s
+t =  10.0 s | H =  2512.6 m | Abstand =  2412.6 m | V =   -37.1 m/s
 ```
 
-## Selbsttest
-
-Aus dem Ordner `starter`:
-
-```bash
-gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor02.c -o pruefe -lm
-./pruefe
-```
-
-Im Ausgangszustand meldet der Test absichtlich drei offene Punkte und endet
-mit Rückgabewert 1:
-
-```json
-{"tests": 4, "failures": ["test_telemetrie", "test_fallrechner", "test_fallrechner_eingabefehler"], "errors": []}
-```
-
-| Test | prüft |
-|---|---|
-| `test_kein_schub` | Schub und Winkel bleiben 0 (freier Fall) |
-| `test_telemetrie` | genau eine Zeile je Aufruf; für `y = 1234.57` und `vs = -12.34` erscheinen `3.3 s`, `1234.6 m`, `1134.6 m` und `-12.3 m/s`, ohne falsches Vorzeichen bei Zeit oder Abstand |
-| `test_fallrechner` | Eingabe `2600` ergibt `37.4 s` und `138.9 m/s`, Rückgabewert 0 |
-| `test_fallrechner_eingabefehler` | Eingabe `abc` endet mit Rückgabewert 1 |
-
-Nach den Teilen A, B und D lautet die Ausgabe:
-
-```json
-{"tests": 4, "failures": [], "errors": []}
-```
-
-Der Test bindet Ihre beiden Dateien direkt ein und leitet `printf` in einen
-Puffer um. Verwenden Sie für Ihre Ausgaben deshalb `printf` und lassen Sie die
-Funktionsköpfe (`student_control_logic`, `student_init`, `student_finish`,
-`int main(void)`) unverändert. Er legt
-kurzzeitig die Datei `pruefe_eingabe.txt` an. Der Selbsttest prüft nur diese
-vier Punkte; er ersetzt nicht Ihre Beobachtungen und Erklärungen im Labor. Das
-Paket enthält keine Musterlösung.
+Das Format dieser Zeile bleibt in allen folgenden Laboren am Anfang der
+Telemetriezeile erhalten. Stimmen Ihre Zeilen überein, ist Ihr Stand
+vollständig für Labor 3. Das Paket enthält keine Musterlösung.

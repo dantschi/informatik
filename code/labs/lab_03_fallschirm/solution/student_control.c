@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include "mars_lander.h"
 
-// Labor 3: Der Fallschirm – Referenzlösung (Teile A bis D)
+// Labor 3: Der Fallschirm – Referenzlösung (Teile B bis E; Teil A ist das
+// eigenständige Programm bodenkontakt.c)
 
-// Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;

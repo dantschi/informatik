@@ -6,7 +6,7 @@
 // Die Sonde fällt ohne Schub. Ihre Steuerung gibt in jedem Simulationsschritt
 // (alle 0,1 s) eine Telemetriezeile aus. Starten Sie mit
 //   ./lander --ohne-animation
-// Die Aufgaben stehen im Laborblatt (Teile A bis C).
+// Die Aufgaben stehen im Laborblatt (Teile B bis D).
 
 void student_control_logic(double x, double y, double hs, double vs,
                            int fuel, int *out_power, int *out_angle) {
@@ -18,12 +18,12 @@ void student_control_logic(double x, double y, double hs, double vs,
     (void)vs;
     (void)fuel;
 
-    // TODO Teil B: Variablen g, boden_y, abstand und t anlegen. Sie stehen
+    // TODO Teil C: Variablen g, boden_y, abstand und t anlegen. Sie stehen
     //              hier, oberhalb der Ausgabe, weil eine Variable vor ihrer
     //              Verwendung deklariert sein muss.
 
-    // TODO Teil A: Telemetriezeile mit Höhe y und Geschwindigkeit vs ausgeben.
-    //              In Teil B um Flugzeit t und Abstand erweitern.
+    // TODO Teil B: Telemetriezeile mit Höhe y und Geschwindigkeit vs ausgeben.
+    //              In Teil C um Flugzeit t und Abstand erweitern.
 
     *out_power = 0;   // freier Fall: kein Schub
     *out_angle = 0;

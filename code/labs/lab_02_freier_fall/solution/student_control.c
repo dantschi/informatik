@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "mars_lander.h"
 
-// Labor 2: Der freie Fall – Referenzlösung (Teile A und B)
+// Labor 2: Der freie Fall – Referenzlösung (Teile B und C)
 
 void student_control_logic(double x, double y, double hs, double vs,
                            int fuel, int *out_power, int *out_angle) {

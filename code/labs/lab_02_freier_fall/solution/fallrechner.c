@@ -1,4 +1,4 @@
-// fallrechner.c – Labor 2, Teil D (Referenzlösung)
+// fallrechner.c – Labor 2, Teil A (Referenzlösung)
 // Liest eine Fallhöhe in m ein und berechnet Fallzeit und Aufprall-
 // geschwindigkeit im freien Fall auf dem Mars (ohne Luftwiderstand).
 #include <stdio.h>

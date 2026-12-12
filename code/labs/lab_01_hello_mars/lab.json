@@ -10,14 +10,13 @@
     "starter/hello.c",
     "starter/mars_lander.h",
     "starter/mars_lander_engine.c",
-    "starter/student_control.c",
-    "tests/pruefe_labor01.c"
+    "starter/student_control.c"
   ],
-  "solution_files": ["solution/student_control.c"],
+  "solution_files": ["solution/hello.c", "solution/student_control.c"],
   "checks": [
     {
       "name": "hello_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "../starter/hello.c", "-o", "hello"],
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "hello.c", "-o", "hello"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
     },
@@ -38,24 +37,6 @@
       "command": ["./lander", "--ohne-animation"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../tests/pruefe_labor01.c", "student_control.c", "-o", "pruefe", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest",
-      "command": ["./pruefe"],
-      "starter": {
-        "exit_code": 1,
-        "json": {"tests": 2, "failures": ["test_kein_absturz"], "errors": []}
-      },
-      "solution": {
-        "exit_code": 0,
-        "json": {"tests": 2, "failures": [], "errors": []}
-      }
     }
   ]
 }

@@ -10,10 +10,16 @@
     "starter/mars_lander.h",
     "starter/mars_lander_engine.c",
     "starter/student_control.c",
-    "tests/pruefe_labor03.c"
+    "starter/bodenkontakt.c"
   ],
-  "solution_files": ["solution/student_control.c"],
+  "solution_files": ["solution/student_control.c", "solution/bodenkontakt.c"],
   "checks": [
+    {
+      "name": "bodenkontakt_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "bodenkontakt.c", "-o", "bodenkontakt"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
     {
       "name": "lander_uebersetzen",
       "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "-o", "lander", "-lm"],
@@ -31,24 +37,6 @@
       "command": ["./lander", "--ohne-animation", "--szenario", "1"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../tests/pruefe_labor03.c", "-o", "pruefe", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest",
-      "command": ["./pruefe"],
-      "starter": {
-        "exit_code": 1,
-        "json": {"tests": 8, "failures": ["test_flugzeit", "test_einschalten", "test_ausschalten", "test_hysterese", "test_reserve", "test_landung"], "errors": []}
-      },
-      "solution": {
-        "exit_code": 0,
-        "json": {"tests": 8, "failures": [], "errors": []}
-      }
     }
   ]
 }

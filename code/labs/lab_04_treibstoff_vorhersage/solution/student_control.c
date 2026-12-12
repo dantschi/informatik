@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include "mars_lander.h"
 
-// Labor 4: Treibstoff-Vorhersage – Referenzlösung (Teile A bis D)
+// Labor 4: Treibstoff-Vorhersage – Referenzlösung (Teile B bis D);
+// Teil A ist das eigenständige Programm verlustleistung.c.
 
 // Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
@@ -49,8 +50,9 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)x;
     (void)hs;
 
-    // Teil A: Anfangszustand der Flugzeit. Wichtig, sobald in einem
-    // Programmlauf mehr als ein Flug stattfindet, etwa im Selbsttest.
+    // Teil B: Anfangszustand des Flugs. Die Initialisierung bei der
+    // Definition geschieht nur einmal beim Programmstart, der Flug
+    // beginnt dagegen mit diesem Aufruf.
     flugzeit = 0.0;
     printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
            y, vs, fuel);

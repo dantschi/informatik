@@ -11,13 +11,15 @@ aus Labor 2.
 ```text
 lab_03_fallschirm/
   README.md                     diese Anleitung
+  starter/bodenkontakt.c        eigenständiges Programm für Teil A
   starter/mars_lander.h         Schnittstelle (wie in Labor 1 und 2)
   starter/mars_lander_engine.c  Simulator v2.0 – nicht verändern
   starter/student_control.c     Aufholstand: Pflichtstand von Labor 2
-  tests/pruefe_labor03.c        Selbsttest – nicht verändern
 ```
 
-Engine und Schnittstelle sind dieselben wie in Labor 1 und 2.
+Engine und Schnittstelle sind dieselben wie in Labor 1 und 2. Teil A
+bearbeiten Sie in `bodenkontakt.c`, die Teile B bis E in
+`student_control.c`.
 
 ## Eigene Datei oder Aufholstand
 
@@ -30,8 +32,28 @@ Sie ihn, wenn Ihr eigener Stand unvollständig ist; Sie finden ihn bei Bedarf
 wieder in diesem ZIP-Archiv. Das Laborblatt beschreibt alle Arbeitsschritte
 so, dass Sie sie auch ohne TODO-Markierungen in Ihrer eigenen Datei finden.
 
-Ob Ihr Stand vollständig ist, zeigt der Selbsttest (unten): Er darf vor
-Beginn der Arbeit `test_telemetrie` nicht melden.
+Ob Ihr Stand vollständig ist, zeigt seine Ausgabe (Befehle unten). GCC
+übersetzt ohne Warnung, und `telemetrie.txt` beginnt mit diesen Zeilen:
+
+```text
+t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
+t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s
+t =   0.2 s | H =  2699.9 m | Abstand =  2599.9 m | V =    -0.7 m/s
+```
+
+Nach 374 Telemetriezeilen endet die Datei mit dem freien Fall:
+
+```text
+t =  37.3 s | H =   111.5 m | Abstand =    11.5 m | V =  -138.4 m/s
+
+>>> CRASH! <<<
+Grund: Zu schnell (Max vertikal 40).
+Endzustand nach 37.4 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -138.8 | Fuel: 1500
+```
+
+`t =  -0.0 s` in der ersten Zeile und zusätzliche Felder am Zeilenende aus
+den Zusatzaufgaben von Labor 2 sind in Ordnung. Weicht sonst etwas ab,
+nehmen Sie den Aufholstand; er liefert genau diese Ausgabe.
 
 ## Übersetzen und starten
 
@@ -39,8 +61,23 @@ Wechseln Sie im Terminal in den Ordner `starter`. Die Befehle verwenden die
 Schreibweise für macOS und Linux; unter Windows starten Sie Programme in
 PowerShell mit `.\programm.exe`.
 
+Teil A, das eigenständige Programm:
+
 ```bash
 cd lab_03_fallschirm/starter
+gcc -std=c17 -Wall -Wextra bodenkontakt.c -o bodenkontakt
+./bodenkontakt
+```
+
+Es fragt nach Höhe und den beiden Sensorwerten, etwa `0.4 1 1`. Ohne
+Tippen geht es mit `echo "0.4 1 1" | ./bodenkontakt`, in PowerShell mit
+`"0.4 1 1" | .\bodenkontakt.exe`. Den Rückgabewert zeigt danach
+`echo $?` bzw. `$LASTEXITCODE`. Die Testeingaben mit den erwarteten
+Ausgaben stehen im Laborblatt, Teil A.
+
+Teile B bis E, der Lander:
+
+```bash
 gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
 ./lander --ohne-animation > telemetrie.txt
 ```
@@ -55,48 +92,30 @@ Treibstoff:
 ./lander --ohne-animation --szenario 1 > telemetrie1.txt
 ```
 
-## Selbsttest
+## Kontrolle
 
-Aus dem Ordner `starter`:
+Ob Ihr Programm richtig arbeitet, prüfen Sie mit den erwarteten Ausgaben im
+Laborblatt: einer Tabelle mit
+Testeingaben für Teil A und für die Teile B bis E mit Telemetriezeilen,
+Endergebnissen und der Zahl der Schaltvorgänge. Die Schaltvorgänge zählen
+Sie in VS Code mit der Suche (Strg+F bzw. Cmd+F) und eingeschalteten
+regulären Ausdrücken (Schaltfläche `.*`): Der Ausdruck
 
-```bash
-gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor03.c -o pruefe -lm
-./pruefe
+```text
+Schub = 0.*\n.*Schub = 5
 ```
 
-Mit dem Aufholstand oder einem vollständigen eigenen Stand aus Labor 2 meldet
-der Test absichtlich sechs offene Punkte und endet mit Rückgabewert 1:
+findet zwei aufeinanderfolgende Zeilen, in denen der Schub von 0 auf 5
+wechselt; das Suchfeld zeigt die Anzahl der Treffer.
 
-```json
-{"tests": 8, "failures": ["test_flugzeit", "test_einschalten", "test_ausschalten", "test_hysterese", "test_reserve", "test_landung"], "errors": []}
+Nach Teil E landet die Sonde in Szenario 0 mit diesem Endergebnis:
+
+```text
+>>> ERFOLG! Der Adler ist gelandet! <<<
+Endzustand nach 106.6 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -28.6 | Fuel: 1133
 ```
 
-| Test | prüft |
-|---|---|
-| `test_telemetrie` | Vertrag aus Labor 2: genau eine Zeile je Aufruf, beginnend mit `t = `; für `y = 1234.57` und `vs = -50` erscheinen `1234.6 m`, `1134.6 m` und `-50.0 m/s` |
-| `test_flugzeit` | die ersten beiden Aufrufe zeigen `t =   0.0 s` und `t =   0.1 s` (gezählte Flugzeit) |
-| `test_einschalten` | Schub 0 wird bei `vs = -30.1` zu 5, bei genau `-30.0` nicht; Winkel 0 |
-| `test_ausschalten` | Schub 5 wird bei `vs = -19.9` zu 0, bei genau `-20.0` nicht |
-| `test_hysterese` | bei `vs = -25` bleibt Schub 5 bei 5 und Schub 0 bei 0 |
-| `test_kein_treibstoff` | bei `fuel = 0` und `vs = -50` wird Schub 5 zu 0 |
-| `test_reserve` | bei 99 l enthält die Zeile `RESERVE`, bei 100 l nicht; die Zeile zeigt den neuen Stellwert als `Schub = ...` hinter den Feldern aus Labor 2 |
-| `test_landung` | der Flug in Szenario 0 endet mit einer Landung |
-
-Nach den Teilen A bis D lautet die Ausgabe:
-
-```json
-{"tests": 8, "failures": [], "errors": []}
-```
-
-Der Test bindet die Engine und Ihre `student_control.c` direkt ein und leitet
-`printf` in Ihrer Datei in einen Puffer um. Verwenden Sie für Ihre Ausgaben
-deshalb `printf`, lassen Sie die Funktionsköpfe (`student_control_logic`,
-`student_init`, `student_finish`) unverändert und geben Sie im Befehl keine
-weiteren Dateien an. Weil die Engine mit eingebunden ist, dürfen Namen, die
-Sie außerhalb von Funktionen vergeben (wie `flugzeit`), nicht mit Namen der
-Engine übereinstimmen; meldet nur der Selbsttest einen Fehler wie
-`conflicting types for ...` oder `redefinition of ...`, wählen Sie einen
-anderen Namen.
-
-Der Selbsttest prüft nur diese acht Punkte; er ersetzt nicht Ihre
-Beobachtungen und Erklärungen im Labor. Das Paket enthält keine Musterlösung.
+Ihre `student_control.c` ist der Ausgangspunkt für Labor 4. Lassen Sie die
+Funktionsköpfe (`student_control_logic`, `student_init`, `student_finish`)
+unverändert, und behalten Sie den Anfang der Telemetriezeile bei; neue
+Felder kommen hinten dazu. Das Paket enthält keine Musterlösung.

@@ -8,26 +8,25 @@
 #include "lander_physik.h"     // eigene Schnittstelle: LANDEZONE_HOEHE und
                                // die Deklarationen zum Vergleich
 
-// --- HIER PROGRAMMIEREN SIE (Labor 5, Teil A) ---
+// --- HIER PROGRAMMIEREN SIE (Labor 5, Teil B) ---
 // Die drei Funktionen sind Platzhalter: Sie lassen sich übersetzen,
-// liefern aber 0.0. Der Selbsttest meldet sie deshalb als failures.
-// Ersetzen Sie jeweils die Zeilen mit (void) und return 0.0 durch die
-// Berechnung nach der Spezifikation.
+// liefern aber 0.0. Ersetzen Sie jeweils die Zeilen mit (void) und
+// return 0.0 durch die Berechnung nach der Spezifikation.
 
 double gesamtgeschwindigkeit(double hs, double vs) {
     (void)hs;
     (void)vs;
-    return 0.0;   // TODO Teil A: Betrag der Geschwindigkeit mit sqrt
+    return 0.0;   // TODO Teil B: Betrag der Geschwindigkeit mit sqrt
 }
 
 double abstand_ueber_grund(double y) {
     (void)y;
-    return 0.0;   // TODO Teil A: Abstand über der Landezone
+    return 0.0;   // TODO Teil B: Abstand über der Landezone
 }
 
 double bremsweg(double v, int stufe) {
     (void)v;
     (void)stufe;
-    return 0.0;   // TODO Teil A: Fehlerwert -1.0 für stufe <= g,
+    return 0.0;   // TODO Teil B: Fehlerwert -1.0 für stufe <= g,
                   //              sonst v * v / (2 * (stufe - g))
 }
