@@ -11,7 +11,7 @@
 // Ergänzungen gehören in student_init() am Ende der Datei. Starten Sie mit
 //   ./lander --ohne-animation
 
-// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;

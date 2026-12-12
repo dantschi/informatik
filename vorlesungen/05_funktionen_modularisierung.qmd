@@ -416,7 +416,7 @@ Derselbe Name darf in verschiedenen Gültigkeitsbereichen für verschiedene Vari
 
 Der Ablauf: `main` setzt sein `n` auf 5 und ruft `f(n)` auf. Der Parameter `n` von `f` erhält eine Kopie, 5, wird um 10 erhöht und als 15 ausgegeben. Zurück in `main` ist das lokale `n` unverändert 5. Die globale Variable wird an keiner Stelle verwendet und bleibt 1.
 
-Solche Verdeckungen sind erlaubt, aber eine häufige Fehlerquelle; genau diesen Fehler haben Sie in Labor 4 in Teil A beobachtet, als `double flugzeit = 0.0;` in `student_init()` eine neue lokale Variable anlegte, statt die globale zurückzusetzen. GCC warnt vor Verdeckungen nur mit der zusätzlichen Option `-Wshadow`. Die beste Vorbeugung sind sprechende, verschiedene Namen und möglichst wenige globale Variablen.
+Solche Verdeckungen sind erlaubt, aber eine häufige Fehlerquelle; Labor 4 nennt genau diesen Fehler unter den häufigen Fehlerquellen: `double flugzeit = 0.0;` in `student_init()` legt eine neue lokale Variable an, statt die globale zurückzusetzen. GCC warnt vor Verdeckungen nur mit der zusätzlichen Option `-Wshadow`. Die beste Vorbeugung sind sprechende, verschiedene Namen und möglichst wenige globale Variablen.
 :::
 
 ## Globale Variablen: bequem, aber riskant

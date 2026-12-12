@@ -1055,7 +1055,7 @@ Das Übungsblatt 2 enthält bewusst nur wenige Aufgaben; sie entsprechen in Form
 
 Aufgabe 4 verlangt die exakte Ausgabe eines kurzen Programms mit Ganzzahldivision, Rest, gemischten Ausdrücken und Umwandlungsangaben, einschließlich der Leerzeichen. Arbeiten Sie mit der Tabelle aus Typ und Wert, die Sie in Übung B verwendet haben, und prüfen Sie Ihr Ergebnis erst danach am Rechner. Aufgabe 5 verlangt ein vollständiges kleines Programm auf Papier: zwei Werte einlesen, den Rückgabewert prüfen, mit `double` rechnen, in Stunden und Minuten zerlegen und formatiert ausgeben. Schreiben Sie es zuerst ohne Rechner wie in der Klausur; übersetzen und testen Sie es anschließend mit den angegebenen Testfällen.
 
-Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Laborblatts. Sie erweitern dort die Steuerung um eine Telemetrieausgabe. Verwenden Sie die neue `student_control.c` aus dem Paket; sie enthält die Markierungen `TODO Teil A` und `TODO Teil B`, auf die sich das Laborblatt bezieht. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit, damit wir den Umfang kalibrieren können.
+Laden Sie vor Labor 2 das Startcode-Paket herunter und lesen Sie Teil A des Laborblatts. Dort schreiben Sie zuerst ein kleines eigenständiges Programm, den Fallrechner mit Eingabe über `scanf`; erst danach erweitern Sie die Steuerung um eine Telemetrieausgabe. Verwenden Sie die neue `student_control.c` aus dem Paket; sie enthält die Markierungen `TODO Teil B` und `TODO Teil C`, auf die sich das Laborblatt bezieht. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit, damit wir den Umfang kalibrieren können.
 :::
 
 ## Ausblick

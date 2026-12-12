@@ -4,7 +4,7 @@ Diese Regeln ergänzen die [Projektregeln](../../AGENTS.md) und die jeweils pass
 
 ## Aufbau und Lernziel
 
-- Ordne jedes Projekt über dieselbe Blattkennung zu: `code/labs/lab_NN_thema/` gehört zu `labs/lab_NN_thema.qmd`. Verwende `README.md`, `lab.json`, `starter/`, `solution/` und `tests/` gemäß [technischer Anleitung](../../TEMPLATE.md#programmieraufgaben-mit-startcode).
+- Ordne jedes Projekt über dieselbe Blattkennung zu: `code/labs/lab_NN_thema/` gehört zu `labs/lab_NN_thema.qmd`. Verwende `README.md`, `lab.json`, `starter/`, `solution/` und optional `tests/` (in diesem Kurs nicht verwendet, siehe unten) gemäß [technischer Anleitung](../../TEMPLATE.md#programmieraufgaben-mit-startcode).
 - Halte Aufgabenstellung, nummerierte TODOs, vorgegebene Schnittstellen und Tests konsistent. Beschreibe in der aufgabenspezifischen README Einrichtung, genaue Befehle, erlaubte Änderungen, erwartete Ergebnisse und den Ausgangszustand. Berücksichtige Bearbeitungszeit und Vorkenntnisse.
 - Beabsichtigt unvollständiger Startcode ist für seinen Lehrzweck korrekt. TODOs dürfen offen bleiben und sind bei Review, Build oder allgemeiner Fehlerbehebung nicht eigenmächtig zu lösen. Eine ausdrücklich beauftragte Bearbeitung der Übungsaufgabe darf sie dagegen ausfüllen.
 - Startcode muss standardmäßig übersetzbar bzw. importierbar sein. Noch fehlende Funktionen dürfen klar gekennzeichnete Fehler auslösen. Sind Übersetzungsfehler selbst Teil des Lernziels, dokumentiere und prüfe genau diesen abweichenden Ausgangszustand.

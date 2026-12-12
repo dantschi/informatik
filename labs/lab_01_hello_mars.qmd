@@ -130,7 +130,7 @@ Laden Sie zuerst [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.z
 
 a) Woran erkennt `printf`, wo eine neue Zeile beginnt? Hätte auch ein einziger Aufruf genügt?
 
-b) Was ist in `hello.i` aus Ihren Kommentaren und aus der Zeile `#include <stdio.h>` geworden?
+b) Was ist in `hello.i` aus Ihren Kommentaren geworden? (Den übrigen Inhalt von `hello.i` und `hello.s` untersuchen Sie in Aufgabe 7 des Übungsblatts 1.)
 
 c) Welcher Text erscheint in Schritt 3? Erklären Sie das. Welche Befehle aus Schritt 2 müssen Sie mindestens wiederholen, damit die Änderung im Programm ankommt?
 
@@ -150,7 +150,7 @@ int main(void)
 
 a) Eine neue Zeile beginnt nach jeder Escape-Sequenz `\n`, nicht nach jedem Aufruf von `printf`. Ein einziger Aufruf mit drei `\n` hätte genügt; ebenso könnte ein Aufruf eine halbe Zeile ausgeben und der nächste sie beenden.
 
-b) Die Kommentare sind verschwunden: Der Präprozessor ersetzt sie durch Leerraum, hier drei Leerzeilen; der Compiler bekommt sie nie zu sehen. An der Stelle von `#include <stdio.h>` steht der Inhalt der Datei `stdio.h` und der Dateien, die sie ihrerseits einbindet: mehrere Hundert Zeilen mit Deklarationen, darunter die von `printf`. Ihr eigener Code steht am Ende der Datei. Zeilen, die mit `#` beginnen, sind Herkunftsangaben aus Dateiname und Zeilennummer, damit spätere Meldungen auf die richtige Zeile in `hello.c` verweisen.
+b) Die Kommentare sind verschwunden: Der Präprozessor ersetzt sie durch Leerraum, hier drei Leerzeilen; der Compiler bekommt sie nie zu sehen. Ihr eigener Code steht am Ende der Datei; die vielen Zeilen davor sind Gegenstand von Aufgabe 7 des Übungsblatts 1.
 
 c) Es erscheint der alte Text. `gcc hello.o -o hello` ruft nur noch den Linker auf; er bindet die Objektdatei, die in Schritt 2 aus dem alten Quelltext entstanden ist. Die Änderung steht nur in `hello.c` und erreicht das Programm erst, wenn die Quelldatei neu übersetzt wird: mindestens `gcc -std=c17 -c hello.c -o hello.o` und danach `gcc hello.o -o hello`. Der Befehl mit `-c` durchläuft Präprozessor, Compiler und Assembler in einem; `hello.i` und `hello.s` werden dafür nicht gebraucht. Gleichwertig ist der vollständige Befehl aus der Vorbereitung, der alle Schritte auf einmal ausführt. Bei mehreren Quelldateien gilt dasselbe: Eine geänderte Datei wird neu übersetzt, danach wird neu gebunden.
 

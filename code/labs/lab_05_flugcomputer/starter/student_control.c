@@ -5,7 +5,7 @@
 
 // --- HIER PROGRAMMIEREN SIE ---
 // Labor 5: Refactoring – Der Flugcomputer
-// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 4 (Teile A bis
+// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 4 (Teile B bis
 // D) mit den TODOs für Labor 5. Haben Sie Labor 4 vollständig bearbeitet,
 // arbeiten Sie stattdessen mit Ihrer eigenen student_control.c weiter
 // (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt: Teil A ist
@@ -14,7 +14,7 @@
 // lander_physik.c zusätzlich im Übersetzungsbefehl. Starten Sie mit
 //   ./lander --ohne-animation
 
-// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;
@@ -65,8 +65,9 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)x;
     (void)hs;
 
-    // Labor 4, Teil A: Anfangszustand der Flugzeit. Wichtig, sobald in einem
-    // Programmlauf mehr als ein Flug stattfindet.
+    // Labor 4, Teil B: Anfangszustand des Flugs. Die Initialisierung bei der
+    // Definition geschieht nur einmal beim Programmstart, der Flug
+    // beginnt dagegen mit diesem Aufruf.
     flugzeit = 0.0;
     printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
            y, vs, fuel);

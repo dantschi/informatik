@@ -4,7 +4,7 @@
 // Labor 4: Treibstoff-Vorhersage – Referenzlösung (Teile B bis D);
 // Teil A ist das eigenständige Programm verlustleistung.c.
 
-// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;

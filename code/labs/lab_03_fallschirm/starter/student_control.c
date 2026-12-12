@@ -3,8 +3,8 @@
 
 // --- HIER PROGRAMMIEREN SIE ---
 // Labor 3: Der Fallschirm
-// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 2 (Teile A und
-// B) mit den TODOs für Labor 3. Haben Sie Labor 2 vollständig bearbeitet,
+// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 2 (Teile B und
+// C) mit den TODOs für Labor 3. Haben Sie Labor 2 vollständig bearbeitet,
 // arbeiten Sie stattdessen mit Ihrer eigenen student_control.c weiter
 // (Laborblatt, Vorbereitung). Die Aufgaben für diese Datei stehen im
 // Laborblatt (Teile B bis E); Teil A ist das eigenständige Programm
