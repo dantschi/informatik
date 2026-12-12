@@ -5,15 +5,16 @@
 
 // --- HIER PROGRAMMIEREN SIE ---
 // Labor 5: Refactoring – Der Flugcomputer
-// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 4 (Teile A bis
+// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 4 (Teile B bis
 // D) mit den TODOs für Labor 5. Haben Sie Labor 4 vollständig bearbeitet,
 // arbeiten Sie stattdessen mit Ihrer eigenen student_control.c weiter
-// (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt: Teil A
-// betrifft lander_physik.c, die Teile B und D diese Datei. Ab Teil B steht
+// (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt: Teil A ist
+// ein eigenes Programm (heizung.c, widerstand.c), Teil B betrifft vor allem
+// lander_physik.c, die Teile B bis D diese Datei. Ab Teil B steht
 // lander_physik.c zusätzlich im Übersetzungsbefehl. Starten Sie mit
 //   ./lander --ohne-animation
 
-// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;
@@ -23,7 +24,7 @@ void student_control_logic(double x, double y, double hs, double vs,
     (void)x;
     (void)hs;
 
-    // TODO Teil B: abstand mit abstand_ueber_grund(y) berechnen und
+    // TODO Teil C: abstand mit abstand_ueber_grund(y) berechnen und
     //              boden_y löschen.
     double boden_y = 100.0;    // Höhe der Landezone in m
     double abstand = y - boden_y;
@@ -64,8 +65,9 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)x;
     (void)hs;
 
-    // Labor 4, Teil A: Anfangszustand der Flugzeit. Wichtig, sobald in einem
-    // Programmlauf mehr als ein Flug stattfindet, etwa im Selbsttest.
+    // Labor 4, Teil B: Anfangszustand des Flugs. Die Initialisierung bei der
+    // Definition geschieht nur einmal beim Programmstart, der Flug
+    // beginnt dagegen mit diesem Aufruf.
     flugzeit = 0.0;
     printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
            y, vs, fuel);
@@ -102,7 +104,7 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
 
     // Labor 4, Teil D: freier Fall ohne Schub im Schrittverfahren der
     // Engine, bis die Höhe der Landezone erreicht oder unterschritten ist.
-    // TODO Teil B: die Bedingung der Schleife mit abstand_ueber_grund(h)
+    // TODO Teil C: die Bedingung der Schleife mit abstand_ueber_grund(h)
     //              formulieren und boden_y löschen.
     double g = SCHWERKRAFT_MARS;       // Fallbeschleunigung in m/s^2
     double boden_y = 100.0;            // Höhe der Landezone in m

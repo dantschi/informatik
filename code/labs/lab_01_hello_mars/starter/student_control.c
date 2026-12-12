@@ -3,7 +3,7 @@
 
 // --- HIER PROGRAMMIEREN SIE ---
 // Labor 1:
-// 1. Übersetzen Sie das Programm und schauen Sie zu, wie die Sonde abstürzt.
+// 1. Teil B: Übersetzen Sie das Programm und sehen Sie zu, wie die Sonde abstürzt.
 // 2. TODO Teil C: Setzen Sie unten den Schub auf Vollgas (Schubstufe 5).
 //    HINWEIS: *out_power ist ein Zeiger. Um den Wert zu setzen, schreiben Sie:
 //             *out_power = 5;  (mit dem Stern davor!)

@@ -10,11 +10,16 @@
     "starter/mars_lander.h",
     "starter/mars_lander_engine.c",
     "starter/student_control.c",
-    "starter/fallrechner.c",
-    "tests/pruefe_labor02.c"
+    "starter/fallrechner.c"
   ],
   "solution_files": ["solution/student_control.c", "solution/fallrechner.c"],
   "checks": [
+    {
+      "name": "fallrechner_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "fallrechner.c", "-o", "fallrechner", "-lm"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
     {
       "name": "lander_uebersetzen",
       "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "-o", "lander", "-lm"],
@@ -26,30 +31,6 @@
       "command": ["./lander", "--ohne-animation"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
-    },
-    {
-      "name": "fallrechner_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "fallrechner.c", "-o", "fallrechner", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../tests/pruefe_labor02.c", "-o", "pruefe", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest",
-      "command": ["./pruefe"],
-      "starter": {
-        "exit_code": 1,
-        "json": {"tests": 4, "failures": ["test_telemetrie", "test_fallrechner", "test_fallrechner_eingabefehler"], "errors": []}
-      },
-      "solution": {
-        "exit_code": 0,
-        "json": {"tests": 4, "failures": [], "errors": []}
-      }
     }
   ]
 }

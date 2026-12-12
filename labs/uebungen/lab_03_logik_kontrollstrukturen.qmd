@@ -300,7 +300,7 @@ b) Mit GCC 13.3 ausgeführt (Ausgabe jeweils nach der Aufforderung):
 | `9`, `0` | `… 9 %: kritisch` bzw. `… 0 %: kritisch` | 0 |
 | `101`, `-1`, `abc` | `Ungueltige Eingabe` | 1 |
 
-Grenzwerte sind die Schwellen selbst und der Wert direkt darunter. Auffällig, aber kein Fehler im Sinn der Aufgabe: Die Eingabe `45.7` ergibt `Ladezustand 45 %: ok`, weil `%d` am Punkt aufhört zu lesen (vgl. Labor 2, Teil D).
+Grenzwerte sind die Schwellen selbst und der Wert direkt darunter. Auffällig, aber kein Fehler im Sinn der Aufgabe: Die Eingabe `45.7` ergibt `Ladezustand 45 %: ok`, weil `%d` am Punkt aufhört zu lesen (vgl. Labor 2, Teil A).
 
 c) Gültig: `scanf("%d", &prozent) == 1 && prozent >= 0 && prozent <= 100`. Nach De Morgan ist die Verneinung von `A && B && C` gleich `!A || !B || !C`; die Verneinungen der Teile sind `scanf(…) != 1`, `prozent < 0` und `prozent > 100`, das ist genau die Bedingung aus a). `scanf` muss links stehen, weil erst der Aufruf `prozent` mit der Eingabe belegt; die Kurzschlussauswertung garantiert, dass die Vergleiche nur nach erfolgreichem Lesen ausgewertet werden. Stünden die Vergleiche vorn, würden sie den Anfangswert 0 prüfen, der gültig ist; erst danach würde `scanf` aufgerufen, und der eingelesene Wert würde gar nicht mehr geprüft. Die Eingabe 150 würde dann akzeptiert.
 

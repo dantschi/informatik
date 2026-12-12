@@ -1,6 +1,6 @@
 // =====================================================================
 // lander_physik.c – Physikfunktionen des Flugcomputers (Labor 5)
-// Referenzlösung zu Teil A. Definitionen zu den Deklarationen in
+// Referenzlösung zu Teil B. Definitionen zu den Deklarationen in
 // lander_physik.h; die Spezifikation steht dort.
 // =====================================================================
 #include <math.h>              // sqrt() aus der Mathematikbibliothek (-lm)

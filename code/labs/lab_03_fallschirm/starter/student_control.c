@@ -3,14 +3,15 @@
 
 // --- HIER PROGRAMMIEREN SIE ---
 // Labor 3: Der Fallschirm
-// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 2 (Teile A und
-// B) mit den TODOs für Labor 3. Haben Sie Labor 2 vollständig bearbeitet,
+// Diese Datei ist der Aufholstand: der Pflichtstand von Labor 2 (Teile B und
+// C) mit den TODOs für Labor 3. Haben Sie Labor 2 vollständig bearbeitet,
 // arbeiten Sie stattdessen mit Ihrer eigenen student_control.c weiter
-// (Laborblatt, Vorbereitung). Die Aufgaben stehen im Laborblatt (Teile A
-// bis D). Starten Sie mit
+// (Laborblatt, Vorbereitung). Die Aufgaben für diese Datei stehen im
+// Laborblatt (Teile B bis E); Teil A ist das eigenständige Programm
+// bodenkontakt.c. Starten Sie mit
 //   ./lander --ohne-animation
 
-// TODO Teil B: Variable flugzeit hier anlegen, außerhalb jeder Funktion.
+// TODO Teil C: Variable flugzeit hier anlegen, außerhalb jeder Funktion.
 
 void student_control_logic(double x, double y, double hs, double vs,
                            int fuel, int *out_power, int *out_angle) {
@@ -23,16 +24,16 @@ void student_control_logic(double x, double y, double hs, double vs,
     double abstand = y - boden_y;
     double t = (0.0 - vs) / g; // Flugzeit im freien Fall ab vs = 0
 
-    // TODO Teil A: Zweipunktregler. Er ersetzt die Zeile *out_power = 0
+    // TODO Teil B: Zweipunktregler. Er ersetzt die Zeile *out_power = 0
     //              unten und steht hier, vor der Ausgabe, damit die
     //              Telemetrie den neuen Stellwert zeigt.
-    // TODO Teil C: Hysterese mit Einschalt- und Ausschaltschwelle.
-    // TODO Teil D: Reservegrenze anlegen; Schub nur mit Treibstoff.
+    // TODO Teil D: Hysterese mit Einschalt- und Ausschaltschwelle.
+    // TODO Teil E: Reservegrenze anlegen; Schub nur mit Treibstoff.
 
-    // TODO Teil A: Telemetriezeile hinten um den Schub erweitern.
-    // TODO Teil B: flugzeit statt t ausgeben und nach der Ausgabe erhöhen;
+    // TODO Teil B: Telemetriezeile hinten um den Schub erweitern.
+    // TODO Teil C: flugzeit statt t ausgeben und nach der Ausgabe erhöhen;
     //              g und t entfernen.
-    // TODO Teil D: unterhalb der Reservegrenze RESERVE anhängen.
+    // TODO Teil E: unterhalb der Reservegrenze RESERVE anhängen.
     printf("t = %5.1f s | H = %7.1f m | Abstand = %7.1f m"
            " | V = %7.1f m/s\n", t, y, abstand, vs);
 

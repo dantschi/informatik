@@ -12,25 +12,51 @@
     "starter/lander_physik.h",
     "starter/lander_physik.c",
     "starter/student_control.c",
-    "tests/pruefe_labor05.c"
+    "starter/heizung.c",
+    "starter/widerstand.h",
+    "starter/widerstand.c"
   ],
-  "solution_files": ["solution/lander_physik.c", "solution/student_control.c"],
+  "solution_files": [
+    "solution/lander_physik.c",
+    "solution/student_control.c",
+    "solution/heizung.c",
+    "solution/widerstand.h",
+    "solution/widerstand.c"
+  ],
   "checks": [
+    {
+      "name": "heizung_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "heizung.c", "widerstand.c", "-o", "heizung"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "heizung_starten",
+      "command": ["./heizung"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "heizung_getrennt_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-c", "heizung.c", "widerstand.c"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "heizung_getrennt_binden",
+      "command": ["gcc", "heizung.o", "widerstand.o", "-o", "heizung_getrennt"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "heizung_getrennt_starten",
+      "command": ["./heizung_getrennt"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
     {
       "name": "lander_uebersetzen",
       "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "lander_physik.c", "-o", "lander", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "getrennt_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "-c", "../starter/mars_lander_engine.c", "student_control.c", "lander_physik.c"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "getrennt_binden",
-      "command": ["gcc", "mars_lander_engine.o", "student_control.o", "lander_physik.o", "-o", "lander_getrennt", "-lm"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
     },
@@ -53,28 +79,10 @@
       "solution": {"exit_code": 0}
     },
     {
-      "name": "lander_getrennt_szenario_1",
-      "command": ["./lander_getrennt", "--ohne-animation", "--szenario", "1"],
+      "name": "aufholstand_befehl_labor_4",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "../starter/student_control.c", "-o", "lander_vorher", "-lm"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../tests/pruefe_labor05.c", "lander_physik.c", "-o", "pruefe", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest",
-      "command": ["./pruefe"],
-      "starter": {
-        "exit_code": 1,
-        "json": {"tests": 19, "failures": ["test_gesamtgeschwindigkeit", "test_abstand_ueber_grund", "test_bremsweg", "test_bremsweg_fehlerwert", "test_bremspunkt", "test_landung_szenario_1"], "errors": []}
-      },
-      "solution": {
-        "exit_code": 0,
-        "json": {"tests": 19, "failures": [], "errors": []}
-      }
     }
   ]
 }

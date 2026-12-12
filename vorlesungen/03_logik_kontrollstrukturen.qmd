@@ -238,7 +238,7 @@ if (scanf("%lf", &h) != 1 || h <= 0.0) {
 | `abc` | 1 | nicht ausgewertet | Meldung |
 
 ::: notes
-Das Beispiel erweitert den Fallrechner aus Labor 2 um die Prüfung, die dort in Teil D noch fehlte: Bei der Eingabe −5 rechnete das Programm mit einer negativen Fallhöhe und gab „nan“ aus. Jetzt prüft eine einzige Bedingung zwei Dinge nacheinander. Zuerst wird `scanf` aufgerufen; es liest die Eingabe, speichert bei Erfolg den Wert in `h` und liefert die Anzahl der gelesenen Werte zurück. Ist diese Anzahl nicht 1, ist der linke Operand des ODER wahr, die Bedingung steht fest, und das Programm gibt die Meldung aus.
+Das Beispiel erweitert den Fallrechner aus Labor 2 um die Prüfung, die dort in Teil A noch fehlte: Bei der Eingabe −5 rechnete das Programm mit einer negativen Fallhöhe und gab „nan“ aus. Jetzt prüft eine einzige Bedingung zwei Dinge nacheinander. Zuerst wird `scanf` aufgerufen; es liest die Eingabe, speichert bei Erfolg den Wert in `h` und liefert die Anzahl der gelesenen Werte zurück. Ist diese Anzahl nicht 1, ist der linke Operand des ODER wahr, die Bedingung steht fest, und das Programm gibt die Meldung aus.
 
 Nur wenn `scanf` erfolgreich war, wird der rechte Operand ausgewertet. Erst dann ist `h` mit einer Zahl aus der Eingabe belegt, und der Vergleich `h <= 0.0` prüft den Wertebereich. Eine Fallhöhe von 0 oder weniger ist physikalisch sinnlos und wird ebenfalls abgelehnt. Die Tabelle zeigt die drei Fälle: Bei 2600 sind beide Operanden falsch, das Programm rechnet weiter. Bei −5 ist der erste Operand falsch, der zweite wahr. Bei `abc` ist bereits der erste Operand wahr; der zweite wird nicht ausgewertet. Das ist hier auch inhaltlich richtig, denn `h` hätte noch den Anfangswert 0.0 und würde nichts über die Eingabe aussagen.
 

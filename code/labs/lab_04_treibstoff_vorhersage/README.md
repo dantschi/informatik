@@ -11,28 +11,65 @@ Labor 3.
 ```text
 lab_04_treibstoff_vorhersage/
   README.md                     diese Anleitung
+  starter/verlustleistung.c     Teil A: eigenständiges Programm (Gerüst)
   starter/mars_lander.h         Schnittstelle (wie in Labor 1 bis 3)
   starter/mars_lander_engine.c  Simulator v2.0 – nicht verändern
   starter/student_control.c     Aufholstand: Pflichtstand von Labor 3
-  tests/pruefe_labor04.c        Selbsttest – nicht verändern
 ```
 
 Engine und Schnittstelle sind dieselben wie in Labor 1 bis 3.
 
+## Teil A: eigenständiges Programm
+
+`verlustleistung.c` ist ein eigenes kleines Programm mit `main` und hat mit
+dem Mars Lander nichts zu tun. Es liest einen Widerstandswert ein, gibt eine
+Tabelle von Strom und Verlustleistung aus und sucht, ab welcher Spannung die
+Belastbarkeit überschritten wird. Das Gerüst lässt sich übersetzen; die
+nummerierten TODOs A1 bis A3 ergänzen Sie nach dem Laborblatt. Übersetzt
+wird es allein, ohne Engine:
+
+```bash
+cd lab_04_treibstoff_vorhersage/starter
+gcc -std=c17 -Wall -Wextra verlustleistung.c -o verlustleistung
+./verlustleistung
+```
+
+Testeingaben und die erwarteten Ausgaben stehen im Laborblatt.
+
 ## Eigene Datei oder Aufholstand
 
-Im Normalfall arbeiten Sie mit Ihrer eigenen `student_control.c` aus Labor 3
-weiter: Kopieren Sie sie in den Ordner `starter` dieses Pakets und ersetzen
-Sie dabei die mitgelieferte Datei. Die mitgelieferte `student_control.c` ist
-der Aufholstand, also der Pflichtstand von Labor 3 (Telemetrie mit gezählter
-Flugzeit, Zweipunktregler mit Hysterese, Reserve-Warnung) mit TODOs für
-Labor 4 in `student_init()`. Verwenden Sie ihn, wenn Ihr eigener Stand
-unvollständig ist; Sie finden ihn bei Bedarf wieder in diesem ZIP-Archiv. Das
-Laborblatt beschreibt alle Arbeitsschritte so, dass Sie sie auch ohne
-TODO-Markierungen in Ihrer eigenen Datei finden.
+Für die Teile B bis D arbeiten Sie im Normalfall mit Ihrer eigenen
+`student_control.c` aus Labor 3 weiter: Kopieren Sie sie in den Ordner
+`starter` dieses Pakets und ersetzen Sie dabei die mitgelieferte Datei. Die
+mitgelieferte `student_control.c` ist der Aufholstand, also der Pflichtstand
+von Labor 3 (Telemetrie mit gezählter Flugzeit, Zweipunktregler mit
+Hysterese, Reserve-Warnung) mit TODOs für Labor 4 in `student_init()`.
+Verwenden Sie ihn, wenn Ihr eigener Stand unvollständig ist; Sie finden ihn
+bei Bedarf wieder in diesem ZIP-Archiv. Das Laborblatt beschreibt alle
+Arbeitsschritte so, dass Sie sie auch ohne TODO-Markierungen in Ihrer eigenen
+Datei finden.
 
-Ob Ihr Stand vollständig ist, zeigt der Selbsttest (unten): Vor Beginn der
-Arbeit darf er keinen der acht Tests aus Labor 3 melden.
+Ob Ihr Stand vollständig ist, zeigen zwei Läufe. Ein vollständiger Stand aus
+Labor 3 endet in Szenario 0 (`./lander --ohne-animation`) mit
+
+```text
+t = 106.5 s | H =   102.2 m | Abstand =     2.2 m | V =   -28.7 m/s | Schub = 5
+
+>>> ERFOLG! Der Adler ist gelandet! <<<
+Endzustand nach 106.6 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -28.6 | Fuel: 1133
+```
+
+und in Szenario 1 (`./lander --ohne-animation --szenario 1`) mit
+
+```text
+t =  98.0 s | H =   102.9 m | Abstand =     2.9 m | V =   -64.2 m/s | Schub = 0 | RESERVE
+
+>>> CRASH! <<<
+Grund: Zu schnell (Max vertikal 40).
+Endzustand nach 98.1 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -64.5 | Fuel: 0
+```
+
+Weicht eine dieser Zeilen ab, verwenden Sie den Aufholstand.
 
 Für den Vergleich in Teil D brauchen Sie außerdem Ihr Programm aus Labor 2
 (`lab_02_freier_fall/starter/lander`). Fehlt es, kopieren Sie die
@@ -40,7 +77,7 @@ mitgelieferte `student_control.c` aus dem Paket von Labor 3 (Pflichtstand von
 Labor 2 mit Schub 0) in den Ordner `lab_02_freier_fall/starter` und übersetzen
 Sie dort mit dem Befehl aus Labor 2.
 
-## Übersetzen und starten
+## Mars Lander übersetzen und starten
 
 Wechseln Sie im Terminal in den Ordner `starter`. Die Befehle verwenden die
 Schreibweise für macOS und Linux; unter Windows starten Sie Programme in
@@ -66,58 +103,22 @@ Optionen, etwa:
 
 Alle Optionen zeigt `./lander --hilfe`.
 
-## Selbsttest
+## Kontrolle
 
-Aus dem Ordner `starter`:
+Das Paket enthält kein Prüfprogramm. Ob Ihre Lösung stimmt, prüfen Sie mit
+den erwarteten Ausgaben im Laborblatt: den Testeingaben für Teil A, den
+Zeilen der Vorflugprognose für Szenario 0 und andere Startzustände sowie dem
+Vergleich mit Ihrem Programm aus Labor 2. Nach den Teilen B bis D beginnt die
+Ausgabe in Szenario 0 mit
 
-```bash
-gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor04.c -o pruefe -lm
-./pruefe
+```text
+Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+  10 s Vollgas: reicht
+  Brenndauer bei Vollgas: 300.0 s
+  Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
 ```
 
-Mit dem Aufholstand oder einem vollständigen eigenen Stand aus Labor 3 meldet
-der Test absichtlich fünf offene Punkte und endet mit Rückgabewert 1:
-
-```json
-{"tests": 13, "failures": ["test_init_flugzeit", "test_kopfzeile", "test_prognose_10s", "test_brenndauer", "test_freier_fall"], "errors": []}
-```
-
-| Test | prüft |
-|---|---|
-| `test_telemetrie` | Vertrag aus Labor 2: genau eine Zeile je Aufruf, beginnend mit `t = `; für `y = 1234.57` und `vs = -50` erscheinen `1234.6 m`, `1134.6 m` und `-50.0 m/s` |
-| `test_flugzeit` | die ersten beiden Aufrufe zeigen `t =   0.0 s` und `t =   0.1 s` (gezählte Flugzeit) |
-| `test_einschalten` | Schub 0 wird bei `vs = -30.1` zu 5, bei genau `-30.0` nicht; Winkel 0 |
-| `test_ausschalten` | Schub 5 wird bei `vs = -19.9` zu 0, bei genau `-20.0` nicht |
-| `test_hysterese` | bei `vs = -25` bleibt Schub 5 bei 5 und Schub 0 bei 0 |
-| `test_kein_treibstoff` | bei `fuel = 0` und `vs = -50` wird Schub 5 zu 0 |
-| `test_reserve` | bei 99 l enthält die Zeile `RESERVE`, bei 100 l nicht; die Zeile zeigt den neuen Stellwert als `Schub = ...` hinter den Feldern aus Labor 2 |
-| `test_landung` | der Flug in Szenario 0 endet mit einer Landung |
-| `test_init_flugzeit` | nach `student_init()` beginnt die nächste Telemetriezeile mit `t =   0.0 s`, auch wenn vorher schon geflogen wurde |
-| `test_kopfzeile` | die Prognose beginnt mit `Vorflugprognose`; für `y = 1234.57`, `vs = -12.34` und 321 l stehen `1234.6 m`, `-12.3 m/s` und `321 l` in dieser Zeile |
-| `test_prognose_10s` | 1500 l: `10 s Vollgas: reicht`; der Grenzfall aus Teil B a) des Laborblatts; 42 l: `10 s Vollgas: reicht nicht, leer nach 8.4 s` |
-| `test_brenndauer` | `Brenndauer bei Vollgas: 300.0 s` für 1500 l, `0.6 s` für 3 l, `0.0 s` für 0 l |
-| `test_freier_fall` | `Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s` aus 2700 m in Ruhe; `22.0 s` und `81.6 m/s` aus 1000 m in Ruhe; `17.3 s` und `84.2 m/s` aus 1000 m mit `vs = -20` |
-
-Nach den Teilen A bis D lautet die Ausgabe:
-
-```json
-{"tests": 13, "failures": [], "errors": []}
-```
-
-Der Test bindet die Engine und Ihre `student_control.c` direkt ein und leitet
-`printf` in Ihrer Datei in einen Puffer um. Verwenden Sie für Ihre Ausgaben
-deshalb `printf`, lassen Sie die Funktionsköpfe (`student_control_logic`,
-`student_init`, `student_finish`) unverändert und geben Sie im Befehl keine
-weiteren Dateien an. Weil die Engine mit eingebunden ist, dürfen Namen, die
-Sie außerhalb von Funktionen vergeben (wie `flugzeit`), nicht mit Namen der
-Engine übereinstimmen; meldet nur der Selbsttest einen Fehler wie
-`conflicting types for ...` oder `redefinition of ...`, wählen Sie einen
-anderen Namen.
-
-Der Test ruft `student_init()` mehrmals mit verschiedenen Startzuständen auf.
-Endet eine Schleife in Ihrer Prognose nicht, hängt er, ohne eine JSON-Zeile
-auszugeben; brechen Sie ihn dann mit Strg+C ab und prüfen Sie die
-Schleifenbedingung.
-
-Der Selbsttest prüft nur diese 13 Punkte; er ersetzt nicht Ihre
-Beobachtungen und Erklärungen im Labor. Das Paket enthält keine Musterlösung.
+Die Telemetrie und das Endergebnis bleiben dabei unverändert. Endet eine
+Schleife in Ihrer Prognose nicht, hängt das Programm vor dem Start; brechen
+Sie es dann mit Strg+C ab und prüfen Sie die Schleifenbedingung. Das Paket
+enthält keine Musterlösung.

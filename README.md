@@ -91,9 +91,9 @@ Zur Vertiefung der Programmiersprache C empfohlen:
 
 ### Programmieraufgaben mit Startcode
 
-Laden Sie das zum Übungsblatt gehörende Startcode-ZIP herunter, entpacken Sie es und lesen Sie zuerst die enthaltene `README.md`. Sie beschreibt die benötigte Sprache und Version, Einrichtung, Ausführung und Tests sowie die zu bearbeitenden Dateien. Nummerierte TODOs gehören zur Übung; noch nicht bestandene Funktionstests können der dokumentierte Ausgangszustand sein.
+Laden Sie das zum Übungsblatt gehörende Startcode-ZIP herunter, entpacken Sie es und lesen Sie zuerst die enthaltene `README.md`. Sie beschreibt die benötigte Sprache und Version, Einrichtung und Ausführung sowie die zu bearbeitenden Dateien. Nummerierte TODOs gehören zur Übung. Jedes Labor beginnt mit einem kleinen eigenständigen Programm zu den neuen Themen; danach folgt die Steuerung des Mars Landers. Ihre Ergebnisse kontrollieren Sie an den erwarteten Ausgaben im Laborblatt.
 
-Das jeweilige Paket enthält die Anleitung, Startcode und freigegebene Tests. Die Referenzlösung ist kein Bestandteil des Startcode-ZIPs. Quelltexte und Lösungen in einem öffentlichen Repository sind dennoch einsehbar; das ZIP ist keine Zugriffsbeschränkung.
+Das jeweilige Paket enthält die Anleitung und den Startcode. Die Referenzlösung ist kein Bestandteil des Startcode-ZIPs. Quelltexte und Lösungen in einem öffentlichen Repository sind dennoch einsehbar; das ZIP ist keine Zugriffsbeschränkung.
 
 ## OER und Lizenz
 

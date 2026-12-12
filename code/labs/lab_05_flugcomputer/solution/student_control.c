@@ -2,10 +2,11 @@
 #include "mars_lander.h"
 #include "lander_physik.h"    // Labor 5: Schnittstelle des Physikmoduls
 
-// Labor 5: Refactoring – Der Flugcomputer – Referenzlösung (Teile B und D;
-// Teil A steht in lander_physik.c)
+// Labor 5: Refactoring – Der Flugcomputer – Referenzlösung (Teile B bis D;
+// die Physikfunktionen aus Teil B stehen in lander_physik.c, das Programm
+// aus Teil A in heizung.c und widerstand.c)
 
-// Labor 3, Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Labor 3, Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;
@@ -57,8 +58,9 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)x;
     (void)hs;
 
-    // Labor 4, Teil A: Anfangszustand der Flugzeit. Wichtig, sobald in einem
-    // Programmlauf mehr als ein Flug stattfindet, etwa im Selbsttest.
+    // Labor 4, Teil B: Anfangszustand des Flugs. Die Initialisierung bei der
+    // Definition geschieht nur einmal beim Programmstart, der Flug
+    // beginnt dagegen mit diesem Aufruf.
     flugzeit = 0.0;
     printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
            y, vs, fuel);
@@ -95,7 +97,7 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
 
     // Labor 4, Teil D: freier Fall ohne Schub im Schrittverfahren der
     // Engine, bis die Höhe der Landezone erreicht oder unterschritten ist
-    // (Labor 5, Teil B: mit abstand_ueber_grund).
+    // (Labor 5, Teil C: mit abstand_ueber_grund).
     double g = SCHWERKRAFT_MARS;       // Fallbeschleunigung in m/s^2
     double h = y;                      // Höhe in m
     double vy = vs;                    // Vertikalgeschwindigkeit in m/s,

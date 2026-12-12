@@ -116,10 +116,10 @@ code/labs/lab_01_hello_mars/
   lab.json
   starter/
   solution/
-  tests/
+  tests/        (optional)
 ```
 
-In diesem Kurs ist das [C-Projekt zu Labor 1](code/labs/lab_01_hello_mars/README.md) das Beispiel (C17, geprüft mit GCC 13; das Python-Beispiel des Templates wurde ersetzt). Es demonstriert übersetzbaren Startcode mit einem TODO, eine Referenzlösung mit gleichen Schnittstellen und einen Selbsttest in C mit JSON-Ergebnisprotokoll. Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
+In diesem Kurs ist das [C-Projekt zu Labor 1](code/labs/lab_01_hello_mars/README.md) das Beispiel (C17, geprüft mit GCC 13; das Python-Beispiel des Templates wurde ersetzt). Es demonstriert übersetzbaren Startcode mit einem TODO, eine Referenzlösung mit gleichen Schnittstellen und Prüfungen beim Build (Übersetzen mit `-Werror`, Läufe ohne Eingabe). Prüfprogramme für Studierende enthalten die Labore dieses Kurses bewusst nicht (siehe `code/labs/AGENTS.md`). Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
 
 ### Anleitung und Ausgangszustand
 
@@ -141,7 +141,7 @@ Jedes unterstützte Projekt besitzt eine [`lab.json`](code/labs/lab_01_hello_mar
 
 Die Befehle laufen ohne Shell in isolierten Arbeitskopien mit `starter/` bzw. `solution/` als Arbeitsverzeichnis und einem Zeitlimit von 60 Sekunden pro Aufruf. Shell-Operatoren wie `&&` werden nicht ausgewertet; mehrere Prüfschritte als getrennte Einträge oder als eigenes Prüfskript deklarieren. Die Versionsabfrage prüft die tatsächliche Laufzeit; ein Quarto-Build ersetzt beispielsweise keinen C-Compiler oder eine Java-Laufzeit. Für eine neue Lehrsprache müssen die passende Version und ihre Einrichtung auch in der Cloud und in GitHub Actions festgelegt werden.
 
-Dateilisten enthalten einzelne relative Dateipfade, keine Verzeichnisse oder Platzhaltermuster. Symlinks, versteckte Dateien und Verzeichnisse (etwa `.gitignore` oder `.vscode/`) sowie erkannte Cache- und Buildartefakte werden abgelehnt. `student_files` muss `README.md` und mindestens je eine Datei unter `starter/` und `tests/` enthalten; `solution_files` enthält ausschließlich Dateien unter `solution/`.
+Dateilisten enthalten einzelne relative Dateipfade, keine Verzeichnisse oder Platzhaltermuster. Symlinks, versteckte Dateien und Verzeichnisse (etwa `.gitignore` oder `.vscode/`) sowie erkannte Cache- und Buildartefakte werden abgelehnt. `student_files` muss `README.md` und mindestens eine Datei unter `starter/` enthalten; öffentliche Tests unter `tests/` sind optional (die Labore dieses Kurses verzichten bewusst darauf); `solution_files` enthält ausschließlich Dateien unter `solution/`.
 
 Jede Prüf-Erwartung enthält `exit_code`. Falls zusätzlich `json` angegeben ist, muss die Standardausgabe genau dieses JSON-Ergebnis liefern. Ein erwarteter Rückgabecode ungleich null benötigt stets ein solches Ergebnisprotokoll, etwa mit Testanzahl sowie den konkreten Fehlerkennungen. Dadurch wird ein Absturz oder zusätzlicher unerwarteter Fehler nicht pauschal als erwartetes Starterverhalten akzeptiert. Die Referenzlösung muss erfolgreiche Prüfungen deklarieren und bestehen.
 

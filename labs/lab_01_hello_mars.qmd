@@ -9,23 +9,26 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Sie richten Ihre Entwicklungsumgebung ein, übersetzen das Semesterprojekt „Mars Lander“ zum ersten Mal und retten die Landesonde vor dem sofortigen Absturz. Dabei erleben Sie die Schritte aus Termin 1 – Compiler, Linker, ausführbare Datei – an Ihrem eigenen Rechner.
+Sie richten Ihre Entwicklungsumgebung ein und sehen Ihrem ersten Programm `hello.c` dabei zu, wie GCC es Schritt für Schritt in eine ausführbare Datei verwandelt. Danach übersetzen Sie das Semesterprojekt „Mars Lander“ zum ersten Mal und retten die Landesonde vor dem sofortigen Absturz. Dabei erleben Sie die Werkzeugkette aus Termin 1 – Präprozessor, Compiler, Assembler und Linker – an Ihrem eigenen Rechner.
 
 Nach diesem Labor können Sie
 
 - ein C-Programm im Terminal mit GCC übersetzen und starten,
+- die Werkzeugkette mit `-E`, `-S` und `-c` Schritt für Schritt ausführen und erklären, welcher Schritt welche Datei erzeugt,
+- Fehlermeldungen dem Präprozessor, dem Compiler oder dem Linker zuordnen,
 - erklären, warum mehrere Quelldateien zu einem Programm gebunden werden müssen,
-- Fehlermeldungen dem Compiler bzw. dem Linker zuordnen,
 - in einer vorgegebenen Funktion einen Wert ändern und die Wirkung beobachten.
 
 | Teil | Inhalt | Zeit |
 |------|--------|-----:|
 | Vorbereitung | Installation von GCC und VS Code, Hello World | zu Hause, ca. 45 min |
-| A | Projekt vorbereiten | 10 min |
-| B | Übersetzen, binden, starten; Fehlermeldungen lesen | 30 min |
+| A | Hello World im Detail: Ausgabe, Werkzeugkette, Fehlermeldungen | 20 min |
+| B | Mars Lander übersetzen, binden, starten; Linkerfehler bei zwei Quelldateien | 20 min |
 | C | Der erste Eingriff | 15 min |
 | D | Zusatzaufgaben für Schnelle | Rest |
 | | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind.
 
 Benötigt werden ein eigener Laptop, das Startcode-Paket [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.zip) und Termin 1 der Vorlesung. Sprache ist C nach dem Standard C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
 
@@ -49,7 +52,7 @@ gcc --version
 
 Es erscheint eine Versionsangabe. Erscheint stattdessen „nicht gefunden“ oder „nicht als Name eines Cmdlet … erkannt“, lesen Sie den Abschnitt [Häufige Fehlerquellen](#häufige-fehlerquellen). Gelingt die Installation nicht, kommen Sie trotzdem in Labor 1: Sie beginnen dann zu zweit am Rechner einer anderen Person und holen die Installation mit der Laborbetreuung nach.
 
-**4. Hello World:** Legen Sie einen Ordner ohne Leerzeichen im Pfad an, etwa `C:\DHBW\Info1\hello` bzw. `~/DHBW/Info1/hello`, und öffnen Sie ihn in VS Code mit *File → Open Folder…*. Erstellen Sie darin die Datei `hello.c` mit folgendem Inhalt (die Datei liegt auch im Startcode-Paket):
+**4. Hello World:** Legen Sie einen Ordner an, dessen Pfad keine Leerzeichen enthält, etwa `C:\DHBW\Info1\hello` bzw. `~/DHBW/Info1/hello`, und öffnen Sie ihn in VS Code mit *File → Open Folder…*. Erstellen Sie darin die Datei `hello.c` mit folgendem Inhalt (die Datei liegt auch im Startcode-Paket):
 
 ```c
 #include <stdio.h>
@@ -68,7 +71,7 @@ gcc -std=c17 -Wall -Wextra hello.c -o hello
 ./hello
 ```
 
-Unter Windows (PowerShell im VS-Code-Terminal) starten Sie mit `.\hello.exe`. Erwartete Ausgabe: `Hello, World!`
+Unter Windows (PowerShell im VS-Code-Terminal) starten Sie mit `.\hello.exe`. Erwartete Ausgabe: `Hello, World!` Im Labor sehen Sie diesem Programm in Teil A genauer bei der Übersetzung zu.
 
 a) Welche Datei ist nach dem Übersetzen neu im Ordner, und was enthält sie?
 b) Was bewirken die Teile `#include <stdio.h>`, `int main(void)`, `printf(...)` und `return 0;`? Eine Vermutung genügt; Termin 2 klärt die Details.
@@ -93,19 +96,85 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 
 Übernehmen Sie das Ergebnis anschließend auf den eigenen Rechner. Das Testat in Labor 12 ist eine Einzelleistung: Jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
-## Teil A: Projekt vorbereiten
+## Teil A: Hello World im Detail
 
-1. Laden Sie [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen, etwa `C:\DHBW\Info1`. Arbeiten Sie nicht innerhalb des ZIP-Archivs.
-2. Prüfen Sie, dass im Unterordner `lab_01_hello_mars/starter` diese Dateien liegen:
+Laden Sie zuerst [lab_01_hello_mars-startcode.zip](lab_01_hello_mars-startcode.zip) herunter und entpacken Sie es in einen Ordner ohne Leerzeichen im Pfad, etwa `C:\DHBW\Info1`. Arbeiten Sie nicht innerhalb des ZIP-Archivs. Öffnen Sie in VS Code mit *File → Open Folder…* den Unterordner `lab_01_hello_mars/starter` und bestätigen Sie gegebenenfalls, dass Sie den Dateien vertrauen. Öffnen Sie das Terminal und prüfen Sie mit `ls`, dass Sie sich im Ordner `starter` befinden. Dort liegt `hello.c` aus der Vorbereitung, ergänzt um einige Kommentare.
+
+1. **Ausgabe erweitern** (`TODO Teil A1` in `hello.c`): Ändern Sie das Programm so, dass es die Startmeldung Ihres Bordcomputers ausgibt, in der dritten Zeile mit Ihren eigenen Namen:
+
+   ```text
+   Hello, Mars!
+   Bordcomputer bereit.
+   Team: Max Muster, Erika Beispiel
+   ```
+
+   Verwenden Sie dafür genau zwei Aufrufe von `printf` und verzichten Sie auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen. Übersetzen und starten Sie wie in der Vorbereitung.
+2. **Werkzeugkette Schritt für Schritt:** Lassen Sie GCC wie auf der Folie „Die Werkzeugkette von GCC“ aus Termin 1 nach jedem Schritt anhalten, und starten Sie das Ergebnis (Windows: `.\hello.exe`):
+
+   ```bash
+   gcc -std=c17 -E hello.c -o hello.i
+   gcc -std=c17 -S hello.c -o hello.s
+   gcc -std=c17 -c hello.c -o hello.o
+   gcc hello.o -o hello
+   ./hello
+   ```
+
+   Öffnen Sie `hello.i` und `hello.s` im Editor; `hello.o` ist keine Textdatei.
+3. **Erst übersetzen, dann binden:** Ändern Sie in `hello.c` ein Wort Ihrer Startmeldung und speichern Sie. Führen Sie dann nur den Befehl `gcc hello.o -o hello` aus und starten Sie das Programm.
+4. **Fehler erzeugen und zuordnen:** Bauen Sie nacheinander jeweils einen der folgenden Fehler ein, übersetzen Sie mit dem vollständigen Befehl `gcc -std=c17 -Wall -Wextra hello.c -o hello` und lesen Sie die Meldung:
+   - Fehler 1: `#include <studio.h>` statt `#include <stdio.h>`,
+   - Fehler 2: Das Semikolon am Ende des ersten `printf`-Aufrufs fehlt,
+   - Fehler 3: `int mian(void)` statt `int main(void)`.
+
+   Führen Sie danach die vier Befehle aus Schritt 2 der Reihe nach aus, bis der erste scheitert, und hören Sie dort auf; die folgenden Befehle würden sonst mit alten Dateien weiterarbeiten. Beheben Sie jeden Fehler, bevor Sie den nächsten einbauen.
+
+a) Woran erkennt `printf`, wo eine neue Zeile beginnt? Hätte auch ein einziger Aufruf genügt?
+
+b) Was ist in `hello.i` aus Ihren Kommentaren geworden? (Den übrigen Inhalt von `hello.i` und `hello.s` untersuchen Sie in Aufgabe 7 des Übungsblatts 1.)
+
+c) Welcher Text erscheint in Schritt 3? Erklären Sie das. Welche Befehle aus Schritt 2 müssen Sie mindestens wiederholen, damit die Änderung im Programm ankommt?
+
+d) Notieren Sie für jeden der drei Fehler das Werkzeug, das ihn meldet, das Erkennungszeichen in der Meldung und den ersten Befehl aus Schritt 2, der scheitert. Warum entsteht bei Fehler 3 trotzdem die Objektdatei `hello.o`?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+```c
+int main(void)
+{
+    printf("Hello, Mars!\n");
+    printf("Bordcomputer bereit.\nTeam: Max Muster, Erika Beispiel\n");
+    return 0;
+}
+```
+
+a) Eine neue Zeile beginnt nach jeder Escape-Sequenz `\n`, nicht nach jedem Aufruf von `printf`. Ein einziger Aufruf mit drei `\n` hätte genügt; ebenso könnte ein Aufruf eine halbe Zeile ausgeben und der nächste sie beenden.
+
+b) Die Kommentare sind verschwunden: Der Präprozessor ersetzt sie durch Leerraum, hier drei Leerzeilen; der Compiler bekommt sie nie zu sehen. Ihr eigener Code steht am Ende der Datei; die vielen Zeilen davor sind Gegenstand von Aufgabe 7 des Übungsblatts 1.
+
+c) Es erscheint der alte Text. `gcc hello.o -o hello` ruft nur noch den Linker auf; er bindet die Objektdatei, die in Schritt 2 aus dem alten Quelltext entstanden ist. Die Änderung steht nur in `hello.c` und erreicht das Programm erst, wenn die Quelldatei neu übersetzt wird: mindestens `gcc -std=c17 -c hello.c -o hello.o` und danach `gcc hello.o -o hello`. Der Befehl mit `-c` durchläuft Präprozessor, Compiler und Assembler in einem; `hello.i` und `hello.s` werden dafür nicht gebraucht. Gleichwertig ist der vollständige Befehl aus der Vorbereitung, der alle Schritte auf einmal ausführt. Bei mehreren Quelldateien gilt dasselbe: Eine geänderte Datei wird neu übersetzt, danach wird neu gebunden.
+
+d) Meldungen mit GCC 13.3 unter Linux, gekürzt; die Zeilennummern hängen von Ihrer Datei ab.
+
+| Fehler | Werkzeug | scheitert zuerst | Meldung |
+|-----|--------|----------|----------------------------|
+| 1 | Präprozessor | `-E` | `hello.c:4:10: fatal error: studio.h: No such file or directory` |
+| 2 | Compiler | `-S` | `hello.c:8:29: error: expected ';' before 'printf'` |
+| 3 | Linker | `gcc hello.o -o hello` | `/usr/bin/ld: …: in function '_start': … undefined reference to 'main'` |
+
+Erkennungszeichen: Der Präprozessor meldet einen schweren Fehler (`fatal error`) mit dem Namen der nicht gefundenen Header-Datei und bricht mit `compilation terminated` ab. Der Compiler nennt Datei, Zeile und Spalte in Ihrem Code und beschreibt einen Verstoß gegen die Grammatik von C; GCC schlägt das fehlende `;` sogar vor. Die Linkermeldung beginnt mit `/usr/bin/ld:`, nennt statt einer Zeile in `hello.c` eine Stelle im übersetzten Code und endet mit `collect2: error: ld returned 1 exit status`. Unter Windows (MinGW-GCC 13) lautet sie `undefined reference to 'WinMain'` mit einer Stelle in der Laufzeitbibliothek (`crtexewin.c:70`), unter macOS (Clang, nicht geprüft) `Undefined symbols … "_main"` und `linker command failed`.
+
+Bei Fehler 2 kommt `-E` ohne Fehler durch, weil der Präprozessor nur Zeilen mit `#` ausführt und Kommentare entfernt; die Grammatik von C prüft er nicht. Bei Fehler 3 laufen `-E`, `-S` und `-c` durch, und `hello.o` entsteht: Der Compiler prüft nur diese eine Datei, und eine Funktion namens `mian` ist korrektes C. Dass jedes Programm eine Funktion `main` braucht, fällt erst beim Binden auf. Die Startroutine der C-Laufzeitbibliothek (unter Linux die Funktion `_start`) ruft `main` auf, und der Linker findet keine Definition dazu.
+
+*Typischer Fehler:* Nach einem Fehler werden die übrigen Befehle trotzdem ausgeführt. Eine fehlgeschlagene Übersetzung lässt eine vorhandene `hello.o` unverändert; der Linker bindet dann den alten Stand, und der Fehler scheint verschwunden.
+:::
+
+## Teil B: Mars Lander übersetzen, binden, starten
+
+1. Im Ordner `starter` liegen außer `hello.c` die drei Dateien des Projekts:
    - `mars_lander_engine.c` – der Simulator („Engine“), **nicht verändern**; er bleibt bis zum Testat derselbe,
-   - `student_control.c` – Ihre Steuerung, **hier arbeiten Sie**,
-   - `mars_lander.h` – die Schnittstelle zwischen beiden,
-   - `hello.c` – das Hello-World-Programm aus der Vorbereitung.
-3. Öffnen Sie in VS Code mit *File → Open Folder…* den Ordner `starter`. Bestätigen Sie gegebenenfalls, dass Sie den Dateien vertrauen.
-
-## Teil B: Übersetzen, binden, starten
-
-1. Öffnen Sie das Terminal in VS Code und prüfen Sie mit `ls`, dass Sie sich im Ordner `starter` befinden.
+   - `student_control.c` – Ihre Steuerung, **hier arbeiten Sie ab Teil C**,
+   - `mars_lander.h` – die Schnittstelle zwischen beiden.
 2. Übersetzen Sie Engine und Steuerung gemeinsam zu einem Programm:
 
    ```bash
@@ -114,20 +183,28 @@ Teil A und B bearbeitet jede Person auf ihrem eigenen Rechner. Teil C und D bear
 
    GCC übersetzt beide Quelldateien und bindet sie mit dem Linker zur ausführbaren Datei `lander` (Windows: `lander.exe`). `-lm` bindet die Mathematikbibliothek ein, aus der die Engine `sin` und `cos` verwendet; unter Linux ist die Angabe nötig, unter Windows und macOS schadet sie nicht. Der Befehl soll ohne jede Meldung zurückkehren.
 3. Ziehen Sie das Terminal möglichst groß (mindestens 28 Zeilen und 80 Spalten), sonst flackert die Anzeige. Starten Sie das Programm: `./lander` (Windows: `.\lander.exe`). Die Simulation meldet „Startklar“ und beginnt nach ENTER; nach der Animation beenden Sie das Programm ebenfalls mit ENTER.
-4. Beobachten Sie: Die Sonde „A“ fällt und zerschellt. Ihre Steuerung in `student_control.c` gibt noch keinen Schub.
-5. Erzeugen Sie zwei Fehler bewusst und lesen Sie die Meldungen:
-   - Übersetzen Sie nur Ihre Datei: `gcc -std=c17 -Wall -Wextra student_control.c -o lander`
-   - Löschen Sie in `student_control.c` das Semikolon nach `*out_angle = 0`, speichern Sie und übersetzen Sie mit dem vollständigen Befehl aus Schritt 2. Setzen Sie das Semikolon danach wieder ein.
+4. Beobachten Sie: Die Sonde „A“ fällt und zerschellt. Ihre Steuerung in `student_control.c` gibt noch keinen Schub. Starten Sie danach `./lander --ohne-animation`: Dieselbe Simulation läuft ohne Bild und zeigt nur das Endergebnis.
+5. Übersetzen Sie jeweils nur eine der beiden Quelldateien und lesen Sie die Meldungen:
 
-a) Mit welcher Geschwindigkeit schlägt die Sonde auf, und nach welcher Zeit? (Ablesen oder `./lander --ohne-animation` verwenden.)
-b) Welches Werkzeug meldet jeweils den Fehler aus Schritt 5, und woran erkennen Sie das an der Meldung?
+   ```bash
+   gcc -std=c17 -Wall -Wextra student_control.c -o lander
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c -o lander -lm
+   ```
+
+   Übersetzen Sie danach wieder mit dem vollständigen Befehl aus Schritt 2.
+
+a) Mit welcher Geschwindigkeit schlägt die Sonde auf, und nach welcher Zeit?
+
+b) Welches Werkzeug meldet die Fehler aus Schritt 5? Welche Funktionen fehlen jeweils, und in welcher Datei sind sie definiert? Die erste Meldung kennen Sie aus Teil A: Warum fehlt `main` hier, obwohl nichts falsch geschrieben ist?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil B**
 
 a) Die Simulation endet mit „CRASH! Grund: Zu schnell (Max vertikal 40)“; `./lander --ohne-animation` meldet „Endzustand nach 37.4 s … V-Speed: -138.8“. Zur Kontrolle von Hand: Die Sonde fällt ohne Schub frei von $2700\,\mathrm{m}$ auf die Landezone in $100\,\mathrm{m}$ Höhe, also $h = 2600\,\mathrm{m}$. Mit $g = 3{,}711\,\mathrm{m/s^2}$ gilt $t = \sqrt{2h/g} = \sqrt{2 \cdot 2600 / 3{,}711}\,\mathrm{s} \approx 37{,}4\,\mathrm{s}$ und $v = g\,t \approx 138{,}9\,\mathrm{m/s}$. Die kleine Abweichung zur Simulation entsteht, weil die Engine in Schritten von $0{,}1\,\mathrm{s}$ rechnet.
 
-b) Fehler 1 meldet der **Linker**. Der Compiler hat `student_control.c` fehlerfrei übersetzt, doch beim Binden fehlt die Funktion `main`, mit der jedes C-Programm beginnt; sie steht in `mars_lander_engine.c`, die nicht angegeben wurde. Die Meldung sieht je nach System verschieden aus (gekürzt):
+b) Beide Fehler meldet der **Linker**; der Compiler hat die jeweils angegebene Datei fehlerfrei übersetzt.
+
+Nur `student_control.c`: Es fehlt `main`, mit der jedes C-Programm beginnt. Sie ist in `mars_lander_engine.c` definiert, die nicht im Befehl steht. Die Meldung sieht je nach System verschieden aus (gekürzt):
 
 | System | Meldung | Erkennungszeichen Linker |
 |---|---|---|
@@ -135,9 +212,9 @@ b) Fehler 1 meldet der **Linker**. Der Compiler hat `student_control.c` fehlerfr
 | Windows, MinGW-GCC 13 | `undefined reference to 'WinMain'` | `…-ld:` am Anfang, `ld returned 1 exit status` am Ende |
 | macOS, Clang | `Undefined symbols … "_main"` | endet mit `linker command failed` |
 
-Unter Windows sucht die Startroutine der C-Laufzeitbibliothek nach `main`; fehlt `main`, wird ersatzweise `WinMain` gesucht, der Einstiegspunkt für Programme mit Fensteroberfläche. Die MinGW-Meldung nennt dabei eine Datei und Zeile aus der Laufzeitbibliothek (`crtexewin.c:70`), nicht aus Ihrem Code. Die Linux- und MinGW-Meldungen wurden mit GCC 13.3 bzw. MinGW-GCC 13 erzeugt, die macOS-Meldung ist nicht auf einem Mac geprüft.
+Unter Windows sucht die Startroutine der C-Laufzeitbibliothek nach `main`; fehlt `main`, wird ersatzweise `WinMain` gesucht, der Einstiegspunkt für Programme mit Fensteroberfläche. Die Linux- und MinGW-Meldungen wurden mit GCC 13.3 bzw. MinGW-GCC 13 erzeugt, die macOS-Meldung ist nicht auf einem Mac geprüft. Die Meldung gleicht der von Fehler 3 aus Teil A, die Ursache ist eine andere: Dort gab es keine Funktion `main`, hier gibt es sie, aber in einer Datei, die der Linker nicht erhalten hat. Der Linker sieht nur die Dateien, die im Befehl stehen.
 
-Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Datei, Zeile und Spalte am Anfang der Meldung (Clang: `expected ';' after expression`). Die Anweisung verletzt die Grammatik von C; es entsteht keine Objektdatei, der Linker wird gar nicht erst aufgerufen.
+Nur `mars_lander_engine.c`: Es fehlen `student_init`, `student_control_logic` und `student_finish`, jeweils `in function 'run_simulation'`. Die Engine ruft diese drei Funktionen auf. Der Compiler kannte ihre Deklarationen aus `mars_lander.h` und hat die Aufrufe als offene Stellen in der Objektdatei vermerkt; definiert sind die Funktionen in `student_control.c`. Erst beide Dateien zusammen ergeben ein vollständiges Programm, denn jede braucht etwas aus der anderen.
 :::
 
 ## Teil C: Der erste Eingriff
@@ -145,25 +222,26 @@ Fehler 2 meldet der **Compiler**: `error: expected ';' before '}' token`, mit Da
 1. Öffnen Sie `student_control.c` und suchen Sie die Funktion `student_control_logic` mit dem Kommentar `TODO Teil C`.
 2. Ändern Sie die Zeile `*out_power = 0;` in `*out_power = 5;`. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben; 5 ist Vollgas. Den Stern vor `out_power` übernehmen Sie vorerst als Schreibweise; was er bedeutet, lernen Sie in Termin 7.
 3. Speichern Sie (Strg + S), übersetzen Sie neu und starten Sie erneut. Tipp: Mit der Pfeiltaste nach oben holen Sie den letzten Befehl im Terminal zurück.
-4. Prüfen Sie Ihr Ergebnis mit dem Selbsttest:
+4. Kontrollieren Sie Ihr Ergebnis mit `./lander --ohne-animation`. Ihr Eingriff wirkt, wenn das Endergebnis nicht mehr „CRASH!“ meldet, sondern:
 
    ```{=latex}
    \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
    ```
 
-   ```bash
-   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor01.c student_control.c -o pruefe -lm
-   ./pruefe
+   ```text
+   >>> MISSION FAILED: Signal verloren! <<<
+   Endzustand nach 21.6 s: x = 3000 m | H: 3002 m | H-Speed: 0.0 | V-Speed: 27.8 | Fuel: 1392
    ```
 
    ```{=latex}
    \endgroup
    ```
 
-   Vor Ihrer Änderung meldet er `{"tests": 2, "failures": ["test_kein_absturz"], "errors": []}`, danach eine leere Liste `failures`.
+a) Was beobachten Sie in der Animation? Warum ist die Meldung „MISSION FAILED“ hier trotzdem ein Erfolg?
 
-a) Was beobachten Sie, und wie lautet die Meldung am Ende? (Auch eine Meldung „MISSION FAILED“ kann hier ein Erfolg sein – begründen Sie.)
 b) Warum steigt die Sonde bei Schubstufe 5?
+
+c) *Falls Zeit:* Bestätigen Sie die Flugzeit von $21{,}6\,\mathrm{s}$ und den Verbrauch von $108\,\mathrm{l}$ mit einer Handrechnung. Die Engine meldet „Signal verloren“, sobald die Sonde höher als $3000\,\mathrm{m}$ steigt.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil C**
@@ -182,9 +260,11 @@ void student_control_logic(double x, double y, double hs, double vs,
 }
 ```
 
-a) Die Sonde beschleunigt nach oben und verlässt den Bildschirm; die Meldung lautet „MISSION FAILED: Signal verloren!“. Ohne Animation: Endzustand nach $21{,}6\,\mathrm{s}$ in etwa $3000\,\mathrm{m}$ Höhe, Treibstoff $1392\,\mathrm{l}$. Die Mission „Landen“ ist damit gescheitert, das Ziel von Labor 1 aber erreicht: Der Absturz ist verhindert. Der Selbsttest meldet `{"tests": 2, "failures": [], "errors": []}`.
+a) Die Sonde beschleunigt nach oben und verlässt den Bildschirm; die Meldung lautet „MISSION FAILED: Signal verloren!“. Die Mission „Landen“ ist damit gescheitert, das Ziel von Labor 1 aber erreicht: Der Absturz ist verhindert.
 
-b) In der Engine beschleunigt Schubstufe $p$ die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse. Bei Winkel 0 wirkt nach oben die Summe $a_y = 5\,\mathrm{m/s^2} - 3{,}711\,\mathrm{m/s^2} = 1{,}289\,\mathrm{m/s^2}$. Von $2700\,\mathrm{m}$ bis zur oberen Grenze $3000\,\mathrm{m}$ braucht die Sonde $t = \sqrt{2 \cdot 300 / 1{,}289}\,\mathrm{s} \approx 21{,}6\,\mathrm{s}$ und verbraucht dabei $5\,\mathrm{l/s} \cdot 21{,}6\,\mathrm{s} = 108\,\mathrm{l}$.
+b) In der Engine beschleunigt Schubstufe $p$ die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse. Bei Winkel 0 wirkt nach oben die Summe $a_y = 5\,\mathrm{m/s^2} - 3{,}711\,\mathrm{m/s^2} = 1{,}289\,\mathrm{m/s^2}$. Der Schub übertrifft also die Fallbeschleunigung.
+
+c) Von $2700\,\mathrm{m}$ bis zur oberen Grenze $3000\,\mathrm{m}$ steigt die Sonde aus der Ruhe um $s = 300\,\mathrm{m}$. Aus $s = \tfrac{1}{2}\,a_y\,t^2$ folgt $t = \sqrt{2 \cdot 300\,\mathrm{m} / 1{,}289\,\mathrm{m/s^2}} \approx 21{,}6\,\mathrm{s}$. Bei Stufe 5 verbraucht die Sonde $5\,\mathrm{l/s}$, also $5\,\mathrm{l/s} \cdot 21{,}6\,\mathrm{s} = 108\,\mathrm{l}$; es bleiben $1500\,\mathrm{l} - 108\,\mathrm{l} = 1392\,\mathrm{l}$.
 
 *Typischer Fehler:* Die Datei wird geändert, aber nicht gespeichert; dann übersetzt GCC den alten Stand und es ändert sich nichts.
 :::
@@ -263,8 +343,8 @@ Mit `--ohne-animation` steht die Meldung in der ersten Zeile der Ausgabe; mit An
 
 Zeigen Sie der Laborbetreuung:
 
-1. dass `hello` auf Ihrem eigenen Rechner läuft,
-2. dass Sie den Absturz durch Ihre Änderung verhindert haben (Wegfliegen, Schweben oder Landen) und der Selbsttest keine `failures` meldet,
+1. Ihre erweiterte Startmeldung aus `hello.c` auf Ihrem eigenen Rechner, und ordnen Sie eine der drei Fehlermeldungen aus Teil A ihrem Werkzeug zu,
+2. dass Sie den Absturz durch Ihre Änderung verhindert haben (Wegfliegen, Schweben oder Landen): Das Endergebnis mit `--ohne-animation` meldet kein „CRASH!“ mehr,
 3. und erklären Sie in einem Satz, warum der Befehl beide `.c`-Dateien enthalten muss.
 
 ## Häufige Fehlerquellen
@@ -273,7 +353,7 @@ Zeigen Sie der Laborbetreuung:
 |---------|---------|---------|
 | `gcc` wird nicht gefunden („is not recognized“, „nicht als Name eines Cmdlet … erkannt“) | Der Ordner mit `gcc.exe` steht nicht in `Path`, oder VS Code wurde nach der Änderung nicht neu gestartet | Ordner mit `gcc.exe` im Explorer suchen, in `Path` eintragen, VS Code vollständig schließen und neu starten |
 | Windows SmartScreen verhindert den Start des w64devkit-Archivs | Unbekannte heruntergeladene Datei | „Weitere Informationen“, dann „Trotzdem ausführen“ |
-| `undefined reference to 'main'` bzw. `'WinMain'` oder `'student_control_logic'`; macOS: `linker command failed` | Nicht alle Quelldateien im Befehl; der Play-Button einer Erweiterung übersetzt oft nur die geöffnete Datei | Vollständigen Befehl aus Teil B im Terminal verwenden |
+| `undefined reference to …` bzw. `linker command failed` (macOS) beim Übersetzen des Landers, obwohl Sie nichts geändert haben | Befehl unvollständig; der Play-Button einer Erweiterung übersetzt oft nur die geöffnete Datei | Vollständigen Befehl aus Teil B, Schritt 2 im Terminal verwenden |
 | `undefined reference to 'sin'` (Linux) | Mathematikbibliothek nicht gebunden | `-lm` am Ende des Befehls ergänzen |
 | `No such file or directory` | Terminal im falschen Ordner, Dateien in verschiedenen Ordnern oder nur eine Datei statt des Ordners geöffnet | Mit `ls` prüfen; *File → Open Folder…* auf den Ordner `starter` |
 | Nach einer Änderung passiert nichts Neues | Datei nicht gespeichert (Punkt statt Kreuz im Reiter) | Strg + S; *Auto Save* aktivieren |
@@ -288,9 +368,11 @@ Zeigen Sie der Laborbetreuung:
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}
 
-*Lernziel und Denkschritt:* Teil B verbindet die Werkzeugkette aus Termin 1 mit eigener Beobachtung; der Denkschritt in Teil B b) ist die Zuordnung einer realen Meldung zu Compiler oder Linker (Transfer von Übung B der Vorlesung auf eigene Fehler). Teil C ist ein bewusst kleiner Einstieg; Teil D vertieft mit Bezug zu Termin 2 (`printf` mit Platzhaltern) und Termin 3 (Verzweigung); Level 3 und 4 zeigen, dass Experimente über Optionen und die Funktion `student_init()` laufen, nicht über Eingriffe in die Engine.
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm dieses Labors. A1 übt die Ausgabe mit `\n` (Denkschritt: Zeilen entstehen durch `\n`, nicht durch Aufrufe), Schritt 2 führt die Werkzeugkette der Folie „Die Werkzeugkette von GCC“ selbst aus, Frage A c) verlangt ein Modell der Kette: Eine Änderung im Quelltext erreicht das Programm nur über eine neue Übersetzung, der Linker allein bindet den alten Stand. Frage A d) ordnet selbst erzeugte Meldungen zu und begründet die Zuordnung zusätzlich mit dem ersten scheiternden Schritt. Zur Abgrenzung vom Übungsblatt 1: Aufgabe 2 ordnet vorgegebene Meldungen zu, Aufgabe 7 deutet die Zwischendateien (Zeilenzahl, `puts`, Dateigrößen); Teil A fragt nach Kommentaren, veralteten Objektdateien und dem Ort, an dem ein Fehler die Kette anhält. Als Linkerfehler dient `mian` statt eines falsch geschriebenen `printf`: Ein unbekannter Funktionsaufruf ist ab GCC 14 (aktuelle w64devkit-Versionen) bereits ein Compilerfehler, und Übungsblatt 1, Aufgabe 2 c behandelt ihn. Teil B überträgt das Binden auf zwei Quelldateien; der Denkschritt in Frage B b) ist, dass dieselbe Meldung wie in Teil A eine andere Ursache hat und dass jede der beiden Dateien etwas aus der anderen braucht. Teil C ist ein bewusst kleiner Einstieg in die Steuerung; Teil D vertieft mit Bezug zu Termin 2 (`printf` mit Platzhaltern) und Termin 3 (Verzweigung); Level 3 und 4 zeigen, dass Experimente über Optionen und die Funktion `student_init()` laufen, nicht über Eingriffe in die Engine.
 
-*Zeit und Anspruch (Schätzung):* Der größte Zeitbedarf entsteht erfahrungsgemäß bei der Installation unter Windows; deshalb ist sie als Vorbereitung ausgelagert. Planen Sie zu Beginn 5 Minuten für Rückfragen zur Installation ein und halten Sie die Tabelle der Fehlerquellen bereit. Wer ohne funktionierende Installation kommt, beginnt im Pair Programming am Rechner einer anderen Person und installiert mit Betreuung nach. Das Laborblatt muss den Studierenden vor Labor 1 vorliegen (Kurswebsite oder Lernplattform).
+*Zeit und Anspruch (Schätzung):* Pflicht sind A (20 min), B (20 min) und C (15 min), zusammen etwa 55 min; Frage C c) und Teil D sind als „falls Zeit“ bzw. Zusatz gekennzeichnet. Der größte Zeitbedarf entsteht erfahrungsgemäß bei der Installation unter Windows; deshalb ist sie als Vorbereitung ausgelagert. Planen Sie zu Beginn 5 Minuten für Rückfragen zur Installation ein und halten Sie die Tabelle der Fehlerquellen bereit. Wer ohne funktionierende Installation kommt, beginnt im Pair Programming am Rechner einer anderen Person und installiert mit Betreuung nach. In Teil A kostet Schritt 4 die meiste Zeit; wer dort hängt, sollte zumindest Fehler 3 bearbeiten, weil Teil B darauf aufbaut. Das Laborblatt muss den Studierenden vor Labor 1 vorliegen (Kurswebsite oder Lernplattform).
 
-*Engine:* Labor 1 verwendet die Engine 2.0, die bis zum Testat unverändert bleibt; Schnittstelle, Szenarien, Optionen und Referenzregler beschreibt `code/engine/README.md` im Repository. Gegenüber dem Vorjahr korrigiert sie unter anderem die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt an der Geländehöhe und den Treibstoffverbrauch ($p$ Liter pro Sekunde); die Änderungen sind im Kopf der Datei dokumentiert. Die Sonde startet in Szenario 0 über der Mitte der Landezone ($x = 3000\,\mathrm{m}$); alle Zahlenwerte dieses Blatts sind mit der Engine 2.0 nachgerechnet. Startcode, Referenzlösung und Selbsttest werden beim Build mit GCC 13 unter Linux geprüft; unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt: Programm mit Startmeldung „Startklar“ und ENTER, Animation (bei ausreichend großem Terminal stabil) und Selbsttest `pruefe`. macOS ist nicht geprüft.
+*Kontrolle durch die Studierenden:* Die Studierenden prüfen Teil A an der eigenen Ausgabe und an den Meldungen, Teil C am angegebenen Endergebnis von `--ohne-animation` („Signal verloren“ nach $21{,}6\,\mathrm{s}$) bzw. an der beobachteten Animation.
+
+*Engine und Prüfstand:* Labor 1 verwendet die Engine 2.0, die bis zum Testat unverändert bleibt; Schnittstelle, Szenarien, Optionen und Referenzregler beschreibt `code/engine/README.md` im Repository. Gegenüber dem Vorjahr korrigiert sie unter anderem die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt an der Geländehöhe und den Treibstoffverbrauch ($p$ Liter pro Sekunde); die Änderungen sind im Kopf der Datei dokumentiert. Die Sonde startet in Szenario 0 über der Mitte der Landezone ($x = 3000\,\mathrm{m}$); alle Zahlenwerte dieses Blatts sind mit der Engine 2.0 nachgerechnet. Beim Build übersetzt `lab.json` mit GCC 13 unter Linux `hello.c` und den Lander aus Startcode und Referenzlösung mit `-Werror -pedantic` und startet `hello` sowie `./lander --ohne-animation` (Rückgabewert jeweils 0). Die Ausgaben und Meldungen in Teil A (Erweiterung, Schritte 2 und 3, drei Fehler mit dem jeweils ersten scheiternden Befehl) und die Meldungen in Teil B wurden am 11.12.2026 mit GCC 13.3 unter Linux erzeugt, die Windows-Meldungen mit MinGW-GCC 13 (nur übersetzt und gebunden, nicht ausgeführt). Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt: Programm mit Startmeldung „Startklar“ und ENTER, Animation (bei ausreichend großem Terminal stabil). macOS ist nicht geprüft.
 :::

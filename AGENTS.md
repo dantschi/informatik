@@ -109,6 +109,7 @@ Wende Einheiten- und Dimensionsprüfungen bei physikalischen Größen an. Für l
 - Dokumentiere für Simulationen und Softwareversuche die nötigen Modellannahmen, Versionen, Parameter und Arbeitsschritte. Bewahre verwendete Skripte und zulässige Eingabedaten nachvollziehbar im Repository auf.
 - Erstelle zu jeder Aufgabe eine überprüfte Musterlösung mit Rechenweg bzw. Auswertung und typischen Fehlannahmen. Halte Lösungen in Übungsblättern im vorgesehenen `solution`-Profil und prüfe, dass sie in der Studierendenversion nicht erscheinen.
 - Bei Programmieraufgaben sind nummerierte TODOs und ein ausdrücklich dokumentierter unvollständiger Startzustand beabsichtigt. Erhalte die studentischen Ergänzungsstellen; löse sie nicht automatisch beim Validieren. Aufgabenstellung, Startcode, Referenzlösung und Tests müssen dieselben Schnittstellen und Annahmen verwenden. Paketdateien und erwartete Prüfresultate stehen in `code/labs/<lab_id>/lab.json`.
+- Für die Labore dieses Kurses gilt zusätzlich der Abschnitt „Aufbau der Labore im Kurs Informatik I“ in `code/labs/AGENTS.md`: Teil A ist ein neues, einfaches, eigenständiges Programm zu den neuen Themen, erst die folgenden Teile wenden sie im Mars Lander an; Prüfprogramme (Selbsttests) gibt es in Laborblatt und Paket nicht.
 
 ## Tech-Stack und Quarto-Konventionen
 

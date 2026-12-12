@@ -1,4 +1,4 @@
-// fallrechner.c – Labor 2, Teil D
+// fallrechner.c – Labor 2, Teil A
 // Liest eine Fallhöhe in m ein und berechnet Fallzeit und Aufprall-
 // geschwindigkeit im freien Fall auf dem Mars (ohne Luftwiderstand).
 //
@@ -14,14 +14,14 @@ int main(void) {
 
     printf("Fallhoehe in m: ");
 
-    // TODO Teil D1: h mit scanf einlesen und den Rückgabewert prüfen.
+    // TODO Teil A1: h mit scanf einlesen und den Rückgabewert prüfen.
     //   Bei ungültiger Eingabe "Ungueltige Eingabe" ausgeben und
     //   das Programm mit return 1; beenden.
 
-    // TODO Teil D2: Fallzeit t = sqrt(2 * h / g) und Aufprall-
+    // TODO Teil A2: Fallzeit t = sqrt(2 * h / g) und Aufprall-
     //   geschwindigkeit v = g * t berechnen.
 
-    // TODO Teil D3: beide Werte mit einer Nachkommastelle und Einheit
+    // TODO Teil A3: beide Werte mit einer Nachkommastelle und Einheit
     //   ausgeben, etwa: Fallzeit: 37.4 s, Aufprall mit 138.9 m/s
 
     (void)g;   // löschen, sobald g verwendet wird

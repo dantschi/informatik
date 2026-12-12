@@ -10,10 +10,16 @@
     "starter/mars_lander.h",
     "starter/mars_lander_engine.c",
     "starter/student_control.c",
-    "tests/pruefe_labor04.c"
+    "starter/verlustleistung.c"
   ],
-  "solution_files": ["solution/student_control.c"],
+  "solution_files": ["solution/student_control.c", "solution/verlustleistung.c"],
   "checks": [
+    {
+      "name": "verlustleistung_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "verlustleistung.c", "-o", "verlustleistung"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
     {
       "name": "lander_uebersetzen",
       "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "-o", "lander", "-lm"],
@@ -37,24 +43,6 @@
       "command": ["./lander", "--ohne-animation", "--treibstoff", "0"],
       "starter": {"exit_code": 0},
       "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest_uebersetzen",
-      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../tests/pruefe_labor04.c", "-o", "pruefe", "-lm"],
-      "starter": {"exit_code": 0},
-      "solution": {"exit_code": 0}
-    },
-    {
-      "name": "selbsttest",
-      "command": ["./pruefe"],
-      "starter": {
-        "exit_code": 1,
-        "json": {"tests": 13, "failures": ["test_init_flugzeit", "test_kopfzeile", "test_prognose_10s", "test_brenndauer", "test_freier_fall"], "errors": []}
-      },
-      "solution": {
-        "exit_code": 0,
-        "json": {"tests": 13, "failures": [], "errors": []}
-      }
     }
   ]
 }

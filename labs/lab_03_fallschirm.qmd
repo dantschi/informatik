@@ -9,28 +9,30 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-In Labor 2 ist die Sonde ungebremst gefallen, und Ihre Telemetrie hat gezeigt, wie schnell sie dabei wird. Heute geben Sie ihr einen „Fallschirm“: einen Regler, der abhängig von der Vertikalgeschwindigkeit entscheidet, ob das Triebwerk bremst. Sie beginnen mit dem einfachsten Regler, einem Zweipunktregler mit einem Schwellwert, und weisen in der Telemetrie nach, dass er ständig hin- und herschaltet. Dieses Flattern beseitigen Sie mit einer Hysterese aus Termin 3. Zum Schluss warnt Ihr Bordcomputer, wenn der Treibstoff knapp wird, und gibt bei leerem Tank keinen Schub mehr.
+In Labor 2 ist die Sonde ungebremst gefallen, und Ihre Telemetrie hat gezeigt, wie schnell sie dabei wird. Heute geben Sie ihr einen „Fallschirm“: einen Regler, der abhängig von der Vertikalgeschwindigkeit entscheidet, ob das Triebwerk bremst. Zum Einstieg schreiben Sie ein kurzes eigenständiges Programm, das aus Messwerten entscheidet, ob eine Sonde aufgesetzt hat und ihr Triebwerk abschalten darf; dabei üben Sie Bedingungen, `else if`-Ketten und `switch` ohne Simulation. Im Mars Lander beginnen Sie dann mit dem einfachsten Regler, einem Zweipunktregler mit einem Schwellwert, und weisen in der Telemetrie nach, dass er ständig hin- und herschaltet. Dieses Flattern beseitigen Sie mit einer Hysterese aus Termin 3. Zum Schluss warnt Ihr Bordcomputer, wenn der Treibstoff knapp wird, und gibt bei leerem Tank keinen Schub mehr.
 
 Nach diesem Labor können Sie
 
 - eine Anforderung als Bedingung mit Vergleichs- und logischen Operatoren formulieren und mit `if`, `else if` und `else` umsetzen,
+- eine Eingabe mit einer einzigen zusammengesetzten Bedingung prüfen, einen Status mit einer `else if`-Kette in der richtigen Reihenfolge bestimmen und mit `switch` ausgeben,
 - das Flattern eines Zweipunktreglers mit einem Schwellwert in der Telemetrie nachweisen und begründen,
 - einen Zweipunktregler mit Hysterese entwerfen, dessen Schaltzustand aus dem zuletzt gültigen Stellwert stammt, und ihn an Grenzfällen prüfen,
 - erkennen, wann eine Formel ihre Gültigkeit verliert, und die Flugzeit stattdessen zählen.
 
 | Teil | Inhalt | Zeit |
-|------|--------|-----:|
-| Vorbereitung | eigenen Stand übernehmen, Selbsttest, Teil A lesen | zu Hause, ca. 10 min |
-| A | Zweipunktregler mit einem Schwellwert | 20 min |
-| B | Flugzeit richtig zählen | 10 min |
-| C | Hysterese | 15 min |
-| D | Reserve und leerer Tank | 15 min |
-| E | Zusatzaufgaben für Schnelle | Rest |
+|--------------|----------------------------------------------------|----------------------:|
+| Vorbereitung | eigenen Stand übernehmen und prüfen, Teil A lesen | zu Hause, ca. 10 min |
+| A | Aufsetzerkennung: eigenständiges Programm mit Verzweigungen | 18 min |
+| B | Zweipunktregler mit einem Schwellwert | 12 min |
+| C | Flugzeit richtig zählen | 8 min |
+| D | Hysterese | 12 min |
+| E | Reserve und leerer Tank | 12 min |
+| F | Zusatzaufgaben für Schnelle | Rest |
 | | Ergebnissicherung | 10 min |
 
-Pflicht sind die Teile A bis D. Mit „falls Zeit“ markierte Fragen und Teil E bearbeiten Sie, wenn Sie früher fertig sind.
+Pflicht sind die Teile A bis E. Mit „falls Zeit“ markierte Fragen und Teil F bearbeiten Sie, wenn Sie früher fertig sind.
 
-Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre `student_control.c` aus Labor 2, das Startcode-Paket [lab_03_fallschirm-startcode.zip](lab_03_fallschirm-startcode.zip) und Termin 3 der Vorlesung (Vergleichs- und logische Operatoren, `if`/`else`, `switch`, Hysterese). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre `student_control.c` aus Labor 2, das Startcode-Paket [lab_03_fallschirm-startcode.zip](lab_03_fallschirm-startcode.zip) und Termin 3 der Vorlesung (Vergleichs- und logische Operatoren, Kurzschlussauswertung, `if`/`else`, `switch`, Hysterese). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
 
 Die Simulation ist dieselbe Engine 2.0 wie in Labor 1 und 2. In Szenario 0 startet die Sonde in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben und verbraucht $p\,\mathrm{l/s}$; die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$ und ruft Ihre Steuerung vor jedem Schritt auf. Als Landung zählt ein Aufsetzen in der Landezone mit weniger als $40\,\mathrm{m/s}$ Vertikalgeschwindigkeit (Konstante `LANDUNG_MAX_VS` in `mars_lander.h`).
 
@@ -44,32 +46,167 @@ Die Simulation ist dieselbe Engine 2.0 wie in Labor 1 und 2. In Szenario 0 start
    cp ../../lab_02_freier_fall/starter/student_control.c .
    ```
 
-   Den Fallrechner aus Labor 2 brauchen Sie heute nicht.
-3. Prüfen Sie Ihren Stand mit dem Selbsttest dieses Labors:
+   Den Fallrechner aus Labor 2 brauchen Sie heute nicht. Neu im Paket ist das eigenständige Programm `bodenkontakt.c` für Teil A.
+3. Prüfen Sie, ob Ihr Stand aus Labor 2 vollständig ist. Übersetzen und starten Sie ihn im Ordner `starter`:
 
    ```bash
-   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor03.c -o pruefe -lm
-   ./pruefe
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+   ./lander --ohne-animation > telemetrie.txt
    ```
 
-   Mit einem vollständigen Stand aus Labor 2 meldet er genau die sechs Tests `test_flugzeit`, `test_einschalten`, `test_ausschalten`, `test_hysterese`, `test_reserve` und `test_landung` als `failures`; sie gehören zu den Aufgaben von heute. Erscheint zusätzlich `test_telemetrie` oder lässt sich der Test nicht übersetzen, ist Ihr Stand unvollständig. Verwenden Sie dann die mitgelieferte `student_control.c` aus dem ZIP-Archiv: Sie ist der Aufholstand, also der Pflichtstand von Labor 2 mit Schub 0, und enthält zusätzlich TODOs für dieses Labor.
-4. Lesen Sie Teil A. Wiederholen Sie bei Bedarf die Folien zu `if`/`else` und zur Hysterese aus Termin 3.
+   Unter Windows starten Sie mit `.\lander.exe --ohne-animation > telemetrie.txt`. Öffnen Sie `telemetrie.txt` in VS Code. Ihr Stand ist vollständig, wenn GCC ohne Warnung übersetzt und die Datei mit diesen Zeilen beginnt:
 
-Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihrer eigenen Datei. Die Funktionen `student_init()` und `student_finish()` am Ende der Datei bleiben weiterhin leer, dürfen aber nicht gelöscht werden.
+   ```text
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s
+   t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s
+   t =   0.2 s | H =  2699.9 m | Abstand =  2599.9 m | V =    -0.7 m/s
+   ```
+
+   Nach 374 Telemetriezeilen endet sie mit dem freien Fall:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   t =  37.3 s | H =   111.5 m | Abstand =    11.5 m | V =  -138.4 m/s
+
+   >>> CRASH! <<<
+   Grund: Zu schnell (Max vertikal 40).
+   Endzustand nach 37.4 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -138.8 | Fuel: 1500
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   In Ordnung sind auch `t =  -0.0 s` in der ersten Zeile (negative Null, Labor 2) und zusätzliche Felder am Zeilenende aus den Zusatzaufgaben von Labor 2. Fehlen Zeilen oder Felder, weichen Werte ab oder warnt GCC, verwenden Sie die mitgelieferte `student_control.c` aus dem ZIP-Archiv: Sie ist der Aufholstand, also der Pflichtstand von Labor 2 mit Schub 0, liefert genau diese Ausgabe und enthält zusätzlich TODOs für dieses Labor.
+4. Lesen Sie Teil A. Wiederholen Sie bei Bedarf die Folien zu Bedingungen, `else if` und `switch` sowie zur Hysterese aus Termin 3.
+
+Die Arbeitsschritte zum Lander (Teile B bis E) beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihrer eigenen Datei. Die Funktionen `student_init()` und `student_finish()` am Ende von `student_control.c` bleiben weiterhin leer, dürfen aber nicht gelöscht werden.
 
 ## Arbeitsweise im Labor
 
-Sie arbeiten wie in Labor 1 und 2 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in der Datei einer Person; die andere Person übernimmt das Ergebnis am Ende in ihre eigene `student_control.c`, denn Labor 4 baut darauf auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+Sie arbeiten wie in Labor 1 und 2 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in den Dateien einer Person; die andere Person übernimmt das Ergebnis am Ende in ihre eigenen Dateien, denn Labor 4 baut auf `student_control.c` auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
-## Teil A: Zweipunktregler mit einem Schwellwert
+## Teil A: Aufsetzerkennung
 
-Ein Zweipunktregler kennt nur zwei Stellwerte, hier Schub aus (Stufe 0) und Vollgas (Stufe 5). Welchen er wählt, entscheidet ein Vergleich der Messgröße mit einem Schwellwert. Ihre erste Anforderung lautet:
+Bevor Sie die Steuerung des Landers erweitern, üben Sie Bedingungen und Verzweigungen an einem kurzen eigenständigen Programm. Die Datei `bodenkontakt.c` hat eine eigene Funktion `main` und arbeitet ohne die Engine; Sie übersetzen sie für sich allein wie den Fallrechner aus Labor 2.
+
+Beim Aufsetzen muss eine Landesonde ihr Triebwerk abschalten, aber erst, wenn sie wirklich steht. Jedes ihrer beiden Landebeine trägt einen Kontaktsensor, der 1 meldet, wenn das Bein den Boden berührt, sonst 0. Ein einzelnes Sensorsignal genügt dafür nicht: Beim Ausklappen der Beine oder bei Erschütterungen kann ein Sensor kurz ansprechen, obwohl die Sonde noch fliegt. Auf diese Weise ging 1999 sehr wahrscheinlich der Mars Polar Lander der NASA verloren: Ein Störsignal der Beinsensoren wurde als Bodenkontakt gewertet, und die Steuerung schaltete das Triebwerk in etwa $40\,\mathrm{m}$ Höhe ab (Untersuchungsbericht des JPL, 2000). Ihr Programm verknüpft deshalb beide Sensoren mit der Höhe über Grund, die ein Radar misst. Die Werte geben Sie über die Tastatur ein.
+
+> **Eingabe:** die Höhe über Grund `hoehe` in m sowie die Sensorwerte `links` und `rechts`, in einer Zeile, etwa `0.4 1 1`.
+>
+> **Eingabeprüfung:** Wurden nicht drei Werte gelesen, ist die Höhe negativ oder ist ein Sensorwert weder 0 noch 1, gibt das Programm `Eingabefehler` aus und endet mit Rückgabewert 1.
+>
+> **Status:** Es gilt die erste Zeile der Tabelle, deren Bedingung zutrifft.
+
+| Status | Bedingung | Text |
+|--------:|--------------------------------------|------------------------------------------------------|
+| 3 | beide Sensoren melden Kontakt, und die Höhe ist kleiner als $1{,}0\,\mathrm{m}$ | `Aufgesetzt, Triebwerk aus` |
+| 2 | mindestens ein Sensor meldet Kontakt | `Kontakt unbestaetigt, Triebwerk bleibt an` |
+| 1 | die Höhe ist kleiner als $50{,}0\,\mathrm{m}$ | `Endanflug` |
+| 0 | sonst | `Sinkflug` |
+
+Die Ausgabe besteht aus dem Wort `Status`, dem Code, einem Doppelpunkt und dem Text, etwa `Status 1: Endanflug`.
+
+1. Öffnen Sie in VS Code den Ordner `lab_03_fallschirm/starter` und darin `bodenkontakt.c`. Die Eingabeprüfung erkennt bisher nur, ob `scanf` drei Werte gelesen hat. Ergänzen Sie ihre Bedingung (TODO A1) um die übrigen Fehlerfälle. Es bleibt bei **einer** Bedingung, die Sie mit logischen Operatoren verknüpfen.
+2. Bestimmen Sie `status` mit einer `else if`-Kette in der Reihenfolge der Tabelle (TODO A2).
+3. Geben Sie zuerst `Status`, den Code und den Doppelpunkt mit `printf` aus, danach in einer `switch`-Anweisung je Code den Text mit Zeilenumbruch (TODO A3). Der Fall `default` gibt `unbekannt` aus. Löschen Sie die Zeile `(void)status;`.
+4. Übersetzen Sie, starten Sie und testen Sie mit den Eingaben aus der Tabelle unten:
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra bodenkontakt.c -o bodenkontakt
+   ./bodenkontakt
+   ```
+
+   Unter Windows starten Sie mit `.\bodenkontakt.exe`. Schneller geht es, wenn Sie die Eingabe gleich mitgeben: `echo "0.4 1 1" | ./bodenkontakt`, in PowerShell `"0.4 1 1" | .\bodenkontakt.exe`. Die Ausgabe steht dann in derselben Zeile wie die Eingabeaufforderung. Den Rückgabewert des letzten Programms zeigt unter Linux und macOS `echo $?` an, in PowerShell `$LASTEXITCODE`.
+
+| Eingabe | erwartete Ausgabe nach der Eingabeaufforderung | Rückgabewert |
+|------------|----------------------------------------------------------------|----------------:|
+| `800 0 0` | `Status 0: Sinkflug` | 0 |
+| `50 0 0` | `Status 0: Sinkflug` | 0 |
+| `49.9 0 0` | `Status 1: Endanflug` | 0 |
+| `40 1 0` | `Status 2: Kontakt unbestaetigt, Triebwerk bleibt an` | 0 |
+| `0.4 0 1` | `Status 2: Kontakt unbestaetigt, Triebwerk bleibt an` | 0 |
+| `1.0 1 1` | `Status 2: Kontakt unbestaetigt, Triebwerk bleibt an` | 0 |
+| `0.9 1 1` | `Status 3: Aufgesetzt, Triebwerk aus` | 0 |
+| `0 1 1` | `Status 3: Aufgesetzt, Triebwerk aus` | 0 |
+| `abc` | `Eingabefehler` | 1 |
+| `-0.5 0 0` | `Eingabefehler` | 1 |
+| `12 2 0` | `Eingabefehler` | 1 |
+| `0,5 1 1` | `Eingabefehler` | 1 |
+
+a) Vertauschen Sie in Gedanken die Abfragen für Status 3 und Status 2. Welche Eingaben der Tabelle ergäben dann einen anderen Status, und warum? Welche Eingaben deckten den Fehler auf, wenn stattdessen die Abfrage für Status 1 ganz oben stünde?
+
+b) *Falls Zeit:* Die Eingabe `0,5 1 1` lehnt Ihr Programm ab, der Fallrechner aus Labor 2 hat die Eingabe `12,5` dagegen als 12 gelesen. Erklären Sie den Unterschied.
+
+c) *Falls Zeit:* Die Zweige für Status 1 und 0 erreicht das Programm nur, wenn kein Sensor Kontakt meldet. Schreiben Sie diese Bedingung als Verneinung Ihrer Bedingung für Status 2 mit `!` und mit den De-Morgan-Regeln ohne `!`.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Referenzlösung `bodenkontakt.c` ab der Eingabeaufforderung; die Zeile `(void)status;` entfällt:
+
+```c
+    if (scanf("%lf %d %d", &hoehe, &links, &rechts) != 3 || hoehe < 0.0
+        || links < 0 || links > 1 || rechts < 0 || rechts > 1) {
+        printf("Eingabefehler\n");
+        return 1;
+    }
+
+    // Von der engsten zur weitesten Bedingung prüfen
+    if (links == 1 && rechts == 1 && hoehe < 1.0) {
+        status = 3;   // beide Beine stehen: Triebwerk aus
+    } else if (links == 1 || rechts == 1) {
+        status = 2;   // Kontakt gemeldet, aber nicht bestätigt
+    } else if (hoehe < 50.0) {
+        status = 1;   // Endanflug ohne Bodenkontakt
+    } else {
+        status = 0;   // Sinkflug
+    }
+
+    printf("Status %d: ", status);
+    switch (status) {
+    case 0:
+        printf("Sinkflug\n");
+        break;
+    case 1:
+        printf("Endanflug\n");
+        break;
+    case 2:
+        printf("Kontakt unbestaetigt, Triebwerk bleibt an\n");
+        break;
+    case 3:
+        printf("Aufgesetzt, Triebwerk aus\n");
+        break;
+    default:
+        printf("unbekannt\n");
+        break;
+    }
+    return 0;
+```
+
+`scanf` steht ganz links: Nur wenn drei Werte gelesen wurden, wertet die Kurzschlussauswertung die Vergleiche überhaupt aus. Gleichwertig zu `links < 0 || links > 1` ist `(links != 0 && links != 1)`. Nach der Eingabeprüfung ist jeder Sensorwert 0 oder 1; die Kette darf deshalb auch `links && rechts && hoehe < 1.0` schreiben. Die zweite Bedingung braucht keinen Zusatz, der Status 3 ausschließt, denn den zweiten Zweig erreicht nur, wer die erste Bedingung nicht erfüllt. Mit GCC 13.3 liefert die Referenzlösung für alle Eingaben der Tabelle die angegebene Ausgabe und den angegebenen Rückgabewert.
+
+a) Stünde die Abfrage für Status 2 zuerst, endete jeder Fall mit zwei Kontakten schon im ersten Zweig: `0.9 1 1` und `0 1 1` ergäben Status 2, Status 3 käme nie vor, und die Sonde schaltete ihr Triebwerk nie ab. Jeder Fall von Status 3 erfüllt auch die Bedingung „mindestens ein Sensor meldet Kontakt“; die engere Bedingung muss deshalb vor der weiteren stehen. Stünde `hoehe < 50.0` ganz oben, ergäben alle Eingaben unter $50\,\mathrm{m}$ mit Kontakt Status 1: `40 1 0`, `0.4 0 1`, `1.0 1 1`, `0.9 1 1` und `0 1 1`. Der Compiler meldet beide Fehler nicht; erst Testeingaben aus jedem Bereich und an jeder Schwelle decken sie auf.
+
+b) Mit `%lf` liest `scanf` die Ziffer `0` und hält am Komma an, weil das Komma in C kein Dezimaltrennzeichen ist. Die nächste Umwandlung `%d` trifft auf das Komma und scheitert; `scanf` liefert 1 statt 3, und die Eingabeprüfung meldet den Fehler. Der Fallrechner las nur einen Wert: Nach `12` war `scanf` fertig und lieferte den erwarteten Wert 1, der Rest `,5` blieb ungelesen. Der Rückgabewert verrät ein Komma also nur, wenn danach noch ein Wert gelesen werden soll.
+
+c) Mit `!`: `!(links == 1 || rechts == 1)`. Nach De Morgan wird aus der Verneinung des ODER das UND der Verneinungen: `links != 1 && rechts != 1`; nach der Eingabeprüfung gleichwertig `links == 0 && rechts == 0`. In der Kette muss diese Bedingung nicht stehen, weil die Zweige für Status 1 und 0 im `else` der Abfrage für Status 2 liegen.
+
+*Typische Fehler:* `&&` statt `||` in der Eingabeprüfung: Ein Fehler würde nur erkannt, wenn alle Fehlerfälle zugleich vorliegen; `abc` ergibt dann `Status 1: Endanflug`, weil `hoehe` den Anfangswert 0.0 behält. `hoehe <= 1.0` statt `hoehe < 1.0`: `1.0 1 1` ergibt Status 3. Fehlt ein `break`, gibt das Programm auch den Text des nächsten Falls aus, etwa `Status 2: Kontakt unbestaetigt, Triebwerk bleibt an` und in der nächsten Zeile `Aufgesetzt, Triebwerk aus`; GCC warnt mit `-Wextra` „this statement may fall through“. Fehlt in der Kette ein Fall, behält `status` den Anfangswert $-1$, und die Ausgabe lautet `Status -1: unbekannt`; genau dafür ist der Fall `default` da. Eine Feinheit für Neugierige: `scanf` liest mit `%lf` auch `nan`, und `hoehe < 0.0` lässt diesen Wert durch (Termin 3, „Beispiel: Eingabe prüfen“); `nan 1 1` ergibt Status 2. Die Prüfung `!(hoehe >= 0.0)` würde ihn ablehnen.
+:::
+
+## Teil B: Zweipunktregler mit einem Schwellwert
+
+Ab jetzt arbeiten Sie im Mars Lander. Ein Zweipunktregler kennt nur zwei Stellwerte, hier Schub aus (Stufe 0) und Vollgas (Stufe 5). Welchen er wählt, entscheidet ein Vergleich der Messgröße mit einem Schwellwert. Ihre erste Anforderung lautet:
 
 > Sinkt die Sonde schneller als $25\,\mathrm{m/s}$, also bei `vs < -25.0`, gibt der Regler Vollgas, sonst setzt er den Schub auf 0. Der Winkel bleibt 0.
 
 Beachten Sie das Vorzeichen: `vs` ist positiv nach oben, schnelleres Sinken bedeutet also einen *kleineren* Wert von `vs`.
 
-1. Öffnen Sie in VS Code den Ordner `lab_03_fallschirm/starter`. Suchen Sie in `student_control_logic` die Zeile `*out_power = 0;` aus Labor 2. Ersetzen Sie sie durch eine Verzweigung mit `if` und `else` nach der Anforderung.
+1. Öffnen Sie `student_control.c`. Suchen Sie in `student_control_logic` die Zeile `*out_power = 0;` aus Labor 2. Ersetzen Sie sie durch eine Verzweigung mit `if` und `else` nach der Anforderung.
 2. Die Entscheidung muss **vor** der Ausgabe stehen, damit die Telemetrie den neuen Stellwert zeigt. Verschieben Sie die Verzweigung und die Zeile `*out_angle = 0;` deshalb über Ihre `printf`-Anweisung.
 3. Erweitern Sie die Telemetriezeile hinten um den Schub. Den Stellwert lesen Sie mit derselben Schreibweise `*out_power`, mit der Sie ihn setzen; was der Stern bedeutet, behandelt Termin 7. Die Felder aus Labor 2 bleiben unverändert am Anfang der Zeile, neue Felder kommen in diesem und allen späteren Laboren hinten dazu. Die erste Zeile soll so aussehen:
 
@@ -85,16 +222,23 @@ Beachten Sie das Vorzeichen: `vs` ist positiv nach oben, schnelleres Sinken bede
    ```
 
    *Falls Zeit:* Starten Sie zum Vergleich einmal mit Animation (`./lander`, Start mit ENTER).
-5. Führen Sie den Selbsttest aus (Befehl aus der Vorbereitung). `test_landung` ist jetzt erfüllt. Neu erscheint `test_kein_treibstoff`: Im Ausgangszustand war der Schub immer 0, jetzt gibt der Regler auch bei leerem Tank Vollgas. Das beheben Sie in Teil D.
+5. Kontrolle: Zeile $n$ der Telemetrie gehört zur Flugzeit $(n-1) \cdot 0{,}1\,\mathrm{s}$; VS Code zeigt die Zeilennummern am linken Rand. Die Zeilen 68 bis 71 lauten:
 
-a) Wie endet der Flug? Notieren Sie Flugzeit, Vertikalgeschwindigkeit beim Aufsetzen und Resttreibstoff aus dem Endergebnis.
+   ```text
+   t =   6.7 s | H =  2615.5 m | Abstand =  2515.5 m | V =   -24.9 m/s | Schub = 0
+   t =   6.8 s | H =  2612.9 m | Abstand =  2512.9 m | V =   -25.2 m/s | Schub = 5
+   t =   6.8 s | H =  2610.4 m | Abstand =  2510.4 m | V =   -25.1 m/s | Schub = 5
+   t =   6.7 s | H =  2607.9 m | Abstand =  2507.9 m | V =   -25.0 m/s | Schub = 0
+   ```
 
-b) Zeile $n$ der Telemetrie gehört zur Flugzeit $(n-1) \cdot 0{,}1\,\mathrm{s}$; VS Code zeigt die Zeilennummern am linken Rand. Wie oft wechselt der Schub in den Zeilen 501 bis 521, also zwischen $50{,}0\,\mathrm{s}$ und $52{,}0\,\mathrm{s}$? Erklären Sie mit der Änderung von `vs` in einem Schritt mit und ohne Schub, warum der Regler so häufig schaltet.
+   Der Flug endet mit „ERFOLG! Der Adler ist gelandet!“ und `Endzustand nach 106.9 s`, `V-Speed: -25.2`, `Fuel: 1128`.
 
-c) Welche Werte zeigt die Spalte `t` ab etwa Zeile 70? Warum ist das nicht mehr die Flugzeit?
+a) Wie oft wechselt der Schub in den Zeilen 501 bis 521, also zwischen $50{,}0\,\mathrm{s}$ und $52{,}0\,\mathrm{s}$? Erklären Sie mit der Änderung von `vs` in einem Schritt mit und ohne Schub, warum der Regler so häufig schaltet.
+
+b) Welche Werte zeigt die Spalte `t` ab etwa Zeile 70? Warum ist das nicht mehr die Flugzeit?
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Teil A**
+**Musterlösung Teil B**
 
 ```c
     if (vs < -25.0) {
@@ -108,20 +252,18 @@ c) Welche Werte zeigt die Spalte `t` ab etwa Zeile 70? Warum ist das nicht mehr 
            " | V = %7.1f m/s | Schub = %d\n", t, y, abstand, vs, *out_power);
 ```
 
-Die Variablen `g`, `boden_y`, `abstand` und `t` aus Labor 2 bleiben in Teil A unverändert über der Verzweigung stehen.
+Die Variablen `g`, `boden_y`, `abstand` und `t` aus Labor 2 bleiben in Teil B unverändert über der Verzweigung stehen. Die Landung mit $-25{,}2\,\mathrm{m/s}$ ist zulässig (Betrag unter $40\,\mathrm{m/s}$); gegenüber dem freien Fall ($37{,}4\,\mathrm{s}$, $-138{,}8\,\mathrm{m/s}$) dauert der Flug fast dreimal so lange.
 
-a) „ERFOLG! Der Adler ist gelandet!“, Endzustand nach $106{,}9\,\mathrm{s}$ mit V-Speed $-25{,}2\,\mathrm{m/s}$ und $1128\,\mathrm{l}$ Resttreibstoff. Der Betrag der Vertikalgeschwindigkeit liegt unter $40\,\mathrm{m/s}$, die Landung ist zulässig. Gegenüber dem freien Fall aus Labor 2 ($37{,}4\,\mathrm{s}$, $-138{,}8\,\mathrm{m/s}$) dauert der Flug fast dreimal so lange.
+a) In den Zeilen 501 bis 521 wechselt der Schub 11-mal; meist folgt auf drei Schritte Vollgas ein Schritt ohne Schub. Über den ganzen Flug sind es 517 Wechsel in 1069 Zeilen, davon 259 Einschaltvorgänge (Suche aus Teil D). Ein Schritt mit Vollgas ändert `vs` um $(5 - 3{,}711)\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} \approx +0{,}13\,\mathrm{m/s}$, ein Schritt ohne Schub um $-3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} \approx -0{,}37\,\mathrm{m/s}$. Schon ein bis drei Schritte nach dem Schalten liegt `vs` wieder auf der anderen Seite des Schwellwerts, und der Regler schaltet erneut. Dieses ständige Hin- und Herschalten um einen einzigen Schwellwert heißt Flattern. Bei einem realen Stellglied wie einem Ventil oder Triebwerk belastet jeder Schaltvorgang das Bauteil; außerdem verstärkt schon kleines Messrauschen das Flattern.
 
-b) In den Zeilen 501 bis 521 wechselt der Schub 11-mal; meist folgt auf drei Schritte Vollgas ein Schritt ohne Schub. Über den ganzen Flug sind es 517 Wechsel in 1069 Zeilen (mit einem Skript gezählt). Ein Schritt mit Vollgas ändert `vs` um $(5 - 3{,}711)\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} \approx +0{,}13\,\mathrm{m/s}$, ein Schritt ohne Schub um $-3{,}711\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s} \approx -0{,}37\,\mathrm{m/s}$. Schon ein bis drei Schritte nach dem Schalten liegt `vs` wieder auf der anderen Seite des Schwellwerts, und der Regler schaltet erneut. Dieses ständige Hin- und Herschalten um einen einzigen Schwellwert heißt Flattern. Bei einem realen Stellglied wie einem Ventil oder Triebwerk belastet jeder Schaltvorgang das Bauteil; außerdem verstärkt schon kleines Messrauschen das Flattern.
+Manche Zeilen zeigen `V =   -25.0 m/s | Schub = 5`, andere wie Zeile 71 `V =   -25.0 m/s | Schub = 0`. Das ist kein Widerspruch: Gespeichert ist ein Wert knapp unter bzw. knapp über $-25{,}0$, `%7.1f` rundet nur die Darstellung (Labor 2, Teil B).
 
-Manche Zeilen zeigen `V =   -25.0 m/s | Schub = 5`. Das ist kein Widerspruch: Gespeichert ist ein Wert knapp unter $-25{,}0$, `%7.1f` rundet nur die Darstellung (Labor 2, Teil A).
+b) Ab Zeile 68 zeigt die Spalte nur noch `6.7` oder `6.8`; in Zeile 69 gibt der Regler zum ersten Mal Vollgas. Die Formel $t = -v_s / g$ gilt nur im freien Fall aus der Ruhe, denn nur dann ist $v_s = -g\,t$. Mit Schub bleibt `vs` bei etwa $-25\,\mathrm{m/s}$, und die Formel liefert dauerhaft $25 / 3{,}711\,\mathrm{s} \approx 6{,}7\,\mathrm{s}$. Eine Formel ist nur unter ihren Modellannahmen gültig; die Flugzeit muss deshalb anders bestimmt werden (Teil C).
 
-c) Ab Zeile 68 zeigt die Spalte nur noch `6.7` oder `6.8`; in Zeile 69 gibt der Regler zum ersten Mal Vollgas. Die Formel $t = -v_s / g$ gilt nur im freien Fall aus der Ruhe, denn nur dann ist $v_s = -g\,t$. Mit Schub bleibt `vs` bei etwa $-25\,\mathrm{m/s}$, und die Formel liefert dauerhaft $25 / 3{,}711\,\mathrm{s} \approx 6{,}7\,\mathrm{s}$. Eine Formel ist nur unter ihren Modellannahmen gültig; die Flugzeit muss deshalb anders bestimmt werden (Teil B).
-
-*Typische Fehler:* `vs < 25.0` oder `vs > -25.0` (Vorzeichen bzw. Vergleich vertauscht): Die Sonde gibt sofort Vollgas, steigt und meldet nach etwa $21{,}7\,\mathrm{s}$ „Signal verloren“. Steht die Verzweigung unter der Ausgabe, zeigt die Telemetrie den Stellwert des vorigen Schritts; der Selbsttest meldet das in Teil D bei `test_reserve`.
+*Typische Fehler:* `vs < 25.0` oder `vs > -25.0` (Vorzeichen bzw. Vergleich vertauscht): Die Sonde gibt sofort Vollgas, steigt und meldet nach etwa $21{,}7\,\mathrm{s}$ „Signal verloren“. Steht die Verzweigung unter der Ausgabe, zeigt die Telemetrie den Stellwert des vorigen Schritts; Zeile 69 lautet dann `V =   -25.2 m/s | Schub = 0`, und die Kontrolle in Schritt 5 deckt den Fehler auf.
 :::
 
-## Teil B: Flugzeit richtig zählen
+## Teil C: Flugzeit richtig zählen
 
 Die Engine ruft Ihre Funktion alle $0{,}1\,\mathrm{s}$ Simulationszeit auf. Die Flugzeit lässt sich also zählen: In jedem Aufruf kommen $0{,}1\,\mathrm{s}$ hinzu. Dafür brauchen Sie eine Variable, die ihren Wert von einem Aufruf zum nächsten behält. Die Variablen innerhalb von `student_control_logic` leisten das nicht: Sie entstehen bei jedem Aufruf neu und erhalten ihren Anfangswert erneut. Eine Variable, die Sie **außerhalb jeder Funktion** anlegen, existiert dagegen während des ganzen Programmlaufs und behält ihren Wert zwischen den Aufrufen. Solche Variablen heißen global; Gültigkeitsbereich und Lebensdauer von Variablen behandelt Termin 5.
 
@@ -139,16 +281,14 @@ Die Engine ruft Ihre Funktion alle $0{,}1\,\mathrm{s}$ Simulationszeit auf. Die 
 
    `SCHRITTWEITE` ist eine Konstante aus `mars_lander.h` mit dem Wert `0.1` (in s). Sie verwenden den Namen wie eine Zahl; wie `#define` funktioniert, behandelt Termin 10.
 3. Löschen Sie die nicht mehr benötigten Variablen `g` und `t`, sofern Sie sie nicht noch anderweitig verwenden (etwa für die Vorhersage aus Labor 2, Teil E); sonst warnt GCC mit `unused variable`.
-4. Übersetzen Sie und starten Sie mit `--ohne-animation > telemetrie.txt`. Die erste Zeile zeigt weiterhin `t =   0.0 s`. Im Selbsttest fehlt jetzt `test_flugzeit`.
+4. Übersetzen Sie und starten Sie mit `--ohne-animation > telemetrie.txt`. Kontrolle: Die ersten beiden Zeilen beginnen mit `t =   0.0 s` und `t =   0.1 s`, die letzte Telemetriezeile (Zeile 1069) mit `t = 106.8 s`. Die übrigen Felder und das Endergebnis bleiben wie in Teil B.
 
-a) Welche Flugzeit zeigt die letzte Telemetriezeile, welche das Endergebnis? Woher kommt der Unterschied?
+a) Verschieben Sie die Zeile `double flugzeit = 0.0;` probeweise an den Anfang der Funktion `student_control_logic`, übersetzen und starten Sie. Was zeigt die Spalte `t`, und warum? Warnt GCC? Stellen Sie danach den vorherigen Stand wieder her.
 
-b) Verschieben Sie die Zeile `double flugzeit = 0.0;` probeweise an den Anfang der Funktion `student_control_logic`, übersetzen und starten Sie. Was zeigt die Spalte `t`, und warum? Warnt GCC? Stellen Sie danach den vorherigen Stand wieder her.
-
-c) *Falls Zeit:* Warum gehört die Erhöhung hinter die Ausgabe und nicht davor?
+b) *Falls Zeit:* Das Endergebnis meldet $106{,}9\,\mathrm{s}$, die letzte Telemetriezeile $106{,}8\,\mathrm{s}$. Woher kommt der Unterschied, und warum gehört die Erhöhung deshalb hinter die Ausgabe und nicht davor?
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Teil B**
+**Musterlösung Teil C**
 
 ```c
 double flugzeit = 0.0;   // Flugzeit seit dem Start in s
@@ -179,16 +319,14 @@ void student_control_logic(double x, double y, double hs, double vs,
 
 Statt `flugzeit = flugzeit + SCHRITTWEITE;` ist `flugzeit += SCHRITTWEITE;` gleichwertig.
 
-a) Mit dem Regler aus Teil A zeigt die letzte Zeile `t = 106.8 s`, das Endergebnis meldet $106{,}9\,\mathrm{s}$. Die Engine ruft die Steuerung vor jedem Schritt auf; die letzte Zeile beschreibt also den Zustand vor dem letzten Schritt, in dem die Sonde aufsetzt (wie in Labor 2, Teil A a). Die Summe aus lauter Werten $0{,}1$ ist im Dualsystem nicht exakt (Labor 2, Teil C), die Abweichung liegt aber weit unter der angezeigten Nachkommastelle. Die Engine zählt ihre eigene Zeit auf dieselbe Weise.
+a) Jede Zeile zeigt `t =   0.0 s`. Eine Variable in der Funktion entsteht bei jedem Aufruf neu und wird wieder mit 0,0 initialisiert; die Erhöhung am Ende geht verloren, sobald die Funktion endet. GCC warnt nicht, denn das Programm ist in C korrekt, es erfüllt nur die Anforderung nicht. Die Kontrolle der zweiten Zeile (`t =   0.1 s`) deckt den Fehler auf.
 
-b) Jede Zeile zeigt `t =   0.0 s`. Eine Variable in der Funktion entsteht bei jedem Aufruf neu und wird wieder mit 0,0 initialisiert; die Erhöhung am Ende geht verloren, sobald die Funktion endet. GCC warnt nicht, denn das Programm ist in C korrekt, es erfüllt nur die Anforderung nicht. Der Selbsttest meldet `test_flugzeit`, weil der zweite Aufruf `t =   0.0 s` statt `t =   0.1 s` zeigt.
+b) Die Engine ruft die Steuerung vor jedem Schritt auf; jede Zeile beschreibt also den Zustand zu Beginn eines Schritts, beim ersten Aufruf $t = 0$. Die letzte Zeile zeigt den Zustand vor dem letzten Schritt, in dem die Sonde aufsetzt (wie in Labor 2, Teil B a). Wird vor der Ausgabe erhöht, beginnt die Telemetrie mit `t =   0.1 s`, und jede Zeile ist um einen Schritt verschoben. Die Summe aus lauter Werten $0{,}1$ ist im Dualsystem nicht exakt (Labor 2, Teil D), die Abweichung liegt aber weit unter der angezeigten Nachkommastelle. Die Engine zählt ihre eigene Zeit auf dieselbe Weise.
 
-c) Jede Zeile beschreibt den Zustand zu Beginn eines Schritts, beim ersten Aufruf also $t = 0$. Wird vorher erhöht, beginnt die Telemetrie mit `t =   0.1 s`, und jede Zeile ist um einen Schritt verschoben.
-
-*Typischer Fehler:* `flugzeit` innerhalb der Funktion oder die Erhöhung vor der Ausgabe; beides erkennt `test_flugzeit`.
+*Typischer Fehler:* `flugzeit` innerhalb der Funktion (jede Zeile `t =   0.0 s`) oder die Erhöhung vor der Ausgabe (erste Zeile `t =   0.1 s`); beides zeigt die Kontrolle der ersten beiden Zeilen.
 :::
 
-## Teil C: Hysterese
+## Teil D: Hysterese
 
 Gegen das Flattern helfen zwei Schwellwerte statt einem. Unterschreitet `vs` die **Einschaltschwelle** $-30\,\mathrm{m/s}$, gibt der Regler Vollgas; überschreitet `vs` die **Ausschaltschwelle** $-20\,\mathrm{m/s}$, schaltet er den Schub ab. Dazwischen ändert er nichts: War der Schub an, bleibt er an, bis $-20\,\mathrm{m/s}$ überschritten ist; war er aus, bleibt er aus, bis $-30\,\mathrm{m/s}$ unterschritten ist. Dieses Schaltverhalten heißt Hysterese.
 
@@ -198,25 +336,39 @@ Gegen das Flattern helfen zwei Schwellwerte statt einem. Unterschreitet `vs` die
 | `vs > -20.0` | 0 (Schub aus) |
 | sonst, also $-30 \le v_s \le -20$ (in m/s) | unverändert: der bisherige Schaltzustand |
 
-Der Regler muss sich also seinen Schaltzustand merken. Das übernimmt hier die Engine: Beim Aufruf enthält `*out_power` bereits den zuletzt gültigen Stellwert, also den Schub des vorigen Schritts, beim ersten Aufruf 0 (Kommentar zu `student_control_logic` in `mars_lander.h`). Weisen Sie nichts zu, bleibt der Wert erhalten, wie bei einem Stellglied, das seine Stellung hält. Legen Sie für den Schaltzustand deshalb keine eigene Variable an. Das hat einen fachlichen Grund: `*out_power` enthält den Stellwert, der tatsächlich gewirkt hat, nach der Begrenzung durch die Engine (etwa wenn der Treibstoff für Vollgas nicht mehr reicht). Eine eigene Merkvariable, also eine Variable, die sich nur die eigene Entscheidung merkt, könnte davon abweichen. Bei der Flugzeit in Teil B ist es umgekehrt: Sie liefert die Engine der Steuerung nicht, deshalb brauchen Sie dort eine eigene Variable. Auch der Selbsttest gibt den bisherigen Zustand über `*out_power` vor.
+Der Regler muss sich also seinen Schaltzustand merken. Das übernimmt hier die Engine: Beim Aufruf enthält `*out_power` bereits den zuletzt gültigen Stellwert, also den Schub des vorigen Schritts, beim ersten Aufruf 0 (Kommentar zu `student_control_logic` in `mars_lander.h`). Weisen Sie nichts zu, bleibt der Wert erhalten, wie bei einem Stellglied, das seine Stellung hält. Legen Sie für den Schaltzustand deshalb keine eigene Variable an. Das hat einen fachlichen Grund: `*out_power` enthält den Stellwert, der tatsächlich gewirkt hat, nach der Begrenzung durch die Engine (etwa wenn der Treibstoff für Vollgas nicht mehr reicht). Eine eigene Merkvariable, also eine Variable, die sich nur die eigene Entscheidung merkt, könnte davon abweichen. Bei der Flugzeit in Teil C ist es umgekehrt: Sie liefert die Engine der Steuerung nicht, deshalb brauchen Sie dort eine eigene Variable.
 
 1. Ändern Sie Ihren Regler nach der Tabelle: `if` für das Einschalten, `else if` für das Ausschalten und **kein** abschließendes `else`. Vergleichen Sie strikt mit `<` und `>`: Genau bei $-30{,}0$ bzw. $-20{,}0\,\mathrm{m/s}$ schaltet der Regler noch nicht.
-2. Übersetzen Sie und speichern Sie die Telemetrie diesmal in einer eigenen Datei, damit Sie sie mit Teil A vergleichen können:
+2. Übersetzen Sie und speichern Sie die Telemetrie diesmal in einer eigenen Datei, damit Sie sie mit Teil B vergleichen können:
 
    ```bash
    ./lander --ohne-animation > telemetrie_hysterese.txt
    ```
 
-3. Führen Sie den Selbsttest aus. Offen sind jetzt nur noch `test_kein_treibstoff` und `test_reserve`.
+3. Zählen Sie die Einschaltvorgänge. Öffnen Sie in VS Code die Suche (Strg+F, unter macOS Cmd+F), schalten Sie reguläre Ausdrücke ein (Schaltfläche `.*` im Suchfeld) und suchen Sie nach
 
-a) Wie endet der Flug jetzt? Vergleichen Sie Flugzeit, Vertikalgeschwindigkeit beim Aufsetzen und Resttreibstoff mit Teil A. Spart die Hysterese Treibstoff? Was verbessert sie dann?
+   ```text
+   Schub = 0.*\n.*Schub = 5
+   ```
 
-b) Suchen Sie die Zeilen, in denen der Schub wechselt. Wie lange bleibt er jeweils eingeschaltet, wie lange ausgeschaltet? Prüfen Sie beide Dauern mit einer Handrechnung: Um wie viel ändert sich `vs` je Sekunde mit und ohne Schub, und welche Geschwindigkeitsänderung liegt zwischen den beiden Schwellwerten?
+   Der Ausdruck passt auf zwei aufeinanderfolgende Zeilen, in denen der Schub von 0 auf 5 wechselt: `.*` steht für beliebige Zeichen, `\n` für den Zeilenwechsel. Das Suchfeld zeigt die Anzahl der Treffer, mit Enter springen Sie von Treffer zu Treffer. `Schub = 5.*\n.*Schub = 0` findet entsprechend das Ausschalten.
 
-c) Welchen Preis hat die Hysterese? Vergleichen Sie, in welchem Bereich `vs` in Teil A und hier schwankt.
+   Kontrolle: Ihr Regler mit Hysterese schaltet in Szenario 0 genau 10-mal ein, und der Flug endet mit „ERFOLG! Der Adler ist gelandet!“ und `Endzustand nach 106.6 s`, `V-Speed: -28.6`, `Fuel: 1133`.
+
+a) Vergleichen Sie Flugzeit, Vertikalgeschwindigkeit beim Aufsetzen, Resttreibstoff und die Zahl der Einschaltvorgänge mit Teil B (gleiche Suche in `telemetrie.txt`). Spart die Hysterese Treibstoff? Was verbessert sie dann?
+
+b) Springen Sie zu den Zeilen, in denen der Schub wechselt. Wie lange bleibt er jeweils eingeschaltet, wie lange ausgeschaltet? Prüfen Sie beide Dauern mit einer Handrechnung: Um wie viel ändert sich `vs` je Sekunde mit und ohne Schub, und welche Geschwindigkeitsänderung liegt zwischen den beiden Schwellwerten?
+
+c) Die Grenzfälle an den Schwellwerten kommen in der Telemetrie praktisch nicht vor; prüfen Sie sie deshalb am Code, ohne Programmlauf. Welchen Schub liefert Ihr Regler, wenn er mit diesen Werten aufgerufen wird? Der bisherige Schub ist die Vorbelegung von `*out_power`.
+
+| `vs` in m/s | $-30{,}0$ | $-30{,}1$ | $-25{,}0$ | $-25{,}0$ | $-20{,}0$ | $-19{,}9$ |
+|---|---|---|---|---|---|---|
+| bisheriger Schub | 0 | 0 | 0 | 5 | 5 | 5 |
+
+d) *Falls Zeit:* Welchen Preis hat die Hysterese? Vergleichen Sie, in welchem Bereich `vs` in Teil B und hier schwankt.
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Teil C**
+**Musterlösung Teil D**
 
 ```c
     if (vs < -30.0) {
@@ -228,16 +380,25 @@ c) Welchen Preis hat die Hysterese? Vergleichen Sie, in welchem Bereich `vs` in 
     *out_angle = 0;
 ```
 
-a) Die Sonde landet nach $106{,}6\,\mathrm{s}$ mit V-Speed $-28{,}6\,\mathrm{m/s}$ und $1133\,\mathrm{l}$ Rest (Teil A: $106{,}9\,\mathrm{s}$, $-25{,}2\,\mathrm{m/s}$, $1128\,\mathrm{l}$). Der Schub wechselt nur noch 19-mal statt 517-mal, in den Zeilen 501 bis 521 genau einmal (bei $51{,}2\,\mathrm{s}$). Der Verbrauch ist praktisch gleich: Solange die Sonde im Mittel gleich schnell sinkt, muss der Schub im Mittel die Fallbeschleunigung ausgleichen, also im Mittel Stufe $3{,}711$ mit $3{,}711\,\mathrm{l/s}$. Der Verbrauch hängt deshalb vor allem von der Flugdauer ab, nicht davon, wie oft der Regler schaltet. Für den ganzen senkrechten Flug gilt $V = g\,T - |v_\text{Aufsetzen}|$ (Herleitung in Teil E): $3{,}711 \cdot 106{,}9 - 25{,}2 \approx 371{,}5\,\mathrm{l}$ in Teil A, $3{,}711 \cdot 106{,}6 - 28{,}6 \approx 367\,\mathrm{l}$ hier. Die Hysterese spart also keinen Treibstoff; sie beseitigt das Flattern.
+a) Die Sonde landet nach $106{,}6\,\mathrm{s}$ mit V-Speed $-28{,}6\,\mathrm{m/s}$ und $1133\,\mathrm{l}$ Rest (Teil B: $106{,}9\,\mathrm{s}$, $-25{,}2\,\mathrm{m/s}$, $1128\,\mathrm{l}$). Der Regler schaltet nur noch 10-mal statt 259-mal ein; insgesamt wechselt der Schub 19-mal statt 517-mal, in den Zeilen 501 bis 521 genau einmal (bei $51{,}2\,\mathrm{s}$). Der Verbrauch ist praktisch gleich: Solange die Sonde im Mittel gleich schnell sinkt, muss der Schub im Mittel die Fallbeschleunigung ausgleichen, also im Mittel Stufe $3{,}711$ mit $3{,}711\,\mathrm{l/s}$. Der Verbrauch hängt deshalb vor allem von der Flugdauer ab, nicht davon, wie oft der Regler schaltet. Für den ganzen senkrechten Flug gilt $V = g\,T - |v_\text{Aufsetzen}|$ (Herleitung in Teil F): $3{,}711 \cdot 106{,}9 - 25{,}2 \approx 371{,}5\,\mathrm{l}$ in Teil B, $3{,}711 \cdot 106{,}6 - 28{,}6 \approx 367\,\mathrm{l}$ hier. Die Hysterese spart also keinen Treibstoff; sie beseitigt das Flattern.
 
-b) Der Schub wechselt zum Beispiel bei $8{,}1\,\mathrm{s}$ auf 5, bei $16{,}0\,\mathrm{s}$ auf 0 und bei $18{,}8\,\mathrm{s}$ wieder auf 5. Er bleibt jeweils $7{,}8$ bis $8{,}1\,\mathrm{s}$ eingeschaltet und $2{,}7$ bis $2{,}8\,\mathrm{s}$ ausgeschaltet. Handrechnung für die $10\,\mathrm{m/s}$ zwischen den Schwellwerten: Mit Vollgas steigt `vs` um $1{,}289\,\mathrm{m/s}$ je Sekunde, das dauert $10 / 1{,}289\,\mathrm{s} \approx 7{,}8\,\mathrm{s}$; ohne Schub fällt `vs` um $3{,}711\,\mathrm{m/s}$ je Sekunde, das dauert $10 / 3{,}711\,\mathrm{s} \approx 2{,}7\,\mathrm{s}$. Die gemessenen Dauern sind etwas länger, weil der Regler erst schaltet, nachdem `vs` eine Schwelle überschritten hat. Da sich `vs` je Schritt um bis zu $0{,}37\,\mathrm{m/s}$ ändert, liegen zwischen zwei Wechseln $10{,}0$ bis $10{,}4\,\mathrm{m/s}$ (eingeschaltet wird etwa bei $-30{,}0$ bis $-30{,}4\,\mathrm{m/s}$).
+b) Der Schub wechselt zum Beispiel bei $8{,}1\,\mathrm{s}$ auf 5 (Zeile 82), bei $16{,}0\,\mathrm{s}$ auf 0 (Zeile 161) und bei $18{,}8\,\mathrm{s}$ wieder auf 5 (Zeile 189). Er bleibt jeweils $7{,}8$ bis $8{,}1\,\mathrm{s}$ eingeschaltet und $2{,}7$ bis $2{,}8\,\mathrm{s}$ ausgeschaltet. Handrechnung für die $10\,\mathrm{m/s}$ zwischen den Schwellwerten: Mit Vollgas steigt `vs` um $1{,}289\,\mathrm{m/s}$ je Sekunde, das dauert $10 / 1{,}289\,\mathrm{s} \approx 7{,}8\,\mathrm{s}$; ohne Schub fällt `vs` um $3{,}711\,\mathrm{m/s}$ je Sekunde, das dauert $10 / 3{,}711\,\mathrm{s} \approx 2{,}7\,\mathrm{s}$. Die gemessenen Dauern sind etwas länger, weil der Regler erst schaltet, nachdem `vs` eine Schwelle überschritten hat. Da sich `vs` je Schritt um bis zu $0{,}37\,\mathrm{m/s}$ ändert, liegen zwischen zwei Wechseln $10{,}0$ bis $10{,}4\,\mathrm{m/s}$ (eingeschaltet wird etwa bei $-30{,}0$ bis $-30{,}4\,\mathrm{m/s}$).
 
-c) In Teil A blieb `vs` nach dem ersten Einschalten zwischen $-25{,}4$ und $-24{,}9\,\mathrm{m/s}$, jetzt schwankt sie zwischen $-30{,}4$ und $-19{,}9\,\mathrm{m/s}$. Je weiter die Schwellwerte auseinanderliegen, desto seltener schaltet der Regler, desto stärker schwankt aber die Messgröße. Der Abstand der Schwellwerte ist eine Entwurfsentscheidung.
+c) Mit der Referenzlösung gemessen, wie am Code abzulesen:
 
-*Typische Fehler:* Ein abschließendes `else` statt `else if` macht aus der Hysterese wieder einen Regler mit einem Schwellwert ($-30\,\mathrm{m/s}$); der Selbsttest meldet `test_ausschalten` und `test_hysterese`. Eine eigene Variable als Merkvariable für den Schaltzustand weicht vom vorgegebenen Zustand in `*out_power` ab; der Selbsttest meldet dann `test_einschalten`, `test_ausschalten` und `test_hysterese`. `<=` bzw. `>=` statt `<` bzw. `>` erkennt der Selbsttest an den Grenzen $-30{,}0$ und $-20{,}0$.
+| `vs` in m/s | $-30{,}0$ | $-30{,}1$ | $-25{,}0$ | $-25{,}0$ | $-20{,}0$ | $-19{,}9$ |
+|---|---|---|---|---|---|---|
+| bisheriger Schub | 0 | 0 | 0 | 5 | 5 | 5 |
+| neuer Schub | 0 | 5 | 0 | 5 | 5 | 0 |
+
+Bei genau $-30{,}0$ ist `vs < -30.0` falsch und `vs > -20.0` ebenfalls; es wird nichts zugewiesen, der Schub bleibt 0. Bei genau $-20{,}0$ bleibt er aus demselben Grund 5. Bei $-25{,}0$ entscheidet allein der bisherige Schub. Mit `<=` und `>=` ergäben die Spalten für $-30{,}0$ und $-20{,}0$ den Wert 5 bzw. 0; in Szenario 0 fiele das nicht auf, weil `vs` die Schwellen nie genau trifft.
+
+d) In Teil B blieb `vs` nach dem ersten Einschalten zwischen $-25{,}4$ und $-24{,}9\,\mathrm{m/s}$, jetzt schwankt sie zwischen $-30{,}4$ und $-19{,}9\,\mathrm{m/s}$. Je weiter die Schwellwerte auseinanderliegen, desto seltener schaltet der Regler, desto stärker schwankt aber die Messgröße. Der Abstand der Schwellwerte ist eine Entwurfsentscheidung.
+
+*Typische Fehler:* Ein abschließendes `else` statt `else if` macht aus der Hysterese wieder einen Regler mit einem Schwellwert ($-30\,\mathrm{m/s}$); die Sonde landet dann schon nach $90{,}4\,\mathrm{s}$, und die Suche findet 213 Einschaltvorgänge. Eine eigene Merkvariable für den Schaltzustand fliegt in Szenario 0 genauso, weicht aber vom vorgegebenen Zustand in `*out_power` ab, sobald die Engine den Stellwert begrenzt. `<=` bzw. `>=` statt `<` bzw. `>` zeigt erst Frage c).
 :::
 
-## Teil D: Reserve und leerer Tank
+## Teil E: Reserve und leerer Tank
 
 Zwei weitere Anforderungen betreffen den Treibstoff:
 
@@ -260,31 +421,31 @@ Zwei weitere Anforderungen betreffen den Treibstoff:
    \endgroup
    ```
 
-   Im Selbsttest fehlt jetzt `test_reserve`.
 3. Fliegen Sie Szenario 1 mit nur $300\,\mathrm{l}$ Treibstoff:
 
    ```bash
    ./lander --ohne-animation --szenario 1 > telemetrie1.txt
    ```
 
-4. Setzen Sie die Anforderung „Leerer Tank“ um. Sie brauchen dafür die logischen Operatoren `&&` und `||`. Der Selbsttest meldet danach keine `failures` mehr.
-5. Fliegen Sie Szenario 1 erneut wie in Schritt 3.
+   Kontrolle: Die Warnung erscheint zum ersten Mal in Zeile 622 (`t =  62.1 s`). Der Flug endet mit „MISSION FAILED: Treibstoff leer!“ und `Endzustand nach 87.6 s`, `H: 572 m`.
+4. Setzen Sie die Anforderung „Leerer Tank“ um. Sie brauchen dafür die logischen Operatoren `&&` und `||`.
+5. Fliegen Sie Szenario 1 erneut wie in Schritt 3. Kontrolle: Zeile 876 (`t =  87.5 s`) zeigt jetzt `Schub = 0`, und der Flug endet mit „CRASH!“ und `Endzustand nach 98.1 s`, `V-Speed: -64.5`. In Szenario 0 ändert sich nichts ($106{,}6\,\mathrm{s}$, $1133\,\mathrm{l}$).
 
-a) Ab welcher Flugzeit erscheint in Schritt 3 die Warnung RESERVE, und wie endet der Flug? Warum reicht der Treibstoff nicht, obwohl der Regler korrekt arbeitet? Hinweis: Welche Schubstufe braucht die Sonde im Mittel, damit ihre Sinkgeschwindigkeit gleich bleibt, und wie lange dauert der Weg von $2600\,\mathrm{m}$ mit etwa $25\,\mathrm{m/s}$?
+a) Warum reicht der Treibstoff in Schritt 3 nicht, obwohl der Regler korrekt arbeitet? Hinweis: Welche Schubstufe braucht die Sonde im Mittel, damit ihre Sinkgeschwindigkeit gleich bleibt, und wie lange dauert der Weg von $2600\,\mathrm{m}$ mit etwa $25\,\mathrm{m/s}$?
 
-b) Warum genügt es nicht, nur die Einschaltbedingung um `fuel > 0` zu ergänzen? Spielen Sie den Fall aus dem Selbsttest durch: bisheriger Schub 5, `vs = -50`, `fuel = 0`.
+b) Warum genügt es nicht, nur die Einschaltbedingung um `fuel > 0` zu ergänzen? Spielen Sie am Code den Fall durch: bisheriger Schub 5, `vs = -50`, `fuel = 0`. Wie endete Szenario 1 dann?
 
-c) *Falls Zeit:* Wie endet der Flug in Schritt 5, und warum meldet die Engine jetzt nicht mehr „Treibstoff leer“? Hinweis: Die Engine führt den Treibstoff intern in Zehntellitern und übergibt `fuel` auf ganze Liter abgeschnitten; mit „Treibstoff leer“ endet der Flug erst, wenn der Tank vollständig leer ist.
+c) *Falls Zeit:* Warum meldet die Engine in Schritt 5 nicht mehr „Treibstoff leer“, sondern einen Absturz? Hinweis: Die Engine führt den Treibstoff intern in Zehntellitern und übergibt `fuel` auf ganze Liter abgeschnitten; mit „Treibstoff leer“ endet der Flug erst, wenn der Tank vollständig leer ist.
 
 d) *Falls Zeit:* Formulieren Sie mit den De-Morgan-Regeln die Bedingung, unter der der Vollgas-Zweig *nicht* ausgeführt wird. Warum darf der zweite Zweig nicht einfach diese Bedingung verwenden, also ein `else` sein? In welchen Fällen wertet das Programm `fuel > 0` bzw. `fuel <= 0` gar nicht aus?
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Teil D**
+**Musterlösung Teil E**
 
-Pflichtstand nach den Teilen A bis D, identisch mit der Referenzlösung des Startcode-Projekts:
+Pflichtstand nach den Teilen B bis E, identisch mit der Referenzlösung des Startcode-Projekts:
 
 ```c
-// Teil B: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
+// Teil C: Flugzeit seit dem Start in s. Außerhalb jeder Funktion angelegt,
 // existiert die Variable während des ganzen Programmlaufs und behält ihren
 // Wert zwischen den Aufrufen.
 double flugzeit = 0.0;
@@ -321,24 +482,24 @@ void student_control_logic(double x, double y, double hs, double vs,
 }
 ```
 
-Der Selbsttest meldet `{"tests": 8, "failures": [], "errors": []}`; in Szenario 0 ändert sich gegenüber Teil C nichts.
+In Szenario 0 ändert sich gegenüber Teil D nichts; die Warnung erscheint dort nie.
 
-a) RESERVE erscheint ab $t = 62{,}1\,\mathrm{s}$ in $1221\,\mathrm{m}$ Höhe. Der Flug endet mit „MISSION FAILED: Treibstoff leer!“ nach $87{,}6\,\mathrm{s}$ in $572\,\mathrm{m}$ Höhe. Der Regler hält `vs` wie verlangt zwischen $-30$ und $-20\,\mathrm{m/s}$. Damit die Sinkgeschwindigkeit im Mittel gleich bleibt, muss der Schub im Mittel die Fallbeschleunigung ausgleichen: mittlere Stufe $3{,}711$, also $3{,}711\,\mathrm{l/s}$. Mit etwa $25\,\mathrm{m/s}$ dauern $2600\,\mathrm{m}$ rund $104\,\mathrm{s}$; das kostet grob $3{,}711\,\mathrm{l/s} \cdot 104\,\mathrm{s} \approx 385\,\mathrm{l}$, genauer mit der Formel aus Teil E $3{,}711 \cdot 104 - 25 \approx 361\,\mathrm{l}$, in jedem Fall mehr als $300\,\mathrm{l}$. Langsames Sinken braucht viel Treibstoff, weil jede Sekunde Flug Schub gegen die Schwerkraft kostet. Der Fehler liegt nicht im Code, sondern in der Strategie.
+a) RESERVE erscheint ab $t = 62{,}1\,\mathrm{s}$ in $1221\,\mathrm{m}$ Höhe. Der Flug endet mit „MISSION FAILED: Treibstoff leer!“ nach $87{,}6\,\mathrm{s}$ in $572\,\mathrm{m}$ Höhe. Der Regler hält `vs` wie verlangt zwischen $-30$ und $-20\,\mathrm{m/s}$. Damit die Sinkgeschwindigkeit im Mittel gleich bleibt, muss der Schub im Mittel die Fallbeschleunigung ausgleichen: mittlere Stufe $3{,}711$, also $3{,}711\,\mathrm{l/s}$. Mit etwa $25\,\mathrm{m/s}$ dauern $2600\,\mathrm{m}$ rund $104\,\mathrm{s}$; das kostet grob $3{,}711\,\mathrm{l/s} \cdot 104\,\mathrm{s} \approx 385\,\mathrm{l}$, genauer mit der Formel aus Teil F $3{,}711 \cdot 104 - 25 \approx 361\,\mathrm{l}$, in jedem Fall mehr als $300\,\mathrm{l}$. Langsames Sinken braucht viel Treibstoff, weil jede Sekunde Flug Schub gegen die Schwerkraft kostet. Der Fehler liegt nicht im Code, sondern in der Strategie.
 
-b) Mit nur `vs < -30.0 && fuel > 0` ist im Testfall die erste Bedingung falsch (`fuel > 0` ist falsch), die zweite `vs > -20.0` ebenfalls. Es wird nichts zugewiesen, und `*out_power` behält den vorbelegten Wert 5: Der Regler fordert bei leerem Tank weiter Vollgas. Weil der Schaltzustand erhalten bleibt, muss auch die Ausschaltbedingung den leeren Tank erfassen: `|| fuel <= 0`. Umgekehrt genügt auch `|| fuel <= 0` allein nicht: Bei `vs < -30.0` würde der erste Zweig zuerst geprüft und wieder Vollgas geben.
+b) Mit nur `vs < -30.0 && fuel > 0` ist im Testfall die erste Bedingung falsch (`fuel > 0` ist falsch), die zweite `vs > -20.0` ebenfalls. Es wird nichts zugewiesen, und `*out_power` behält den vorbelegten Wert 5: Der Regler fordert bei leerem Tank weiter Vollgas. Szenario 1 endete dann wie in Schritt 3 mit „Treibstoff leer“ nach $87{,}6\,\mathrm{s}$ (gemessen), denn bei $0{,}5\,\mathrm{l}$ Rest steht der Regler im eingeschalteten Zustand zwischen den Schwellwerten. Weil der Schaltzustand erhalten bleibt, muss auch die Ausschaltbedingung den leeren Tank erfassen: `|| fuel <= 0`. Umgekehrt genügt auch `|| fuel <= 0` allein nicht: Bei `vs < -30.0` würde der erste Zweig zuerst geprüft und wieder Vollgas geben; Szenario 1 endet dann mit „Treibstoff leer“ nach $88{,}9\,\mathrm{s}$ (gemessen).
 
-c) Jetzt endet der Flug mit „CRASH! Grund: Zu schnell“ nach $98{,}1\,\mathrm{s}$ mit $-64{,}5\,\mathrm{m/s}$. Bei $0{,}5\,\mathrm{l}$ Rest übergibt die Engine `fuel = 0`, weil der Wert auf ganze Liter abgeschnitten wird (vgl. Labor 2, Teil C). Der Regler schaltet ab ($t = 87{,}5\,\mathrm{s}$, $574\,\mathrm{m}$ Höhe, $-25{,}2\,\mathrm{m/s}$). Der Tank ist aber nicht vollständig leer, die Engine setzt den Flug fort, und die Sonde fällt frei auf die Landezone: $\sqrt{25{,}2^2 + 2 \cdot 3{,}711 \cdot 474}\,\mathrm{m/s} \approx 64{,}4\,\mathrm{m/s}$; die Engine meldet wegen des Schrittverfahrens $64{,}5\,\mathrm{m/s}$. Beide Enden bedeuten den Verlust der Sonde; „Treibstoff leer“ bricht die Simulation nur früher ab. Die Bedingung `fuel > 0` rettet den Flug nicht; sie sorgt dafür, dass die Steuerung keinen Schub anfordert, wenn sie einen leeren Tank misst. Retten kann den Flug nur eine sparsamere Strategie (Teil E).
+c) Bei $0{,}5\,\mathrm{l}$ Rest übergibt die Engine `fuel = 0`, weil der Wert auf ganze Liter abgeschnitten wird (vgl. Labor 2, Teil D). Der Regler schaltet ab ($t = 87{,}5\,\mathrm{s}$, $574\,\mathrm{m}$ Höhe, $-25{,}2\,\mathrm{m/s}$). Der Tank ist aber nicht vollständig leer, die Engine setzt den Flug fort, und die Sonde fällt frei auf die Landezone: $\sqrt{25{,}2^2 + 2 \cdot 3{,}711 \cdot 474}\,\mathrm{m/s} \approx 64{,}4\,\mathrm{m/s}$; die Engine meldet wegen des Schrittverfahrens $64{,}5\,\mathrm{m/s}$ („CRASH! Grund: Zu schnell“ nach $98{,}1\,\mathrm{s}$). Beide Enden bedeuten den Verlust der Sonde; „Treibstoff leer“ bricht die Simulation nur früher ab. Die Bedingung `fuel > 0` rettet den Flug nicht; sie sorgt dafür, dass die Steuerung keinen Schub anfordert, wenn sie einen leeren Tank misst. Retten kann den Flug nur eine sparsamere Strategie (Teil F).
 
 d) Nach De Morgan gilt `!(vs < -30.0 && fuel > 0)` genau dann, wenn `vs >= -30.0 || fuel <= 0` gilt. Mit einem `else` würde der Regler also bei jedem `vs >= -30.0` abschalten: Es bliebe nur ein Schwellwert bei $-30\,\mathrm{m/s}$ übrig, und das Flattern wäre zurück. Erst die eigene Bedingung des `else if` schafft den Bereich, in dem nichts zugewiesen wird. Kurzschlussauswertung: Ist `vs < -30.0` falsch, steht das Ergebnis von `&&` fest, und `fuel > 0` wird nicht ausgewertet; ist `vs > -20.0` wahr, wird `fuel <= 0` nicht ausgewertet. Da die Vergleiche keine Nebenwirkungen haben, ändert das hier nur die Anzahl der Auswertungen, nicht das Ergebnis.
 
-*Typische Fehler:* `&` statt `&&`; GCC warnt dann mit „suggest parentheses around comparison in operand of '&'“. `fuel <= reserve` statt `fuel < reserve` meldet die Reserve schon bei genau $100\,\mathrm{l}$. Ein `\n` vor ` | RESERVE` erzeugt eine zweite Zeile; beides erkennt `test_reserve`.
+*Typische Fehler:* `&` statt `&&`; GCC warnt dann mit „suggest parentheses around comparison in operand of '&'“. `fuel <= reserve` statt `fuel < reserve` meldet die Reserve schon bei genau $100\,\mathrm{l}$; in Szenario 1 erscheint sie dann bereits in Zeile 620 (`t =  61.9 s`). Ein `\n` vor ` | RESERVE` erzeugt eine zweite Zeile.
 :::
 
-## Teil E: Zusatzaufgaben für Schnelle
+## Teil F: Zusatzaufgaben für Schnelle
 
-**Level 1 – Flugphase.** Bestimmen Sie in jedem Aufruf mit `if` und `else if` aus dem Abstand zur Landezone einen Phasencode vom Typ `int`: über $1000\,\mathrm{m}$ Phase 1 „Anflug“, über $200\,\mathrm{m}$ Phase 2 „Sinkflug“, sonst Phase 3 „Landung“. Hängen Sie die Phase mit einer `switch`-Anweisung als Text an die Telemetriezeile an, etwa ` | Anflug`; der Fall `default` fängt unerwartete Codes ab. Entscheiden und begründen Sie, ob der Text vor oder hinter RESERVE steht. Bei welcher Flugzeit wechselt die Phase in Szenario 0? Was geschieht, wenn Sie das erste `break` vergessen? Probieren Sie es aus und stellen Sie den Stand danach wieder her. Der Selbsttest muss weiterhin ohne `failures` durchlaufen.
+**Level 1 – Flugphase.** Bestimmen Sie in jedem Aufruf wie in Teil A mit `if` und `else if` einen Statuscode, diesmal aus dem Abstand zur Landezone einen Phasencode vom Typ `int`: über $1000\,\mathrm{m}$ Phase 1 „Anflug“, über $200\,\mathrm{m}$ Phase 2 „Sinkflug“, sonst Phase 3 „Landung“. Hängen Sie die Phase mit einer `switch`-Anweisung als Text an die Telemetriezeile an, etwa ` | Anflug`; der Fall `default` fängt unerwartete Codes ab. Entscheiden und begründen Sie, ob der Text vor oder hinter RESERVE steht. Bei welcher Flugzeit wechselt die Phase in Szenario 0? Was geschieht, wenn Sie das erste `break` vergessen? Probieren Sie es aus und stellen Sie den Stand danach wieder her. Die bisherigen Felder bleiben unverändert am Anfang der Zeile.
 
-**Level 2 – Sparsamer fliegen.** Fliegen Sie Szenario 1 mit der Einschaltschwelle $-38\,\mathrm{m/s}$ und der Ausschaltschwelle $-30\,\mathrm{m/s}$. Das ist ein Experiment: Stellen Sie danach $-30$ und $-20\,\mathrm{m/s}$ wieder her, denn der Selbsttest prüft diese Werte. Wie endet der Flug jetzt? Im senkrechten Flug gilt für den verbrauchten Treibstoff $V$ in Litern
+**Level 2 – Sparsamer fliegen.** Fliegen Sie Szenario 1 mit der Einschaltschwelle $-38\,\mathrm{m/s}$ und der Ausschaltschwelle $-30\,\mathrm{m/s}$. Das ist ein Experiment: Stellen Sie danach $-30$ und $-20\,\mathrm{m/s}$ wieder her, denn diese Werte gehören zum Pflichtstand, auf dem Labor 4 aufbaut. Wie endet der Flug jetzt? Im senkrechten Flug gilt für den verbrauchten Treibstoff $V$ in Litern
 
 $$
 V = g\,T - |v_\text{Aufsetzen}|
@@ -347,9 +508,9 @@ $$
 mit der Flugzeit $T$ in s, $g$ in $\mathrm{m/s^2}$ und der Vertikalgeschwindigkeit beim Aufsetzen $v_\text{Aufsetzen}$ in m/s. Leiten Sie die Formel her: Um wie viel ändert ein Schritt mit Stufe $p$ die Vertikalgeschwindigkeit, und wie viel Treibstoff verbraucht er? Erklären Sie damit beide Flüge in Szenario 1. Welches Risiko gehen Sie mit den neuen Schwellwerten ein?
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Teil E**
+**Musterlösung Teil F**
 
-*Level 1:* Zusätzlich zu Teil D, nach der Berechnung von `abstand`:
+*Level 1:* Zusätzlich zu Teil E, nach der Berechnung von `abstand`:
 
 ```c
     int phase;                 // 1 = Anflug, 2 = Sinkflug, 3 = Landung
@@ -383,7 +544,7 @@ und zwischen der Hauptausgabe und der Reserve-Warnung:
 
 Die Phase steht vor RESERVE: Sie erscheint in jeder Zeile, die Warnung nur manchmal. Steht das feste Feld vor dem gelegentlichen, beginnt die Phase in jeder Zeile an derselben Stelle, und die Telemetrie bleibt leicht zu lesen und auszuwerten; die Felder aus Labor 2 und der Schub bleiben unverändert vorn. Die Reihenfolge der `if`-Abfragen ist wichtig: Fragt man zuerst `abstand > 200.0` ab, wird Phase 1 nie erreicht. In Szenario 0 wechselt die Phase bei $t = 66{,}6\,\mathrm{s}$ (Abstand $999{,}9\,\mathrm{m}$) zu „Sinkflug“ und bei $t = 98{,}5\,\mathrm{s}$ zu „Landung“.
 
-Ohne das erste `break` laufen die Anweisungen der nächsten Marke mit (Durchfallen): Die Zeilen der Anflugphase enden mit ` | Anflug | Sinkflug`. GCC warnt mit `-Wextra` „this statement may fall through“; Clang 18 warnt mit `-Wall -Wextra` nicht. Der Selbsttest bleibt ohne `failures`, weil er die Phase nicht prüft.
+Ohne das erste `break` laufen die Anweisungen der nächsten Marke mit (Durchfallen): Die Zeilen der Anflugphase enden mit ` | Anflug | Sinkflug`. GCC warnt mit `-Wextra` „this statement may fall through“; Clang 18 warnt mit `-Wall -Wextra` nicht.
 
 *Level 2:* Die Sonde landet nach $80{,}8\,\mathrm{s}$ mit V-Speed $-35{,}3\,\mathrm{m/s}$ und $35\,\mathrm{l}$ Rest.
 
@@ -399,40 +560,48 @@ Mit den Schwellwerten $-38$ und $-30\,\mathrm{m/s}$: $V = 3{,}711 \cdot 80{,}8 -
 
 Zeigen Sie der Laborbetreuung:
 
-1. einen Ausschnitt aus `telemetrie.txt` (Teil A) und aus `telemetrie_hysterese.txt` (Teil C), an dem Sie das Flattern und seine Beseitigung erklären, und dass der Selbsttest keine `failures` meldet,
-2. die Telemetrie aus Szenario 1 mit RESERVE und das Ende des Flugs,
-3. und erklären Sie in einem Satz, warum Ihr Regler zwischen den beiden Schwellwerten nichts zuweist und woher er dann seinen Schaltzustand kennt.
+1. Ihr Programm `bodenkontakt.c` mit zwei Eingaben an einer Schwelle, etwa `1.0 1 1` und `0.9 1 1`, und einer ungültigen Eingabe,
+2. einen Ausschnitt aus `telemetrie.txt` (Teil B) und aus `telemetrie_hysterese.txt` (Teil D), an dem Sie das Flattern und seine Beseitigung erklären, mit der Zahl der Einschaltvorgänge,
+3. die Telemetrie aus Szenario 1 mit RESERVE und das Ende des Flugs vor und nach der Anforderung „Leerer Tank“,
+4. und erklären Sie in einem Satz, warum Ihr Regler zwischen den beiden Schwellwerten nichts zuweist und woher er dann seinen Schaltzustand kennt.
 
 ## Häufige Fehlerquellen
 
 | Symptom | Ursache | Abhilfe |
 |---------|---------|---------|
 | Änderungen wirken nicht, der alte Stand läuft | Datei im Paket von Labor 2 bearbeitet oder Terminal im falschen Ordner | In VS Code den Ordner `lab_03_fallschirm/starter` öffnen; mit `ls` prüfen |
+| `./bodenkontakt` wartet nach der Eingabe weiter | Weniger als drei Werte eingegeben; `scanf` wartet auf den Rest | Höhe und beide Sensorwerte in einer Zeile eingeben |
+| `abc` ergibt einen Status statt `Eingabefehler` | Fehlerfälle mit `&&` statt mit logischem ODER verknüpft | Ein Fehler liegt vor, wenn *einer* der Fälle zutrifft |
+| Status 3 erscheint nie, oder Eingaben mit Kontakt ergeben `Endanflug` | Reihenfolge der `else if`-Kette weicht von der Tabelle ab | Von der engsten zur weitesten Bedingung prüfen |
+| Nach dem Status folgt ein zweiter Text | `break` fehlt; GCC warnt „this statement may fall through“ | Jeden Fall mit `break` beenden |
+| `Status -1: unbekannt` | `status` wird in einem Fall nicht gesetzt | Kette mit `else` abschließen |
 | Sonde steigt sofort, „Signal verloren“ | Vorzeichen oder Vergleich vertauscht, etwa `vs < 25.0` oder `vs > -25.0` | Sinken heißt `vs < 0`; schneller sinken heißt kleineres `vs` |
-| Schub in der Telemetrie hinkt einen Schritt hinterher; `test_reserve` schlägt fehl, obwohl RESERVE erscheint | Ausgabe steht vor der Entscheidung des Reglers | Verzweigung über die `printf`-Anweisung verschieben |
-| Spalte `t` bleibt bei 6,7 bis 6,8 s stehen | Flugzeit noch mit `t = -vs / g` berechnet; gilt nur im freien Fall | Flugzeit zählen (Teil B) |
+| Schub in der Telemetrie hinkt einen Schritt hinterher; Zeile 69 zeigt `Schub = 0` | Ausgabe steht vor der Entscheidung des Reglers | Verzweigung über die `printf`-Anweisung verschieben |
+| Spalte `t` bleibt bei 6,7 bis 6,8 s stehen | Flugzeit noch mit `t = -vs / g` berechnet; gilt nur im freien Fall | Flugzeit zählen (Teil C) |
 | Spalte `t` zeigt immer `0.0` | `flugzeit` innerhalb der Funktion angelegt | Variable außerhalb jeder Funktion anlegen |
 | Erste Zeile zeigt `t =   0.1 s` | `flugzeit` vor der Ausgabe erhöht | Erhöhung hinter die Ausgabe setzen |
 | `warning: unused variable 'g'` bzw. `'t'` | Alte Berechnung der Flugzeit nicht entfernt | `g` und `t` löschen |
-| Flattern bleibt trotz zweier Schwellwerte; `test_hysterese` schlägt fehl | Abschließendes `else` statt `else if` | Zwischen den Schwellwerten nichts zuweisen |
-| `test_hysterese` schlägt fehl, obwohl die Sonde landet | Eigene Merkvariable für den Schaltzustand statt des vorbelegten `*out_power` | Merkvariable entfernen; der Schaltzustand steht in `*out_power` |
-| `test_einschalten` oder `test_ausschalten` schlägt fehl | `<=` bzw. `>=` statt `<` bzw. `>` an einer Schwelle | Strikt vergleichen |
-| `test_kein_treibstoff` schlägt fehl | Nur die Einschaltbedingung um den Treibstoff ergänzt | Auch die Ausschaltbedingung um den leeren Tank ergänzen (logisches ODER) |
+| Flattern bleibt trotz zweier Schwellwerte; Landung schon nach 90,4 s | Abschließendes `else` statt `else if` | Zwischen den Schwellwerten nichts zuweisen |
+| Szenario 1 endet auch nach Teil E, Schritt 5 mit „Treibstoff leer“ | Nur eine der beiden Bedingungen um den Treibstoff ergänzt | Einschaltbedingung mit `&&`, Ausschaltbedingung mit logischem ODER ergänzen |
+| RESERVE erscheint in Szenario 1 vor `t =  62.1 s` | `<=` statt `<` beim Vergleich mit der Reservegrenze | Strikt vergleichen: weniger als $100\,\mathrm{l}$ |
 | `warning: suggest parentheses around comparison in operand of '&'` | `&` statt `&&` | Logisches UND `&&` verwenden |
-| RESERVE steht in einer eigenen Zeile; `test_reserve` oder `test_telemetrie` schlägt fehl | `\n` in der ersten `printf`-Anweisung nicht entfernt | Zeilenende erst mit dem letzten `printf("\n");` ausgeben |
-| Szenario 1 endet ohne Landung | Erwartet mit den Schwellwerten $-30$ und $-20\,\mathrm{m/s}$, kein Programmierfehler | Begründen (Teil D); sparsamere Schwellwerte in Teil E |
-| `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Engine und Steuerung selbst ein | Befehl aus der Vorbereitung genau übernehmen |
-| `conflicting types for ...` nur beim Selbsttest | Eigener Name außerhalb der Funktionen stimmt mit einem Namen der Engine überein | Anderen Namen wählen |
+| RESERVE steht in einer eigenen Zeile | `\n` in der ersten `printf`-Anweisung nicht entfernt | Zeilenende erst mit dem letzten `printf("\n");` ausgeben |
+| Szenario 1 endet ohne Landung | Erwartet mit den Schwellwerten $-30$ und $-20\,\mathrm{m/s}$, kein Programmierfehler | Begründen (Teil E); sparsamere Schwellwerte in Teil F |
 | `./lander > telemetrie.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
+| Die Suche nach `Schub = 0.*\n.*Schub = 5` findet nichts | Reguläre Ausdrücke im Suchfeld nicht eingeschaltet | Schaltfläche `.*` im Suchfeld aktivieren |
 
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}
 
-*Lernziele und Denkschritte:* Teil A setzt eine Textanforderung mit Vorzeichenkonvention in eine Verzweigung um; der Denkschritt in A b) ist die Begründung des Flatterns aus den Geschwindigkeitsänderungen je Schritt, in A c) das Erkennen einer Modellgrenze ($t = -v_s/g$ gilt nur im freien Fall). Teil B führt die außerhalb jeder Funktion angelegte Variable lokal und nur so weit ein, wie das Zählen es verlangt; Frage B b) macht den Unterschied zur lokalen Variablen beobachtbar und bereitet Termin 5 vor. Teil C ist der didaktische Kern aus dem Kursplan: zwei Schwellwerte, Schaltzustand aus dem vorbelegten Stellwert ohne `static`, Vorhersage der Schaltdauern per Handrechnung und Vergleich mit der Telemetrie. Teil D übt zusammengesetzte Bedingungen mit `&&` und `||`; Frage D b) verlangt, eine falsche Teillösung an einem Testfall durchzuspielen, D d) verbindet De Morgan und Kurzschlussauswertung mit dem eigenen Code. Teil E Level 1 übt `else if`-Ketten und `switch` mit `break` und `default`, Level 2 eine Bilanzgleichung mit Einheitenbetrachtung und eine Risikoabwägung.
+*Lernziele und Denkschritte:* Teil A übt die Sprachmittel von Termin 3 ohne Simulation an einer neuen Situation: eine Eingabeprüfung als eine Bedingung mit `||` und `scanf` links (Kurzschlussauswertung), Verknüpfungen zweier Sensoren mit einer Messgröße, eine `else if`-Kette, deren Reihenfolge entscheidend ist, und `switch` mit `default`. Der Denkschritt in A a) ist, die Folgen einer falschen Reihenfolge an konkreten Testeingaben vorherzusagen; b) verbindet die Eingabeprüfung mit dem Komma-Effekt aus Labor 2, c) übt De Morgan am eigenen Code. Das Programm unterscheidet sich vom Übungsblatt 3 (Ladezustand mit einer Messgröße und vier Stufen, Lüfter mit Hysterese, Programm verfolgen) durch die Verknüpfung mehrerer Messwerte und den Statuscode mit anschließendem `switch`. Teil B setzt eine Textanforderung mit Vorzeichenkonvention in eine Verzweigung um; der Denkschritt in B a) ist die Begründung des Flatterns aus den Geschwindigkeitsänderungen je Schritt, in B b) das Erkennen einer Modellgrenze ($t = -v_s/g$ gilt nur im freien Fall). Teil C führt die außerhalb jeder Funktion angelegte Variable lokal und nur so weit ein, wie das Zählen es verlangt; Frage C a) macht den Unterschied zur lokalen Variablen beobachtbar und bereitet Termin 5 vor. Teil D ist der didaktische Kern aus dem Kursplan: zwei Schwellwerte, Schaltzustand aus dem vorbelegten Stellwert ohne `static`, Vorhersage der Schaltdauern per Handrechnung und Vergleich mit der Telemetrie; D c) lässt die Grenzfälle am Code vorhersagen, die die Telemetrie nicht zeigt. Teil E übt zusammengesetzte Bedingungen mit `&&` und `||`; Frage E b) verlangt, eine falsche Teillösung an einem Fall durchzuspielen, E d) verbindet De Morgan und Kurzschlussauswertung mit dem eigenen Code. Teil F Level 1 überträgt die Kombination aus `else if`-Kette und `switch` aus Teil A auf die Telemetrie, Level 2 übt eine Bilanzgleichung mit Einheitenbetrachtung und eine Risikoabwägung.
 
-*Pflichtkern und Zeit (Schätzung):* Pflicht sind die Teile A bis D (zusammen etwa 60 min) und die Ergebnissicherung (10 min); der Animationslauf in A, B c), D c) und D d) sind „falls Zeit“, Teil E ist Zusatz. Wer D c) nicht schafft, sollte den Absturz in Szenario 1 in der Ergebnissicherung erklärt bekommen, weil er das Abschneiden aus Labor 2 an einem echten Fehlerbild zeigt. Für Einsteiger können A und D jeweils länger dauern als geschätzt; Rückmeldungen zur tatsächlichen Bearbeitungszeit dienen der Kalibrierung. Die meisten Schwierigkeiten erwarten wir in Teil A beim Vorzeichen der Schwelle und bei der Reihenfolge von Entscheidung und Ausgabe sowie in Teil C beim Verzicht auf das `else`. Prüfen Sie in den ersten Minuten, dass alle Paare mit einem Stand arbeiten, für den der Selbsttest die sechs erwarteten `failures` meldet; wer keinen vollständigen Stand aus Labor 2 hat, nimmt den Aufholstand aus dem Paket. Der Selbsttest zeigt nach jedem Teil einen eindeutigen Zwischenstand: Ausgangszustand sechs `failures`; nach A `test_flugzeit`, `test_einschalten`, `test_ausschalten`, `test_hysterese`, `test_kein_treibstoff`, `test_reserve` (`test_kein_treibstoff` bestand vorher nur, weil der Schub immer 0 war); nach B ohne `test_flugzeit`; nach C nur `test_kein_treibstoff` und `test_reserve`; nach D Schritt 2 nur `test_kein_treibstoff`; danach keine.
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind die Teile A bis E (zusammen etwa 62 min: A 18, B 12, C 8, D 12, E 12) und die Ergebnissicherung (10 min). „Falls Zeit“ sind A b) und c), der Animationslauf in B, C b), D d), E c) und E d); Teil F ist Zusatz. Damit Teil A in die Zeit passt, sind die Mars-Teile knapp gehalten: Die Endergebnisse sind als Kontrolle vorgegeben statt erfragt, die Fragen nach der letzten Telemetriezeile und nach der Reihenfolge von Ausgabe und Erhöhung sind in C b) zusammengefasst, und der Preis der Hysterese ist „falls Zeit“. Wer E c) nicht schafft, sollte den Absturz in Szenario 1 in der Ergebnissicherung erklärt bekommen, weil er das Abschneiden aus Labor 2 an einem echten Fehlerbild zeigt. Für Einsteiger können A und E länger dauern als geschätzt; wer nach 20 min in Teil A noch nicht testet, sollte mit Teil B weitermachen und A im Selbststudium beenden, denn Labor 4 baut nur auf `student_control.c` auf. Rückmeldungen zur tatsächlichen Bearbeitungszeit dienen der Kalibrierung. Die meisten Schwierigkeiten erwarten wir in Teil A bei der Eingabeprüfung (`&&` statt `||`), in Teil B beim Vorzeichen der Schwelle und bei der Reihenfolge von Entscheidung und Ausgabe sowie in Teil D beim Verzicht auf das `else`. Prüfen Sie in den ersten Minuten, dass alle Paare mit einem vollständigen Stand aus Labor 2 arbeiten (erwartete Ausgabe in der Vorbereitung); wer keinen hat, nimmt den Aufholstand aus dem Paket.
 
-*Szenario 1 und leerer Tank:* Mit der Anforderung „Schub nur mit Treibstoff“ endet Szenario 1 nicht mehr mit „Treibstoff leer“ (nach $87{,}6\,\mathrm{s}$ in $572\,\mathrm{m}$ Höhe), sondern mit einem Absturz nach $98{,}1\,\mathrm{s}$: Der Regler schaltet bei $0{,}5\,\mathrm{l}$ Rest ab, weil `fuel` auf ganze Liter abgeschnitten ist, und die Engine beendet den Flug erst bei völlig leerem Tank. Das Blatt lässt Szenario 1 deshalb vor und nach dieser Änderung fliegen und nutzt den Unterschied als Randfall (Frage D c); beide Läufe sind gemessen.
+*Kontrolle über erwartete Ausgaben:* Die Studierenden vergleichen ihre Ergebnisse mit den im Blatt vorgegebenen Ausgaben. Die Vorgaben sind so gewählt, dass sie die typischen Fehler aufdecken (alle Varianten gemessen): Teil A die Tabelle mit Schwellen- und Fehlerfällen (`&&` in der Eingabeprüfung, vertauschte Kette, `<=`, fehlendes `break`); Teil B die Zeilen 68 bis 71 (Entscheidung nach der Ausgabe ergibt in Zeile 69 `Schub = 0`) und das Endergebnis; Teil C die ersten beiden und die letzte Zeile (lokale `flugzeit`, Erhöhung vor der Ausgabe); Teil D das Endergebnis und 10 Einschaltvorgänge (`else` statt `else if`: $90{,}4\,\mathrm{s}$, 213 Einschaltvorgänge), die strikten Vergleiche nur über Frage D c), weil `<=`/`>=` in Szenario 0 dasselbe Ergebnis liefern; Teil E die erste RESERVE-Zeile (`<=`: Zeile 620) und das Ende von Szenario 1 vor und nach der Treibstoffbedingung (nur `&& fuel > 0`: weiterhin „Treibstoff leer“ nach $87{,}6\,\mathrm{s}$; nur `|| fuel <= 0`: „Treibstoff leer“ nach $88{,}9\,\mathrm{s}$; richtig: Absturz nach $98{,}1\,\mathrm{s}$). Eine eigene Merkvariable für den Schaltzustand fliegt in beiden Szenarien genau wie die Referenzlösung (gemessen: gleiche Telemetrie) und fällt nur im Gespräch auf; lassen Sie sich deshalb in der Ergebnissicherung den Regler zeigen.
 
-*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit den Codeständen der Musterlösung; die Anzahl der Schubwechsel wurde mit einem Skript aus der Telemetrie gezählt, die Handrechnungen wurden mit Python nachgerechnet. Startcode (Aufholstand), Referenzlösung und Selbsttest werden beim Build geprüft; der Selbsttest wurde zusätzlich gegen typische Fehlvarianten (Ausgabe vor der Entscheidung, `else` statt `else if`, eigener Merkvariable, `<=`, nur eine Treibstoffbedingung, lokale `flugzeit`) geprüft. Startcode, Referenzlösung, Selbsttest und die Zusatzlösung übersetzen mit GCC 13.3 und Clang 18 mit `-std=c17 -Wall -Wextra -Werror -pedantic` ohne Meldung; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert; dieselbe Engine samt Animation lief unter Windows (w64devkit, Terminal in VS Code) mit dem Startcode von Labor 1, der Code dieses Labors selbst wurde dort nicht ausgeführt. macOS ist nicht geprüft.
+*Szenario 1 und leerer Tank:* Mit der Anforderung „Schub nur mit Treibstoff“ endet Szenario 1 nicht mehr mit „Treibstoff leer“ (nach $87{,}6\,\mathrm{s}$ in $572\,\mathrm{m}$ Höhe), sondern mit einem Absturz nach $98{,}1\,\mathrm{s}$: Der Regler schaltet bei $0{,}5\,\mathrm{l}$ Rest ab, weil `fuel` auf ganze Liter abgeschnitten ist, und die Engine beendet den Flug erst bei völlig leerem Tank. Das Blatt lässt Szenario 1 deshalb vor und nach dieser Änderung fliegen und nutzt den Unterschied als Kontrolle und als Randfall (Frage E c); beide Läufe sind gemessen.
+
+*Quelle zu Teil A:* Die Darstellung des Mars Polar Lander folgt dem Untersuchungsbericht: JPL Special Review Board, „Report on the Loss of the Mars Polar Lander and Deep Space 2 Missions“, Jet Propulsion Laboratory, März 2000. Als wahrscheinlichste Ursache nennt er das vorzeitige Abschalten der Landetriebwerke, weil die Software ein beim Ausklappen der Beine entstandenes Störsignal der Aufsetzsensoren als Bodenkontakt wertete, in etwa $40\,\mathrm{m}$ Höhe. Die Schwellen $1{,}0\,\mathrm{m}$ und $50\,\mathrm{m}$ und die Logik mit zwei Sensoren sind didaktische Annahmen, keine Daten einer realen Sonde.
+
+*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit den Codeständen der Musterlösung und den genannten Fehlvarianten; Schubwechsel wurden mit einem Skript gezählt und die Trefferzahlen des regulären Ausdrucks aus Teil D mit Python (`re`, gleiche Bedeutung von `.` und `\n`) bestimmt; in VS Code selbst wurde die Suche nicht ausgeführt, die Grenzfälle in D c) mit einem Prüfaufruf der Referenzlösung bestimmt, die Handrechnungen mit Python nachgerechnet. `bodenkontakt.c` wurde mit allen Eingaben der Tabelle sowie `-0`, `nan 1 1`, `12 1 x`, `12 -1 0` und leerer Eingabe ausgeführt. Startcode (Aufholstand und Gerüst von `bodenkontakt.c`) und Referenzlösung werden beim Build übersetzt, der Lander in Szenario 0 und 1 ausgeführt; `bodenkontakt` wird nur übersetzt, weil die Prüfläufe keine Eingabe erhalten. Startcode und Referenzlösung übersetzen mit GCC 13.3 mit `-std=c17 -Wall -Wextra -Werror -pedantic` ohne Meldung; die Windows-Übersetzung wurde mit MinGW-GCC kontrolliert. Dieselbe Engine samt Animation lief unter Windows (w64devkit, Terminal in VS Code) mit dem Startcode von Labor 1; der Code dieses Labors selbst wurde dort nicht ausgeführt. macOS ist nicht geprüft.
 :::

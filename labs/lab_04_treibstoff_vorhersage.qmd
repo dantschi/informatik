@@ -9,69 +9,191 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Bisher reagiert Ihr Bordcomputer nur: In jedem Simulationsschritt misst er und entscheidet über den Schub. Heute schaut er voraus. Vor dem Start erstellt er eine Vorflugprognose: Reicht der Treibstoff für ein Bremsmanöver von 10 s Vollgas? Wie lange reicht er bei Vollgas insgesamt? Und was geschähe, wenn die Sonde gar nicht bremst? Für diese Fragen rechnet Ihre Steuerung mit eigenen Schleifen Schritt für Schritt voraus, noch bevor der Flug beginnt – eine Simulation in der Simulation. Die Antworten prüfen Sie an Grenzfällen, mit der Engine und mit Ihren Ergebnissen aus Labor 2.
+Bisher reagiert Ihr Bordcomputer nur: In jedem Simulationsschritt misst er und entscheidet über den Schub. Heute schaut er voraus. Vor dem Start erstellt er eine Vorflugprognose: Reicht der Treibstoff für ein Bremsmanöver von 10 s Vollgas? Wie lange reicht er bei Vollgas insgesamt? Und was geschähe, wenn die Sonde gar nicht bremst? Für diese Fragen rechnet Ihre Steuerung mit eigenen Schleifen Schritt für Schritt voraus, noch bevor der Flug beginnt – eine Simulation in der Simulation. Die Antworten prüfen Sie an Grenzfällen, mit der Engine und mit Ihren Ergebnissen aus Labor 2. Zum Einstieg üben Sie die drei Schleifenformen an einem kleinen eigenständigen Programm aus der Elektrotechnik.
 
 Nach diesem Labor können Sie
 
-- für eine Wiederholung die passende Schleifenform wählen, `for` für eine feste Anzahl von Durchläufen und `while` für eine offene Anzahl, und eine Zählschleife mit `break` vorzeitig beenden,
+- für eine Wiederholung die passende Schleifenform wählen, `do`-`while` für eine Eingabe, die erst gelesen und dann geprüft wird, `for` für eine feste Anzahl von Durchläufen und `while` für eine offene Anzahl, und eine Zählschleife mit `break` vorzeitig beenden,
 - die Durchläufe einer Schleife in einer Wertetabelle verfolgen und Off-by-one-Fehler an Grenzfällen erkennen,
 - die Terminierung einer Berechnungsschleife mit einer abnehmenden Größe begründen und sie von der beabsichtigten Endlosschleife der Simulation unterscheiden,
 - eine Prognose aus einer eigenen Schrittrechnung mit Simulation und Handrechnung vergleichen.
 
 | Teil | Inhalt | Zeit |
 |------|--------|-----:|
-| Vorbereitung | eigenen Stand übernehmen, Selbsttest, Teil A lesen | zu Hause, ca. 10 min |
-| A | `student_init()` füllen: Flugzeit und Kopfzeile | 10 min |
-| B | Reicht der Treibstoff für 10 s Vollgas? | 15 min |
-| C | Brenndauer bei Vollgas | 15 min |
-| D | Freier Fall im Voraus | 20 min |
+| Vorbereitung | eigenen Stand aus Labor 3 prüfen, Teil A lesen | zu Hause, ca. 15 min |
+| A | Eigenständiges Programm: Verlustleistung eines Widerstands | 20 min |
+| B | Vorflugprognose: Kopfzeile und 10 s Vollgas | 15 min |
+| C | Brenndauer bei Vollgas | 10 min |
+| D | Freier Fall im Voraus | 15 min |
 | E | Zusatzaufgaben für Schnelle | Rest |
 | | Ergebnissicherung | 10 min |
 
-Pflicht sind die Teile A bis D. Mit „falls Zeit“ markierte Fragen und Teil E bearbeiten Sie, wenn Sie früher fertig sind.
+Pflicht sind die Teile A bis D. Mit „Falls Zeit“ markierte Fragen und Teil E bearbeiten Sie, wenn Sie früher fertig sind.
 
-Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre `student_control.c` aus Labor 3, Ihr Programm aus Labor 2, das Startcode-Paket [lab_04_treibstoff_vorhersage-startcode.zip](lab_04_treibstoff_vorhersage-startcode.zip) und Termin 4 der Vorlesung (`while`, `do`-`while`, `for`, `++`, `break`, Wertetabellen, Terminierung). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre `student_control.c` aus Labor 3, Ihr Programm aus Labor 2, das Startcode-Paket [lab_04_treibstoff_vorhersage-startcode.zip](lab_04_treibstoff_vorhersage-startcode.zip) und Termin 4 der Vorlesung (`while`, `do`-`while`, `for`, `++`, `break`, Wertetabellen, abnehmende Größe). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
 
 Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 3. In Szenario 0 startet die Sonde in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben und verbraucht $p\,\mathrm{l/s}$; die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$. Vollgas (Stufe 5) kostet also je Schritt $5\,\mathrm{l/s} \cdot 0{,}1\,\mathrm{s} = 0{,}5\,\mathrm{l}$; die Engine gibt Vollgas, solange vor dem Schritt mindestens $0{,}5\,\mathrm{l}$ im Tank sind. Andere Startzustände wählen Sie mit Optionen wie `--treibstoff 42` oder `--start-y 1000`; alle zeigt `./lander --hilfe`.
 
 ## Vorbereitung zu Hause
 
 1. Laden Sie [lab_04_treibstoff_vorhersage-startcode.zip](lab_04_treibstoff_vorhersage-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 und 3, etwa nach `C:\DHBW\Info1`.
-2. Kopieren Sie Ihre eigene `student_control.c` aus Labor 3 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferte Datei, im Explorer bzw. Finder oder im Terminal:
+2. Prüfen Sie, ob Ihr Stand aus Labor 3 vollständig ist. Kopieren Sie dazu Ihre eigene `student_control.c` aus Labor 3 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferte Datei, im Explorer bzw. Finder oder im Terminal. Übersetzen Sie dann und starten Sie Szenario 0 und Szenario 1:
 
    ```bash
    cd lab_04_treibstoff_vorhersage/starter
    cp ../../lab_03_fallschirm/starter/student_control.c .
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+   ./lander --ohne-animation
+   ./lander --ohne-animation --szenario 1
    ```
 
-3. Prüfen Sie Ihren Stand mit dem Selbsttest dieses Labors:
+   Ein vollständiger Stand aus Labor 3 beendet Szenario 0 mit dieser letzten Telemetriezeile und dem Endergebnis „ERFOLG! Der Adler ist gelandet!“:
 
-   ```bash
-   gcc -std=c17 -Wall -Wextra -I. ../tests/pruefe_labor04.c -o pruefe -lm
-   ./pruefe
+   ```text
+   t = 106.5 s | H =   102.2 m | Abstand =     2.2 m | V =   -28.7 m/s | Schub = 5
    ```
 
-   Mit einem vollständigen Stand aus Labor 3 meldet er genau die fünf Tests `test_init_flugzeit`, `test_kopfzeile`, `test_prognose_10s`, `test_brenndauer` und `test_freier_fall` als `failures`; sie gehören zu den Aufgaben von heute. Erscheint zusätzlich einer der acht Tests aus Labor 3 (etwa `test_hysterese`) oder lässt sich der Test nicht übersetzen, ist Ihr Stand unvollständig. Verwenden Sie dann die mitgelieferte `student_control.c` aus dem ZIP-Archiv: Sie ist der Aufholstand, also der Pflichtstand von Labor 3, und enthält zusätzlich TODOs für dieses Labor.
-4. In Teil D vergleichen Sie Ihre Prognose mit dem freien Fall aus Labor 2. Prüfen Sie, dass Ihr Programm aus Labor 2 noch startet, und übersetzen Sie es sonst dort neu (Befehl aus Labor 2):
+   Die Zeile `Endzustand` am Ende der beiden Läufe enthält dann genau diese Werte:
+
+   - Szenario 0: `Endzustand nach 106.6 s` mit `V-Speed: -28.6` und `Fuel: 1133`,
+   - Szenario 1: Endergebnis „CRASH!“, Grund „Zu schnell“, `Endzustand nach 98.1 s` mit `V-Speed: -64.5` und `Fuel: 0`; die letzte Telemetriezeile davor beginnt mit `t =  98.0 s` und endet mit `RESERVE`.
+
+   Stimmt alles überein, arbeiten Sie mit Ihrer eigenen Datei weiter. Weicht ein Wert ab, etwa „Treibstoff leer“ in Szenario 1, eine andere Landezeit in Szenario 0 oder eine Telemetriezeile ohne `Schub` oder ohne `RESERVE`, oder lässt sich Ihre Datei nicht übersetzen, ist Ihr Stand unvollständig. Entpacken Sie dann die mitgelieferte `student_control.c` erneut aus dem ZIP-Archiv in den Ordner `starter`: Sie ist der Aufholstand, also der Pflichtstand von Labor 3, liefert genau diese Werte und enthält zusätzlich TODOs für dieses Labor.
+3. In Teil D vergleichen Sie Ihre Prognose mit dem freien Fall aus Labor 2. Prüfen Sie, dass Ihr Programm aus Labor 2 noch startet, und übersetzen Sie es sonst dort neu (Befehl aus Labor 2):
 
    ```bash
    ../../lab_02_freier_fall/starter/lander --ohne-animation
    ```
 
    Unter Windows lautet der Pfad `..\..\lab_02_freier_fall\starter\lander.exe`. Das Endergebnis meldet den Aufprall nach $37{,}4\,\mathrm{s}$. Fehlt Ihr Stand aus Labor 2, kopieren Sie die mitgelieferte `student_control.c` aus dem Paket von Labor 3 in den Ordner `lab_02_freier_fall/starter` und übersetzen Sie dort neu; sie ist der Pflichtstand von Labor 2 mit Schub 0.
-5. Lesen Sie den folgenden Abschnitt und Teil A. Wiederholen Sie bei Bedarf die Folien zu `for` und `while` aus Termin 4.
-
-Alle Ergänzungen von heute gehören in die Funktion `student_init()` am Ende der Datei. Regler, Telemetriezeile und Flugzeit in `student_control_logic` bleiben unverändert; der Selbsttest prüft sie weiterhin. Der Kommentar über den beiden leeren Funktionen („bleiben vorerst leer“) gilt ab heute nur noch für `student_finish()`; passen Sie ihn an. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihrer eigenen Datei.
+4. Lesen Sie Teil A und wiederholen Sie die Folie „Beispiel: Eingabe wiederholen“ aus Termin 4. Lesen Sie danach den Abschnitt über Simulationsschleife und Berechnungsschleifen vor Teil B.
 
 ## Arbeitsweise im Labor
 
 Sie arbeiten wie in den Laboren 1 bis 3 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in der Datei einer Person; die andere Person übernimmt das Ergebnis am Ende in ihre eigene `student_control.c`, denn Labor 5 baut darauf auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
 
+## Teil A: Verlustleistung eines Widerstands
+
+Ein Widerstand $R$ liegt an einer einstellbaren Gleichspannung $U$, etwa an einem Labornetzteil. Durch ihn fließt der Strom $I = U/R$, und er setzt die Leistung $P = U \cdot I = U^2/R$ in Wärme um. Mehr Leistung, als er dauerhaft abführen kann, verträgt er nicht; diese Grenze heißt Belastbarkeit. Wir nehmen für alle Widerstände eine Belastbarkeit von $P_\text{max} = 0{,}25\,\mathrm{W} = 250\,\mathrm{mW}$ an. Das ist ein didaktisch gewählter Wert; für ein konkretes Bauteil gilt sein Datenblatt.
+
+Das Programm `verlustleistung.c` im Ordner `starter` ist ein eigenständiges Programm mit eigener `main`-Funktion wie der Fallrechner aus Labor 2; mit dem Mars Lander hat es nichts zu tun. Es fragt nach einem Widerstandswert, gibt eine Tabelle von Strom und Leistung für die Spannungen 0 bis 12 V aus und sucht, ab welcher Spannung die Belastbarkeit überschritten wird. Jeder der drei Schritte verwendet eine andere Schleifenform. Das Gerüst lässt sich bereits übersetzen; die Schritte sind im Code als TODO A1 bis A3 markiert. Öffnen Sie in VS Code den Ordner `lab_04_treibstoff_vorhersage/starter`; übersetzt und gestartet wird das Programm allein, ohne Engine:
+
+```bash
+gcc -std=c17 -Wall -Wextra verlustleistung.c -o verlustleistung
+./verlustleistung
+```
+
+1. **Eingabe prüfen (TODO A1).** Lesen Sie den Widerstand in Ohm als ganze Zahl `r` ein, nach der Aufforderung `Widerstand in Ohm (10 bis 1000): `. Wiederholen Sie Aufforderung und Einlesen mit einer `do`-`while`-Schleife, solange zwar eine Zahl gelesen wurde, diese aber außerhalb von 10 bis 1000 liegt. Wurde keine Zahl gelesen, gibt das Programm `Eingabefehler` aus und endet mit `return 1;`. Vorbild ist die Folie „Beispiel: Eingabe wiederholen“. Übersetzen Sie und probieren Sie die Eingaben `0`, `2000` und `100` nacheinander aus.
+2. **Tabelle ausgeben (TODO A2).** Geben Sie unter dem vorgegebenen Tabellenkopf mit einer `for`-Schleife für jede Spannung $U = 0, 1, \ldots, 12\,\mathrm{V}$ eine Zeile mit $U$, dem Strom in mA und der Leistung in mW aus. Verwenden Sie einen ganzzahligen Zähler `u` und für `printf` dieses Format; achten Sie darauf, dass `u` und `r` ganze Zahlen sind (Termin 2):
+
+   ```c
+   "  %6d | %8.1f | %8.1f\n"
+   ```
+
+3. **Grenze suchen (TODO A3).** Suchen Sie mit einer `while`-Schleife die kleinste Spannung im Raster von $0{,}1\,\mathrm{V}$, bei der die Leistung größer als `p_max` ist. Zählen Sie dazu mit einem ganzzahligen Zähler `zehntel` und berechnen Sie die Spannung in jedem Durchlauf als `zehntel / 10.0`; ein Gleitkommazähler trifft Werte wie $2{,}0$ nicht verlässlich (Termin 4). Geben Sie das Ergebnis mit einer Nachkommastelle aus, etwa `Belastbarkeit ueberschritten ab 5.1 V`.
+4. Löschen Sie die Zeilen mit `(void)`, übersetzen Sie ohne Warnung und prüfen Sie Ihr Programm mit den Testeingaben unten.
+
+Mit den Eingaben `0`, `2000` und `100` sieht der Lauf so aus; die Zahlen hinter den Aufforderungen sind Ihre Eingaben:
+
+```text
+Widerstand in Ohm (10 bis 1000): 0
+Widerstand in Ohm (10 bis 1000): 2000
+Widerstand in Ohm (10 bis 1000): 100
+  U in V |  I in mA |  P in mW
+       0 |      0.0 |      0.0
+       1 |     10.0 |     10.0
+       2 |     20.0 |     40.0
+       3 |     30.0 |     90.0
+       4 |     40.0 |    160.0
+       5 |     50.0 |    250.0
+       6 |     60.0 |    360.0
+       7 |     70.0 |    490.0
+       8 |     80.0 |    640.0
+       9 |     90.0 |    810.0
+      10 |    100.0 |   1000.0
+      11 |    110.0 |   1210.0
+      12 |    120.0 |   1440.0
+Belastbarkeit ueberschritten ab 5.1 V
+```
+
+| Eingaben | erwartete Ausgabe |
+|---|---|
+| `0`, `2000`, `100` | Aufforderung dreimal, dann Tabelle und letzte Zeile wie oben |
+| `10` (untere Grenze) | Zeile für 12 V mit 1200.0 mA und 14400.0 mW; `Belastbarkeit ueberschritten ab 1.6 V` |
+| `16` | Zeile für 2 V mit 125.0 mA und 250.0 mW; `Belastbarkeit ueberschritten ab 2.1 V` |
+| `1000` (obere Grenze) | Zeile für 12 V mit 12.0 mA und 144.0 mW; `Belastbarkeit ueberschritten ab 15.9 V` |
+| `9`, `1001`, `470` | Aufforderung dreimal; Zeile für 11 V mit 23.4 mA und 257.4 mW; `Belastbarkeit ueberschritten ab 10.9 V` |
+| `abc` | `Eingabefehler`, Rückgabewert 1 |
+
+Den Rückgabewert des letzten Programms zeigt unter Linux und macOS `echo $?` an, in PowerShell `$LASTEXITCODE`.
+
+a) Für $100\,\Omega$ zeigt die Tabelle bei $5\,\mathrm{V}$ genau $250{,}0\,\mathrm{mW}$, trotzdem meldet das Programm $5{,}1\,\mathrm{V}$. Warum ist das richtig, und an welcher Stelle Ihres Programms entscheidet sich, ob $5{,}0$ oder $5{,}1\,\mathrm{V}$ erscheint? Prüfen Sie die Ergebnisse für $100\,\Omega$ und $470\,\Omega$ mit der Handrechnung $U_\text{max} = \sqrt{P_\text{max}\,R}$.
+
+b) Begründen Sie die Wahl der drei Schleifenformen: Warum passt für die Eingabe die fußgesteuerte `do`-`while`-Schleife, für die Tabelle eine Zählschleife mit `for` und für die Suche eine `while`-Schleife? Was zeigt dazu der Fall $1000\,\Omega$?
+
+c) *Falls Zeit:* Lassen Sie in der Bedingung Ihrer `do`-`while`-Schleife probeweise die Prüfung des Rückgabewerts von `scanf` weg und geben Sie `abc` ein. Was geschieht, und warum? Brechen Sie mit Strg+C ab und stellen Sie den vorherigen Stand wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Referenzlösung `verlustleistung.c`:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int r = 0;              // Widerstand in Ohm
+    int gelesen = 0;        // Rückgabewert von scanf
+    double p_max = 0.25;    // Belastbarkeit in W (Annahme)
+
+    // A1: fragen, solange eine Zahl außerhalb von 10 bis 1000 gelesen
+    // wurde; mindestens eine Abfrage ist immer nötig.
+    do {
+        printf("Widerstand in Ohm (10 bis 1000): ");
+        gelesen = scanf("%d", &r);
+    } while (gelesen == 1 && (r < 10 || r > 1000));
+    if (gelesen != 1) {
+        printf("Eingabefehler\n");
+        return 1;
+    }
+
+    // A2: feste Anzahl von Zeilen: Zählschleife über U = 0, 1, ..., 12 V
+    printf("  U in V |  I in mA |  P in mW\n");
+    for (int u = 0; u <= 12; u++) {
+        double strom = 1000.0 * u / r;          // Strom in mA
+        double leistung = 1000.0 * u * u / r;   // Leistung in mW
+        printf("  %6d | %8.1f | %8.1f\n", u, strom, leistung);
+    }
+
+    // A3: Anzahl der Schritte vorab unbekannt: in Schritten von 0,1 V
+    // weiterzählen, solange die Leistung zulässig ist
+    int zehntel = 0;        // Spannung in Schritten von 0,1 V
+    double spannung = 0.0;  // Spannung in V
+    while (spannung * spannung / r <= p_max) {
+        zehntel++;
+        spannung = zehntel / 10.0;
+    }
+    printf("Belastbarkeit ueberschritten ab %.1f V\n", spannung);
+    return 0;
+}
+```
+
+In `1000.0 * u / r` wird von links nach rechts gerechnet; schon das erste Produkt ist vom Typ `double`, die Division ist deshalb keine Ganzzahldivision. Andere Fassungen sind ebenso richtig, etwa eine Suchschleife, die in mW rechnet, oder eine, die die Leistung in einer eigenen Variablen am Ende des Rumpfs neu berechnet.
+
+a) „Überschritten“ heißt größer als $250\,\mathrm{mW}$; genau $250\,\mathrm{mW}$ sind noch zulässig. Die Bedingung `spannung * spannung / r <= p_max` lässt die Schleife bei $5{,}0\,\mathrm{V}$ ($25 / 100\,\mathrm{W} = 0{,}25\,\mathrm{W}$) weiterzählen; erst bei $5{,}1\,\mathrm{V}$ ($0{,}2601\,\mathrm{W}$) ist sie falsch. Mit `<` statt `<=` endete die Schleife schon bei $5{,}0\,\mathrm{V}$, ein Off-by-one-Fehler an der Grenze. Der Vergleich ist hier exakt: $50 / 10{,}0 = 5{,}0$, $25 / 100 = 0{,}25$ und `p_max` sind im Dualsystem exakt darstellbar. Handrechnung: $\sqrt{0{,}25\,\mathrm{W} \cdot 100\,\Omega} = 5{,}0\,\mathrm{V}$, der nächste Rasterwert ist $5{,}1\,\mathrm{V}$; $\sqrt{0{,}25 \cdot 470}\,\mathrm{V} \approx 10{,}84\,\mathrm{V}$, also $10{,}9\,\mathrm{V}$. Ebenso $\sqrt{2{,}5}\,\mathrm{V} \approx 1{,}58\,\mathrm{V}$ für $10\,\Omega$ und $\sqrt{250}\,\mathrm{V} \approx 15{,}81\,\mathrm{V}$ für $1000\,\Omega$. Die Tabelle zeigt die Grenze nur grob: Für $470\,\Omega$ liegt sie zwischen den Zeilen für 10 und $11\,\mathrm{V}$ ($212{,}8$ und $257{,}4\,\mathrm{mW}$).
+
+b) Die Eingabe muss mindestens einmal gelesen werden, bevor man sie prüfen kann; deshalb steht die Prüfung am Ende des Rumpfs. Die Zahl der Tabellenzeilen steht vorab fest: 13, denn $0$ bis $12\,\mathrm{V}$ einschließlich sind 13 Werte, nicht 12 (Zaunpfahl); dafür ist die Zählschleife die übliche Form. Wie viele Schritte die Suche braucht, hängt von $R$ ab und steht vorab nicht fest: 16 Durchläufe für $10\,\Omega$, 159 für $1000\,\Omega$. Für $1000\,\Omega$ liegt die Grenze bei $15{,}9\,\mathrm{V}$, also außerhalb der Tabelle, deren letzte Zeile nur $144{,}0\,\mathrm{mW}$ zeigt; eine Schleife über die Tabellenzeilen fände sie nicht. Die Suchschleife endet, weil die Leistung mit der Spannung wächst: Abnehmende Größe ist die Zahl der Rasterschritte bis zur ersten unzulässigen Spannung, $\lfloor 10\,U_\text{max} / \mathrm{V} \rfloor + 1 -$ `zehntel`; sie ist positiv, solange die Schleife läuft, und sinkt je Durchlauf um 1.
+
+c) Das Programm gibt die Aufforderung ohne Ende aus, ohne auf eine neue Eingabe zu warten. `scanf` liefert 0, weil `abc` keine Zahl ist, lässt die Zeichen im Eingabepuffer und verändert `r` nicht. `r` behält den Anfangswert 0, die Bedingung `r < 10 || r > 1000` bleibt wahr, und das nächste `scanf` scheitert an denselben Zeichen. Das ist das Muster „Eingabe ohne Prüfung“ aus Termin 4. Ohne die Initialisierung `r = 0` wäre der Wert von `r` unbestimmt.
+
+*Typische Fehler:* `u / r * 1000` rechnet mit Ganzzahldivision; für $100\,\Omega$ zeigt die Spalte `I in mA` dann nur `0.0` (die Leistungsspalte kann trotzdem stimmen, wenn sie mit `1000.0` beginnt). `u < 12` lässt die Zeile für $12\,\mathrm{V}$ weg. Berechnet die Suchschleife die Leistung nur einmal vor der Schleife und nicht in jedem Durchlauf neu, ändert sich ihr Zustand nicht, und das Programm hängt nach der Tabelle. Ein Gleitkommazähler `spannung = spannung + 0.1` liefert für $100\,\Omega$ zufällig das richtige Ergebnis, weil 50 Additionen knapp unter dem Rasterwert bleiben ($4{,}999\,999\,999\,999\,998$). Für $16\,\Omega$ meldet er dagegen `ab 2.0 V`: 20 Additionen ergeben $2{,}000\,000\,000\,000\,000\,4$, die Leistung liegt damit knapp über $0{,}25\,\mathrm{W}$ (Termin 4, Gleitkommazähler; Übungsblatt 4, Aufgabe 2 a). Der Testfall $16\,\Omega$ mit $U_\text{max} = 2{,}0\,\mathrm{V}$ erkennt deshalb beide Grenzfehler, `<` statt `<=` und den Gleitkommazähler.
+:::
+
 ## Simulationsschleife und Berechnungsschleifen
 
 Die Engine führt den Flug in der Funktion `run_simulation` aus. Ihr Kern ist die **Simulationsschleife** (in der Gliederung „Game Loop“): Sie ruft in jedem Durchlauf Ihre Steuerung auf, rechnet einen Schritt von $0{,}1\,\mathrm{s}$ und prüft danach, ob der Flug zu Ende ist. Diese Schleife ist beabsichtigt als Endlosschleife geschrieben. Vor der Simulationsschleife ruft die Engine genau einmal `student_init()` auf und übergibt den Startzustand mit denselben Parametern wie `student_control_logic` (`x`, `y`, `hs`, `vs`, `fuel`). Im Animationsmodus erscheinen Ausgaben aus `student_init()` über der Meldung „Startklar“, mit `--ohne-animation` am Anfang der Ausgabe.
 
-Ihre Vorflugprognose besteht aus **Berechnungsschleifen**: Schleifen, die etwas ausrechnen und enden müssen. Ihre heutigen Berechnungsschleifen laufen in `student_init()`, also vor der Simulationsschleife; erst wenn sie fertig sind, beginnt der Flug. Am Ende des Labors gibt Ihr Programm in Szenario 0 vor der Telemetrie diese vier Zeilen aus:
+Ihre Vorflugprognose besteht aus **Berechnungsschleifen**: Schleifen, die etwas ausrechnen und enden müssen. Sie laufen in `student_init()`, also vor der Simulationsschleife; erst wenn sie fertig sind, beginnt der Flug. Am Ende des Labors gibt Ihr Programm in Szenario 0 vor der Telemetrie diese vier Zeilen aus:
 
 ```text
 Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
@@ -80,91 +202,69 @@ Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
   Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
 ```
 
-Der Selbsttest sucht genau diese Texte. Übernehmen Sie deshalb Wortlaut, Leer- und Satzzeichen. Zeiten, Höhe und Geschwindigkeiten stehen mit einer Nachkommastelle ohne Feldbreite (`%.1f`), der Treibstoff als ganze Zahl (`%d`). Die Aufprallgeschwindigkeit ist wie beim Fallrechner aus Labor 2 ein Betrag, also positiv. Die Zeilen 2 bis 4 beginnen mit zwei Leerzeichen. Verzichten Sie auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen.
+Sie vergleichen Ihre Ausgaben in diesem Labor Zeichen für Zeichen mit den erwarteten Zeilen, und Labor 5 baut auf ihnen auf. Übernehmen Sie deshalb Wortlaut, Leer- und Satzzeichen. Zeiten, Höhe und Geschwindigkeiten stehen mit einer Nachkommastelle ohne Feldbreite (`%.1f`), der Treibstoff als ganze Zahl (`%d`). Die Aufprallgeschwindigkeit ist wie beim Fallrechner aus Labor 2 ein Betrag, also positiv. Die Zeilen 2 bis 4 beginnen mit zwei Leerzeichen. Verzichten Sie auf Umlaute, weil manche Windows-Konsolen sie falsch darstellen.
 
-## Teil A: `student_init()` füllen
+Alle Ergänzungen der Teile B bis D gehören in die Funktion `student_init()` am Ende von `student_control.c`. Regler, Telemetriezeile und Flugzeit in `student_control_logic` bleiben unverändert; Telemetrie und Endergebnis müssen dieselben bleiben wie in Labor 3. Der Kommentar über den beiden leeren Funktionen („bleiben vorerst leer“) gilt ab heute nur noch für `student_finish()`; passen Sie ihn an. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihrer eigenen Datei.
 
-Die Flugzeit zählen Sie seit Labor 3 in der Variablen `flugzeit`, die außerhalb jeder Funktion mit `0.0` initialisiert ist. Diese Initialisierung geschieht nur einmal beim Programmstart. `student_init()` läuft dagegen vor jedem Flug und ist deshalb der richtige Ort für den Anfangszustand. Heute fliegt Ihr Programm je Start nur einmal; der Selbsttest ruft `student_init()` aber mehrmals auf, so wie die Engine es vor jedem Flug tut.
+## Teil B: Vorflugprognose: Kopfzeile und 10 s Vollgas
 
-1. Öffnen Sie in VS Code den Ordner `lab_04_treibstoff_vorhersage/starter`. Setzen Sie in `student_init()` die Flugzeit auf den Anfangswert, mit einer Zuweisung ohne Typangabe:
+Die Flugzeit zählen Sie seit Labor 3 in der Variablen `flugzeit`, die außerhalb jeder Funktion mit `0.0` initialisiert ist. Diese Initialisierung geschieht genau einmal, beim Programmstart, also bevor es überhaupt einen Flug gibt. Der Flug beginnt mit dem Aufruf von `student_init()`, der den Startzustand übergibt. Dorthin gehört deshalb auch der Anfangswert der Flugzeit: Was den Zustand des Flugs beschreibt, setzt die Steuerung dort, wo der Flug beginnt. Weil Ihr Programm je Start nur einen Flug rechnet, ändert diese Zeile heute keine Ausgabe. Sie hält die Steuerung aber auch dann richtig, wenn `student_init()` in einem Programmlauf mehrmals aufgerufen würde, etwa bei einem Neustart der Mission ohne Neustart des Bordrechners.
 
-   ```c
-   flugzeit = 0.0;   // Anfangszustand vor jedem Flug
-   ```
-
-2. Geben Sie darunter die Kopfzeile der Prognose mit Höhe, Vertikalgeschwindigkeit und Treibstoff des Startzustands aus (Format oben). Löschen Sie die Zeilen `(void)y;`, `(void)vs;` und `(void)fuel;`; `(void)x;` und `(void)hs;` bleiben.
-3. Übersetzen Sie und starten Sie ohne Animation:
-
-   ```bash
-   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
-   ./lander --ohne-animation > telemetrie.txt
-   ```
-
-   Die Kopfzeile steht in der ersten Zeile von `telemetrie.txt`. Starten Sie einmal mit Animation (`./lander`): Die Zeile erscheint über „Startklar“ und verschwindet, sobald der Flug beginnt.
-4. Führen Sie den Selbsttest aus (Befehl aus der Vorbereitung). `test_init_flugzeit` und `test_kopfzeile` sind jetzt erfüllt.
-
-a) Suchen Sie die Simulationsschleife in der Funktion `run_simulation` der Datei `mars_lander_engine.c`, in VS Code mit Strg+F nach `for (;;)`. Woran erkennen Sie, dass sie als Endlosschleife geschrieben ist? Mit welcher Anweisung und unter welchen Bedingungen endet sie trotzdem? Wo steht der Aufruf von `student_init()`?
-
-b) Schreiben Sie probeweise `double flugzeit = 0.0;` statt `flugzeit = 0.0;` in `student_init()`. Was meldet GCC, was meldet der Selbsttest, und warum? Stellen Sie danach den vorherigen Stand wieder her.
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Teil A**
-
-```c
-void student_init(double x, double y, double hs, double vs, int fuel) {
-    (void)x;
-    (void)hs;
-
-    flugzeit = 0.0;   // Anfangszustand vor jedem Flug
-    printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
-           y, vs, fuel);
-}
-```
-
-a) Der Kopf `for (;;)` enthält keine Bedingung; eine fehlende Bedingung gilt als immer wahr, die Schleife wiederholt sich also ohne eigenes Ende. Sie endet mit `break` in drei Fällen, jeweils nach einem Schritt geprüft: Signalverlust (`x` außerhalb von $0$ bis $7000\,\mathrm{m}$ oder `y` über $3000\,\mathrm{m}$), Bodenkontakt (gelandet oder abgestürzt) und leerer Tank. `student_init()` wird vor der Schleife aufgerufen, nachdem die Engine Startzustand und Gelände festgelegt hat, im Animationsmodus vor „Startklar“. Eine Endlosschleife ist hier beabsichtigt, weil vor dem Start niemand weiß, wie viele Schritte der Flug dauert; über das Ende entscheiden Ereignisse während des Flugs. Dass jeder Flug endet, sichert die Physik der Engine: Jeder Schritt mit Schub verbraucht Treibstoff, solche Schritte gibt es also nur endlich viele; ohne Schub fällt die Sonde, bis sie den Boden erreicht oder das Signal verliert.
-
-b) Der Selbsttest meldet `test_init_flugzeit`, und GCC warnt mit `-Wall` „unused variable 'flugzeit'“. Mit `double` davor ist die Zeile eine Definition: Sie legt in `student_init()` eine neue lokale Variable gleichen Namens an, die die globale Variable dort verdeckt. Die lokale Variable erhält den Wert 0,0 und verschwindet am Ende der Funktion; die globale `flugzeit` bleibt unverändert. Gültigkeitsbereich und Lebensdauer behandelt Termin 5.
-
-*Typischer Fehler:* Fehlt die Rücksetzung, fällt das bei einem einzelnen Flug nicht auf, denn `flugzeit` beginnt beim Programmstart mit 0,0. Erst der Selbsttest, der vor `student_init()` schon die Steuerung aufgerufen hat, meldet `test_init_flugzeit`.
-:::
-
-## Teil B: Reicht der Treibstoff für 10 s Vollgas?
-
-Vor einem Bremsmanöver muss der Bordcomputer wissen, ob der Treibstoff für 10 s Vollgas reicht. Das sind 100 Schritte zu je $0{,}5\,\mathrm{l}$. Die Anzahl der Durchläufe steht also vorab fest; dafür eignet sich eine Zählschleife mit `for`. Es gilt dieselbe Regel wie in der Engine:
+Vor einem Bremsmanöver muss der Bordcomputer außerdem wissen, ob der Treibstoff für 10 s Vollgas reicht. Das sind 100 Schritte zu je $0{,}5\,\mathrm{l}$. Die Anzahl der Durchläufe steht also vorab fest; dafür eignet sich eine Zählschleife mit `for`. Es gilt dieselbe Regel wie in der Engine:
 
 > Ein Schritt Vollgas ist möglich, wenn vor dem Schritt noch mindestens $0{,}5\,\mathrm{l}$ im Tank sind. Reicht der Treibstoff nicht für alle 100 Schritte, endet die Rechnung mit dem ersten Schritt, der nicht mehr möglich ist.
 
 Die Prognose ist ein Modell: Sie nimmt an, dass die Sonde vom Start an ununterbrochen Vollgas gibt; im Flug entscheidet Ihr Regler über den Schub, und die Engine begrenzt ihn zusätzlich auf den Resttreibstoff.
 
-1. Legen Sie unter der Kopfzeile Schrittweite und Verbrauch je Schritt als Variablen an, außerdem eine Variable `rest` vom Typ `double`, die mit dem Starttreibstoff `fuel` beginnt:
+1. Setzen Sie in `student_init()` die Flugzeit auf den Anfangswert, mit einer Zuweisung ohne Typangabe. Geben Sie darunter die Kopfzeile der Prognose mit Höhe, Vertikalgeschwindigkeit und Treibstoff des Startzustands aus (Format oben). Löschen Sie die Zeilen `(void)y;`, `(void)vs;` und `(void)fuel;`; `(void)x;` und `(void)hs;` bleiben.
+
+   ```c
+   flugzeit = 0.0;   // Anfangszustand des Flugs
+   ```
+
+2. Legen Sie unter der Kopfzeile Schrittweite und Verbrauch je Schritt als Variablen an, außerdem eine Variable `rest` vom Typ `double`, die mit dem Starttreibstoff `fuel` beginnt:
 
    ```c
    double dt = SCHRITTWEITE;          // Schrittweite in s
    double verbrauch = 5.0 * dt;       // Vollgas: 5 l/s, also 0,5 l je Schritt
    ```
 
-2. Schreiben Sie eine `for`-Schleife über die 100 Schritte, die in jedem Durchlauf den Verbrauch von `rest` abzieht. Ist vor einem Schritt weniger als `verbrauch` übrig, beenden Sie die Schleife mit `break`. Damit Sie nach der Schleife wissen, wie viele Schritte möglich waren, deklarieren Sie die Zählvariable *vor* der Schleife:
+3. Schreiben Sie eine `for`-Schleife über die 100 Schritte, die in jedem Durchlauf den Verbrauch von `rest` abzieht. Ist vor einem Schritt weniger als `verbrauch` übrig, beenden Sie die Schleife mit `break`. Damit Sie nach der Schleife wissen, wie viele Schritte möglich waren, deklarieren Sie die Zählvariable *vor* der Schleife:
 
    ```c
    int i;
    for (i = 0; i < 100; i++) {
    ```
 
-3. Entscheiden Sie nach der Schleife anhand von `i`, welche der beiden Zeilen Sie ausgeben; die Zeit bis zum leeren Tank ist `i * dt`:
+4. Entscheiden Sie nach der Schleife anhand von `i`, welche der beiden Zeilen Sie ausgeben; die Zeit bis zum leeren Tank ist `i * dt`:
 
    ```text
      10 s Vollgas: reicht
      10 s Vollgas: reicht nicht, leer nach 8.4 s
    ```
 
-4. Übersetzen Sie und prüfen Sie Szenario 0 und einen knappen Tank (die Prognose steht in den ersten Zeilen der Ausgabe):
+5. Übersetzen Sie und prüfen Sie Szenario 0 und einen knappen Tank:
 
    ```bash
-   ./lander --ohne-animation
-   ./lander --ohne-animation --treibstoff 42
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm
+   ./lander --ohne-animation > telemetrie.txt
+   ./lander --ohne-animation --treibstoff 42 > telemetrie_42.txt
    ```
 
-   Für $42\,\mathrm{l}$ muss die zweite Zeile oben erscheinen. Im Selbsttest fehlt jetzt `test_prognose_10s`.
+   Öffnen Sie die beiden Dateien in VS Code. Sie beginnen mit diesen Zeilen; die Telemetrie ist unverändert, und mit $42\,\mathrm{l}$ endet jede Telemetriezeile wie in Labor 3 mit `RESERVE`:
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0
+   ```
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 42 l
+     10 s Vollgas: reicht nicht, leer nach 8.4 s
+   ```
+
+   Starten Sie einmal mit Animation (`./lander`): Die Prognose erscheint über „Startklar“ und verschwindet, sobald der Flug beginnt. Für die folgenden Fragen leiten Sie die Ausgabe ebenso in eine Datei um oder scrollen im Terminal an den Anfang der Ausgabe.
 
 a) Welche Ausgabe erwarten Sie für genau $50\,\mathrm{l}$ und für $49\,\mathrm{l}$? Begründen Sie mit der Regel und prüfen Sie mit `--treibstoff 50` und `--treibstoff 49`. Welchen Wert hat `i` nach der Schleife jeweils?
 
@@ -176,6 +276,14 @@ c) *Falls Zeit:* Warum ist `rest` vom Typ `double`? Probieren Sie `int rest` mit
 **Musterlösung Teil B**
 
 ```c
+void student_init(double x, double y, double hs, double vs, int fuel) {
+    (void)x;
+    (void)hs;
+
+    flugzeit = 0.0;   // Anfangszustand des Flugs
+    printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
+           y, vs, fuel);
+
     double dt = SCHRITTWEITE;          // Schrittweite in s
     double verbrauch = 5.0 * dt;       // Vollgas: 5 l/s, also 0,5 l je Schritt
 
@@ -193,9 +301,12 @@ c) *Falls Zeit:* Warum ist `rest` vom Typ `double`? Probieren Sie `int rest` mit
     } else {
         printf("  10 s Vollgas: reicht nicht, leer nach %.1f s\n", i * dt);
     }
+}
 ```
 
 Läuft die Schleife vollständig durch, wird `i` nach dem 100. Durchlauf noch einmal erhöht; die Bedingung `100 < 100` ist falsch, und `i` behält den Wert 100. Nach `break` enthält `i` die Anzahl der Schritte, die möglich waren.
+
+Zur Flugzeit: Ohne die Zuweisung in `student_init()` erhielten Sie heute dieselbe Ausgabe, weil `flugzeit` beim Programmstart mit 0,0 beginnt und die Engine je Programmlauf nur einen Flug rechnet; ein Fehler wäre also nicht zu beobachten. Die Zuweisung trennt die Initialisierung bei der Definition (einmal je Programmlauf, Lebensdauer des ganzen Programms) vom Anfangszustand des Flugs (bei jedem Aufruf von `student_init()`); Gültigkeitsbereich und Lebensdauer behandelt Termin 5. Steht `double` davor, legt die Zeile eine neue lokale Variable gleichen Namens an, die die globale Variable in `student_init()` verdeckt; GCC warnt mit `-Wall` „unused variable 'flugzeit'“, und die globale `flugzeit` bleibt unverändert.
 
 a) $50\,\mathrm{l}$: `10 s Vollgas: reicht`, `i` ist 100. Vor dem 100. Schritt (`i` gleich 99) sind noch genau $0{,}5\,\mathrm{l}$ übrig, der Schritt ist möglich, danach ist der Tank leer. $49\,\mathrm{l}$: `10 s Vollgas: reicht nicht, leer nach 9.8 s`, `i` ist 98, denn $49\,\mathrm{l}$ reichen für $98$ Schritte. Weil der Starttreibstoff eine ganze Zahl ist und je Schritt $0{,}5\,\mathrm{l}$ abgezogen werden, ist `rest` immer ein Vielfaches von $0{,}5$; diese Werte sind im Dualsystem exakt darstellbar, der Vergleich mit `verbrauch` ist deshalb auch an der Grenze zuverlässig. Das setzt voraus, dass `verbrauch` genau $0{,}5$ ist. $0{,}1$ selbst ist nicht exakt darstellbar (Termin 4, Übung B); das Produkt `5.0 * 0.1` wird aber auf genau $0{,}5$ gerundet (mit GCC 13.3 geprüft: `5.0 * 0.1 == 0.5` ergibt 1). Wer sich darauf nicht verlassen möchte, rechnet wie die Engine in Zehntellitern mit ganzen Zahlen.
 
@@ -209,9 +320,9 @@ b) Wertetabelle für $1\,\mathrm{l}$:
 
 Die Bedingung `i < 100` wird dreimal geprüft, für `i` gleich 0, 1 und 2; nach `break` folgt keine weitere Prüfung und kein `i++`. Nach der Schleife ist `i` gleich 2, und das Programm gibt `10 s Vollgas: reicht nicht, leer nach 0.2 s` aus. Läuft eine Zählschleife dagegen vollständig durch, gibt es wie bei jeder kopfgesteuerten Schleife eine Prüfung mehr als Durchläufe: 101 Prüfungen für 100 Durchläufe.
 
-c) Mit `int rest` ergibt sich für $42\,\mathrm{l}$ `leer nach 4.2 s`. Der Ausdruck `rest - verbrauch` wird in `double` berechnet ($41{,}5$), bei der Zuweisung an die `int`-Variable aber abgeschnitten ($41$). Jeder Schritt kostet so scheinbar $1\,\mathrm{l}$ statt $0{,}5\,\mathrm{l}$. GCC warnt mit `-Wall -Wextra` nicht (Labor 2, Teil C).
+c) Mit `int rest` ergibt sich für $42\,\mathrm{l}$ `leer nach 4.2 s`. Der Ausdruck `rest - verbrauch` wird in `double` berechnet ($41{,}5$), bei der Zuweisung an die `int`-Variable aber abgeschnitten ($41$). Jeder Schritt kostet so scheinbar $1\,\mathrm{l}$ statt $0{,}5\,\mathrm{l}$. GCC warnt mit `-Wall -Wextra` nicht (Labor 2, Teil D).
 
-*Typische Fehler:* `i <= 100` rechnet 101 Schritte; für $1500\,\mathrm{l}$ erscheint dann `reicht nicht, leer nach 10.1 s`. Wird erst nach dem Abziehen geprüft (`rest <= 0.0`) oder mit `rest <= verbrauch` verglichen, endet die Schleife einen Schritt zu früh: `leer nach 8.3 s` für $42\,\mathrm{l}$, und genau $50\,\mathrm{l}$ reichen scheinbar nicht. Beide Fehler meldet der Selbsttest als `test_prognose_10s`. Mit `for (int i = 0; ...)` ist `i` nach der Schleife unbekannt; GCC meldet „'i' undeclared“, und das Programm lässt sich gar nicht erst übersetzen. Heimtückischer ist `int i;` vor der Schleife zusammen mit `for (int i = 0; ...)`: Das zweite `i` ist eine neue Variable, die nur in der Schleife gilt; nach der Schleife wird das äußere, nie belegte `i` gelesen. GCC warnt dann nur mit „'i' is used uninitialized“, und das Ergebnis ist unbestimmt (undefiniertes Verhalten).
+*Typische Fehler:* `i <= 100` rechnet 101 Schritte; für $1500\,\mathrm{l}$ erscheint dann `reicht nicht, leer nach 10.1 s`. Wird erst nach dem Abziehen geprüft (`rest <= 0.0`) oder mit `rest <= verbrauch` verglichen, endet die Schleife einen Schritt zu früh: `leer nach 8.3 s` für $42\,\mathrm{l}$, und genau $50\,\mathrm{l}$ reichen scheinbar nicht. Beide Fehler zeigen sich nur beim Vergleich mit den erwarteten Zeilen bzw. an den Grenzfällen aus Frage a). Mit `for (int i = 0; ...)` ist `i` nach der Schleife unbekannt; GCC meldet „'i' undeclared“, und das Programm lässt sich gar nicht erst übersetzen. Heimtückischer ist `int i;` vor der Schleife zusammen mit `for (int i = 0; ...)`: Das zweite `i` ist eine neue Variable, die nur in der Schleife gilt; nach der Schleife wird das äußere, nie belegte `i` gelesen. GCC warnt dann nur mit „'i' is used uninitialized“, und das Ergebnis ist unbestimmt (undefiniertes Verhalten).
 :::
 
 ## Teil C: Brenndauer bei Vollgas
@@ -226,17 +337,15 @@ Wie lange reicht der Treibstoff bei Vollgas insgesamt? Die Anzahl der Schritte s
      Brenndauer bei Vollgas: 300.0 s
    ```
 
-4. Prüfen Sie Szenario 0, Szenario 1 (`--szenario 1`) und einen fast leeren Tank (`--treibstoff 3`). Für $1500\,\mathrm{l}$ erwarten Sie $300{,}0\,\mathrm{s}$, für $300\,\mathrm{l}$ $60{,}0\,\mathrm{s}$. Im Selbsttest fehlt jetzt `test_brenndauer`.
+4. Prüfen Sie Szenario 0, Szenario 1 (`--szenario 1`), einen fast leeren Tank (`--treibstoff 3`) und einen leeren Tank (`--treibstoff 0`). Sie erwarten $300{,}0\,\mathrm{s}$, $60{,}0\,\mathrm{s}$, $0{,}6\,\mathrm{s}$ und $0{,}0\,\mathrm{s}$. Zur Kontrolle dient die Formel $t = V / (5\,\mathrm{l/s})$ für den Treibstoff $V$. Bei ganzen Litern liefert sie dasselbe; die Schleife bildet aber die Regel der Engine Schritt für Schritt nach und bliebe auch dann richtig, wenn sich der Verbrauch je Schritt ändert.
 
-a) Vergleichen Sie mit der Formel $t = V / (5\,\mathrm{l/s})$ für den Treibstoff $V$. Was liefert dagegen der C-Ausdruck `fuel / 5` für $42\,\mathrm{l}$, und warum? Wozu ist die Schleife nützlich, wenn eine Formel dasselbe ergibt?
+a) Begründen Sie mit einer abnehmenden Größe, warum Ihre `while`-Schleife für jeden Starttreibstoff endet: Gesucht ist eine ganze Zahl, die nicht negativ ist, solange die Schleife läuft, und in jedem Durchlauf um mindestens 1 sinkt. Hinweis: `rest` ist immer ein Vielfaches von $0{,}5\,\mathrm{l}$. Wie viele Durchläufe gibt es höchstens?
 
-b) Begründen Sie mit einer abnehmenden Größe, warum Ihre `while`-Schleife für jeden Starttreibstoff endet: Gesucht ist eine ganze Zahl, die nicht negativ ist, solange die Schleife läuft, und in jedem Durchlauf um mindestens 1 sinkt. Hinweis: `rest` ist immer ein Vielfaches von $0{,}5\,\mathrm{l}$. Wie viele Durchläufe gibt es höchstens? *Falls Zeit:* Was geschähe mit `int verbrauch` statt `double verbrauch`? Überlegen Sie zuerst, probieren Sie es dann aus (Abbruch mit Strg+C) und stellen Sie den Stand wieder her.
+b) Was gäbe eine `do`-`while`-Schleife mit demselben Rumpf und derselben Bedingung für $1500\,\mathrm{l}$ und für $0\,\mathrm{l}$ aus? Warum ist für die Brenndauer die kopfgesteuerte Schleife richtig, für die Eingabe in Teil A aber die fußgesteuerte? *Falls Zeit:* Probieren Sie die `do`-`while`-Schleife aus und stellen Sie danach die `while`-Schleife wieder her.
 
-c) Schreiben Sie die Schleife probeweise als `do`-`while`-Schleife mit demselben Rumpf und derselben Bedingung. Was liefert sie für $1500\,\mathrm{l}$ und für $0\,\mathrm{l}$ (`--treibstoff 0`), und was meldet der Selbsttest? Für welche Starttreibstoffe unterscheiden sich die beiden Schleifenformen? Stellen Sie danach die `while`-Schleife wieder her.
+c) *Falls Zeit:* Ersetzen Sie die Bedingung probeweise durch `rest > verbrauch` und danach durch `rest >= 0.0`. Welche Brenndauer erhalten Sie jeweils für $1500\,\mathrm{l}$ und für $0\,\mathrm{l}$? Erklären Sie die Abweichungen und stellen Sie die richtige Bedingung wieder her.
 
-d) *Falls Zeit:* Ersetzen Sie die Bedingung probeweise durch `rest > verbrauch` und danach durch `rest >= 0.0`. Welche Brenndauer erhalten Sie jeweils für $1500\,\mathrm{l}$ und für $0\,\mathrm{l}$? Erklären Sie die Abweichungen und stellen Sie die richtige Bedingung wieder her.
-
-e) *Falls Zeit:* Für $42\,\mathrm{l}$ zeigen Teil B und Teil C dieselbe Zeit, für $1500\,\mathrm{l}$ nicht. Warum?
+d) *Falls Zeit:* Suchen Sie die Simulationsschleife in der Funktion `run_simulation` der Datei `mars_lander_engine.c`, in VS Code mit Strg+F nach `for (;;)`. Woran erkennen Sie, dass sie als Endlosschleife geschrieben ist? Mit welcher Anweisung und unter welchen Bedingungen endet sie trotzdem? Wo steht der Aufruf von `student_init()`?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil C**
@@ -252,13 +361,11 @@ e) *Falls Zeit:* Für $42\,\mathrm{l}$ zeigen Teil B und Teil C dieselbe Zeit, f
     printf("  Brenndauer bei Vollgas: %.1f s\n", schritte * dt);
 ```
 
-Ergebnisse: $1500\,\mathrm{l}$ → `300.0 s`, $300\,\mathrm{l}$ → `60.0 s`, $3\,\mathrm{l}$ → `0.6 s`, $0\,\mathrm{l}$ → `0.0 s`.
+Ergebnisse: $1500\,\mathrm{l}$ → `300.0 s`, $300\,\mathrm{l}$ → `60.0 s`, $3\,\mathrm{l}$ → `0.6 s`, $0\,\mathrm{l}$ → `0.0 s`. Die Formel liefert $1500\,\mathrm{l} / (5\,\mathrm{l/s}) = 300\,\mathrm{s}$ und $300\,\mathrm{l} / (5\,\mathrm{l/s}) = 60\,\mathrm{s}$; bei ganzen Litern stimmen Formel und Schleife immer überein, weil jeder Liter genau zwei ganze Schritte bezahlt. Als C-Ausdruck wäre `fuel / 5` falsch: Beide Operanden sind vom Typ `int`, für $42\,\mathrm{l}$ ergibt die Ganzzahldivision 8 statt 8,4; richtig wäre `fuel / 5.0`. Die Formel gilt nur für konstanten Verbrauch und dient hier als unabhängige Kontrolle.
 
-a) Die Formel liefert $1500\,\mathrm{l} / (5\,\mathrm{l/s}) = 300\,\mathrm{s}$ und $300\,\mathrm{l} / (5\,\mathrm{l/s}) = 60\,\mathrm{s}$, also dasselbe wie die Schleife; bei ganzen Litern stimmen beide immer überein, weil jeder Liter genau zwei ganze Schritte bezahlt. `fuel / 5` ist dagegen eine Ganzzahldivision, weil beide Operanden vom Typ `int` sind: Für $42\,\mathrm{l}$ ergibt sie 8 statt 8,4; richtig wäre `fuel / 5.0`. Die Schleife bildet die Regel der Engine Schritt für Schritt nach, einschließlich der Bedingung „mindestens $0{,}5\,\mathrm{l}$“. Sie bleibt auch dann richtig, wenn sich der Verbrauch je Schritt ändert, etwa bei einem Manöver mit wechselnden Schubstufen; die Formel gilt nur für konstanten Verbrauch. Sie dient hier als unabhängige Kontrolle.
+a) Abnehmende Größe ist die Zahl der halben Liter im Tank, also $2 \cdot$ `rest` (`rest` in Litern), zugleich die Zahl der noch möglichen Schritte. Sie ist ganzzahlig, weil `rest` immer ein Vielfaches von $0{,}5\,\mathrm{l}$ ist, und mindestens 1, solange die Schleife läuft (`rest` mindestens $0{,}5\,\mathrm{l}$). Jeder Durchlauf verringert `rest` um $0{,}5\,\mathrm{l}$, die Zahl also um genau 1. Nach höchstens $2V$ Durchläufen bei $V$ Litern ist `rest` kleiner als $0{,}5\,\mathrm{l}$, die Bedingung ist falsch, und die Schleife endet. Das Argument setzt voraus, dass `verbrauch` größer als 0 ist. Mit `int verbrauch` würde $5{,}0 \cdot 0{,}1 = 0{,}5$ bei der Initialisierung zu 0 abgeschnitten: `rest` nähme nicht mehr ab, die Bedingung bliebe wahr, und das Programm hinge nach der Zeile `10 s Vollgas: reicht` (Teil B meldet mit Verbrauch 0 immer „reicht“).
 
-b) Abnehmende Größe ist die Zahl der halben Liter im Tank, also $2 \cdot$ `rest` (`rest` in Litern), zugleich die Zahl der noch möglichen Schritte. Sie ist ganzzahlig, weil `rest` immer ein Vielfaches von $0{,}5\,\mathrm{l}$ ist, und mindestens 1, solange die Schleife läuft (`rest` mindestens $0{,}5\,\mathrm{l}$). Jeder Durchlauf verringert `rest` um $0{,}5\,\mathrm{l}$, die Zahl also um genau 1. Nach höchstens $2V$ Durchläufen bei $V$ Litern ist `rest` kleiner als $0{,}5\,\mathrm{l}$, die Bedingung ist falsch, und die Schleife endet. Das Argument setzt voraus, dass `verbrauch` größer als 0 ist. Mit `int verbrauch` wird $5{,}0 \cdot 0{,}1 = 0{,}5$ bei der Initialisierung zu 0 abgeschnitten: `rest` nimmt nicht mehr ab, die Bedingung bleibt wahr, und das Programm hängt nach der Zeile `10 s Vollgas: reicht` (Teil B meldet mit Verbrauch 0 immer „reicht“). GCC warnt mit `-Wall -Wextra` nicht.
-
-c)
+b)
 
 ```c
     do {
@@ -267,13 +374,13 @@ c)
     } while (rest >= verbrauch);
 ```
 
-Die `do`-`while`-Schleife prüft die Bedingung erst nach dem Rumpf und führt ihn deshalb mindestens einmal aus. Für $1500\,\mathrm{l}$ liefert sie ebenfalls $300{,}0\,\mathrm{s}$, für $0\,\mathrm{l}$ aber $0{,}1\,\mathrm{s}$: Sie zieht $0{,}5\,\mathrm{l}$ aus dem leeren Tank ab (`rest` wird $-0{,}5$). Der Selbsttest meldet `test_brenndauer`. Die beiden Formen unterscheiden sich genau dann, wenn die Bedingung schon vor dem ersten Durchlauf falsch ist, hier also für weniger als $0{,}5\,\mathrm{l}$, bei ganzen Litern nur für $0\,\mathrm{l}$. Für die Brenndauer ist `while` richtig, weil null Schritte ein zulässiges Ergebnis sind. Die `while`-Schleife prüft vor jedem Durchlauf (kopfgesteuerte Schleife), die `do`-`while`-Schleife danach (fußgesteuerte Schleife); im Struktogramm steht die Bedingung entsprechend oben bzw. unten.
+Die `do`-`while`-Schleife prüft die Bedingung erst nach dem Rumpf und führt ihn deshalb mindestens einmal aus. Für $1500\,\mathrm{l}$ liefert sie ebenfalls $300{,}0\,\mathrm{s}$, für $0\,\mathrm{l}$ aber $0{,}1\,\mathrm{s}$: Sie zieht $0{,}5\,\mathrm{l}$ aus dem leeren Tank ab (`rest` wird $-0{,}5$). Die beiden Formen unterscheiden sich genau dann, wenn die Bedingung schon vor dem ersten Durchlauf falsch ist, hier also für weniger als $0{,}5\,\mathrm{l}$, bei ganzen Litern nur für $0\,\mathrm{l}$. Für die Brenndauer ist `while` richtig, weil null Schritte ein zulässiges Ergebnis sind. In Teil A muss dagegen erst eine Eingabe gelesen werden, bevor es etwas zu prüfen gibt; dort ist mindestens ein Durchlauf immer nötig. Die `while`-Schleife prüft vor jedem Durchlauf (kopfgesteuerte Schleife), die `do`-`while`-Schleife danach (fußgesteuerte Schleife); im Struktogramm steht die Bedingung entsprechend oben bzw. unten.
 
-d) `rest > verbrauch`: $299{,}9\,\mathrm{s}$ für $1500\,\mathrm{l}$, $0{,}0\,\mathrm{s}$ für $0\,\mathrm{l}$. Der letzte mögliche Schritt mit genau $0{,}5\,\mathrm{l}$ Rest fehlt, die Schleife zählt einen Durchlauf zu wenig. `rest >= 0.0`: $300{,}1\,\mathrm{s}$ bzw. $0{,}1\,\mathrm{s}$. Bei `rest` gleich 0 läuft die Schleife noch einmal und zieht $0{,}5\,\mathrm{l}$ aus einem leeren Tank ab (danach ist `rest` negativ); sie zählt einen Durchlauf zu viel. Beides sind Off-by-one-Fehler an der Grenze. `rest > 0.0` wäre hier gleichwertig zur richtigen Bedingung, weil `rest` immer ein Vielfaches von $0{,}5$ ist; die Bedingung `rest >= verbrauch` drückt die Regel aber direkt aus und bleibt auch bei anderen Verbrauchswerten richtig.
+c) `rest > verbrauch`: $299{,}9\,\mathrm{s}$ für $1500\,\mathrm{l}$, $0{,}0\,\mathrm{s}$ für $0\,\mathrm{l}$. Der letzte mögliche Schritt mit genau $0{,}5\,\mathrm{l}$ Rest fehlt, die Schleife zählt einen Durchlauf zu wenig. `rest >= 0.0`: $300{,}1\,\mathrm{s}$ bzw. $0{,}1\,\mathrm{s}$. Bei `rest` gleich 0 läuft die Schleife noch einmal und zieht $0{,}5\,\mathrm{l}$ aus einem leeren Tank ab (danach ist `rest` negativ); sie zählt einen Durchlauf zu viel. Beides sind Off-by-one-Fehler an der Grenze. `rest > 0.0` wäre hier gleichwertig zur richtigen Bedingung, weil `rest` immer ein Vielfaches von $0{,}5$ ist; die Bedingung `rest >= verbrauch` drückt die Regel aber direkt aus und bleibt auch bei anderen Verbrauchswerten richtig.
 
-e) Teil B rechnet höchstens 100 Schritte. Reicht der Treibstoff für weniger als 10 s, enden beide Schleifen bei demselben Schritt, nämlich wenn weniger als $0{,}5\,\mathrm{l}$ übrig sind. Bei $1500\,\mathrm{l}$ hört Teil B nach 100 Schritten auf, Teil C zählt bis 3000.
+d) Der Kopf `for (;;)` enthält keine Bedingung; eine fehlende Bedingung gilt als immer wahr, die Schleife wiederholt sich also ohne eigenes Ende. Sie endet mit `break` in drei Fällen, jeweils nach einem Schritt geprüft: Signalverlust (`x` außerhalb von $0$ bis $7000\,\mathrm{m}$ oder `y` über $3000\,\mathrm{m}$), Bodenkontakt (gelandet oder abgestürzt) und leerer Tank. `student_init()` wird vor der Schleife aufgerufen, nachdem die Engine Startzustand und Gelände festgelegt hat, im Animationsmodus vor „Startklar“. Eine Endlosschleife ist hier beabsichtigt, weil vor dem Start niemand weiß, wie viele Schritte der Flug dauert; über das Ende entscheiden Ereignisse während des Flugs. Dass jeder Flug endet, sichert die Physik der Engine: Jeder Schritt mit Schub verbraucht Treibstoff, solche Schritte gibt es also nur endlich viele; ohne Schub fällt die Sonde, bis sie den Boden erreicht oder das Signal verliert.
 
-*Typische Fehler:* Ohne `rest = fuel;` beginnt Teil C mit dem Rest aus Teil B: $290{,}0\,\mathrm{s}$ statt $300{,}0\,\mathrm{s}$ für $1500\,\mathrm{l}$. `fuel / 5` als Formel statt der Schleife liefert für $3\,\mathrm{l}$ den Wert 0. Eine `do`-`while`-Schleife zählt bei leerem Tank einen Schritt (Frage c). Alle diese Fehler meldet der Selbsttest als `test_brenndauer`.
+*Typische Fehler:* Ohne `rest = fuel;` beginnt Teil C mit dem Rest aus Teil B: $290{,}0\,\mathrm{s}$ statt $300{,}0\,\mathrm{s}$ für $1500\,\mathrm{l}$. `fuel / 5` als Formel statt der Schleife liefert für $3\,\mathrm{l}$ den Wert 0. Eine `do`-`while`-Schleife zählt bei leerem Tank einen Schritt (Frage b); das zeigt nur der Randfall `--treibstoff 0`.
 :::
 
 ## Teil D: Freier Fall im Voraus
@@ -296,36 +403,37 @@ Gerechnet wird, bis die Höhe $h$ die Landezone in $100\,\mathrm{m}$ Höhe errei
      Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
    ```
 
-4. Übersetzen Sie und starten Sie Szenario 0. Ihre Prognose muss genau das Endergebnis des freien Falls aus Labor 2 zeigen: „Endzustand nach 37.4 s … V-Speed: -138.8“. Der Selbsttest meldet danach keine `failures` mehr.
-5. Messen Sie zwei weitere Fälle, jeweils mit Ihrem Programm und mit dem Programm aus Labor 2 (unter Windows wie in der Vorbereitung):
+4. Übersetzen Sie und starten Sie Szenario 0. Die Prognose besteht jetzt aus den vier Zeilen im Abschnitt über Berechnungsschleifen, und sie muss genau das Endergebnis des freien Falls aus Labor 2 zeigen: „Endzustand nach 37.4 s … V-Speed: -138.8“.
+5. Messen Sie einen weiteren Fall, jeweils mit Ihrem Programm und mit dem Programm aus Labor 2 (unter Windows wie in der Vorbereitung):
 
    ```bash
    ./lander --ohne-animation --start-y 1000
    ../../lab_02_freier_fall/starter/lander --ohne-animation --start-y 1000
    ```
 
-   *Falls Zeit:* ebenso mit `--start-y 1000 --start-vs -20`.
+   Ihre Prognose zeigt `Freier Fall bis zum Boden: 22.0 s, Aufprall mit 81.6 m/s`, das Programm aus Labor 2 endet nach $22{,}0\,\mathrm{s}$ mit V-Speed $-81{,}6$. *Falls Zeit:* ebenso mit `--start-y 1000 --start-vs -20`; dann erwarten Sie $17{,}3\,\mathrm{s}$ und $84{,}2\,\mathrm{m/s}$.
 
 a) Vergleichen Sie für Szenario 0 Prognose, Simulation und die Handrechnung aus Labor 2 ($37{,}43\,\mathrm{s}$, $138{,}9\,\mathrm{m/s}$). Warum stimmen Prognose und Simulation genau überein, während die Handrechnung abweicht?
 
-b) Notieren Sie Prognose und Simulation für die Fälle aus Schritt 5. Rechnen Sie den Fall `--start-y 1000` mit den Formeln aus Labor 2 von Hand nach.
+b) Für einen Start in Ruhe sinkt `h` in jedem Durchlauf, und Ihre Schleife endet. Warum dürfte ihre Bedingung trotzdem nicht `h != boden_y` lauten? Hinweis: Welche Höhe zeigt die letzte Telemetriezeile in Labor 2, und welche Höhe ergibt der nächste Schritt?
 
-c) Begründen Sie, warum Ihre Schleife für einen Start mit $v_s \le 0$ endet: Um wie viel sinkt `h` je Durchlauf mindestens, und welche abnehmende Größe folgt daraus? Warum darf die Bedingung nicht `h != boden_y` lauten? Hinweis: Welche Höhe zeigt die letzte Telemetriezeile in Labor 2, und welche Höhe ergibt der nächste Schritt?
+c) *Falls Zeit:* Rechnen Sie den Fall `--start-y 1000` mit den Formeln aus Labor 2 von Hand nach und vergleichen Sie mit Prognose und Simulation.
 
 d) *Falls Zeit:* Starten Sie Ihr Programm und das Programm aus Labor 2 mit `--szenario 4`. Was sagt Ihre Prognose voraus, wie endet der freie Fall in der Simulation? Welche Annahme Ihrer Prognose ist hier verletzt?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil D**
 
-Pflichtstand nach den Teilen A bis D, identisch mit der Referenzlösung des Startcode-Projekts; `student_control_logic` ist unverändert aus Labor 3:
+Pflichtstand nach den Teilen B bis D, identisch mit der Referenzlösung des Startcode-Projekts; `student_control_logic` ist unverändert aus Labor 3:
 
 ```c
 void student_init(double x, double y, double hs, double vs, int fuel) {
     (void)x;
     (void)hs;
 
-    // Teil A: Anfangszustand der Flugzeit. Wichtig, sobald in einem
-    // Programmlauf mehr als ein Flug stattfindet, etwa im Selbsttest.
+    // Teil B: Anfangszustand des Flugs. Die Initialisierung bei der
+    // Definition geschieht nur einmal beim Programmstart, der Flug
+    // beginnt dagegen mit diesem Aufruf.
     flugzeit = 0.0;
     printf("Vorflugprognose: H = %.1f m | V = %.1f m/s | Treibstoff = %d l\n",
            y, vs, fuel);
@@ -377,11 +485,13 @@ void student_init(double x, double y, double hs, double vs, int fuel) {
 }
 ```
 
-Der Selbsttest meldet `{"tests": 13, "failures": [], "errors": []}`. Die Landung in Szenario 0 ist unverändert ($106{,}6\,\mathrm{s}$, $-28{,}6\,\mathrm{m/s}$, $1133\,\mathrm{l}$ Rest).
+Die Landung in Szenario 0 ist unverändert ($106{,}6\,\mathrm{s}$, $-28{,}6\,\mathrm{m/s}$, $1133\,\mathrm{l}$ Rest), ebenso die Telemetrie.
 
-a) Prognose und Simulation zeigen beide $37{,}4\,\mathrm{s}$ und $138{,}8\,\mathrm{m/s}$. Die Prognose führt dieselben Rechenoperationen in derselben Reihenfolge mit denselben `double`-Werten aus wie die Engine und bricht nach derselben Bedingung ab (Höhe höchstens $100\,\mathrm{m}$ am Ende eines Schritts); deshalb stimmen nicht nur die gerundeten Ausgaben, sondern auch die Anzahl der Schritte (374) überein. Die Handrechnung ($37{,}43\,\mathrm{s}$, $138{,}9\,\mathrm{m/s}$) beschreibt das exakte Modell. Das Schrittverfahren verschiebt die Sonde je Schritt mit der *neuen* Geschwindigkeit und lässt sie dadurch etwas schneller fallen; sie erreicht den Boden im Schritt, der bei $37{,}4\,\mathrm{s}$ endet, mit $3{,}711 \cdot 37{,}4\,\mathrm{m/s} \approx 138{,}8\,\mathrm{m/s}$ (Labor 2, Teil B a). Unabhängige Kontrolle: Nach $n$ Schritten aus der Ruhe gilt im Schrittverfahren $h_n = h_0 - g\,\Delta t^2\,n(n+1)/2$. Für $n = 373$ ergibt das $111{,}5\,\mathrm{m}$, für $n = 374$ dann $97{,}7\,\mathrm{m}$.
+a) Prognose und Simulation zeigen beide $37{,}4\,\mathrm{s}$ und $138{,}8\,\mathrm{m/s}$. Die Prognose führt dieselben Rechenoperationen in derselben Reihenfolge mit denselben `double`-Werten aus wie die Engine und bricht nach derselben Bedingung ab (Höhe höchstens $100\,\mathrm{m}$ am Ende eines Schritts); deshalb stimmen nicht nur die gerundeten Ausgaben, sondern auch die Anzahl der Schritte (374) überein. Die Handrechnung ($37{,}43\,\mathrm{s}$, $138{,}9\,\mathrm{m/s}$) beschreibt das exakte Modell. Das Schrittverfahren verschiebt die Sonde je Schritt mit der *neuen* Geschwindigkeit und lässt sie dadurch etwas schneller fallen; sie erreicht den Boden im Schritt, der bei $37{,}4\,\mathrm{s}$ endet, mit $3{,}711 \cdot 37{,}4\,\mathrm{m/s} \approx 138{,}8\,\mathrm{m/s}$ (Labor 2, Teil C a). Unabhängige Kontrolle: Nach $n$ Schritten aus der Ruhe gilt im Schrittverfahren $h_n = h_0 - g\,\Delta t^2\,n(n+1)/2$. Für $n = 373$ ergibt das $111{,}5\,\mathrm{m}$, für $n = 374$ dann $97{,}7\,\mathrm{m}$.
 
-b) Gemessen mit Prognose und Programm aus Labor 2:
+b) Die Höhe trifft $100\,\mathrm{m}$ praktisch nie genau: In Szenario 0 zeigt die letzte Telemetriezeile in Labor 2 $111{,}5\,\mathrm{m}$, der nächste Schritt führt auf $97{,}7\,\mathrm{m}$. Mit `h != boden_y` bliebe die Bedingung danach wahr, die Sonde fiele in der Rechnung immer weiter, und das Programm hinge vor dem Start; das ist das Muster „Zähler überspringt den Endwert“ aus Termin 4. Mit `h > boden_y` endet die Schleife, weil es eine abnehmende Größe gibt: Für $v_s \le 0$ ist `vy` nach dem ersten Schritt höchstens $-g\,\Delta t \approx -0{,}37\,\mathrm{m/s}$ und wird mit jedem Schritt kleiner. Die Höhe sinkt deshalb je Durchlauf um mindestens $g\,\Delta t^2 \approx 0{,}037\,\mathrm{m}$. Die Zahl der höchstens noch fehlenden Schritte, $\lceil (h - 100\,\mathrm{m}) / (g\,\Delta t^2) \rceil$, ist ganzzahlig, mindestens 1, solange `h` über $100\,\mathrm{m}$ liegt, und je Durchlauf um mindestens 1 kleiner. Steigt die Sonde zu Beginn, sinkt zuerst `vy` je Schritt um $g\,\Delta t$, bis die Sonde fällt; danach gilt dasselbe Argument. `h >= boden_y` statt `h > boden_y` wäre gleichwertig, solange die Höhe nicht genau $100\,\mathrm{m}$ erreicht.
+
+c) Gemessen mit Prognose und Programm aus Labor 2:
 
 | Start | Prognose | Simulation (Labor 2) | Handrechnung |
 |---|---|---|---|
@@ -391,11 +501,9 @@ b) Gemessen mit Prognose und Programm aus Labor 2:
 
 Handrechnung für $1000\,\mathrm{m}$ in Ruhe: Fallhöhe $900\,\mathrm{m}$, $t = \sqrt{2 \cdot 900\,\mathrm{m} / 3{,}711\,\mathrm{m/s^2}} \approx 22{,}02\,\mathrm{s}$, $v = g\,t \approx 81{,}7\,\mathrm{m/s}$. Mit Anfangsgeschwindigkeit (Labor 2, Teil E): $v = \sqrt{20^2 + 2 \cdot 3{,}711 \cdot 900}\,\mathrm{m/s} \approx 84{,}1\,\mathrm{m/s}$, $t = (84{,}1 - 20) / 3{,}711\,\mathrm{s} \approx 17{,}28\,\mathrm{s}$.
 
-c) Für $v_s \le 0$ ist `vy` nach dem ersten Schritt höchstens $-g\,\Delta t \approx -0{,}37\,\mathrm{m/s}$ und wird mit jedem Schritt kleiner. Die Höhe sinkt deshalb je Durchlauf um mindestens $g\,\Delta t^2 \approx 0{,}037\,\mathrm{m}$, mit wachsender Fallgeschwindigkeit um immer mehr. Abnehmende Größe ist die Zahl der höchstens noch fehlenden Schritte, $\lceil (h - 100\,\mathrm{m}) / (g\,\Delta t^2) \rceil$: ganzzahlig, mindestens 1, solange `h` über $100\,\mathrm{m}$ liegt, und je Durchlauf um mindestens 1 kleiner. Steigt die Sonde zu Beginn, sinkt zuerst `vy` je Schritt um $g\,\Delta t$, bis die Sonde fällt; danach gilt dasselbe Argument. Die Höhe trifft $100\,\mathrm{m}$ praktisch nie genau: In Szenario 0 springt sie im letzten Schritt von $111{,}5\,\mathrm{m}$ auf $97{,}7\,\mathrm{m}$. Mit `h != boden_y` bliebe die Bedingung danach wahr, die Sonde fiele in der Rechnung immer weiter, und das Programm hinge vor dem Start; es gibt dann keine abnehmende Größe, die eine Grenze erreicht. `h >= boden_y` statt `h > boden_y` wäre gleichwertig, solange die Höhe nicht genau $100\,\mathrm{m}$ erreicht.
-
 d) Die Prognose meldet wie in Szenario 0 $37{,}4\,\mathrm{s}$ und $138{,}8\,\mathrm{m/s}$. Das Programm aus Labor 2 stürzt nach $34{,}2\,\mathrm{s}$ in $533\,\mathrm{m}$ Höhe ab ($-126{,}9\,\mathrm{m/s}$): Bei $x = 3000\,\mathrm{m}$ liegt in Szenario 4 ein Hang, keine Landezone in $100\,\mathrm{m}$ Höhe. Die Prognose nimmt eine feste Bodenhöhe an; das Gelände unter der Sonde auszuwerten, ist Thema von Labor 6. Eine Prognose ist nur so gut wie die Annahmen ihres Modells.
 
-*Typische Fehler:* Vertauschte Reihenfolge (erst `h`, dann `vy`) ergibt $37{,}5\,\mathrm{s}$ und $139{,}2\,\mathrm{m/s}$: Das ist ein anderes Schrittverfahren, das langsamer fällt als die Engine. Mit `boden_y = 0.0` ergeben sich $38{,}1\,\mathrm{s}$ und $141{,}4\,\mathrm{m/s}$. `double vy = 0.0;` statt `vs` fällt in Szenario 0 nicht auf, wohl aber mit `--start-vs -20`. `vy` statt `0.0 - vy` zeigt `Aufprall mit -138.8 m/s`. `vy = vy + g * dt` lässt die Sonde in der Rechnung steigen; die Schleife endet nie. Die ersten vier Fehler meldet der Selbsttest als `test_freier_fall`, beim letzten hängt er.
+*Typische Fehler:* Vertauschte Reihenfolge (erst `h`, dann `vy`) ergibt $37{,}5\,\mathrm{s}$ und $139{,}2\,\mathrm{m/s}$: Das ist ein anderes Schrittverfahren, das langsamer fällt als die Engine. Mit `boden_y = 0.0` ergeben sich $38{,}1\,\mathrm{s}$ und $141{,}4\,\mathrm{m/s}$. `double vy = 0.0;` statt `vs` fällt in Szenario 0 und mit `--start-y 1000` nicht auf, wohl aber mit `--start-y 1000 --start-vs -20` ($22{,}0\,\mathrm{s}$ und $81{,}6\,\mathrm{m/s}$ statt $17{,}3\,\mathrm{s}$ und $84{,}2\,\mathrm{m/s}$). `vy` statt `0.0 - vy` zeigt `Aufprall mit -138.8 m/s`. `vy = vy + g * dt` lässt die Sonde in der Rechnung steigen; die Schleife endet nie, und das Programm hängt vor dem Start.
 :::
 
 ## Teil E: Zusatzaufgaben für Schnelle
@@ -411,12 +519,12 @@ d) Die Prognose meldet wie in Szenario 0 $37{,}4\,\mathrm{s}$ und $138{,}8\,\mat
     5 s |########################## 2653 m
 ```
 
-Wie viele Zeilen und wie viele Zeichen `#` entstehen in Szenario 0 insgesamt, wie oft läuft also die innere Schleife? Der Selbsttest muss weiterhin ohne `failures` durchlaufen.
+Wie viele Zeilen und wie viele Zeichen `#` entstehen in Szenario 0 insgesamt, wie oft läuft also die innere Schleife? Die vier Zeilen der Prognose aus dem Pflichtteil müssen unverändert bleiben.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Teil E**
 
-*Level 1:* Mit $0\,\mathrm{l}$ lautet die Prognose `10 s Vollgas: reicht nicht, leer nach 0.0 s` und `Brenndauer bei Vollgas: 0.0 s`; der freie Fall ist unverändert ($37{,}4\,\mathrm{s}$, $138{,}8\,\mathrm{m/s}$). Beide Treibstoffzeilen sind sinnvoll: Kein einziger Schritt Vollgas ist möglich. Die Engine meldet nach $0{,}1\,\mathrm{s}$ „MISSION FAILED: Treibstoff leer!“. Das widerspricht der Prognose nicht: Die Engine prüft den Tank erst am Ende eines Schritts und hat den Schub in diesem Schritt bereits auf 0 begrenzt (V-Speed $-0{,}4\,\mathrm{m/s}$, freier Fall). Die Brenndauer $0{,}0\,\mathrm{s}$ ist genau der Randfall, an dem sich in Teil C c) `while` und `do`-`while` unterscheiden.
+*Level 1:* Mit $0\,\mathrm{l}$ lautet die Prognose `10 s Vollgas: reicht nicht, leer nach 0.0 s` und `Brenndauer bei Vollgas: 0.0 s`; der freie Fall ist unverändert ($37{,}4\,\mathrm{s}$, $138{,}8\,\mathrm{m/s}$). Beide Treibstoffzeilen sind sinnvoll: Kein einziger Schritt Vollgas ist möglich. Die Engine meldet nach $0{,}1\,\mathrm{s}$ „MISSION FAILED: Treibstoff leer!“. Das widerspricht der Prognose nicht: Die Engine prüft den Tank erst am Ende eines Schritts und hat den Schub in diesem Schritt bereits auf 0 begrenzt (V-Speed $-0{,}4\,\mathrm{m/s}$, freier Fall). Die Brenndauer $0{,}0\,\mathrm{s}$ ist genau der Randfall, an dem sich in Teil C b) `while` und `do`-`while` unterscheiden.
 
 *Level 2:* Nach der Ausgabe des freien Falls:
 
@@ -455,49 +563,57 @@ Ausgabe: `Bremsen von -40 auf 0 m/s: 311 Schritte, 31.1 s, 155.5 l`. Handrechnun
     }
 ```
 
-In Szenario 0 entstehen 8 Zeilen für $0, 5, \ldots, 35\,\mathrm{s}$ mit $27, 26, 25, 22, 19, 15, 10$ und $4$ Zeichen, zusammen 148 Durchläufe der inneren Schleife. Die Höhen sind $2700, 2653, 2513, 2280, 1954, 1536, 1024$ und $421\,\mathrm{m}$. Der Cast `(int)` schneidet ab (Labor 2, Teil C): $2653\,\mathrm{m}$ ergeben 26 Zeichen. `n / 10` ist eine Ganzzahldivision und liefert die Sekunden ohne Rundungsfehler. Der Selbsttest bleibt ohne `failures`, weil er nur die festgelegten Zeilen sucht.
+In Szenario 0 entstehen 8 Zeilen für $0, 5, \ldots, 35\,\mathrm{s}$ mit $27, 26, 25, 22, 19, 15, 10$ und $4$ Zeichen, zusammen 148 Durchläufe der inneren Schleife. Die Höhen sind $2700, 2653, 2513, 2280, 1954, 1536, 1024$ und $421\,\mathrm{m}$. Der Cast `(int)` schneidet ab (Labor 2, Teil D): $2653\,\mathrm{m}$ ergeben 26 Zeichen. `n / 10` ist eine Ganzzahldivision und liefert die Sekunden ohne Rundungsfehler. Die vier Pflichtzeilen der Prognose bleiben unverändert; das Höhenprofil steht zwischen Brenndauer und freiem Fall, weil die Schleife aus Teil D vor ihrer Ausgabezeile läuft. Wer die Pflichtzeilen in einem Block behalten möchte, rechnet das Profil in einer eigenen Schleife nach der Prognose.
 :::
 
 ## Ergebnissicherung
 
 Zeigen Sie der Laborbetreuung:
 
-1. Ihre Vorflugprognose für Szenario 0 und für `--treibstoff 42`, Ihren Schleifencode in `student_init()` und dass der Selbsttest keine `failures` meldet,
-2. Ihren Vergleich von Prognose, Simulation und Handrechnung für $2700\,\mathrm{m}$ und $1000\,\mathrm{m}$ (Teil D),
-3. und erklären Sie in einem Satz, warum Ihre Schleife aus Teil C sicher endet, die Simulationsschleife der Engine aber als Endlosschleife geschrieben ist.
+1. Ihr Programm aus Teil A mit den Eingaben `0`, `2000` und `100`, und begründen Sie die Wahl der drei Schleifenformen (Frage A b),
+2. Ihre Vorflugprognose für Szenario 0 und für `--treibstoff 42` sowie Ihren Schleifencode in `student_init()`,
+3. Ihren Vergleich von Prognose und Simulation aus Labor 2 für $2700\,\mathrm{m}$ und $1000\,\mathrm{m}$ (Teil D),
+4. und erklären Sie in einem Satz, warum Ihre Schleife aus Teil C sicher endet, die Simulationsschleife der Engine aber als Endlosschleife geschrieben ist.
 
 ## Häufige Fehlerquellen
 
 | Symptom | Ursache | Abhilfe |
 |---------|---------|---------|
-| Programm hängt vor dem Start, Selbsttest gibt keine JSON-Zeile aus | Eine Berechnungsschleife endet nicht (vgl. Fragen C b und D c) | Mit Strg+C abbrechen; prüfen, welche Größe je Durchlauf abnimmt und wann die Bedingung falsch wird |
-| `warning: unused variable 'flugzeit'`; `test_init_flugzeit` schlägt fehl | siehe Frage A b) | Teil A, Schritt 1 genau übernehmen |
-| `test_init_flugzeit` schlägt fehl, ohne Warnung | Flugzeit in `student_init()` nicht zurückgesetzt | `flugzeit = 0.0;` in `student_init()` |
-| `test_kopfzeile` schlägt fehl | Kopfzeile fehlt, steht nicht als erste Ausgabe oder hat ein anderes Format | Format aus dem Abschnitt über die Vorflugprognose übernehmen |
+| Aufforderung erscheint immer wieder, ohne auf eine Eingabe zu warten | siehe Frage A c) | Bedingung der `do`-`while`-Schleife wie im Beispiel aus Termin 4 |
+| Spalte `I in mA` zeigt für $100\,\Omega$ nur `0.0` | Ganzzahldivision `u / r` | Mit `1000.0 * u / r` rechnen |
+| Tabelle endet bei $11\,\mathrm{V}$ | `u < 12` statt `u <= 12` | 13 Zeilen für 0 bis 12 V |
+| $100\,\Omega$ und $16\,\Omega$: `ab 5.0 V` bzw. `ab 2.0 V` | Bedingung der Suchschleife an der Grenze (Frage A a) | Regel „größer als `p_max`“ wörtlich umsetzen |
+| Nur $16\,\Omega$: `ab 2.0 V` statt `ab 2.1 V` | Gleitkommazähler, etwa `spannung = spannung + 0.1` | Spannung in jedem Durchlauf aus `zehntel` berechnen |
+| Programm hängt nach der Tabelle | Suchschleife ändert ihren Zustand nicht, etwa weil die Spannung nicht im Rumpf neu berechnet wird | Prüfen, welche Größe je Durchlauf wächst; Spannung aus `zehntel` neu berechnen |
+| Programm hängt vor dem Start | Eine Berechnungsschleife der Prognose endet nicht (vgl. Fragen C a und D b) | Mit Strg+C abbrechen; prüfen, welche Größe je Durchlauf abnimmt und wann die Bedingung falsch wird |
+| `warning: unused variable 'flugzeit'` | `double` vor `flugzeit = 0.0;` legt eine neue lokale Variable an | Teil B, Schritt 1 genau übernehmen: Zuweisung ohne Typangabe |
+| Erste Zeile der Prognose weicht von der erwarteten Kopfzeile ab | anderes Format, etwa Feldbreite oder fehlende Einheit | Format aus dem Abschnitt über Berechnungsschleifen übernehmen |
 | `'i' undeclared` nach der Schleife | Zählvariable im Kopf der `for`-Schleife deklariert | `int i;` vor der Schleife |
 | $1500\,\mathrm{l}$: `reicht nicht, leer nach 10.1 s` | `i <= 100` statt `i < 100` | 100 Durchläufe: `i` von 0 bis 99 |
 | $42\,\mathrm{l}$: `leer nach 8.3 s`; $50\,\mathrm{l}$ reichen nicht | Prüfung nach dem Abziehen oder `<=` statt `<` | Vor dem Schritt prüfen: `rest < verbrauch` |
-| $42\,\mathrm{l}$: `leer nach 4.2 s` | Typ von `rest` (Frage B c) | Teil B, Schritt 1 genau übernehmen |
+| $42\,\mathrm{l}$: `leer nach 4.2 s` | Typ von `rest` (Frage B c) | Teil B, Schritt 2 genau übernehmen |
 | Brenndauer $290{,}0\,\mathrm{s}$ statt $300{,}0\,\mathrm{s}$ | `rest` nach Teil B nicht zurückgesetzt | `rest = fuel;` vor der Schleife in Teil C |
-| Brenndauer um $0{,}1\,\mathrm{s}$ falsch | Bedingung der Schleife in Teil C (Frage C d) | Regel „mindestens $0{,}5\,\mathrm{l}$ vor dem Schritt“ wörtlich umsetzen |
-| Brenndauer $0{,}1\,\mathrm{s}$ bei `--treibstoff 0`; `test_brenndauer` | Schleifenform (Frage C c) | Schleife verwenden, die vor dem ersten Durchlauf prüft |
+| Brenndauer um $0{,}1\,\mathrm{s}$ falsch | Bedingung der Schleife in Teil C (Frage C c) | Regel „mindestens $0{,}5\,\mathrm{l}$ vor dem Schritt“ wörtlich umsetzen |
+| Brenndauer $0{,}1\,\mathrm{s}$ bei `--treibstoff 0` | Schleifenform (Frage C b) | Schleife verwenden, die vor dem ersten Durchlauf prüft |
 | Freier Fall $37{,}5\,\mathrm{s}$ und $139{,}2\,\mathrm{m/s}$ | Höhe vor der Geschwindigkeit berechnet | Erst `vy`, dann `h` wie in der Engine |
 | Freier Fall $38{,}1\,\mathrm{s}$ und $141{,}4\,\mathrm{m/s}$ | Bis $0\,\mathrm{m}$ statt bis zur Landezone gerechnet | `boden_y = 100.0` |
-| `Aufprall mit -138.8 m/s`; `test_freier_fall` | Vertikalgeschwindigkeit statt Betrag ausgegeben | `0.0 - vy` ausgeben |
-| `test_freier_fall` schlägt fehl, Szenario 0 stimmt aber | Startgeschwindigkeit nicht übernommen (`vy = 0.0`) | `double vy = vs;` |
+| `Aufprall mit -138.8 m/s` | Vertikalgeschwindigkeit statt Betrag ausgegeben | `0.0 - vy` ausgeben |
+| Szenario 0 stimmt, `--start-vs -20` weicht von Labor 2 ab | Startgeschwindigkeit nicht übernommen (`vy = 0.0`) | `double vy = vs;` |
 | Prognose verschwindet in der Animation | Normal: Die Engine löscht beim Start den Bildschirm | Mit `--ohne-animation` oder in eine Datei umgeleitet lesen |
-| `multiple definition of 'main'` oder `of 'student_control_logic'` beim Selbsttest | Zusätzliche Dateien im Befehl; der Test bindet Engine und Steuerung selbst ein | Befehl aus der Vorbereitung genau übernehmen |
-| `conflicting types for ...` nur beim Selbsttest | Eigener Name außerhalb der Funktionen stimmt mit einem Namen der Engine überein | Anderen Namen wählen |
 | `./lander > telemetrie.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
 
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}
 
-*Lernziele und Denkschritte:* Teil A füllt `student_init()` erstmals im Pflichtteil; der Denkschritt ist die Unterscheidung von Initialisierung bei der Definition (einmal je Programmlauf) und Anfangszustand vor jedem Flug. Frage A a) lässt die Simulationsschleife der Engine als beabsichtigte Endlosschleife mit `break` lesen, A b) macht die Verdeckung durch eine lokale Variable beobachtbar und bereitet Termin 5 vor. Teil B übt die Zählschleife mit `break` und die Auswertung der Zählvariablen nach der Schleife; die Denkschritte sind die Grenzfälle $50/49\,\mathrm{l}$ und die Wertetabelle für $1\,\mathrm{l}$ (Anzahl der Bedingungsprüfungen gegenüber der Anzahl der Durchläufe). Teil C wählt `while` für eine Wiederholung mit unbekannter Anzahl, begründet die Terminierung mit der abnehmenden Größe $2 \cdot$ `rest` (Zahl der halben Liter, ganzzahlig) und zeigt in c) am leeren Tank, warum die kopfgesteuerte Schleife richtig ist; d) lässt zwei Off-by-one-Varianten an Messwerten erklären. Teil D ist der didaktische Kern aus dem Kursplan („Simulation in der Simulation“): das Schrittverfahren der Engine nachbilden, die exakte Übereinstimmung mit Labor 2 erklären und eine Prognose mit Simulation und Handrechnung vergleichen; Frage D d) zeigt eine Modellgrenze. Teil E deutet den Randfall leerer Tank in der Engine, übt `do`-`while` an einer Bremsprognose, in der es passt, sowie eine verschachtelte Schleife mit Zählung der inneren Durchläufe.
+*Lernziele und Denkschritte:* Teil A übt die drei Schleifenformen an einem eigenständigen Programm aus der Elektrotechnik, ohne Engine. `do`-`while` liest eine Eingabe, bis sie gültig ist (Muster der Folie „Beispiel: Eingabe wiederholen“, hier als Einstieg bewusst nah an der Vorlage); `for` gibt eine Tabelle mit feststehender Zeilenzahl aus; `while` sucht eine Grenze mit vorab unbekannter Schrittzahl. Die Denkschritte sind der Grenzfall „genau $250\,\mathrm{mW}$“ mit Handrechnung (a) und die begründete Wahl der Schleifenform, belegt durch den Fall $1000\,\Omega$, dessen Grenze außerhalb der Tabelle liegt (b). Teil A unterscheidet sich vom Übungsblatt 4: Dort bricht Aufgabe 5 (Kondensator) bei ungültiger Eingabe ab und zählt Schritte, Aufgabe 3 summiert eine Messreihe bis zu einem Abbruchwert; hier wird die Eingabe wiederholt, eine Tabelle ausgegeben und eine Grenze gesucht. Teil B füllt `student_init()` erstmals im Pflichtteil; Denkschritte sind die Auswertung der Zählvariablen nach einer Schleife mit `break`, die Grenzfälle $50/49\,\mathrm{l}$ und die Wertetabelle für $1\,\mathrm{l}$ (Anzahl der Bedingungsprüfungen gegenüber der Anzahl der Durchläufe). Teil C begründet die Terminierung mit der abnehmenden Größe $2 \cdot$ `rest` und lässt in b) die Wahl der Schleifenform am leeren Tank begründen, im Kontrast zur Eingabe in Teil A. Teil D ist der didaktische Kern aus dem Kursplan („Simulation in der Simulation“): das Schrittverfahren der Engine nachbilden und die exakte Übereinstimmung mit Labor 2 erklären; b) verbindet die Bedingung mit dem Muster „Zähler überspringt den Endwert“. Teil E deutet den Randfall leerer Tank in der Engine, übt `do`-`while` an einer Bremsprognose, in der es passt, sowie eine verschachtelte Schleife mit Zählung der inneren Durchläufe.
 
-*Pflichtkern und Zeit (Schätzung):* Pflicht sind die Teile A bis D (zusammen etwa 60 min) und die Ergebnissicherung (10 min); B c), C b) zweiter Teil, C d), C e), der Fall `--start-vs -20` in D Schritt 5 und D d) sind „falls Zeit“, Teil E ist Zusatz. Die Zeit ist knapp bemessen: Der Pflichtteil verlangt rund 25 Übersetzungs- und Programmläufe und etwa zehn schriftliche Antworten; kalibrieren Sie die Schätzung nach dem ersten Durchgang und kürzen Sie bei Bedarf A b). Die meisten Schwierigkeiten erwarten wir in Teil B bei der Zählvariablen nach der Schleife (Deklaration vor der Schleife, Wert 100 nach vollständigem Durchlauf) und in Teil D bei der Reihenfolge der Zuweisungen. Wer in Teil D nicht weiterkommt, sollte zumindest die Messung mit dem Programm aus Labor 2 durchführen; sie ist Gegenstand der Ergebnissicherung. Prüfen Sie in den ersten Minuten, dass alle Paare mit einem Stand arbeiten, für den der Selbsttest die fünf erwarteten `failures` meldet. Zwischenstände des Selbsttests: Ausgangszustand fünf `failures`; nach A `test_prognose_10s`, `test_brenndauer`, `test_freier_fall`; nach B `test_brenndauer`, `test_freier_fall`; nach C nur `test_freier_fall`; nach D keine. Hängt der Selbsttest, endet eine Schleife in der Prognose nicht; die Fehlerquellen nennen die typischen Ursachen.
+*Flugzeit in `student_init()`:* Die Zuweisung `flugzeit = 0.0;` bleibt Teil des Pflichtstands, obwohl sie in keinem Lauf eine Ausgabe ändert: Sie trennt die Initialisierung bei der Definition (einmal je Programmlauf) vom Anfangszustand des Flugs und bereitet Gültigkeitsbereich und Lebensdauer in Termin 5 vor. Das Blatt sagt ausdrücklich, dass heute kein Unterschied zu beobachten ist; die Verdeckung durch `double flugzeit = 0.0;` ist nur noch als Fehlerquelle mit Compilerwarnung aufgeführt. Lassen Sie sich die Zeile in der Ergebnissicherung erklären, wenn Zeit bleibt.
 
-*Modell und Selbsttest:* Die Prognose rechnet bis zur Höhe der Landezone ($100\,\mathrm{m}$ wie in Labor 2), nicht bis zum Gelände unter der Sonde; das folgt in Labor 6 (Frage D d). Die Berechnungsschleifen laufen in `student_init()` vor der Simulationsschleife, nicht innerhalb eines Schritts. Der Selbsttest prüft zusätzlich zu den acht Verträgen aus Labor 3 die Kopfzeile und den Randfall $0\,\mathrm{l}$ in der Brenndauer; dieser folgt aus der Regel „mindestens $0{,}5\,\mathrm{l}$“ und erkennt eine `do`-`while`-Schleife in Teil C. Die Grenze $50\,\mathrm{l}$ in `test_prognose_10s` erkennt eine Prüfung nach dem Abziehen. Die Startgeschwindigkeit $-20\,\mathrm{m/s}$ in `test_freier_fall` erkennt eine Prognose, die `vs` ignoriert. Grenzen des Selbsttests: Er prüft nur die Ausgabe. Eine Formel wie `fuel / 5.0` ohne Schleife besteht `test_brenndauer`, und eine Feldbreite wie `%7.1f` in der Kopfzeile fällt nicht auf; lassen Sie sich deshalb in der Ergebnissicherung den Schleifencode zeigen.
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (20 min), B (15 min), C (10 min) und D (15 min), zusammen 60 min, und die Ergebnissicherung (10 min). Gegenüber der früheren Fassung, deren Pflichtteil als zu knapp zurückgemeldet wurde, sind die Teile „`student_init()` füllen“ und „10 s Vollgas“ zu Teil B zusammengelegt und mehrere Fragen verschoben: Die Simulationsschleife der Engine (C d), `int rest` (B c), die Off-by-one-Bedingungen der Brenndauer (C c), die Handrechnung für $1000\,\mathrm{m}$ (D c), der Startzustand mit $-20\,\mathrm{m/s}$ und Szenario 4 (D d) sind „falls Zeit“; das Ausprobieren der `do`-`while`-Schleife in C b) ebenso, die Frage selbst ist Pflicht und ohne Rechner lösbar. Entfallen sind die Frage zur Verdeckung von `flugzeit` (jetzt Fehlerquelle), das Experiment mit `int verbrauch`, der Vergleich der Teile B und C für $42\,\mathrm{l}$ und die Formelfrage zur Brenndauer (jetzt Kontrolle im Text von Schritt 4). Der Pflichtteil verlangt rund 25 kurze Übersetzungs- und Programmläufe, davon etwa zehn für die Testeingaben in Teil A, und acht kurze schriftliche Antworten, davon eine Wertetabelle. Die meisten Schwierigkeiten erwarten wir in Teil A bei der Ganzzahldivision und der Grenze $250\,\mathrm{mW}$, in Teil B bei der Zählvariablen nach der Schleife (Deklaration vor der Schleife, Wert 100 nach vollständigem Durchlauf) und in Teil D bei der Reihenfolge der Zuweisungen. Wer in Teil D nicht weiterkommt, sollte zumindest die Messung mit dem Programm aus Labor 2 durchführen; sie ist Gegenstand der Ergebnissicherung. Kalibrieren Sie die Zeiten nach dem ersten Durchgang; bei Zeitmangel kann Frage A b) in die Ergebnissicherung wandern.
 
-*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit den Codeständen der Musterlösung bzw. mit dem Pflichtstand von Labor 2 für die Simulation des freien Falls; die Handrechnungen und die geschlossene Form des Schrittverfahrens wurden mit Python nachgerechnet. Startcode (Aufholstand), Referenzlösung und Selbsttest werden beim Build geprüft; der Selbsttest wurde zusätzlich gegen typische Fehlvarianten geprüft (Flugzeit nicht oder lokal zurückgesetzt, fehlende Kopfzeile, `i <= 100`, Prüfung nach dem Abziehen, `rest <= verbrauch`, `rest > verbrauch`, `rest >= 0.0`, `do`-`while`, `rest` nicht zurückgesetzt, `fuel / 5`, vertauschte Reihenfolge, Startgeschwindigkeit ignoriert, Boden bei $0\,\mathrm{m}$, Aufprall mit Vorzeichen). Startcode, Referenzlösung, Selbsttest und die Zusatzlösung übersetzen mit GCC 13.3 und Clang 18 mit `-std=c17 -Wall -Wextra -Werror -pedantic` ohne Meldung und laufen ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, der Code dieses Labors selbst wurde unter Windows nicht ausgeführt. macOS ist nicht geprüft.
+*Kontrolle ohne Prüfprogramm:* Die Studierenden kontrollieren mit den erwarteten Ausgaben im Blatt: Testeingaben mit Randfällen für Teil A, die Prognosezeilen für Szenario 0, `--treibstoff 42`, $3$ und $0\,\mathrm{l}$, Szenario 1 und `--start-y 1000`, und den Vergleich mit dem eigenen Programm aus Labor 2. Die Ausgaben für die Grenzfälle $50$, $49$ und $1\,\mathrm{l}$ sagen sie in B a) und b) selbst voraus und prüfen sie dann. Ob der eigene Stand aus Labor 3 vollständig ist, zeigen in der Vorbereitung die letzten Zeilen von Szenario 0 und 1: Ein Regler ohne Hysterese landet nach $106{,}9\,\mathrm{s}$ mit $1128\,\mathrm{l}$ Rest, ein Regler ohne die Treibstoffbedingung endet in Szenario 1 mit „Treibstoff leer“ nach $87{,}6\,\mathrm{s}$ in $572\,\mathrm{m}$ Höhe, eine ungezählte Flugzeit oder fehlende Reserve-Warnung zeigt sich in der letzten Telemetriezeile. Prüfen Sie in den ersten Minuten, dass alle Paare mit einem Stand arbeiten, der diese Zeilen liefert. Gleiche Ausgaben belegen keinen Schleifencode: Eine Formel wie `fuel / 5.0` statt der Schleife in Teil C liefert dieselben Zeilen, und eine `do`-`while`-Schleife fällt nur mit `--treibstoff 0` auf. Lassen Sie sich deshalb in der Ergebnissicherung den Code zeigen.
+
+*Modell:* Die Prognose rechnet bis zur Höhe der Landezone ($100\,\mathrm{m}$ wie in Labor 2), nicht bis zum Gelände unter der Sonde; das folgt in Labor 6 (Frage D d). Die Berechnungsschleifen laufen in `student_init()` vor der Simulationsschleife, nicht innerhalb eines Schritts. Die Belastbarkeit von $0{,}25\,\mathrm{W}$ in Teil A ist ein didaktisch gewählter, für alle Widerstandswerte gleicher Wert; ihre Abhängigkeit von der Umgebungstemperatur und die Toleranz des Widerstandswerts bleiben unberücksichtigt.
+
+*Prüfstand:* Alle Zahlenwerte stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit den Codeständen der Musterlösung, Zwischenständen nach Teil B und C, den genannten Fehlvarianten bzw. dem Pflichtstand von Labor 2 für die Simulation des freien Falls und dem Aufholstand (Pflichtstand von Labor 3) für die erwarteten Zeilen der Vorbereitung; die Handrechnungen und die geschlossene Form des Schrittverfahrens wurden mit Python nachgerechnet. `verlustleistung.c` wurde mit den Eingaben der Testtabelle, weiteren Widerständen (47, 220 und $400\,\Omega$) sowie `-5` gefolgt von `220` (Ergebnis $7{,}5\,\mathrm{V}$), `100.7` (gelesen als 100), leerer Eingabe (`Eingabefehler`, Rückgabewert 1) und den Fehlvarianten Ganzzahldivision, `<` statt `<=` ($5{,}0$, $2{,}0$ bzw. $10{,}0\,\mathrm{V}$ für $100$, $16$ bzw. $400\,\Omega$), Gleitkommazähler (nur $16\,\Omega$ abweichend) und fehlender Rückgabewertprüfung (Endlosschleife) ausgeführt. Beim Build werden Startcode (Aufholstand und Gerüst von `verlustleistung.c`) und Referenzlösung übersetzt und der Lander in Szenario 0, Szenario 1 und mit leerem Tank gestartet; `verlustleistung.c` liest von der Standardeingabe und wird dort nur übersetzt. Startcode und Referenzlösung übersetzen mit GCC 13.3 und Clang 18 mit `-std=c17 -Wall -Wextra -Werror -pedantic` ohne Meldung und laufen ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, der Code dieses Labors selbst wurde unter Windows nicht ausgeführt. macOS ist nicht geprüft.
 :::

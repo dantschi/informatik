@@ -2,8 +2,9 @@
 // lander_physik.h – Schnittstelle des Moduls lander_physik (Labor 5)
 // Laborprojekt Informatik I (T4EIT1002), DHBW Stuttgart, CC BY 4.0
 //
-// Diese Datei ist vorgegeben; der Selbsttest bindet sie ein. Verändern
-// Sie die drei Deklarationen nicht. Die Definitionen der Funktionen
+// Diese Datei ist vorgegeben, damit alle dieselbe Schnittstelle
+// verwenden. Verändern Sie die drei Deklarationen nicht; spätere Labore
+// bauen auf ihnen auf. Die Definitionen der Funktionen
 // (die Funktionsrümpfe) stehen in lander_physik.c. Die Funktionen
 // rechnen nur: Sie geben nichts aus und ändern keine Variablen außerhalb.
 // =====================================================================
