@@ -10,7 +10,7 @@ double reihenschaltung(double r1, double r2) {
 }
 
 double parallelschaltung(double r1, double r2) {
-    // Verneinung der Vorbedingung r1 > 0 und r2 > 0 (De Morgan)
+    // Vorbedingung r1 > 0 und r2 > 0 verletzt, sobald ein Wert nicht positiv ist
     if (r1 <= 0.0 || r2 <= 0.0) {
         return -1.0;              // Fehlerwert: Vorbedingung verletzt
     }

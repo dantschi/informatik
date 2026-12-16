@@ -743,7 +743,7 @@ for (;;) {
 }
 ```
 
-Die Bedingung von a) steht hier verneint im Rumpf; nach De Morgan aus Termin 3 wird aus `== 1 && wert >= 0.0` die Prüfung `!= 1 || wert < 0.0`. Beide Fassungen sind richtig. Die `while`-Fassung zeigt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; die Fassung mit `break` lohnt sich, wenn es mehrere Ausstiege gibt, wie in der Simulationsschleife.
+Die Bedingung von a) steht hier als Abbruchbedingung im Rumpf: Abgebrochen wird, wenn `scanf` nicht 1 liefert oder der Wert negativ ist, also bei `!= 1 || wert < 0.0`; gleichwertig ist `!(… == 1 && wert >= 0.0)`. Beide Fassungen sind richtig. Die `while`-Fassung zeigt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; die Fassung mit `break` lohnt sich, wenn es mehrere Ausstiege gibt, wie in der Simulationsschleife.
 
 *Typische Fehler:* den Abbruchwert mitzählen; `anzahl` oder `summe` nicht initialisieren; die leere Reihe nicht behandeln; `%f` statt `%lf` in `scanf`; in c) die Bedingung nicht verneinen.
 :::

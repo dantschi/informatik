@@ -192,9 +192,9 @@ for (;;) {
 }
 ```
 
-Die Schleifenbedingung aus a) steht verneint im Rumpf; nach De Morgan wird aus `scanf(…) == 1 && wert >= 0.0` die Prüfung `scanf(…) != 1 || wert < 0.0`. Beide Fassungen sind richtig. Die `while`-Fassung nennt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; `for (;;)` mit `break` lohnt sich bei mehreren Ausstiegen, wie in der Simulationsschleife der Engine. Jede begründete Einschätzung ist zulässig.
+Die Schleifenbedingung aus a) steht als Abbruchbedingung im Rumpf: Abgebrochen wird, wenn `scanf` nicht 1 liefert oder der Wert negativ ist, also bei `scanf(…) != 1 || wert < 0.0`; gleichwertig ist `!(scanf(…) == 1 && wert >= 0.0)`. Beide Fassungen sind richtig. Die `while`-Fassung nennt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; `for (;;)` mit `break` lohnt sich bei mehreren Ausstiegen, wie in der Simulationsschleife der Engine. Jede begründete Einschätzung ist zulässig.
 
-*Typische Fehler:* den Abbruchwert mitzählen; `summe` oder `anzahl` nicht initialisieren; die leere Messreihe nicht behandeln; `%f` statt `%lf` bei `scanf`; in c) die Bedingung nicht oder falsch verneinen (`&&` beibehalten).
+*Typische Fehler:* den Abbruchwert mitzählen; `summe` oder `anzahl` nicht initialisieren; die leere Messreihe nicht behandeln; `%f` statt `%lf` bei `scanf`; in c) die Schleifenbedingung statt der Abbruchbedingung in das `if` schreiben oder die Abbruchbedingung mit `&&` statt `||` verknüpfen.
 :::
 
 ## Aufgabe 4: Einsen in der Dualdarstellung (Selbststudium)

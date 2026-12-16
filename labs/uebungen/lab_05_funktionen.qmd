@@ -60,7 +60,7 @@ double brenndauer(int fuel, int stufe) {
 }
 ```
 
-Bei Stufe 0 wird nichts verbraucht; der Vorrat reicht unbegrenzt, und dafür gibt es keinen sinnvollen endlichen Rückgabewert. Die Vorbedingung schließt Stufe 0 deshalb aus, ebenso Stufen über 5 und einen negativen Vorrat. Eine Spezifikation, die Stufe 0 zulässt und einen eigenen, dokumentierten Wert dafür festlegt, ist ebenfalls richtig, wenn sich dieser Wert von allen gültigen Ergebnissen unterscheidet. Die Bedingung im `if` ist die Verneinung der Vorbedingung nach De Morgan (Termin 3). Der Cast `(double)` ist nötig, weil `fuel / stufe` eine Ganzzahldivision wäre: Für 42 l bei Stufe 5 ergäbe sie 8 statt 8,4 (Termin 2).
+Bei Stufe 0 wird nichts verbraucht; der Vorrat reicht unbegrenzt, und dafür gibt es keinen sinnvollen endlichen Rückgabewert. Die Vorbedingung schließt Stufe 0 deshalb aus, ebenso Stufen über 5 und einen negativen Vorrat. Eine Spezifikation, die Stufe 0 zulässt und einen eigenen, dokumentierten Wert dafür festlegt, ist ebenfalls richtig, wenn sich dieser Wert von allen gültigen Ergebnissen unterscheidet. Die Bedingung im `if` beschreibt die verletzte Vorbedingung: Sie ist verletzt, sobald einer ihrer Teile nicht gilt, deshalb sind die Teile mit `||` verknüpft. Der Cast `(double)` ist nötig, weil `fuel / stufe` eine Ganzzahldivision wäre: Für 42 l bei Stufe 5 ergäbe sie 8 statt 8,4 (Termin 2).
 
 c) Mit GCC 13.3 nachgeprüft:
 
@@ -270,7 +270,7 @@ double led_vorwiderstand(double u_b, double u_f, double i_f) {
 }
 ```
 
-Die Bedingung im `if` ist die Verneinung der Vorbedingung `u_b > u_f && i_f > 0.0` nach De Morgan aus Termin 3. Sie wird vor der Division geprüft, damit für `i_f = 0` nicht durch 0 geteilt wird.
+Die Bedingung im `if` beschreibt die verletzte Vorbedingung `u_b > u_f && i_f > 0.0`: Sie ist verletzt, sobald einer der beiden Teile nicht gilt, also bei `u_b <= u_f || i_f <= 0.0`. Sie wird vor der Division geprüft, damit für `i_f = 0` nicht durch 0 geteilt wird.
 
 b) Mit GCC 13.3 nachgeprüft:
 
