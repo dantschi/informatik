@@ -1225,7 +1225,7 @@ graph TD
 <span id="cb25-5"><a aria-label="5"></a>    summe <span class="op">=</span> summe <span class="op">+</span> wert<span class="op">;</span></span>
 <span id="cb25-6"><a aria-label="6"></a>    anzahl<span class="op">++;</span></span>
 <span id="cb25-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die Bedingung von a) steht hier verneint im Rumpf; nach De Morgan aus Termin 3 wird aus <code>== 1 &amp;&amp; wert &gt;= 0.0</code> die Prüfung <code>!= 1 || wert &lt; 0.0</code>. Beide Fassungen sind richtig. Die <code>while</code>-Fassung zeigt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; die Fassung mit <code>break</code> lohnt sich, wenn es mehrere Ausstiege gibt, wie in der Simulationsschleife.</p>
+<p>Die Bedingung von a) steht hier als Abbruchbedingung im Rumpf: Abgebrochen wird, wenn <code>scanf</code> nicht 1 liefert oder der Wert negativ ist, also bei <code>!= 1 || wert &lt; 0.0</code>; gleichwertig ist <code>!(… == 1 &amp;&amp; wert &gt;= 0.0)</code>. Beide Fassungen sind richtig. Die <code>while</code>-Fassung zeigt die Schleifenbedingung im Kopf und ist deshalb meist leichter zu lesen; die Fassung mit <code>break</code> lohnt sich, wenn es mehrere Ausstiege gibt, wie in der Simulationsschleife.</p>
 <p><em>Typische Fehler:</em> den Abbruchwert mitzählen; <code>anzahl</code> oder <code>summe</code> nicht initialisieren; die leere Reihe nicht behandeln; <code>%f</code> statt <code>%lf</code> in <code>scanf</code>; in c) die Bedingung nicht verneinen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
