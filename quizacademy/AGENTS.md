@@ -12,7 +12,7 @@ Semikolon, eine Kopfzeile, genau vier Optionen, genau eine richtige Antwort:
 Frage;Typ;Antwort 1;Korrekt 1;Antwort 2;Korrekt 2;Antwort 3;Korrekt 3;Antwort 4;Korrekt 4;Erläuterung
 ```
 
-`Typ` bleibt `Multiple Choice`. Korrektheit nur `correct` oder `incorrect`. Kein Semikolon in Frage, Antwort oder Erläuterung. Spalten weder ergänzen noch umbenennen. Bestehende Dateien behalten ihre Fragenzahl, sofern nicht ausdrücklich anders verlangt.
+`Typ` bleibt `Multiple Choice`. Korrektheit nur `correct` oder `incorrect`. Kein Semikolon in Frage, Antwort oder Erläuterung. Keine führenden, abschließenden oder mehrfachen Leerzeichen und keine Tabulatoren: QuizAcademy übernimmt sie beim Kopieren nicht. Kommt es auf Leerzeichen an, etwa bei Feldbreiten in `printf`, schreiben Sie jedes als `␣` (U+2423) und erklären das Zeichen in der Frage, zum Beispiel `|␣␣-2.5|` mit dem Zusatz „(␣ steht für ein Leerzeichen)“. Spalten weder ergänzen noch umbenennen. Bestehende Dateien behalten ihre Fragenzahl, sofern nicht ausdrücklich anders verlangt.
 
 ## Schwierigkeit
 

@@ -94,6 +94,18 @@ class ValidateQuizTests(unittest.TestCase):
                 _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
                 self.assertTrue(any("Semikolon" in e for e in errors))
 
+    def test_significant_whitespace_must_be_visible(self):
+        for index, value in [(4, "|  -2.5|"), (6, "-2.5 "), (2, " Antwort"), (0, "Frage\tmit Tab?"), (10, "Zwei  Leerzeichen")]:
+            with self.subTest(index=index, value=value):
+                row = valid_question()
+                row[index] = value
+                _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+                self.assertTrue(any("Leerzeichen" in e and "␣" in e for e in errors))
+        row = valid_question()
+        row[0] = "Ausgabe? (␣ steht für ein Leerzeichen)"
+        row[4] = "|␣␣-2.5|"
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
     def test_malformed_quoting_fails_with_location(self):
         path = self.directory / "broken.csv"
         path.write_text(";".join(quiz.HEADER) + '\n"nicht abgeschlossen', encoding="utf-8")

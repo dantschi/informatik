@@ -15,6 +15,7 @@ HEADER = (
 )
 ANSWER_COLUMNS = (2, 4, 6, 8)
 CORRECT_COLUMNS = (3, 5, 7, 9)
+TEXT_COLUMNS = (0, *ANSWER_COLUMNS, 10)
 
 
 def validate_file(path: Path) -> tuple[int, list[str]]:
@@ -54,6 +55,16 @@ def validate_file(path: Path) -> tuple[int, list[str]]:
                 for index, value in enumerate(row):
                     if ";" in value:
                         report(records, line, f"Feld {HEADER[index]!r} enthält ein nicht erlaubtes Semikolon.")
+                    if index in TEXT_COLUMNS and value.strip() and (
+                        value != value.strip() or "  " in value or "\t" in value
+                    ):
+                        report(
+                            records,
+                            line,
+                            f"Feld {HEADER[index]!r} enthält führende, abschließende oder mehrfache Leerzeichen "
+                            "bzw. Tabulatoren, die QuizAcademy nicht übernimmt. Bedeutsame Leerzeichen als ␣ "
+                            "schreiben und in der Frage erklären.",
+                        )
                 if not row[0].strip():
                     report(records, line, "Frage ist leer.")
                 if row[1] != "Multiple Choice":
