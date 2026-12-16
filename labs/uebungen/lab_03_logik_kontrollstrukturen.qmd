@@ -9,7 +9,7 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Dieses Übungsblatt gehört zu Termin 3 „Logik & Kontrollstrukturen“. Sie üben, Bedingungen aus Anforderungen zu formulieren, mit den De-Morgan-Regeln zu verneinen und fehlerhafte Bedingungen zu korrigieren (Aufgabe 1), den Ablauf von `switch`-Anweisungen und verschachtelten Verzweigungen vorherzusagen (Aufgaben 2 und 4), eine Zweipunktregelung mit Hysterese an einer Messwertfolge zu prüfen (Aufgabe 3) sowie ein kurzes Programm mit Eingabeprüfung und Fallunterscheidung zu schreiben und als Struktogramm darzustellen (Aufgabe 5).
+Dieses Übungsblatt gehört zu Termin 3 „Logik & Kontrollstrukturen“. Sie üben, Bedingungen aus Anforderungen zu formulieren, die Wirkung von Klammern und Vorrang zu beurteilen und fehlerhafte Bedingungen zu korrigieren (Aufgabe 1), den Ablauf von `switch`-Anweisungen und verschachtelten Verzweigungen vorherzusagen (Aufgaben 2 und 4), eine Zweipunktregelung mit Hysterese an einer Messwertfolge zu prüfen (Aufgabe 3) sowie ein kurzes Programm mit Eingabeprüfung und Fallunterscheidung zu schreiben und als Struktogramm darzustellen (Aufgabe 5).
 
 - **Aufgaben 1 a)–c), 2 und 3 a)–c)** werden im Termin als Übung A, Kurzübung und Übung B bearbeitet und besprochen.
 - **Aufgaben 1 d) und 3 d) sowie Aufgaben 4 und 5** sind für das Selbststudium bis Termin 4 vorgesehen, zusammen etwa 65 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
@@ -26,7 +26,7 @@ a) Formulieren Sie jede Anforderung als C-Bedingung.
 2. Der Abstand liegt zwischen 200 m und 1000 m; beide Grenzen gehören zum Bereich.
 3. Eine Warnung erscheint, wenn der Tank leer ist oder wenn die Sonde näher als 50 m an der Landezone ist und dabei schneller als 10 m/s sinkt.
 
-b) Formulieren Sie mit den De-Morgan-Regeln die Bedingung, unter der die Warnung aus a) 3. **nicht** erscheint, ohne `!`. Beschreiben Sie Ihr Ergebnis in einem Satz.
+b) Jemand schreibt die Warnung aus a) 3. als `(fuel == 0 || abstand < 50.0) && vs < -10.0`. Geben Sie Werte für `fuel`, `abstand` und `vs` an, für die diese Fassung und Ihre Lösung aus a) 3. verschiedene Ergebnisse liefern. Welche Fassung erfüllt die Anforderung? Was ändert sich, wenn Sie in Ihrer Lösung alle Klammern weglassen?
 
 c) Jede Zeile soll die angegebene Bedeutung umsetzen, enthält aber einen Fehler. Geben Sie zu jeder Zeile an, was sie tatsächlich bewirkt, und korrigieren Sie sie. Bei welchen Zeilen erwarten Sie eine Warnung von GCC mit `-Wall -Wextra`, bei welchen nicht?
 
@@ -54,7 +54,7 @@ a)
 2. `abstand >= 200.0 && abstand <= 1000.0`.
 3. `fuel == 0 || (abstand < 50.0 && vs < -10.0)`. Wegen des Vorrangs von UND vor ODER sind die Klammern nicht nötig, sie verdeutlichen aber die Absicht; GCC empfiehlt sie mit `-Wall`.
 
-b) Gesucht ist die Verneinung von a) 3. Nach De Morgan wird das äußere ODER zum UND, und die verneinte UND-Verknüpfung in der Klammer wird ihrerseits zum ODER; jeder Vergleich kehrt sich um: `fuel != 0 && (abstand >= 50.0 || vs >= -10.0)`. Die Klammern sind jetzt nötig, weil UND stärker bindet als ODER. In Worten: Keine Warnung erscheint, wenn Treibstoff vorhanden ist und die Sonde entweder noch mindestens 50 m entfernt ist oder höchstens 10 m/s sinkt. Probe an einer Grenze: Bei `abstand = 50.0` ist die Warnungsbedingung falsch (nicht näher als 50 m), die Verneinung wahr.
+b) Zum Beispiel `fuel = 0`, `abstand = 2000.0`, `vs = 0.0` (Tank leer, Sonde sinkt nicht): Die Lösung aus a) 3. ergibt 1, weil `fuel == 0` wahr ist und das ODER damit feststeht. Die Variante ergibt 0: Die Klammer ist wahr, aber `vs < -10.0` ist falsch, und das UND liefert 0. Allgemein unterscheiden sich beide Fassungen genau dann, wenn der Tank leer ist und die Sonde höchstens 10 m/s sinkt; die Variante verlangt für jede Warnung schnelles Sinken. Die Anforderung verlangt die Warnung bei leerem Tank unabhängig von der Geschwindigkeit, richtig ist also a) 3. Ohne Klammern, `fuel == 0 || abstand < 50.0 && vs < -10.0`, ändert sich nichts, weil UND stärker bindet als ODER; GCC empfiehlt mit `-Wall` trotzdem Klammern („suggest parentheses around '&&' within '||'“). Mit GCC 13.3 nachgeprüft.
 
 c)
 
@@ -75,7 +75,7 @@ d) Alle Werte sind vom Typ `int` und wurden mit GCC 13.3 nachgeprüft.
 5. 1. `b > c` ist wahr, das Ergebnis des ODER steht fest; `b / a > 0` wird nicht ausgewertet.
 6. 1. `c > b` ist `2 > 3` = 0, `a || 0` ist 0, `!0` ist 1.
 
-*Typische Fehler:* in a) 1. `vs > 30.0` oder `vs < 30.0`; in a) 2. die Kette `200 <= abstand <= 1000`; in b) die Klammern vergessen oder nur das äußere ODER umkehren; in c) 4. die Zeile für richtig halten, weil sie sich wie der Satz liest; in d) 3. den mathematischen Wahrheitswert angeben; in d) 4. `&` und `&&` für gleichwertig halten.
+*Typische Fehler:* in a) 1. `vs > 30.0` oder `vs < 30.0`; in a) 2. die Kette `200 <= abstand <= 1000`; in b) Werte mit vollem Tank wählen, für die beide Fassungen dasselbe liefern, oder annehmen, ohne Klammern werde von links nach rechts verknüpft; in c) 4. die Zeile für richtig halten, weil sie sich wie der Satz liest; in d) 3. den mathematischen Wahrheitswert angeben; in d) 4. `&` und `&&` für gleichwertig halten.
 :::
 
 ## Aufgabe 2: `switch` ohne `break` (Kurzübung)
@@ -253,7 +253,7 @@ a) Schreiben Sie ein vollständiges C-Programm, das
 
 b) Geben Sie für die Bewertung Testfälle mit erwarteter Ausgabe an, die jeden Zweig und jede Grenze abdecken, dazu drei ungültige Eingaben.
 
-c) Formulieren Sie die Prüfung aus a) einmal als Bedingung für eine **gültige** Eingabe (ohne `!`) und zeigen Sie mit den De-Morgan-Regeln, dass sie die Verneinung Ihrer Bedingung aus a) ist. Warum muss der Aufruf von `scanf` in beiden Fassungen ganz links stehen?
+c) Jemand schreibt die Prüfung aus a) als `prozent < 0 || prozent > 100 || scanf("%d", &prozent) != 1`. Was gibt dieses Programm bei der Eingabe `150` aus, was bei `abc`? Warum muss der Aufruf von `scanf` ganz links stehen?
 
 d) Zeichnen Sie das Struktogramm der Bewertung aus a), also der Anweisungen nach der Eingabeprüfung.
 
@@ -302,7 +302,7 @@ b) Mit GCC 13.3 ausgeführt (Ausgabe jeweils nach der Aufforderung):
 
 Grenzwerte sind die Schwellen selbst und der Wert direkt darunter. Auffällig, aber kein Fehler im Sinn der Aufgabe: Die Eingabe `45.7` ergibt `Ladezustand 45 %: ok`, weil `%d` am Punkt aufhört zu lesen (vgl. Labor 2, Teil A).
 
-c) Gültig: `scanf("%d", &prozent) == 1 && prozent >= 0 && prozent <= 100`. Nach De Morgan ist die Verneinung von `A && B && C` gleich `!A || !B || !C`; die Verneinungen der Teile sind `scanf(…) != 1`, `prozent < 0` und `prozent > 100`, das ist genau die Bedingung aus a). `scanf` muss links stehen, weil erst der Aufruf `prozent` mit der Eingabe belegt; die Kurzschlussauswertung garantiert, dass die Vergleiche nur nach erfolgreichem Lesen ausgewertet werden. Stünden die Vergleiche vorn, würden sie den Anfangswert 0 prüfen, der gültig ist; erst danach würde `scanf` aufgerufen, und der eingelesene Wert würde gar nicht mehr geprüft. Die Eingabe 150 würde dann akzeptiert.
+c) Bei `150` gibt das Programm `Ladezustand 150 %: voll` aus, bei `abc` `Ungueltige Eingabe` (Rückgabewert 1). Die Vergleiche stehen vorn und prüfen den Anfangswert 0, der gültig ist; beide sind falsch, und erst danach wird `scanf` aufgerufen. Es liest 150 und liefert 1, der letzte Teil ist ebenfalls falsch, und der eingelesene Wert wird nicht mehr geprüft. Bei `abc` liefert `scanf` 0, und dieser Fehler wird erkannt. `scanf` muss links stehen, weil erst der Aufruf `prozent` mit der Eingabe belegt; die Kurzschlussauswertung garantiert dann, dass die Vergleiche nur nach erfolgreichem Lesen und mit dem eingelesenen Wert ausgewertet werden. Mit GCC 13.3 nachgeprüft.
 
 d) Struktogramm in der Schreibweise der Vorlesung: Die `else if`-Kette erscheint als Verzweigung im Nein-Zweig der vorigen Verzweigung.
 
@@ -316,11 +316,11 @@ d) Struktogramm in der Schreibweise der Vorlesung: Die `else if`-Kette erscheint
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|---|---|---|
-| 1 | Bedingungen formulieren, verneinen, prüfen | Anforderungen mit Vorzeichenkonvention und Grenzen übersetzen (a); De Morgan auf eine geschachtelte Bedingung anwenden, die nicht auf den Folien steht (b); fünf Fehler mit Folge diagnostizieren, darunter zwei, die der Compiler nicht meldet (c); Vorrang und Kurzschlussauswertung an neuen Ausdrücken (d) | a)–c) 12 min + 8 min Besprechung; d) im Selbststudium, ca. 10 min |
+| 1 | Bedingungen formulieren, verneinen, prüfen | Anforderungen mit Vorzeichenkonvention und Grenzen übersetzen (a); an einer versetzten Klammer einen unterscheidenden Fall finden und den Vorrang von UND vor ODER begründen (b); fünf Fehler mit Folge diagnostizieren, darunter zwei, die der Compiler nicht meldet (c); Vorrang und Kurzschlussauswertung an neuen Ausdrücken (d) | a)–c) 12 min + 8 min Besprechung; d) im Selbststudium, ca. 10 min |
 | 2 | Ablauf von `switch` vorhersagen | Durchfallen über mehrere Marken verfolgen; gezielte Korrektur ohne die Zusammenfassung der Marken zu zerstören | 5 min + 5 min Besprechung |
 | 3 | Zweipunktregelung mit Hysterese prüfen und entwerfen | Hysterese von der Heizung (Vorlesung) auf einen Kühlregler mit umgekehrter Schaltrichtung übertragen; Wirkung vertauschter Schwellen begründen; Hysteresebreite aus der Messschwankung begründen (d) | a)–c) 12 min + 8 min Besprechung; d) im Selbststudium, ca. 5 min |
 | 4 | Ablauf verschachtelter Verzweigungen vorhersagen | `else if`, verknüpfte Bedingung, Durchfallen und hängendes `else` in einem Programm kombiniert; Absicht aus der Einrückung erkennen | 15 min + 5 min am Rechner |
-| 5 | Kurzes Programm schreiben, Ablauf darstellen | Eingabeprüfung mit Kurzschlussauswertung, `else if`-Kette in richtiger Reihenfolge und Testfälle an Grenzen selbstständig zusammenführen; De Morgan anwenden; die Kette als geschachteltes Struktogramm darstellen | 35 min + 10 min am Rechner |
+| 5 | Kurzes Programm schreiben, Ablauf darstellen | Eingabeprüfung mit Kurzschlussauswertung, `else if`-Kette in richtiger Reihenfolge und Testfälle an Grenzen selbstständig zusammenführen; die Folge einer falschen Reihenfolge in der Eingabeprüfung vorhersagen; die Kette als geschachteltes Struktogramm darstellen | 35 min + 10 min am Rechner |
 
 Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Bedingungen, Messwertfolgen und Programme unterscheiden sich von den Beispielen auf den Inhaltsfolien: Aufgabe 3 kehrt die Schaltrichtung gegenüber der Heizung um, Aufgabe 5 verbindet die Eingabeprüfung aus der Folie „Beispiel: Eingabe prüfen“ mit einer neuen Bewertungskette. Aufgabe 1 d) 1. und 5. hängen mit undefiniertem Verhalten zusammen; als Lösung wird nur verlangt, die übersprungene Division durch 0 zu erkennen, nicht eine bestimmte Programmreaktion. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
 :::

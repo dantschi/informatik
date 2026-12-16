@@ -47,14 +47,14 @@ In Termin 2 haben Sie Werte in Variablen abgelegt, mit Ausdrücken gerechnet und
 
 Der Weg führt in drei Schritten dorthin. Zuerst formulieren wir Bedingungen: Wie vergleicht C Werte, wie verknüpft es mehrere Vergleiche mit „und“, „oder“ und „nicht“, und in welcher Reihenfolge wird ausgewertet? Danach nutzen wir Bedingungen, um zwischen Programmteilen zu wählen, mit `if` und `else` sowie mit `switch` für die Auswahl nach einem ganzzahligen Wert. Im dritten Schritt wenden wir beides auf eine Regelungsaufgabe an und lösen die Einstiegsfrage auf.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Bedingungen formulieren 25, Übung A 20, Verzweigen 15, Kurzübung 10, Schwellwerte und Hysterese 15, Übung B 20, Abschluss 5 min. *Zeitreserve:* Die Abschnitte 2 und 3 sind mit je 15 min knapp. Wird die Zeit knapp, zeigen Sie „Gleitkommazahlen vergleichen“, „`if`-Kette oder `switch`?“, „Reihenfolge in der Kette“ und „Flattern im Lander“ nur kurz und verweisen auf das Handout; das Flattern im Lander weisen die Studierenden in Labor 3 ohnehin selbst nach. Die De-Morgan-Regeln behandelt die Digitaltechnik als Teil der Booleschen Algebra; hier genügt ihre Anwendung auf Bedingungen in C.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Bedingungen formulieren 20, Übung A 20, Verzweigen 20, Kurzübung 10, Schwellwerte und Hysterese 15, Übung B 20, Abschluss 5 min. *Zeitreserve:* Abschnitt 3 ist mit 15 min knapp. Wird die Zeit knapp, zeigen Sie „Gleitkommazahlen vergleichen“, „`if`-Kette oder `switch`?“, „Reihenfolge in der Kette“ und „Flattern im Lander“ nur kurz und verweisen auf das Handout; das Flattern im Lander weisen die Studierenden in Labor 3 ohnehin selbst nach. Die De-Morgan-Regeln behandelt die Digitaltechnik als Teil der Booleschen Algebra; dieser Termin geht bewusst nicht darauf ein. Wer das Gegenteil einer zusammengesetzten Bedingung braucht, schreibt `!( … )` um die ganze Bedingung oder formuliert das Gegenteil direkt aus der Anforderung und prüft es an den Grenzwerten.
 :::
 
 ## Termin 3: Lernziele
 
 Am Ende dieses Termins können Sie
 
-- Bedingungen mit Vergleichs- und logischen Operatoren formulieren, dabei Wahrheitswerte in C und die Kurzschlussauswertung berücksichtigen und Bedingungen mit den De-Morgan-Regeln umformen,
+- Bedingungen mit Vergleichs- und logischen Operatoren formulieren, dabei Wahrheitswerte in C und die Kurzschlussauswertung berücksichtigen,
 - Verzweigungen mit `if`/`else` und `switch` schreiben, als Struktogramm darstellen und den Ablauf für gegebene Eingaben vorhersagen,
 - eine Zweipunktregelung mit Hysterese entwerfen und ihr Verhalten an einer Folge von Messwerten prüfen.
 
@@ -100,7 +100,7 @@ Jede Entscheidung in einem Programm beruht auf einer Bedingung: einer Aussage ü
 
 Der Abschnitt baut auf Termin 2 auf: Eine Bedingung ist in C ein gewöhnlicher Ausdruck, der einen Wert liefert. Zuerst klären wir, wie C „wahr“ und „falsch“ darstellt, denn hier unterscheidet sich C von vielen anderen Sprachen. Dann folgen die Vergleichsoperatoren und die logischen Operatoren für „und“, „oder“ und „nicht“, ihr Vorrang gegenüber den arithmetischen Operatoren und die Kurzschlussauswertung, mit der C das Auswerten einer Bedingung abbricht, sobald das Ergebnis feststeht.
 
-Danach üben wir das Umformen: Wie verneint man eine zusammengesetzte Bedingung richtig? Und wie übersetzt man eine Anforderung in Worten Schritt für Schritt in eine Bedingung? Zum Schluss des Abschnitts sammeln wir typische Fehler, die der Compiler teilweise erkennt, teilweise aber stillschweigend übersetzt. Übung A wendet alles an Bedingungen aus dem Projekt an.
+Danach übersetzen wir eine Anforderung in Worten Schritt für Schritt in eine Bedingung und sehen, warum man Gleitkommazahlen nicht auf Gleichheit prüft. Zum Schluss des Abschnitts sammeln wir typische Fehler, die der Compiler teilweise erkennt, teilweise aber stillschweigend übersetzt. Übung A wendet alles an Bedingungen aus dem Projekt an.
 :::
 
 ## Wahrheitswerte in C
@@ -245,30 +245,6 @@ Nur wenn `scanf` erfolgreich war, wird der rechte Operand ausgewertet. Erst dann
 Der Aufruf von `scanf` in der Bedingung ist eine Nebenwirkung, die erwünscht ist und immer stattfindet, weil sie im linken Operanden steht. Dieses Muster „lesen und prüfen in einer Bedingung“ ist in C weit verbreitet. Die Initialisierung `h = 0.0` ist trotzdem sinnvoll: Sie stellt sicher, dass `h` auch nach einem Fehler einen definierten Wert hat. Eine Feinheit für Neugierige: `scanf` akzeptiert mit `%lf` auch die Eingabe `nan`. Weil jeder Vergleich mit NaN falsch ist, passiert sie die Prüfung `h <= 0.0`; die Formulierung `!(h > 0.0)` würde sie dagegen ablehnen. Mit `return 1` endet das Programm sofort und meldet dem Betriebssystem einen Fehler; das kennen Sie aus Labor 2.
 :::
 
-## Bedingungen verneinen: De-Morgan-Regeln
-
-$$\overline{a \wedge b} = \bar a \vee \bar b \qquad \overline{a \vee b} = \bar a \wedge \bar b$$
-
-In C: `!(a && b)` ist gleichwertig zu `!a || !b`, `!(a || b)` zu `!a && !b`
-
-```c
-!(hoehe >= 200.0 && hoehe <= 1000.0)  // Verneinung
-hoehe < 200.0 || hoehe > 1000.0       // gleichwertig
-
-!(fuel == 0 || vs > 0.0)              // Verneinung
-fuel != 0 && vs <= 0.0                // gleichwertig
-```
-
-Einzelvergleiche kehren sich um: `<` wird zu `>=`, `==` zu `!=`.
-
-::: notes
-Häufig braucht man das Gegenteil einer Bedingung: Eine Warnung soll erscheinen, wenn die Höhe nicht im zulässigen Bereich liegt, oder eine Schleife soll laufen, solange ein Abbruchkriterium nicht erfüllt ist. Man kann einfach `!( … )` um die ganze Bedingung schreiben. Lesbarer ist es oft, die Verneinung in die Bedingung hineinzuziehen. Dafür gelten die De-Morgan-Regeln, benannt nach dem britischen Mathematiker Augustus De Morgan. In der Schreibweise der Booleschen Algebra, die Ihnen in der Digitaltechnik begegnet, stehen sie in der ersten Zeile: $\wedge$ bedeutet UND, $\vee$ ODER, und ein Strich über einem Ausdruck bedeutet NICHT. Darunter stehen dieselben Regeln in C. In Worten: Die Verneinung eines UND ist das ODER der Verneinungen, und die Verneinung eines ODER ist das UND der Verneinungen. Man vertauscht also UND und ODER und verneint jeden einzelnen Teil.
-
-Das erste Beispiel beschreibt einen Höhenbereich von 200 m bis 1000 m mit eingeschlossenen Grenzen. „Nicht im Bereich“ heißt: unter 200 m oder über 1000 m. Ein häufiger Fehler ist, das UND beizubehalten: `hoehe < 200.0 && hoehe > 1000.0` kann nie wahr sein, weil keine Höhe zugleich unter 200 und über 1000 liegt. Das zweite Beispiel verneint ein ODER: Wenn nicht gilt, dass der Tank leer ist oder die Sonde steigt, dann ist der Tank nicht leer und die Sonde steigt nicht.
-
-Beim Verneinen der einzelnen Vergleiche kehrt sich jeder Operator um, und dabei wechselt die Grenze die Seite: Das Gegenteil von `hoehe >= 200.0` ist `hoehe < 200.0`, nicht `hoehe <= 200.0`. Der Wert 200 gehört zum Bereich, also nicht zu seiner Verneinung. Prüfen Sie umgeformte Bedingungen deshalb immer an den Grenzwerten. Bei Gleitkommazahlen gilt diese Umkehrung für alle gewöhnlichen Zahlen; nur der Sonderwert NaN aus Termin 2 ist mit nichts vergleichbar und macht jeden Vergleich außer `!=` falsch.
-:::
-
 ## Von der Anforderung zur Bedingung
 
 *„Die Warnung RESERVE erscheint, wenn weniger als 100 l im Tank sind, außer die Sonde ist schon gelandet.“*
@@ -342,7 +318,7 @@ Die vier Zeilen sind gültiges C, und der Compiler erzeugt aus allen ein Program
 **Übungsblatt 3, Aufgabe 1 a–c** · Bearbeitung 12 min · Besprechung 8 min
 
 a) Drei Anforderungen aus dem Projekt als C-Bedingung
-b) Eine Bedingung aus a) mit De Morgan verneinen, ohne `!`
+b) Klammern versetzt: Wann liefern zwei Fassungen Verschiedenes?
 c) Fünf Zeilen mit Fehlern: Folge und Korrektur
 d) im Selbststudium: Werte von Ausdrücken mit Kurzschlussauswertung
 
@@ -353,11 +329,11 @@ Ohne Rechner, wie in der Klausur.
 
 *Musterlösung:* a) (1) „Die Sonde sinkt schneller als 30 m/s“: `vs < -30.0`. (2) „Der Abstand liegt zwischen 200 m und 1000 m, Grenzen eingeschlossen“: `abstand >= 200.0 && abstand <= 1000.0`. (3) „Warnung, wenn der Tank leer ist oder die Sonde näher als 50 m an der Landezone ist und dabei schneller als 10 m/s sinkt“: `fuel == 0 || (abstand < 50.0 && vs < -10.0)`. Die Klammern sind wegen des Vorrangs von UND nicht nötig, verdeutlichen aber die Absicht.
 
-b) Verneint wird (3), also „keine Warnung“. Nach De Morgan wird das ODER zum UND, und die verneinte UND-Verknüpfung in der Klammer wird ihrerseits zum ODER: `fuel != 0 && (abstand >= 50.0 || vs >= -10.0)`. Hier sind die Klammern nötig, weil UND stärker bindet als ODER. In Worten: Es gibt keine Warnung, wenn Treibstoff vorhanden ist und die Sonde entweder noch mindestens 50 m entfernt ist oder höchstens 10 m/s sinkt.
+b) Die Fassung `(fuel == 0 || abstand < 50.0) && vs < -10.0` verlangt für jede Warnung, dass die Sonde schneller als 10 m/s sinkt. Beide Fassungen liefern Verschiedenes genau dann, wenn der Tank leer ist und die Sonde höchstens 10 m/s sinkt, etwa `fuel = 0`, `abstand = 2000.0`, `vs = 0.0`: Die Lösung aus a) ergibt 1, die Variante 0. Die Anforderung verlangt die Warnung bei leerem Tank immer, richtig ist also a) (3). Lässt man in a) (3) die Klammern weg, ändert sich nichts, weil UND stärker bindet als ODER; GCC empfiehlt die Klammern mit `-Wall` trotzdem.
 
 c) Die fünf Zeilen auf dem Blatt und ihre Korrekturen: `if (fuel = 0)` weist 0 zu, die Bedingung ist immer falsch, richtig `fuel == 0`. `if (-30.0 < vs < -20.0)` soll prüfen, ob `vs` zwischen −30 und −20 m/s liegt; es wird als `(-30.0 < vs) < -20.0` gelesen, und weil 0 und 1 beide nicht kleiner als −20 sind, ist die Bedingung nie wahr; richtig `vs > -30.0 && vs < -20.0`. `if (vs > 30.0)` prüft Steigen statt Sinken, richtig `vs < -30.0`. `if (stufe == 4 || 5)` soll „Stufe 4 oder 5“ prüfen; der rechte Operand ist die Zahl 5, und 5 gilt als wahr, die Bedingung ist also immer wahr; richtig `stufe == 4 || stufe == 5`. `if (!fuel > 10)` soll „nicht mehr als 10 l im Tank“ prüfen, bedeutet aber `(!fuel) > 10` und ist nie wahr; richtig `fuel <= 10` oder `!(fuel > 10)`. GCC 13.3 warnt mit `-Wall -Wextra` bei der ersten, zweiten und fünften Zeile; die dritte und die vierte übersetzt es ohne jede Warnung.
 
-*Typische Fehler:* in a) (1) `vs > 30.0` oder `vs < 30.0`; in a) (2) die Kette `200 <= abstand <= 1000`; in b) die Klammern vergessen oder nur das äußere ODER umkehren; in c) die vierte Zeile für richtig halten, weil sie sich wie der Satz liest.
+*Typische Fehler:* in a) (1) `vs > 30.0` oder `vs < 30.0`; in a) (2) die Kette `200 <= abstand <= 1000`; in b) einen Fall wählen, in dem der Tank nicht leer ist (dann liefern beide Fassungen dasselbe), oder annehmen, ohne Klammern werde von links nach rechts ausgewertet; in c) die vierte Zeile für richtig halten, weil sie sich wie der Satz liest.
 :::
 
 ## Verzweigen mit `if` und `switch`
@@ -832,7 +808,7 @@ c) Werden die Schwellen vertauscht, also ein über 35 °C und aus unter 40 °C, 
 - Bedingungen liefern `int`: 1 wahr, 0 falsch; jeder Wert ungleich 0 gilt als wahr
 - Vorrang: rechnen, vergleichen, `&&`, `||`; im Zweifel Klammern
 - Kurzschlussauswertung: links zuerst, Abbruch, sobald das Ergebnis feststeht
-- De Morgan: UND und ODER tauschen, Teile verneinen, Grenzen prüfen
+- Bedingungen an Grenzwerten prüfen; `double` nicht mit `==` vergleichen
 - `else if`-Kette: erste wahre Bedingung gewinnt; immer Klammern
 - `switch`: ganzzahlig, `break` setzen, `default` für Unerwartetes
 - Hysterese: zwei Schwellwerte und gespeicherter Schaltzustand gegen Flattern
@@ -841,7 +817,7 @@ c) Werden die Schwellen vertauscht, also ein über 35 °C und aus unter 40 °C, 
 ::: notes
 Fassen wir zusammen. Eine Bedingung ist in C ein Ausdruck vom Typ `int`. Vergleiche und logische Verknüpfungen liefern 1 für wahr und 0 für falsch; als Bedingung akzeptiert C jeden Wert und deutet 0 als falsch, alles andere als wahr. Der Vorrang ist so gewählt, dass erst gerechnet, dann verglichen und dann verknüpft wird, wobei UND stärker bindet als ODER; mischen Sie beide, setzen Sie Klammern. UND und ODER werten ihren linken Operanden zuerst aus und überspringen den rechten, wenn das Ergebnis schon feststeht. Diese Kurzschlussauswertung nutzt man, um gefährliche Teilausdrücke wie eine Division abzusichern, etwa bei der Prüfung einer Eingabe.
 
-Eine zusammengesetzte Bedingung verneint man mit den De-Morgan-Regeln: UND und ODER vertauschen und jeden Teil verneinen, wobei sich `<` in `>=` umkehrt. Prüfen Sie umgeformte Bedingungen an ihren Grenzwerten. Typische Fehler wie `=` statt `==`, Vergleichsketten, `&` statt `&&` oder ein Semikolon nach `if` übersetzt der Compiler, warnt aber mit `-Wall -Wextra`.
+Anforderungen übersetzen Sie schrittweise in Bedingungen und prüfen sie an den Grenzwerten und an allen Kombinationen der Teilaussagen. Gleitkommazahlen vergleichen Sie nicht auf exakte Gleichheit, sondern mit einer Toleranz. Typische Fehler wie `=` statt `==`, Vergleichsketten, `&` statt `&&` oder ein Semikolon nach `if` übersetzt der Compiler, warnt aber mit `-Wall -Wextra`.
 
 Die `if`-Anweisung führt einen Block aus, wenn die Bedingung wahr ist, mit `else` sonst einen anderen. Eine `else if`-Kette wählt den ersten Zweig mit wahrer Bedingung; die Reihenfolge der Bedingungen ist deshalb wichtig. Ein `else` gehört zum nächsten `if` ohne `else`; Klammern schließen Missverständnisse aus. `switch` wählt nach einem ganzzahligen Wert; ohne `break` fällt das Programm in die nächste Marke durch.
 
