@@ -25,7 +25,7 @@ Entscheiden Sie sich und begründen Sie in einem Satz.
 ::: notes
 *Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 5 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: eine Minute Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann eine Abstimmung per Handzeichen über A bis D. Sammeln Sie zu jeder Antwort eine Begründung, lösen Sie aber noch nicht auf. Die Auflösung folgt im ersten Abschnitt, sobald das Speicherbild eines Arrays an der Tafel steht.
 
-Die Frage knüpft an zwei Dinge an, die Sie schon kennen. Aus Termin 2 wissen Sie, dass der Arbeitsspeicher aus nummerierten Bytes besteht und dass eine Variable vom Typ `double` 8 dieser Bytes belegt. Aus Termin 5 wissen Sie, dass jeder Aufruf seine Variablen in einem Stack-Frame ablegt, eng neben anderen Variablen. Das Geländeprofil hat 9 Punkte, weil das Standardgelände der Engine aus genau 9 Punkten besteht; die Höhen lernen Sie gleich kennen.
+Die Frage knüpft an zwei Dinge an, die Sie schon kennen. Aus Termin 1 wissen Sie, dass der Arbeitsspeicher aus nummerierten Speicherzellen besteht, aus Termin 2, dass eine Variable vom Typ `double` 8 Byte belegt. Aus Termin 5 wissen Sie, dass jeder Aufruf seine Variablen in einem Stack-Frame ablegt, eng neben anderen Variablen. Das Geländeprofil hat 9 Punkte, weil das Standardgelände der Engine aus genau 9 Punkten besteht; die Höhen lernen Sie gleich kennen.
 
 Erwartbar sind alle vier Antworten. Wer schon in Python oder Java programmiert hat, rechnet oft mit A: Dort meldet das Programm einen Indexfehler und bricht ab. Antwort B beruht auf der Vorstellung, nicht belegter Speicher sei leer und enthalte Nullen. Antwort C setzt voraus, dass der Compiler die Anzahl der Werte kennt und jede Nummer prüft. Wer D wählt, vermutet meist, dass dort „irgendetwas“ steht. Achten Sie bei den Begründungen darauf, wer prüft: das Programm zur Laufzeit, der Compiler beim Übersetzen, oder niemand.
 :::
@@ -44,7 +44,7 @@ Bisher hat jede Variable genau einen Wert gespeichert: eine Höhe, eine Geschwin
 
 Der Weg führt in zwei Schritten. Im ersten Abschnitt legen Sie Arrays an, greifen über einen Index auf einzelne Werte zu und verarbeiten sie mit Schleifen. Sie sehen, wie ein Array im Speicher liegt, und daraus folgt die Antwort auf die Einstiegsfrage. Dazu kommen typische Muster wie das Maximum einer Messreihe und die Übergabe von Arrays an Funktionen. Im zweiten Abschnitt geht es um Text. C hat keinen eigenen Datentyp für Text, sondern speichert ihn als Array von Zeichen mit einer Endmarke. Sie lernen, wie lang ein solcher Text ist, wie viel Speicher er braucht und wie man Meldungen mit `snprintf` sicher zusammensetzt, ohne über das Ende des Arrays zu schreiben. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays 30, Übung A 25, Strings 25, Übung B 25, Abschluss 5 min. *Zeitreserve:* Der Abschnitt Arrays ist mit 30 min knapp. Wird die Zeit knapp, zeigen Sie „Grenzfehler in der Praxis“ und „Muster: Nachbarn vergleichen“ nur kurz und verweisen auf das Handout; „Die Funktion arbeitet auf dem Original“ und „Das Gelände der Engine“ bleiben, weil Labor 6 darauf aufbaut.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays 30, Übung A 25, Strings 25, Übung B 25, Abschluss 5 min. *Zeitreserve:* Der Abschnitt Arrays ist mit 30 min knapp; planen Sie „Grenzfehler in der Praxis“ und „Muster: Nachbarn vergleichen“ von vornherein mit je 2 min und verweisen Sie für Details auf das Handout. Wird die Zeit noch knapper, geht Übung A b) ins Selbststudium; „Die Funktion arbeitet auf dem Original“ und „Das Gelände der Engine“ bleiben, weil Labor 6 darauf aufbaut.
 :::
 
 ## Termin 6: Lernziele
@@ -113,11 +113,11 @@ int stufen[6];                            // unbestimmt
 ::: notes
 Eine Array-Definition sieht aus wie eine Variablendefinition mit einer Anzahl in eckigen Klammern. `double hoehe[9]` legt ein Array namens `hoehe` mit 9 Elementen vom Typ `double` an. Die Initialisierungsliste in geschweiften Klammern gibt die Anfangswerte der Reihe nach an; die ganzen Zahlen werden dabei wie bei jeder Initialisierung in `double` umgewandelt. Die Liste darf über mehrere Zeilen gehen.
 
-Enthält die Liste weniger Werte als Elemente, werden die übrigen Elemente mit 0 belegt. `int zaehler[4] = {0};` ist deshalb die übliche Kurzform für „alle Elemente 0“: Der erste Wert ist ausdrücklich 0, die anderen drei werden es automatisch. Lässt man die Anzahl weg wie bei `u[]`, zählt der Compiler die Werte der Liste und legt genau so viele Elemente an, hier 3. Mehr Werte als Elemente sind ein Fehler.
+Enthält die Liste weniger Werte als Elemente, werden die übrigen Elemente mit 0 belegt. `int zaehler[4] = {0};` ist deshalb die übliche Kurzform für „alle Elemente 0“: Der erste Wert ist ausdrücklich 0, die anderen drei werden es automatisch. Lässt man die Anzahl weg wie bei `u[]`, zählt der Compiler die Werte der Liste und legt genau so viele Elemente an, hier 3. Mehr Werte als Elemente verletzen eine Regel des Standards. GCC 13.3 warnt dann mit „excess elements in array initializer“, übersetzt aber trotzdem und lässt die überzähligen Werte weg; nehmen Sie diese Warnung immer ernst.
 
 Ohne Initialisierung haben die Elemente eines lokalen Arrays wie jede lokale Variable unbestimmte Werte (Termin 2 und 5); erst eine Zuweisung macht sie brauchbar. Arrays außerhalb jeder Funktion werden dagegen wie globale Variablen mit 0 vorbelegt.
 
-Die Anzahl muss im Kurs eine feste ganze Zahl sein, entweder direkt hingeschrieben oder als symbolische Konstante wie `GELAENDE_MAX` aus `mars_lander.h`, die die Engine mit `#define` festlegt; `#define` behandelt Termin 10 genauer. C17 erlaubt in Funktionen auch eine Variable als Anzahl, ein sogenanntes Array variabler Länge. Diese Möglichkeit ist im Standard optional, und wir verwenden sie im Kurs nicht. Die Anzahl der Elemente nennen wir auch Länge oder Größe des Arrays; sie steht nach der Definition fest und lässt sich nicht mehr ändern.
+Die Anzahl muss im Kurs eine feste ganze Zahl sein, entweder direkt hingeschrieben oder als symbolische Konstante wie `GELAENDE_MAX` aus `mars_lander.h`, die die Engine mit `#define` festlegt; `#define` behandelt Termin 10 genauer. C17 erlaubt in Funktionen auch eine Variable als Anzahl, ein sogenanntes Array variabler Länge. Diese Möglichkeit ist im Standard optional, und wir verwenden sie im Kurs nicht. Die Anzahl der Elemente steht nach der Definition fest und lässt sich nicht mehr ändern. Wir sprechen im Kurs bewusst von der Anzahl der Elemente: Die Größe eines Arrays meint seinen Speicherbedarf in Byte, wie ihn `sizeof` liefert, und die Länge eines Strings die Zahl seiner Zeichen; beides folgt später.
 :::
 
 ## Auf Elemente zugreifen
@@ -191,7 +191,7 @@ hoehe[9] = 0.0;        // schreibt hinter das Array
 - GCC warnt nur in einfachen Fällen, etwa mit `-O2` bei einem konstanten Index.
 
 ::: notes
-Beide Zeilen sind gültiges C und werden übersetzt. Die erste liest 8 Byte an der Adresse hinter dem Array und deutet sie als `double`. Die zweite schreibt 8 Byte dorthin. Gehört dieser Speicher einer anderen Variablen, ist deren Wert danach zerstört, ohne dass das Programm diese Variable je angefasst hätte.
+Beide Zeilen sind syntaktisch korrekt und werden übersetzt, ihr Verhalten ist aber undefiniert. Die erste liest 8 Byte an der Adresse hinter dem Array und deutet sie als `double`. Die zweite schreibt 8 Byte dorthin. Gehört dieser Speicher einer anderen Variablen, ist deren Wert danach zerstört, ohne dass das Programm diese Variable je angefasst hätte.
 
 C prüft Indizes grundsätzlich nicht. Der Grund ist die Entstehungsgeschichte der Sprache: C sollte so schnell sein wie Assembler, und eine Prüfung bei jedem Zugriff kostet Zeit. Der Sprachstandard legt deshalb fest, dass ein Zugriff außerhalb der Grenzen undefiniertes Verhalten ist. Das Wort „undefiniert“ kennen Sie aus Termin 2 vom Überlauf vorzeichenbehafteter Ganzzahlen. Es bedeutet: Der Standard stellt keinerlei Anforderungen. Das Programm darf einen falschen Wert liefern, abstürzen oder scheinbar richtig weiterlaufen, und das Verhalten kann sich mit dem Compiler, den Optionen oder einer harmlosen Änderung an anderer Stelle ändern. Ein Testlauf, in dem alles gut ging, beweist deshalb nichts.
 
@@ -210,7 +210,7 @@ GCC erkennt solche Fehler nur in einfachen Fällen. Mit `-Wall -Wextra` und ohne
 ::: notes
 Mit dem Speicherbild lässt sich die Einstiegsfrage beantworten. Der Wert mit der Nummer 9 liegt nach der Adressformel direkt hinter dem letzten Element. Das Programm liest dort, ohne zu prüfen, ob die Nummer gültig ist. Das Ergebnis ist undefiniertes Verhalten; Antwort D trifft zu, wenn man sie so begründet.
 
-Antwort A beschreibt das Verhalten von Sprachen wie Python oder Java. Dort speichert jedes Array seine Länge, und jeder Zugriff wird geprüft; ein ungültiger Index löst eine Ausnahme aus, die das Programm mit einer Meldung beendet, wenn sie niemand behandelt. Diese Sicherheit kostet bei jedem Zugriff etwas Rechenzeit. C verzichtet darauf. Die Vorstellung aus A ist also nicht falsch, sie gilt nur für eine andere Sprache.
+Antwort A beschreibt das Verhalten von Sprachen wie Python oder Java. Dort kennt jedes Array die Anzahl seiner Elemente, und jeder Zugriff wird geprüft; ein ungültiger Index löst eine Ausnahme aus, die das Programm mit einer Meldung beendet, wenn sie niemand behandelt. Diese Sicherheit kostet bei jedem Zugriff etwas Rechenzeit. C verzichtet darauf. Die Vorstellung aus A ist also nicht falsch, sie gilt nur für eine andere Sprache.
 
 Antwort B ist eine verbreitete Fehlvorstellung: Speicher, der nicht zum Array gehört, ist nicht leer, sondern enthält die Bits, die dort gerade stehen, etwa den Wert einer anderen Variablen. Ein Ergebnis von 0 ist möglich, aber Zufall. Antwort C trifft in Sonderfällen teilweise zu: Mit Optimierung warnt GCC bei einem konstanten Index, aber eine Warnung verhindert das Übersetzen nicht, und bei einem Index aus einer Variablen bleibt der Compiler meist stumm.
 
@@ -219,10 +219,10 @@ Für die Praxis ist die wichtigste Erkenntnis, dass ein Programm mit einem Grenz
 
 ## Grenzfehler in der Praxis
 
-- 2014, Heartbleed: Ein Server schickte so viele Bytes zurück, wie die Anfrage behauptete, ohne mit der tatsächlichen Länge zu vergleichen, bis zu 64 KiB fremder Speicherinhalt je Anfrage.
+- 2014, Heartbleed: Ein Server schickte so viele Bytes zurück, wie die Anfrage behauptete, ohne mit der tatsächlichen Nachrichtenlänge zu vergleichen, bis zu 64 KiB fremder Speicherinhalt je Anfrage.
 - 2024, Treiber einer Sicherheitssoftware: Las den 21. Eintrag einer Liste mit 20 Einträgen; rund 8,5 Millionen Windows-Rechner stürzten ab.
 
-Ein fehlender Vergleich mit der Länge genügt.
+Ein einziger fehlender Vergleich genügt.
 
 ::: notes
 Grenzfehler sind keine akademische Spitzfindigkeit. Zwei bekannte Fälle zeigen, welche Folgen ein einziger fehlender Vergleich haben kann. Beide werden hier vereinfacht dargestellt.
@@ -232,6 +232,8 @@ Heartbleed war ein Fehler in OpenSSL, einer in C geschriebenen Bibliothek für v
 Im Juli 2024 brachte ein fehlerhaftes Update für den Windows-Treiber einer Sicherheitssoftware der Firma CrowdStrike Rechner weltweit zum Absturz; Microsoft schätzte die Zahl der betroffenen Geräte auf rund 8,5 Millionen. Nach dem Untersuchungsbericht des Herstellers erwartete eine neue Prüfregel 21 Eingabewerte, das aufrufende Programm lieferte aber nur 20; der Zugriff auf den 21. Wert las außerhalb der Grenzen. Weil der Fehler im Betriebssystemkern auftrat, hielt Windows den ganzen Rechner an.
 
 In der Sonde wäre ein solcher Fehler nicht weniger gefährlich: Ein Schreibzugriff hinter ein Array könnte etwa die Variable für den Schaltzustand des Reglers überschreiben. Die Konsequenz für Ihr Programm folgt auf der nächsten Folie.
+
+*Quellen:* Eintrag CVE-2014-0160 in der National Vulnerability Database (NIST); CrowdStrike, „External Technical Root Cause Analysis – Channel File 291“, 6. August 2024; Microsoft, Blogbeitrag „Helping our customers through the CrowdStrike outage“, 20. Juli 2024. Die Darstellung ist stark vereinfacht.
 :::
 
 ## Grenzen selbst prüfen
@@ -244,12 +246,14 @@ if (i >= 0 && i < n) {
 }
 ```
 
-- Prüfung vor dem Zugriff; die Kurzschlussauswertung schützt.
+- Prüfung vor dem Zugriff (Grenzprüfung)
+- In einer Bedingung zuerst die Grenze, dann der Zugriff: `i < n && hoehe[i] > 500.0`
 - Schleifen über alle Elemente: `i < n`, nicht `i <= n`
-- Indizes aus Eingaben oder Rechnungen immer prüfen
 
 ::: notes
-Weil C nichts prüft, prüft man selbst. Kommt ein Index aus einer Eingabe, einer Rechnung oder einer anderen Funktion, vergleicht man ihn vor dem Zugriff mit den Grenzen 0 und $n-1$. Die Bedingung `i >= 0 && i < n` drückt genau „$i$ ist ein gültiger Index“ aus. Die Kurzschlussauswertung aus Termin 3 sorgt dafür, dass der Zugriff im Block nur stattfindet, wenn beide Vergleiche wahr sind. Die Bedingung `i < n` statt `i <= n - 1` ist dabei Geschmackssache; beide sind für ganze Zahlen gleichwertig, und `i < n` liest sich wie die Schleifenbedingung.
+Weil C nichts prüft, prüft man selbst. Kommt ein Index aus einer Eingabe, einer Rechnung oder einer anderen Funktion, vergleicht man ihn vor dem Zugriff mit den Grenzen 0 und $n-1$. Diese Prüfung heißt Grenzprüfung, englisch *bounds checking*. Die Bedingung `i >= 0 && i < n` drückt genau „$i$ ist ein gültiger Index“ aus; den Zugriff im Block führt die `if`-Anweisung nur aus, wenn sie wahr ist. Die Form `i < n` statt `i <= n - 1` ist dabei Geschmackssache; beide sind für ganze Zahlen gleichwertig, und `i < n` liest sich wie die Schleifenbedingung.
+
+Steht der Zugriff selbst in einer Bedingung, entscheidet die Reihenfolge der Teilbedingungen. In `i < n && hoehe[i] > 500.0` sorgt die Kurzschlussauswertung aus Termin 3 dafür, dass `hoehe[i]` nur gelesen wird, wenn `i < n` wahr ist. Mit vertauschten Teilbedingungen, `hoehe[i] > 500.0 && i < n`, würde bei `i == n` erst gelesen und dann geprüft. Dieses Muster brauchen Sie etwa in einer Schleife wie `while (i < n && hoehe[i] > 500.0) { i++; }`, die den ersten Punkt unter 500 m sucht.
 
 In Schleifen, die alle Elemente durchlaufen, braucht man keine zusätzliche Prüfung, wenn Start, Bedingung und Schritt stimmen. Der häufigste Fehler ist hier `i <= n`. Die Schleife läuft dann einmal zu oft und greift im letzten Durchlauf auf `hoehe[n]` zu, also genau auf die Stelle aus der Einstiegsfrage. Dieser Fehler heißt Zaunpfahlfehler, englisch *off-by-one error*. Der Name stammt aus einer alten Rechenaufgabe: Ein Zaun von 10 m Länge mit einem Pfahl je Meter braucht 11 Pfähle, nicht 10. Man verzählt sich um eins, weil man Abschnitte und Grenzen verwechselt.
 
@@ -313,7 +317,7 @@ double mittelwert(double werte[], int n) {
 // Aufruf: mittelwert(hoehe, 9) liefert 8800 / 9 = 977.8
 ```
 
-- Parameter `double werte[]` ohne Anzahl, die Länge als eigener Parameter
+- Parameter `double werte[]` ohne Anzahl, die Anzahl `n` als eigener Parameter
 - In der Funktion liefert `sizeof werte` nicht die Arraygröße (GCC warnt).
 
 ::: notes
@@ -375,7 +379,7 @@ Die Schleife gibt für das Standardgelände 9 Zeilen aus, von `0: x =      0 m, 
 
 a) Funktion: Anzahl der Werte unter einer Grenze
 b) Funktion: Index des ersten Werts über einer Grenze, sonst −1
-c) Zwei Fehler in einer Maximumfunktion finden und belegen
+c) Zwei Fehler in einer Funktion für den Index des Maximums finden
 d) im Selbststudium: Messwerte begrenzen
 
 Ohne Rechner, wie in der Klausur.
@@ -387,9 +391,9 @@ Ohne Rechner, wie in der Klausur.
 
 b) Die Funktion `int erster_ueber(double werte[], int n, double grenze)` durchläuft die Elemente der Reihe nach und gibt sofort `return i;` zurück, sobald `werte[i] > grenze` gilt. Nach der Schleife steht `return -1;`: Dieser Punkt wird nur erreicht, wenn kein Element die Bedingung erfüllt. Der Rückgabewert −1 eignet sich als Kennzeichen, weil er nie ein gültiger Index ist. Für die Grenze 12,5 V liefert die Funktion 5, für 13,0 V liefert sie −1.
 
-c) Die gegebene Funktion `maximum` hat zwei Fehler. Erstens läuft ihre Schleife mit `i <= n` einmal zu oft und liest im letzten Durchlauf `werte[n]`, ein Element hinter dem Array; das ist undefiniertes Verhalten. Zweitens beginnt `max` mit 0.0 statt mit `werte[0]`. Für die Batteriespannungen fällt das nicht auf. Für eine Reihe negativer Temperaturen wie `{-63.0, -58.5, -71.2}` liefert die Funktion aber selbst nach Behebung des ersten Fehlers 0.0, einen Wert, der gar nicht in der Reihe vorkommt; richtig ist −58,5. Für den ersten Fehler lässt sich dagegen kein bestimmtes Ergebnis als Beleg angeben, weil der Zugriff auf `werte[n]` undefiniert ist; man belegt ihn mit dem Index im letzten Durchlauf. Korrektur: `double max = werte[0];` und `for (int i = 1; i < n; i++)`.
+c) Die gegebene Funktion `index_maximum` soll den Index des ersten größten Werts liefern und hat zwei Fehler, die beide zu bestimmten falschen Ergebnissen führen. Erstens läuft die Schleife nur bis `i < n - 1` und prüft das letzte Element nie: Für `{11.2, 11.8, 12.6}` liefert sie 1 statt 2. Diese Grenze gehört zum Nachbarvergleich, nicht zum Durchlaufen aller Elemente. Zweitens wählt der Vergleich `>=` bei gleichen Werten das spätere Element: Für `{12.6, 12.6, 11.0}` liefert sie 1 statt 0. Für die Batteriespannungen des Blatts liefert die fehlerhafte Funktion zufällig das richtige Ergebnis 5, weil das Maximum weder am Ende steht noch doppelt vorkommt; gute Testfälle setzen deshalb gezielt ein Maximum ans Ende und gleiche Werte nebeneinander. Korrektur: `for (int i = 1; i < n; i++)` und `>` statt `>=`. Alle Ergebnisse mit GCC 13.3 nachgeprüft.
 
-*Typische Fehler:* `anzahl` nicht mit 0 initialisieren; in b) `return -1;` in einen `else`-Zweig innerhalb der Schleife setzen, sodass die Funktion schon nach dem ersten Element endet; in c) nur einen der beiden Fehler finden oder für `werte[n]` eine bestimmte Ausgabe behaupten.
+*Typische Fehler:* `anzahl` nicht mit 0 initialisieren; in b) `return -1;` in einen `else`-Zweig innerhalb der Schleife setzen, sodass die Funktion schon nach dem ersten Element endet; in c) die Funktion nur mit der Messreihe des Blatts prüfen, für die beide Fehler unsichtbar bleiben, oder `>=` für harmlos halten, weil der Wert derselbe ist.
 :::
 
 ## Strings: Text als `char`-Array
@@ -399,7 +403,7 @@ c) Die gegebene Funktion `maximum` hat zwei Fehler. Erstens läuft ihre Schleife
 **Jetzt:** Wie speichert C einen Text, woran erkennt man sein Ende, und wie setzt man Meldungen sicher zusammen?
 
 ::: notes
-Im ersten Abschnitt haben Sie Arrays aus Zahlen verarbeitet und gesehen, dass ein Array seine Länge nicht kennt und dass Zugriffe außerhalb der Grenzen nicht geprüft werden. Beides wird im zweiten Abschnitt wichtig, denn Text ist in C ebenfalls ein Array, nämlich ein Array von Zeichen.
+Im ersten Abschnitt haben Sie Arrays aus Zahlen verarbeitet und gesehen, dass ein Array die Anzahl seiner Elemente nicht kennt und dass Zugriffe außerhalb der Grenzen nicht geprüft werden. Beides wird im zweiten Abschnitt wichtig, denn Text ist in C ebenfalls ein Array, nämlich ein Array von Zeichen.
 
 Viele Programmiersprachen haben einen eigenen Datentyp für Text. C hat keinen; es kennt nur den Typ `char` für ein einzelnes Zeichen, den Sie in Termin 2 kennengelernt haben, und eine Vereinbarung, wie das Ende eines Texts markiert wird. Einen so gespeicherten Text nennen wir String, auf Deutsch auch Zeichenkette. Daraus ergeben sich die Fragen dieses Abschnitts: Wie viel Speicher braucht ein Text? Wie bestimmt man seine Länge? Wie gibt man ihn aus, und wie setzt man einen Text aus festen Teilen und Messwerten zusammen, ohne über das Ende des Arrays zu schreiben? Übung B wendet das auf Statusmeldungen an.
 :::
@@ -425,7 +429,7 @@ Schreibt man einen Text in doppelten Anführungszeichen, ein sogenanntes Stringl
 
 Verwechseln Sie drei ähnlich aussehende Dinge nicht. Das Nullzeichen `'\0'` hat den Code 0 und erscheint bei der Ausgabe nicht. Das Zeichen `'0'` ist die Ziffer Null mit dem Code 48; sie erscheint als „0“. Und `"0"` mit doppelten Anführungszeichen ist ein String aus der Ziffer und einem Nullzeichen, also zwei Elementen. Ebenso unterscheiden sich `'M'`, ein einzelnes Zeichen, und `"M"`, ein String aus zwei Elementen.
 
-Woher kommt die Vereinbarung mit dem Endzeichen? Ein Array kennt seine Länge nicht, das haben Sie im ersten Abschnitt gesehen. Statt die Länge mitzuführen, markiert C das Ende im Text selbst. Das spart einen Parameter, hat aber einen Preis: Fehlt das Nullzeichen, findet keine Funktion das Ende.
+Woher kommt die Vereinbarung mit dem Endzeichen? Ein Array kennt die Anzahl seiner Elemente nicht, das haben Sie im ersten Abschnitt gesehen. Statt eine Anzahl mitzuführen, markiert C das Ende im Text selbst. Das spart einen Parameter, hat aber einen Preis: Fehlt das Nullzeichen, findet keine Funktion das Ende.
 :::
 
 ## Länge und Größe: `strlen` und `sizeof`
@@ -460,15 +464,15 @@ for (int i = 0; t[i] != '\0'; i++) {
 printf("%s\n", t);         // Scan_the_Planet
 ```
 
-- Die Schleife endet am `'\0'`, nicht an einer Länge.
+- Die Schleife endet am `'\0'`, nicht an einer Anzahl.
 - `%s` gibt die Zeichen bis zum `'\0'` aus.
 
 ::: notes
-Weil ein String sein Ende selbst markiert, durchläuft man ihn mit einer Schleife, die am Nullzeichen endet. Die Bedingung `t[i] != '\0'` ersetzt die Bedingung `i < n` des ersten Abschnitts. Man braucht die Länge also nicht vorher zu kennen. Das Beispiel ersetzt jedes Leerzeichen durch einen Unterstrich, etwa um einen Text als Dateinamen zu verwenden. Einzelne Zeichen vergleicht man mit `==`, weil ein `char` eine Zahl ist; `' '` ist das Zeichen Leerzeichen mit dem Code 32. Die Ausgabe lautet `Scan_the_Planet`, `strlen(t)` bleibt 15.
+Weil ein String sein Ende selbst markiert, durchläuft man ihn mit einer Schleife, die am Nullzeichen endet. Die Bedingung `t[i] != '\0'` ersetzt die Bedingung `i < n` des ersten Abschnitts. Man braucht die Länge des Strings also nicht vorher zu kennen. Das Beispiel ersetzt jedes Leerzeichen durch einen Unterstrich, etwa um einen Text als Dateinamen zu verwenden. Einzelne Zeichen vergleicht man mit `==`, weil ein `char` eine Zahl ist; `' '` ist das Zeichen Leerzeichen mit dem Code 32. Die Ausgabe lautet `Scan_the_Planet`, `strlen(t)` bleibt 15.
 
 Für die Ausgabe eines Strings dient die Umwandlungsangabe `%s`, die Termin 2 angekündigt hat. `printf` erhält dabei das Array, gibt Zeichen für Zeichen aus und hört beim Nullzeichen auf. Feldbreite und Ausrichtung funktionieren wie bei Zahlen: `%8s` füllt links mit Leerzeichen auf acht Zeichen auf, `%-8s` rechts. `printf("[%8s|%-8s]", "Mars", "Mars")` gibt `[    Mars|Mars    ]` aus.
 
-Diese Folie zeigt auch, wie `strlen` intern arbeiten kann: Eine Schleife zählt, bis sie auf `'\0'` trifft, zum Beispiel `int n = 0; while (t[n] != '\0') { n++; }`. Fehlt das Nullzeichen, laufen solche Schleifen, `strlen` und `%s` über das Ende des Arrays hinaus. `printf` gibt dann weiter aus, was hinter dem Array im Speicher steht, bis es zufällig auf ein Byte 0 trifft oder das Programm abstürzt. Das ist wieder undefiniertes Verhalten und die String-Variante des Heartbleed-Fehlers.
+Diese Folie zeigt auch, wie `strlen` intern arbeiten kann: Eine Schleife zählt, bis sie auf `'\0'` trifft, zum Beispiel `int n = 0; while (t[n] != '\0') { n++; }`. Fehlt das Nullzeichen, laufen solche Schleifen, `strlen` und `%s` über das Ende des Arrays hinaus. `printf` gibt dann weiter aus, was hinter dem Array im Speicher steht, bis es zufällig auf ein Byte 0 trifft oder das Programm abstürzt. Das ist wieder undefiniertes Verhalten, derselbe Fehlertyp wie bei Heartbleed: Lesen über das Ende eines Arrays hinaus.
 :::
 
 ## Was mit Strings nicht geht
@@ -485,7 +489,7 @@ if (name == "Mars") { … }   // vergleicht nicht Inhalt
 ::: notes
 Weil ein String ein Array ist, gelten für ihn dieselben Einschränkungen wie für jedes Array. Die erste Zeile versucht, einem Array nach seiner Definition einen neuen Text zuzuweisen. GCC übersetzt das nicht und meldet wie bei Zahlen-Arrays „assignment to expression with array type“. Die Form mit Gleichheitszeichen ist nur bei der Initialisierung erlaubt. Später belegt man einen String Zeichen für Zeichen, einschließlich des Nullzeichens, oder bequemer mit `snprintf`, das die nächste Folie zeigt.
 
-Die zweite Zeile ist tückischer, weil sie übersetzt wird. `==` vergleicht hier nicht die Zeichen der beiden Texte, sondern, wo die beiden Arrays im Speicher liegen. Das Array `name` und das Stringliteral `"Mars"` liegen an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten; das Ergebnis ist nicht verlässlich. GCC warnt mit `-Wall`: „comparison with string literal results in unspecified behavior“. Was hier genau verglichen wird, erklärt Termin 7. Um zwei Strings inhaltlich zu vergleichen, vergleicht man sie Zeichen für Zeichen, bis ein Unterschied oder das Nullzeichen auftritt.
+Die zweite Zeile ist tückischer, weil sie übersetzt wird. `==` vergleicht hier nicht die Zeichen der beiden Texte, sondern, wo die beiden Arrays im Speicher liegen. Das Array `name` und das Stringliteral `"Mars"` sind verschiedene Objekte und liegen an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten; der Vergleich ist deshalb falsch. GCC warnt mit `-Wall`: „comparison with string literal results in unspecified behavior“, weil in anderen Fällen, etwa bei zwei gleichen Stringliteralen, nicht festgelegt ist, ob sie an derselben Stelle liegen. Was hier genau verglichen wird, erklärt Termin 7. Um zwei Strings inhaltlich zu vergleichen, vergleicht man sie Zeichen für Zeichen, bis ein Unterschied oder das Nullzeichen auftritt.
 
 Die Standardbibliothek bietet für diese Aufgaben in `<string.h>` die Funktionen `strcpy` zum Kopieren und `strcmp` zum Vergleichen. Im Kurs verwenden wir sie nicht: `strcpy` prüft nicht, ob das Ziel groß genug ist, und Ihre Steuerung braucht keine Textvergleiche. Für das Zusammensetzen von Meldungen gibt es eine sichere Funktion.
 :::
@@ -507,7 +511,7 @@ Oft soll ein Programm einen Text aus festen Teilen und Werten zusammensetzen, di
 
 Die ersten beiden Argumente sind neu: das Ziel-Array und seine Größe. Man gibt die Größe mit `sizeof status` an, nicht als zweite Zahl, damit beide Angaben auch nach einer Änderung der Arraygröße übereinstimmen. `snprintf` schreibt höchstens Größe minus 1 Zeichen und schließt den Text immer mit einem Nullzeichen ab, auch wenn er gekürzt werden muss. Damit ist das Ergebnis stets ein gültiger String, und es wird nie über das Ende des Arrays geschrieben.
 
-Im Beispiel entsteht der Text `Zone 2500-3500 m` mit 16 Zeichen; mit dem Nullzeichen braucht er 17 Elemente, `status` hat 32 und damit genug Platz. Die Umwandlungsangabe `%.0f` gibt die Gleitkommawerte ohne Nachkommastellen aus. Genau so erzeugen Sie in Labor 6 die Meldung über die gefundene Landezone. Es gibt auch eine Funktion `sprintf` ohne Größenangabe. Sie schreibt so viele Zeichen, wie der Text hat, ohne Rücksicht auf das Ziel, und ist deshalb eine klassische Ursache für Pufferüberläufe; verwenden Sie sie nicht.
+Im Beispiel entsteht der Text `Zone 2500-3500 m` mit 16 Zeichen; mit dem Nullzeichen braucht er 17 Elemente, `status` hat 32 und damit genug Platz. Die Umwandlungsangabe `%.0f` gibt die Gleitkommawerte ohne Nachkommastellen aus. Genau so erzeugen Sie in Labor 6 die Meldung über die gefundene Landezone. Es gibt auch eine Funktion `sprintf` ohne Größenangabe. Sie schreibt so viele Zeichen, wie der Text hat, ohne Rücksicht auf das Ziel, und ist deshalb eine klassische Ursache für Pufferüberläufe: Ein Array, das Daten zwischenspeichert, heißt oft Puffer (englisch *buffer*), und ein Pufferüberlauf (*buffer overflow*) ist ein Schreibzugriff über sein Ende hinaus. Verwenden Sie `sprintf` nicht.
 :::
 
 ## Zu wenig Platz erkennen
@@ -583,7 +587,7 @@ c) Das Array `kopie[3]` ist zu klein für `"R47"`, das mit Nullzeichen 4 Element
 - Adresse von `a[i]`: Start $+\ i\,\cdot$ Elementgröße; C prüft keine Grenzen
 - Zugriff außerhalb: undefiniertes Verhalten; Grenzen selbst prüfen, `i < n`
 - Muster: Summe, Maximum mit Index, Nachbarn mit `i < n - 1`
-- An Funktionen: Array ohne Anzahl plus Länge; die Funktion arbeitet auf dem Original
+- An Funktionen: Array ohne Anzahl plus Anzahl `n`; die Funktion arbeitet auf dem Original
 - String: `char`-Array mit `'\0'`; $n$ Zeichen brauchen $n + 1$ Elemente
 - `strlen` zählt Zeichen, `sizeof` misst das Array; `snprintf` mit `sizeof` kürzt sicher
 :::
