@@ -255,7 +255,7 @@ Weil C nichts prüft, prüft man selbst. Kommt ein Index aus einer Eingabe, eine
 
 Steht der Zugriff selbst in einer Bedingung, entscheidet die Reihenfolge der Teilbedingungen. In `i < n && hoehe[i] > 500.0` sorgt die Kurzschlussauswertung aus Termin 3 dafür, dass `hoehe[i]` nur gelesen wird, wenn `i < n` wahr ist. Mit vertauschten Teilbedingungen, `hoehe[i] > 500.0 && i < n`, würde bei `i == n` erst gelesen und dann geprüft. Dieses Muster brauchen Sie etwa in einer Schleife wie `while (i < n && hoehe[i] > 500.0) { i++; }`, die den ersten Punkt unter 500 m sucht.
 
-In Schleifen, die alle Elemente durchlaufen, braucht man keine zusätzliche Prüfung, wenn Start, Bedingung und Schritt stimmen. Der häufigste Fehler ist hier `i <= n`. Die Schleife läuft dann einmal zu oft und greift im letzten Durchlauf auf `hoehe[n]` zu, also genau auf die Stelle aus der Einstiegsfrage. Dieser Fehler heißt Zaunpfahlfehler, englisch *off-by-one error*. Der Name stammt aus einer alten Rechenaufgabe: Ein Zaun von 10 m Länge mit einem Pfahl je Meter braucht 11 Pfähle, nicht 10. Man verzählt sich um eins, weil man Abschnitte und Grenzen verwechselt.
+In Schleifen, die alle Elemente durchlaufen, braucht man keine zusätzliche Prüfung, wenn Start, Bedingung und Schritt stimmen. Der häufigste Fehler ist hier `i <= n`. Die Schleife läuft dann einmal zu oft und greift im letzten Durchlauf auf `hoehe[n]` zu, also genau auf die Stelle aus der Einstiegsfrage. Dieser Fehler ist ein Off-by-one-Fehler, wie Sie ihn in Termin 4 bei Schleifen kennengelernt haben, auf Deutsch auch Zaunpfahlfehler. Der deutsche Name stammt aus einer alten Rechenaufgabe: Ein Zaun von 10 m Länge mit einem Pfahl je Meter braucht 11 Pfähle, nicht 10. Man verzählt sich um eins, weil man Abschnitte und Grenzen verwechselt.
 
 Prüfen Sie jede Schleife über ein Array mit zwei Fragen: Welchen Wert hat der Index im ersten Durchlauf, und welchen im letzten? Beide Werte müssen gültige Indizes sein. Für die Standardschleife sind das 0 und $n - 1$.
 :::
@@ -607,12 +607,12 @@ Ein String ist ein `char`-Array, dessen Text mit dem Nullzeichen endet. Für $n$
 - 1 d) Messwerte auf einen Höchstwert begrenzen
 - 3 Programme mit Arrays und Strings verfolgen
 - 4 Bauteilkennung Zeichen für Zeichen prüfen und auswerten
-- Vor Labor 6: Startcode laden, eigene Dateien aus Labor 5 bereithalten, Teil A lesen (ca. 10 min)
+- Vor Labor 6: Startcode laden, eigene Dateien aus Labor 5 übernehmen, Vorbereitung im Laborblatt (ca. 20 min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 6 nur wenige Aufgaben in Klausurform. Aufgaben 1 a) bis c) und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 1 d) schreiben Sie eine Funktion, die alle Werte einer Messreihe auf einen Höchstwert begrenzt, und begründen, warum der Aufrufer die Änderung sieht. Aufgabe 3 verlangt, die Ausgabe kurzer Programme vorherzusagen: Ein Array wird verschoben, und ein String wird durchsucht und verkürzt. Arbeiten Sie dabei mit einer Tabelle aller Elemente, so wie Sie in Termin 4 Wertetabellen für Schleifen geführt haben. In Aufgabe 4 prüfen Sie eine Bauteilkennung wie `R470` Zeichen für Zeichen und berechnen aus den Ziffern den Wert. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
 
-Laden Sie vor Labor 6 das Startcode-Paket herunter. Wie bisher arbeiten Sie mit Ihren eigenen Dateien weiter; das Paket enthält den Pflichtstand von Labor 5 als Aufholstand. Lesen Sie Teil A des Laborblatts: Dort schreiben Sie zuerst ein kleines eigenständiges Programm mit einem Array und einem String, bevor Sie in den folgenden Teilen das Gelände in Ihrer Steuerung auswerten. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+Laden Sie vor Labor 6 das Startcode-Paket herunter. Wie bisher arbeiten Sie mit Ihren eigenen Dateien `student_control.c` und `lander_physik.c` weiter; das Paket enthält den Pflichtstand von Labor 5 als Aufholstand und eine ergänzte Header-Datei `lander_physik.h`, die Sie nicht durch Ihre alte ersetzen. Bearbeiten Sie die Vorbereitung im Laborblatt: Sie prüfen Ihren Stand an einer erwarteten Ausgabe, lesen das Gelände und legen eine Testfalltabelle für die Geländehöhe an. Im Labor schreiben Sie zuerst ein kleines eigenständiges Programm mit einem Array und einem String, bevor Sie in den folgenden Teilen das Gelände in Ihrer Steuerung auswerten. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
 
 ## Ausblick

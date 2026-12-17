@@ -426,7 +426,7 @@ Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der S
 | Zweipunktregler, Reserve-Warnung mit `&&`, Flugphase mit `switch` | Labor 3 |
 | Treibstoffprognose mit `for`, Sturzsimulation mit `while`, Balkengrafik mit innerer Schleife | Labor 4 |
 | Hilfsfunktionen mit Bodentest („Unit-Test“), Bremsweg, Modul mit Header und Include-Guard | Labor 5 |
-| Landezone im Gelände suchen, Zaunpfahlfehler, Mindestbreite der Zone | Labor 6 und 9 |
+| Landezone im Gelände suchen, Off-by-one-Fehler, Mindestbreite der Zone | Labor 6 und 9 |
 | Flight Recorder: Ringpuffer aus Strukturen, chronologische CSV-Ausgabe mit Rückwärtszeit | Labor 8 |
 | Flugphasen-Automat (Anflug, senkrechtes Sinken, Präzisionslandung) | Labor 9 und 10 |
 | Speichersparender Datensatz mit `int8_t` und Begrenzung des Wertebereichs | Labor 10 (Zusatz) |
@@ -493,7 +493,7 @@ Szenario 1 trennt Regler nach der Flugdauer: Im senkrechten Flug beträgt der Ve
 | 3 | 3 | T3 | Zweipunktregler mit Hysterese, Reserve-Warnung | — |
 | 4 | 4 | T4 | Vorflugprognose in `student_init()`: Reichweite des Treibstoffs, Aufprall ohne Bremsen | — |
 | 5 | 5 | T5 | Physikfunktionen mit Spezifikation im Modul; Regler nach Bremsweg | `lander_physik.c`, `lander_physik.h` |
-| 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext | — |
+| 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext zur Landezone vor dem Flug | — |
 | 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
 | 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
 | 9 | 9 | T8, T9 | Zustandsautomat; Landezonen als Array von Strukturen, Auswahl durch Suche; Entwurf beginnt | — |
@@ -577,13 +577,16 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 6 – Scan the Planet (Woche 6, 2 UE)
 
+- **Materialien:** [Laborblatt](labs/lab_06_scan_the_planet.qmd) mit Musterlösung; Startcode mit Programm `solarertrag.c`, ergänzter vorgegebener Header `lander_physik.h` (neue Funktion `gelaende_hoehe`) und Aufholstand (Pflichtstand Labor 5) unter `code/labs/lab_06_scan_the_planet/`
 - **Voraussetzung:** Termin 6 (Arrays, Grenzen, Zeichenketten, `snprintf`); Zugriff auf `terrain[i].x` und `terrain[i].y` erklärt das Laborblatt lokal, Strukturen folgen in Termin 8
-- **Teil A (Vorschlag, eigenständiges Programm):** `messreihe.c`: Spannungswerte einer Messreihe in einem initialisierten Array; Mittelwert, Maximum mit Index und Anzahl der Werte unter einer Schwelle mit Schleifen über $0$ bis $n-1$; eine Zusammenfassung mit `snprintf` in einem `char`-Array passender Größe bilden und ausgeben
-- **Pflichtkern:** In `student_init()` das Gelände `terrain[]` auswerten: ebene Abschnitte finden (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`), in Arrays für linke Grenze, rechte Grenze und Höhe speichern und den breitesten als Landezone bestimmen. Eine Funktion für die Geländehöhe unter der Sonde (lineare Interpolation zwischen zwei Punkten) ersetzt die feste Bodenhöhe aus Labor 2 im Abstand über Grund. Ein Statustext für die Telemetrie entsteht mit `snprintf` in einem `char`-Array passender Größe.
-- **Zusatz:** Szenario 4 (drei ebene Abschnitte, einer zu schmal) prüfen; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten in einem Array
-- **Ausbaustufe:** Geländeanalyse und Geländehöhe; Statustext in der Telemetrie
-- **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler („Zaunpfahlfehler“) vermeiden
-- **Ergebnis:** Landezone und Geländehöhe für Szenario 0 und 4 korrekt, kontrolliert an den im Blatt angegebenen erwarteten Ausgaben
+- **Teil A (eigenständiges Programm, 20 min):** `solarertrag.c`: 12 Stundenwerte der Leistung eines Solarmoduls (6 bis 18 Uhr, didaktische Annahme) in einem initialisierten Array, Anzahl mit `sizeof`; Spitzenstunde als Maximum mit Index (12 und 13 Uhr gleich groß, `>` gegenüber `>=` entscheidet), Tagesenergie 2387 Wh; eine Funktion `balken(char text[], int groesse, int laenge)` mit Grenzprüfung und Nullzeichen; eine Zusammenfassung mit `snprintf` in ein vorgegebenes zu kleines Array, Kürzung am Rückgabewert erkennen und die nötige Größe bestimmen
+- **Pflichtkern (Mars Lander):** Teil B (22 min) in `student_init()`: Geländepunkte als Kontrollausgabe, ebene Abschnitte (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`) in drei Arrays für linke und rechte Grenze und Höhe mit `GELAENDE_MAX` Elementen, breitesten Abschnitt als Landezone wählen und mit `LANDEZONE_MIN_BREITE` vergleichen; die Zone steht in globalen Variablen `zone_gefunden`, `zone_links`, `zone_rechts`, `zone_hoehe`, ein Statustext mit `snprintf` wird einmal vor dem Flug ausgegeben. Teil C (20 min): `gelaende_hoehe(Point gelaende[], int n, double x)` im Modul `lander_physik` (lineare Interpolation, Fehlerwert −1,0 außerhalb des Geländes) nach vorgegebener Spezifikation; Abstand im Flug und Vorflugprognose rechnen damit; Regressionstest: Szenario 0 und 1 byte-gleich, Szenario 4 ändert sich (Bremsbeginn 17,0 s statt 18,7 s)
+- **Zusatz (Teil D):** Entfernung zu den Zonen in Szenario 4; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten durch Verschieben im Array
+- **Kontrolle:** erwartete Ausgaben im Blatt (Programm aus Teil A vollständig, Geländeanalyse und Statustext für Szenario 0 und 4, Endzustände); die Aufholstand-Entscheidung fällt an der erwarteten Ausgabe des Labor-5-Stands (66,3 s, 1276 l bzw. 76 l). Der Off-by-one-Fehler `k < terrain_points` ist an keiner Ausgabe zu erkennen, weil `terrain` 32 Elemente hat; Frage B a) und die Ergebnissicherung decken ihn auf.
+- **Ausbaustufe:** Geländeanalyse mit Landezone in globalen Variablen; Statustext zur Landezone vor dem Flug; Abstand über dem tatsächlichen Gelände. Die Telemetriezeile bleibt unverändert; `abstand_ueber_grund` und `LANDEZONE_HOEHE` verwendet die Lösung nicht mehr, sie bleiben im Header erhalten.
+- **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler (Off-by-one-Fehler, „Zaunpfahlfehler“) vermeiden
+- **Ergebnis:** Programm aus Teil A mit erklärter Kürzung; Landezone 2500–3500 m (Szenario 0) und 4300–5500 m in 200 m Höhe (Szenario 4); gleiche Landung in Szenario 0 und 1 wie in Labor 5
+- **Hinweis für spätere Labore:** Labor 7 baut die Suche auf eine Funktion mit Ausgabeparametern um und nutzt dafür die Variablen `zone_*`; Labor 9 macht aus den drei parallelen Arrays ein Array von Strukturen.
 - **Bezug zum Vorjahr:** Echtes Gelände statt erfundener Strahlungs- und Rasterdaten. Das Kommandomenü mit `strcmp` entfällt; Zeichenketten werden für Statustexte genutzt.
 
 ### Labor 7 – Sanftes Aufsetzen (Woche 7, 2 UE)
