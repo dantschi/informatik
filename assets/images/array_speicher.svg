@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="186" viewBox="0 0 1010 186" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 15px; } .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; } .kopf { fill: #656D76; font-size: 14px; } .rot { fill: #E2001A; font-size: 14px; }</style>
+<rect width="1010" height="186" fill="#FFFFFF"/>
+<text x="136" y="32" text-anchor="end" class="kopf">Index</text>
+<text x="136" y="75.0" text-anchor="end" class="kopf">Inhalt</text>
+<text x="136" y="118" text-anchor="end" class="kopf">Adresse</text>
+<rect x="150" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="192.0" y="32" text-anchor="middle" class="code">[0]</text>
+<text x="192.0" y="75.0" text-anchor="middle" class="code">1000.0</text>
+<text x="192.0" y="118" text-anchor="middle" class="code">1000</text>
+<rect x="234" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="276.0" y="32" text-anchor="middle" class="code">[1]</text>
+<text x="276.0" y="75.0" text-anchor="middle" class="code">2000.0</text>
+<text x="276.0" y="118" text-anchor="middle" class="code">1008</text>
+<rect x="318" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="360.0" y="32" text-anchor="middle" class="code">[2]</text>
+<text x="360.0" y="75.0" text-anchor="middle" class="code">1500.0</text>
+<text x="360.0" y="118" text-anchor="middle" class="code">1016</text>
+<rect x="402" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="444.0" y="32" text-anchor="middle" class="code">[3]</text>
+<text x="444.0" y="75.0" text-anchor="middle" class="code">1000.0</text>
+<text x="444.0" y="118" text-anchor="middle" class="code">1024</text>
+<rect x="486" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="528.0" y="32" text-anchor="middle" class="code">[4]</text>
+<text x="528.0" y="75.0" text-anchor="middle" class="code">100.0</text>
+<text x="528.0" y="118" text-anchor="middle" class="code">1032</text>
+<rect x="570" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="612.0" y="32" text-anchor="middle" class="code">[5]</text>
+<text x="612.0" y="75.0" text-anchor="middle" class="code">100.0</text>
+<text x="612.0" y="118" text-anchor="middle" class="code">1040</text>
+<rect x="654" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="696.0" y="32" text-anchor="middle" class="code">[6]</text>
+<text x="696.0" y="75.0" text-anchor="middle" class="code">800.0</text>
+<text x="696.0" y="118" text-anchor="middle" class="code">1048</text>
+<rect x="738" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="780.0" y="32" text-anchor="middle" class="code">[7]</text>
+<text x="780.0" y="75.0" text-anchor="middle" class="code">1500.0</text>
+<text x="780.0" y="118" text-anchor="middle" class="code">1056</text>
+<rect x="822" y="46" width="84" height="48" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="864.0" y="32" text-anchor="middle" class="code">[8]</text>
+<text x="864.0" y="75.0" text-anchor="middle" class="code">800.0</text>
+<text x="864.0" y="118" text-anchor="middle" class="code">1064</text>
+<rect x="910" y="46" width="76" height="48" fill="#FFFFFF" stroke="#E2001A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="948.0" y="32" text-anchor="middle" class="rot">[9]</text>
+<text x="948.0" y="75.0" text-anchor="middle" class="rot">?</text>
+<text x="948.0" y="118" text-anchor="middle" class="rot">1072</text>
+<path d="M 150 134 L 150 142 L 906 142 L 906 134" fill="none" stroke="#656D76" stroke-width="1.5"/>
+<text x="528.0" y="162" text-anchor="middle" class="kopf">double hoehe[9]: 9 Elemente zu je 8 Byte, lückenlos, zusammen 72 Byte</text>
+<text x="948.0" y="162" text-anchor="middle" class="rot">nicht mehr</text>
+<text x="948.0" y="180" text-anchor="middle" class="rot">Teil des Arrays</text>
+</svg>
