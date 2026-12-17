@@ -33,7 +33,7 @@ int main(void) {
     // 6 + i Uhr (Annahme: Modul mit 400 W Nennleistung an einem Sommertag)
     double leistung[] = {18.0, 64.0, 131.0, 205.0, 262.0, 301.0,
                          327.0, 327.0, 296.0, 233.0, 152.0, 71.0};
-    int n = sizeof leistung / sizeof leistung[0];   // Anzahl der Werte
+    int n = sizeof leistung / sizeof leistung[0];   // Anzahl der Elemente
     double dauer = 1.0;        // Dauer eines Stundenwerts in h
     char zeile[16];            // Balken: höchstens 15 Zeichen und '\0'
 
@@ -59,14 +59,17 @@ int main(void) {
     printf("Spitzenstunde: %d Uhr mit %.0f W\n", 6 + i_max, leistung[i_max]);
     printf("Tagesenergie: %.0f Wh\n", energie);
 
-    // A3: Zusammenfassung als String; 35 Zeichen und '\0'
+    // A3: Zusammenfassung als String; für die Werte dieses Tages 35 Zeichen
+    // und '\0'
     char zusammenfassung[36] = "";
     int noetig = snprintf(zusammenfassung, sizeof zusammenfassung,
                           "Spitze %.0f W um %d Uhr, Tag %.0f Wh",
                           leistung[i_max], 6 + i_max, energie);
     printf("%s\n", zusammenfassung);
-    printf("  Laenge %d, benoetigt %d, Array %d Elemente\n",
-           (int)strlen(zusammenfassung), noetig,
-           (int)sizeof zusammenfassung);
+    // Kürzung erkennen: Rückgabewert >= Größe des Arrays
+    if (noetig >= (int)sizeof zusammenfassung) {
+        printf("  gekuerzt: %d von %d Zeichen gespeichert\n",
+               (int)strlen(zusammenfassung), noetig);
+    }
     return 0;
 }

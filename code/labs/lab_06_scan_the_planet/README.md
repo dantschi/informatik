@@ -25,7 +25,8 @@ Teil A ist ein eigenständiges kleines Programm ohne Mars Lander:
 `solarertrag.c` wertet die Stundenwerte der Leistung eines Solarmoduls in
 einem Array aus, zeichnet je Stunde einen Balken aus Zeichen in ein
 `char`-Array und setzt mit `snprintf` eine Zusammenfassung zusammen. Die
-nummerierten TODOs zeigen die Stellen.
+nummerierten TODOs zeigen die Stellen; im Gerüst ist die Anzahl der Werte
+noch 0, deshalb gibt es zunächst nur die Kopfzeile aus.
 
 Engine und Schnittstelle der Engine sind dieselben wie in Labor 1 bis 5. Neu
 ist die Funktion `gelaende_hoehe` im Modul `lander_physik`: Der Header
@@ -39,7 +40,9 @@ Im Normalfall arbeiten Sie mit Ihren eigenen Dateien `student_control.c` und
 `lander_physik.c` aus Labor 5 weiter: Kopieren Sie beide in den Ordner
 `starter` dieses Pakets und ersetzen Sie dabei die mitgelieferten Dateien.
 Kopieren Sie `lander_physik.h` **nicht** aus Labor 5; verwenden Sie die
-Fassung aus diesem Paket, denn nur sie enthält `gelaende_hoehe`.
+Fassung aus diesem Paket, denn nur sie enthält `gelaende_hoehe`. Haben Sie in
+Labor 5 die Zusatzfunktion `bremszeit` geschrieben, übertragen Sie deren
+Deklaration mit Spezifikation in die neue `lander_physik.h`.
 
 Die mitgelieferten Dateien `student_control.c` und `lander_physik.c` sind der
 Aufholstand, also der Pflichtstand von Labor 5 (Telemetrie, Regler nach
@@ -75,8 +78,11 @@ und endet mit
 Endzustand nach 66.3 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -22.0 | Fuel: 1276
 ```
 
-Szenario 1 endet ebenso, aber mit `Fuel: 76`. Weicht etwas ab, verwenden Sie
-den Aufholstand.
+Szenario 1 endet ebenso, aber mit `Fuel: 76`. Ausgaben aus Zusatzaufgaben von
+Labor 5, etwa die Zeile `Bremsbeginn ...`, entfernen oder kommentieren Sie vor
+dem Vergleich aus; sie stehen nicht in den erwarteten Ausgaben, und
+`Bremsbeginn` rechnet mit der festen Höhe von 100 m. Weicht danach etwas ab,
+verwenden Sie den Aufholstand.
 
 ## Übersetzen und starten
 
@@ -110,12 +116,15 @@ Das Paket enthält kein Prüfprogramm. Sie kontrollieren Ihre Ergebnisse an den
 erwarteten Ausgaben im Laborblatt, an Ihrer Handrechnung und an der
 Telemetrie:
 
-- Teil A: Die vollständige Ausgabe von `solarertrag` steht im Laborblatt.
+- Teil A: Die erwartete Ausgabe von `solarertrag` steht im Laborblatt. Ist
+  die Zusammenfassung zu lang für ihr Array, meldet das Programm die Kürzung
+  selbst (Ihre Prüfung aus TODO A3).
 - Teil B: Die Zeilen der Geländeanalyse für Szenario 0 und 4 stehen im
   Laborblatt.
-- Teil C: Vorübergehende Kontrollausgaben mit `printf` am Ende von
-  `student_init()` rufen `gelaende_hoehe` mit den Werten Ihrer
-  Testfalltabelle auf; löschen Sie sie wieder, sobald alle Werte stimmen.
+- Teil C: Vorübergehende Kontrollausgaben am Ende von `student_init()`
+  rufen `gelaende_hoehe` in einer Schleife über ein Array mit den Werten
+  Ihrer Testfalltabelle auf; löschen Sie sie wieder, sobald alle Werte
+  stimmen.
   Danach vergleichen Sie die Ausgabe vor und nach dem Umbau
   (Regressionstest wie in Labor 5, unter Windows mit `fc.exe`).
 

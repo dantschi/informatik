@@ -192,6 +192,10 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
 | Telemetriezeile | Eine Ausgabezeile der Steuerung je Simulationsschritt mit festem Format; die Felder aus Labor 2 (Zeit, Höhe, Abstand, Vertikalgeschwindigkeit) stehen dauerhaft vorn, spätere Labore hängen Felder an | Telemetrie | `printf` in `student_control_logic` | L2 |
+| Landezone | Ebener Abschnitt des Geländes, mindestens `LANDEZONE_MIN_BREITE` (500 m) breit, auf dem die Sonde aufsetzen darf; ab Labor 6 bestimmt die Steuerung sie selbst aus `terrain[]` | landing zone | `zone_links`, `zone_rechts`, `zone_hoehe` | Szenario 0 ab L1; Suche L6 |
+| Ebener Abschnitt | Strecke zwischen zwei benachbarten Geländepunkten gleicher Höhe; Kandidat für eine Landezone | flat segment | `terrain[k].y == terrain[k + 1].y` | L6 |
+| Abstand über Grund | Höhe der Sonde über dem Boden darunter: bis Labor 5 über der festen Höhe der Landezone ($y - 100\,\mathrm{m}$), ab Labor 6 über der Geländehöhe an der Stelle $x$ | altitude above ground | `abstand_ueber_grund(y)` (L5), `y - gelaende_hoehe(terrain, terrain_points, x)` (L6) | L2, L5, L6 |
+| Lineare Interpolation | Wert zwischen zwei Stützstellen auf ihrer Verbindungsgeraden: $y = y_1 + (y_2 - y_1)\,(x - x_1)/(x_2 - x_1)$ | linear interpolation | `gelaende_hoehe` | L6 |
 | Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
 
 ## Qualität und Ausblick

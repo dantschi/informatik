@@ -30,7 +30,7 @@ int main(void) {
     // 6 + i Uhr (Annahme: Modul mit 400 W Nennleistung an einem Sommertag)
     double leistung[] = {18.0, 64.0, 131.0, 205.0, 262.0, 301.0,
                          327.0, 327.0, 296.0, 233.0, 152.0, 71.0};
-    int n = sizeof leistung / sizeof leistung[0];   // Anzahl der Werte
+    int n = 0;                 // TODO A1: Anzahl der Elemente mit sizeof
     double dauer = 1.0;        // Dauer eines Stundenwerts in h
     char zeile[16];            // Balken: höchstens 15 Zeichen und '\0'
 
@@ -43,18 +43,17 @@ int main(void) {
     }
 
     // TODO A1: Spitzenstunde (erste Stunde mit der größten Leistung) und
-    //   Tagesenergie in Wh mit einer Schleife über alle Werte bestimmen
-    //   und in zwei Zeilen ausgeben (Format im Laborblatt).
+    //   Tagesenergie in Wh mit Schleifen über alle Werte bestimmen und in
+    //   zwei Zeilen ausgeben (Format im Laborblatt).
     (void)dauer;
 
     // A3: Zusammenfassung als String
     char zusammenfassung[32] = "";   // Größe: Laborblatt, Teil A, Frage c)
-    int noetig = 0;                  // Rückgabewert von snprintf
     // TODO A3: den Text mit snprintf in zusammenfassung schreiben und den
-    //   Rückgabewert in noetig speichern (Format im Laborblatt).
+    //   Rückgabewert in einer Variablen noetig speichern (Format im
+    //   Laborblatt).
     printf("%s\n", zusammenfassung);
-    printf("  Laenge %d, benoetigt %d, Array %d Elemente\n",
-           (int)strlen(zusammenfassung), noetig,
-           (int)sizeof zusammenfassung);
+    // TODO A3: Wurde der Text gekürzt, die Zeile
+    //   "  gekuerzt: ... von ... Zeichen gespeichert" ausgeben.
     return 0;
 }
