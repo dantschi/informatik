@@ -65,6 +65,13 @@ def validate_file(path: Path) -> tuple[int, list[str]]:
                             "bzw. Tabulatoren, die QuizAcademy nicht übernimmt. Bedeutsame Leerzeichen als ␣ "
                             "schreiben und in der Frage erklären.",
                         )
+                    if index in TEXT_COLUMNS and "||" in value:
+                        report(
+                            records,
+                            line,
+                            f"Feld {HEADER[index]!r} enthält ||, das QuizAcademy nicht anzeigt. Das logische "
+                            "ODER als ‖ schreiben und in der Frage erklären.",
+                        )
                 if not row[0].strip():
                     report(records, line, "Frage ist leer.")
                 if row[1] != "Multiple Choice":
