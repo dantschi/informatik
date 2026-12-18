@@ -1,0 +1,330 @@
+---
+title: "Übungsblatt 6: Arrays und Strings"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 6 „Arrays & Strings“. Sie üben, Messreihen in Arrays mit Funktionen auszuwerten und zu verändern und Grenzfehler in Schleifen zu finden (Aufgabe 1), den Speicherbedarf von Strings zu bestimmen und Meldungen sicher mit `snprintf` zusammenzusetzen (Aufgabe 2), Programme mit Arrays und Strings zu verfolgen (Aufgabe 3) sowie einen String Zeichen für Zeichen zu prüfen und auszuwerten (Aufgabe 4).
+
+- **Aufgaben 1 a)–c) und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
+- **Aufgabe 1 d) sowie Aufgaben 3 und 4** sind für das Selbststudium bis Termin 7 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit, `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit, `char` belegt 1 Byte, Zeichen sind nach dem ASCII-Code codiert. Ein Array mit $n$ Elementen hat die Indizes 0 bis $n-1$. Zugriffe außerhalb der Grenzen sind undefiniertes Verhalten; geben Sie dafür kein bestimmtes Ergebnis an.
+
+## Aufgabe 1: Eine Messreihe auswerten (Übung A)
+
+Die Batteriespannung der Sonde wird alle 10 Minuten gemessen und in einem Array gespeichert (Werte in V, didaktische Annahme):
+
+```c
+double u[8] = {12.4, 12.2, 11.9, 11.6, 11.4, 12.7, 11.2, 12.3};
+```
+
+a) Schreiben Sie eine Funktion `int anzahl_unter(double werte[], int n, double grenze)`, die zurückgibt, wie viele der `n` Werte kleiner als `grenze` sind. Welchen Wert liefert `anzahl_unter(u, 8, 11.5)`?
+
+b) Schreiben Sie eine Funktion `int erster_ueber(double werte[], int n, double grenze)`, die den Index des ersten Werts zurückgibt, der größer als `grenze` ist, und $-1$, wenn es keinen solchen Wert gibt. Welche Werte liefern die Aufrufe mit den Grenzen 12,5 V und 13,0 V? Warum ist $-1$ als Rückgabewert für „nicht gefunden“ geeignet?
+
+c) Die folgende Funktion soll den Index des ersten größten Werts liefern ($n \ge 1$), enthält aber zwei Fehler. Für die Messreihe `u` liefert sie trotzdem das richtige Ergebnis. Beschreiben Sie beide Fehler. Geben Sie für jeden Fehler eine Messreihe mit drei Werten an, für die die Funktion ein falsches Ergebnis liefert, und nennen Sie das falsche und das richtige Ergebnis. Korrigieren Sie die Funktion.
+
+```c
+int index_maximum(double werte[], int n) {
+    int i_max = 0;
+    for (int i = 1; i < n - 1; i++) {
+        if (werte[i] >= werte[i_max]) {
+            i_max = i;
+        }
+    }
+    return i_max;
+}
+```
+
+d) *(Selbststudium)* Ein Begrenzer setzt jeden Messwert, der über einem Höchstwert liegt, auf diesen Höchstwert. Schreiben Sie eine Funktion `void begrenze(double werte[], int n, double max)`. Wie sieht `u` nach dem Aufruf `begrenze(u, 8, 12.0)` aus? Warum sieht der Aufrufer die Änderung, obwohl die Funktion nichts zurückgibt?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+```c
+int anzahl_unter(double werte[], int n, double grenze) {
+    int anzahl = 0;
+    for (int i = 0; i < n; i++) {
+        if (werte[i] < grenze) {
+            anzahl++;
+        }
+    }
+    return anzahl;
+}
+```
+
+`anzahl_unter(u, 8, 11.5)` liefert 2: Unter 11,5 V liegen nur 11,4 V (Index 4) und 11,2 V (Index 6). Der Wert 11,6 V liegt darüber.
+
+b)
+
+```c
+int erster_ueber(double werte[], int n, double grenze) {
+    for (int i = 0; i < n; i++) {
+        if (werte[i] > grenze) {
+            return i;      // erster Treffer: sofort zurück
+        }
+    }
+    return -1;             // kein Wert größer als grenze
+}
+```
+
+Mit 12,5 V liefert die Funktion 5 (12,7 V), mit 13,0 V liefert sie $-1$. Die Anweisung `return i;` beendet die Funktion beim ersten Treffer, die Schleife läuft dann nicht weiter. Die Zeile `return -1;` erreicht das Programm nur, wenn die Schleife alle Elemente geprüft hat, ohne einen Treffer zu finden. $-1$ eignet sich als Kennzeichen, weil es nie ein gültiger Index ist; jeder gültige Rückgabewert liegt zwischen 0 und $n-1$. Der Aufrufer muss diesen Fall prüfen, bevor er das Ergebnis als Index verwendet.
+
+c) Fehler 1: Die Schleife läuft nur bis `i < n - 1` und prüft das letzte Element `werte[n - 1]` nie. Diese Grenze gehört zum Vergleich benachbarter Elemente, nicht zum Durchlaufen aller Elemente. Der Fehler wirkt sich aus, wenn das Maximum am Ende steht: Für `{11.2, 11.8, 12.6}` liefert die Funktion 1 statt 2.
+
+Fehler 2: Der Vergleich `>=` macht bei gleichen Werten das spätere Element zum Kandidaten. Gesucht ist aber der erste größte Wert. Der Fehler wirkt sich aus, wenn das Maximum mehrfach vorkommt: Für `{12.6, 12.6, 11.0}` liefert die Funktion 1 statt 0.
+
+Für `u` liefert die fehlerhafte Funktion zufällig das richtige Ergebnis 5, weil das Maximum 12,7 V weder am Ende steht noch doppelt vorkommt. Gute Testfälle setzen deshalb gezielt ein Maximum ans Ende und gleiche Werte nebeneinander. Alle Ergebnisse mit GCC 13.3 nachgeprüft.
+
+Korrektur:
+
+```c
+int index_maximum(double werte[], int n) {    // Vorbedingung: n >= 1
+    int i_max = 0;
+    for (int i = 1; i < n; i++) {
+        if (werte[i] > werte[i_max]) {
+            i_max = i;
+        }
+    }
+    return i_max;
+}
+```
+
+d)
+
+```c
+void begrenze(double werte[], int n, double max) {
+    for (int i = 0; i < n; i++) {
+        if (werte[i] > max) {
+            werte[i] = max;
+        }
+    }
+}
+```
+
+Nach `begrenze(u, 8, 12.0)` enthält `u` die Werte `{12.0, 12.0, 11.9, 11.6, 11.4, 12.0, 11.2, 12.0}`. Der Aufrufer sieht die Änderung, weil die Funktion keine Kopie der Elemente erhält, sondern nur die Angabe, wo das Array beginnt. Jeder Zugriff `werte[i]` erreicht deshalb das Element im Array `u` des Aufrufers. Bei einem Parameter vom Typ `double` wäre das anders: Er wäre eine Kopie (Termin 5).
+
+*Typische Fehler:* `anzahl` nicht mit 0 initialisieren; in b) `return -1;` als `else`-Zweig in die Schleife setzen, sodass die Funktion schon nach dem ersten Element zurückkehrt; in c) die Funktion nur mit `u` prüfen, für die beide Fehler unsichtbar bleiben; `>=` für harmlos halten, weil der Wert derselbe ist; bei der Korrektur die Schleifengrenze auf `i <= n` ändern; in d) versuchen, das Array zurückzugeben.
+:::
+
+## Aufgabe 2: Strings (Übung B)
+
+a) Geben Sie für jede Definition `sizeof` und `strlen` an. Wo ist ein Wert nicht bestimmbar, und warum?
+
+```c
+char a[] = "Lander";
+char b[20] = "Lander";
+char c[] = "";
+char d[] = "5 V";
+char e[6] = "Lander";
+```
+
+b) Die Steuerung soll eine Akkumeldung wie `Akku 11.8 V | 100 %` in ein Array `meldung` schreiben. Die Spannung `u` (Typ `double`, 0,0 bis 99,9 V) erscheint mit einer Nachkommastelle in mindestens 4 Zeichen Breite, der Ladezustand `ladung` (Typ `int`, 0 bis 100 %) in mindestens 3 Zeichen Breite. Schreiben Sie den Aufruf von `snprintf`. Wie viele Elemente muss `meldung` mindestens haben? Begründen Sie mit einer Zählung. Was enthält `meldung`, wenn es nur 16 Elemente hat, und welchen Wert liefert `snprintf` dann für `u = 11.8` und `ladung = 100`?
+
+c) Der folgende Ausschnitt soll eine Bauteilkennung kopieren und ausgeben. Was ist falsch? Warum lässt sich die Ausgabe nicht vorhersagen? Korrigieren Sie den Ausschnitt.
+
+```c
+char quelle[] = "R47";
+char kopie[3];
+for (int i = 0; i < 3; i++) {
+    kopie[i] = quelle[i];
+}
+printf("Kennung: %s\n", kopie);
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Mit GCC 13.3 nachgeprüft, soweit bestimmbar:
+
+| Definition | `sizeof` | `strlen` | Begründung |
+|------------------------------|-------:|-------:|----------------------------------|
+| `char a[] = "Lander";` | 7 | 6 | 6 Zeichen und Nullzeichen |
+| `char b[20] = "Lander";` | 20 | 6 | Größe vorgegeben, übrige Elemente `'\0'` |
+| `char c[] = "";` | 1 | 0 | leerer String: nur das Nullzeichen |
+| `char d[] = "5 V";` | 4 | 3 | das Leerzeichen ist ein Zeichen |
+| `char e[6] = "Lander";` | 6 | – | kein Platz für `'\0'` |
+
+`e` hat genau 6 Elemente für die 6 Zeichen; C lässt das Nullzeichen in diesem Fall weg, und GCC 13.3 warnt nicht. `e` ist damit kein String. `strlen(e)` zählt über das Ende des Arrays hinaus, bis zufällig ein Byte 0 folgt: undefiniertes Verhalten, kein bestimmbarer Wert.
+
+b)
+
+```c
+char meldung[20];
+snprintf(meldung, sizeof meldung, "Akku %4.1f V | %3d %%", u, ladung);
+```
+
+`%4.1f` gibt die Spannung mit einer Nachkommastelle in mindestens 4 Zeichen aus, `%3d` den Ladezustand in mindestens 3 Zeichen, `%%` ein Prozentzeichen (Termin 2). Längster möglicher Text: `Akku ` (5 Zeichen), `%4.1f` (4), ` V | ` (5), `%3d` (3) und ` %` (2), zusammen 19 Zeichen; mit dem Nullzeichen sind es 20 Elemente.
+
+Für $0{,}0 \le u \le 99{,}9$ erzeugt `%4.1f` genau 4 Zeichen, etwa ` 9.5` oder `11.8`; für $0 \le$ `ladung` $\le 100$ erzeugt `%3d` genau 3 Zeichen. Jede Meldung hat also 19 Zeichen, und `meldung` braucht mindestens 20 Elemente.
+
+Mit 16 Elementen schreibt `snprintf` die ersten 15 Zeichen und das Nullzeichen: `meldung` enthält `Akku 11.8 V | 1`. Der Rückgabewert ist 19, die Länge des vollständigen Texts; weil $19 \ge 16$, erkennt der Aufrufer die Kürzung. Die gekürzte Meldung ist irreführend: Aus 100 % wird scheinbar 1. Beide Ergebnisse mit GCC 13.3 nachgeprüft.
+
+c) Zwei zusammenhängende Fehler: `"R47"` hat 3 Zeichen und braucht mit dem Nullzeichen 4 Elemente, `kopie` hat nur 3. Und die Schleife kopiert nur die drei Zeichen, nicht das Nullzeichen `quelle[3]`. `kopie` ist deshalb kein String. `printf` mit `%s` gibt `R47` aus und sucht dann hinter dem Array weiter nach dem Ende: undefiniertes Verhalten. Es kann zusätzliche Zeichen ausgeben, abstürzen oder zufällig richtig aussehen.
+
+Korrektur mit Kopie des Nullzeichens:
+
+```c
+char quelle[] = "R47";
+char kopie[4];
+for (int i = 0; i < 4; i++) {      // 3 Zeichen und '\0'
+    kopie[i] = quelle[i];
+}
+printf("Kennung: %s\n", kopie);    // Kennung: R47
+```
+
+Ebenso richtig ist `char kopie[4];` mit `snprintf(kopie, sizeof kopie, "%s", quelle);`, das immer ein Nullzeichen schreibt.
+
+*Typische Fehler:* in a) das Nullzeichen bei `sizeof` vergessen oder bei `strlen` mitzählen; für `e` die Länge 6 angeben; in b) `%` statt `%%` schreiben oder die Feldbreite als Höchstbreite deuten und für `ladung = 100` nur 2 Zeichen zählen; in c) nur die Arraygröße auf 4 ändern, aber weiterhin nur 3 Zeichen kopieren.
+:::
+
+## Aufgabe 3: Programme verfolgen (Selbststudium)
+
+a) Geben Sie die Ausgabe an. Führen Sie dazu eine Tabelle mit allen Elementen von `r` nach jedem Schleifendurchlauf.
+
+```c
+int r[5] = {10, 20, 30, 40, 50};
+int letzter = r[4];
+for (int i = 4; i > 0; i--) {
+    r[i] = r[i - 1];
+}
+r[0] = letzter;
+for (int i = 0; i < 5; i++) {
+    printf("%d ", r[i]);
+}
+printf("\n");
+```
+
+b) Jemand ersetzt die erste Schleife durch `for (int i = 1; i < 5; i++) { r[i] = r[i - 1]; }`. Was gibt das Programm jetzt aus? Begründen Sie, warum die Laufrichtung entscheidet.
+
+c) Geben Sie die Ausgabe an und begründen Sie jeden der vier Werte.
+
+```c
+char s[] = "Mars Lander";
+int k = 0;
+for (int i = 0; s[i] != '\0'; i++) {
+    if (s[i] == 'a') {
+        k++;
+    }
+}
+s[4] = '\0';
+printf("%d %s %zu %zu\n", k, s, strlen(s), sizeof s);
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Die Schleife läuft von hinten nach vorn und verschiebt jedes Element um eine Stelle nach rechts:
+
+| nach | `r[0]` | `r[1]` | `r[2]` | `r[3]` | `r[4]` |
+|---|---:|---:|---:|---:|---:|
+| Start | 10 | 20 | 30 | 40 | 50 |
+| `i = 4` | 10 | 20 | 30 | 40 | 40 |
+| `i = 3` | 10 | 20 | 30 | 30 | 40 |
+| `i = 2` | 10 | 20 | 20 | 30 | 40 |
+| `i = 1` | 10 | 10 | 20 | 30 | 40 |
+| `r[0] = letzter` | 50 | 10 | 20 | 30 | 40 |
+
+Ausgabe: `50 10 20 30 40 ` (mit Leerzeichen nach jeder Zahl, dann Zeilenumbruch). Das Programm rotiert das Array um eine Stelle nach rechts; der letzte Wert wurde vorher in `letzter` gesichert, weil er im ersten Durchlauf überschrieben wird. Alle Indizes liegen zwischen 0 und 4: Im ersten Durchlauf ist `i - 1 = 3`, im letzten `i - 1 = 0`.
+
+b) Ausgabe: `50 10 10 10 10 `. Von vorn nach hinten überschreibt der erste Durchlauf `r[1]` mit 10, bevor der alte Wert 20 weitergereicht wurde; jeder weitere Durchlauf kopiert diese 10 eine Stelle weiter. Beim Verschieben nach rechts muss man deshalb hinten beginnen, damit jedes Element gelesen wird, bevor es überschrieben wird. Beide Ergebnisse mit GCC 13.3 nachgeprüft.
+
+c) Ausgabe: `2 Mars 4 12`.
+
+- `k` ist 2: In `"Mars Lander"` kommt `'a'` zweimal vor (Index 1 und 6). Die Schleife läuft bis zum Nullzeichen am Index 11; `s[4] = '\0'` steht erst danach.
+- `%s` gibt `Mars` aus: Das Leerzeichen am Index 4 ist jetzt ein Nullzeichen, und die Ausgabe endet dort. Die Zeichen `Lander` stehen weiterhin im Array, `s[5]` ist noch `'L'`, werden aber nicht mehr ausgegeben.
+- `strlen(s)` ist 4: Gezählt wird bis zum ersten Nullzeichen.
+- `sizeof s` ist 12: 11 Zeichen plus Nullzeichen; die Größe des Arrays ändert sich durch die Zuweisung nicht.
+
+*Typische Fehler:* in a) `r[4]` nicht sichern oder die Tabelle von vorn nach hinten führen; in c) `k` erst nach der Verkürzung zählen und 1 angeben oder für `sizeof` die neue Länge annehmen.
+:::
+
+## Aufgabe 4: Bauteilkennung prüfen (Selbststudium)
+
+Eine Bauteilkennung besteht aus einem der Großbuchstaben `R`, `C` oder `L`, gefolgt von 1 bis 4 Ziffern, etwa `R470` (Widerstand) oder `C10` (Kondensator), und enthält sonst keine Zeichen. Die Ziffern `'0'` bis `'9'` haben im ASCII-Code aufeinanderfolgende Codes von 48 bis 57.
+
+a) Schreiben Sie eine Funktion `int ist_gueltig(char k[])`, die 1 zurückgibt, wenn der String `k` eine gültige Kennung ist, sonst 0. Verwenden Sie keine Funktionen aus `<string.h>`.
+
+b) Geben Sie mindestens sechs Testfälle mit erwartetem Ergebnis an: zwei gültige, darunter einen mit 4 Ziffern, und vier ungültige, die jeweils eine andere Regel verletzen.
+
+c) Schreiben Sie eine Funktion `int kennwert(char k[])`, die für eine gültige Kennung den Zahlenwert der Ziffern liefert, für `"R470"` also 470. Vorbedingung: `ist_gueltig(k)` ist 1. Wie ergibt sich aus dem Zeichen `'7'` die Zahl 7?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+```c
+int ist_gueltig(char k[]) {
+    if (k[0] != 'R' && k[0] != 'C' && k[0] != 'L') {
+        return 0;                      // erster Buchstabe falsch
+    }
+    int ziffern = 0;
+    for (int i = 1; k[i] != '\0'; i++) {
+        if (k[i] < '0' || k[i] > '9') {
+            return 0;                  // keine Ziffer
+        }
+        ziffern++;
+        if (ziffern > 4) {
+            return 0;                  // mehr als 4 Ziffern
+        }
+    }
+    return ziffern >= 1;               // mindestens eine Ziffer
+}
+```
+
+Die Funktion prüft zuerst das erste Zeichen. Beim leeren String ist `k[0]` das Nullzeichen, das weder `R` noch `C` noch `L` ist; die Funktion liefert 0, ohne hinter das Array zu greifen. Die Schleife beginnt beim Index 1 und endet am Nullzeichen; jedes Zeichen muss eine Ziffer sein. Weil die Ziffern aufeinanderfolgende Codes haben, prüft `k[i] < '0' || k[i] > '9'`, ob ein Zeichen keine Ziffer ist. Der Ausdruck `ziffern >= 1` hat den Wert 1 oder 0 und ist damit selbst der Rückgabewert. Die Schleife greift nur auf Elemente bis zum Nullzeichen zu, also nie hinter den String.
+
+b) Mit GCC 13.3 ausgeführt:
+
+| Eingabe | Ergebnis | geprüfte Regel |
+|---|---:|---|
+| `"R470"` | 1 | Normalfall |
+| `"L1"` | 1 | Grenze: eine Ziffer |
+| `"R1000"` | 1 | Grenze: vier Ziffern |
+| `"R12345"` | 0 | fünf Ziffern |
+| `"R"` | 0 | keine Ziffer |
+| `"X10"` | 0 | falscher Buchstabe |
+| `"r10"` | 0 | Kleinbuchstabe: `'r'` hat einen anderen Code als `'R'` |
+| `"R4a"` | 0 | Zeichen, das keine Ziffer ist |
+| `""` | 0 | leerer String |
+
+c)
+
+```c
+int kennwert(char k[]) {               // Vorbedingung: ist_gueltig(k) == 1
+    int wert = 0;
+    for (int i = 1; k[i] != '\0'; i++) {
+        wert = wert * 10 + (k[i] - '0');
+    }
+    return wert;
+}
+```
+
+`'7' - '0'` ist $55 - 48 = 7$: Weil die Ziffern aufeinanderfolgende Codes haben, ergibt der Abstand zum Code von `'0'` den Ziffernwert. Für `"R470"` entstehen nacheinander $0 \cdot 10 + 4 = 4$, $4 \cdot 10 + 7 = 47$ und $47 \cdot 10 + 0 = 470$. Mit 4 Ziffern bleibt das Ergebnis höchstens 9999 und passt in `int`.
+
+*Typische Fehler:* in a) beim ersten falschen Zeichen nicht sofort 0 zurückgeben, sondern weiterzählen; die Ziffern mit `k[i] >= 0 && k[i] <= 9` prüfen, also mit den Zahlen statt den Zeichen; den Fall „keine Ziffer“ vergessen, sodass `"R"` als gültig gilt; in c) `k[i]` direkt addieren und für `"R470"` einen viel zu großen Wert erhalten.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|----------------|----------------------------------------|------------|
+| 1 | Arrays mit Schleifen in Funktionen verarbeiten, Grenzen einhalten | Zählen mit Bedingung (a); Suche mit vorzeitigem `return` und Kennwert $-1$, der nie ein gültiger Index ist (b); zwei Fehler diagnostizieren, die für die gegebene Messreihe unsichtbar bleiben, und je eine Messreihe konstruieren, die sie sichtbar macht (c); Änderung des Originals begründen (d) | a)–c) 15 min + 10 min Besprechung; d) im Selbststudium, ca. 10 min |
+| 2 | Speicherbedarf von Strings bestimmen, Meldungen sicher zusammensetzen | Größe und Länge unterscheiden, auch für den leeren String und ein Array ohne Nullzeichen (a); Zeichenzahl eines Formatstrings aus Feldbreiten und Wertebereichen bestimmen, Kürzung und Rückgabewert vorhersagen (b); fehlendes Nullzeichen als Ursache undefinierter Ausgabe erkennen (c) | 15 min + 10 min Besprechung |
+| 3 | Programme mit Arrays und Strings verfolgen | Laufrichtung beim Verschieben begründen; Wirkung eines eingefügten Nullzeichens auf `%s`, `strlen` und `sizeof` unterscheiden | 20 min + 5 min am Rechner |
+| 4 | String Zeichen für Zeichen prüfen und auswerten | Regeln in Bedingungen übersetzen, Schleife am Nullzeichen beenden, Grenzfälle als Testfälle wählen; Ziffernwert aus dem Zeichencode und Stellenwert ableiten | 30 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen Mittelwert, Maximum mit Index, den steilsten Abschnitt und das Skalieren eines Arrays; Aufgabe 1 überträgt diese Muster auf Zählen, Suchen mit Abbruch und Begrenzen; Aufgabe 1 c) verlangt die Fehlerdiagnose an fremdem Code mit Fehlern, die nicht auf den Folien stehen (falsche Schleifengrenze aus dem Nachbarvergleich, `>=` bei gleichen Werten), und das gezielte Wählen von Testfällen. Die Folien bestimmen die Größe für `Treibstoff: %4d l`; Aufgabe 2 b) ergänzt eine Gleitkommaangabe, `%%` und die Vorhersage einer Kürzung. Labor 6 beginnt mit einem eigenständigen Programm zu einer anderen Messreihe (Solarertrag mit Maximum, Summe über einen Teil der Indizes, einem aus Zeichen aufgebauten Balken und einer Kürzung, die das Programm selbst erkennt); die Denkschritte dort ergänzen die Aufgaben hier, statt sie zu wiederholen. Aufgabe 2 a) und c) enthalten undefiniertes Verhalten; als Lösung wird nur verlangt, es zu erkennen, nicht eine bestimmte Programmreaktion. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::

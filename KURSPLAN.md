@@ -270,6 +270,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 6 – Arrays & Strings
 
+- **Materialien:** [Folien](vorlesungen/06_arrays_strings.qmd) (31 Folien), [Übungsblatt 6](labs/uebungen/lab_06_arrays_strings.qmd), [Quiz zu Termin 6](quizacademy/termin_06.csv) (Einsatz zu Beginn von Termin 7); Abbildung zum Speicherlayout aus `code/abbildungen/array_speicher.py`
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 55 · Übungen 50 · Abschluss 10 min
 - **Inhalte:** Speicherlayout von Arrays; Indizes und Grenzprüfung (Bounds Checking); Strings (`char`-Arrays)
 - **Projektbezug:** Gelände-Scan: das Array `terrain[]` verstehen und durchsuchen; Strings für Statusmeldungen nutzen
@@ -277,13 +278,17 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Arrays deklarieren, initialisieren und mit Schleifen verarbeiten und dabei die Indexgrenzen 0 bis $n-1$ einhalten;
   - das zusammenhängende Speicherlayout eines Arrays skizzieren und begründen, warum ein Zugriff außerhalb der Grenzen in C nicht automatisch erkannt wird;
   - Strings als `char`-Arrays mit abschließendem Nullzeichen erklären, den benötigten Speicher bestimmen und Statusmeldungen sicher zusammensetzen.
-- **Einstiegsfrage:** Ein Geländeprofil ist in einem Array mit 7 Messpunkten gespeichert, die Positionen sind von 0 bis 6 nummeriert. Ein Programm liest versehentlich den Wert an Position 7. Was passiert?
+- **Einstiegsfrage:** Ein Programm speichert die Höhen von 9 Geländepunkten lückenlos hintereinander, nummeriert von 0 bis 8 (Standardgelände der Engine). Durch einen Tippfehler liest es den Wert Nummer 9. Was passiert? (A Abbruch mit Fehlermeldung, B Wert 0, C kein Übersetzen, D etwas anderes)
   - Auflösung: In C ist das Verhalten undefiniert. Es gibt keine automatische Prüfung; das Programm kann einen zufälligen Wert lesen, abstürzen oder scheinbar korrekt laufen. Grenzprüfungen sind Aufgabe des Programms.
   - Typische Fehlvorstellungen: Es erscheine eine Fehlermeldung wie in Python oder Java; der Wert sei 0.
 - **Theorie mit eingestreuten Übungen:**
-  1. Arrays deklarieren und initialisieren, Indizes, Speicherlayout, Arrays als Funktionsparameter mit Längenangabe; Auflösung der Einstiegsfrage (30 min) → Übung A: Mittelwert und Anzahl der Werte über einer Schwelle in einer Messreihe bestimmen; eine Schleife mit `<=` als Fehler erkennen (25 min)
-  2. Strings als `char`-Arrays, Nullzeichen, `strlen`, `snprintf` (25 min) → Übung B: Speicherbedarf für Zeichenketten bestimmen; Statusmeldung mit `snprintf` zusammensetzen; Fehler bei fehlendem Nullzeichen finden (25 min)
-- **Fachliche Festlegungen:** Indexüberschreitungen sind undefiniertes Verhalten; Lösungen geben dafür keine konkrete Ausgabe an. Ein als Parameter übergebenes Array kennt seine Länge nicht; die Länge wird mit übergeben. Labor 6 verwendet bereits den Strukturtyp `Point` mit Komponentenzugriff (`terrain[i].y`); der Zugriff wird hier und in der Laboranleitung kurz gezeigt, die Strukturen selbst folgen in Termin 8.
+  1. Arrays deklarieren und initialisieren, Indizes, Speicherlayout, Anzahl mit `sizeof`, Zugriffe außerhalb der Grenzen und Grenzprüfung, Muster Maximum mit Index und Nachbarvergleich (Zaunpfahl), Arrays als Funktionsparameter mit Anzahl der Elemente, die Funktion arbeitet auf dem Original, das Gelände `terrain[]` der Engine; Auflösung der Einstiegsfrage (30 min) → Übung A: Für eine Messreihe der Batteriespannung Funktionen für die Anzahl der Werte unter einer Grenze und den Index des ersten Werts über einer Grenze (−1, wenn keiner) schreiben; in einer Funktion für den Index des Maximums die Schleifengrenze `n - 1` und `>=` bei gleichen Werten finden und mit selbst gewählten Messreihen belegen (25 min)
+  2. Strings als `char`-Arrays, Nullzeichen, `sizeof` und `strlen`, Durchlaufen bis zum Nullzeichen, `%s`, keine Zuweisung und kein Vergleich mit `==`, `snprintf` mit Kürzung und Rückgabewert, nötige Arraygröße bestimmen (25 min) → Übung B: `sizeof` und `strlen` für fünf Definitionen bestimmen; Akkumeldung mit `snprintf`, nötige Größe und Kürzung vorhersagen; fehlendes Nullzeichen beim Kopieren finden (25 min)
+- **Bezug zu den Vorjahresfolien:** Übernommen sind Ideen, nicht Texte oder Bilder: Speicherbild mit Adressrechnung Start plus Index mal Elementgröße, Index als Abstand vom Anfang, Grenzfehler mit realen Beispielen (Heartbleed, Absturz durch ein Treiberupdate 2024), Muster Maximum, Nullzeichen als Endmarke und die Falle Länge gegenüber Größe. Zweidimensionale Arrays, `strcpy`/`strcmp`, `scanf` mit `%s` und Kommandozeilenargumente des Vorjahres entfallen, weil sie weder Gliederung noch Labor brauchen; neu ist `snprintf`.
+- **Zeitreserve:** Der Abschnitt Arrays ist mit 30 min knapp. Bei Zeitmangel werden „Grenzfehler in der Praxis“ und „Muster: Nachbarn vergleichen“ nur kurz gezeigt; „Die Funktion arbeitet auf dem Original“ und „Das Gelände der Engine“ bleiben, weil Labor 6 darauf aufbaut.
+- **Selbststudium:** Übungsblatt 6, Aufgabe 1 d) (Messwerte begrenzen, Änderung des Originals begründen), 3 (Programme mit Arrays und Strings verfolgen: Rotation, Laufrichtung, eingefügtes Nullzeichen) und 4 (Bauteilkennung Zeichen für Zeichen prüfen, Zahlenwert aus Ziffern), zusammen etwa 60 min auf Papier und 15 min am Rechner; vor Labor 6 Startcode laden und die eigenen Dateien aus Labor 5 bereithalten
+- **Übungen:** bewusst wenige, klausurähnliche Aufgaben ohne Rechner; sie unterscheiden sich vom eigenständigen Programm in Labor 6, Teil A (Solarertrag mit Maximum, Teilsumme über Indizes, Balken aus Zeichen und im Programm erkannter Kürzung).
+- **Fachliche Festlegungen:** Indexüberschreitungen sind undefiniertes Verhalten; Lösungen geben dafür keine konkrete Ausgabe an. Ein als Parameter übergebenes Array kennt die Anzahl seiner Elemente nicht; sie wird mit übergeben. Begriffe: „Anzahl der Elemente“ für Arrays, „Größe“ für den Speicherbedarf in Byte (`sizeof`), „Länge“ für die Zahl der Zeichen eines Strings (`strlen`). Labor 6 verwendet bereits den Strukturtyp `Point` mit Komponentenzugriff (`terrain[i].y`); der Zugriff wird hier (Folie „Das Gelände der Engine“) und in der Laboranleitung kurz gezeigt, die Strukturen selbst folgen in Termin 8. Arrays als Parameter: Die Folien sagen, die Funktion erhalte „die Angabe, wo das Array beginnt“, und verweisen für Zeiger auf Termin 7; `const` folgt in Termin 8. Im Kurs heißt der Datentyp Array, nicht Feld (Glossar).
 - **Literatur (Gliederung):** Kap. 9 Arrays und Zeiger (Abschnitt Arrays), Kap. 9 Zeichenketten (Strings)
 - **Prüfungsbezug:** Array-Verarbeitung mit Schleifen schreiben; Grenzfehler erkennen; Speicherbedarf von Strings bestimmen.
 
@@ -421,7 +426,7 @@ Erhaltenswert sind dagegen viele Aufgabenideen. Der Plan übernimmt sie an der S
 | Zweipunktregler, Reserve-Warnung mit `&&`, Flugphase mit `switch` | Labor 3 |
 | Treibstoffprognose mit `for`, Sturzsimulation mit `while`, Balkengrafik mit innerer Schleife | Labor 4 |
 | Hilfsfunktionen mit Bodentest („Unit-Test“), Bremsweg, Modul mit Header und Include-Guard | Labor 5 |
-| Landezone im Gelände suchen, Zaunpfahlfehler, Mindestbreite der Zone | Labor 6 und 9 |
+| Landezone im Gelände suchen, Off-by-one-Fehler, Mindestbreite der Zone | Labor 6 und 9 |
 | Flight Recorder: Ringpuffer aus Strukturen, chronologische CSV-Ausgabe mit Rückwärtszeit | Labor 8 |
 | Flugphasen-Automat (Anflug, senkrechtes Sinken, Präzisionslandung) | Labor 9 und 10 |
 | Speichersparender Datensatz mit `int8_t` und Begrenzung des Wertebereichs | Labor 10 (Zusatz) |
@@ -488,7 +493,7 @@ Szenario 1 trennt Regler nach der Flugdauer: Im senkrechten Flug beträgt der Ve
 | 3 | 3 | T3 | Zweipunktregler mit Hysterese, Reserve-Warnung | — |
 | 4 | 4 | T4 | Vorflugprognose in `student_init()`: Reichweite des Treibstoffs, Aufprall ohne Bremsen | — |
 | 5 | 5 | T5 | Physikfunktionen mit Spezifikation im Modul; Regler nach Bremsweg | `lander_physik.c`, `lander_physik.h` |
-| 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext | — |
+| 6 | 6 | T6 | Geländeanalyse: Landezone, Geländehöhe unter der Sonde; Statustext zur Landezone vor dem Flug | — |
 | 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
 | 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
 | 9 | 9 | T8, T9 | Zustandsautomat; Landezonen als Array von Strukturen, Auswahl durch Suche; Entwurf beginnt | — |
@@ -572,13 +577,16 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 6 – Scan the Planet (Woche 6, 2 UE)
 
+- **Materialien:** [Laborblatt](labs/lab_06_scan_the_planet.qmd) mit Musterlösung; Startcode mit Programm `solarertrag.c`, ergänzter vorgegebener Header `lander_physik.h` (neue Funktion `gelaende_hoehe`) und Aufholstand (Pflichtstand Labor 5) unter `code/labs/lab_06_scan_the_planet/`
 - **Voraussetzung:** Termin 6 (Arrays, Grenzen, Zeichenketten, `snprintf`); Zugriff auf `terrain[i].x` und `terrain[i].y` erklärt das Laborblatt lokal, Strukturen folgen in Termin 8
-- **Teil A (Vorschlag, eigenständiges Programm):** `messreihe.c`: Spannungswerte einer Messreihe in einem initialisierten Array; Mittelwert, Maximum mit Index und Anzahl der Werte unter einer Schwelle mit Schleifen über $0$ bis $n-1$; eine Zusammenfassung mit `snprintf` in einem `char`-Array passender Größe bilden und ausgeben
-- **Pflichtkern:** In `student_init()` das Gelände `terrain[]` auswerten: ebene Abschnitte finden (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`), in Arrays für linke Grenze, rechte Grenze und Höhe speichern und den breitesten als Landezone bestimmen. Eine Funktion für die Geländehöhe unter der Sonde (lineare Interpolation zwischen zwei Punkten) ersetzt die feste Bodenhöhe aus Labor 2 im Abstand über Grund. Ein Statustext für die Telemetrie entsteht mit `snprintf` in einem `char`-Array passender Größe.
-- **Zusatz:** Szenario 4 (drei ebene Abschnitte, einer zu schmal) prüfen; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten in einem Array
-- **Ausbaustufe:** Geländeanalyse und Geländehöhe; Statustext in der Telemetrie
-- **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler („Zaunpfahlfehler“) vermeiden
-- **Ergebnis:** Landezone und Geländehöhe für Szenario 0 und 4 korrekt, kontrolliert an den im Blatt angegebenen erwarteten Ausgaben
+- **Teil A (eigenständiges Programm, 22 min):** `solarertrag.c`: 12 Stundenwerte der Leistung eines Solarmoduls (6 bis 18 Uhr, didaktische Annahme) in einem initialisierten Array; Anzahl mit `sizeof` selbst bestimmen, Spitzenstunde als Maximum mit Index, Tagesenergie 2387 Wh; Frage nach dem Anteil vor 12 Uhr (Indizes 0 bis 5, 981 Wh, etwa 41 %; mit `<=` 1308 Wh) als Off-by-one-Frage; eine Funktion `balken(char text[], int groesse, int laenge)` mit Grenzprüfung und Nullzeichen; eine Zusammenfassung mit `snprintf` in ein vorgegebenes Array mit 32 Elementen, das Programm erkennt die Kürzung selbst am Rückgabewert, die nötige Größe für die Werte dieses Tages ist 36
+- **Pflichtkern (Mars Lander):** Teil B (21 min) in `student_init()`: Geländepunkte als Kontrollausgabe (falls Zeit), ebene Abschnitte (benachbarte Punkte mit gleicher Höhe, Schleifengrenze `terrain_points - 1`) in drei Arrays für linke und rechte Grenze und Höhe mit `GELAENDE_MAX` Elementen, breitesten Abschnitt als Landezone wählen und mit `LANDEZONE_MIN_BREITE` vergleichen; die Zone steht in globalen Variablen `zone_gefunden`, `zone_links`, `zone_rechts`, `zone_hoehe`, ein Statustext mit `snprintf` wird einmal vor dem Flug ausgegeben. Teil C (19 min): `gelaende_hoehe(Point gelaende[], int n, double x)` im Modul `lander_physik` (lineare Interpolation, Fehlerwert −1,0 außerhalb des Geländes) nach vorgegebener Spezifikation, Kontrollwerte aus einem Array `test_x[]` mit einer Schleife ausgeben; Abstand im Flug und Vorflugprognose rechnen damit; Regressionstest: Szenario 0 und 1 byte-gleich, Szenario 4 ändert sich (Bremsbeginn 17,0 s statt 18,7 s)
+- **Zusatz (Teil D):** Entfernung zu den Zonen in Szenario 4; Geländeprofil als Zeichengrafik; gleitender Mittelwert der letzten Geschwindigkeiten durch Verschieben im Array
+- **Kontrolle:** erwartete Ausgaben im Blatt (Programm aus Teil A vollständig, Geländeanalyse und Statustext für Szenario 0 und 4, Endzustände); die Aufholstand-Entscheidung fällt an der erwarteten Ausgabe des Labor-5-Stands (66,3 s, 1276 l bzw. 76 l). Der Off-by-one-Fehler `k < terrain_points` ist an keiner Ausgabe zu erkennen, weil `terrain` 32 Elemente hat; Frage B a) und die Ergebnissicherung decken ihn auf.
+- **Ausbaustufe:** Geländeanalyse mit Landezone in globalen Variablen; Statustext zur Landezone vor dem Flug; Abstand über dem tatsächlichen Gelände. Die Telemetriezeile bleibt unverändert; `abstand_ueber_grund` und `LANDEZONE_HOEHE` verwendet die Lösung nicht mehr, sie bleiben im Header erhalten.
+- **Didaktisches Ziel:** Datenanalyse an einem Array, das die reale Welt repräsentiert; Grenzfehler (Off-by-one-Fehler, „Zaunpfahlfehler“) vermeiden
+- **Ergebnis:** Programm aus Teil A, das die Kürzung selbst meldet; Landezone 2500–3500 m (Szenario 0) und 4300–5500 m in 200 m Höhe (Szenario 4); gleiche Landung in Szenario 0 und 1 wie in Labor 5
+- **Hinweis für spätere Labore:** Labor 7 baut die Suche auf eine Funktion mit Ausgabeparametern um und nutzt dafür die Variablen `zone_*`; Labor 9 macht aus den drei parallelen Arrays ein Array von Strukturen.
 - **Bezug zum Vorjahr:** Echtes Gelände statt erfundener Strahlungs- und Rasterdaten. Das Kommandomenü mit `strcmp` entfällt; Zeichenketten werden für Statustexte genutzt.
 
 ### Labor 7 – Sanftes Aufsetzen (Woche 7, 2 UE)

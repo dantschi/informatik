@@ -106,6 +106,17 @@ class ValidateQuizTests(unittest.TestCase):
         row[4] = "|␣␣-2.5|"
         self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
 
+    def test_double_pipe_must_be_replaced(self):
+        for index in [0, 2, 10]:
+            with self.subTest(index=index):
+                row = valid_question()
+                row[index] = "Wert von a || b?"
+                _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+                self.assertTrue(any("||" in e and "‖" in e for e in errors))
+        row = valid_question()
+        row[0] = "Wert von a ‖ b? (‖ steht für das logische ODER)"
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
     def test_malformed_quoting_fails_with_location(self):
         path = self.directory / "broken.csv"
         path.write_text(";".join(quiz.HEADER) + '\n"nicht abgeschlossen', encoding="utf-8")

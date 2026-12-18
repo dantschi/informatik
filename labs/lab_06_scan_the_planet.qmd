@@ -1,0 +1,741 @@
+---
+title: "Labor 6: Scan the Planet"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Bisher kennt Ihr Bordcomputer für den Boden nur eine Zahl: Die Landezone liegt in $100\,\mathrm{m}$ Höhe, und `abstand_ueber_grund` rechnet überall damit. Das stimmt nur in Szenario 0 und 1 und nur, solange die Sonde senkrecht über der Landezone sinkt. Heute tastet Ihre Steuerung das Gelände ab. Die Engine stellt es als Array `terrain[]` aus Geländepunkten bereit. Vor dem Flug sucht die Steuerung darin die ebenen Abschnitte, wählt eine Landezone und beschreibt sie in einem Statustext (Teil B). Danach berechnet eine neue Funktion die Geländehöhe unter der Sonde, und der Regler bremst über dem tatsächlichen Boden statt über einer angenommenen Höhe (Teil C). Zum Einstieg werten Sie in einem kleinen eigenständigen Programm die Stundenwerte eines Solarmoduls aus (Teil A).
+
+Nach diesem Labor können Sie
+
+- die Werte eines Arrays mit Schleifen über die Indizes 0 bis $n-1$ auswerten (Summe, Maximum mit Index) und die Anzahl der Elemente mit `sizeof` bestimmen,
+- benachbarte Elemente vergleichen, die Schleifengrenze $n-1$ begründen und Off-by-one-Fehler (Zaunpfahlfehler) erkennen, auch solche, die in keiner Ausgabe auffallen,
+- Strings in `char`-Arrays schreiben, den Speicherbedarf einschließlich Nullzeichen bestimmen und Texte mit `snprintf` sicher zusammensetzen,
+- eine Funktion mit einem Array und der Anzahl seiner Elemente als Parametern nach einer Spezifikation implementieren und sie mit Handrechnung, Kontrollausgaben und Regressionstest prüfen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand prüfen, Gelände lesen, Testfalltabelle | zu Hause, ca. 20 min |
+| A | Eigenständiges Programm: Ertrag eines Solarmoduls | 22 min |
+| B | Gelände auswerten: ebene Abschnitte, Landezone, Statustext | 21 min |
+| C | Geländehöhe unter der Sonde, Regressionstest | 19 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre Dateien `student_control.c` und `lander_physik.c` aus Labor 5, das Startcode-Paket [lab_06_scan_the_planet-startcode.zip](lab_06_scan_the_planet-startcode.zip) und Termin 6 der Vorlesung (Arrays anlegen und durchlaufen, Indizes und Grenzen, `sizeof`, Maximum mit Index, Nachbarn vergleichen, Arrays als Funktionsparameter, Strings mit Nullzeichen, `strlen`, `snprintf`). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 5. In Szenario 0 startet die Sonde bei $x = 3000\,\mathrm{m}$ in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone, die von $2500$ bis $3500\,\mathrm{m}$ reicht und $100\,\mathrm{m}$ hoch liegt; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Szenario 4 hat denselben Startzustand, aber ein anderes Gelände: Die Sonde startet dort über einem Hang. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben und verbraucht $p\,\mathrm{l/s}$; die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$. Als Landung zählt ein Aufsetzen auf einem ebenen Abschnitt von mindestens $500\,\mathrm{m}$ Breite mit weniger als $40\,\mathrm{m/s}$ Vertikal- und weniger als $20\,\mathrm{m/s}$ Horizontalgeschwindigkeit.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_06_scan_the_planet-startcode.zip](lab_06_scan_the_planet-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 5, etwa nach `C:\DHBW\Info1`.
+2. Kopieren Sie Ihre eigenen Dateien `student_control.c` und `lander_physik.c` aus Labor 5 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferten Dateien, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_06_scan_the_planet/starter
+   cp ../../lab_05_flugcomputer/starter/student_control.c .
+   cp ../../lab_05_flugcomputer/starter/lander_physik.c .
+   ```
+
+   Kopieren Sie `lander_physik.h` **nicht**. Das Paket enthält eine ergänzte Fassung mit der neuen Funktion `gelaende_hoehe`; die drei Deklarationen aus Labor 5 sind darin unverändert. Haben Sie in Labor 5 die Zusatzaufgabe Level 2 bearbeitet, steht in Ihrer `lander_physik.c` die Funktion `bremszeit`: Übertragen Sie dann ihre Deklaration mit Spezifikation aus Ihrer alten `lander_physik.h` in die neue, unter die vorgegebenen Deklarationen.
+3. Übersetzen Sie Ihren Stand mit dem Befehl aus Labor 5 und starten Sie Szenario 0 und 1:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation
+   ./lander --ohne-animation --szenario 1
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows lautet der Programmaufruf `.\lander.exe --ohne-animation`. Ihr Stand aus Labor 5 ist vollständig, wenn er ohne Meldung übersetzt und Szenario 0 so beginnt und endet (die Zeilen dazwischen sind hier ausgelassen):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+     Brenndauer bei Vollgas: 300.0 s
+     Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0
+   ...
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 66.3 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -22.0 | Fuel: 1276
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Szenario 1 endet ebenso, aber mit `Fuel: 76`. Ausgaben aus den Zusatzaufgaben von Labor 5 enthalten die erwarteten Ausgaben dieses Blatts nicht; entfernen Sie sie oder kommentieren Sie sie aus, bevor Sie vergleichen. Das gilt besonders für die Zeile `Bremsbeginn ...` aus Labor 5, Level 3: Sie rechnet mit der festen Höhe von $100\,\mathrm{m}$ und ist nach Teil C in Szenario 4 falsch. Weicht eine der gezeigten Zeilen ab, fehlt eine, oder lässt sich Ihr Stand nicht übersetzen, ist er unvollständig. Verwenden Sie dann die beiden mitgelieferten Dateien `student_control.c` und `lander_physik.c` aus dem ZIP-Archiv: Sie sind der Aufholstand, also der Pflichtstand von Labor 5, und enthalten zusätzlich TODOs für dieses Labor.
+4. Lesen Sie Teil A und den Abschnitt „Das Gelände in `terrain[]`“ vor Teil B. Rechnen Sie dann mit der Formel aus Teil C und der Geländetabelle vor Teil B von Hand aus, welche Höhe `gelaende_hoehe` im Gelände von Szenario 0 an diesen Stellen liefern muss, und notieren Sie die Ergebnisse mit Einheit in einer Testfalltabelle wie in Labor 5: $x = 3000$, $2250$, $4600$, $2500$, $7000$, $7100$ und $-10\,\mathrm{m}$. Den Wert für $x = 3000\,\mathrm{m}$ in Szenario 4 finden Sie zur Kontrolle in Teil C.
+
+Teil A bearbeiten Sie in `solarertrag.c`, Teil B in `student_control.c`, Teil C in `lander_physik.c` und `student_control.c`. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihren eigenen Dateien.
+
+## Arbeitsweise im Labor
+
+Sie arbeiten wie in den Laboren 1 bis 5 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in den Dateien einer Person; die andere Person übernimmt am Ende `student_control.c` und `lander_physik.c` in ihr eigenes Paket, denn Labor 7 baut auf beiden auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+
+## Teil A: Ertrag eines Solarmoduls
+
+Ein Datenlogger hat an einem Sommertag die Leistung eines Solarmoduls aufgezeichnet, je Stunde einen Mittelwert in ganzen Watt. Das eigenständige Programm `solarertrag.c` wertet diese Stundenwerte aus: Es zeigt sie als Balkendiagramm aus Zeichen, sucht die Stunde mit der größten Leistung, berechnet die Energie des Tages und setzt eine Zusammenfassung als String zusammen. Mit dem Mars Lander hat es nichts zu tun.
+
+Die Werte stehen in einem initialisierten Array `leistung` mit 12 Elementen. Element `i` ist die mittlere Leistung in der Stunde ab $6 + i$ Uhr: `leistung[0]` gilt von 6 bis 7 Uhr, `leistung[11]` von 17 bis 18 Uhr. Die Werte sind für die Aufgabe gewählt (Annahme: Modul mit $400\,\mathrm{W}$ Nennleistung). Weil jeder Wert eine Stunde lang gilt, liefert die Stunde $i$ die Energie $P_i \cdot 1\,\mathrm{h}$, und die Energie des Tages ist
+$$
+E = \sum_{i=0}^{n-1} P_i \cdot 1\,\mathrm{h}, \qquad \text{Einheit: } \mathrm{W} \cdot \mathrm{h} = \mathrm{Wh}.
+$$
+
+Öffnen Sie in VS Code den Ordner `lab_06_scan_the_planet/starter`. Das Gerüst lässt sich übersetzen; die Schritte sind im Code als TODO A1 bis A3 markiert. Übersetzt und gestartet wird das Programm allein, ohne Engine (Windows: `.\solarertrag.exe`):
+
+```bash
+gcc -std=c17 -Wall -Wextra solarertrag.c -o solarertrag
+./solarertrag
+```
+
+Das Gerüst gibt nur die Kopfzeile `Solarmodul: 0 Stundenwerte ab 6 Uhr` und eine leere Zeile aus, denn die Anzahl `n` der Elemente ist noch vorläufig 0.
+
+1. **Anzahl, Spitzenstunde und Tagesenergie (TODO A1).** Ersetzen Sie die vorläufige 0 in `int n = 0;` durch die Anzahl der Elemente von `leistung`, berechnet mit `sizeof` aus der Größe des Arrays und der Größe eines Elements (Termin 6). Bestimmen Sie dann hinter der Tabellenschleife mit Schleifen den Index `i_max` der ersten Stunde mit der größten Leistung (Muster „Maximum mit Index“) und die Tagesenergie in Wh (Muster „Summe“). Verwenden Sie für die Dauer eines Stundenwerts die Variable `dauer` und löschen Sie die Zeile `(void)dauer;`. Geben Sie beide Ergebnisse mit diesen Formatstrings aus:
+
+   ```c
+   "Spitzenstunde: %d Uhr mit %.0f W\n"
+   "Tagesenergie: %.0f Wh\n"
+   ```
+
+2. **Balken (TODO A2).** Schreiben Sie den Rumpf der Funktion `balken` nach der Spezifikation über der Funktion: höchstens `groesse - 1` Zeichen `'#'`, danach das Nullzeichen. Die Funktion schreibt in das Array des Aufrufers, denn ein Array als Parameter wird nicht kopiert (Termin 6); ihre Größe kennt sie nur aus dem Parameter `groesse`. Löschen Sie die Zeilen mit `(void)`. Die Tabellenschleife in `main` ist vorgegeben: Sie zeichnet ein Zeichen je volle $25\,\mathrm{W}$ in das Array `zeile` und gibt es mit `%s` aus.
+3. **Zusammenfassung (TODO A3).** Schreiben Sie mit `snprintf` den Text mit dem ersten Formatstring unten in das Array `zusammenfassung`; die Argumente sind die Leistung in der Spitzenstunde, deren Uhrzeit und die Tagesenergie. Geben Sie als Größe `sizeof zusammenfassung` an und speichern Sie den Rückgabewert in einer Variablen `noetig` vom Typ `int`. Die Ausgabe des Strings mit `%s` ist vorgegeben. Ergänzen Sie dahinter eine Prüfung, die eine Kürzung erkennt (Termin 6, Folie „Zu wenig Platz erkennen“), und geben Sie nur dann eine Meldung mit dem zweiten Formatstring aus; die Argumente sind die Länge des gespeicherten Strings (`strlen`) und der Rückgabewert:
+
+   ```c
+   "Spitze %.0f W um %d Uhr, Tag %.0f Wh"
+   "  gekuerzt: %d von %d Zeichen gespeichert\n"
+   ```
+
+   `strlen` liefert wie `sizeof` den Typ `size_t`; wandeln Sie beide mit `(int)` um, bevor Sie sie mit `int`-Werten vergleichen oder mit `%d` ausgeben.
+4. Übersetzen Sie ohne Warnung und starten Sie. Die erwartete Ausgabe ist
+
+   ```text
+   Solarmodul: 12 Stundenwerte ab 6 Uhr
+    6 Uhr   18 W |
+    7 Uhr   64 W |##
+    8 Uhr  131 W |#####
+    9 Uhr  205 W |########
+   10 Uhr  262 W |##########
+   11 Uhr  301 W |############
+   12 Uhr  327 W |#############
+   13 Uhr  327 W |#############
+   14 Uhr  296 W |###########
+   15 Uhr  233 W |#########
+   16 Uhr  152 W |######
+   17 Uhr   71 W |##
+   Spitzenstunde: 12 Uhr mit 327 W
+   Tagesenergie: 2387 Wh
+   Spitze 327 W um 12 Uhr, Tag 238
+     gekuerzt: 31 von 35 Zeichen gespeichert
+   ```
+
+   Die Zusammenfassung ist noch abgeschnitten, und Ihr Programm meldet das; die Größe des Arrays klären Sie in Frage c). Rechnen Sie die Balkenlänge für 13 Uhr von Hand nach.
+
+a) Welcher Anteil der Tagesenergie fällt vor 12 Uhr an? Welche Indizes gehören dazu, und wie lautet die Bedingung einer Schleife, die genau diese Werte summiert? Rechnen Sie das Ergebnis von Hand aus. Was summiert stattdessen `for (int i = 0; i <= 12 - 6; i++)`?
+
+b) Mit 16 Elementen passen höchstens 15 Zeichen in `zeile`. Welche Zeilen der Tabelle würden sich ändern, wenn `zeile` nur 11 Elemente hätte? Was geschähe, wenn `balken` die Grenze nicht prüfte? *Falls Zeit:* Prüfen Sie Ihre Vorhersage mit 11 Elementen und stellen Sie danach 16 wieder her.
+
+c) Woran erkennt Ihr Programm die Kürzung, und warum endet der Text gerade bei `Tag 238`? Wie viele Elemente braucht `zusammenfassung` mindestens, damit der Text für die Werte dieses Tages vollständig hineinpasst? Ändern Sie die Größe entsprechend und prüfen Sie, dass die Meldung verschwindet. Warum lohnt sich die Prüfung im Programm trotzdem?
+
+d) *Falls Zeit:* Wie viele Byte belegt `leistung`, und in welchem Abstand vom Anfang des Arrays liegt `leistung[7]`? Ergänzen Sie probeweise einen 13. Wert `5.0` für die Stunde ab 18 Uhr. Welche Zeilen ändern sich, und warum müssen Sie dafür an keiner anderen Stelle etwas anpassen? Entfernen Sie den Wert wieder.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Rumpf von `balken` und Ergänzungen in `main` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+void balken(char text[], int groesse, int laenge) {
+    int i = 0;
+    // Grenzprüfung: Das letzte Element text[groesse - 1] bleibt für das
+    // Nullzeichen frei.
+    while (i < laenge && i < groesse - 1) {
+        text[i] = '#';
+        i++;
+    }
+    text[i] = '\0';    // i ist höchstens groesse - 1, also ein gültiger Index
+}
+```
+
+```c
+    int n = sizeof leistung / sizeof leistung[0];   // Anzahl der Elemente
+```
+
+```c
+    // A1: Spitzenstunde (erstes Maximum mit Index) und Tagesenergie
+    int i_max = 0;             // Kandidat: Index des bisher größten Werts
+    for (int i = 1; i < n; i++) {
+        if (leistung[i] > leistung[i_max]) {
+            i_max = i;         // nur bei echt größerem Wert: erste Stunde
+        }
+    }
+    double energie = 0.0;      // Tagesenergie in Wh
+    for (int i = 0; i < n; i++) {
+        energie = energie + leistung[i] * dauer;   // W * h = Wh
+    }
+    printf("Spitzenstunde: %d Uhr mit %.0f W\n", 6 + i_max, leistung[i_max]);
+    printf("Tagesenergie: %.0f Wh\n", energie);
+
+    // A3: Zusammenfassung als String; für die Werte dieses Tages 35 Zeichen
+    // und '\0'
+    char zusammenfassung[36] = "";
+    int noetig = snprintf(zusammenfassung, sizeof zusammenfassung,
+                          "Spitze %.0f W um %d Uhr, Tag %.0f Wh",
+                          leistung[i_max], 6 + i_max, energie);
+    printf("%s\n", zusammenfassung);
+    // Kürzung erkennen: Rückgabewert >= Größe des Arrays
+    if (noetig >= (int)sizeof zusammenfassung) {
+        printf("  gekuerzt: %d von %d Zeichen gespeichert\n",
+               (int)strlen(zusammenfassung), noetig);
+    }
+```
+
+`sizeof leistung` ist die Größe des ganzen Arrays in Byte, `sizeof leistung[0]` die eines Elements; der Quotient ist 12. Eine einzige Schleife ab Index 0 für Maximum und Summe ist ebenso richtig; im ersten Durchlauf vergleicht sie Element 0 mit sich selbst, was nichts ändert. Die Balkenlänge für 13 Uhr ist $\lfloor 327 / 25 \rfloor = \lfloor 13{,}08 \rfloor = 13$ Zeichen; der Cast `(int)` schneidet die Nachkommastellen ab (Termin 2). Die Tagesenergie ist $(18 + 64 + 131 + 205 + 262 + 301 + 327 + 327 + 296 + 233 + 152 + 71)\,\mathrm{W} \cdot 1\,\mathrm{h} = 2387\,\mathrm{Wh} \approx 2{,}4\,\mathrm{kWh}$, im Mittel also knapp $200\,\mathrm{W}$ über 12 Stunden.
+
+a) Vor 12 Uhr liegen die Stunden ab 6 bis ab 11 Uhr, also die Indizes 0 bis 5; Index 6 ist bereits die Stunde von 12 bis 13 Uhr. Die Schleife lautet `for (int i = 0; i < 12 - 6; i++)`, also `i < 6`: Die obere Grenze ist der erste Index, der nicht mehr dazugehört. Handrechnung: $(18 + 64 + 131 + 205 + 262 + 301)\,\mathrm{Wh} = 981\,\mathrm{Wh}$, also $981 / 2387 \approx 41{,}1\,\%$ der Tagesenergie. Mit `i <= 12 - 6` läuft die Schleife einmal zu oft und nimmt die Stunde ab 12 Uhr mit: $981 + 327 = 1308\,\mathrm{Wh}$, $54{,}8\,\%$, ein Off-by-one-Fehler (Zaunpfahlfehler). Wer die Uhrzeit direkt als Index verwendet (`leistung[12]`), greift sogar außerhalb der Grenzen zu: Das Array hat nur die Indizes 0 bis 11, das Verhalten wäre undefiniert.
+
+b) Mit 11 Elementen passen höchstens 10 Zeichen und das Nullzeichen hinein (im Versuch geprüft). Es ändern sich genau die Zeilen mit mehr als 10 Zeichen: 11 Uhr (12), 12 und 13 Uhr (je 13) und 14 Uhr (11) zeigen nur noch 10 Zeichen. Die Zeile für 10 Uhr bleibt gleich, denn sie hat genau 10 Zeichen; sie ist der Grenzfall `laenge == groesse - 1`. Ohne Grenzprüfung schriebe `balken` für diese Stunden über das Ende von `zeile` hinaus. Das ist undefiniertes Verhalten: Das Programm kann scheinbar richtig laufen, andere Variablen überschreiben oder abstürzen; eine bestimmte Ausgabe lässt sich dafür nicht angeben. Fehlt die Prüfung, warnt GCC mit `-Wextra` übrigens „unused parameter 'groesse'“, weil die Funktion ihre Größe dann gar nicht verwendet.
+
+c) Das Programm vergleicht den Rückgabewert von `snprintf` mit der Größe des Arrays: Der Rückgabewert ist die Länge, die der vollständige Text hätte, ohne Nullzeichen, hier 35. Ist er größer oder gleich der Größe, hier 32, wurde gekürzt. `snprintf` schreibt dann höchstens `sizeof zusammenfassung - 1` $= 31$ Zeichen und danach das Nullzeichen; `strlen` liefert deshalb 31, und der Text endet nach 31 Zeichen mitten in der Zahl: Aus $2387\,\mathrm{Wh}$ werden scheinbar $238\,\mathrm{Wh}$. Der vollständige Text hat 35 Zeichen: `Spitze ` (7), `327` (3), ` W um ` (6), `12` (2), ` Uhr, Tag ` (10), `2387` (4), ` Wh` (3). Mit dem Nullzeichen braucht `zusammenfassung` für diesen Tag mindestens 36 Elemente; danach endet die Ausgabe mit `Spitze 327 W um 12 Uhr, Tag 2387 Wh`, und die Meldung erscheint nicht mehr. Die Prüfung lohnt sich trotzdem: Die Größe 36 gilt nur für diese Werte. Eine fünfstellige Tagesenergie oder eine einstellige Uhrzeit ändern die Länge, und an einem anderen Tag wäre die Zahl wieder unbemerkt abgeschnitten. Mit der Prüfung fällt das auf; für wechselnde Daten wählt man außerdem eine Größe mit Reserve oder bestimmt sie für den ungünstigsten Fall wie in Teil B. Mit 29 oder weniger Elementen warnt GCC 13.3 schon beim Übersetzen, weil der Text dann mit jedem möglichen Wert zu lang wäre; mit 32 Elementen erkennt der Compiler die Kürzung nicht, sie zeigt sich erst zur Laufzeit.
+
+d) `sizeof leistung` ist $12 \cdot 8 = 96$ Byte, denn ein `double` belegt auf den Kursplattformen 8 Byte. `leistung[7]` liegt $7 \cdot 8 = 56$ Byte hinter dem Anfang des Arrays (Startadresse plus Index mal Elementgröße). Mit einem 13. Wert ergibt `sizeof` 104 Byte und `n = 13`: Die Kopfzeile meldet 13 Stundenwerte, die Tabelle zeigt zusätzlich `18 Uhr    5 W |` ohne Balken, und die Tagesenergie steigt auf $2392\,\mathrm{Wh}$; die Zusammenfassung behält 35 Zeichen. Weil alle Schleifen `n` verwenden und `n` mit `sizeof` aus dem Array berechnet wird, passt sich das Programm von selbst an. Eine fest eingetragene 12 müsste man dagegen an jeder Stelle ändern.
+
+*Typische Fehler:* `int n = sizeof leistung;` ohne Division ergibt 96 statt 12; die Tabellenschleife liest dann weit über das Ende des Arrays hinaus (undefiniertes Verhalten). `>=` statt `>` im Vergleich des Maximums meldet bei Gleichstand die spätere Stunde, also `Spitzenstunde: 13 Uhr mit 327 W`; auch die Zusammenfassung nennt dann 13 Uhr. `energie = leistung[i] * dauer;` ohne Aufsummieren liefert `Tagesenergie: 71 Wh`, den letzten Wert. Ein Kandidat für das Maximum, der als Wert `0.0` statt als Index 0 beginnt, liefert hier zufällig das richtige Ergebnis, weil alle Werte positiv sind; für den Index braucht man ihn trotzdem. `6 + i_max` vergessen ergibt `Spitzenstunde: 6 Uhr`. Fehlt in `balken` das Nullzeichen, enthält `zeile` keinen String: `%s` gibt dann aus, was zufällig hinter den Zeichen im Speicher steht (undefiniertes Verhalten). Im Versuch mit GCC 13.3 zeigten die Balken ab 14 Uhr weiter 13 Zeichen aus der Zeile davor, mit `-O2` erschienen zusätzlich Steuerzeichen. `text[groesse] = '\0'` schreibt hinter das Array. Ohne `sizeof zusammenfassung` als zweites Argument, etwa mit einer festen 36, stimmen Größe und Angabe nach einer Änderung der Arraygröße nicht mehr überein. Ohne den Cast `(int)` in der Prüfung warnt GCC mit `-Wextra` vor dem Vergleich von `int` mit dem vorzeichenlosen `size_t` (`-Wsign-compare`). Die Prüfung `noetig > (int)sizeof zusammenfassung` übersieht den Grenzfall, in dem genau das Nullzeichen keinen Platz mehr hat (Rückgabewert gleich Größe).
+:::
+
+## Das Gelände in `terrain[]`
+
+Die Engine stellt das Gelände des gewählten Szenarios über `mars_lander.h` bereit, wie es Termin 5 für globale Variablen über Dateigrenzen und Termin 6 auf der Folie „Das Gelände der Engine“ gezeigt haben:
+
+```c
+extern Point terrain[];      // Geländepunkte von links nach rechts
+extern int terrain_points;   // Anzahl der gültigen Punkte
+```
+
+Jedes Element von `terrain` ist ein Punkt aus zwei `double`-Werten: `terrain[i].x` ist seine Weite, `terrain[i].y` seine Höhe, beide in m. Den Typ `Point` definiert `mars_lander.h`; wie man solche zusammengesetzten Typen selbst anlegt, behandelt Termin 8 unter dem Begriff Struktur. Gültig sind die Indizes 0 bis `terrain_points - 1`. Zwischen zwei benachbarten Punkten verläuft das Gelände geradlinig. Höchstens `GELAENDE_MAX` (32) Punkte sind vorgesehen. Das Gelände steht fest, bevor die Engine `student_init()` aufruft, und Ihre Steuerung liest es nur.
+
+Liegen zwei benachbarte Punkte gleich hoch, ist der Abschnitt zwischen ihnen **eben**. Ein ebener Abschnitt von mindestens `LANDEZONE_MIN_BREITE` ($500\,\mathrm{m}$) Breite ist eine **Landezone**; nur dort zählt ein Aufsetzen als Landung.
+
+Die Szenarien 0 bis 3 und 5 verwenden das Standardgelände mit 9 Punkten, Szenario 4 ein Gelände mit 12 Punkten:
+
+| Index | Szenario 0: $x$ in m | Szenario 0: $y$ in m | Szenario 4: $x$ in m | Szenario 4: $y$ in m |
+|------:|------:|------:|------:|------:|
+| 0 | 0 | 1000 | 0 | 1500 |
+| 1 | 1000 | 2000 | 800 | 900 |
+| 2 | 1500 | 1500 | 1100 | 900 |
+| 3 | 2000 | 1000 | 1700 | 1600 |
+| 4 | 2500 | 100 | 2200 | 300 |
+| 5 | 3500 | 100 | 2800 | 300 |
+| 6 | 4000 | 800 | 3400 | 1000 |
+| 7 | 5500 | 1500 | 3800 | 700 |
+| 8 | 7000 | 800 | 4300 | 200 |
+| 9 | | | 5500 | 200 |
+| 10 | | | 6200 | 1300 |
+| 11 | | | 7000 | 900 |
+
+Die Höhen vergleichen Sie in Teil B mit `==`. Bei Gleitkommazahlen ist das sonst zu vermeiden (Termin 2 und 4); warum es hier zulässig ist, fragt Teil B.
+
+## Teil B: Gelände auswerten
+
+Die Geländeanalyse steht in `student_init()` hinter der Vorflugprognose, denn sie läuft einmal vor dem Flug. In `student_init()` ist der Name `i` bereits vergeben; verwenden Sie für die neuen Schleifen etwa `k`.
+
+1. *Falls Zeit:* **Punkte ausgeben.** Die Schleife dieses Schritts kennen Sie von der Folie „Das Gelände der Engine“; Sie können ihn überspringen. Geben Sie am Ende von `student_init()` als Kontrollausgabe alle Geländepunkte aus, je Punkt eine Zeile mit diesem Formatstring:
+
+   ```c
+   "%d: x = %6.0f m, y = %6.0f m\n"
+   ```
+
+   Übersetzen Sie mit dem Befehl aus der Vorbereitung und starten Sie Szenario 0 und 4 mit `--ohne-animation`. Vergleichen Sie die Zeilen vor der Telemetrie mit der Tabelle oben; in Szenario 0 lautet die letzte `8: x =   7000 m, y =    800 m`.
+2. **Ebene Abschnitte finden.** Legen Sie am Ende von `student_init()` drei Arrays und einen Zähler an:
+
+   ```c
+   double eben_links[GELAENDE_MAX];    // linke Grenze je Abschnitt in m
+   double eben_rechts[GELAENDE_MAX];   // rechte Grenze je Abschnitt in m
+   double eben_hoehe[GELAENDE_MAX];    // Höhe je Abschnitt in m
+   int anzahl = 0;                     // Anzahl der ebenen Abschnitte
+   ```
+
+   Vergleichen Sie in einer Schleife jeden Punkt mit seinem rechten Nachbarn (Muster „Nachbarn vergleichen“). Liegen beide gleich hoch, tragen Sie die Weite des linken Punkts, die Weite des rechten Punkts und die Höhe in die drei Arrays an der Position `anzahl` ein und erhöhen `anzahl` um 1. Geben Sie danach eine Kopfzeile und für jeden gespeicherten Abschnitt eine Zeile aus; an die Zeile eines Abschnitts, der schmaler als `LANDEZONE_MIN_BREITE` ist, hängen Sie `, zu schmal` an:
+
+   ```c
+   "Gelaendeanalyse: %d Punkte, ebene Abschnitte: %d\n"
+   "  %4.0f ... %4.0f m in %4.0f m Hoehe, %4.0f m breit"
+   ```
+
+   Die Argumente der zweiten Zeile sind linke Grenze, rechte Grenze, Höhe und Breite des Abschnitts; das Zeilenende `\n` folgt nach dem möglichen Zusatz.
+3. **Landezone wählen und melden.** Legen Sie unter der Variablen `flugzeit` die Variablen der Landezone an. Sie stehen außerhalb jeder Funktion, damit die Steuerung sie in späteren Laboren auch im Flug verwenden kann:
+
+   ```c
+   int zone_gefunden = 0;         // 1, wenn es eine Landezone gibt, sonst 0
+   double zone_links = 0.0;       // linke Grenze der Landezone in m
+   double zone_rechts = 0.0;      // rechte Grenze der Landezone in m
+   double zone_hoehe = 0.0;       // Höhe der Landezone in m
+   ```
+
+   Bestimmen Sie in `student_init()` unter den Zeilen aus Schritt 2 den breitesten der gespeicherten Abschnitte (Muster „Maximum mit Index“ wie in Teil A). Ist er mindestens `LANDEZONE_MIN_BREITE` breit, setzen Sie `zone_gefunden` auf 1 und übernehmen seine Grenzen und seine Höhe in die drei Variablen der Landezone. Achten Sie darauf, dass Ihr Code auch für ein Gelände ohne ebenen Abschnitt kein ungültiges Element liest.
+
+   Setzen Sie danach den Statustext in einem `char`-Array `status` zusammen. Initialisieren Sie es mit `"keine Landezone"`; gibt es eine Landezone, überschreiben Sie den Text mit `snprintf` und diesem Formatstring (Argumente: linke Grenze, rechte Grenze, Höhe). Geben Sie `status` mit `%s` in einer eigenen Zeile aus:
+
+   ```c
+   "Landezone %.0f-%.0f m, Hoehe %.0f m"
+   ```
+
+   Wählen Sie die Größe von `status` so, dass der Text für jede mögliche Landezone vollständig hineinpasst. In der Engine liegen alle Weiten zwischen 0 und $7000\,\mathrm{m}$ und alle Geländehöhen unter $3000\,\mathrm{m}$; Grenzen und Höhen sind ganze Meter.
+4. Löschen Sie die Kontrollausgabe aus Schritt 1, falls Sie ihn bearbeitet haben, übersetzen Sie ohne Warnung und starten Sie Szenario 0 und 4. In Szenario 0 stehen vor der Telemetrie jetzt diese Zeilen:
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+     Brenndauer bei Vollgas: 300.0 s
+     Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
+   Gelaendeanalyse: 9 Punkte, ebene Abschnitte: 1
+     2500 ... 3500 m in  100 m Hoehe, 1000 m breit
+   Landezone 2500-3500 m, Hoehe 100 m
+   ```
+
+   In Szenario 4 folgen auf dieselben vier Zeilen der Vorflugprognose
+
+   ```text
+   Gelaendeanalyse: 12 Punkte, ebene Abschnitte: 3
+      800 ... 1100 m in  900 m Hoehe,  300 m breit, zu schmal
+     2200 ... 2800 m in  300 m Hoehe,  600 m breit
+     4300 ... 5500 m in  200 m Hoehe, 1200 m breit
+   Landezone 4300-5500 m, Hoehe 200 m
+   ```
+
+   Die Telemetrie und das Ende des Flugs sind in beiden Szenarien unverändert gegenüber Labor 5.
+
+a) Begründen Sie die Grenze Ihrer Schleife in Schritt 2 mit dem ersten und dem letzten Wert der Zählvariablen. Welches Element würde gelesen, wenn die Schleife einmal mehr liefe (`k < terrain_points`), und warum wäre das falsch? *Falls Zeit:* Ändern Sie die Bedingung probeweise so, sagen Sie voraus, was sich in Szenario 0 und 4 ändert, und prüfen Sie es. Erklären Sie Ihre Beobachtung mit der Definition von `terrain` in `mars_lander_engine.c` und stellen Sie danach die richtige Grenze wieder her.
+
+b) Sie vergleichen Höhen vom Typ `double` mit `==`. Warum ist das hier zulässig? Nennen Sie einen Vergleich in Ihrer Steuerung, bei dem `==` nicht verlässlich wäre.
+
+c) Wie groß haben Sie `status` gewählt? Begründen Sie die Größe mit einer Zählung für den längsten möglichen Text.
+
+d) *Falls Zeit:* Warum brauchen Sie vor `eben_links[anzahl] = ...` keine Prüfung, ob `anzahl` noch ein gültiger Index ist? Welche Zeile Ihres Codes verhindert bei einem Gelände ohne ebenen Abschnitt einen ungültigen Zugriff, und was stünde sonst in `status`?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+Variablen der Landezone unter `flugzeit` wie in Schritt 3 angegeben. Am Ende von `student_init()` (vollständig in der Referenzlösung des Startcode-Projekts; die Kontrollausgabe aus Schritt 1 ist dort schon gelöscht):
+
+```c
+    double eben_links[GELAENDE_MAX];   // linke Grenze je Abschnitt in m
+    double eben_rechts[GELAENDE_MAX];  // rechte Grenze je Abschnitt in m
+    double eben_hoehe[GELAENDE_MAX];   // Höhe je Abschnitt in m
+    int anzahl = 0;                    // Anzahl der gefundenen Abschnitte
+
+    // Punkt k wird mit Punkt k + 1 verglichen. Der letzte gültige Index
+    // ist terrain_points - 1, deshalb läuft k nur bis terrain_points - 2.
+    for (int k = 0; k < terrain_points - 1; k++) {
+        if (terrain[k].y == terrain[k + 1].y) {
+            eben_links[anzahl] = terrain[k].x;
+            eben_rechts[anzahl] = terrain[k + 1].x;
+            eben_hoehe[anzahl] = terrain[k].y;
+            anzahl++;
+        }
+    }
+
+    printf("Gelaendeanalyse: %d Punkte, ebene Abschnitte: %d\n",
+           terrain_points, anzahl);
+    for (int k = 0; k < anzahl; k++) {
+        double breite = eben_rechts[k] - eben_links[k];   // in m
+        printf("  %4.0f ... %4.0f m in %4.0f m Hoehe, %4.0f m breit",
+               eben_links[k], eben_rechts[k], eben_hoehe[k], breite);
+        if (breite < LANDEZONE_MIN_BREITE) {
+            printf(", zu schmal");
+        }
+        printf("\n");
+    }
+
+    // Breitesten Abschnitt wählen; ohne Abschnitt gibt es keinen Index 0.
+    zone_gefunden = 0;
+    if (anzahl > 0) {
+        int b = 0;                     // Index des breitesten Abschnitts
+        for (int k = 1; k < anzahl; k++) {
+            if (eben_rechts[k] - eben_links[k]
+                > eben_rechts[b] - eben_links[b]) {
+                b = k;
+            }
+        }
+        if (eben_rechts[b] - eben_links[b] >= LANDEZONE_MIN_BREITE) {
+            zone_gefunden = 1;
+            zone_links = eben_links[b];
+            zone_rechts = eben_rechts[b];
+            zone_hoehe = eben_hoehe[b];
+        }
+    }
+
+    // höchstens "Landezone 7000-7000 m, Hoehe 3000 m": 35 Zeichen und '\0'
+    char status[36] = "keine Landezone";
+    if (zone_gefunden) {
+        snprintf(status, sizeof status, "Landezone %.0f-%.0f m, Hoehe %.0f m",
+                 zone_links, zone_rechts, zone_hoehe);
+    }
+    printf("%s\n", status);
+```
+
+`zone_gefunden = 0;` setzt den Anfangszustand des Flugs wie `flugzeit = 0.0;` in Labor 4. Die Kontrollausgabe aus Schritt 1 lautet in Szenario 0 von `0: x =      0 m, y =   1000 m` bis `8: x =   7000 m, y =    800 m`, in Szenario 4 von `0: x =      0 m, y =   1500 m` bis `11: x =   7000 m, y =    900 m`, jeweils wie in der Tabelle.
+
+a) Im Rumpf wird `terrain[k + 1]` gelesen. Auch dieser Index muss gültig sein: $k + 1 \le$ `terrain_points` $- 1$, also `k < terrain_points - 1`. Die Zählvariable durchläuft 0 bis 7 in Szenario 0 und 0 bis 10 in Szenario 4: 9 Punkte begrenzen 8 Abschnitte, 12 Punkte 11 (Zaunpfahl). Mit `k < terrain_points` vergleicht der letzte Durchlauf den letzten Geländepunkt mit `terrain[terrain_points]`, und das ist kein Geländepunkt des Szenarios. In beiden Szenarien ändert sich die Ausgabe trotzdem nicht, mit GCC 13.3 geprüft: Die Engine legt `terrain` mit `GELAENDE_MAX` = 32 Elementen an (`Point terrain[GELAENDE_MAX] = {...}` in `mars_lander_engine.c`), und die Elemente hinter den Geländepunkten sind mit 0 initialisiert. Verglichen wird also $800 == 0$ bzw. $900 == 0$, beides falsch. Der Fehler bleibt unsichtbar, ist aber einer: Läge der letzte Punkt eines Geländes auf Höhe 0, entstünde ein „ebener Abschnitt“ von $7000$ bis $0\,\mathrm{m}$ mit negativer Breite. Und die Steuerung darf sich nicht darauf verlassen, dass hinter den gültigen Punkten noch Elemente liegen, denn der Header deklariert `terrain[]` ohne Größe. Hätte das Array genau `terrain_points` Elemente, wäre der Zugriff außerhalb der Grenzen und das Verhalten undefiniert. Genau diesen Fehler hatte die Engine des Vorjahres: Ihre Anzahl der Geländepunkte war zu groß, und sie las hinter das Ende des Arrays (Kommentar im Kopf von `mars_lander_engine.c`).
+
+b) Die Geländehöhen stehen als ganze Meter im Quelltext der Engine, etwa `{2500, 100}`. Ganze Zahlen dieser Größe sind als `double` exakt darstellbar, und die Werte werden unverändert kopiert, nicht berechnet. Gleiche Höhen im Quelltext sind deshalb dasselbe Bitmuster, und `==` vergleicht zuverlässig; die Engine prüft ebene Abschnitte genauso. Nicht verlässlich wäre `==` bei berechneten Werten, etwa `y == zone_hoehe` für die Höhe der Sonde, die in Schritten von $0{,}1\,\mathrm{s}$ berechnet wird und den Wert fast nie genau trifft, oder bei Ergebnissen von `gelaende_hoehe` an Stellen zwischen zwei Punkten.
+
+c) Zählung für den längsten Text mit vierstelligen Grenzen und Höhe: `Landezone ` (10), Grenze (4), `-` (1), Grenze (4), ` m, Hoehe ` (10), Höhe (4), ` m` (2), zusammen 35 Zeichen, mit Nullzeichen 36 Elemente. Größere Werte gibt es in der Engine nicht: Weiten bis 7000 und Höhen unter $3000\,\mathrm{m}$ haben höchstens vier Ziffern, negative Werte kommen nicht vor. Die Musterlösung verwendet 36; ein größeres Array, etwa 48, ist ebenso richtig. Wer nur am Text von Szenario 0 abzählt (`Landezone 2500-3500 m, Hoehe 100 m`, 34 Zeichen) und 35 Elemente wählt, ist für Szenario 0 und 4 richtig, für eine Landezone mit vierstelliger Höhe aber zu knapp. Mit weniger als 27 Elementen warnt GCC 13.3 schon beim Übersetzen, weil der Text dann mit jedem möglichen Wert zu lang wäre.
+
+d) Jeder ebene Abschnitt verbindet zwei benachbarte Punkte. Es gibt also höchstens `terrain_points - 1` $\le$ `GELAENDE_MAX - 1` $= 31$ Abschnitte, und `anzahl` ist vor jedem Eintrag höchstens 30, ein gültiger Index der Arrays mit 32 Elementen. Die Grenze ist hier durch eine Überlegung statt durch eine Abfrage gesichert. Ohne ebenen Abschnitt bleibt `anzahl` 0, und `if (anzahl > 0)` verhindert, dass `eben_rechts[0]` gelesen wird. Ohne diese Abfrage läse das Programm Elemente, die nie belegt wurden; ihr Wert ist unbestimmt, und die gemeldete Landezone wäre zufällig. Mit der Abfrage bleibt `zone_gefunden` 0, und `status` enthält `keine Landezone`. Mit den öffentlichen Szenarien lässt sich dieser Fall nicht ausprobieren, weil jedes Gelände einen ebenen Abschnitt hat.
+
+*Typische Fehler:* Ohne `anzahl++` landen alle Abschnitte an Position 0, und die Kopfzeile meldet `ebene Abschnitte: 0`. Wer statt der Höhen die Weiten vergleicht (`terrain[k].x == terrain[k + 1].x`), findet keinen Abschnitt. Wer ohne Vergleich der Breiten den ersten Abschnitt wählt, meldet in Szenario 4 `Landezone 800-1100 m, Hoehe 900 m`, also einen zu schmalen Abschnitt. Ein zu kleines `status`, etwa mit 20 Elementen, kürzt den Text zu `Landezone 2500-3500`; GCC 13.3 warnt dann mit `-Wall` „output truncated“ (`-Wformat-truncation`). Wer die Variablen der Landezone in `student_init()` statt außerhalb anlegt, erhält dieselbe Ausgabe, kann sie aber im Flug nicht verwenden; Labor 7 baut auf den Variablen außerhalb auf.
+:::
+
+## Teil C: Geländehöhe unter der Sonde
+
+In Szenario 4 startet die Sonde bei $x = 3000\,\mathrm{m}$ über einem Hang. Ihr Regler rechnet aber mit `abstand_ueber_grund(y)`, also mit einem Boden in $100\,\mathrm{m}$ Höhe. Er glaubt sich deshalb höher, als er ist, und bremst zu spät. Heute ersetzen Sie die feste Höhe durch die Höhe des Geländes an der Stelle der Sonde.
+
+Liegt $x$ zwischen den Punkten $i$ und $i+1$, also $x_i \le x \le x_{i+1}$, verläuft das Gelände dort geradlinig, und seine Höhe ist
+$$
+h(x) = y_i + (y_{i+1} - y_i)\,\frac{x - x_i}{x_{i+1} - x_i}.
+$$
+Diese Rechnung heißt **lineare Interpolation**: Der Bruch gibt an, welcher Anteil des Abschnitts links von $x$ liegt, und um diesen Anteil des Höhenunterschieds steigt bzw. fällt das Gelände. Am linken Punkt ist der Anteil 0, am rechten 1. Beispiel Szenario 4: $x = 3000\,\mathrm{m}$ liegt zwischen $(2800, 300)$ und $(3400, 1000)$, also $h = 300\,\mathrm{m} + 700\,\mathrm{m} \cdot 200 / 600 \approx 533{,}3\,\mathrm{m}$.
+
+Die Funktion gehört in das Modul `lander_physik`, denn sie rechnet nur und gibt nichts aus, wie die drei Funktionen aus Labor 5. Ihre Deklaration mit Spezifikation steht schon in der ergänzten Datei `lander_physik.h`:
+
+```c
+// Labor 6: Höhe des Geländes an der Stelle x.
+// Eingaben:     gelaende  Array der Geländepunkte von links nach rechts,
+//                         etwa terrain
+//               n         Anzahl der Punkte in gelaende, etwa
+//                         terrain_points
+//               x         Weite in m
+// Rückgabe:     Höhe des Geländes in m. Zwischen zwei benachbarten
+//               Punkten verläuft das Gelände geradlinig (lineare
+//               Interpolation); liegt x genau auf einem Punkt, ist es
+//               dessen Höhe.
+//               Fehlerwert -1.0, wenn x links des ersten oder rechts
+//               des letzten Punkts liegt.
+// Vorbedingungen: gelaende[0].x <= x <= gelaende[n - 1].x (geprüft,
+//                 sonst Fehlerwert -1.0); n >= 1, die x-Werte der Punkte
+//                 steigen streng an, keine Höhe ist negativ (nicht
+//                 geprüft, Aufrufer verantwortlich)
+double gelaende_hoehe(Point gelaende[], int n, double x);
+```
+
+Das Gelände kommt als Array-Parameter zusammen mit der Anzahl seiner Elemente in die Funktion, wie `werte` und `n` in `mittelwert` aus Termin 6; aufgerufen wird sie mit `gelaende_hoehe(terrain, terrain_points, x)`. Damit sie den Typ `Point` kennt, bindet `lander_physik.h` jetzt selbst `mars_lander.h` ein; der Include-Guard verhindert, dass `Point` in einer Übersetzung zweimal definiert wird (Termin 5).
+
+1. Speichern Sie zuerst die Ausgabe Ihres Stands nach Teil B als Vergleich für den Regressionstest:
+
+   ```bash
+   ./lander --ohne-animation > vorher_sz0.txt
+   ./lander --ohne-animation --szenario 4 > vorher_sz4.txt
+   ```
+
+   Erzeugen Sie die Dateien im Terminal von VS Code, das Sie auch für den Vergleich verwenden (Labor 5, Teil C).
+2. Schreiben Sie die Definition von `gelaende_hoehe` in `lander_physik.c`. Im Aufholstand ersetzen Sie den Platzhalter am Ende der Datei; in Ihrer eigenen Datei ergänzen Sie die Funktion am Ende und übernehmen den Funktionskopf aus der Header-Datei. Prüfen Sie zuerst die Vorbedingung für `x` und liefern Sie bei Verletzung den Fehlerwert. Suchen Sie danach in einer Schleife den Abschnitt von Punkt `i` bis `i + 1`, in dem `x` liegt, und geben Sie dort die interpolierte Höhe zurück. Hinter der Schleife verlangt der Compiler noch ein `return`, sonst warnt er „control reaches end of non-void function“; überlegen Sie, in welchem Fall die Funktion dorthin gelangt.
+3. Fügen Sie am Ende von `student_init()` Kontrollausgaben für Ihre Testfalltabelle ein. Legen Sie die Testwerte dazu in einem Array an und geben Sie in einer Schleife über alle Elemente für jeden Wert eine Zeile mit dem Formatstring unten aus; die Argumente sind der Testwert und `gelaende_hoehe(terrain, terrain_points, test_x[k])`. Bestimmen Sie die Anzahl der Testwerte mit `sizeof` wie in Teil A:
+
+   ```c
+   double test_x[] = {3000.0, 2250.0, 4600.0, 2500.0, 7000.0, 7100.0, -10.0};
+   "gelaende_hoehe(%.0f) = %.1f\n"
+   ```
+
+   Übersetzen Sie, starten Sie Szenario 0 mit `--ohne-animation` und vergleichen Sie jede Zeile mit Ihrer Testfalltabelle. Löschen Sie die Kontrollausgaben, sobald alle Werte stimmen.
+4. Ersetzen Sie in `student_control_logic` die Berechnung des Abstands durch den Abstand über dem Gelände unter der Sonde:
+
+   ```c
+   double abstand = y - gelaende_hoehe(terrain, terrain_points, x);   // in m
+   ```
+
+   Rechnen Sie auch die Vorflugprognose in `student_init()` bis zum Gelände unter dem Startpunkt: Legen Sie vor der Schleife des freien Falls die Variable `boden` mit der Geländehöhe an der Stelle `x` an und formulieren Sie die Bedingung der Schleife damit (`h - boden > 0.0`). Löschen Sie in beiden Funktionen die Zeile `(void)x;`, denn `x` wird jetzt verwendet.
+5. Übersetzen Sie, speichern Sie die neuen Ausgaben und vergleichen Sie wie in Labor 5 (Windows: `fc.exe` statt `diff`):
+
+   ```bash
+   ./lander --ohne-animation > nachher_sz0.txt
+   ./lander --ohne-animation --szenario 4 > nachher_sz4.txt
+   diff vorher_sz0.txt nachher_sz0.txt
+   ```
+
+   Für Szenario 0 meldet der Vergleich keinen Unterschied. In Szenario 4 lauten die Zeile des freien Falls, die erste Telemetriezeile und das Ende jetzt
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+     Freier Fall bis zum Boden: 34.2 s, Aufprall mit 126.9 m/s
+   t =   0.0 s | H =  2700.0 m | Abstand =  2166.7 m | V =     0.0 m/s | Schub = 0
+   ...
+   >>> CRASH! <<<
+   Grund: Landezone verfehlt.
+   Endzustand nach 59.8 s: x = 3000 m | H: 533 m | H-Speed: 0.0 | V-Speed: -21.9 | Fuel: 1300
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+a) Warum dürfen Sie in Szenario 0 eine Byte für Byte gleiche Ausgabe erwarten, obwohl der Abstand jetzt ganz anders berechnet wird? Warum ändert sich Szenario 4, und welche Zeilen sind betroffen?
+
+b) Vergleichen Sie das Ende von `vorher_sz4.txt` und `nachher_sz4.txt`: letzte Telemetriezeile, Ergebnis und Vertikalgeschwindigkeit beim Aufsetzen. Was hat sich verbessert? Warum endet der Flug trotzdem mit einem Absturz, und was müsste die Steuerung zusätzlich tun?
+
+c) *Falls Zeit:* $x = 2500\,\mathrm{m}$ liegt genau auf einem Punkt, an dem zwei Abschnitte zusammenstoßen. Welchen der beiden Abschnitte verwendet Ihre Funktion, und warum ist das Ergebnis für beide gleich? In welchem Fall erreicht Ihre Funktion das `return` hinter der Schleife?
+
+d) *Falls Zeit:* Kann `gelaende_hoehe` im Flug den Fehlerwert $-1{,}0$ liefern? Was würde Ihr Regler damit tun?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+In `lander_physik.c` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+double gelaende_hoehe(Point gelaende[], int n, double x) {
+    // Fehlerfall: x links des ersten oder rechts des letzten Punkts
+    if (x < gelaende[0].x || x > gelaende[n - 1].x) {
+        return -1.0;
+    }
+    // Abschnitt von Punkt i bis Punkt i + 1 suchen, in dem x liegt.
+    // i + 1 muss ein gültiger Index sein, deshalb läuft i nur bis n - 2.
+    for (int i = 0; i < n - 1; i++) {
+        if (gelaende[i].x <= x && x <= gelaende[i + 1].x) {
+            double dx = gelaende[i + 1].x - gelaende[i].x;   // in m, > 0
+            double dy = gelaende[i + 1].y - gelaende[i].y;   // in m
+            return gelaende[i].y + dy * (x - gelaende[i].x) / dx;
+        }
+    }
+    // Nur für n == 1 erreicht: Dann ist x genau der einzige Punkt.
+    return gelaende[n - 1].y;
+}
+```
+
+Naheliegend ist auch eine Fassung ohne Prüfung vor der Schleife, die hinter der Schleife `return -1.0;` liefert: Findet die Schleife keinen Abschnitt, liegt `x` außerhalb des Geländes. Sie liefert für alle Testwerte und in allen Szenarien dieselben Ergebnisse wie die Musterlösung (mit GCC 13.3 geprüft) und ist für $n \ge 2$ gleichwertig. Sie unterscheidet sich nur für $n = 1$: Dann läuft die Schleife nicht, und die Funktion liefert $-1{,}0$, obwohl `x` laut Spezifikation genau auf dem einzigen Punkt liegen darf. Gegen die Spezifikation verstößt dagegen eine Fassung, die in der Schleife nur die rechte Grenze `x <= gelaende[i + 1].x` prüft und vorher nicht die Vorbedingung: Für $x = -10$ verlängert sie den ersten Abschnitt nach links und liefert $990{,}0$ statt des Fehlerwerts.
+
+Testfalltabelle für Szenario 0 (Handrechnung) und Kontrollausgaben:
+
+| Aufruf mit $x$ | Abschnitt | Rechnung | Ergebnis |
+|---|---|---|---:|
+| 3000 | 2500 bis 3500, eben | $100 + 0$ | $100{,}0\,\mathrm{m}$ |
+| 2250 | 2000 bis 2500 | $1000 - 900 \cdot 250 / 500$ | $550{,}0\,\mathrm{m}$ |
+| 4600 | 4000 bis 5500 | $800 + 700 \cdot 600 / 1500$ | $1080{,}0\,\mathrm{m}$ |
+| 2500 | Punkt zwischen zwei Abschnitten | $1000 - 900 \cdot 500 / 500$ | $100{,}0\,\mathrm{m}$ |
+| 7000 | letzter Punkt | $1500 - 700 \cdot 1500 / 1500$ | $800{,}0\,\mathrm{m}$ |
+| 7100 | rechts außerhalb | Vorbedingung verletzt | $-1{,}0$ |
+| $-10$ | links außerhalb | Vorbedingung verletzt | $-1{,}0$ |
+
+```c
+    double test_x[] = {3000.0, 2250.0, 4600.0, 2500.0, 7000.0, 7100.0, -10.0};
+    int anzahl_tests = sizeof test_x / sizeof test_x[0];
+    for (int k = 0; k < anzahl_tests; k++) {
+        printf("gelaende_hoehe(%.0f) = %.1f\n", test_x[k],
+               gelaende_hoehe(terrain, terrain_points, test_x[k]));
+    }
+```
+
+```text
+gelaende_hoehe(3000) = 100.0
+gelaende_hoehe(2250) = 550.0
+gelaende_hoehe(4600) = 1080.0
+gelaende_hoehe(2500) = 100.0
+gelaende_hoehe(7000) = 800.0
+gelaende_hoehe(7100) = -1.0
+gelaende_hoehe(-10) = -1.0
+```
+
+Geänderte Zeilen in `student_control.c`:
+
+```c
+    double abstand = y - gelaende_hoehe(terrain, terrain_points, x);   // in m
+```
+
+```c
+    double boden = gelaende_hoehe(terrain, terrain_points, x);   // in m
+    // ... h, vy und t wie bisher ...
+    while (h - boden > 0.0) {
+```
+
+`diff` gibt für Szenario 0 nichts aus; Szenario 1 ist ebenfalls Byte für Byte gleich.
+
+a) In Szenario 0 sinkt die Sonde senkrecht ($h_s = 0$) und bleibt bei $x = 3000\,\mathrm{m}$, also im ebenen Abschnitt von 2500 bis $3500\,\mathrm{m}$. Dort ist $y_{i+1} - y_i = 0$, und `gelaende_hoehe` liefert exakt $100 + 0 = 100{,}0$. Der Abstand `y - 100.0` ist damit derselbe `double`-Wert wie vorher `y - LANDEZONE_HOEHE`, ebenso die Bedingung `h - boden > 0.0` in der Prognose. Gleiche Rechenoperationen mit gleichen Werten liefern dieselben Bits, also dieselbe Ausgabe. Der Vergleich belegt, dass der Umbau das Verhalten in Szenario 0 nicht verändert hat; ob `gelaende_hoehe` an anderen Stellen richtig rechnet, zeigen die Kontrollausgaben, nicht der Regressionstest. In Szenario 4 liegt das Gelände unter dem Startpunkt $533{,}3\,\mathrm{m}$ hoch. Es ändern sich die Prognosezeile des freien Falls ($34{,}2$ statt $37{,}4\,\mathrm{s}$) und alle Telemetriezeilen, weil der Abstand um $433{,}3\,\mathrm{m}$ kleiner ist; die Sonde bremst ab $17{,}0\,\mathrm{s}$ statt ab $18{,}7\,\mathrm{s}$, und der Flug verläuft danach anders. Gleich bleiben nur die Zeilen der Vorflugprognose zum Treibstoff und die Geländeanalyse. Handrechnung für die Prognose: $\sqrt{2 \cdot 2166{,}7\,\mathrm{m} / 3{,}711\,\mathrm{m/s^2}} \approx 34{,}2\,\mathrm{s}$.
+
+b) Vorher endet Szenario 4 nach $49{,}2\,\mathrm{s}$ mit `CRASH!`, Grund „Landezone verfehlt“, $-30{,}1\,\mathrm{m/s}$ und $1347\,\mathrm{l}$ Rest. Die letzte Telemetriezeile `t =  49.1 s | H =   535.6 m | Abstand =   435.6 m | ...` zeigt das Problem: Die Steuerung glaubte sich $435\,\mathrm{m}$ über dem Boden, als die Sonde auf den Hang traf. Nachher meldet die letzte Telemetriezeile `Abstand =     1.4 m` mit $-22{,}0\,\mathrm{m/s}$; die Sonde setzt nach $59{,}8\,\mathrm{s}$ mit $-21{,}9\,\mathrm{m/s}$ auf, ähnlich wie über der Landezone in Szenario 0 ($-22{,}0\,\mathrm{m/s}$). Die Geschwindigkeit wäre für eine Landung zulässig, aber die Sonde setzt auf einem Hang auf, nicht auf einem ebenen Abschnitt; die Engine wertet das als Absturz. Die Steuerung müsste zur Landezone fliegen, die sie in Teil B gefunden hat, also die Sonde neigen und waagrecht steuern. Das ist Aufgabe von Labor 9 und 10. Aufgehoben ist damit auch die Vereinfachung aus Labor 5, der Boden liege überall in $100\,\mathrm{m}$ Höhe; die Musterlösung zu Labor 5, Frage D e) nennt sie als einen Grund für den Sicherheitsabstand.
+
+c) Mit der Bedingung `gelaende[i].x <= x && x <= gelaende[i + 1].x` passt $x = 2500$ zu Abschnitt 3 (2000 bis 2500) und zu Abschnitt 4 (2500 bis 3500); die Schleife findet Abschnitt 3 zuerst und rechnet $1000 + (-900) \cdot 500 / 500 = 100$. Abschnitt 4 ergäbe $100 + 0 \cdot 0 / 1000 = 100$. Beide Abschnitte enden bzw. beginnen im selben Punkt, das Gelände hat dort keinen Sprung. Mit den ganzzahligen Koordinaten der Engine sind beide Rechnungen exakt; bei beliebigen Gleitkommawerten könnten sie sich in der letzten Stelle unterscheiden. Das `return` hinter der Schleife erreicht die Funktion nur für `n == 1`: Dann läuft die Schleife nicht, und `x` muss nach der Prüfung genau der einzige Punkt sein. Für $n \ge 2$ und gültiges $x$ findet die Schleife immer einen Abschnitt.
+
+d) Nein. Die Engine beendet den Flug mit „Signal verloren“, sobald die Sonde links von $0$ oder rechts von $7000\,\mathrm{m}$ ist, und ruft die Steuerung danach nicht mehr auf; beide Gelände reichen genau von 0 bis $7000\,\mathrm{m}$. Käme der Fehlerwert doch, ergäbe sich `abstand = y + 1.0`; der Regler hielte die Sonde für hoch über dem Boden und bremste nicht. Eine robuste Steuerung prüft deshalb wie in Labor 5 den Fehlerwert beim Aufrufer, etwa mit `if (boden < 0.0)`.
+
+*Typische Fehler:* Ohne Prüfung der Vorbedingung und ohne `return -1.0;` hinter der Schleife liefert die Funktion für 7100 und $-10$ das, was hinter der Schleife steht, mit dem `return` der Musterlösung also $800{,}0$. Mit `(x - gelaende[i + 1].x)` statt `(x - gelaende[i].x)` im Zähler zeigen die Kontrollausgaben $1450{,}0$, $380{,}0$, $1000{,}0$ und $1500{,}0$ für 2250, 4600, 2500 und 7000; richtig bleiben nur der Wert im ebenen Abschnitt (3000) und die beiden Fehlerwerte (7100 und $-10$), die die Prüfung vor der Schleife liefert. Der Regressionstest in Szenario 0 findet diesen Fehler nicht, weil die Sonde dort nur über dem ebenen Abschnitt fliegt; das zeigt, warum die Kontrollausgaben nötig sind. Fehlt das `return` hinter der Schleife, warnt GCC „control reaches end of non-void function“; ein trotzdem erzeugtes Programm hat für den Fall ohne Treffer undefiniertes Verhalten. `gelaende_hoehe(terrain, terrain_points, y)` statt mit `x` übersetzt; sobald `(void)x;` gelöscht ist, warnt GCC aber „unused parameter 'x'“. Die Telemetrie in Szenario 0 stimmt bis $10{,}3\,\mathrm{s}$, solange die Höhe $y$ zufällig zwischen 2500 und $3500$ liegt und die Funktion dort die Landezone trifft; danach weicht sie ab, und die Sonde landet erst nach $80{,}1\,\mathrm{s}$. Wer die alte `lander_physik.h` aus Labor 5 kopiert hat, ruft eine nicht deklarierte Funktion auf. GCC 13 warnt nur („implicit declaration of function 'gelaende_hoehe'“), und das trotz Warnung erzeugte Programm rechnet falsch, weil der Compiler den Rückgabetyp `int` annimmt. GCC ab Version 14 (aktuelle w64devkit-Versionen) und Clang, auch das Clang der Command Line Tools unter macOS, brechen mit einem Fehler ab; Clang meldet „call to undeclared function 'gelaende_hoehe'“. Bleiben Kontrollausgaben stehen, zeigt `diff` sie als zusätzliche Zeilen.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Die Ausgaben dieser Zusatzaufgaben gehören nicht zum Pflichtstand, und die erwarteten Ausgaben dieses und späterer Laborblätter enthalten sie nicht. Entfernen Sie sie wieder oder kommentieren Sie sie aus, bevor Sie Ihre Ausgaben mit erwarteten Ausgaben vergleichen, wie in der Vorbereitung für die Zusatzausgaben aus Labor 5.
+
+**Level 1 – Szenario 4 genauer.** Die breiteste Landezone ist nicht unbedingt die beste. Geben Sie in `student_init()` hinter dem Statustext für jeden ebenen Abschnitt ab Mindestbreite aus, wie weit er waagrecht vom Startpunkt entfernt ist (0, wenn die Sonde darüber startet) und wie viel tiefer er als die Starthöhe liegt:
+
+```c
+"  %4.0f ... %4.0f m: %4.0f m entfernt, %5.0f m tiefer\n"
+```
+
+Welche Landezone würden Sie in Szenario 4 anfliegen, und warum? Welche Größen außer der Breite sollten in die Wahl eingehen?
+
+**Level 2 – Geländeprofil als Zeichengrafik.** Geben Sie in `student_init()` das Gelände als liegendes Balkendiagramm aus: je Zeile eine Weite von 0 bis $7000\,\mathrm{m}$ in Schritten von $250\,\mathrm{m}$ und dahinter ein Zeichen `'#'` je volle $100\,\mathrm{m}$ Geländehöhe, berechnet mit `gelaende_hoehe`. Verwenden Sie eine ganzzahlige Zählvariable und berechnen Sie die Weite daraus (Termin 4). Wie groß muss das `char`-Array für einen Balken sein? In Szenario 0 beginnt das Profil mit `    0 m |##########` und `  250 m |############`, über der Landezone steht je ein Zeichen.
+
+**Level 3 – Gleitender Mittelwert.** Speichern Sie in einem Array außerhalb der Funktionen die letzten höchstens 5 Werte von `vs` und hängen Sie an die Telemetriezeile das Feld ` | Vm = %6.1f m/s` mit ihrem Mittelwert an. Ist das Array voll, verschieben Sie vor dem Eintragen alle Werte um eine Position zu kleineren Indizes und verwerfen damit den ältesten bei Index 0. In welche Richtung muss die Schleife laufen, und bis zu welchem Index? Szenario 0 beginnt dann mit
+
+```{=latex}
+\begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+```
+
+```text
+t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0 | Vm =    0.0 m/s
+t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s | Schub = 0 | Vm =   -0.2 m/s
+t =   0.2 s | H =  2699.9 m | Abstand =  2599.9 m | V =    -0.7 m/s | Schub = 0 | Vm =   -0.4 m/s
+```
+
+```{=latex}
+\endgroup
+```
+
+Warum hinkt `Vm` im freien Fall der Geschwindigkeit `V` hinterher, und um wie viel ungefähr?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+*Level 1:* Hinter `printf("%s\n", status);` in `student_init()`:
+
+```c
+    for (int k = 0; k < anzahl; k++) {
+        if (eben_rechts[k] - eben_links[k] >= LANDEZONE_MIN_BREITE) {
+            double entfernung = 0.0;   // waagrecht bis zum Abschnitt in m
+            if (x < eben_links[k]) {
+                entfernung = eben_links[k] - x;
+            } else if (x > eben_rechts[k]) {
+                entfernung = x - eben_rechts[k];
+            }
+            printf("  %4.0f ... %4.0f m: %4.0f m entfernt, %5.0f m tiefer\n",
+                   eben_links[k], eben_rechts[k], entfernung,
+                   y - eben_hoehe[k]);
+        }
+    }
+```
+
+Ausgabe in Szenario 0: `  2500 ... 3500 m:    0 m entfernt,  2600 m tiefer`. In Szenario 4:
+
+```text
+  2200 ... 2800 m:  200 m entfernt,  2400 m tiefer
+  4300 ... 5500 m: 1300 m entfernt,  2500 m tiefer
+```
+
+Näher liegt der Abschnitt von 2200 bis $2800\,\mathrm{m}$: $200\,\mathrm{m}$ statt $1300\,\mathrm{m}$ Flug, also weniger Zeit und Treibstoff für den Horizontalflug. Er ist mit $600\,\mathrm{m}$ schmaler, aber breit genug. In die Wahl gehen Entfernung, Breite (Spielraum für Abweichungen), Höhe und Hindernisse auf dem Weg ein; zwischen Start und dem rechten Abschnitt liegt etwa der Hügel bei $3400\,\mathrm{m}$ mit $1000\,\mathrm{m}$ Höhe. Labor 9 wählt deshalb den nächstgelegenen Abschnitt mit ausreichender Breite.
+
+*Level 2:*
+
+```c
+    for (int j = 0; j <= 28; j++) {
+        double px = 250.0 * j;              // Weite in m
+        char profil[31];                    // höchstens 30 Zeichen und '\0'
+        int laenge = (int)(gelaende_hoehe(terrain, terrain_points, px) / 100.0);
+        int k = 0;
+        while (k < laenge && k < 30) {
+            profil[k] = '#';
+            k++;
+        }
+        profil[k] = '\0';
+        printf("%5.0f m |%s\n", px, profil);
+    }
+```
+
+$7000 / 250 = 28$, also 29 Zeilen; mit `j < 28` fehlte die Zeile für $7000\,\mathrm{m}$ (Zaunpfahl). Die Geländehöhen liegen unter $3000\,\mathrm{m}$, also höchstens 29 Zeichen; 30 Zeichen plus Nullzeichen, also 31 Elemente, reichen mit Reserve. In Szenario 0 hat die Zeile für $1000\,\mathrm{m}$ 20 Zeichen (Gipfel), die Zeilen von 2500 bis $3500\,\mathrm{m}$ je ein Zeichen; in Szenario 4 hat die Zeile für $1500\,\mathrm{m}$ $\lfloor 1366{,}7 / 100 \rfloor = 13$ Zeichen. Ein Gleitkommazähler `px = px + 250.0` ergäbe hier zufällig dieselben Werte, weil 250 exakt darstellbar ist; der ganzzahlige Zähler macht die Zahl der Zeilen unabhängig davon.
+
+*Level 3:*
+
+```c
+double v_letzte[5];            // älteste Messung bei Index 0, in m/s
+int v_anzahl = 0;              // Anzahl der gespeicherten Werte
+```
+
+In `student_control_logic` vor dem abschließenden `printf("\n");`:
+
+```c
+    int fenster = sizeof v_letzte / sizeof v_letzte[0];   // 5 Werte
+    if (v_anzahl == fenster) {
+        for (int k = 0; k < fenster - 1; k++) {
+            v_letzte[k] = v_letzte[k + 1];   // ältesten Wert verwerfen
+        }
+        v_anzahl--;
+    }
+    v_letzte[v_anzahl] = vs;
+    v_anzahl++;
+    double summe = 0.0;
+    for (int k = 0; k < v_anzahl; k++) {
+        summe = summe + v_letzte[k];
+    }
+    printf(" | Vm = %6.1f m/s", summe / v_anzahl);
+```
+
+Beim Verschieben nach links, zu kleineren Indizes, muss die Schleife bei Index 0 beginnen: Element `k + 1` wird gelesen, bevor es im nächsten Durchlauf selbst überschrieben wird (umgekehrt zu Übungsblatt 6, Aufgabe 3, wo nach rechts verschoben wird und die Schleife hinten beginnt). Sie läuft bis `fenster - 2`, weil `k + 1` gültig bleiben muss. In den ersten vier Schritten mittelt sie über weniger als 5 Werte. Im freien Fall wächst $|v_s|$ je Schritt um $0{,}37\,\mathrm{m/s}$; der Mittelwert über 5 aufeinanderfolgende Werte entspricht dem mittleren Wert, der $0{,}2\,\mathrm{s}$ zurückliegt. `Vm` hinkt deshalb um etwa $g \cdot 0{,}2\,\mathrm{s} \approx 0{,}74\,\mathrm{m/s}$ hinterher, etwa `V = -4.5`, `Vm = -3.7` bei $1{,}2\,\mathrm{s}$. Ein gleitender Mittelwert glättet Messrauschen, verzögert aber jede Reaktion; Labor 11 nutzt ihn für den Wind mit einem Ringpuffer.
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihr Programm `solarertrag` mit vollständiger Zusammenfassung, und erklären Sie in einem Satz, wie Ihr Programm eine Kürzung erkennt, wie Sie die Größe von `zusammenfassung` bestimmt haben und was `balken` ohne Grenzprüfung anrichten könnte,
+2. die Geländeanalyse für Szenario 0 und 4 und die Schleifengrenze beim Vergleich der Nachbarpunkte (Frage B a),
+3. Ihre Funktion `gelaende_hoehe` und Ihre Testfalltabelle mit den Werten Ihrer Kontrollausgaben,
+4. das Ergebnis Ihres Regressionstests für Szenario 0 und das Ende von Szenario 4 vor und nach dem Umbau mit Ihrer Erklärung (Fragen C a und b).
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `Solarmodul: 0 Stundenwerte`, keine Tabelle | Anzahl `n` noch nicht mit `sizeof` berechnet | TODO A1: Größe des Arrays durch Größe eines Elements |
+| `Spitzenstunde: 13 Uhr` statt 12 Uhr | Bei Gleichstand wird die spätere Stunde Kandidat | Vergleich so wählen, dass bei Gleichstand die erste Stunde bleibt |
+| `comparison of integer expressions of different signedness` | `int` mit `sizeof` oder `strlen` verglichen | `(int)sizeof zusammenfassung` |
+| `Tagesenergie: 71 Wh` | Wert zugewiesen statt aufsummiert | `energie = energie + ...` |
+| `warning: unused parameter 'groesse'` | `balken` prüft die Grenze nicht | Schleife zusätzlich mit `i < groesse - 1` begrenzen |
+| Seltsame Zeichen oder Reste der vorigen Zeile hinter einem Balken | Nullzeichen fehlt | Nach dem letzten `'#'` immer `'\0'` schreiben, auch bei Länge 0 |
+| `implicit declaration of function 'gelaende_hoehe'` (GCC 13, Warnung) bzw. `call to undeclared function 'gelaende_hoehe'` (Clang, Fehler; GCC ab 14 ebenfalls Fehler) | Alte `lander_physik.h` aus Labor 5 kopiert | `lander_physik.h` aus dem ZIP-Archiv verwenden; ein trotz Warnung erzeugtes Programm nicht starten |
+| `undefined reference to 'gelaende_hoehe'` | Definition fehlt in `lander_physik.c`, oder `lander_physik.c` fehlt im Befehl | Funktion in `lander_physik.c` ergänzen; Befehl aus der Vorbereitung |
+| `ebene Abschnitte: 0` in Szenario 0 | `anzahl++` fehlt, oder Weiten statt Höhen verglichen | Höhen benachbarter Punkte vergleichen, nach jedem Eintrag `anzahl` erhöhen |
+| `Landezone 800-1100 m, Hoehe 900 m` in Szenario 4 | Ersten statt breitesten Abschnitt gewählt | Maximum der Breite mit Index suchen, dann mit `LANDEZONE_MIN_BREITE` vergleichen |
+| `warning: ... output truncated` bei `snprintf`, Statustext gekürzt | `status` zu klein | Längsten Text zählen, 1 für das Nullzeichen addieren |
+| `control reaches end of non-void function` | Kein `return` hinter der Schleife in `gelaende_hoehe` | `return` für den Fall ohne Treffer ergänzen (Frage C c) |
+| `gelaende_hoehe(7100)` oder `gelaende_hoehe(-10)` liefert nicht `-1.0` | Vorbedingung nicht geprüft | Zuerst prüfen, ob `x` zwischen erstem und letztem Punkt liegt, oder hinter der Schleife `-1.0` zurückgeben |
+| `gelaende_hoehe(-10)` liefert `990.0` | Nur die rechte Grenze des Abschnitts geprüft, links vom ersten Punkt wird weitergerechnet | Vorbedingung vor der Schleife prüfen oder beide Grenzen des Abschnitts vergleichen |
+| Kontrollausgaben für 2250, 4600, 2500 und 7000 weichen ab, 3000 und die Fehlerwerte stimmen | Interpolation vom falschen Punkt aus | Abstand `x - gelaende[i].x` vom linken Punkt verwenden |
+| `diff` zeigt in Szenario 0 Zeilen wie `gelaende_hoehe(...) = ...` oder `8: x = ...` | Kontrollausgaben aus Teil B oder C nicht gelöscht | Kontrollausgaben löschen, neu übersetzen, Vergleich wiederholen |
+| `diff` meldet in Szenario 0 die Telemetrie ab $10{,}4\,\mathrm{s}$ als verschieden | `y` statt `x` an `gelaende_hoehe` übergeben | Geländehöhe an der Weite `x` |
+| `diff` bzw. `fc.exe` meldet jede Zeile als verschieden, obwohl sie gleich aussehen | Vorher- und Nachher-Datei in verschiedenen Terminals erzeugt (Kodierung) | Beide Dateien im selben Terminal erzeugen |
+| `./lander > datei.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm ohne Mars Lander. Es übt die Anzahl der Elemente mit `sizeof` und die Schleifenmuster Maximum mit Index und Summe an einem initialisierten Array (Lernziel 1 von Termin 6), eine Funktion, die mit Grenzprüfung und Nullzeichen in ein `char`-Array des Aufrufers schreibt, und `snprintf` mit Rückgabewert und Erkennen der Kürzung im Programm (Lernziel 3). Die Denkschritte sind die Abbildung von Uhrzeit auf Index mit ausschließender Obergrenze (a, Off-by-one-Fehler bei `<=` und Indexüberschreitung bei der Uhrzeit als Index), die Vorhersage der Kürzung mit dem Grenzfall von genau `groesse - 1` Zeichen (b), die Erkennung der Kürzung über den Rückgabewert, die Mindestgröße für die Daten dieses Tages und die Begründung, warum die Prüfung trotzdem bleibt (c), und, falls Zeit, das Speicherlayout und die Anpassung von `n` über `sizeof` (d). Überschneidungen mit Übungsblatt 6 gibt es bewusst an zwei Stellen, jeweils als Anwendung am Rechner statt auf Papier: Aufgabe 1 c) behandelt ebenfalls einen Zaunpfahlfehler und das Maximum (dort `<=` und Startwert 0, hier die Abbildung Uhrzeit auf Index); Aufgabe 2 b) sagt ebenfalls eine plausibel aussehende, gekürzte Zahl, den Rückgabewert und die nötige Größe vorher (dort auf Papier, hier erkennt das Programm die Kürzung selbst). Der Gleichstand beim Maximum (`>` gegenüber `>=`) ist deshalb keine eigene Frage mehr, sondern steht nur in den typischen Fehlern und den Fehlerquellen. Sonst unterscheidet sich das Programm vom Übungsblatt (Messreihe mit `anzahl_unter`, `erster_ueber` und Begrenzer, `sizeof`/`strlen`-Tabelle, Kopierfehler, Programme verfolgen, Bauteilkennung): Es verwendet Leistung und Energie mit Einheit und eine schreibende statt einer lesenden Funktion. Teil B wendet die Muster „Nachbarn vergleichen“ und „Maximum mit Index“ auf das Gelände an (Lernziel 1 und 2); die Denkschritte sind die Begründung der Schleifengrenze und die Einsicht, dass ein Zaunpfahlfehler ohne sichtbare Wirkung bleiben kann (a), die Begründung, wann `==` bei `double` zulässig ist (b), die Größenbestimmung eines Strings für den ungünstigsten Fall (c, Anwendung der Folie „Wie groß muss das Array sein?“) und die Grenzsicherung durch Überlegung statt Abfrage sowie der leere Fall (d). Teil C setzt eine vorgegebene Spezifikation mit Array-Parameter, Anzahl der Elemente, Fehlerwert und Randfällen um (Lernziel 4 dieses Labors, Wiederholung von Termin 5) und sichert den Umbau mit einem Regressionstest; die Denkschritte sind die Begründung der gleichen Ausgabe in Szenario 0 und der Änderung in Szenario 4 (a), die Deutung des Absturzes trotz zulässiger Geschwindigkeit (b), der Punkt zwischen zwei Abschnitten und das `return` hinter der Schleife (c) sowie der Weg des Fehlerwerts zum Aufrufer (d). Teil D bereitet die Zonenwahl von Labor 9 vor, verbindet Geländehöhe und Zeichenarray und übt das Verschieben in einem Array.
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (22 min), B (21 min) und C (19 min), zusammen 62 min, und die Ergebnissicherung (10 min). Ein Review schätzte die erste Fassung auf A 25, B 28 und C 23 min; deshalb sind die Experimente in A b) und B a), Schritt 1 in Teil B (Ausgabe aller Geländepunkte, schon auf der Folie „Das Gelände der Engine“) sowie A d), B d), C c) und C d) jetzt „falls Zeit“, und die sieben Kontrollausgaben in Teil C entstehen in einer Schleife über ein Array der Testwerte statt einzeln. Neu in A sind dafür die Anzahl mit `sizeof` und die Prüfung auf Kürzung, zusammen etwa 3 min. Teil D ist Zusatz. Am meisten Zeit erwarten wir in Teil B bei Schritt 2 (drei Arrays und Zähler gleichzeitig führen) und in Teil C bei der Interpolation; die Vorbereitung mit Testfalltabelle entlastet Teil C. Kalibrieren Sie die Schätzung nach dem ersten Durchgang. Prüfen Sie in den ersten Minuten, dass alle Paare die neue `lander_physik.h` verwenden: Eine aus Labor 5 kopierte Fassung fällt erst in Teil C auf.
+
+*Entscheidungen:* `gelaende_hoehe` steht im Modul `lander_physik` mit vorgegebenem Prototyp und Spezifikation im ergänzten Header, nicht in `student_control.c`. Gründe: Die Funktion rechnet nur, wie die drei Funktionen aus Labor 5; der vorgegebene Header sichert allen dieselbe Schnittstelle für die Labore 7 bis 12 (Horizontalflug, Zonenwahl); und das Gelände als Parameter `Point gelaende[]` mit `int n` übt Arrays als Funktionsparameter mit der Anzahl der Elemente, statt still auf die globale Variable zuzugreifen. Dafür bindet `lander_physik.h` jetzt `mars_lander.h` ein; die drei Deklarationen aus Labor 5 sind unverändert, `abstand_ueber_grund` und `LANDEZONE_HOEHE` werden ab diesem Labor von der Musterlösung nicht mehr verwendet. Der Statustext entsteht einmal in `student_init()`; die Telemetriezeile bleibt unverändert (Leitlinie „Feste Telemetriezeile“), damit der Regressionstest in Teil C nur den Umbau des Abstands prüft. Die Landezone steht in vier Variablen außerhalb der Funktionen (`zone_gefunden`, `zone_links`, `zone_rechts`, `zone_hoehe`), damit Labor 7 die Suche in eine Funktion mit Ausgabeparametern umbauen kann, etwa `zone_gefunden = suche_landezone(&zone_links, &zone_rechts, &zone_hoehe);`. Die ebenen Abschnitte stehen bewusst in drei parallelen Arrays; Labor 9 fasst sie nach Termin 8 zu einem Array von Strukturen zusammen. Wie die Engine zählt die Analyse jeden Abschnitt zwischen zwei Punkten einzeln; benachbarte ebene Abschnitte gleicher Höhe werden nicht zusammengefasst, was mit der Landeregel der Engine übereinstimmt und in keinem Szenario vorkommt.
+
+*Grenzen der Kontrollen:* Der Off-by-one-Fehler `k < terrain_points` in Teil B ist an keiner Ausgabe zu erkennen (siehe B a); lassen Sie sich die Schleifengrenze in der Ergebnissicherung erklären. Ebenso zeigen die Szenarien nicht, ob die Abfrage `anzahl > 0` vorhanden ist. Eine Funktion `balken` ohne Grenzprüfung liefert mit 16 Elementen dieselbe Ausgabe; erst das Experiment in A b) („falls Zeit“) oder die Warnung „unused parameter 'groesse'“ zeigt den Fehler. Ebenso fällt eine Prüfung mit `>` statt `>=` in A c) an der erwarteten Ausgabe nicht auf. Der Regressionstest in Szenario 0 belegt nur, dass sich dort nichts geändert hat; die Interpolation prüfen die Kontrollausgaben. Wer `gelaende_hoehe` nur für den Abschnitt unter dem Startpunkt richtig berechnet, fällt in Szenario 0 und 4 nicht auf, wohl aber in der Testfalltabelle. Das Paket enthält die erwarteten Ausgaben nur für Szenario 0, 1 und 4; ein Lauf in Szenario 2 oder 3 verändert sich durch Teil C ebenfalls, weil die Sonde dort über Hängen startet.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, dem Aufholstand (Pflichtstand Labor 5), einem Zwischenstand nach Teil B, einem Zwischenstand mit den Kontrollausgaben aus Teil B und C und den genannten Varianten (`>=` beim Maximum, `zeile[11]`, `zusammenfassung[32]`, `[35]` und weitere Größen, Prüfung mit `>` und ohne Cast, 13 Werte, `balken` ohne Grenzprüfung, Schleifengrenze `k < terrain_points`, `status[20]`, `gelaende_hoehe` ohne Prüfung, ohne `return` hinter der Schleife, mit `return -1.0` hinter der Schleife, nur mit rechter Grenze und vom falschen Punkt interpoliert, Kontrollausgaben über ein Array, Zusatzaufgaben). Die Alternative mit `return -1.0` hinter der Schleife liefert in allen Szenarien 0 bis 5 dieselbe Ausgabe wie die Musterlösung; für $n = 1$ wurde der Unterschied mit einem eigenen Aufruf geprüft. Die Handrechnungen wurden mit Python nachgerechnet. Der Regressionstest wurde mit `diff` für den Zwischenstand nach Teil B gegen die Referenzlösung geprüft: Szenario 0 und 1 Byte für Byte gleich, Szenario 4 verschieden; gegenüber der Referenzlösung von Labor 5 kommen in Szenario 0 und 1 genau die drei Zeilen der Geländeanalyse hinzu, ebenso für `--start-y 1000 --start-vs -20`, `--treibstoff 0` und `--start-x 2600`. Die Warnungen zu `snprintf` (`-Wformat-truncation`), `sizeof` auf einem Array-Parameter, fehlendem `return`, unbenutztem Parameter, Vergleich verschieden vorzeichenbehafteter Werte und impliziter Deklaration stammen von GCC 13.3; die Fehlermeldung „call to undeclared function“ stammt von Clang 18. Dass GCC ab Version 14 die implizite Deklaration als Fehler meldet, folgt aus den Versionshinweisen von GCC 14 und wurde nicht ausgeführt; Apple Clang der Command Line Tools wurde nicht geprüft. Der Build prüft über `lab.json` Startcode und Referenzlösung: `solarertrag.c` übersetzt und gestartet, Lander übersetzt und in Szenario 0, 1 und 4 gestartet, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` und Rückgabewert 0. Startcode, Referenzlösung und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 ohne Meldung und laufen ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert. Dort bildet `<stdio.h>` `snprintf` auf die C99-konforme Fassung `__mingw_vsnprintf` ab (im vorverarbeiteten Quelltext geprüft), sodass Kürzung und Rückgabewert wie unter Linux zu erwarten sind; ausgeführt wurde der Code unter Windows nicht. macOS ist nicht geprüft.
+
+*Begriffe:* Das Blatt verwendet Array, Index, String, Nullzeichen, Off-by-one-Fehler (Zaunpfahlfehler) und Grenzprüfung wie Termin 6 und das Kursglossar, dazu die Begriffe aus Labor 5 (Kontrollausgabe, Testfalltabelle, Regressionstest, Fehlerwert). Wie in Termin 6 heißt es „Anzahl der Elemente“ bei Arrays, „Größe“ für den Speicherbedarf (`sizeof`, bei `char`-Arrays zugleich die Anzahl der Elemente) und „Länge“ für die Zeichen eines Strings (`strlen`); daher heißt der Parameter von `balken` `groesse`, und die Meldung von `solarertrag` nennt die Länge des gespeicherten Strings und die nötige Zeichenzahl. Für Arrays verwendet das Blatt nicht „Feld“; „Feld“ bezeichnet nur das Feld der Telemetriezeile in Teil D. Neu und lokal erklärt sind „ebener Abschnitt“, „Landezone“ im Sinn der Landeregel der Engine, „lineare Interpolation“ und „Statustext“.
+:::
