@@ -6,8 +6,9 @@ project:
     - "vorlesungen/"
     - "!labs/"
 
-# Dokumentsprache: deutsche Silbentrennung und Beschriftungen in PDF und HTML
-# (Pakete hyphen-german und luatexbase über scripts/setup.sh)
+# Dokumentsprache: deutsche Beschriftungen („Abbildung“, „Tabelle“) und Oberflächentexte,
+# lang="de" im HTML sowie Babel mit deutscher Silbentrennung in den PDFs. Die dafür
+# nötigen TeX-Pakete installiert scripts/setup.sh (TEXLIVE_EXTRA_PACKAGES).
 lang: de
 
 # WaveDrom + PlantUML (Kroki) via quarto-livefigures; Mermaid bleibt Quarto-nativ.
@@ -107,3 +108,14 @@ format:
       - text: |
           \usepackage{xcolor}
           \definecolor{dhbwred}{HTML}{E2001A}
+          % Codeblöcke: Zeilenumbruch mit Fortsetzungspfeil statt Abschneiden am Rand (fvextra,
+          % siehe TEXLIVE_EXTRA_PACKAGES) und etwas kleinere Schrift. Highlighting erfasst Blöcke
+          % mit Sprachangabe einschließlich text (nur definiert, wenn das Dokument solche Blöcke
+          % enthält), verbatim die Blöcke ohne Sprachangabe.
+          \usepackage{fvextra}
+          \AtBeginDocument{%
+            \ifcsname Highlighting\endcsname
+              \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,fontsize=\small}%
+            \fi
+            \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,fontsize=\small}%
+          }

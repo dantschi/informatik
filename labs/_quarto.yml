@@ -1,7 +1,7 @@
 project:
   type: default
 
-# Dokumentsprache wie im Hauptprojekt (eigenes Projekt, erbt _quarto.yml nicht)
+# Dokumentsprache Deutsch (eigenes Projekt, erbt nicht aus ../_quarto.yml)
 lang: de
 
 format:
@@ -17,8 +17,16 @@ format:
       - left=25mm
       - right=25mm
       - bottom=25mm
-    # Code etwas kleiner, damit Befehlszeilen bis etwa 90 Zeichen nicht über den Rand laufen
-    # (fvextra mit Zeilenumbruch ist in der versionsgebundenen TeX-Installation nicht enthalten).
     include-in-header:
       - text: |
-          \AtBeginDocument{\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}}
+          % Codeblöcke: Zeilenumbruch mit Fortsetzungspfeil statt Abschneiden am Rand (fvextra,
+          % siehe TEXLIVE_EXTRA_PACKAGES) und etwas kleinere Schrift. Highlighting erfasst Blöcke
+          % mit Sprachangabe einschließlich text (nur definiert, wenn das Dokument solche Blöcke
+          % enthält), verbatim die Blöcke ohne Sprachangabe.
+          \usepackage{fvextra}
+          \AtBeginDocument{%
+            \ifcsname Highlighting\endcsname
+              \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,fontsize=\small}%
+            \fi
+            \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,fontsize=\small}%
+          }
