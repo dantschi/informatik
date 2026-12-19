@@ -36,7 +36,9 @@ mkdir -p "$toolchain_dir/downloads"
 download() {
   local url="$1" file="$2" digest="$3"
   if [[ ! -f "$file" ]]; then
-    curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 600 "$url" -o "$file.partial"
+    # Retries with a pause bridge short server outages (for example TLS handshake timeouts).
+    curl --fail --location --silent --show-error --retry 6 --retry-delay 10 --retry-connrefused \
+      --connect-timeout 15 --max-time 600 "$url" -o "$file.partial"
     mv "$file.partial" "$file"
   fi
   printf '%s  %s\n' "$digest" "$file" | sha256sum --check --status || {
@@ -66,15 +68,6 @@ install_tar "$toolchain_dir/node-$NODE_VERSION" "$toolchain_dir/downloads/node-$
   "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz"
 install_tar "$toolchain_dir/texlive-$TEXLIVE_VERSION" "$toolchain_dir/downloads/tinytex-$TEXLIVE_VERSION.tar.xz" "$TEXLIVE_SHA256" \
   "https://github.com/rstudio/tinytex-releases/releases/download/v$TEXLIVE_VERSION/TinyTeX-linux-x86_64-v$TEXLIVE_VERSION.tar.xz"
-tex_dir="$toolchain_dir/texlive-$TEXLIVE_VERSION"
-for entry in $TEXLIVE_EXTRA_PACKAGES; do
-  package="${entry%%:*}" digest="${entry#*:}"
-  [[ ! -f "$tex_dir/.extra-$package-$digest" ]] || continue
-  archive="$toolchain_dir/downloads/texlive-$TEXLIVE_VERSION-$package.tar.xz"
-  download "$TEXLIVE_EXTRA_URL/$package.tar.xz" "$archive" "$digest"
-  "$tex_dir/bin/x86_64-linux/tlmgr" install --no-depends --file "$archive" >/dev/null
-  touch "$tex_dir/.extra-$package-$digest"
-done
 chrome_dir="$toolchain_dir/chrome-$CHROME_VERSION"
 if [[ ! -f "$chrome_dir/.installed-sha256" ]] || [[ "$(cat "$chrome_dir/.installed-sha256")" != "$CHROME_SHA256" ]]; then
   [[ ! -e "$chrome_dir" ]] || { echo "Unrecognized installation: $chrome_dir" >&2; exit 1; }
@@ -102,19 +95,31 @@ rsvg_dir="$toolchain_dir/rsvg-$RSVG_VERSION"
 if [[ ! -f "$rsvg_dir/.installed-sha256" ]] || [[ "$(cat "$rsvg_dir/.installed-sha256")" != "$RSVG_SHA256" ]]; then
   [[ ! -e "$rsvg_dir" ]] || { echo "Unrecognized installation: $rsvg_dir" >&2; exit 1; }
   archive="$toolchain_dir/downloads/librsvg2-bin-$RSVG_VERSION.deb"
-  download "$RSVG_URL" "$archive" "$RSVG_SHA256"
+  download "https://snapshot.debian.org/archive/debian/$RSVG_SNAPSHOT/pool/main/libr/librsvg/librsvg2-bin_${RSVG_VERSION}_amd64.deb" "$archive" "$RSVG_SHA256"
   stage="$(mktemp -d "$toolchain_dir/.rsvg.XXXXXX")"
   dpkg-deb -x "$archive" "$stage"
   printf '%s\n' "$RSVG_SHA256" > "$stage/.installed-sha256"
   mv "$stage" "$rsvg_dir"
 fi
 source "$repo_dir/scripts/activate.sh"
+# A marker per package and checksum makes a changed pin reinstall the package.
+tex_dir="$toolchain_dir/texlive-$TEXLIVE_VERSION"
+for entry in $TEXLIVE_EXTRA_PACKAGES; do
+  package="${entry%%:*}" digest="${entry#*:}"
+  [[ ! -f "$tex_dir/.extra-$package-$digest" ]] || continue
+  archive="$toolchain_dir/downloads/tlnet-${TEXLIVE_EXTRA_SNAPSHOT//\//-}-$package.tar.xz"
+  download "https://www.texlive.info/tlnet-archive/$TEXLIVE_EXTRA_SNAPSHOT/tlnet/archive/$package.tar.xz" "$archive" "$digest"
+  tlmgr install --reinstall --no-depends --file "$archive"
+  rm -f "$tex_dir/.extra-$package-"*
+  touch "$tex_dir/.extra-$package-$digest"
+done
 quarto --version
 node --version
 "$QUARTO_CHROMIUM" --version
 lualatex --version | head -1
 rsvg-convert --version
-for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf hyph-de-1996.tex ngerman.ldf luatexbase.sty ctablestack.sty selnolig.sty; do
+for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf \
+  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt ngerman.ldf fvextra.sty; do
   kpsewhich "$package" >/dev/null || { echo "Missing package in pinned TeX bundle: $package" >&2; exit 1; }
 done
 echo 'Toolchain ready. Run: source scripts/activate.sh'
