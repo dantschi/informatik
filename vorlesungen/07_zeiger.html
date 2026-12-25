@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 7 · Zeiger (Pointers) Teil I</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 7 · Zeiger (Pointers) Teil I</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="kopie-oder-link" class="slide level2">
+<h2>Kopie oder Link?</h2>
+<p>Eine Kollegin soll einen Wert in Ihrer Tabelle korrigieren. Sie können ihr</p>
+<ul>
+<li>A: eine <strong>Kopie</strong> der Datei per E-Mail schicken oder</li>
+<li>B: einen <strong>Link</strong> auf die gemeinsame Datei.</li>
+</ul>
+<p>Was geschieht jeweils mit Ihrem Original, wenn sie etwas ändert?</p>
+<p>Welcher Variante entspricht die Zeile <code>*out_power = 5;</code> aus Ihrer Steuerung?</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 6 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: eine Minute Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann eine Abstimmung per Handzeichen für den zweiten Teil der Frage: Entspricht <code>*out_power = 5;</code> der Kopie oder dem Link? Sammeln Sie Begründungen, lösen Sie aber noch nicht auf. Die Auflösung folgt im zweiten Abschnitt.</p>
+<p>Der erste Teil der Frage ist Alltagserfahrung. Mit der Kopie arbeitet die Kollegin an ihrer eigenen Datei; Ihr Original bleibt, wie es war, und ihre Korrektur erreicht Sie nur, wenn sie die Datei zurückschickt. Mit dem Link arbeitet sie an genau der Datei, die auch Sie öffnen; ihre Änderung ist sofort in Ihrem Original.</p>
+<p>Der zweite Teil verlangt, diese Erfahrung auf C zu übertragen. Zwei Erinnerungen helfen. In Termin 5 konnte die Funktion <code>verdopple(int x)</code> die Variable <code>a</code> von <code>main</code> nicht ändern, weil <code>x</code> eine Kopie war. Und seit Labor 1 schreibt Ihre Steuerung mit <code>*out_power = 5;</code> eine Schubstufe, die danach in der Engine wirkt; irgendwie erreicht diese Zuweisung also eine Variable der Engine. Erwartbar sind beide Antworten. Wer „Kopie“ wählt, denkt meist an die Regel aus Termin 5, dass C Parameter kopiert. Wer „Link“ wählt, schließt aus der Wirkung in der Engine. Halten Sie Ihre Antwort und Begründung fest; beide Gedanken enthalten etwas Richtiges.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Leitfrage</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adressen und Zeiger</td>
+<td>Wie speichert man, wo eine Variable liegt, und greift darüber zu?</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Zeiger als Parameter</td>
+<td>Wie ändert eine Funktion eine Variable des Aufrufers?</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Zeiger und Arrays</td>
+<td>Was erhält eine Funktion, der man ein Array übergibt?</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Roter Faden: <strong>… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …</strong></p>
+<aside class="notes">
+<p>Termin 5 hat Funktionen eingeführt und gezeigt, dass Parameter Kopien der Argumente sind. Termin 6 hat Arrays behandelt und dabei zwei Fragen offengelassen: Was genau erhält eine Funktion, der man ein Array übergibt, sodass sie das Original ändern kann? Und was vergleicht <code>==</code> bei zwei Strings? Heute beantworten wir beide Fragen mit Zeigern und schließen damit im roten Faden den Abschnitt „Funktionen, Arrays und Zeiger“ vorläufig ab; Termin 8 setzt ihn mit Strukturen fort.</p>
+<p>Ein Zeiger ist eine Variable, die eine Adresse speichert, also die Angabe, wo eine andere Variable im Speicher liegt. Im ersten Abschnitt lernen Sie, Adressen zu ermitteln, Zeiger anzulegen und über einen Zeiger auf die Variable zuzugreifen, auf die er zeigt. Dazu gehören Speicherbilder, mit denen Sie Programme mit Zeigern Schritt für Schritt verfolgen. Im zweiten Abschnitt übergeben Sie Zeiger an Funktionen. So kann eine Funktion Variablen des Aufrufers ändern und mehrere Ergebnisse liefern; genau so arbeiten <code>scanf</code> und Ihre Steuerfunktion. Der kurze dritte Abschnitt zeigt, dass Arrays als Parameter in Wahrheit Zeiger sind. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.</p>
+<p><em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Adressen und Zeiger mit Kurzfrage 23, Übung A 22, Zeiger als Parameter 24, Übung B 28, Zeiger und Arrays mit Kurzfrage 8, Abschluss 5 min. Zeiger gelten erfahrungsgemäß als einer der schwierigsten Inhalte des Semesters; der Übungsanteil ist deshalb der höchste aller Termine. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „Wozu Zeiger?“, „Ausblick: Zeiger auf Hardware-Register“, „Eingabe, Ausgabe oder beides?“ und „Die Bedeutungen von <code>*</code> und <code>&amp;</code>“ nur kurz und verweisen auf das Handout; die Übungen und die beiden Kurzfragen haben Vorrang.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-7-lernziele" class="slide level2">
+<h2>Termin 7: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>Zeiger deklarieren, mit dem Adressoperator initialisieren, über Dereferenzierung lesen und schreiben und dazu Speicherbilder zeichnen,</li>
+<li>Wertübergabe und die über Zeiger nachgebildete Referenzübergabe unterscheiden und Funktionen mit Ausgabeparametern schreiben,</li>
+<li>typische Zeigerfehler erkennen: nicht initialisierter Zeiger, Nullzeiger, Zeiger auf eine lokale Variable nach Rückkehr der Funktion.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel ist die Grundlage für alles Weitere. Ein Speicherbild zeigt für jede Variable ihren Namen, ihre Adresse und ihren Wert, und für jeden Zeiger, worauf er zeigt. Wer Speicherbilder sicher zeichnen kann, kann auch verwickelte Anweisungsfolgen mit Zeigern verfolgen; das ist eine typische Klausuraufgabe und der Inhalt von Übung A.</p>
+<p>Das zweite Lernziel betrifft Funktionen. Mit Zeigern kann eine Funktion Variablen des Aufrufers ändern und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division. Die Fachbegriffe dafür sind Wertübergabe (Call-by-Value) und Referenzübergabe (Call-by-Reference). Wir werden genau klären, in welchem Sinn C eine Referenzübergabe kennt und in welchem nicht.</p>
+<p>Das dritte Lernziel betrifft Fehler. Zeiger sind mächtig, weil sie beliebigen Speicher erreichen, und gefährlich aus demselben Grund. Ein Zeiger, der auf nichts Sinnvolles zeigt, führt zu undefiniertem Verhalten, ähnlich wie ein Index außerhalb eines Arrays aus Termin 6. Drei Fehlerarten kommen besonders häufig vor; Sie sollen sie in Code erkennen und vermeiden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="seit-labor-1-in-ihrer-steuerung" class="slide level2">
+<h2>Seit Labor 1 in Ihrer Steuerung</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="dt">void</span> student_control_logic<span class="op">(</span><span class="dt">double</span> x<span class="op">,</span> <span class="dt">double</span> y<span class="op">,</span></span>
+<span id="cb1-2"><a aria-label="2"></a>                           <span class="dt">double</span> hs<span class="op">,</span> <span class="dt">double</span> vs<span class="op">,</span> <span class="dt">int</span> fuel<span class="op">,</span></span>
+<span id="cb1-3"><a aria-label="3"></a>                           <span class="dt">int</span> <span class="op">*</span>out_power<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>out_angle<span class="op">);</span></span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>     <span class="co">// Vollgas</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Fünf Parameter ohne <code>*</code>, zwei mit <code>*</code>: Was ist der Unterschied?</li>
+<li>Warum steht vor <code>out_power</code> in der Zuweisung ein <code>*</code>?</li>
+</ul>
+<aside class="notes">
+<p>Ihre Steuerfunktion hat sieben Parameter. Die ersten fünf sind gewöhnliche Werte: Position, Geschwindigkeiten und Tankinhalt. Die Engine übergibt Kopien ihrer Zustandsgrößen, und was Ihre Funktion mit diesen Kopien macht, berührt die Engine nicht. Die letzten beiden Parameter haben einen anderen Typ: <code>int *out_power</code> bedeutet „Zeiger auf <code>int</code>“. Über sie gibt Ihre Steuerung Ergebnisse an die Engine zurück, nämlich Schubstufe und Neigung.</p>
+<p>Seit Labor 1 schreiben Sie dafür <code>*out_power = 5;</code>. Das Sternchen vor dem Namen ist kein Tippfehler und keine Multiplikation; es bedeutet „die Variable, auf die <code>out_power</code> zeigt“. Welche Variable das ist und warum die Engine danach Ihren Wert kennt, bleibt vorerst offen. Am Ende dieses Termins können Sie genau erklären, was bei dieser Zuweisung im Speicher geschieht, und in Labor 7 schreiben Sie selbst Funktionen, die nach demselben Prinzip mehrere Ergebnisse liefern.</p>
+<p>Die Bezeichnung <code>out_</code> steht für <em>output</em>, also Ausgabe. Parameter, über die eine Funktion Ergebnisse an ihren Aufrufer zurückgibt, heißen Ausgabeparameter. Bevor wir sie verstehen können, brauchen wir zwei neue Operatoren und einen neuen Typ.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="adressen-und-zeiger" class="slide level2">
+<h2>Adressen und Zeiger</h2>
+<p><strong>Bisher:</strong> Variablen haben einen Namen und einen Wert; Arrays liegen lückenlos im Speicher (Termin 6).</p>
+<p><strong>Jetzt:</strong> Wie ermittelt man, wo eine Variable liegt, und wie greift man über diese Angabe auf sie zu?</p>
+<aside class="notes">
+<p>Aus Termin 1 wissen Sie, dass der Arbeitsspeicher aus nummerierten Speicherzellen besteht, und aus Termin 6, dass die Elemente eines Arrays an aufeinanderfolgenden Adressen liegen. Bisher haben wir Adressen nur gezeichnet. In diesem Abschnitt arbeitet das Programm selbst mit ihnen: Es fragt eine Variable nach ihrer Adresse, speichert diese Adresse in einer eigenen Variablen und greift über die gespeicherte Adresse auf die ursprüngliche Variable zu, ohne ihren Namen zu verwenden.</p>
+<p>Dafür gibt es zwei Operatoren: den Adressoperator <code>&amp;</code>, der zu einer Variablen ihre Adresse liefert, und den Dereferenzierungsoperator <code>*</code>, der zu einer Adresse die Variable liefert, die dort liegt. Dazu kommt ein neuer Typ für Variablen, die Adressen speichern: der Zeiger. Mit Speicherbildern verfolgen Sie danach Anweisungsfolgen mit Zeigern, und Sie lernen den Nullzeiger kennen, der „zeigt auf nichts“ bedeutet. Übung A übt das Zeichnen von Speicherbildern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wozu-zeiger" class="slide level2">
+<h2>Wozu Zeiger?</h2>
+<ul>
+<li>Ergebnisse an den Aufrufer zurückgeben: <code>*out_power = 5;</code></li>
+<li>Große Daten weitergeben, ohne sie zu kopieren: Arrays, ab Termin 8 Strukturen</li>
+<li>Speicher an festen Adressen ansprechen: Register eines Mikrocontrollers</li>
+</ul>
+<aside class="notes">
+<p>Bevor wir die Syntax einführen, lohnt ein Blick darauf, wofür man Zeiger überhaupt braucht. Drei Anwendungen ziehen sich durch dieses Semester und weit darüber hinaus.</p>
+<p>Erstens kann eine Funktion über einen Zeiger ein Ergebnis in eine Variable ihres Aufrufers schreiben. So gibt Ihre Steuerung die Schubstufe an die Engine zurück, und so liest <code>scanf</code> einen Wert in Ihre Variable. Mit <code>return</code> allein ginge das nur für ein einziges Ergebnis, und die Variable des Aufrufers bliebe unberührt.</p>
+<p>Zweitens muss man große Datenmengen nicht kopieren, um sie an eine Funktion zu übergeben; es genügt, ihr mitzuteilen, wo die Daten liegen. Das kennen Sie schon von Arrays aus Termin 6, und am Ende dieses Termins sehen Sie, dass dahinter ein Zeiger steckt. In Termin 8 kommen Strukturen hinzu, die man aus demselben Grund meist über Zeiger übergibt.</p>
+<p>Drittens arbeitet hardwarenahe Software mit festen Adressen. In einem Mikrocontroller liegen die Steuerregister für Ausgänge, Zeitgeber oder Schnittstellen an Adressen, die im Datenblatt stehen. Ein Programm schaltet einen Ausgang, indem es über einen Zeiger an eine solche Adresse schreibt. Für Ingenieurinnen und Ingenieure der Elektrotechnik ist das vielleicht die wichtigste Anwendung überhaupt; eine Folie im zweiten Abschnitt zeigt ein Beispiel.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jede-variable-hat-eine-adresse" class="slide level2">
+<h2>Jede Variable hat eine Adresse</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> fuel<span class="op">);</span>           <span class="co">// 1500</span></span>
+<span id="cb2-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%p\n</span><span class="st">"</span><span class="op">,</span> <span class="op">(</span><span class="dt">void</span> <span class="op">*)&amp;</span>fuel<span class="op">);</span>  <span class="co">// etwa 0x7ffeb08a687c</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>&amp;fuel</code>: Adresse der Variablen <code>fuel</code> (Adressoperator)</li>
+<li><code>%p</code> gibt eine Adresse hexadezimal aus.</li>
+<li>Die Adresse ändert sich von Programmlauf zu Programmlauf.</li>
+</ul>
+<aside class="notes">
+<p>Jede Variable liegt an einer bestimmten Stelle im Arbeitsspeicher. Der Adressoperator <code>&amp;</code> vor einem Variablennamen liefert diese Stelle, die Adresse der Variablen. Bei <code>int</code>-Variablen ist das die Adresse des ersten der vier Bytes, die die Variable belegt.</p>
+<p>Mit der Umwandlungsangabe <code>%p</code> gibt <code>printf</code> eine Adresse aus, mit GCC unter Linux als Hexadezimalzahl mit vorangestelltem <code>0x</code>, unter Windows meist ohne <code>0x</code> und mit führenden Nullen. Die Angabe <code>(void *)</code> vor <code>&amp;fuel</code> ist ein Cast wie in Termin 2: <code>%p</code> erwartet nach dem Standard eine Adresse vom allgemeinen Typ <code>void *</code>. Ohne Cast passen Argument und Umwandlungsangabe nicht zusammen, und das ist nach dem Standard undefiniertes Verhalten, auch wenn die Ausgabe auf üblichen Systemen trotzdem stimmt; GCC warnt nur mit <code>-pedantic</code>. Schreiben Sie den Cast deshalb bei <code>%p</code> immer dazu. Was <code>void *</code> genau ist, brauchen Sie in diesem Kurs nicht.</p>
+<p>Welche Adresse erscheint, lässt sich nicht vorhersagen. Zwei Läufe desselben Programms ergaben mit GCC 13.3 unter Linux <code>0x7ffeb08a687c</code> und <code>0x7fff275f295c</code>. Moderne Betriebssysteme legen den Speicher eines Programms bei jedem Start an eine zufällige Stelle, um Angriffe zu erschweren. Für das Verständnis spielen die konkreten Werte keine Rolle. In Speicherbildern verwenden wir deshalb kleine, frei gewählte Adressen wie 2000; das ist eine didaktische Vereinfachung wie die Startadresse 1000 in Termin 6.</p>
+<p>Den Adressoperator kennen Sie übrigens schon seit Termin 2: In <code>scanf("%d", &amp;stufe)</code> übergeben Sie <code>scanf</code> die Adresse von <code>stufe</code>. Warum das nötig ist, klärt der zweite Abschnitt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeigervariablen" class="slide level2">
+<h2>Zeigervariablen</h2>
+<p><img data-src="../assets/images/zeiger_variable.png" style="width:90.0%" alt="Speicherbild: Die Variable fuel an Adresse 2000 enthält 1500, nach der dritten Anweisung 1400. Die Variable p an Adresse 2008 ist rot umrandet und enthält den Wert 2000. Ein roter Pfeil mit der Beschriftung zeigt auf führt von p zu fuel."></p>
+<ul>
+<li><code>int *p</code> legt einen Zeiger auf <code>int</code> an: Er speichert die Adresse einer <code>int</code>-Variablen.</li>
+<li><code>*p</code> ist die Variable, auf die <code>p</code> zeigt: hier <code>fuel</code>.</li>
+</ul>
+<aside class="notes">
+<p>Eine Adresse kann man in einer Variablen speichern. Eine solche Variable heißt Zeiger, englisch <em>pointer</em>. Die Definition <code>int *p = &amp;fuel;</code> legt eine Variable <code>p</code> vom Typ <code>int *</code> an, gesprochen „Zeiger auf <code>int</code>“, und initialisiert sie mit der Adresse von <code>fuel</code>. Man sagt: <code>p</code> zeigt auf <code>fuel</code>. Der Typ legt fest, worauf der Zeiger zeigen darf; ein <code>int *</code> speichert Adressen von <code>int</code>-Variablen, ein <code>double *</code> Adressen von <code>double</code>-Variablen.</p>
+<p>Das Speicherbild zeigt die Lage. Jede Variable ist ein Kästchen mit Name, Wert und Adresse. <code>fuel</code> liegt an der Adresse 2000 und enthält 1500. Der Zeiger <code>p</code> ist selbst eine Variable mit eigener Adresse, hier 2008, und sein Wert ist die Adresse 2000. Der Pfeil macht diese Beziehung sichtbar; im Speicher gibt es keinen Pfeil, nur die Zahl 2000 im Kästchen von <code>p</code>. Ein Zeiger belegt mit GCC auf x86-64 8 Byte, unabhängig davon, worauf er zeigt.</p>
+<p>Die dritte Anweisung <code>*p = *p - 100;</code> greift über den Zeiger auf <code>fuel</code> zu. Rechts vom Gleichheitszeichen liest <code>*p</code> den Wert der Variablen, auf die <code>p</code> zeigt, also 1500. Links schreibt <code>*p</code> das Ergebnis 1400 dorthin. Danach enthält <code>fuel</code> den Wert 1400, obwohl der Name <code>fuel</code> in der Anweisung gar nicht vorkommt. Dieses Ändern über einen Zeiger ist der Kern des heutigen Termins.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dereferenzieren-lesen-und-schreiben" class="slide level2">
+<h2>Dereferenzieren: lesen und schreiben</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="dt">int</span> <span class="op">*</span>p <span class="op">=</span> <span class="op">&amp;</span>fuel<span class="op">;</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">*</span>p <span class="op">=</span> <span class="op">*</span>p <span class="op">-</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> fuel<span class="op">,</span> <span class="op">*</span>p<span class="op">);</span>   <span class="co">// 1400 1400</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Ausdruck</th>
+<th>Bedeutung</th>
+<th>Wert im Speicherbild</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>p</code></td>
+<td>Inhalt des Zeigers: eine Adresse</td>
+<td>2000</td>
+</tr>
+<tr class="even">
+<td><code>*p</code></td>
+<td>Variable, auf die <code>p</code> zeigt</td>
+<td>1400</td>
+</tr>
+<tr class="odd">
+<td><code>&amp;p</code></td>
+<td>Adresse des Zeigers selbst</td>
+<td>2008</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Der Operator <code>*</code> vor einem Zeiger heißt Dereferenzierungsoperator; <code>*p</code> liest man „Inhalt der Variablen, auf die <code>p</code> zeigt“ oder kurz „Stern p“. Das Ergebnis ist kein Wert, sondern die Variable selbst. Deshalb kann <code>*p</code> wie ein gewöhnlicher Variablenname links und rechts einer Zuweisung stehen: rechts zum Lesen, links zum Schreiben. Die Ausgabe <code>1400 1400</code> zeigt, dass <code>fuel</code> und <code>*p</code> dieselbe Variable bezeichnen. Diese Beziehung bleibt bestehen, solange <code>p</code> die Adresse von <code>fuel</code> enthält.</p>
+<p>Die Tabelle unterscheidet drei Ausdrücke, die Anfänger leicht verwechseln. <code>p</code> allein ist der Inhalt des Zeigers, also eine Adresse, im Speicherbild 2000. <code>*p</code> ist die Variable, auf die er zeigt, mit dem Wert 1400. <code>&amp;p</code> ist die Adresse des Zeigers selbst, 2008; einen solchen Ausdruck braucht man selten, er zeigt aber, dass auch ein Zeiger eine gewöhnliche Variable mit eigener Adresse ist.</p>
+<p><code>&amp;</code> und <code>*</code> sind Gegenstücke: <code>*&amp;fuel</code> ist wieder <code>fuel</code>, und für einen Zeiger <code>p</code>, der auf eine Variable zeigt, ist <code>&amp;*p</code> wieder <code>p</code>. Ein Hilfssatz für Speicherbilder: <code>&amp;</code> führt vom Kästchen zu seiner Adresse, <code>*</code> folgt dem Pfeil von einem Zeiger zu seinem Ziel. Der Vorrang ist so gewählt, dass <code>*p - 100</code> wie <code>(*p) - 100</code> gelesen wird: Erst wird dereferenziert, dann gerechnet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-was-gibt-das-programm-aus" class="slide level2">
+<h2>Kurzfrage: Was gibt das Programm aus?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="dt">int</span> x <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> y <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="dt">int</span> <span class="op">*</span>p <span class="op">=</span> <span class="op">&amp;</span>x<span class="op">;</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="op">*</span>p <span class="op">=</span> y<span class="op">;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>p <span class="op">=</span> <span class="op">&amp;</span>y<span class="op">;</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="op">*</span>p <span class="op">=</span> <span class="op">*</span>p <span class="op">+</span> x<span class="op">;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>2 7</code> · B: <code>5 10</code> · C: <code>10 5</code> · D: <code>10 10</code></li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit ohne Rechner, dann Abstimmung per Handzeichen, danach Auflösung (insgesamt etwa 3 min). Die Frage prüft, ob die Unterscheidung zwischen „Ziel ändern“ und „Zeiger umhängen“ schon sitzt, bevor die Folie „Ein Speicherbild Schritt für Schritt“ sie systematisch übt.</p>
+<p><em>Auflösung:</em> B, <code>5 10</code> (mit GCC 13.3 nachgeprüft). Zeile 2 lässt <code>p</code> auf <code>x</code> zeigen. Zeile 3 schreibt den Wert von <code>y</code>, also 5, in die Variable, auf die <code>p</code> zeigt: <code>x</code> wird 5. Zeile 4 ist eine Zuweisung ohne Stern und hängt <code>p</code> um, jetzt zeigt <code>p</code> auf <code>y</code>. Zeile 5 liest <code>*p</code>, also <code>y</code> mit 5, addiert <code>x</code>, inzwischen ebenfalls 5, und schreibt 10 nach <code>y</code>.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort C entsteht, wenn man das Umhängen in Zeile 4 übersieht: Dann zeigt <code>p</code> weiter auf <code>x</code>, und Zeile 5 verdoppelt <code>x</code> auf 10, während <code>y</code> 5 bleibt. Das ist genau die Fehlvorstellung, die diese Frage aufdecken soll. Antwort D entsteht, wenn man annimmt, <code>p = &amp;y</code> verbinde <code>x</code> und <code>y</code> dauerhaft, sodass jede Änderung beide trifft. Antwort A entsteht, wenn man Zeile 3 übersieht und mit dem alten <code>x = 2</code> rechnet. Wer falsch lag, sollte die Zeilen mit einer kleinen Tabelle nachvollziehen, wie sie die Folie „Ein Speicherbild Schritt für Schritt“ gleich einführt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-haben-einen-typ" class="slide level2">
+<h2>Zeiger haben einen Typ</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">int</span> fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="dt">int</span> <span class="op">*</span>p <span class="op">=</span> <span class="op">&amp;</span>fuel<span class="op">;</span>        <span class="co">// passt: Zeiger auf int</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="dt">double</span> <span class="op">*</span>d <span class="op">=</span> <span class="op">&amp;</span>fuel<span class="op">;</span>     <span class="co">// falsch: Zeiger auf double</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Der Typ legt fest, wie viele Byte <code>*p</code> liest und wie sie gedeutet werden.</li>
+<li>GCC 13.3: <code>initialization of 'double *' from incompatible pointer type 'int *'</code></li>
+</ul>
+<aside class="notes">
+<p>Ein Zeiger speichert nur eine Adresse, die Adresse des ersten Bytes einer Variablen. Woher weiß der Compiler beim Dereferenzieren, wie viele Byte er dort lesen und wie er sie deuten soll? Aus dem Typ des Zeigers. Über einen <code>int *</code> liest <code>*p</code> mit GCC auf x86-64 4 Byte und deutet sie als Ganzzahl im Zweierkomplement; über einen <code>double *</code> würde <code>*d</code> 8 Byte lesen und sie als Gleitkommazahl nach IEEE 754 deuten (Termin 2).</p>
+<p>Die dritte Zeile zeigt, was schiefgeht, wenn Zeiger- und Variablentyp nicht passen. <code>d</code> soll auf ein <code>double</code> zeigen, erhält aber die Adresse einer <code>int</code>-Variablen. Ein Zugriff <code>*d</code> würde 8 Byte lesen, von denen nur 4 zu <code>fuel</code> gehören, und das Bitmuster als Gleitkommazahl deuten; das Ergebnis wäre sinnlos und der Zugriff undefiniert. GCC 13.3 warnt schon ohne zusätzliche Optionen wie auf der Folie, Clang 18 ebenfalls; ab GCC 14 ist das ein Übersetzungsfehler.</p>
+<p>Deshalb gibt es für jeden Typ einen eigenen Zeigertyp: <code>int *</code>, <code>double *</code>, <code>char *</code> und so weiter. Ein Zeiger selbst ist dagegen immer gleich groß, auf x86-64 8 Byte, egal worauf er zeigt; das gilt für alle Zeigertypen dieses Kurses. Die Regel für Ihre Programme ist einfach: Der Zeigertyp muss zum Typ der Variablen passen, deren Adresse er speichert. Der Compiler hilft dabei zuverlässig, wenn Sie seine Warnungen lesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-bedeutungen-von-und" class="slide level2">
+<h2>Die Bedeutungen von <code>*</code> und <code>&amp;</code></h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int *p;</code></td>
+<td>Deklaration: <code>p</code> ist ein Zeiger auf <code>int</code></td>
+</tr>
+<tr class="even">
+<td><code>*p = 0;</code></td>
+<td>Dereferenzierung: die Variable, auf die <code>p</code> zeigt</td>
+</tr>
+<tr class="odd">
+<td><code>a * b</code></td>
+<td>Multiplikation</td>
+</tr>
+<tr class="even">
+<td><code>&amp;fuel</code></td>
+<td>Adressoperator: Adresse von <code>fuel</code></td>
+</tr>
+<tr class="odd">
+<td><code>a &amp; b</code></td>
+<td>bitweises UND (Termin 10)</td>
+</tr>
+</tbody>
+</table>
+<p>Vorsicht: <code>int *p, q;</code> macht nur <code>p</code> zum Zeiger, <code>q</code> ist ein <code>int</code>.</p>
+<aside class="notes">
+<p>Die Zeichen <code>*</code> und <code>&amp;</code> haben in C je nach Stellung verschiedene Bedeutungen. Der Stern in einer Deklaration gehört zum Typ: <code>int *p;</code> sagt, dass <code>p</code> ein Zeiger auf <code>int</code> ist. In einem Ausdruck vor einem einzelnen Operanden bedeutet er Dereferenzierung, zwischen zwei Operanden Multiplikation. Das kaufmännische Und vor einem einzelnen Operanden ist der Adressoperator, zwischen zwei Operanden das bitweise UND, das Termin 10 behandelt; das logische UND ist <code>&amp;&amp;</code> aus Termin 3. Der Compiler unterscheidet die Bedeutungen sicher an der Stellung; für Menschen hilft es, beim Lesen jedes Sternchens kurz zu fragen, ob es in einer Deklaration oder in einem Ausdruck steht.</p>
+<p>Die Zeile darunter zeigt eine Falle der Deklarationssyntax. Der Stern gehört in C grammatikalisch zum einzelnen Namen, nicht zum Typ davor. <code>int *p, q;</code> legt deshalb einen Zeiger <code>p</code> und eine gewöhnliche Ganzzahl <code>q</code> an. Wer zwei Zeiger braucht, schreibt <code>int *p, *q;</code> oder besser zwei Zeilen. Aus diesem Grund schreiben wir den Stern im Kurs an den Namen, <code>int *p</code>, und nicht an den Typ, <code>int* p</code>; beide Schreibweisen übersetzt der Compiler gleich, aber die zweite verleitet zu dem Fehlschluss, <code>int*</code> gelte für alle Namen der Zeile.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-speicherbild-schritt-für-schritt" class="slide level2">
+<h2>Ein Speicherbild Schritt für Schritt</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">int</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">,</span> c <span class="op">=</span> <span class="dv">7</span><span class="op">;</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="dt">int</span> <span class="op">*</span>q <span class="op">=</span> <span class="op">&amp;</span>b<span class="op">;</span></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="dt">int</span> <span class="op">*</span>r <span class="op">=</span> <span class="op">&amp;</span>c<span class="op">;</span></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="op">*</span>q <span class="op">=</span> <span class="op">*</span>r <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-5"><a aria-label="5"></a>q <span class="op">=</span> r<span class="op">;</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="op">*</span>q <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"b=</span><span class="sc">%d</span><span class="st"> c=</span><span class="sc">%d</span><span class="st"> *q=</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> b<span class="op">,</span> c<span class="op">,</span> <span class="op">*</span>q<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>nach Zeile</th>
+<th style="text-align: right;"><code>b</code></th>
+<th style="text-align: right;"><code>c</code></th>
+<th><code>q</code> zeigt auf</th>
+<th><code>r</code> zeigt auf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td><code>b</code></td>
+<td><code>c</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td><code>b</code></td>
+<td><code>c</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
+<td><code>c</code></td>
+<td><code>c</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td><code>c</code></td>
+<td><code>c</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Programme mit Zeigern verfolgt man mit einer Tabelle, die nach jeder Anweisung den Wert jeder Variablen und das Ziel jedes Zeigers festhält. Statt Adressen schreibt man in die Zeigerspalten den Namen der Variablen, auf die der Zeiger zeigt; das ist übersichtlicher und gleichwertig.</p>
+<p>Nach Zeile 3 zeigt <code>q</code> auf <code>b</code> und <code>r</code> auf <code>c</code>. Zeile 4 liest <code>*r</code>, also <code>c</code> mit dem Wert 7, addiert 1 und schreibt 8 in <code>*q</code>, also in <code>b</code>. Zeile 5 ist der entscheidende Schritt: Ohne Stern ist <code>q = r</code> eine Zuweisung zwischen Zeigern. Sie kopiert die Adresse aus <code>r</code> nach <code>q</code>; danach zeigen beide auf <code>c</code>. Weder <code>b</code> noch <code>c</code> ändern sich dabei. Zeile 6 schreibt deshalb 10 nicht mehr in <code>b</code>, sondern in <code>c</code>. Die Ausgabe lautet <code>b=8 c=10 *q=10</code>.</p>
+<p>Der häufigste Fehler beim Verfolgen solcher Programme ist, Zeile 5 als „<code>b</code> erhält den Wert von <code>c</code>“ zu lesen. Das wäre <code>*q = *r;</code>. Mit Stern werden die Variablen geändert, auf die die Zeiger zeigen; ohne Stern werden die Zeiger selbst geändert, also umgehängt. Achten Sie in jeder Zeile zuerst darauf, ob links ein Stern steht. Genau diese Unterscheidung übt Übung A.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-auf-nichts-null" class="slide level2">
+<h2>Zeiger auf nichts: <code>NULL</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="dt">int</span> <span class="op">*</span>ziel <span class="op">=</span> NULL<span class="op">;</span>          <span class="co">// zeigt bewusst auf nichts</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>ziel <span class="op">!=</span> NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="op">*</span>ziel <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>             <span class="co">// nur mit gültigem Ziel</span></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="dt">int</span> <span class="op">*</span>x<span class="op">;</span>                    <span class="co">// nicht initialisiert:</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="op">*</span>x <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>                    <span class="co">// undefiniertes Verhalten</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>NULL</code> (aus <code>&lt;stdio.h&gt;</code>): Nullzeiger, zeigt auf kein Objekt</li>
+<li>Dereferenzieren von <code>NULL</code> oder eines nicht initialisierten Zeigers: undefiniertes Verhalten</li>
+</ul>
+<aside class="notes">
+<p>Manchmal gibt es noch kein sinnvolles Ziel für einen Zeiger, etwa bevor eine Suche ein Ergebnis gefunden hat. Für diesen Fall gibt es den Nullzeiger <code>NULL</code>, eine Konstante aus der Standardbibliothek, die unter anderem <code>&lt;stdio.h&gt;</code> bereitstellt. Ein Zeiger mit dem Wert <code>NULL</code> zeigt garantiert auf kein Objekt, und man kann das prüfen: <code>if (ziel != NULL)</code>. Ein solcher Vergleich vor dem Dereferenzieren ist bei Zeigern das, was die Grenzprüfung bei Arrays ist.</p>
+<p>Einen Nullzeiger darf man vergleichen und weitergeben, aber nicht dereferenzieren. <code>*ziel = 5;</code> mit <code>ziel == NULL</code> ist undefiniertes Verhalten. Unter Linux beendet das Betriebssystem ein solches Programm meist mit der Meldung „Segmentation fault“ (Speicherzugriffsfehler), weil der Speicher an der Adresse 0 für Programme gesperrt ist; garantiert ist das nicht.</p>
+<p>Noch tückischer ist ein nicht initialisierter Zeiger. Wie jede lokale Variable hat <code>x</code> ohne Initialisierung einen unbestimmten Wert, hier also eine zufällige Adresse. <code>*x = 5;</code> schreibt an diese Adresse: Das Programm kann abstürzen, eine andere Variable überschreiben oder scheinbar funktionieren. GCC 13.3 warnt mit <code>-Wall</code> in einfachen Fällen wie diesem: <code>'x' is used uninitialized</code>. Daraus folgt eine einfache Regel: Initialisieren Sie jeden Zeiger bei der Definition, entweder mit einer gültigen Adresse oder mit <code>NULL</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-speicherbilder" class="slide level2">
+<h2>Übung A: Speicherbilder</h2>
+<p><strong>Übungsblatt 7, Aufgabe 1 a–c</strong> · Bearbeitung 14 min · Besprechung 8 min</p>
+<ol type="a">
+<li>Speicherbild und Ausgabe für sechs Anweisungen mit zwei Zeigern</li>
+<li>Welche Zuweisungen passen zu den Typen, welche nicht?</li>
+<li>Was legt <code>int *x, y;</code> an, und was geschieht bei <code>*x = 5;</code>?</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt und vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn. Zeichnen Sie in a) eine Tabelle mit einer Zeile je Anweisung wie auf der vorigen Folie und tragen Sie zusätzlich die Adressen ein, die das Blatt vorgibt: <code>a</code> an 100, <code>b</code> an 104, <code>p</code> an 108, <code>q</code> an 116.</p>
+<p><em>Musterlösung:</em> a) Gegeben sind <code>int a = 4, b = 9; int *p = &amp;a; int *q = &amp;b;</code>, danach <code>*p = *q - 2;</code>, <code>q = p;</code>, <code>*q = *q * 3;</code> und <code>b = *p + 1;</code>. Nach <code>*p = *q - 2</code> ist <code>a = 9 - 2 = 7</code>. <code>q = p</code> hängt <code>q</code> um: Beide Zeiger enthalten jetzt 100 und zeigen auf <code>a</code>. <code>*q = *q * 3</code> ergibt <code>a = 21</code>. <code>b = *p + 1</code> liest <code>a</code> und schreibt 22 in <code>b</code>. Am Ende gilt <code>a = 21</code>, <code>b = 22</code>, <code>p = 100</code>, <code>q = 100</code>; die Ausgabe <code>printf("%d %d %d %d\n", a, b, *p, *q)</code> lautet <code>21 22 21 21</code> (mit GCC 13.3 nachgeprüft).</p>
+<ol start="2" type="a">
+<li><p><code>p = q;</code> passt: Zeiger an Zeiger gleichen Typs. <code>*p = *q;</code> passt: <code>int</code> an <code>int</code>. <code>p = a;</code> passt nicht: <code>a</code> ist ein <code>int</code>, kein Zeiger; GCC 13.3 warnt <code>assignment to 'int *' from 'int' makes pointer from integer without a cast</code>, ab GCC 14 ist das ein Fehler. <code>*p = &amp;b;</code> passt nicht: Links steht ein <code>int</code>, rechts eine Adresse. <code>q = &amp;p;</code> passt nicht: <code>&amp;p</code> ist die Adresse eines Zeigers, Typ <code>int **</code>, nicht <code>int *</code>.</p></li>
+<li><p><code>int *x, y;</code> legt einen Zeiger <code>x</code> und einen <code>int</code> namens <code>y</code> an; der Stern gilt nur für <code>x</code>. <code>*x = 5;</code> schreibt an eine unbestimmte Adresse, weil <code>x</code> nicht initialisiert ist: undefiniertes Verhalten. Abhilfe: <code>int *x = &amp;y;</code> oder <code>int *x = NULL;</code> mit Prüfung vor dem Zugriff.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> in a) <code>q = p</code> als „<code>b</code> erhält den Wert von <code>a</code>“ lesen und danach <code>b</code> statt <code>a</code> verdreifachen; Adressen und Werte in derselben Spalte mischen; in b) <code>*p = &amp;b</code> für richtig halten, weil auf beiden Seiten etwas mit <code>b</code> steht; in c) <code>y</code> für einen Zeiger halten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-als-parameter" class="slide level2">
+<h2>Zeiger als Parameter</h2>
+<p><strong>Bisher:</strong> Parameter sind Kopien; <code>verdopple(int x)</code> ändert <code>a</code> nicht (Termin 5).</p>
+<p><strong>Jetzt:</strong> Wie ändert eine Funktion eine Variable des Aufrufers, und wie liefert sie mehrere Ergebnisse?</p>
+<aside class="notes">
+<p>Mit Zeigern lassen sich nun zwei Einschränkungen von Funktionen aufheben, die Sie aus Termin 5 kennen. Erstens kann eine Funktion mit einem gewöhnlichen Parameter die Variable des Aufrufers nicht ändern, weil der Parameter eine Kopie ist. Zweitens kann eine Funktion mit <code>return</code> nur einen einzigen Wert zurückgeben.</p>
+<p>Beide Grenzen überwindet man, indem man der Funktion nicht den Wert einer Variablen übergibt, sondern ihre Adresse. Die Funktion erhält dann einen Zeiger und kann über ihn die Variable des Aufrufers lesen und schreiben. In diesem Abschnitt sehen Sie, was dabei im Speicher geschieht, beantworten die Einstiegsfrage, lernen Ausgabeparameter kennen und verstehen endlich, warum <code>scanf</code> ein <code>&amp;</code> braucht und was <code>*out_power = 5;</code> in der Engine bewirkt. Zum Schluss sammeln wir typische Fehler, die genau hier entstehen. Übung B wendet alles an zwei kleinen Funktionen an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="verdopple-mit-zeiger" class="slide level2">
+<h2><code>verdopple</code> mit Zeiger</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Termin 5: Wertübergabe</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">void</span> verdopple<span class="op">(</span><span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-2"><a aria-label="2"></a>    x <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> x<span class="op">;</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb8-5"><a aria-label="5"></a>verdopple<span class="op">(</span>a<span class="op">);</span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">// a ist weiterhin 5</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<p>Heute: Adresse übergeben</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">void</span> verdopple<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="op">*</span>x <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> <span class="op">*</span>x<span class="op">;</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb9-5"><a aria-label="5"></a>verdopple<span class="op">(&amp;</span>a<span class="op">);</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">// a ist jetzt 10</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<aside class="notes">
+<p>Links steht die Funktion aus der Einstiegsfrage von Termin 5. Ihr Parameter <code>x</code> ist eine Kopie von <code>a</code>; die Zuweisung verdoppelt nur die Kopie, und <code>main</code> gibt weiterhin 5 aus.</p>
+<p>Rechts steht dieselbe Aufgabe mit einem Zeiger. Drei Stellen haben sich geändert. Der Parameter hat den Typ <code>int *</code>: Die Funktion erwartet die Adresse einer <code>int</code>-Variablen. Der Aufruf übergibt mit <code>&amp;a</code> die Adresse von <code>a</code> statt ihres Werts. Und im Rumpf greift die Funktion mit <code>*x</code> auf die Variable zu, auf die <code>x</code> zeigt, also auf <code>a</code> selbst. Die Zuweisung <code>*x = 2 * *x;</code> liest <code>a</code>, verdoppelt den Wert und schreibt ihn nach <code>a</code> zurück. Nach dem Aufruf enthält <code>a</code> den Wert 10; mit GCC 13.3 nachgeprüft.</p>
+<p>Lesen Sie die rechte Seite ruhig zweimal, besonders <code>2 * *x</code>: Der erste Stern ist eine Multiplikation zwischen zwei Operanden, der zweite eine Dereferenzierung vor einem einzelnen Operanden, wie in der Tabelle der Bedeutungen. Wer es deutlicher mag, schreibt <code>*x = 2 * (*x);</code>. Wichtig ist das Zusammenspiel: Typ <code>int *</code> im Kopf, <code>&amp;</code> beim Aufruf, <code>*</code> im Rumpf. Fehlt eines der drei Teile, entsteht ein Fehler, den die Folie „Typische Fehler (1)“ zeigt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-beim-aufruf-geschieht" class="slide level2">
+<h2>Was beim Aufruf geschieht</h2>
+<p><img data-src="../assets/images/zeiger_parameter.png" style="width:90.0%" alt="Zwei Stack-Frames nebeneinander. Links der Frame von main mit der Variablen a an Adresse 1000, Wert 5, nach dem Aufruf 10. Rechts, rot umrandet, der Frame von verdopple mit dem Zeiger x an Adresse 1100 und dem Wert 1000. Ein roter Pfeil führt von x zu a. Darunter der Satz: x ist eine Kopie der Adresse von a; *x ist a selbst."></p>
+<aside class="notes">
+<p>Das Bild zeigt die beiden Stack-Frames während des Aufrufs, wie Sie sie aus Termin 5 kennen. Links liegt der Frame von <code>main</code> mit der Variablen <code>a</code> an der didaktischen Adresse 1000. Rechts liegt der Frame von <code>verdopple</code>, rot umrandet, weil er gerade aktiv ist. Sein Parameter <code>x</code> ist wie jeder Parameter eine eigene lokale Variable mit eigener Adresse, hier 1100. Beim Aufruf <code>verdopple(&amp;a)</code> wird der Wert des Arguments in den Parameter kopiert; dieser Wert ist die Adresse 1000.</p>
+<p>Die Regel aus Termin 5 gilt also unverändert: Der Parameter erhält eine Kopie. Neu ist nur, was kopiert wird, nämlich eine Adresse. Über diese kopierte Adresse erreicht <code>*x</code> die Variable <code>a</code> im Frame von <code>main</code>. Ändert die Funktion <code>*x</code>, ändert sie <code>a</code>; ändert sie dagegen <code>x</code> selbst, etwa mit <code>x = NULL;</code>, betrifft das nur die Kopie der Adresse, und <code>main</code> merkt davon nichts.</p>
+<p>Nach dem <code>return</code> verschwindet der Frame von <code>verdopple</code> samt <code>x</code>. Die Änderung an <code>a</code> bleibt, denn sie fand im Frame von <code>main</code> statt. Darin liegt der Unterschied zur Wertübergabe: Dort arbeitete die Funktion nur in ihrem eigenen Frame, der mit dem <code>return</code> verschwand.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Datei</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kopie</td>
+<td>Kollegin ändert ihre Kopie</td>
+<td><code>verdopple(int x)</code>: ändert nur den Parameter</td>
+</tr>
+<tr class="even">
+<td>Link</td>
+<td>Kollegin ändert das Original</td>
+<td><code>verdopple(int *x)</code> mit <code>*x</code>: ändert <code>a</code></td>
+</tr>
+<tr class="odd">
+<td>Aber</td>
+<td>auch der Link wird kopiert</td>
+<td>übergeben wird eine Kopie der Adresse</td>
+</tr>
+</tbody>
+</table>
+<p><code>*out_power = 5;</code> entspricht dem Link.</p>
+<p>C kennt nur Call-by-Value; Call-by-Reference wird mit einer Adresse als Wert nachgebildet.</p>
+<aside class="notes">
+<p>Jetzt lässt sich die Einstiegsfrage beantworten. Die Kopie der Datei entspricht der Wertübergabe: Die Funktion erhält eine Kopie des Werts und kann das Original nicht ändern, wie bei <code>verdopple</code> aus Termin 5. Der Link entspricht der Übergabe einer Adresse: Die Funktion erhält einen Zeiger und ändert über ihn das Original. <code>*out_power = 5;</code> ist der Link: Die Engine übergibt Ihrer Steuerung die Adresse ihrer eigenen Variablen, und Ihre Zuweisung schreibt dorthin. Wer „Link“ gewählt hat, lag richtig.</p>
+<p>Die dritte Zeile zeigt, warum auch die Antwort „Kopie“ etwas Richtiges enthält. Auch der Link wird verschickt, also kopiert; die Kollegin erhält eine Kopie des Links, nicht Ihren Bildschirm. Ebenso kopiert C beim Aufruf den Zeiger; die Regel aus Termin 5, dass Parameter Kopien sind, gilt ausnahmslos. Fachlich sagt man deshalb: C kennt nur die Wertübergabe (Call-by-Value). Die Referenzübergabe (Call-by-Reference), bei der eine Funktion direkt mit der Variablen des Aufrufers arbeitet, wird in C nachgebildet, indem man eine Adresse als Wert übergibt und dereferenziert. Wenn in Büchern oder in der Gliederung dieses Kurses von Call-by-Reference in C die Rede ist, ist genau diese Nachbildung gemeint. Sprachen wie C++ kennen zusätzlich eine echte Referenzübergabe.</p>
+<p>Die Analogie hat Grenzen. Ein Link kann ins Leere führen, wenn die Datei gelöscht wurde; ein Zeiger ebenso, wenn die Variable, auf die er zeigt, nicht mehr existiert. Das ist einer der typischen Fehler, die gleich folgen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausgabeparameter" class="slide level2">
+<h2>Ausgabeparameter</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="co">// Mittelwert der n Werte nach *ergebnis schreiben.</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">// Rückgabe: 1 bei Erfolg, 0 wenn n &lt;= 0</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="co">//           (dann bleibt *ergebnis unverändert).</span></span>
+<span id="cb10-4"><a aria-label="4"></a><span class="dt">int</span> mittelwert<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span></span>
+<span id="cb10-5"><a aria-label="5"></a>               <span class="dt">double</span> <span class="op">*</span>ergebnis<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>n <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-7"><a aria-label="7"></a>        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb10-9"><a aria-label="9"></a>    <span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb10-10"><a aria-label="10"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-11"><a aria-label="11"></a>        summe <span class="op">=</span> summe <span class="op">+</span> werte<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb10-12"><a aria-label="12"></a>    <span class="op">}</span></span>
+<span id="cb10-13"><a aria-label="13"></a>    <span class="op">*</span>ergebnis <span class="op">=</span> summe <span class="op">/</span> n<span class="op">;</span></span>
+<span id="cb10-14"><a aria-label="14"></a>    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb10-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Ein Parameter, über den eine Funktion ein Ergebnis an den Aufrufer zurückgibt, heißt Ausgabeparameter. Die Funktion <code>mittelwert</code> aus Termin 6 hatte eine Schwäche: Für <code>n = 0</code> teilte sie durch 0, und es gab keinen Rückgabewert, der „kein Mittelwert“ bedeuten konnte, denn jeder <code>double</code>-Wert ist ein möglicher Mittelwert. Hier ist sie umgebaut. Das Ergebnis schreibt sie über den Ausgabeparameter <code>ergebnis</code> in eine Variable des Aufrufers. Den Rückgabewert nutzt sie für den Status: 1 bedeutet Erfolg, 0 bedeutet, dass die Vorbedingung verletzt ist. In diesem Fall schreibt sie nichts.</p>
+<p>Der Aufruf sieht so aus: <code>double m = -1.0; int ok = mittelwert(u, 5, &amp;m);</code>. Für die Spannungsreihe aus Termin 6 liefert er <code>ok = 1</code> und <code>m = 12.10</code>. Mit <code>n = 0</code> liefert er <code>ok = 0</code>, und <code>m</code> behält seinen bisherigen Wert; mit GCC 13.3 nachgeprüft. Der Aufrufer prüft zuerst den Status und verwendet das Ergebnis nur bei Erfolg.</p>
+<p>Dieses Muster aus Status als Rückgabewert und Ergebnis als Ausgabeparameter ist in C weit verbreitet, gerade in Treibern und eingebetteter Software, wo eine Messung scheitern kann. Ebenso kann eine Funktion mehrere Ausgabeparameter haben und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division in Übung B oder in Labor 7 linke und rechte Grenze der Landezone. Halten Sie in der Spezifikation fest, welche Parameter Ausgabeparameter sind und was im Fehlerfall mit ihnen geschieht; der Kommentar über der Funktion zeigt eine Möglichkeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="scanf-jetzt-verstanden" class="slide level2">
+<h2><code>scanf</code>, jetzt verstanden</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">int</span> stufe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>scanf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> <span class="op">&amp;</span>stufe<span class="op">)</span> <span class="op">!=</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span>   <span class="co">// Adresse von stufe</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    printf<span class="op">(</span><span class="st">"Ungueltige Eingabe</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Rückgabewert: Status (Anzahl gelesener Werte)</li>
+<li><code>&amp;stufe</code>: Adresse für den Ausgabeparameter, dorthin schreibt <code>scanf</code></li>
+<li>Ohne <code>&amp;</code> warnt GCC: <code>format '%d' expects argument of type 'int *', but argument 2 has type 'int'</code></li>
+</ul>
+<aside class="notes">
+<p>Seit Termin 2 schreiben Sie bei <code>scanf</code> ein <code>&amp;</code> vor die Variable, bisher als Regel ohne Begründung. Jetzt sehen Sie, dass <code>scanf</code> genau das Muster der vorigen Folie verwendet. Die Funktion soll einen gelesenen Wert in Ihre Variable <code>stufe</code> schreiben. Mit einer Kopie von <code>stufe</code> könnte sie das nicht; deshalb übergeben Sie die Adresse, und <code>scanf</code> schreibt über diese Adresse in Ihre Variable. Der Rückgabewert meldet den Status, nämlich wie viele Werte gelesen wurden. Die Prüfung <code>!= 1</code> aus Termin 2 ist also die Prüfung des Status einer Funktion mit Ausgabeparameter.</p>
+<p>Fehlt das <code>&amp;</code>, übergibt der Aufruf den Wert von <code>stufe</code>, hier 0, und <code>scanf</code> würde diesen Wert als Adresse behandeln und dorthin schreiben: undefiniertes Verhalten. GCC erkennt den Fehler am Formatstring und warnt mit <code>-Wall</code> wie auf der Folie. Diese Warnung ist ein gutes Beispiel dafür, warum Sie Warnungen nie ignorieren sollten.</p>
+<p>Auch die Vorbelegung von <code>stufe</code> mit 0 hat jetzt eine klare Begründung: Scheitert das Lesen, schreibt <code>scanf</code> nichts, und die Variable behält ihren Anfangswert, genau wie <code>m</code> bei <code>mittelwert</code> mit <code>n = 0</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ihre-steuerung-und-die-engine" class="slide level2">
+<h2>Ihre Steuerung und die Engine</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="co">// in der Engine (gekürzt)</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="dt">int</span> req_power <span class="op">=</span> s<span class="op">.</span>power<span class="op">;</span>      <span class="co">// bisherige Schubstufe</span></span>
+<span id="cb12-3"><a aria-label="3"></a>student_control_logic<span class="op">(</span>s<span class="op">.</span>x<span class="op">,</span> s<span class="op">.</span>y<span class="op">,</span> s<span class="op">.</span>hs<span class="op">,</span> s<span class="op">.</span>vs<span class="op">,</span> s<span class="op">.</span>fuel<span class="op">,</span></span>
+<span id="cb12-4"><a aria-label="4"></a>                      <span class="op">&amp;</span>req_power<span class="op">,</span> <span class="op">&amp;</span>req_angle<span class="op">);</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="cf">if</span> <span class="op">(</span>req_power <span class="op">&gt;</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> req_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="co">// in Ihrer Steuerung: out_power zeigt auf req_power</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="op">*</span>out_power <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Der Ausschnitt stammt aus der Simulationsschleife der Engine, gekürzt auf das Wesentliche. Vor jedem Aufruf Ihrer Steuerung legt die Engine eine lokale Variable <code>req_power</code> an, die gewünschte Schubstufe, und belegt sie mit der bisherigen Stufe <code>s.power</code> vor. Dann ruft sie Ihre Funktion auf und übergibt mit <code>&amp;req_power</code> die Adresse dieser Variablen. In Ihrer Funktion enthält der Parameter <code>out_power</code> also die Adresse von <code>req_power</code>; <code>*out_power</code> ist <code>req_power</code> selbst.</p>
+<p>Ihre Zuweisung <code>*out_power = 5;</code> schreibt deshalb 5 in die Variable der Engine. Nach der Rückkehr begrenzt die Engine den Wert auf 0 bis 5 und übernimmt ihn als neue Schubstufe. Damit sind zwei Beobachtungen aus früheren Laboren erklärt. In Labor 3 blieb die Schubstufe erhalten, wenn Ihre Steuerung nichts zuwies: <code>req_power</code> war mit der bisherigen Stufe vorbelegt, und ohne Zuweisung blieb dieser Wert stehen. Und die Zeile <code>out_power = 5;</code> ohne Stern hätte nur die Kopie der Adresse in Ihrem eigenen Frame überschrieben, die Engine hätte davon nichts erfahren.</p>
+<p>In Labor 7 zeichnen Sie zu diesem Aufruf ein Speicherbild. Die Kopplung über eine Adresse ist übrigens nicht nur ein Trick der Simulation; die nächste Folie zeigt, dass Mikrocontroller ihre Hardware genauso ansteuern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-zeiger-auf-hardware-register" class="slide level2">
+<h2>Ausblick: Zeiger auf Hardware-Register</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="co">// Lehrcode für einen Mikrocontroller, nicht für den PC:</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co">// Stellwert-Register eines D/A-Umsetzers,</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="co">// Adresse laut Datenblatt (hier ein Beispielwert)</span></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="dt">volatile</span> <span class="dt">unsigned</span> <span class="dt">int</span> <span class="op">*</span>dac_wert <span class="op">=</span></span>
+<span id="cb14-5"><a aria-label="5"></a>    <span class="op">(</span><span class="dt">volatile</span> <span class="dt">unsigned</span> <span class="dt">int</span> <span class="op">*)</span><span class="bn">0x40007408</span><span class="op">;</span></span>
+<span id="cb14-6"><a aria-label="6"></a></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="op">*</span>dac_wert <span class="op">=</span> <span class="dv">2048</span><span class="op">;</span>  <span class="co">// 12 Bit: etwa halbe Referenz</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Prinzip wie <code>*out_power</code>: Stellwert über eine Adresse schreiben</li>
+<li>Einzelne Bits in Registern setzen: Termin 10</li>
+</ul>
+<aside class="notes">
+<p>Diese Folie ist ein Ausblick auf hardwarenahe Programmierung, die Termin 10 mit Bitoperationen auf Registern fortsetzt und die Sie in späteren Modulen vertiefen. Der Code läuft nicht auf Ihrem PC: Dort gehört die Adresse keiner Variablen, und der Zugriff wäre undefiniert. Auf einem Mikrocontroller dagegen liegen an bestimmten Adressen keine gewöhnlichen Speicherzellen, sondern Steuerregister der Peripherie. Das Beispiel zeigt das Stellwert-Register eines Digital-Analog-Umsetzers mit 12 Bit. Schreibt das Programm dort einen Wert hinein, gibt der Umsetzer die zugehörige Spannung aus; 2048 von 4096 Stufen ergeben etwa die halbe Referenzspannung. Die Adressen stehen im Datenblatt bzw. Referenzhandbuch des Bausteins; die Adresse auf der Folie ist nur ein Beispielwert.</p>
+<p>Der Code verwendet zwei Dinge, die über diesen Kurs hinausgehen und hier nur benannt werden. Der Cast <code>(volatile unsigned int *)</code> wandelt eine Zahl in eine Adresse um; das ist nur für solche festen Hardware-Adressen sinnvoll. Das Schlüsselwort <code>volatile</code> sagt dem Compiler, dass sich der Wert an dieser Adresse ohne Zutun des Programms ändern kann und dass jeder Zugriff tatsächlich ausgeführt werden muss; ohne <code>volatile</code> dürfte der Compiler wiederholte Zugriffe zusammenfassen oder weglassen. <code>volatile</code> macht einen Zugriff aber weder atomar, noch synchronisiert es nebenläufige Programmteile.</p>
+<p>Das Prinzip kennen Sie jetzt: Schreiben über eine Adresse. Ihre Steuerung macht mit <code>*out_power</code> dasselbe, nur liegt hinter der Adresse eine Variable der Engine statt eines Registers. Die Engine spielt in diesem Bild die Rolle der Hardware, die den geschriebenen Stellwert übernimmt und begrenzt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eingabe-ausgabe-oder-beides" class="slide level2">
+<h2>Eingabe, Ausgabe oder beides?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Art</th>
+<th>Die Funktion …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>double y</code> in Ihrer Steuerung</td>
+<td>Eingabe</td>
+<td>liest eine Kopie</td>
+</tr>
+<tr class="even">
+<td><code>double *ergebnis</code> in <code>mittelwert</code></td>
+<td>Ausgabe</td>
+<td>schreibt, liest nicht</td>
+</tr>
+<tr class="odd">
+<td><code>int *x</code> in <code>verdopple</code></td>
+<td>Ein- und Ausgabe</td>
+<td>liest und schreibt</td>
+</tr>
+<tr class="even">
+<td><code>int *out_power</code></td>
+<td>Ausgabe, vorbelegt</td>
+<td>darf den alten Wert lesen</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Zeigerparameter dienen nicht alle demselben Zweck. Für die Spezifikation einer Funktion lohnt es sich, jeden Parameter einer von drei Arten zuzuordnen.</p>
+<p>Ein Eingabeparameter liefert der Funktion einen Wert; sie liest ihn nur. Dafür genügt ein gewöhnlicher Parameter, der eine Kopie erhält, wie die Höhe <code>y</code> Ihrer Steuerung. Ein reiner Ausgabeparameter ist ein Zeiger, über den die Funktion ein Ergebnis schreibt, ohne den alten Inhalt zu benötigen, wie <code>ergebnis</code> in <code>mittelwert</code> oder die Adressen bei <code>scanf</code>. Ein Ein- und Ausgabeparameter ist ein Zeiger, über den die Funktion zuerst liest und dann schreibt, wie <code>x</code> in <code>verdopple</code>: Der alte Wert wird gelesen, verdoppelt und zurückgeschrieben.</p>
+<p><code>out_power</code> ist ein Sonderfall. Dem Namen nach ist er ein Ausgabeparameter, und für die Engine zählt nur, was nach dem Aufruf darin steht. Weil die Engine die Variable aber mit der bisherigen Stufe vorbelegt, darf Ihre Steuerung den alten Wert auch lesen. Genau davon hat Ihre Hysterese in Labor 3 gelebt, ohne es zu wissen, und in Labor 7 nutzt die Schubrampe das bewusst: Sie liest die bisherige Stufe über den Zeiger und erhöht oder verringert sie um höchstens eins. Halten Sie in der Spezifikation fest, welche Art ein Zeigerparameter hat und ob der Aufrufer ihn vorbelegen muss.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-oder-rückgabewert" class="slide level2">
+<h2>Zeiger oder Rückgabewert?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufgabe der Funktion</th>
+<th>Mittel</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ein Ergebnis berechnen</td>
+<td>Rückgabewert</td>
+<td><code>bremsweg</code>, <code>fallzeit</code></td>
+</tr>
+<tr class="even">
+<td>Ergebnis und Erfolg melden</td>
+<td>Status zurück, Ergebnis über Zeiger</td>
+<td><code>mittelwert</code>, <code>scanf</code></td>
+</tr>
+<tr class="odd">
+<td>mehrere Ergebnisse liefern</td>
+<td>Ausgabeparameter</td>
+<td><code>teile</code>, Landezone in Labor 7</td>
+</tr>
+<tr class="even">
+<td>Variable des Aufrufers ändern</td>
+<td>Zeiger</td>
+<td><code>verdopple</code>, Schubrampe</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Mit Zeigern gibt es nun zwei Wege, Ergebnisse aus einer Funktion zu erhalten. Welcher passt, hängt von der Aufgabe ab, und die Tabelle fasst die Entscheidung zusammen.</p>
+<p>Liefert eine Funktion genau ein Ergebnis, ist der Rückgabewert der einfachste und lesbarste Weg, wie bei <code>bremsweg</code> aus Labor 5. Der Aufruf <code>double s = bremsweg(v, 5);</code> zeigt auf einen Blick, was herauskommt; Ausgabeparameter würden ihn nur umständlicher machen. Kann die Berechnung scheitern, und ist jeder Wert des Ergebnistyps ein mögliches Ergebnis, trennt man Status und Ergebnis: Der Rückgabewert meldet Erfolg, das Ergebnis kommt über einen Zeiger. Ein Fehlerwert wie −1,0 bei <code>bremsweg</code> funktioniert nur, wenn es einen Wert gibt, der nie ein gültiges Ergebnis ist.</p>
+<p>Mehrere Ergebnisse gibt man über mehrere Ausgabeparameter zurück, etwa Quotient und Rest in Übung B oder in Labor 7 linke und rechte Grenze und Höhe der Landezone. Und soll eine Funktion eine Variable ändern, die dem Aufrufer gehört, übergibt man deren Adresse. Termin 8 ergänzt eine fünfte Zeile: Mehrere zusammengehörige Werte bündelt man in einer Struktur, die man auch als Ganzes zurückgeben oder über einen Zeiger füllen kann.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="typische-fehler-1-oder-vergessen" class="slide level2">
+<h2>Typische Fehler (1): <code>&amp;</code> oder <code>*</code> vergessen</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Meldung von GCC 13.3</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>verdopple(a);</code></td>
+<td><code>makes pointer from integer without a cast</code></td>
+<td>Wert als Adresse benutzt</td>
+</tr>
+<tr class="even">
+<td><code>out_power = 5;</code></td>
+<td><code>assignment to 'int *' from 'int' …</code></td>
+<td>nur Kopie der Adresse geändert</td>
+</tr>
+<tr class="odd">
+<td><code>scanf("%d", stufe);</code></td>
+<td><code>expects argument of type 'int *'</code></td>
+<td>Wert als Adresse benutzt</td>
+</tr>
+</tbody>
+</table>
+<p>Ab GCC 14 (aktuelles w64devkit) und mit Clang sind die ersten beiden Zeilen Übersetzungsfehler.</p>
+<aside class="notes">
+<p>Die meisten Zeigerfehler in Anfängerprogrammen entstehen, weil an einer der drei Stellen aus „<code>verdopple</code> mit Zeiger“ ein Zeichen fehlt. Der Compiler hilft hier zuverlässig, weil die Typen nicht passen: Ein <code>int</code> ist kein <code>int *</code> und umgekehrt.</p>
+<p>Fehlt beim Aufruf das <code>&amp;</code>, übergibt <code>verdopple(a)</code> den Wert 5, wo eine Adresse erwartet wird; die Funktion würde an die Adresse 5 schreiben. Fehlt in der Steuerung der Stern, weist <code>out_power = 5;</code> dem Zeiger die Zahl 5 zu und ändert damit nur die eigene Kopie der Adresse; die Engine behält die alte Schubstufe, und beim nächsten Zugriff über <code>out_power</code> würde an Adresse 5 geschrieben. Fehlt bei <code>scanf</code> das <code>&amp;</code>, gilt dasselbe wie bei <code>verdopple</code>. Die Meldungen auf der Folie sind gekürzt; GCC 13.3 gibt sie mit <code>-Wall -Wextra</code> als Warnungen aus. Ab GCC 14, das aktuelle Versionen von w64devkit enthalten, sind die Umwandlungen zwischen Ganzzahl und Zeiger in den ersten beiden Zeilen standardmäßig Fehler, und das Programm entsteht gar nicht erst. Die <code>scanf</code>-Meldung bleibt auch dort eine Warnung.</p>
+<p>Formal verletzen die ersten beiden Zeilen eine Bedingung (Constraint) des C-Standards. Der Compiler muss dazu eine Meldung ausgeben; ob als Warnung oder als Fehler, überlässt ihm der Standard. Clang 18, unter macOS hinter dem Befehl <code>gcc</code>, meldet die Umwandlungen zwischen Ganzzahl und Zeiger ebenfalls als Fehler. Weil GCC 14 nach einem Fehler abbricht, können Warnungen zu späteren Zeilen dann fehlen; korrigieren Sie Meldungen deshalb von oben nach unten und übersetzen Sie danach erneut.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vorrang-p-oder-p" class="slide level2">
+<h2>Vorrang: <code>(*p)++</code> oder <code>*p++</code>?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="dt">void</span> erhoehe<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>z<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-2"><a aria-label="2"></a>    <span class="op">(*</span>z<span class="op">)++;</span>      <span class="co">// erhöht die Variable, auf die z zeigt</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="dt">void</span> erhoehe_falsch<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>z<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-5"><a aria-label="5"></a>    <span class="op">*</span>z<span class="op">++;</span>        <span class="co">// wie *(z++): verschiebt nur die Kopie z</span></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>++</code> bindet stärker als <code>*</code>: Klammern setzen oder <code>*z = *z + 1;</code> schreiben</li>
+<li>GCC 13.3 zu <code>*z++;</code>: <code>value computed is not used</code></li>
+</ul>
+<aside class="notes">
+<p>Die Operatoren <code>++</code> und <code>--</code> aus Termin 4 lassen sich auf eine dereferenzierte Variable anwenden, aber nur mit Klammern. <code>(*z)++</code> liest man „die Variable, auf die <code>z</code> zeigt, um eins erhöhen“; mit <code>int n = 3;</code> und <code>erhoehe(&amp;n)</code> ist <code>n</code> danach 4.</p>
+<p>Ohne Klammern greift der Vorrang der Operatoren: Das nachgestellte <code>++</code> bindet stärker als der Dereferenzierungsoperator. <code>*z++</code> bedeutet deshalb <code>*(z++)</code>. Der Ausdruck erhöht den Zeiger <code>z</code>, also die Kopie der Adresse im Frame der Funktion, und liest den Wert an der alten Adresse, den dann niemand verwendet. Die Variable des Aufrufers bleibt unverändert; mit GCC 13.3 nachgeprüft bleibt <code>n</code> bei 3. Immerhin warnt GCC hier mit <code>-Wall</code>, dass der berechnete Wert nicht verwendet wird.</p>
+<p>Die einfachste Abhilfe ist, auf <code>++</code> bei Zeigerzugriffen zu verzichten und <code>*z = *z + 1;</code> zu schreiben. Das ist eine Zeile länger im Kopf, aber eindeutig. Wer <code>++</code> verwenden möchte, setzt die Klammern. Die Schreibweise <code>*p++</code> ist übrigens kein Fehler an sich: In Programmen, die mit Zeigern durch Arrays laufen, wird sie absichtlich so eingesetzt. Diese Art der Zeigerrechnung behandelt dieser Kurs aber nicht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="typische-fehler-2-zeiger-ins-leere" class="slide level2">
+<h2>Typische Fehler (2): Zeiger ins Leere</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="dt">int</span> <span class="op">*</span>x<span class="op">;</span>                  <span class="co">// (1) nicht initialisiert</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="op">*</span>x <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="dt">int</span> <span class="op">*</span>z <span class="op">=</span> NULL<span class="op">;</span>           <span class="co">// (2) Nullzeiger</span></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="op">*</span>z <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb16-6"><a aria-label="6"></a></span>
+<span id="cb16-7"><a aria-label="7"></a><span class="dt">int</span> <span class="op">*</span>lokale_adresse<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-8"><a aria-label="8"></a>    <span class="dt">int</span> wert <span class="op">=</span> <span class="dv">42</span><span class="op">;</span></span>
+<span id="cb16-9"><a aria-label="9"></a>    <span class="cf">return</span> <span class="op">&amp;</span>wert<span class="op">;</span>        <span class="co">// (3) wert endet mit return</span></span>
+<span id="cb16-10"><a aria-label="10"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alle drei: undefiniertes Verhalten. GCC warnt bei (1) und (3), nicht bei (2).</p>
+<aside class="notes">
+<p>Die zweite Gruppe von Fehlern betrifft Zeiger, die auf nichts Gültiges zeigen. Die Typen stimmen hier, der Compiler hat es deshalb schwerer.</p>
+<p>Die Fälle (1) und (2) kennen Sie von der Folie „Zeiger auf nichts“; fassen Sie sie kurz zusammen und nehmen Sie sich Zeit für (3). (1) Der nicht initialisierte Zeiger enthält eine zufällige Adresse. GCC 13.3 warnt mit <code>-Wall</code>: <code>'x' is used uninitialized</code>. (2) Ein Nullzeiger darf nicht dereferenziert werden; hier warnt GCC 13.3 ohne Optimierung nicht, und unter Linux endet das Programm meist mit „Segmentation fault“. In echten Programmen entsteht dieser Fehler selten so offensichtlich, sondern weil eine Suchfunktion <code>NULL</code> für „nicht gefunden“ liefert und der Aufrufer das Ergebnis nicht prüft.</p>
+<ol start="3" type="1">
+<li>ist der heimtückischste Fall. Die Funktion gibt die Adresse ihrer lokalen Variablen <code>wert</code> zurück. Diese Variable lebt aber nur im Stack-Frame der Funktion, und der verschwindet mit dem <code>return</code> (Termin 5). Der Aufrufer erhält eine Adresse, an der keine Variable mehr existiert; jeder Zugriff darauf ist undefiniert. Mit GCC 13.3 liefert die Funktion sogar einen Nullzeiger, und das Programm stürzt beim ersten Zugriff ab; mit Clang 18 erscheint ein beliebiger Wert. Garantiert ist keines von beiden. In der Analogie der Einstiegsfrage ist das ein Link auf eine gelöschte Datei. GCC 13.3 warnt: <code>function returns address of local variable</code>. Abhilfe: Ergebnisse als Wert zurückgeben oder über einen Ausgabeparameter in eine Variable des Aufrufers schreiben, deren Lebensdauer länger ist. Eine <code>static</code>-Variable aus Termin 5 lebt ebenfalls weiter; für Ergebnisse ist sie aber selten die beste Wahl.</li>
+</ol>
+<p>Allen drei Fällen ist gemeinsam: Ein Zeiger darf nur dereferenziert werden, wenn er auf ein Objekt zeigt, das gerade existiert. Prüfen Sie das bei jedem <code>*</code>, so wie Sie bei jedem Array-Zugriff den Index prüfen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-funktionen-mit-zeigerparametern" class="slide level2">
+<h2>Übung B: Funktionen mit Zeigerparametern</h2>
+<p><strong>Übungsblatt 7, Aufgabe 2 a–c</strong> · Bearbeitung 19 min · Besprechung 9 min</p>
+<ol type="a">
+<li><code>tausche(int *a, int *b)</code> schreiben und aufrufen</li>
+<li><code>teile(int a, int b, int *quotient, int *rest)</code> mit Status als Rückgabewert</li>
+<li>Drei Fehler in einem kurzen Programm finden und beheben</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln, vergleichen Sie danach paarweise. Zeichnen Sie zu a) vor dem Schreiben ein Speicherbild des Aufrufs.</p>
+<p><em>Musterlösung:</em> a) <code>void tausche(int *a, int *b) { int hilf = *a; *a = *b; *b = hilf; }</code>, Aufruf mit <code>tausche(&amp;x, &amp;y);</code>. Die Hilfsvariable ist nötig, weil nach <code>*a = *b</code> der alte Wert von <code>*a</code> sonst verloren wäre. Mit <code>int x = 3, y = 8;</code> gilt danach <code>x = 8</code>, <code>y = 3</code>. Eine Version mit <code>int a, int b</code> vertauscht nur die Kopien.</p>
+<ol start="2" type="a">
+<li><p><code>int teile(int a, int b, int *quotient, int *rest) { if (b == 0) { return 0; } *quotient = a / b; *rest = a % b; return 1; }</code>. Aufruf: <code>int q, r; if (teile(17, 5, &amp;q, &amp;r)) { printf("%d %d\n", q, r); }</code> gibt <code>3 2</code> aus. Für <code>b = 0</code> liefert die Funktion 0 und schreibt nichts; <code>q</code> und <code>r</code> bleiben unbestimmt und dürfen nicht ausgegeben werden. Für negative Zahlen gilt die Rundung zur Null aus Termin 2: <code>teile(-17, 5, …)</code> liefert −3 und −2.</p></li>
+<li><p>Das Programm auf dem Blatt enthält drei Fehler. In <code>verschiebe(int *wert, int delta)</code> fehlt der Stern: <code>wert = wert + delta;</code> verschiebt die Kopie der Adresse und ändert den Wert des Aufrufers nicht; richtig ist <code>*wert = *wert + delta;</code>. GCC 13.3 übersetzt die falsche Zeile ohne jede Warnung; diesen Fehler findet nur, wer den Code liest. Beim Aufruf <code>verschiebe(stufe, 1)</code> fehlt das <code>&amp;</code>: Warnung <code>makes pointer from integer without a cast</code>, ab GCC 14 Fehler. Und <code>int *ziel;</code> wird ohne Initialisierung mit <code>*ziel = stufe;</code> beschrieben: undefiniertes Verhalten, GCC warnt <code>'ziel' is used uninitialized</code>. Korrektur: <code>int *ziel = &amp;stufe;</code> oder den Zeiger weglassen.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> in a) ohne Hilfsvariable tauschen; den Aufruf ohne <code>&amp;</code>; in b) bei <code>b == 0</code> trotzdem teilen; in c) nur die beiden Fehler finden, zu denen der Compiler eine deutliche Meldung gibt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-und-arrays" class="slide level2">
+<h2>Zeiger und Arrays</h2>
+<p><strong>Bisher:</strong> Ein Array-Parameter arbeitet auf dem Original; <code>sizeof</code> liefert dort 8 (Termin 6).</p>
+<p><strong>Jetzt:</strong> Was genau erhält die Funktion?</p>
+<aside class="notes">
+<p>In Termin 6 haben Sie gesehen, dass eine Funktion, der man ein Array übergibt, das Original ändern kann, und dass <code>sizeof</code> im Parameter nur 8 liefert. Die Erklärung haben wir auf heute verschoben: Die Funktion erhalte „die Angabe, wo das Array beginnt“. Mit Zeigern lässt sich diese Angabe jetzt genau benennen. Dieser kurze Abschnitt zeigt, was bei der Übergabe eines Arrays geschieht, und löst eine zweite offene Frage aus Termin 6: was der Vergleich zweier Strings mit <code>==</code> eigentlich vergleicht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-array-parameter-ist-ein-zeiger" class="slide level2">
+<h2>Ein Array-Parameter ist ein Zeiger</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">double</span> mittel<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">);</span>   <span class="co">// gleichwertig:</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="dt">double</span> mittel<span class="op">(</span><span class="dt">double</span> <span class="op">*</span>werte<span class="op">,</span> <span class="dt">int</span> n<span class="op">);</span></span>
+<span id="cb17-3"><a aria-label="3"></a></span>
+<span id="cb17-4"><a aria-label="4"></a><span class="dt">double</span> u<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">11.8</span><span class="op">,</span> <span class="fl">12.1</span><span class="op">,</span> <span class="fl">12.4</span><span class="op">,</span> <span class="fl">11.9</span><span class="op">,</span> <span class="fl">12.3</span><span class="op">};</span></span>
+<span id="cb17-5"><a aria-label="5"></a>mittel<span class="op">(</span>u<span class="op">,</span> <span class="dv">5</span><span class="op">);</span>              <span class="co">// übergibt &amp;u[0]</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Der Arrayname steht im Aufruf für die Adresse von <code>u[0]</code>.</li>
+<li><code>werte[i]</code> ist dasselbe wie <code>*(werte + i)</code>; <code>+ i</code> zählt in Elementen.</li>
+<li><code>sizeof werte</code> ist die Größe eines Zeigers: 8 Byte.</li>
+</ul>
+<aside class="notes">
+<p>Ein Parameter, der wie ein Array aussieht, ist in C in Wahrheit ein Zeiger. Die beiden Deklarationen von <code>mittel</code> sind gleichwertig; der Compiler behandelt <code>double werte[]</code> im Parameter genau wie <code>double *werte</code>. Beim Aufruf <code>mittel(u, 5)</code> wird der Arrayname <code>u</code> in die Adresse seines ersten Elements umgewandelt, also in <code>&amp;u[0]</code>. Diese Adresse wird wie jedes Argument kopiert; die Elemente werden nicht kopiert.</p>
+<p>Damit sind die Beobachtungen aus Termin 6 erklärt. Die Funktion arbeitet auf dem Original, weil sie dessen Adresse hat, genau wie <code>verdopple(int *x)</code>. <code>sizeof werte</code> liefert 8, weil <code>werte</code> ein Zeiger ist und ein Zeiger auf x86-64 8 Byte belegt; die Anzahl der Elemente steckt in keiner Adresse. Deshalb muss sie als eigener Parameter mitgegeben werden.</p>
+<p>Und der Zugriff <code>werte[i]</code>? Er ist in C als <code>*(werte + i)</code> definiert. Die Addition einer ganzen Zahl zu einem Zeiger rechnet in Elementen, nicht in Byte: <code>werte + 2</code> ist die Adresse zwei <code>double</code>-Elemente weiter, also 16 Byte weiter. Das ist genau die Adressformel aus Termin 6, Startadresse plus Index mal Elementgröße; der Compiler multipliziert mit der Elementgröße. Mit GCC 13.3 nachgeprüft: Für <code>double *pw = u;</code> liefern <code>*(pw + 2)</code> und <code>pw[2]</code> beide 12.4. Im Kurs schreiben wir weiterhin <code>werte[i]</code>, weil es lesbarer ist; weitere Rechnungen mit Zeigern brauchen Sie nicht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-arrays-an-funktionen" class="slide level2">
+<h2>Kurzfrage: Arrays an Funktionen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a aria-label="1"></a><span class="dt">void</span> nullen<span class="op">(</span><span class="dt">int</span> w<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb18-2"><a aria-label="2"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb18-3"><a aria-label="3"></a>        w<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb18-4"><a aria-label="4"></a>    <span class="op">}</span></span>
+<span id="cb18-5"><a aria-label="5"></a><span class="op">}</span></span>
+<span id="cb18-6"><a aria-label="6"></a><span class="dt">int</span> a<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">};</span></span>
+<span id="cb18-7"><a aria-label="7"></a>nullen<span class="op">(</span>a<span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb18-8"><a aria-label="8"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">[</span><span class="dv">0</span><span class="op">],</span> a<span class="op">[</span><span class="dv">1</span><span class="op">],</span> a<span class="op">[</span><span class="dv">2</span><span class="op">]);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>4 5 6</code> · B: <code>0 0 0</code> · C: <code>0 0 6</code> · D: undefiniert</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> Abstimmung per Handzeichen nach einer Minute Bedenkzeit, Auflösung etwa 2 min. Die Frage verbindet die beiden Abschnitte: Was erhält <code>nullen</code>, und wie weit reicht der Zugriff?</p>
+<p><em>Auflösung:</em> C, <code>0 0 6</code> (mit GCC 13.3 nachgeprüft). <code>nullen</code> erhält mit <code>a</code> die Adresse von <code>a[0]</code> und arbeitet auf dem Original; die Schleife läuft wegen <code>n = 2</code> nur über die Indizes 0 und 1. <code>a[2]</code> bleibt 6.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort A setzt voraus, dass das Array wie eine <code>int</code>-Variable kopiert wird; das ist die Wertübergabe-Vorstellung aus Termin 5, die für Arrays nicht gilt. Antwort B nimmt an, die Funktion kenne die Anzahl der Elemente selbst und arbeite immer über alle Elemente; tatsächlich kennt sie nur die Anfangsadresse und das übergebene <code>n</code>. Antwort D wäre richtig, wenn <code>n</code> größer als die Anzahl der Elemente wäre, etwa bei <code>nullen(a, 4)</code>: Dann schriebe die Funktion hinter das Array.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strings-mit-vergleichen-jetzt-verstanden" class="slide level2">
+<h2>Strings mit <code>==</code> vergleichen, jetzt verstanden</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">char</span> name<span class="op">[]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span></span>
+<span id="cb19-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>name <span class="op">==</span> <span class="st">"Mars"</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>    <span class="co">// vergleicht Adressen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>name</code> steht für die Adresse von <code>name[0]</code>, <code>"Mars"</code> für die Adresse des Literals.</li>
+<li>Zwei verschiedene Objekte: Die Adressen sind verschieden, der Vergleich ist falsch.</li>
+<li>Inhalte vergleicht man Zeichen für Zeichen.</li>
+</ul>
+<aside class="notes">
+<p>In Termin 6 hat GCC bei <code>name == "Mars"</code> gewarnt, und wir haben die Erklärung auf heute verschoben. Wie ein Arrayname im Aufruf einer Funktion steht auch <code>name</code> in einem Vergleich für die Adresse des ersten Elements. Ein Stringliteral wie <code>"Mars"</code> ist ebenfalls ein Array von Zeichen, das der Compiler irgendwo im Speicher anlegt, und steht hier ebenfalls für die Adresse seines ersten Zeichens. Der Operator <code>==</code> vergleicht also zwei Adressen, nicht zwei Texte.</p>
+<p>Das Array <code>name</code> und das Literal sind verschiedene Objekte an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten. Ihre Adressen sind verschieden, und der Vergleich ergibt 0. Um Inhalte zu vergleichen, durchläuft man beide Strings Zeichen für Zeichen bis zum ersten Unterschied oder bis zum Nullzeichen, wie in Termin 6 gezeigt; die Standardbibliothek bietet dafür <code>strcmp</code>. Die Warnung <code>comparison with string literal results in unspecified behavior</code> erklärt sich ebenfalls: Ob zwei gleiche Stringliterale an derselben Stelle liegen, legt der Standard nicht fest.</p>
+<p>Damit sind beide offenen Fragen aus Termin 6 beantwortet. Die übrigen Möglichkeiten, mit Zeigern zu rechnen, etwa Zeiger zu vergleichen oder voneinander abzuziehen, behandelt dieser Kurs nicht; Sie brauchen sie weder im Labor noch in der Klausur.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<div style="font-size: 0.9em;">
+<ul>
+<li><code>&amp;x</code>: Adresse von <code>x</code>; <code>int *p = &amp;x;</code> speichert sie in einem Zeiger</li>
+<li><code>*p</code>: die Variable, auf die <code>p</code> zeigt, zum Lesen und Schreiben</li>
+<li>Speicherbild: mit <code>*</code> ändert man das Ziel, ohne <code>*</code> hängt man den Zeiger um</li>
+<li>C kennt nur Wertübergabe; mit einer Adresse als Wert ändert eine Funktion Variablen des Aufrufers</li>
+<li>Ausgabeparameter: Ergebnis über Zeiger, Status als Rückgabewert (wie <code>scanf</code>, <code>*out_power</code>)</li>
+<li>Nur dereferenzieren, wenn der Zeiger auf ein existierendes Objekt zeigt: nicht initialisiert, <code>NULL</code>, lokale Adresse nach <code>return</code> sind Fehler</li>
+<li>Array-Parameter sind Zeiger: <code>werte[i]</code> ist <code>*(werte + i)</code></li>
+</ul>
+</div>
+<aside class="notes">
+<p>Fassen wir zusammen. Jede Variable hat eine Adresse, die der Adressoperator <code>&amp;</code> liefert. Ein Zeiger ist eine Variable, die eine Adresse speichert; sein Typ legt fest, auf welchen Typ er zeigt. Der Dereferenzierungsoperator <code>*</code> liefert zu einem Zeiger die Variable, auf die er zeigt; über sie kann man lesen und schreiben. In Speicherbildern unterscheidet man streng: Eine Zuweisung mit Stern ändert die Variable am Ziel, eine Zuweisung ohne Stern ändert den Zeiger selbst.</p>
+<p>Das war die Antwort auf die Einstiegsfrage. C kopiert jedes Argument, auch einen Zeiger; die Referenzübergabe wird nachgebildet, indem man eine Adresse übergibt. Über sie kann eine Funktion Variablen des Aufrufers ändern und mehrere Ergebnisse liefern. Das Muster aus Status als Rückgabewert und Ergebnis über einen Ausgabeparameter kennen Sie jetzt von <code>scanf</code> und von Ihrer Steuerung, deren Zuweisung <code>*out_power = 5;</code> in die Variable <code>req_power</code> der Engine schreibt.</p>
+<p>Zeiger dürfen nur dereferenziert werden, wenn sie auf ein existierendes Objekt zeigen. Nicht initialisierte Zeiger, Nullzeiger und Adressen lokaler Variablen nach dem <code>return</code> verletzen diese Bedingung und führen zu undefiniertem Verhalten. Schließlich: Arrays werden als Zeiger auf ihr erstes Element übergeben, und <code>werte[i]</code> ist nichts anderes als <code>*(werte + i)</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-8" class="slide level2">
+<h2>Selbststudium bis Termin 8</h2>
+<p>Übungsblatt 7, Aufgaben 3 und 4 (ca. 60 min auf Papier, 15 min am Rechner):</p>
+<ul>
+<li>3 Drei Zeigerfehler finden, erklären und beheben</li>
+<li>4 Quadratische Gleichung: Lösungen über Ausgabeparameter, Anzahl als Rückgabewert</li>
+<li>Vor Labor 7: Startcode laden, eigene Dateien aus Labor 6 übernehmen, Vorbereitung mit Speicherbild im Laborblatt (ca. 25 min)</li>
+</ul>
+<aside class="notes">
+<p>Wie die bisherigen Übungsblätter enthält Übungsblatt 7 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. Aufgabe 3 zeigt drei kurze Programmausschnitte mit je einem Zeigerfehler der Folie „Typische Fehler (2)“ in einer neuen Umgebung; Sie benennen den Fehler, erklären, wann er sich auswirkt, und beheben ihn. In Aufgabe 4 schreiben Sie eine Funktion, die die reellen Lösungen einer quadratischen Gleichung über zwei Ausgabeparameter liefert und mit dem Rückgabewert meldet, wie viele es gibt, einschließlich passender Testfälle. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.</p>
+<p>Laden Sie vor Labor 7 das Startcode-Paket herunter und übernehmen Sie Ihre Dateien aus Labor 6, wie es die Vorbereitung im Laborblatt beschreibt; das Paket enthält den Pflichtstand von Labor 6 als Aufholstand. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 7 „Sanftes Aufsetzen“: Funktionen mit Ausgabeparametern, Landezone über Zeiger liefern, Schubrampe</li>
+<li>Termin 8 „Structs &amp; Zeiger Teil II“: zusammengehörige Werte in einer Struktur, Zugriff über Zeiger mit <code>-&gt;</code>, Schreibschutz mit <code>const</code></li>
+<li>Aus heute wird dort gebraucht: Zeiger als Parameter, Speicherbilder</li>
+</ul>
+<p><strong>… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …</strong></p>
+<aside class="notes">
+<p>Im Labor dieser Woche beginnen Sie mit einem kleinen eigenständigen Programm, das Messwerte über Ausgabeparameter umrechnet. Danach bauen Sie die Suche nach der Landezone aus Labor 6 in eine Funktion um, die die Grenzen und die Höhe der Zone über Zeiger liefert und mit dem Rückgabewert meldet, ob eine Zone gefunden wurde. Schließlich schreiben Sie eine Funktion, die die Schubstufe über einen Zeiger schrittweise an eine Zielstufe heranführt, und beobachten, wie diese Schubrampe die Landung verändert.</p>
+<p>Termin 8 setzt den Abschnitt „Funktionen, Arrays und Zeiger“ fort. Bisher übergeben Sie viele einzelne Werte, und Ihre Steuerfunktion hat schon sieben Parameter. Strukturen bündeln zusammengehörige Werte, etwa Position, Geschwindigkeiten und Tankinhalt der Sonde, in einer Variablen; den Typ <code>Point</code> aus Labor 6 kennen Sie bereits. Strukturen übergibt man meist als Zeiger, und dafür gibt es den Pfeiloperator <code>-&gt;</code>. Mit <code>const</code> schließlich kann eine Funktion versprechen, über einen Zeiger nur zu lesen. Das Speicherbild mit Zeigern von heute ist dafür die Grundlage.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
