@@ -173,6 +173,9 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Dereferenzierung | Zugriff auf das Objekt, auf das ein Zeiger verweist. In einer Deklaration kennzeichnet `*` einen Zeigertyp, zweistellig die Multiplikation. | Indirektion; dereference | `*p` | T7 |
 | Wertübergabe | Der Parameter erhält eine Kopie des Arguments; Änderungen am Parameter wirken nicht auf den Aufrufer. In C die einzige Übergabeart. | Call-by-Value | `void f(int x)` | T5 |
 | Referenzübergabe | Die Funktion greift auf das Objekt des Aufrufers zu. In C nachgebildet, indem die Adresse als Wert übergeben und dereferenziert wird; C++ kennt zusätzlich Referenzparameter. | Call-by-Reference (Gliederung, Termin 7) | C: `void f(int *x)`; C++: `void f(int &x)` | T7 |
+| Nullzeiger | Zeigerwert, der garantiert auf kein Objekt zeigt; darf verglichen, aber nicht dereferenziert werden | null pointer | `NULL` (aus `<stdio.h>` u. a.) | T7 |
+| Ausgabeparameter | Zeigerparameter, über den eine Funktion ein Ergebnis in eine Variable des Aufrufers schreibt; oft zusammen mit einem Status als Rückgabewert. Abgrenzung: Eingabeparameter werden nur gelesen, Ein- und Ausgabeparameter (Zeiger) gelesen und geschrieben | output parameter, out-Parameter | `int *out_power`, `&stufe` bei `scanf` | T7; vorgegeben seit L1 |
+| Speicherbild | Darstellung von Variablen mit Name, Adresse und Wert; ein Pfeil führt von einem Zeiger zu der Variablen, auf die er zeigt | memory diagram | — | T5 (Stack-Frames), T6, T7 |
 
 ## Steuerung und Projekt „Mars Lander“
 
@@ -197,6 +200,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Abstand über Grund | Höhe der Sonde über dem Boden darunter: bis Labor 5 über der festen Höhe der Landezone ($y - 100\,\mathrm{m}$), ab Labor 6 über der Geländehöhe an der Stelle $x$ | altitude above ground | `abstand_ueber_grund(y)` (L5), `y - gelaende_hoehe(terrain, terrain_points, x)` (L6) | L2, L5, L6 |
 | Lineare Interpolation | Wert zwischen zwei Stützstellen auf ihrer Verbindungsgeraden: $y = y_1 + (y_2 - y_1)\,(x - x_1)/(x_2 - x_1)$ | linear interpolation | `gelaende_hoehe` | L6 |
 | Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
+| Schubrampe | Begrenzung der Änderung der Schubstufe auf höchstens eine Stufe je Simulationsschritt; Funktion mit Zeigerparameter auf die Stufe | ramp, rate limiter | `void schubrampe(int *stufe, int ziel)` | L7 |
+| Analog-Digital-Umsetzer | Wandelt eine Spannung in einen ganzzahligen Rohwert um; bei $n$ Bit gibt es $2^n$ Stufen | ADU; Analog-Digital-Wandler; ADC | `int roh` von 0 bis 1023 bei 10 Bit | L7 |
 
 ## Qualität und Ausblick
 

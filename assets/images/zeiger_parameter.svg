@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="208" viewBox="0 0 660 208" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 15px; } .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; } .klein { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 13px; fill: #656D76; } .kopf { fill: #656D76; font-size: 14px; } .titel { font-weight: 600; font-size: 14px; }</style>
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#E2001A"/></marker></defs>
+<rect width="660" height="208" fill="#FFFFFF"/>
+<rect x="20" y="40" width="270" height="124" rx="6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5"/>
+<text x="34" y="62" text-anchor="start" class="titel">main</text>
+<text x="170.0" y="84" text-anchor="middle" class="code">a</text>
+<rect x="110" y="92" width="120" height="44" rx="4" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="170.0" y="119.0" text-anchor="middle" class="code">5 → 10</text>
+<text x="170.0" y="154" text-anchor="middle" class="klein">Adresse 1000</text>
+<rect x="340" y="40" width="300" height="124" rx="6" fill="#FFFFFF" stroke="#E2001A" stroke-width="2"/>
+<text x="354" y="62" text-anchor="start" class="titel">verdopple</text>
+<text x="510.0" y="84" text-anchor="middle" class="code">x</text>
+<rect x="450" y="92" width="120" height="44" rx="4" fill="#F5F5F7" stroke="#E2001A" stroke-width="2"/>
+<text x="510.0" y="119.0" text-anchor="middle" class="code">1000</text>
+<text x="510.0" y="154" text-anchor="middle" class="klein">Adresse 1100</text>
+<path d="M 450 114 L 236 114" fill="none" stroke="#E2001A" stroke-width="2" marker-end="url(#spitze)"/>
+<text x="20" y="26" text-anchor="start" class="code">verdopple(&amp;a);   in verdopple: *x = 2 * *x;</text>
+<text x="330" y="192" text-anchor="middle" class="kopf">x ist eine Kopie der Adresse von a; *x ist a selbst.</text>
+</svg>

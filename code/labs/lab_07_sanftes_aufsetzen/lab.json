@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "language": "C (C17)",
+  "runtime": {
+    "command": ["gcc", "-dumpfullversion"],
+    "output_pattern": "^1[34]\\.[0-9]+\\.[0-9]+$"
+  },
+  "student_files": [
+    "README.md",
+    "starter/mars_lander.h",
+    "starter/mars_lander_engine.c",
+    "starter/lander_physik.h",
+    "starter/lander_physik.c",
+    "starter/student_control.c",
+    "starter/adc.c"
+  ],
+  "solution_files": [
+    "solution/lander_physik.c",
+    "solution/student_control.c",
+    "solution/adc.c"
+  ],
+  "checks": [
+    {
+      "name": "adc_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "adc.c", "-o", "adc"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "adc_starten",
+      "command": ["./adc"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "lander_physik.c", "-o", "lander", "-lm"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_0",
+      "command": ["./lander", "--ohne-animation"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_1",
+      "command": ["./lander", "--ohne-animation", "--szenario", "1"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_4",
+      "command": ["./lander", "--ohne-animation", "--szenario", "4"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+---
+title: "Übungsblatt 7: Zeiger"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 7 „Zeiger (Pointers) Teil I“. Sie üben, Anweisungsfolgen mit Zeigern in Speicherbildern zu verfolgen und Ausdrücke nach ihrem Typ zu beurteilen (Aufgabe 1), Funktionen mit Zeigerparametern und Ausgabeparametern zu schreiben und Fehler bei vergessenem `&` oder `*` zu finden (Aufgabe 2), typische Zeigerfehler zu erkennen und zu beheben (Aufgabe 3) sowie eine Funktion mit zwei Ausgabeparametern und Status als Rückgabewert zu entwerfen (Aufgabe 4).
+
+- **Aufgaben 1 und 2** werden im Termin als Übung A und Übung B bearbeitet und besprochen.
+- **Aufgaben 3 und 4** sind für das Selbststudium bis Termin 8 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit, `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Adressen in Speicherbildern sind frei gewählte Beispielwerte; reale Adressen sind größer und ändern sich von Lauf zu Lauf. Zugriffe über ungültige Zeiger sind undefiniertes Verhalten; geben Sie dafür kein bestimmtes Ergebnis an.
+
+## Aufgabe 1: Speicherbilder (Übung A)
+
+Die Variablen liegen an den Adressen `a` 100, `b` 104, `p` 108 und `q` 116.
+
+```c
+int a = 4, b = 9;
+int *p = &a;
+int *q = &b;
+*p = *q - 2;
+q = p;
+*q = *q * 3;
+b = *p + 1;
+printf("%d %d %d %d\n", a, b, *p, *q);
+```
+
+a) Führen Sie eine Tabelle mit den Werten von `a`, `b`, `p` und `q` (als Adresse) nach jeder Anweisung ab Zeile 4. Welche Ausgabe erzeugt das Programm?
+
+b) Ausgehend von den Definitionen der ersten drei Zeilen: Welche der folgenden Zuweisungen passen zu den Typen, welche nicht? Begründen Sie jeweils mit den Typen beider Seiten.
+
+1. `p = q;`
+2. `*p = *q;`
+3. `p = a;`
+4. `*p = &b;`
+5. `q = &p;`
+
+c) Welche Variablen legt die Zeile `int *x, y;` an, und welchen Typ haben sie? Was geschieht, wenn direkt danach `*x = 5;` ausgeführt wird? Wie beheben Sie das?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Zeigerwerte als Adresse, in Klammern das Ziel:
+
+| nach Zeile | `a` | `b` | `p` | `q` |
+|---|---:|---:|---|---|
+| 3 | 4 | 9 | 100 (`a`) | 104 (`b`) |
+| 4 `*p = *q - 2;` | 7 | 9 | 100 (`a`) | 104 (`b`) |
+| 5 `q = p;` | 7 | 9 | 100 (`a`) | 100 (`a`) |
+| 6 `*q = *q * 3;` | 21 | 9 | 100 (`a`) | 100 (`a`) |
+| 7 `b = *p + 1;` | 21 | 22 | 100 (`a`) | 100 (`a`) |
+
+Zeile 4 liest `*q`, also `b` mit 9, und schreibt 7 in `*p`, also `a`. Zeile 5 ist eine Zuweisung zwischen Zeigern ohne Stern: `q` erhält die Adresse aus `p` und zeigt danach auf `a`; `a` und `b` ändern sich nicht. Zeile 6 verdreifacht deshalb `a`. Zeile 7 schreibt `a + 1` in `b`. Ausgabe: `21 22 21 21` (mit GCC 13.3 nachgeprüft).
+
+b)
+
+1. Passt: Beide Seiten haben den Typ `int *`; danach zeigt `p` dorthin, wohin `q` zeigt.
+2. Passt: Beide Seiten haben den Typ `int`; der Wert der Variablen, auf die `q` zeigt, wird in die Variable geschrieben, auf die `p` zeigt.
+3. Passt nicht: Links `int *`, rechts `int`. GCC 13.3 warnt `assignment to 'int *' from 'int' makes pointer from integer without a cast`; ab GCC 14 ist das ein Übersetzungsfehler. Gemeint war vermutlich `p = &a;`.
+4. Passt nicht: Links `int`, rechts `int *`. GCC 13.3 warnt `assignment to 'int' from 'int *' makes integer from pointer without a cast`, ab GCC 14 Fehler. Gemeint war vermutlich `*p = b;` oder `p = &b;`.
+5. Passt nicht: `&p` ist die Adresse eines Zeigers mit dem Typ `int **` (Zeiger auf Zeiger auf `int`), `q` hat den Typ `int *`. GCC 13.3 warnt `assignment to 'int *' from incompatible pointer type 'int **'`, ab GCC 14 Fehler.
+
+Die Zuweisungen 3. bis 5. verletzen eine Bedingung (Constraint) des C-Standards; der Compiler muss eine Meldung ausgeben, ob als Warnung oder als Fehler, überlässt ihm der Standard. Clang 18 meldet 3. und 4. als Fehler, 5. als Warnung.
+
+c) `int *x, y;` legt einen Zeiger `x` vom Typ `int *` und eine Ganzzahl `y` vom Typ `int` an; der Stern gilt nur für `x`. `*x = 5;` schreibt an die unbestimmte Adresse, die zufällig in `x` steht: undefiniertes Verhalten. GCC 13.3 warnt mit `-Wall` `'x' is used uninitialized`. Abhilfe: den Zeiger bei der Definition initialisieren, etwa `int y; int *x = &y;`, oder mit `NULL` und vor dem Zugriff prüfen. Wer zwei Zeiger braucht, schreibt `int *x, *y;` oder zwei Zeilen.
+
+*Typische Fehler:* in a) Zeile 5 als „`b` erhält den Wert von `a`“ lesen und danach `b` verdreifachen; Adressen und Werte in derselben Spalte mischen; in b) 4. für richtig halten, weil auf beiden Seiten etwas mit `b` steht; in c) `y` für einen Zeiger halten.
+:::
+
+## Aufgabe 2: Funktionen mit Zeigerparametern (Übung B)
+
+a) Schreiben Sie eine Funktion `void tausche(int *a, int *b)`, die die Werte zweier `int`-Variablen des Aufrufers vertauscht, und rufen Sie sie für `int x = 3, y = 8;` auf. Zeichnen Sie das Speicherbild während des Aufrufs. Warum gelingt das Vertauschen mit `void tausche(int a, int b)` nicht?
+
+b) Schreiben Sie eine Funktion `int teile(int a, int b, int *quotient, int *rest)`, die den ganzzahligen Quotienten und den Rest von $a / b$ über die beiden Ausgabeparameter liefert. Ist $b = 0$, soll sie nichts schreiben und 0 zurückgeben, sonst 1. Schreiben Sie einen Aufruf, der für $a = 17$, $b = 5$ Quotient und Rest ausgibt, aber nur bei Erfolg. Was liefert die Funktion für $a = -17$, $b = 5$?
+
+c) Das folgende Programm soll die Schubstufe um 1 erhöhen und danach über den Zeiger `ziel` nochmals ausgeben. Es enthält drei Fehler. Finden Sie sie, sagen Sie, welche davon GCC meldet, und korrigieren Sie das Programm.
+
+```c
+#include <stdio.h>
+
+void verschiebe(int *wert, int delta) {
+    wert = wert + delta;
+}
+
+int main(void) {
+    int stufe = 2;
+    int *ziel;
+    verschiebe(stufe, 1);
+    *ziel = stufe;
+    printf("%d %d\n", stufe, *ziel);
+    return 0;
+}
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+```c
+void tausche(int *a, int *b) {
+    int hilf = *a;    // alten Wert sichern
+    *a = *b;
+    *b = hilf;
+}
+```
+
+Aufruf: `tausche(&x, &y);`. Danach gilt `x = 8`, `y = 3` (mit GCC 13.3 nachgeprüft). Die Funktion erhält Kopien der Adressen, C bleibt also bei der Wertübergabe (Call-by-Value); über die Adressen bildet sie die Referenzübergabe (Call-by-Reference) nach. Speicherbild während des Aufrufs: Im Frame von `main` liegen `x` mit 3 und `y` mit 8; im Frame von `tausche` liegen die Zeiger `a` mit der Adresse von `x` und `b` mit der Adresse von `y` sowie `hilf`. Die Hilfsvariable ist nötig, weil `*a = *b` den alten Wert von `x` überschreibt. Mit `void tausche(int a, int b)` erhielte die Funktion als reine Wertübergabe Kopien der Werte 3 und 8; sie vertauschte nur ihre Kopien, und `x` und `y` blieben unverändert.
+
+b)
+
+```c
+int teile(int a, int b, int *quotient, int *rest) {
+    if (b == 0) {
+        return 0;          // nichts schreiben
+    }
+    *quotient = a / b;
+    *rest = a % b;
+    return 1;
+}
+
+int q, r;
+if (teile(17, 5, &q, &r)) {
+    printf("%d %d\n", q, r);   // 3 2
+}
+```
+
+Für $b = 0$ bleiben `q` und `r` unbestimmt; der Aufrufer gibt sie deshalb nur bei Erfolg aus. Für $a = -17$, $b = 5$ liefert die Funktion 1 mit Quotient $-3$ und Rest $-2$: Die Ganzzahldivision rundet in C zur Null hin, und der Rest hat das Vorzeichen des Dividenden (Termin 2). Probe: $(-3) \cdot 5 + (-2) = -17$. Beide Ergebnisse mit GCC 13.3 nachgeprüft.
+
+c) Die drei Fehler:
+
+1. In `verschiebe` fehlt der Stern: `wert = wert + delta;` verschiebt die Kopie der Adresse um ein Element und ändert den Wert des Aufrufers nicht. Richtig ist `*wert = *wert + delta;`. GCC 13.3 meldet hier mit `-Wall -Wextra` nichts, denn eine Rechnung mit einer Adresse ist erlaubt.
+2. Beim Aufruf fehlt das `&`: `verschiebe(stufe, 1)` übergibt den Wert 2, wo eine Adresse erwartet wird. GCC 13.3 warnt `passing argument 1 of 'verschiebe' makes pointer from integer without a cast`, ab GCC 14 ist das ein Übersetzungsfehler. Richtig: `verschiebe(&stufe, 1);`.
+3. `ziel` ist nicht initialisiert, `*ziel = stufe;` schreibt an eine unbestimmte Adresse: undefiniertes Verhalten. GCC 13.3 warnt `'ziel' is used uninitialized`. Richtig: `int *ziel = &stufe;`; dann ist die Zuweisung `*ziel = stufe;` überflüssig.
+
+Korrigiert gibt das Programm `3 3` aus. Welche Fehler gemeldet werden, hängt von der Version ab: GCC 14 bricht beim fehlenden `&` mit einem Fehler ab und meldet den nicht initialisierten Zeiger dann nicht mehr; erst nach der Korrektur erscheint diese Warnung. Den Fehler in `verschiebe` meldet keine der beiden Versionen.
+
+*Typische Fehler:* in a) ohne Hilfsvariable tauschen (`*a = *b; *b = *a;` ergibt zweimal 8); den Aufruf ohne `&`; in b) bei $b = 0$ trotzdem teilen; die Ausgabe ohne Prüfung des Rückgabewerts; in c) nur die beiden Fehler finden, zu denen der Compiler eine Meldung gibt.
+:::
+
+## Aufgabe 3: Zeiger ins Leere (Selbststudium)
+
+Jeder der drei Ausschnitte enthält einen Zeigerfehler. Benennen Sie den Fehler, beschreiben Sie, unter welcher Bedingung er sich auswirkt, geben Sie an, ob GCC 13.3 mit `-Wall -Wextra` warnt, und beheben Sie ihn.
+
+a) Eine Funktion soll den größten Wert eines Arrays liefern:
+
+```c
+int *spitzenwert(int werte[], int n) {    // Vorbedingung: n >= 1
+    int max = werte[0];
+    for (int i = 1; i < n; i++) {
+        if (werte[i] > max) {
+            max = werte[i];
+        }
+    }
+    return &max;
+}
+```
+
+b) Eine Funktion sucht einen Wert und liefert einen Zeiger auf das gefundene Element oder `NULL`, wenn der Wert nicht vorkommt. Der Aufrufer setzt das gefundene Element auf 0:
+
+```c
+int stufen[4] = {2, 5, 3, 5};
+int *treffer = finde(stufen, 4, 6);
+*treffer = 0;
+```
+
+c) Ein Messwert soll eingelesen werden:
+
+```c
+double *messwert;
+if (scanf("%lf", messwert) != 1) {
+    return 1;
+}
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Die Funktion gibt die Adresse ihrer lokalen Variablen `max` zurück. `max` lebt nur im Stack-Frame von `spitzenwert` und existiert nach dem `return` nicht mehr; der Aufrufer erhält eine Adresse ohne gültiges Objekt. Der Fehler wirkt sich bei jedem Zugriff über den zurückgegebenen Zeiger aus: undefiniertes Verhalten. GCC 13.3 gibt hier sogar einen Nullzeiger zurück, und das Programm stürzt beim ersten Zugriff mit „Segmentation fault“ ab; mit Clang 18 erscheint ein beliebiger Wert. Garantiert ist keines von beiden. GCC 13.3 warnt `function returns address of local variable`. Behebung: den Wert zurückgeben (`int spitzenwert(…)` mit `return max;`) oder einen Zeiger auf das größte Element des Arrays, denn dieses gehört dem Aufrufer und lebt weiter:
+
+```c
+int *spitzenwert(int werte[], int n) {    // Vorbedingung: n >= 1
+    int i_max = 0;
+    for (int i = 1; i < n; i++) {
+        if (werte[i] > werte[i_max]) {
+            i_max = i;
+        }
+    }
+    return &werte[i_max];
+}
+```
+
+b) Der Aufrufer prüft das Ergebnis nicht auf `NULL`. Der Fehler wirkt sich aus, wenn der gesuchte Wert nicht vorkommt, hier für 6: Dann ist `treffer == NULL`, und `*treffer = 0;` dereferenziert einen Nullzeiger, undefiniertes Verhalten, unter Linux meist mit „Segmentation fault“. Für einen vorhandenen Wert wie 5 läuft das Programm scheinbar fehlerfrei; ein Test mit nur solchen Werten findet den Fehler nicht. GCC 13.3 warnt nicht. Behebung: `if (treffer != NULL) { *treffer = 0; }`.
+
+c) `messwert` ist ein nicht initialisierter Zeiger; `scanf` schreibt den gelesenen Wert an eine unbestimmte Adresse. Der Fehler wirkt sich bei jedem Aufruf aus, undefiniertes Verhalten. GCC 13.3 warnt `'messwert' is used uninitialized`. Gemeint war eine `double`-Variable, deren Adresse übergeben wird:
+
+```c
+double messwert = 0.0;
+if (scanf("%lf", &messwert) != 1) {
+    return 1;
+}
+```
+
+*Typische Fehler:* in a) die Ursache des Absturzes beim Zugriff in `main` suchen statt in `spitzenwert`; die Lösung mit einer `static`-Variablen, die zwar funktioniert, aber bei jedem Aufruf denselben Speicher überschreibt; in b) den Fehler nur für „manchmal“ erklären, ohne die Bedingung zu nennen; in c) `double *messwert = NULL;` als Behebung, die den Fehler nicht beseitigt, sondern nur zu einem Nullzeiger-Fehler macht.
+:::
+
+## Aufgabe 4: Quadratische Gleichung (Selbststudium)
+
+Die reellen Lösungen der Gleichung $a x^2 + b x + c = 0$ mit $a \neq 0$ sind
+
+$$x_{1,2} = \frac{-b \pm \sqrt{D}}{2a} \quad\text{mit}\quad D = b^2 - 4ac,$$
+
+sofern $D \geq 0$. Für $D = 0$ fallen beide Lösungen zusammen, für $D < 0$ gibt es keine reelle Lösung.
+
+a) Schreiben Sie eine Funktion `int loese_quadratisch(double a, double b, double c, double *x1, double *x2)` mit Spezifikation. Sie gibt die Anzahl der reellen Lösungen zurück (0, 1 oder 2) und schreibt sie über `x1` und `x2`; bei einer Lösung erhalten beide denselben Wert. Für $a = 0$ ist die Vorbedingung verletzt: Die Funktion gibt dann $-1$ zurück. Ausgabeparameter, für die es keine Lösung gibt, bleiben unverändert. `sqrt` stammt aus `<math.h>`.
+
+b) Schreiben Sie einen Aufruf für $x^2 - 3x + 2 = 0$, der je nach Rückgabewert die Lösungen oder eine passende Meldung ausgibt.
+
+c) Geben Sie Testfälle mit erwartetem Ergebnis an, die jeden Rückgabewert abdecken.
+
+d) Die Funktion vergleicht `D == 0.0`. Unter welcher Voraussetzung ist dieser Gleitkommavergleich verlässlich? Was kann geschehen, wenn die Koeffizienten selbst gerundete Messwerte sind?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+```c
+#include <math.h>
+
+// Reelle Lösungen von a*x*x + b*x + c = 0.
+//   x1, x2  Ausgabeparameter für die Lösungen
+//   Rückgabe: Anzahl der reellen Lösungen (0, 1 oder 2);
+//             bei 1 erhalten x1 und x2 denselben Wert;
+//             -1, wenn a == 0 (Vorbedingung verletzt).
+//   Ausgabeparameter ohne Lösung bleiben unverändert.
+int loese_quadratisch(double a, double b, double c,
+                      double *x1, double *x2) {
+    if (a == 0.0) {
+        return -1;
+    }
+    double d = b * b - 4.0 * a * c;
+    if (d < 0.0) {
+        return 0;
+    }
+    if (d == 0.0) {
+        *x1 = -b / (2.0 * a);
+        *x2 = *x1;
+        return 1;
+    }
+    double w = sqrt(d);
+    *x1 = (-b + w) / (2.0 * a);
+    *x2 = (-b - w) / (2.0 * a);
+    return 2;
+}
+```
+
+Unter Linux braucht das Programm beim Binden `-lm`.
+
+b)
+
+```c
+double x1, x2;
+int anzahl = loese_quadratisch(1.0, -3.0, 2.0, &x1, &x2);
+if (anzahl == 2) {
+    printf("x1 = %.4f, x2 = %.4f\n", x1, x2);
+} else if (anzahl == 1) {
+    printf("x = %.4f\n", x1);
+} else if (anzahl == 0) {
+    printf("keine reelle Loesung\n");
+} else {
+    printf("keine quadratische Gleichung\n");
+}
+```
+
+Ausgabe: `x1 = 2.0000, x2 = 1.0000`.
+
+c) Mit GCC 13.3 ausgeführt:
+
+| Gleichung | Rückgabe | `x1` | `x2` |
+|---|---:|---:|---:|
+| $x^2 - 3x + 2 = 0$ | 2 | 2,0000 | 1,0000 |
+| $2x^2 - 4x - 6 = 0$ | 2 | 3,0000 | −1,0000 |
+| $x^2 - 2 = 0$ | 2 | 1,4142 | −1,4142 |
+| $x^2 + 2x + 1 = 0$ | 1 | −1,0000 | −1,0000 |
+| $x^2 + 1 = 0$ | 0 | unverändert | unverändert |
+| $0 \cdot x^2 + 2x + 1 = 0$ | −1 | unverändert | unverändert |
+
+Der Testfall mit $a \neq 1$ deckt den häufigen Fehler auf, durch $2$ statt durch $2a$ zu teilen. Für $x^2 = 0$ liefert die Funktion 1 und gibt `-0.0000` aus: $-b$ ergibt für $b = 0{,}0$ die negative Null nach IEEE 754, die `printf` mit Vorzeichen zeigt; der Wert ist gleich 0, `-0.0 == 0.0` ist wahr (mit GCC 13.3 nachgeprüft).
+
+d) Für ganzzahlige Koeffizienten wie in den Testfällen sind $b^2$ und $4ac$ exakt darstellbar, solange die Beträge unter $2^{53}$ bleiben, und $D$ wird exakt berechnet; der Vergleich mit 0 ist dann verlässlich. Sind die Koeffizienten gerundete Messwerte, kann $D$ durch Rundungsfehler knapp über oder unter 0 liegen, wo mathematisch genau 0 herauskäme. Die Funktion meldet dann 2 nahe beieinanderliegende oder 0 Lösungen statt einer doppelten. Abhilfe: mit einer Toleranz vergleichen, die zur Größenordnung der Koeffizienten passt (Termin 3, „Gleitkommazahlen vergleichen“).
+
+*Typische Fehler:* `x1` und `x2` als `double` statt als Zeiger übergeben, sodass der Aufrufer nichts erhält; im Aufruf das `&` vergessen; `*x1 = …` und `x1 = …` verwechseln; `-b + sqrt(d) / 2 * a` ohne Klammern; Ausgabeparameter auch im Fall ohne Lösung beschreiben und damit die Spezifikation verletzen.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|----------------|----------------------------------------|------------|
+| 1 | Zeiger mit `&` und `*` verwenden, Speicherbilder zeichnen | Zuweisungen mit und ohne Stern unterscheiden, insbesondere das Umhängen eines Zeigers (a); Typen beider Seiten bestimmen, auch `int **` (b); Deklarationssyntax und nicht initialisierten Zeiger erkennen (c) | 14 min + 8 min Besprechung |
+| 2 | Funktionen mit Zeigerparametern und Ausgabeparametern schreiben | Hilfsvariable beim Tauschen begründen (a); Status und Ausgabeparameter kombinieren, Fall $b = 0$ und negative Werte (b); einen Fehler finden, den der Compiler nicht meldet (c) | 19 min + 9 min Besprechung |
+| 3 | Typische Zeigerfehler erkennen und beheben | Lebensdauer einer lokalen Variablen auf einen Rückgabezeiger übertragen und eine gültige Alternative angeben (a); Bedingung für einen Nullzeiger-Fehler nennen (b); Zeiger und Variable unterscheiden (c) | 20 min + 5 min am Rechner |
+| 4 | Funktion mit zwei Ausgabeparametern und Status entwerfen | Rückgabewerte für alle Fälle festlegen, Spezifikation schreiben, Testfälle für jeden Fall wählen, Gleitkommavergleich beurteilen | 35 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen `verdopple` mit Zeiger, `mittelwert` mit Status und Ausgabeparameter, `scanf` und `*out_power`; Aufgabe 2 überträgt das auf Tauschen und Teilen, Aufgabe 4 auf eine Funktion mit mehreren möglichen Ergebnissen. Aufgabe 1 a) unterscheidet sich vom Folienbeispiel durch ein Umhängen auf dieselbe Variable und Rechnungen über beide Zeiger. Aufgabe 2 c) und 3 b) enthalten Fehler, die GCC 13.3 nicht meldet; sie verlangen Codelesen statt Vertrauen auf Warnungen. Labor 7 beginnt mit einem eigenständigen Programm zu einem anderen Thema (Umrechnung von Messwerten eines Analog-Digital-Umsetzers über Ausgabeparameter). Aufgabe 1 c), 2 c) und 3 enthalten undefiniertes Verhalten; als Lösung wird nur verlangt, es zu erkennen. Ab GCC 14, wie in aktuellen w64devkit-Versionen, sind die Umwandlungen zwischen Ganzzahl und Zeiger Übersetzungsfehler; die Musterlösungen nennen das. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::

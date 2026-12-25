@@ -1,0 +1,724 @@
+---
+title: "Termin 7 · Zeiger (Pointers) Teil I"
+subtitle: "Informatik I · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/07_zeiger.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/07_zeiger.qmd --profile handout --to pdf
+# Übungsblatt: labs/uebungen/lab_07_zeiger.qmd
+# Quiz zu Termin 6 (Beginn dieses Termins): quizacademy/termin_06.csv
+# Labor:       labs/lab_07_sanftes_aufsetzen.qmd, Startcode code/labs/lab_07_sanftes_aufsetzen/
+format: revealjs
+---
+
+## Kopie oder Link?
+
+Eine Kollegin soll einen Wert in Ihrer Tabelle korrigieren. Sie können ihr
+
+- A: eine **Kopie** der Datei per E-Mail schicken oder
+- B: einen **Link** auf die gemeinsame Datei.
+
+Was geschieht jeweils mit Ihrem Original, wenn sie etwas ändert?
+
+Welcher Variante entspricht die Zeile `*out_power = 5;` aus Ihrer Steuerung?
+
+::: notes
+*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 6 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: eine Minute Einzelarbeit, kurzer Austausch mit der Nachbarin oder dem Nachbarn, dann eine Abstimmung per Handzeichen für den zweiten Teil der Frage: Entspricht `*out_power = 5;` der Kopie oder dem Link? Sammeln Sie Begründungen, lösen Sie aber noch nicht auf. Die Auflösung folgt im zweiten Abschnitt.
+
+Der erste Teil der Frage ist Alltagserfahrung. Mit der Kopie arbeitet die Kollegin an ihrer eigenen Datei; Ihr Original bleibt, wie es war, und ihre Korrektur erreicht Sie nur, wenn sie die Datei zurückschickt. Mit dem Link arbeitet sie an genau der Datei, die auch Sie öffnen; ihre Änderung ist sofort in Ihrem Original.
+
+Der zweite Teil verlangt, diese Erfahrung auf C zu übertragen. Zwei Erinnerungen helfen. In Termin 5 konnte die Funktion `verdopple(int x)` die Variable `a` von `main` nicht ändern, weil `x` eine Kopie war. Und seit Labor 1 schreibt Ihre Steuerung mit `*out_power = 5;` eine Schubstufe, die danach in der Engine wirkt; irgendwie erreicht diese Zuweisung also eine Variable der Engine. Erwartbar sind beide Antworten. Wer „Kopie“ wählt, denkt meist an die Regel aus Termin 5, dass C Parameter kopiert. Wer „Link“ wählt, schließt aus der Wirkung in der Engine. Halten Sie Ihre Antwort und Begründung fest; beide Gedanken enthalten etwas Richtiges.
+:::
+
+## Lernweg heute
+
+| Abschnitt | Leitfrage | Übung |
+|---|---|---|
+| Adressen und Zeiger | Wie speichert man, wo eine Variable liegt, und greift darüber zu? | A |
+| Zeiger als Parameter | Wie ändert eine Funktion eine Variable des Aufrufers? | B |
+| Zeiger und Arrays | Was erhält eine Funktion, der man ein Array übergibt? | – |
+
+Roter Faden: **… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …**
+
+::: notes
+Termin 5 hat Funktionen eingeführt und gezeigt, dass Parameter Kopien der Argumente sind. Termin 6 hat Arrays behandelt und dabei zwei Fragen offengelassen: Was genau erhält eine Funktion, der man ein Array übergibt, sodass sie das Original ändern kann? Und was vergleicht `==` bei zwei Strings? Heute beantworten wir beide Fragen mit Zeigern und schließen damit im roten Faden den Abschnitt „Funktionen, Arrays und Zeiger“ vorläufig ab; Termin 8 setzt ihn mit Strukturen fort.
+
+Ein Zeiger ist eine Variable, die eine Adresse speichert, also die Angabe, wo eine andere Variable im Speicher liegt. Im ersten Abschnitt lernen Sie, Adressen zu ermitteln, Zeiger anzulegen und über einen Zeiger auf die Variable zuzugreifen, auf die er zeigt. Dazu gehören Speicherbilder, mit denen Sie Programme mit Zeigern Schritt für Schritt verfolgen. Im zweiten Abschnitt übergeben Sie Zeiger an Funktionen. So kann eine Funktion Variablen des Aufrufers ändern und mehrere Ergebnisse liefern; genau so arbeiten `scanf` und Ihre Steuerfunktion. Der kurze dritte Abschnitt zeigt, dass Arrays als Parameter in Wahrheit Zeiger sind. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.
+
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Adressen und Zeiger mit Kurzfrage 23, Übung A 22, Zeiger als Parameter 24, Übung B 28, Zeiger und Arrays mit Kurzfrage 8, Abschluss 5 min. Zeiger gelten erfahrungsgemäß als einer der schwierigsten Inhalte des Semesters; der Übungsanteil ist deshalb der höchste aller Termine. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Wozu Zeiger?“, „Ausblick: Zeiger auf Hardware-Register“, „Eingabe, Ausgabe oder beides?“ und „Die Bedeutungen von `*` und `&`“ nur kurz und verweisen auf das Handout; die Übungen und die beiden Kurzfragen haben Vorrang.
+:::
+
+## Termin 7: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- Zeiger deklarieren, mit dem Adressoperator initialisieren, über Dereferenzierung lesen und schreiben und dazu Speicherbilder zeichnen,
+- Wertübergabe und die über Zeiger nachgebildete Referenzübergabe unterscheiden und Funktionen mit Ausgabeparametern schreiben,
+- typische Zeigerfehler erkennen: nicht initialisierter Zeiger, Nullzeiger, Zeiger auf eine lokale Variable nach Rückkehr der Funktion.
+
+::: notes
+Das erste Lernziel ist die Grundlage für alles Weitere. Ein Speicherbild zeigt für jede Variable ihren Namen, ihre Adresse und ihren Wert, und für jeden Zeiger, worauf er zeigt. Wer Speicherbilder sicher zeichnen kann, kann auch verwickelte Anweisungsfolgen mit Zeigern verfolgen; das ist eine typische Klausuraufgabe und der Inhalt von Übung A.
+
+Das zweite Lernziel betrifft Funktionen. Mit Zeigern kann eine Funktion Variablen des Aufrufers ändern und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division. Die Fachbegriffe dafür sind Wertübergabe (Call-by-Value) und Referenzübergabe (Call-by-Reference). Wir werden genau klären, in welchem Sinn C eine Referenzübergabe kennt und in welchem nicht.
+
+Das dritte Lernziel betrifft Fehler. Zeiger sind mächtig, weil sie beliebigen Speicher erreichen, und gefährlich aus demselben Grund. Ein Zeiger, der auf nichts Sinnvolles zeigt, führt zu undefiniertem Verhalten, ähnlich wie ein Index außerhalb eines Arrays aus Termin 6. Drei Fehlerarten kommen besonders häufig vor; Sie sollen sie in Code erkennen und vermeiden.
+:::
+
+## Seit Labor 1 in Ihrer Steuerung
+
+```c
+void student_control_logic(double x, double y,
+                           double hs, double vs, int fuel,
+                           int *out_power, int *out_angle);
+
+*out_power = 5;     // Vollgas
+```
+
+- Fünf Parameter ohne `*`, zwei mit `*`: Was ist der Unterschied?
+- Warum steht vor `out_power` in der Zuweisung ein `*`?
+
+::: notes
+Ihre Steuerfunktion hat sieben Parameter. Die ersten fünf sind gewöhnliche Werte: Position, Geschwindigkeiten und Tankinhalt. Die Engine übergibt Kopien ihrer Zustandsgrößen, und was Ihre Funktion mit diesen Kopien macht, berührt die Engine nicht. Die letzten beiden Parameter haben einen anderen Typ: `int *out_power` bedeutet „Zeiger auf `int`“. Über sie gibt Ihre Steuerung Ergebnisse an die Engine zurück, nämlich Schubstufe und Neigung.
+
+Seit Labor 1 schreiben Sie dafür `*out_power = 5;`. Das Sternchen vor dem Namen ist kein Tippfehler und keine Multiplikation; es bedeutet „die Variable, auf die `out_power` zeigt“. Welche Variable das ist und warum die Engine danach Ihren Wert kennt, bleibt vorerst offen. Am Ende dieses Termins können Sie genau erklären, was bei dieser Zuweisung im Speicher geschieht, und in Labor 7 schreiben Sie selbst Funktionen, die nach demselben Prinzip mehrere Ergebnisse liefern.
+
+Die Bezeichnung `out_` steht für *output*, also Ausgabe. Parameter, über die eine Funktion Ergebnisse an ihren Aufrufer zurückgibt, heißen Ausgabeparameter. Bevor wir sie verstehen können, brauchen wir zwei neue Operatoren und einen neuen Typ.
+:::
+
+## Adressen und Zeiger
+
+**Bisher:** Variablen haben einen Namen und einen Wert; Arrays liegen lückenlos im Speicher (Termin 6).
+
+**Jetzt:** Wie ermittelt man, wo eine Variable liegt, und wie greift man über diese Angabe auf sie zu?
+
+::: notes
+Aus Termin 1 wissen Sie, dass der Arbeitsspeicher aus nummerierten Speicherzellen besteht, und aus Termin 6, dass die Elemente eines Arrays an aufeinanderfolgenden Adressen liegen. Bisher haben wir Adressen nur gezeichnet. In diesem Abschnitt arbeitet das Programm selbst mit ihnen: Es fragt eine Variable nach ihrer Adresse, speichert diese Adresse in einer eigenen Variablen und greift über die gespeicherte Adresse auf die ursprüngliche Variable zu, ohne ihren Namen zu verwenden.
+
+Dafür gibt es zwei Operatoren: den Adressoperator `&`, der zu einer Variablen ihre Adresse liefert, und den Dereferenzierungsoperator `*`, der zu einer Adresse die Variable liefert, die dort liegt. Dazu kommt ein neuer Typ für Variablen, die Adressen speichern: der Zeiger. Mit Speicherbildern verfolgen Sie danach Anweisungsfolgen mit Zeigern, und Sie lernen den Nullzeiger kennen, der „zeigt auf nichts“ bedeutet. Übung A übt das Zeichnen von Speicherbildern.
+:::
+
+## Wozu Zeiger?
+
+- Ergebnisse an den Aufrufer zurückgeben: `*out_power = 5;`
+- Große Daten weitergeben, ohne sie zu kopieren: Arrays, ab Termin 8 Strukturen
+- Speicher an festen Adressen ansprechen: Register eines Mikrocontrollers
+
+::: notes
+Bevor wir die Syntax einführen, lohnt ein Blick darauf, wofür man Zeiger überhaupt braucht. Drei Anwendungen ziehen sich durch dieses Semester und weit darüber hinaus.
+
+Erstens kann eine Funktion über einen Zeiger ein Ergebnis in eine Variable ihres Aufrufers schreiben. So gibt Ihre Steuerung die Schubstufe an die Engine zurück, und so liest `scanf` einen Wert in Ihre Variable. Mit `return` allein ginge das nur für ein einziges Ergebnis, und die Variable des Aufrufers bliebe unberührt.
+
+Zweitens muss man große Datenmengen nicht kopieren, um sie an eine Funktion zu übergeben; es genügt, ihr mitzuteilen, wo die Daten liegen. Das kennen Sie schon von Arrays aus Termin 6, und am Ende dieses Termins sehen Sie, dass dahinter ein Zeiger steckt. In Termin 8 kommen Strukturen hinzu, die man aus demselben Grund meist über Zeiger übergibt.
+
+Drittens arbeitet hardwarenahe Software mit festen Adressen. In einem Mikrocontroller liegen die Steuerregister für Ausgänge, Zeitgeber oder Schnittstellen an Adressen, die im Datenblatt stehen. Ein Programm schaltet einen Ausgang, indem es über einen Zeiger an eine solche Adresse schreibt. Für Ingenieurinnen und Ingenieure der Elektrotechnik ist das vielleicht die wichtigste Anwendung überhaupt; eine Folie im zweiten Abschnitt zeigt ein Beispiel.
+:::
+
+## Jede Variable hat eine Adresse
+
+```c
+int fuel = 1500;
+printf("%d\n", fuel);           // 1500
+printf("%p\n", (void *)&fuel);  // etwa 0x7ffeb08a687c
+```
+
+- `&fuel`: Adresse der Variablen `fuel` (Adressoperator)
+- `%p` gibt eine Adresse hexadezimal aus.
+- Die Adresse ändert sich von Programmlauf zu Programmlauf.
+
+::: notes
+Jede Variable liegt an einer bestimmten Stelle im Arbeitsspeicher. Der Adressoperator `&` vor einem Variablennamen liefert diese Stelle, die Adresse der Variablen. Bei `int`-Variablen ist das die Adresse des ersten der vier Bytes, die die Variable belegt.
+
+Mit der Umwandlungsangabe `%p` gibt `printf` eine Adresse aus, mit GCC unter Linux als Hexadezimalzahl mit vorangestelltem `0x`, unter Windows meist ohne `0x` und mit führenden Nullen. Die Angabe `(void *)` vor `&fuel` ist ein Cast wie in Termin 2: `%p` erwartet nach dem Standard eine Adresse vom allgemeinen Typ `void *`. Ohne Cast passen Argument und Umwandlungsangabe nicht zusammen, und das ist nach dem Standard undefiniertes Verhalten, auch wenn die Ausgabe auf üblichen Systemen trotzdem stimmt; GCC warnt nur mit `-pedantic`. Schreiben Sie den Cast deshalb bei `%p` immer dazu. Was `void *` genau ist, brauchen Sie in diesem Kurs nicht.
+
+Welche Adresse erscheint, lässt sich nicht vorhersagen. Zwei Läufe desselben Programms ergaben mit GCC 13.3 unter Linux `0x7ffeb08a687c` und `0x7fff275f295c`. Moderne Betriebssysteme legen den Speicher eines Programms bei jedem Start an eine zufällige Stelle, um Angriffe zu erschweren. Für das Verständnis spielen die konkreten Werte keine Rolle. In Speicherbildern verwenden wir deshalb kleine, frei gewählte Adressen wie 2000; das ist eine didaktische Vereinfachung wie die Startadresse 1000 in Termin 6.
+
+Den Adressoperator kennen Sie übrigens schon seit Termin 2: In `scanf("%d", &stufe)` übergeben Sie `scanf` die Adresse von `stufe`. Warum das nötig ist, klärt der zweite Abschnitt.
+:::
+
+## Zeigervariablen
+
+![](../assets/images/zeiger_variable.png){fig-alt="Speicherbild: Die Variable fuel an Adresse 2000 enthält 1500, nach der dritten Anweisung 1400. Die Variable p an Adresse 2008 ist rot umrandet und enthält den Wert 2000. Ein roter Pfeil mit der Beschriftung zeigt auf führt von p zu fuel." width=90%}
+
+- `int *p` legt einen Zeiger auf `int` an: Er speichert die Adresse einer `int`-Variablen.
+- `*p` ist die Variable, auf die `p` zeigt: hier `fuel`.
+
+::: notes
+Eine Adresse kann man in einer Variablen speichern. Eine solche Variable heißt Zeiger, englisch *pointer*. Die Definition `int *p = &fuel;` legt eine Variable `p` vom Typ `int *` an, gesprochen „Zeiger auf `int`“, und initialisiert sie mit der Adresse von `fuel`. Man sagt: `p` zeigt auf `fuel`. Der Typ legt fest, worauf der Zeiger zeigen darf; ein `int *` speichert Adressen von `int`-Variablen, ein `double *` Adressen von `double`-Variablen.
+
+Das Speicherbild zeigt die Lage. Jede Variable ist ein Kästchen mit Name, Wert und Adresse. `fuel` liegt an der Adresse 2000 und enthält 1500. Der Zeiger `p` ist selbst eine Variable mit eigener Adresse, hier 2008, und sein Wert ist die Adresse 2000. Der Pfeil macht diese Beziehung sichtbar; im Speicher gibt es keinen Pfeil, nur die Zahl 2000 im Kästchen von `p`. Ein Zeiger belegt mit GCC auf x86-64 8 Byte, unabhängig davon, worauf er zeigt.
+
+Die dritte Anweisung `*p = *p - 100;` greift über den Zeiger auf `fuel` zu. Rechts vom Gleichheitszeichen liest `*p` den Wert der Variablen, auf die `p` zeigt, also 1500. Links schreibt `*p` das Ergebnis 1400 dorthin. Danach enthält `fuel` den Wert 1400, obwohl der Name `fuel` in der Anweisung gar nicht vorkommt. Dieses Ändern über einen Zeiger ist der Kern des heutigen Termins.
+:::
+
+## Dereferenzieren: lesen und schreiben
+
+```c
+int fuel = 1500;
+int *p = &fuel;
+*p = *p - 100;
+printf("%d %d\n", fuel, *p);   // 1400 1400
+```
+
+| Ausdruck | Bedeutung | Wert im Speicherbild |
+|---|---|---|
+| `p` | Inhalt des Zeigers: eine Adresse | 2000 |
+| `*p` | Variable, auf die `p` zeigt | 1400 |
+| `&p` | Adresse des Zeigers selbst | 2008 |
+
+::: notes
+Der Operator `*` vor einem Zeiger heißt Dereferenzierungsoperator; `*p` liest man „Inhalt der Variablen, auf die `p` zeigt“ oder kurz „Stern p“. Das Ergebnis ist kein Wert, sondern die Variable selbst. Deshalb kann `*p` wie ein gewöhnlicher Variablenname links und rechts einer Zuweisung stehen: rechts zum Lesen, links zum Schreiben. Die Ausgabe `1400 1400` zeigt, dass `fuel` und `*p` dieselbe Variable bezeichnen. Diese Beziehung bleibt bestehen, solange `p` die Adresse von `fuel` enthält.
+
+Die Tabelle unterscheidet drei Ausdrücke, die Anfänger leicht verwechseln. `p` allein ist der Inhalt des Zeigers, also eine Adresse, im Speicherbild 2000. `*p` ist die Variable, auf die er zeigt, mit dem Wert 1400. `&p` ist die Adresse des Zeigers selbst, 2008; einen solchen Ausdruck braucht man selten, er zeigt aber, dass auch ein Zeiger eine gewöhnliche Variable mit eigener Adresse ist.
+
+`&` und `*` sind Gegenstücke: `*&fuel` ist wieder `fuel`, und für einen Zeiger `p`, der auf eine Variable zeigt, ist `&*p` wieder `p`. Ein Hilfssatz für Speicherbilder: `&` führt vom Kästchen zu seiner Adresse, `*` folgt dem Pfeil von einem Zeiger zu seinem Ziel. Der Vorrang ist so gewählt, dass `*p - 100` wie `(*p) - 100` gelesen wird: Erst wird dereferenziert, dann gerechnet.
+:::
+
+## Kurzfrage: Was gibt das Programm aus?
+
+```c
+int x = 2, y = 5;
+int *p = &x;
+*p = y;
+p = &y;
+*p = *p + x;
+printf("%d %d\n", x, y);
+```
+
+- A: `2 7` · B: `5 10` · C: `10 5` · D: `10 10`
+
+::: notes
+*Ablauf:* eine Minute Einzelarbeit ohne Rechner, dann Abstimmung per Handzeichen, danach Auflösung (insgesamt etwa 3 min). Die Frage prüft, ob die Unterscheidung zwischen „Ziel ändern“ und „Zeiger umhängen“ schon sitzt, bevor die Folie „Ein Speicherbild Schritt für Schritt“ sie systematisch übt.
+
+*Auflösung:* B, `5 10` (mit GCC 13.3 nachgeprüft). Zeile 2 lässt `p` auf `x` zeigen. Zeile 3 schreibt den Wert von `y`, also 5, in die Variable, auf die `p` zeigt: `x` wird 5. Zeile 4 ist eine Zuweisung ohne Stern und hängt `p` um, jetzt zeigt `p` auf `y`. Zeile 5 liest `*p`, also `y` mit 5, addiert `x`, inzwischen ebenfalls 5, und schreibt 10 nach `y`.
+
+*Typische Fehlvorstellungen:* Antwort C entsteht, wenn man das Umhängen in Zeile 4 übersieht: Dann zeigt `p` weiter auf `x`, und Zeile 5 verdoppelt `x` auf 10, während `y` 5 bleibt. Das ist genau die Fehlvorstellung, die diese Frage aufdecken soll. Antwort D entsteht, wenn man annimmt, `p = &y` verbinde `x` und `y` dauerhaft, sodass jede Änderung beide trifft. Antwort A entsteht, wenn man Zeile 3 übersieht und mit dem alten `x = 2` rechnet. Wer falsch lag, sollte die Zeilen mit einer kleinen Tabelle nachvollziehen, wie sie die Folie „Ein Speicherbild Schritt für Schritt“ gleich einführt.
+:::
+
+## Zeiger haben einen Typ
+
+```c
+int fuel = 1500;
+int *p = &fuel;        // passt: Zeiger auf int
+double *d = &fuel;     // falsch: Zeiger auf double
+```
+
+- Der Typ legt fest, wie viele Byte `*p` liest und wie sie gedeutet werden.
+- GCC 13.3: `initialization of 'double *' from incompatible pointer type 'int *'`
+
+::: notes
+Ein Zeiger speichert nur eine Adresse, die Adresse des ersten Bytes einer Variablen. Woher weiß der Compiler beim Dereferenzieren, wie viele Byte er dort lesen und wie er sie deuten soll? Aus dem Typ des Zeigers. Über einen `int *` liest `*p` mit GCC auf x86-64 4 Byte und deutet sie als Ganzzahl im Zweierkomplement; über einen `double *` würde `*d` 8 Byte lesen und sie als Gleitkommazahl nach IEEE 754 deuten (Termin 2).
+
+Die dritte Zeile zeigt, was schiefgeht, wenn Zeiger- und Variablentyp nicht passen. `d` soll auf ein `double` zeigen, erhält aber die Adresse einer `int`-Variablen. Ein Zugriff `*d` würde 8 Byte lesen, von denen nur 4 zu `fuel` gehören, und das Bitmuster als Gleitkommazahl deuten; das Ergebnis wäre sinnlos und der Zugriff undefiniert. GCC 13.3 warnt schon ohne zusätzliche Optionen wie auf der Folie, Clang 18 ebenfalls; ab GCC 14 ist das ein Übersetzungsfehler.
+
+Deshalb gibt es für jeden Typ einen eigenen Zeigertyp: `int *`, `double *`, `char *` und so weiter. Ein Zeiger selbst ist dagegen immer gleich groß, auf x86-64 8 Byte, egal worauf er zeigt; das gilt für alle Zeigertypen dieses Kurses. Die Regel für Ihre Programme ist einfach: Der Zeigertyp muss zum Typ der Variablen passen, deren Adresse er speichert. Der Compiler hilft dabei zuverlässig, wenn Sie seine Warnungen lesen.
+:::
+
+## Die Bedeutungen von `*` und `&`
+
+| Code | Bedeutung |
+|---|---|
+| `int *p;` | Deklaration: `p` ist ein Zeiger auf `int` |
+| `*p = 0;` | Dereferenzierung: die Variable, auf die `p` zeigt |
+| `a * b` | Multiplikation |
+| `&fuel` | Adressoperator: Adresse von `fuel` |
+| `a & b` | bitweises UND (Termin 10) |
+
+Vorsicht: `int *p, q;` macht nur `p` zum Zeiger, `q` ist ein `int`.
+
+::: notes
+Die Zeichen `*` und `&` haben in C je nach Stellung verschiedene Bedeutungen. Der Stern in einer Deklaration gehört zum Typ: `int *p;` sagt, dass `p` ein Zeiger auf `int` ist. In einem Ausdruck vor einem einzelnen Operanden bedeutet er Dereferenzierung, zwischen zwei Operanden Multiplikation. Das kaufmännische Und vor einem einzelnen Operanden ist der Adressoperator, zwischen zwei Operanden das bitweise UND, das Termin 10 behandelt; das logische UND ist `&&` aus Termin 3. Der Compiler unterscheidet die Bedeutungen sicher an der Stellung; für Menschen hilft es, beim Lesen jedes Sternchens kurz zu fragen, ob es in einer Deklaration oder in einem Ausdruck steht.
+
+Die Zeile darunter zeigt eine Falle der Deklarationssyntax. Der Stern gehört in C grammatikalisch zum einzelnen Namen, nicht zum Typ davor. `int *p, q;` legt deshalb einen Zeiger `p` und eine gewöhnliche Ganzzahl `q` an. Wer zwei Zeiger braucht, schreibt `int *p, *q;` oder besser zwei Zeilen. Aus diesem Grund schreiben wir den Stern im Kurs an den Namen, `int *p`, und nicht an den Typ, `int* p`; beide Schreibweisen übersetzt der Compiler gleich, aber die zweite verleitet zu dem Fehlschluss, `int*` gelte für alle Namen der Zeile.
+:::
+
+## Ein Speicherbild Schritt für Schritt
+
+```c
+int b = 3, c = 7;
+int *q = &b;
+int *r = &c;
+*q = *r + 1;
+q = r;
+*q = 10;
+printf("b=%d c=%d *q=%d\n", b, c, *q);
+```
+
+| nach Zeile | `b` | `c` | `q` zeigt auf | `r` zeigt auf |
+|---|---:|---:|---|---|
+| 3 | 3 | 7 | `b` | `c` |
+| 4 | 8 | 7 | `b` | `c` |
+| 5 | 8 | 7 | `c` | `c` |
+| 6 | 8 | 10 | `c` | `c` |
+
+::: notes
+Programme mit Zeigern verfolgt man mit einer Tabelle, die nach jeder Anweisung den Wert jeder Variablen und das Ziel jedes Zeigers festhält. Statt Adressen schreibt man in die Zeigerspalten den Namen der Variablen, auf die der Zeiger zeigt; das ist übersichtlicher und gleichwertig.
+
+Nach Zeile 3 zeigt `q` auf `b` und `r` auf `c`. Zeile 4 liest `*r`, also `c` mit dem Wert 7, addiert 1 und schreibt 8 in `*q`, also in `b`. Zeile 5 ist der entscheidende Schritt: Ohne Stern ist `q = r` eine Zuweisung zwischen Zeigern. Sie kopiert die Adresse aus `r` nach `q`; danach zeigen beide auf `c`. Weder `b` noch `c` ändern sich dabei. Zeile 6 schreibt deshalb 10 nicht mehr in `b`, sondern in `c`. Die Ausgabe lautet `b=8 c=10 *q=10`.
+
+Der häufigste Fehler beim Verfolgen solcher Programme ist, Zeile 5 als „`b` erhält den Wert von `c`“ zu lesen. Das wäre `*q = *r;`. Mit Stern werden die Variablen geändert, auf die die Zeiger zeigen; ohne Stern werden die Zeiger selbst geändert, also umgehängt. Achten Sie in jeder Zeile zuerst darauf, ob links ein Stern steht. Genau diese Unterscheidung übt Übung A.
+:::
+
+## Zeiger auf nichts: `NULL`
+
+```c
+int *ziel = NULL;          // zeigt bewusst auf nichts
+if (ziel != NULL) {
+    *ziel = 5;             // nur mit gültigem Ziel
+}
+int *x;                    // nicht initialisiert:
+*x = 5;                    // undefiniertes Verhalten
+```
+
+- `NULL` (aus `<stdio.h>`): Nullzeiger, zeigt auf kein Objekt
+- Dereferenzieren von `NULL` oder eines nicht initialisierten Zeigers: undefiniertes Verhalten
+
+::: notes
+Manchmal gibt es noch kein sinnvolles Ziel für einen Zeiger, etwa bevor eine Suche ein Ergebnis gefunden hat. Für diesen Fall gibt es den Nullzeiger `NULL`, eine Konstante aus der Standardbibliothek, die unter anderem `<stdio.h>` bereitstellt. Ein Zeiger mit dem Wert `NULL` zeigt garantiert auf kein Objekt, und man kann das prüfen: `if (ziel != NULL)`. Ein solcher Vergleich vor dem Dereferenzieren ist bei Zeigern das, was die Grenzprüfung bei Arrays ist.
+
+Einen Nullzeiger darf man vergleichen und weitergeben, aber nicht dereferenzieren. `*ziel = 5;` mit `ziel == NULL` ist undefiniertes Verhalten. Unter Linux beendet das Betriebssystem ein solches Programm meist mit der Meldung „Segmentation fault“ (Speicherzugriffsfehler), weil der Speicher an der Adresse 0 für Programme gesperrt ist; garantiert ist das nicht.
+
+Noch tückischer ist ein nicht initialisierter Zeiger. Wie jede lokale Variable hat `x` ohne Initialisierung einen unbestimmten Wert, hier also eine zufällige Adresse. `*x = 5;` schreibt an diese Adresse: Das Programm kann abstürzen, eine andere Variable überschreiben oder scheinbar funktionieren. GCC 13.3 warnt mit `-Wall` in einfachen Fällen wie diesem: `'x' is used uninitialized`. Daraus folgt eine einfache Regel: Initialisieren Sie jeden Zeiger bei der Definition, entweder mit einer gültigen Adresse oder mit `NULL`.
+:::
+
+## Übung A: Speicherbilder
+
+**Übungsblatt 7, Aufgabe 1 a–c** · Bearbeitung 14 min · Besprechung 8 min
+
+a) Speicherbild und Ausgabe für sechs Anweisungen mit zwei Zeigern
+b) Welche Zuweisungen passen zu den Typen, welche nicht?
+c) Was legt `int *x, y;` an, und was geschieht bei `*x = 5;`?
+
+Ohne Rechner, wie in der Klausur.
+
+::: notes
+*Ablauf:* Bearbeiten Sie die Teilaufgaben a) bis c) einzeln auf dem Übungsblatt und vergleichen Sie danach mit Ihrer Nachbarin oder Ihrem Nachbarn. Zeichnen Sie in a) eine Tabelle mit einer Zeile je Anweisung wie auf der vorigen Folie und tragen Sie zusätzlich die Adressen ein, die das Blatt vorgibt: `a` an 100, `b` an 104, `p` an 108, `q` an 116.
+
+*Musterlösung:* a) Gegeben sind `int a = 4, b = 9; int *p = &a; int *q = &b;`, danach `*p = *q - 2;`, `q = p;`, `*q = *q * 3;` und `b = *p + 1;`. Nach `*p = *q - 2` ist `a = 9 - 2 = 7`. `q = p` hängt `q` um: Beide Zeiger enthalten jetzt 100 und zeigen auf `a`. `*q = *q * 3` ergibt `a = 21`. `b = *p + 1` liest `a` und schreibt 22 in `b`. Am Ende gilt `a = 21`, `b = 22`, `p = 100`, `q = 100`; die Ausgabe `printf("%d %d %d %d\n", a, b, *p, *q)` lautet `21 22 21 21` (mit GCC 13.3 nachgeprüft).
+
+b) `p = q;` passt: Zeiger an Zeiger gleichen Typs. `*p = *q;` passt: `int` an `int`. `p = a;` passt nicht: `a` ist ein `int`, kein Zeiger; GCC 13.3 warnt `assignment to 'int *' from 'int' makes pointer from integer without a cast`, ab GCC 14 ist das ein Fehler. `*p = &b;` passt nicht: Links steht ein `int`, rechts eine Adresse. `q = &p;` passt nicht: `&p` ist die Adresse eines Zeigers, Typ `int **`, nicht `int *`.
+
+c) `int *x, y;` legt einen Zeiger `x` und einen `int` namens `y` an; der Stern gilt nur für `x`. `*x = 5;` schreibt an eine unbestimmte Adresse, weil `x` nicht initialisiert ist: undefiniertes Verhalten. Abhilfe: `int *x = &y;` oder `int *x = NULL;` mit Prüfung vor dem Zugriff.
+
+*Typische Fehler:* in a) `q = p` als „`b` erhält den Wert von `a`“ lesen und danach `b` statt `a` verdreifachen; Adressen und Werte in derselben Spalte mischen; in b) `*p = &b` für richtig halten, weil auf beiden Seiten etwas mit `b` steht; in c) `y` für einen Zeiger halten.
+:::
+
+## Zeiger als Parameter
+
+**Bisher:** Parameter sind Kopien; `verdopple(int x)` ändert `a` nicht (Termin 5).
+
+**Jetzt:** Wie ändert eine Funktion eine Variable des Aufrufers, und wie liefert sie mehrere Ergebnisse?
+
+::: notes
+Mit Zeigern lassen sich nun zwei Einschränkungen von Funktionen aufheben, die Sie aus Termin 5 kennen. Erstens kann eine Funktion mit einem gewöhnlichen Parameter die Variable des Aufrufers nicht ändern, weil der Parameter eine Kopie ist. Zweitens kann eine Funktion mit `return` nur einen einzigen Wert zurückgeben.
+
+Beide Grenzen überwindet man, indem man der Funktion nicht den Wert einer Variablen übergibt, sondern ihre Adresse. Die Funktion erhält dann einen Zeiger und kann über ihn die Variable des Aufrufers lesen und schreiben. In diesem Abschnitt sehen Sie, was dabei im Speicher geschieht, beantworten die Einstiegsfrage, lernen Ausgabeparameter kennen und verstehen endlich, warum `scanf` ein `&` braucht und was `*out_power = 5;` in der Engine bewirkt. Zum Schluss sammeln wir typische Fehler, die genau hier entstehen. Übung B wendet alles an zwei kleinen Funktionen an.
+:::
+
+## `verdopple` mit Zeiger
+
+:::: {.columns}
+::: {.column width="50%"}
+Termin 5: Wertübergabe
+
+```c
+void verdopple(int x) {
+    x = 2 * x;
+}
+int a = 5;
+verdopple(a);
+// a ist weiterhin 5
+```
+:::
+::: {.column width="50%"}
+Heute: Adresse übergeben
+
+```c
+void verdopple(int *x) {
+    *x = 2 * *x;
+}
+int a = 5;
+verdopple(&a);
+// a ist jetzt 10
+```
+:::
+::::
+
+::: notes
+Links steht die Funktion aus der Einstiegsfrage von Termin 5. Ihr Parameter `x` ist eine Kopie von `a`; die Zuweisung verdoppelt nur die Kopie, und `main` gibt weiterhin 5 aus.
+
+Rechts steht dieselbe Aufgabe mit einem Zeiger. Drei Stellen haben sich geändert. Der Parameter hat den Typ `int *`: Die Funktion erwartet die Adresse einer `int`-Variablen. Der Aufruf übergibt mit `&a` die Adresse von `a` statt ihres Werts. Und im Rumpf greift die Funktion mit `*x` auf die Variable zu, auf die `x` zeigt, also auf `a` selbst. Die Zuweisung `*x = 2 * *x;` liest `a`, verdoppelt den Wert und schreibt ihn nach `a` zurück. Nach dem Aufruf enthält `a` den Wert 10; mit GCC 13.3 nachgeprüft.
+
+Lesen Sie die rechte Seite ruhig zweimal, besonders `2 * *x`: Der erste Stern ist eine Multiplikation zwischen zwei Operanden, der zweite eine Dereferenzierung vor einem einzelnen Operanden, wie in der Tabelle der Bedeutungen. Wer es deutlicher mag, schreibt `*x = 2 * (*x);`. Wichtig ist das Zusammenspiel: Typ `int *` im Kopf, `&` beim Aufruf, `*` im Rumpf. Fehlt eines der drei Teile, entsteht ein Fehler, den die Folie „Typische Fehler (1)“ zeigt.
+:::
+
+## Was beim Aufruf geschieht
+
+![](../assets/images/zeiger_parameter.png){fig-alt="Zwei Stack-Frames nebeneinander. Links der Frame von main mit der Variablen a an Adresse 1000, Wert 5, nach dem Aufruf 10. Rechts, rot umrandet, der Frame von verdopple mit dem Zeiger x an Adresse 1100 und dem Wert 1000. Ein roter Pfeil führt von x zu a. Darunter der Satz: x ist eine Kopie der Adresse von a; *x ist a selbst." width=90%}
+
+::: notes
+Das Bild zeigt die beiden Stack-Frames während des Aufrufs, wie Sie sie aus Termin 5 kennen. Links liegt der Frame von `main` mit der Variablen `a` an der didaktischen Adresse 1000. Rechts liegt der Frame von `verdopple`, rot umrandet, weil er gerade aktiv ist. Sein Parameter `x` ist wie jeder Parameter eine eigene lokale Variable mit eigener Adresse, hier 1100. Beim Aufruf `verdopple(&a)` wird der Wert des Arguments in den Parameter kopiert; dieser Wert ist die Adresse 1000.
+
+Die Regel aus Termin 5 gilt also unverändert: Der Parameter erhält eine Kopie. Neu ist nur, was kopiert wird, nämlich eine Adresse. Über diese kopierte Adresse erreicht `*x` die Variable `a` im Frame von `main`. Ändert die Funktion `*x`, ändert sie `a`; ändert sie dagegen `x` selbst, etwa mit `x = NULL;`, betrifft das nur die Kopie der Adresse, und `main` merkt davon nichts.
+
+Nach dem `return` verschwindet der Frame von `verdopple` samt `x`. Die Änderung an `a` bleibt, denn sie fand im Frame von `main` statt. Darin liegt der Unterschied zur Wertübergabe: Dort arbeitete die Funktion nur in ihrem eigenen Frame, der mit dem `return` verschwand.
+:::
+
+## Auflösung der Einstiegsfrage
+
+| | Datei | C |
+|---|---|---|
+| Kopie | Kollegin ändert ihre Kopie | `verdopple(int x)`: ändert nur den Parameter |
+| Link | Kollegin ändert das Original | `verdopple(int *x)` mit `*x`: ändert `a` |
+| Aber | auch der Link wird kopiert | übergeben wird eine Kopie der Adresse |
+
+`*out_power = 5;` entspricht dem Link.
+
+C kennt nur Call-by-Value; Call-by-Reference wird mit einer Adresse als Wert nachgebildet.
+
+::: notes
+Jetzt lässt sich die Einstiegsfrage beantworten. Die Kopie der Datei entspricht der Wertübergabe: Die Funktion erhält eine Kopie des Werts und kann das Original nicht ändern, wie bei `verdopple` aus Termin 5. Der Link entspricht der Übergabe einer Adresse: Die Funktion erhält einen Zeiger und ändert über ihn das Original. `*out_power = 5;` ist der Link: Die Engine übergibt Ihrer Steuerung die Adresse ihrer eigenen Variablen, und Ihre Zuweisung schreibt dorthin. Wer „Link“ gewählt hat, lag richtig.
+
+Die dritte Zeile zeigt, warum auch die Antwort „Kopie“ etwas Richtiges enthält. Auch der Link wird verschickt, also kopiert; die Kollegin erhält eine Kopie des Links, nicht Ihren Bildschirm. Ebenso kopiert C beim Aufruf den Zeiger; die Regel aus Termin 5, dass Parameter Kopien sind, gilt ausnahmslos. Fachlich sagt man deshalb: C kennt nur die Wertübergabe (Call-by-Value). Die Referenzübergabe (Call-by-Reference), bei der eine Funktion direkt mit der Variablen des Aufrufers arbeitet, wird in C nachgebildet, indem man eine Adresse als Wert übergibt und dereferenziert. Wenn in Büchern oder in der Gliederung dieses Kurses von Call-by-Reference in C die Rede ist, ist genau diese Nachbildung gemeint. Sprachen wie C++ kennen zusätzlich eine echte Referenzübergabe.
+
+Die Analogie hat Grenzen. Ein Link kann ins Leere führen, wenn die Datei gelöscht wurde; ein Zeiger ebenso, wenn die Variable, auf die er zeigt, nicht mehr existiert. Das ist einer der typischen Fehler, die gleich folgen.
+:::
+
+## Ausgabeparameter
+
+```c
+// Mittelwert der n Werte nach *ergebnis schreiben.
+// Rückgabe: 1 bei Erfolg, 0 wenn n <= 0
+//           (dann bleibt *ergebnis unverändert).
+int mittelwert(double werte[], int n,
+               double *ergebnis) {
+    if (n <= 0) {
+        return 0;
+    }
+    double summe = 0.0;
+    for (int i = 0; i < n; i++) {
+        summe = summe + werte[i];
+    }
+    *ergebnis = summe / n;
+    return 1;
+}
+```
+
+::: notes
+Ein Parameter, über den eine Funktion ein Ergebnis an den Aufrufer zurückgibt, heißt Ausgabeparameter. Die Funktion `mittelwert` aus Termin 6 hatte eine Schwäche: Für `n = 0` teilte sie durch 0, und es gab keinen Rückgabewert, der „kein Mittelwert“ bedeuten konnte, denn jeder `double`-Wert ist ein möglicher Mittelwert. Hier ist sie umgebaut. Das Ergebnis schreibt sie über den Ausgabeparameter `ergebnis` in eine Variable des Aufrufers. Den Rückgabewert nutzt sie für den Status: 1 bedeutet Erfolg, 0 bedeutet, dass die Vorbedingung verletzt ist. In diesem Fall schreibt sie nichts.
+
+Der Aufruf sieht so aus: `double m = -1.0; int ok = mittelwert(u, 5, &m);`. Für die Spannungsreihe aus Termin 6 liefert er `ok = 1` und `m = 12.10`. Mit `n = 0` liefert er `ok = 0`, und `m` behält seinen bisherigen Wert; mit GCC 13.3 nachgeprüft. Der Aufrufer prüft zuerst den Status und verwendet das Ergebnis nur bei Erfolg.
+
+Dieses Muster aus Status als Rückgabewert und Ergebnis als Ausgabeparameter ist in C weit verbreitet, gerade in Treibern und eingebetteter Software, wo eine Messung scheitern kann. Ebenso kann eine Funktion mehrere Ausgabeparameter haben und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division in Übung B oder in Labor 7 linke und rechte Grenze der Landezone. Halten Sie in der Spezifikation fest, welche Parameter Ausgabeparameter sind und was im Fehlerfall mit ihnen geschieht; der Kommentar über der Funktion zeigt eine Möglichkeit.
+:::
+
+## `scanf`, jetzt verstanden
+
+```c
+int stufe = 0;
+if (scanf("%d", &stufe) != 1) {   // Adresse von stufe
+    printf("Ungueltige Eingabe\n");
+}
+```
+
+- Rückgabewert: Status (Anzahl gelesener Werte)
+- `&stufe`: Adresse für den Ausgabeparameter, dorthin schreibt `scanf`
+- Ohne `&` warnt GCC: `format '%d' expects argument of type 'int *', but argument 2 has type 'int'`
+
+::: notes
+Seit Termin 2 schreiben Sie bei `scanf` ein `&` vor die Variable, bisher als Regel ohne Begründung. Jetzt sehen Sie, dass `scanf` genau das Muster der vorigen Folie verwendet. Die Funktion soll einen gelesenen Wert in Ihre Variable `stufe` schreiben. Mit einer Kopie von `stufe` könnte sie das nicht; deshalb übergeben Sie die Adresse, und `scanf` schreibt über diese Adresse in Ihre Variable. Der Rückgabewert meldet den Status, nämlich wie viele Werte gelesen wurden. Die Prüfung `!= 1` aus Termin 2 ist also die Prüfung des Status einer Funktion mit Ausgabeparameter.
+
+Fehlt das `&`, übergibt der Aufruf den Wert von `stufe`, hier 0, und `scanf` würde diesen Wert als Adresse behandeln und dorthin schreiben: undefiniertes Verhalten. GCC erkennt den Fehler am Formatstring und warnt mit `-Wall` wie auf der Folie. Diese Warnung ist ein gutes Beispiel dafür, warum Sie Warnungen nie ignorieren sollten.
+
+Auch die Vorbelegung von `stufe` mit 0 hat jetzt eine klare Begründung: Scheitert das Lesen, schreibt `scanf` nichts, und die Variable behält ihren Anfangswert, genau wie `m` bei `mittelwert` mit `n = 0`.
+:::
+
+## Ihre Steuerung und die Engine
+
+```c
+// in der Engine (gekürzt)
+int req_power = s.power;      // bisherige Schubstufe
+student_control_logic(s.x, s.y, s.hs, s.vs, s.fuel,
+                      &req_power, &req_angle);
+if (req_power > 5) { req_power = 5; }
+```
+
+```c
+// in Ihrer Steuerung: out_power zeigt auf req_power
+*out_power = 5;
+```
+
+::: notes
+Der Ausschnitt stammt aus der Simulationsschleife der Engine, gekürzt auf das Wesentliche. Vor jedem Aufruf Ihrer Steuerung legt die Engine eine lokale Variable `req_power` an, die gewünschte Schubstufe, und belegt sie mit der bisherigen Stufe `s.power` vor. Dann ruft sie Ihre Funktion auf und übergibt mit `&req_power` die Adresse dieser Variablen. In Ihrer Funktion enthält der Parameter `out_power` also die Adresse von `req_power`; `*out_power` ist `req_power` selbst.
+
+Ihre Zuweisung `*out_power = 5;` schreibt deshalb 5 in die Variable der Engine. Nach der Rückkehr begrenzt die Engine den Wert auf 0 bis 5 und übernimmt ihn als neue Schubstufe. Damit sind zwei Beobachtungen aus früheren Laboren erklärt. In Labor 3 blieb die Schubstufe erhalten, wenn Ihre Steuerung nichts zuwies: `req_power` war mit der bisherigen Stufe vorbelegt, und ohne Zuweisung blieb dieser Wert stehen. Und die Zeile `out_power = 5;` ohne Stern hätte nur die Kopie der Adresse in Ihrem eigenen Frame überschrieben, die Engine hätte davon nichts erfahren.
+
+In Labor 7 zeichnen Sie zu diesem Aufruf ein Speicherbild. Die Kopplung über eine Adresse ist übrigens nicht nur ein Trick der Simulation; die nächste Folie zeigt, dass Mikrocontroller ihre Hardware genauso ansteuern.
+:::
+
+## Ausblick: Zeiger auf Hardware-Register
+
+```c
+// Lehrcode für einen Mikrocontroller, nicht für den PC:
+// Stellwert-Register eines D/A-Umsetzers,
+// Adresse laut Datenblatt (hier ein Beispielwert)
+volatile unsigned int *dac_wert =
+    (volatile unsigned int *)0x40007408;
+
+*dac_wert = 2048;  // 12 Bit: etwa halbe Referenz
+```
+
+- Prinzip wie `*out_power`: Stellwert über eine Adresse schreiben
+- Einzelne Bits in Registern setzen: Termin 10
+
+::: notes
+Diese Folie ist ein Ausblick auf hardwarenahe Programmierung, die Termin 10 mit Bitoperationen auf Registern fortsetzt und die Sie in späteren Modulen vertiefen. Der Code läuft nicht auf Ihrem PC: Dort gehört die Adresse keiner Variablen, und der Zugriff wäre undefiniert. Auf einem Mikrocontroller dagegen liegen an bestimmten Adressen keine gewöhnlichen Speicherzellen, sondern Steuerregister der Peripherie. Das Beispiel zeigt das Stellwert-Register eines Digital-Analog-Umsetzers mit 12 Bit. Schreibt das Programm dort einen Wert hinein, gibt der Umsetzer die zugehörige Spannung aus; 2048 von 4096 Stufen ergeben etwa die halbe Referenzspannung. Die Adressen stehen im Datenblatt bzw. Referenzhandbuch des Bausteins; die Adresse auf der Folie ist nur ein Beispielwert.
+
+Der Code verwendet zwei Dinge, die über diesen Kurs hinausgehen und hier nur benannt werden. Der Cast `(volatile unsigned int *)` wandelt eine Zahl in eine Adresse um; das ist nur für solche festen Hardware-Adressen sinnvoll. Das Schlüsselwort `volatile` sagt dem Compiler, dass sich der Wert an dieser Adresse ohne Zutun des Programms ändern kann und dass jeder Zugriff tatsächlich ausgeführt werden muss; ohne `volatile` dürfte der Compiler wiederholte Zugriffe zusammenfassen oder weglassen. `volatile` macht einen Zugriff aber weder atomar, noch synchronisiert es nebenläufige Programmteile.
+
+Das Prinzip kennen Sie jetzt: Schreiben über eine Adresse. Ihre Steuerung macht mit `*out_power` dasselbe, nur liegt hinter der Adresse eine Variable der Engine statt eines Registers. Die Engine spielt in diesem Bild die Rolle der Hardware, die den geschriebenen Stellwert übernimmt und begrenzt.
+:::
+
+## Eingabe, Ausgabe oder beides?
+
+| Parameter | Art | Die Funktion … |
+|---|---|---|
+| `double y` in Ihrer Steuerung | Eingabe | liest eine Kopie |
+| `double *ergebnis` in `mittelwert` | Ausgabe | schreibt, liest nicht |
+| `int *x` in `verdopple` | Ein- und Ausgabe | liest und schreibt |
+| `int *out_power` | Ausgabe, vorbelegt | darf den alten Wert lesen |
+
+::: notes
+Zeigerparameter dienen nicht alle demselben Zweck. Für die Spezifikation einer Funktion lohnt es sich, jeden Parameter einer von drei Arten zuzuordnen.
+
+Ein Eingabeparameter liefert der Funktion einen Wert; sie liest ihn nur. Dafür genügt ein gewöhnlicher Parameter, der eine Kopie erhält, wie die Höhe `y` Ihrer Steuerung. Ein reiner Ausgabeparameter ist ein Zeiger, über den die Funktion ein Ergebnis schreibt, ohne den alten Inhalt zu benötigen, wie `ergebnis` in `mittelwert` oder die Adressen bei `scanf`. Ein Ein- und Ausgabeparameter ist ein Zeiger, über den die Funktion zuerst liest und dann schreibt, wie `x` in `verdopple`: Der alte Wert wird gelesen, verdoppelt und zurückgeschrieben.
+
+`out_power` ist ein Sonderfall. Dem Namen nach ist er ein Ausgabeparameter, und für die Engine zählt nur, was nach dem Aufruf darin steht. Weil die Engine die Variable aber mit der bisherigen Stufe vorbelegt, darf Ihre Steuerung den alten Wert auch lesen. Genau davon hat Ihre Hysterese in Labor 3 gelebt, ohne es zu wissen, und in Labor 7 nutzt die Schubrampe das bewusst: Sie liest die bisherige Stufe über den Zeiger und erhöht oder verringert sie um höchstens eins. Halten Sie in der Spezifikation fest, welche Art ein Zeigerparameter hat und ob der Aufrufer ihn vorbelegen muss.
+:::
+
+## Zeiger oder Rückgabewert?
+
+| Aufgabe der Funktion | Mittel | Beispiel |
+|---|---|---|
+| ein Ergebnis berechnen | Rückgabewert | `bremsweg`, `fallzeit` |
+| Ergebnis und Erfolg melden | Status zurück, Ergebnis über Zeiger | `mittelwert`, `scanf` |
+| mehrere Ergebnisse liefern | Ausgabeparameter | `teile`, Landezone in Labor 7 |
+| Variable des Aufrufers ändern | Zeiger | `verdopple`, Schubrampe |
+
+::: notes
+Mit Zeigern gibt es nun zwei Wege, Ergebnisse aus einer Funktion zu erhalten. Welcher passt, hängt von der Aufgabe ab, und die Tabelle fasst die Entscheidung zusammen.
+
+Liefert eine Funktion genau ein Ergebnis, ist der Rückgabewert der einfachste und lesbarste Weg, wie bei `bremsweg` aus Labor 5. Der Aufruf `double s = bremsweg(v, 5);` zeigt auf einen Blick, was herauskommt; Ausgabeparameter würden ihn nur umständlicher machen. Kann die Berechnung scheitern, und ist jeder Wert des Ergebnistyps ein mögliches Ergebnis, trennt man Status und Ergebnis: Der Rückgabewert meldet Erfolg, das Ergebnis kommt über einen Zeiger. Ein Fehlerwert wie −1,0 bei `bremsweg` funktioniert nur, wenn es einen Wert gibt, der nie ein gültiges Ergebnis ist.
+
+Mehrere Ergebnisse gibt man über mehrere Ausgabeparameter zurück, etwa Quotient und Rest in Übung B oder in Labor 7 linke und rechte Grenze und Höhe der Landezone. Und soll eine Funktion eine Variable ändern, die dem Aufrufer gehört, übergibt man deren Adresse. Termin 8 ergänzt eine fünfte Zeile: Mehrere zusammengehörige Werte bündelt man in einer Struktur, die man auch als Ganzes zurückgeben oder über einen Zeiger füllen kann.
+:::
+
+## Typische Fehler (1): `&` oder `*` vergessen
+
+| Code | Meldung von GCC 13.3 | Folge |
+|---|---|---|
+| `verdopple(a);` | `makes pointer from integer without a cast` | Wert als Adresse benutzt |
+| `out_power = 5;` | `assignment to 'int *' from 'int' …` | nur Kopie der Adresse geändert |
+| `scanf("%d", stufe);` | `expects argument of type 'int *'` | Wert als Adresse benutzt |
+
+Ab GCC 14 (aktuelles w64devkit) und mit Clang sind die ersten beiden Zeilen Übersetzungsfehler.
+
+::: notes
+Die meisten Zeigerfehler in Anfängerprogrammen entstehen, weil an einer der drei Stellen aus „`verdopple` mit Zeiger“ ein Zeichen fehlt. Der Compiler hilft hier zuverlässig, weil die Typen nicht passen: Ein `int` ist kein `int *` und umgekehrt.
+
+Fehlt beim Aufruf das `&`, übergibt `verdopple(a)` den Wert 5, wo eine Adresse erwartet wird; die Funktion würde an die Adresse 5 schreiben. Fehlt in der Steuerung der Stern, weist `out_power = 5;` dem Zeiger die Zahl 5 zu und ändert damit nur die eigene Kopie der Adresse; die Engine behält die alte Schubstufe, und beim nächsten Zugriff über `out_power` würde an Adresse 5 geschrieben. Fehlt bei `scanf` das `&`, gilt dasselbe wie bei `verdopple`. Die Meldungen auf der Folie sind gekürzt; GCC 13.3 gibt sie mit `-Wall -Wextra` als Warnungen aus. Ab GCC 14, das aktuelle Versionen von w64devkit enthalten, sind die Umwandlungen zwischen Ganzzahl und Zeiger in den ersten beiden Zeilen standardmäßig Fehler, und das Programm entsteht gar nicht erst. Die `scanf`-Meldung bleibt auch dort eine Warnung.
+
+Formal verletzen die ersten beiden Zeilen eine Bedingung (Constraint) des C-Standards. Der Compiler muss dazu eine Meldung ausgeben; ob als Warnung oder als Fehler, überlässt ihm der Standard. Clang 18, unter macOS hinter dem Befehl `gcc`, meldet die Umwandlungen zwischen Ganzzahl und Zeiger ebenfalls als Fehler. Weil GCC 14 nach einem Fehler abbricht, können Warnungen zu späteren Zeilen dann fehlen; korrigieren Sie Meldungen deshalb von oben nach unten und übersetzen Sie danach erneut.
+:::
+
+## Vorrang: `(*p)++` oder `*p++`?
+
+```c
+void erhoehe(int *z) {
+    (*z)++;      // erhöht die Variable, auf die z zeigt
+}
+void erhoehe_falsch(int *z) {
+    *z++;        // wie *(z++): verschiebt nur die Kopie z
+}
+```
+
+- `++` bindet stärker als `*`: Klammern setzen oder `*z = *z + 1;` schreiben
+- GCC 13.3 zu `*z++;`: `value computed is not used`
+
+::: notes
+Die Operatoren `++` und `--` aus Termin 4 lassen sich auf eine dereferenzierte Variable anwenden, aber nur mit Klammern. `(*z)++` liest man „die Variable, auf die `z` zeigt, um eins erhöhen“; mit `int n = 3;` und `erhoehe(&n)` ist `n` danach 4.
+
+Ohne Klammern greift der Vorrang der Operatoren: Das nachgestellte `++` bindet stärker als der Dereferenzierungsoperator. `*z++` bedeutet deshalb `*(z++)`. Der Ausdruck erhöht den Zeiger `z`, also die Kopie der Adresse im Frame der Funktion, und liest den Wert an der alten Adresse, den dann niemand verwendet. Die Variable des Aufrufers bleibt unverändert; mit GCC 13.3 nachgeprüft bleibt `n` bei 3. Immerhin warnt GCC hier mit `-Wall`, dass der berechnete Wert nicht verwendet wird.
+
+Die einfachste Abhilfe ist, auf `++` bei Zeigerzugriffen zu verzichten und `*z = *z + 1;` zu schreiben. Das ist eine Zeile länger im Kopf, aber eindeutig. Wer `++` verwenden möchte, setzt die Klammern. Die Schreibweise `*p++` ist übrigens kein Fehler an sich: In Programmen, die mit Zeigern durch Arrays laufen, wird sie absichtlich so eingesetzt. Diese Art der Zeigerrechnung behandelt dieser Kurs aber nicht.
+:::
+
+## Typische Fehler (2): Zeiger ins Leere
+
+```c
+int *x;                  // (1) nicht initialisiert
+*x = 5;
+
+int *z = NULL;           // (2) Nullzeiger
+*z = 5;
+
+int *lokale_adresse(void) {
+    int wert = 42;
+    return &wert;        // (3) wert endet mit return
+}
+```
+
+Alle drei: undefiniertes Verhalten. GCC warnt bei (1) und (3), nicht bei (2).
+
+::: notes
+Die zweite Gruppe von Fehlern betrifft Zeiger, die auf nichts Gültiges zeigen. Die Typen stimmen hier, der Compiler hat es deshalb schwerer.
+
+Die Fälle (1) und (2) kennen Sie von der Folie „Zeiger auf nichts“; fassen Sie sie kurz zusammen und nehmen Sie sich Zeit für (3). (1) Der nicht initialisierte Zeiger enthält eine zufällige Adresse. GCC 13.3 warnt mit `-Wall`: `'x' is used uninitialized`. (2) Ein Nullzeiger darf nicht dereferenziert werden; hier warnt GCC 13.3 ohne Optimierung nicht, und unter Linux endet das Programm meist mit „Segmentation fault“. In echten Programmen entsteht dieser Fehler selten so offensichtlich, sondern weil eine Suchfunktion `NULL` für „nicht gefunden“ liefert und der Aufrufer das Ergebnis nicht prüft.
+
+(3) ist der heimtückischste Fall. Die Funktion gibt die Adresse ihrer lokalen Variablen `wert` zurück. Diese Variable lebt aber nur im Stack-Frame der Funktion, und der verschwindet mit dem `return` (Termin 5). Der Aufrufer erhält eine Adresse, an der keine Variable mehr existiert; jeder Zugriff darauf ist undefiniert. Mit GCC 13.3 liefert die Funktion sogar einen Nullzeiger, und das Programm stürzt beim ersten Zugriff ab; mit Clang 18 erscheint ein beliebiger Wert. Garantiert ist keines von beiden. In der Analogie der Einstiegsfrage ist das ein Link auf eine gelöschte Datei. GCC 13.3 warnt: `function returns address of local variable`. Abhilfe: Ergebnisse als Wert zurückgeben oder über einen Ausgabeparameter in eine Variable des Aufrufers schreiben, deren Lebensdauer länger ist. Eine `static`-Variable aus Termin 5 lebt ebenfalls weiter; für Ergebnisse ist sie aber selten die beste Wahl.
+
+Allen drei Fällen ist gemeinsam: Ein Zeiger darf nur dereferenziert werden, wenn er auf ein Objekt zeigt, das gerade existiert. Prüfen Sie das bei jedem `*`, so wie Sie bei jedem Array-Zugriff den Index prüfen.
+:::
+
+## Übung B: Funktionen mit Zeigerparametern
+
+**Übungsblatt 7, Aufgabe 2 a–c** · Bearbeitung 19 min · Besprechung 9 min
+
+a) `tausche(int *a, int *b)` schreiben und aufrufen
+b) `teile(int a, int b, int *quotient, int *rest)` mit Status als Rückgabewert
+c) Drei Fehler in einem kurzen Programm finden und beheben
+
+Ohne Rechner, wie in der Klausur.
+
+::: notes
+*Ablauf:* Bearbeiten Sie a) bis c) einzeln, vergleichen Sie danach paarweise. Zeichnen Sie zu a) vor dem Schreiben ein Speicherbild des Aufrufs.
+
+*Musterlösung:* a) `void tausche(int *a, int *b) { int hilf = *a; *a = *b; *b = hilf; }`, Aufruf mit `tausche(&x, &y);`. Die Hilfsvariable ist nötig, weil nach `*a = *b` der alte Wert von `*a` sonst verloren wäre. Mit `int x = 3, y = 8;` gilt danach `x = 8`, `y = 3`. Eine Version mit `int a, int b` vertauscht nur die Kopien.
+
+b) `int teile(int a, int b, int *quotient, int *rest) { if (b == 0) { return 0; } *quotient = a / b; *rest = a % b; return 1; }`. Aufruf: `int q, r; if (teile(17, 5, &q, &r)) { printf("%d %d\n", q, r); }` gibt `3 2` aus. Für `b = 0` liefert die Funktion 0 und schreibt nichts; `q` und `r` bleiben unbestimmt und dürfen nicht ausgegeben werden. Für negative Zahlen gilt die Rundung zur Null aus Termin 2: `teile(-17, 5, …)` liefert −3 und −2.
+
+c) Das Programm auf dem Blatt enthält drei Fehler. In `verschiebe(int *wert, int delta)` fehlt der Stern: `wert = wert + delta;` verschiebt die Kopie der Adresse und ändert den Wert des Aufrufers nicht; richtig ist `*wert = *wert + delta;`. GCC 13.3 übersetzt die falsche Zeile ohne jede Warnung; diesen Fehler findet nur, wer den Code liest. Beim Aufruf `verschiebe(stufe, 1)` fehlt das `&`: Warnung `makes pointer from integer without a cast`, ab GCC 14 Fehler. Und `int *ziel;` wird ohne Initialisierung mit `*ziel = stufe;` beschrieben: undefiniertes Verhalten, GCC warnt `'ziel' is used uninitialized`. Korrektur: `int *ziel = &stufe;` oder den Zeiger weglassen.
+
+*Typische Fehler:* in a) ohne Hilfsvariable tauschen; den Aufruf ohne `&`; in b) bei `b == 0` trotzdem teilen; in c) nur die beiden Fehler finden, zu denen der Compiler eine deutliche Meldung gibt.
+:::
+
+## Zeiger und Arrays
+
+**Bisher:** Ein Array-Parameter arbeitet auf dem Original; `sizeof` liefert dort 8 (Termin 6).
+
+**Jetzt:** Was genau erhält die Funktion?
+
+::: notes
+In Termin 6 haben Sie gesehen, dass eine Funktion, der man ein Array übergibt, das Original ändern kann, und dass `sizeof` im Parameter nur 8 liefert. Die Erklärung haben wir auf heute verschoben: Die Funktion erhalte „die Angabe, wo das Array beginnt“. Mit Zeigern lässt sich diese Angabe jetzt genau benennen. Dieser kurze Abschnitt zeigt, was bei der Übergabe eines Arrays geschieht, und löst eine zweite offene Frage aus Termin 6: was der Vergleich zweier Strings mit `==` eigentlich vergleicht.
+:::
+
+## Ein Array-Parameter ist ein Zeiger
+
+```c
+double mittel(double werte[], int n);   // gleichwertig:
+double mittel(double *werte, int n);
+
+double u[5] = {11.8, 12.1, 12.4, 11.9, 12.3};
+mittel(u, 5);              // übergibt &u[0]
+```
+
+- Der Arrayname steht im Aufruf für die Adresse von `u[0]`.
+- `werte[i]` ist dasselbe wie `*(werte + i)`; `+ i` zählt in Elementen.
+- `sizeof werte` ist die Größe eines Zeigers: 8 Byte.
+
+::: notes
+Ein Parameter, der wie ein Array aussieht, ist in C in Wahrheit ein Zeiger. Die beiden Deklarationen von `mittel` sind gleichwertig; der Compiler behandelt `double werte[]` im Parameter genau wie `double *werte`. Beim Aufruf `mittel(u, 5)` wird der Arrayname `u` in die Adresse seines ersten Elements umgewandelt, also in `&u[0]`. Diese Adresse wird wie jedes Argument kopiert; die Elemente werden nicht kopiert.
+
+Damit sind die Beobachtungen aus Termin 6 erklärt. Die Funktion arbeitet auf dem Original, weil sie dessen Adresse hat, genau wie `verdopple(int *x)`. `sizeof werte` liefert 8, weil `werte` ein Zeiger ist und ein Zeiger auf x86-64 8 Byte belegt; die Anzahl der Elemente steckt in keiner Adresse. Deshalb muss sie als eigener Parameter mitgegeben werden.
+
+Und der Zugriff `werte[i]`? Er ist in C als `*(werte + i)` definiert. Die Addition einer ganzen Zahl zu einem Zeiger rechnet in Elementen, nicht in Byte: `werte + 2` ist die Adresse zwei `double`-Elemente weiter, also 16 Byte weiter. Das ist genau die Adressformel aus Termin 6, Startadresse plus Index mal Elementgröße; der Compiler multipliziert mit der Elementgröße. Mit GCC 13.3 nachgeprüft: Für `double *pw = u;` liefern `*(pw + 2)` und `pw[2]` beide 12.4. Im Kurs schreiben wir weiterhin `werte[i]`, weil es lesbarer ist; weitere Rechnungen mit Zeigern brauchen Sie nicht.
+:::
+
+## Kurzfrage: Arrays an Funktionen
+
+```c
+void nullen(int w[], int n) {
+    for (int i = 0; i < n; i++) {
+        w[i] = 0;
+    }
+}
+int a[3] = {4, 5, 6};
+nullen(a, 2);
+printf("%d %d %d\n", a[0], a[1], a[2]);
+```
+
+- A: `4 5 6` · B: `0 0 0` · C: `0 0 6` · D: undefiniert
+
+::: notes
+*Ablauf:* Abstimmung per Handzeichen nach einer Minute Bedenkzeit, Auflösung etwa 2 min. Die Frage verbindet die beiden Abschnitte: Was erhält `nullen`, und wie weit reicht der Zugriff?
+
+*Auflösung:* C, `0 0 6` (mit GCC 13.3 nachgeprüft). `nullen` erhält mit `a` die Adresse von `a[0]` und arbeitet auf dem Original; die Schleife läuft wegen `n = 2` nur über die Indizes 0 und 1. `a[2]` bleibt 6.
+
+*Typische Fehlvorstellungen:* Antwort A setzt voraus, dass das Array wie eine `int`-Variable kopiert wird; das ist die Wertübergabe-Vorstellung aus Termin 5, die für Arrays nicht gilt. Antwort B nimmt an, die Funktion kenne die Anzahl der Elemente selbst und arbeite immer über alle Elemente; tatsächlich kennt sie nur die Anfangsadresse und das übergebene `n`. Antwort D wäre richtig, wenn `n` größer als die Anzahl der Elemente wäre, etwa bei `nullen(a, 4)`: Dann schriebe die Funktion hinter das Array.
+:::
+
+## Strings mit `==` vergleichen, jetzt verstanden
+
+```c
+char name[] = "Mars";
+if (name == "Mars") { … }    // vergleicht Adressen
+```
+
+- `name` steht für die Adresse von `name[0]`, `"Mars"` für die Adresse des Literals.
+- Zwei verschiedene Objekte: Die Adressen sind verschieden, der Vergleich ist falsch.
+- Inhalte vergleicht man Zeichen für Zeichen.
+
+::: notes
+In Termin 6 hat GCC bei `name == "Mars"` gewarnt, und wir haben die Erklärung auf heute verschoben. Wie ein Arrayname im Aufruf einer Funktion steht auch `name` in einem Vergleich für die Adresse des ersten Elements. Ein Stringliteral wie `"Mars"` ist ebenfalls ein Array von Zeichen, das der Compiler irgendwo im Speicher anlegt, und steht hier ebenfalls für die Adresse seines ersten Zeichens. Der Operator `==` vergleicht also zwei Adressen, nicht zwei Texte.
+
+Das Array `name` und das Literal sind verschiedene Objekte an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten. Ihre Adressen sind verschieden, und der Vergleich ergibt 0. Um Inhalte zu vergleichen, durchläuft man beide Strings Zeichen für Zeichen bis zum ersten Unterschied oder bis zum Nullzeichen, wie in Termin 6 gezeigt; die Standardbibliothek bietet dafür `strcmp`. Die Warnung `comparison with string literal results in unspecified behavior` erklärt sich ebenfalls: Ob zwei gleiche Stringliterale an derselben Stelle liegen, legt der Standard nicht fest.
+
+Damit sind beide offenen Fragen aus Termin 6 beantwortet. Die übrigen Möglichkeiten, mit Zeigern zu rechnen, etwa Zeiger zu vergleichen oder voneinander abzuziehen, behandelt dieser Kurs nicht; Sie brauchen sie weder im Labor noch in der Klausur.
+:::
+
+## Zusammenfassung
+
+::: {style="font-size: 0.9em;"}
+- `&x`: Adresse von `x`; `int *p = &x;` speichert sie in einem Zeiger
+- `*p`: die Variable, auf die `p` zeigt, zum Lesen und Schreiben
+- Speicherbild: mit `*` ändert man das Ziel, ohne `*` hängt man den Zeiger um
+- C kennt nur Wertübergabe; mit einer Adresse als Wert ändert eine Funktion Variablen des Aufrufers
+- Ausgabeparameter: Ergebnis über Zeiger, Status als Rückgabewert (wie `scanf`, `*out_power`)
+- Nur dereferenzieren, wenn der Zeiger auf ein existierendes Objekt zeigt: nicht initialisiert, `NULL`, lokale Adresse nach `return` sind Fehler
+- Array-Parameter sind Zeiger: `werte[i]` ist `*(werte + i)`
+:::
+
+::: notes
+Fassen wir zusammen. Jede Variable hat eine Adresse, die der Adressoperator `&` liefert. Ein Zeiger ist eine Variable, die eine Adresse speichert; sein Typ legt fest, auf welchen Typ er zeigt. Der Dereferenzierungsoperator `*` liefert zu einem Zeiger die Variable, auf die er zeigt; über sie kann man lesen und schreiben. In Speicherbildern unterscheidet man streng: Eine Zuweisung mit Stern ändert die Variable am Ziel, eine Zuweisung ohne Stern ändert den Zeiger selbst.
+
+Das war die Antwort auf die Einstiegsfrage. C kopiert jedes Argument, auch einen Zeiger; die Referenzübergabe wird nachgebildet, indem man eine Adresse übergibt. Über sie kann eine Funktion Variablen des Aufrufers ändern und mehrere Ergebnisse liefern. Das Muster aus Status als Rückgabewert und Ergebnis über einen Ausgabeparameter kennen Sie jetzt von `scanf` und von Ihrer Steuerung, deren Zuweisung `*out_power = 5;` in die Variable `req_power` der Engine schreibt.
+
+Zeiger dürfen nur dereferenziert werden, wenn sie auf ein existierendes Objekt zeigen. Nicht initialisierte Zeiger, Nullzeiger und Adressen lokaler Variablen nach dem `return` verletzen diese Bedingung und führen zu undefiniertem Verhalten. Schließlich: Arrays werden als Zeiger auf ihr erstes Element übergeben, und `werte[i]` ist nichts anderes als `*(werte + i)`.
+:::
+
+## Selbststudium bis Termin 8
+
+Übungsblatt 7, Aufgaben 3 und 4 (ca. 60 min auf Papier, 15 min am Rechner):
+
+- 3 Drei Zeigerfehler finden, erklären und beheben
+- 4 Quadratische Gleichung: Lösungen über Ausgabeparameter, Anzahl als Rückgabewert
+- Vor Labor 7: Startcode laden, eigene Dateien aus Labor 6 übernehmen, Vorbereitung mit Speicherbild im Laborblatt (ca. 25 min)
+
+::: notes
+Wie die bisherigen Übungsblätter enthält Übungsblatt 7 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. Aufgabe 3 zeigt drei kurze Programmausschnitte mit je einem Zeigerfehler der Folie „Typische Fehler (2)“ in einer neuen Umgebung; Sie benennen den Fehler, erklären, wann er sich auswirkt, und beheben ihn. In Aufgabe 4 schreiben Sie eine Funktion, die die reellen Lösungen einer quadratischen Gleichung über zwei Ausgabeparameter liefert und mit dem Rückgabewert meldet, wie viele es gibt, einschließlich passender Testfälle. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
+
+Laden Sie vor Labor 7 das Startcode-Paket herunter und übernehmen Sie Ihre Dateien aus Labor 6, wie es die Vorbereitung im Laborblatt beschreibt; das Paket enthält den Pflichtstand von Labor 6 als Aufholstand. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+:::
+
+## Ausblick
+
+- Labor 7 „Sanftes Aufsetzen“: Funktionen mit Ausgabeparametern, Landezone über Zeiger liefern, Schubrampe
+- Termin 8 „Structs & Zeiger Teil II“: zusammengehörige Werte in einer Struktur, Zugriff über Zeiger mit `->`, Schreibschutz mit `const`
+- Aus heute wird dort gebraucht: Zeiger als Parameter, Speicherbilder
+
+**… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …**
+
+::: notes
+Im Labor dieser Woche beginnen Sie mit einem kleinen eigenständigen Programm, das Messwerte über Ausgabeparameter umrechnet. Danach bauen Sie die Suche nach der Landezone aus Labor 6 in eine Funktion um, die die Grenzen und die Höhe der Zone über Zeiger liefert und mit dem Rückgabewert meldet, ob eine Zone gefunden wurde. Schließlich schreiben Sie eine Funktion, die die Schubstufe über einen Zeiger schrittweise an eine Zielstufe heranführt, und beobachten, wie diese Schubrampe die Landung verändert.
+
+Termin 8 setzt den Abschnitt „Funktionen, Arrays und Zeiger“ fort. Bisher übergeben Sie viele einzelne Werte, und Ihre Steuerfunktion hat schon sieben Parameter. Strukturen bündeln zusammengehörige Werte, etwa Position, Geschwindigkeiten und Tankinhalt der Sonde, in einer Variablen; den Typ `Point` aus Labor 6 kennen Sie bereits. Strukturen übergibt man meist als Zeiger, und dafür gibt es den Pfeiloperator `->`. Mit `const` schließlich kann eine Funktion versprechen, über einen Zeiger nur zu lesen. Das Speicherbild mit Zeigern von heute ist dafür die Grundlage.
+:::
