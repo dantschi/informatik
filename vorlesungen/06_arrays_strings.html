@@ -273,7 +273,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Bisher hat jede Variable genau einen Wert gespeichert: eine Höhe, eine Geschwindigkeit, einen Tankinhalt. Viele Aufgaben der Technik arbeiten aber mit Reihen von Werten gleichen Typs: eine Messreihe der Batteriespannung, die Abtastwerte eines Sensors, die Punkte eines Geländeprofils. Heute setzen wir im roten Faden den Abschnitt „Funktionen, Arrays und Zeiger“ fort und lernen dafür den Datentyp Array kennen.</p>
 <p>Der Weg führt in zwei Schritten. Im ersten Abschnitt legen Sie Arrays an, greifen über einen Index auf einzelne Werte zu und verarbeiten sie mit Schleifen. Sie sehen, wie ein Array im Speicher liegt, und daraus folgt die Antwort auf die Einstiegsfrage. Dazu kommen typische Muster wie das Maximum einer Messreihe und die Übergabe von Arrays an Funktionen. Im zweiten Abschnitt geht es um Text. C hat keinen eigenen Datentyp für Text, sondern speichert ihn als Array von Zeichen mit einer Endmarke. Sie lernen, wie lang ein solcher Text ist, wie viel Speicher er braucht und wie man Meldungen mit <code>snprintf</code> sicher zusammensetzt, ohne über das Ende des Arrays zu schreiben. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.</p>
-<p><em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays 30, Übung A 25, Strings 25, Übung B 25, Abschluss 5 min. <em>Zeitreserve:</em> Der Abschnitt Arrays ist mit 30 min knapp; planen Sie „Grenzfehler in der Praxis“ und „Muster: Nachbarn vergleichen“ von vornherein mit je 2 min und verweisen Sie für Details auf das Handout. Wird die Zeit noch knapper, geht Übung A b) ins Selbststudium; „Die Funktion arbeitet auf dem Original“ und „Das Gelände der Engine“ bleiben, weil Labor 6 darauf aufbaut.</p>
+<p><em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays mit Kurzfrage 31, Übung A 23, Muster Auswählen 3, Strings 25, Übung B 23, Abschluss 5 min. <em>Zeitreserve:</em> Der Abschnitt Arrays ist mit 31 min für 16 Folien sehr knapp. Zeigen Sie „Grenzfehler in der Praxis“ im Vortrag nur mit einem Satz (1 min) und verweisen Sie auf das Handout, planen Sie „Muster: Nachbarn vergleichen“ und „Zusammengehörige Werte: parallele Arrays“ mit je 2 min. Wird die Zeit noch knapper, geht Übung A b) ins Selbststudium; die Kurzfrage, „Die Funktion arbeitet auf dem Original“, „Das Gelände der Engine“ und „Muster: Auswählen in ein zweites Array“ bleiben, weil Labor 6 darauf aufbaut.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -628,16 +628,43 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
+<section id="kurzfrage-was-summiert-diese-schleife" class="slide level2">
+<h2>Kurzfrage: Was summiert diese Schleife?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">double</span> w<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">2.0</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">,</span> <span class="fl">4.0</span><span class="op">};</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a aria-label="4"></a>    summe <span class="op">=</span> summe <span class="op">+</span> w<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="op">}</span></span>
+<span id="cb6-6"><a aria-label="6"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span> summe<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>10.0</code> · B: <code>9.0</code> · C: übersetzt nicht · D: unvorhersagbar</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit ohne Rechner, Abstimmung per Handzeichen, danach Auflösung (zusammen etwa 3 min). Die Frage prüft, ob Sie die Grenzregel der vorigen Folie an beiden Enden einer Schleife anwenden.</p>
+<p><em>Auflösung:</em> D. Die Schleife beginnt bei 1 und überspringt <code>w[0]</code>. Sie endet erst nach <code>i == 4</code> und liest dabei <code>w[4]</code>, ein Element hinter dem Array. Dieser Zugriff ist undefiniertes Verhalten, und damit ist das ganze Programm nicht mehr vorhersagbar. Wie wenig, zeigt ein Versuch: GCC 13.3 gab <code>9.0</code> aus, Clang 18 mit <code>-O2</code> dagegen <code>0.0</code>. Dieser Wert ist kein Rechenergebnis: Der Optimierer darf annehmen, dass undefiniertes Verhalten nie eintritt, entfernt die Rechnung, und <code>printf</code> gibt aus, was gerade zufällig im Register steht. GCC 13.3 warnt erst bei eingeschalteter Optimierung, ab <code>-O1</code> auch ohne <code>-Wall</code>: <code>iteration 3 invokes undefined behavior</code>; mit <code>-Wall -O2</code> kommt <code>array subscript 4 is above array bounds of 'double[4]'</code> hinzu. Ohne Optimierung bleibt der Fehler stumm. Richtig ist <code>for (int i = 0; i &lt; 4; i++)</code> mit dem Ergebnis <code>10.0</code>.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort A entsteht aus der Vorstellung, Indizes liefen wie in der Mathematik oder in MATLAB von 1 bis <span class="math inline">\(n\)</span>; dann wäre die Schleife richtig. Antwort B entsteht, wenn man den übersprungenen Anfang bemerkt, den Zugriff auf <code>w[4]</code> aber für harmlos hält, etwa weil dort „sicher 0“ stehe. Sie ist die gefährlichste, weil GCC tatsächlich <code>9.0</code> ausgibt; ein Test beweist bei undefiniertem Verhalten nichts. Antwort C setzt voraus, dass der Compiler Indizes prüft; das tut C nicht, wie die Einstiegsfrage gezeigt hat.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="muster-maximum-mit-index" class="slide level2">
 <h2>Muster: Maximum mit Index</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">int</span> i_max <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                 <span class="co">// Kandidat: Element 0</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>hoehe<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> hoehe<span class="op">[</span>i_max<span class="op">])</span> <span class="op">{</span></span>
-<span id="cb6-4"><a aria-label="4"></a>        i_max <span class="op">=</span> i<span class="op">;</span>             <span class="co">// neuer Kandidat</span></span>
-<span id="cb6-5"><a aria-label="5"></a>    <span class="op">}</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="op">}</span></span>
-<span id="cb6-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Punkt </span><span class="sc">%d</span><span class="st">: </span><span class="sc">%.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> i_max<span class="op">,</span> hoehe<span class="op">[</span>i_max<span class="op">]);</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">// Ausgabe: Punkt 1: 2000 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="dt">int</span> i_max <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                 <span class="co">// Kandidat: Element 0</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>hoehe<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> hoehe<span class="op">[</span>i_max<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb7-4"><a aria-label="4"></a>        i_max <span class="op">=</span> i<span class="op">;</span>             <span class="co">// neuer Kandidat</span></span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="op">}</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="op">}</span></span>
+<span id="cb7-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"Punkt </span><span class="sc">%d</span><span class="st">: </span><span class="sc">%.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> i_max<span class="op">,</span> hoehe<span class="op">[</span>i_max<span class="op">]);</span></span>
+<span id="cb7-8"><a aria-label="8"></a><span class="co">// Ausgabe: Punkt 1: 2000 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Viele Aufgaben mit Arrays folgen wenigen Mustern. Das Muster „Maximum suchen“ beantwortet hier die Frage, welcher Geländepunkt am höchsten liegt. Ein Mensch sieht das in der Tabelle auf einen Blick; das Programm dagegen sieht in jedem Durchlauf nur ein Element und muss sich merken, was es bisher gefunden hat. Dafür gibt es die Variable <code>i_max</code>, den Index des bisher größten Elements, den Kandidaten.</p>
 <p>Der Ablauf: Zu Beginn ist Element 0 der Kandidat, denn bevor man irgendetwas verglichen hat, ist das erste Element das größte bisher gesehene. Die Schleife beginnt deshalb bei 1. In jedem Durchlauf wird das aktuelle Element mit dem Kandidaten verglichen; ist es größer, wird es zum neuen Kandidaten. Für das Gelände: Element 1 mit 2000 m übertrifft Element 0 mit 1000 m und wird Kandidat; kein späteres Element übertrifft 2000 m. Ausgegeben wird <code>Punkt 1: 2000 m</code>.</p>
@@ -656,14 +683,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="muster-nachbarn-vergleichen" class="slide level2">
 <h2>Muster: Nachbarn vergleichen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="dt">int</span> i_steil <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>       <span class="co">// Abschnitt von Punkt i bis i + 1</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="dt">double</span> steil <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span>    <span class="co">// Steigung in m je m</span></span>
-<span id="cb7-3"><a aria-label="3"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="dt">double</span> s <span class="op">=</span> <span class="op">(</span>hoehe<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> hoehe<span class="op">[</span>i<span class="op">])</span></span>
-<span id="cb7-5"><a aria-label="5"></a>             <span class="op">/</span> <span class="op">(</span>weite<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> weite<span class="op">[</span>i<span class="op">]);</span></span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>s<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>steil<span class="op">))</span> <span class="op">{</span> steil <span class="op">=</span> s<span class="op">;</span> i_steil <span class="op">=</span> i<span class="op">;</span> <span class="op">}</span></span>
-<span id="cb7-7"><a aria-label="7"></a><span class="op">}</span></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="co">// Abschnitt 3: 2000 m bis 2500 m, Steigung -1.8</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">int</span> i_steil <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>       <span class="co">// Abschnitt von Punkt i bis i + 1</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="dt">double</span> steil <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span>    <span class="co">// Steigung in m je m</span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a aria-label="4"></a>    <span class="dt">double</span> s <span class="op">=</span> <span class="op">(</span>hoehe<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> hoehe<span class="op">[</span>i<span class="op">])</span></span>
+<span id="cb8-5"><a aria-label="5"></a>             <span class="op">/</span> <span class="op">(</span>weite<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> weite<span class="op">[</span>i<span class="op">]);</span></span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>s<span class="op">)</span> <span class="op">&gt;</span> fabs<span class="op">(</span>steil<span class="op">))</span> <span class="op">{</span> steil <span class="op">=</span> s<span class="op">;</span> i_steil <span class="op">=</span> i<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="op">}</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="co">// Abschnitt 3: 2000 m bis 2500 m, Steigung -1.8</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>9 Punkte, aber nur 8 Abschnitte: Schleifengrenze <code>n - 1</code></li>
 </ul>
@@ -683,16 +710,45 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
+<section id="zusammengehörige-werte-parallele-arrays" class="slide level2">
+<h2>Zusammengehörige Werte: parallele Arrays</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">double</span> weite<span class="op">[</span><span class="dv">9</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1000</span><span class="op">,</span> <span class="dv">1500</span><span class="op">,</span> <span class="dv">2000</span><span class="op">,</span> <span class="dv">2500</span><span class="op">,</span></span>
+<span id="cb9-2"><a aria-label="2"></a>                   <span class="dv">3500</span><span class="op">,</span> <span class="dv">4000</span><span class="op">,</span> <span class="dv">5500</span><span class="op">,</span> <span class="dv">7000</span><span class="op">};</span>  <span class="co">// in m</span></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="dt">double</span> hoehe<span class="op">[</span><span class="dv">9</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">1000</span><span class="op">,</span> <span class="dv">2000</span><span class="op">,</span> <span class="dv">1500</span><span class="op">,</span> <span class="dv">1000</span><span class="op">,</span> <span class="dv">100</span><span class="op">,</span></span>
+<span id="cb9-4"><a aria-label="4"></a>                   <span class="dv">100</span><span class="op">,</span> <span class="dv">800</span><span class="op">,</span> <span class="dv">1500</span><span class="op">,</span> <span class="dv">800</span><span class="op">};</span>     <span class="co">// in m</span></span>
+<span id="cb9-5"><a aria-label="5"></a>printf<span class="op">(</span><span class="st">"Punkt 4: x = </span><span class="sc">%.0f</span><span class="st"> m, y = </span><span class="sc">%.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb9-6"><a aria-label="6"></a>       weite<span class="op">[</span><span class="dv">4</span><span class="op">],</span> hoehe<span class="op">[</span><span class="dv">4</span><span class="op">]);</span>   <span class="co">// 2500 m, 100 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Derselbe Index verbindet zusammengehörige Werte.</li>
+<li>Sortieren, Einfügen, Entfernen: immer alle Arrays gleich</li>
+<li>Termin 8: Strukturen bündeln die Werte eines Elements.</li>
+</ul>
+<aside class="notes">
+<p>Das vorige Muster hat zwei Arrays verwendet, <code>weite</code> und <code>hoehe</code>, verbunden über den gemeinsamen Index. Diese Konstruktion hat einen Namen: parallele Arrays. Der gemeinsame Index ist das Einzige, was die Werte eines Punkts verbindet. Sie sind die einfachste Art, mehrere zusammengehörige Größen je Element zu speichern, und Sie brauchen sie in Labor 6: Dort sammeln Sie für jeden ebenen Abschnitt linke Grenze, rechte Grenze und Höhe in drei parallelen Arrays.</p>
+<p>Die Verbindung über den Index ist zugleich die Schwäche. Der Compiler weiß nichts von ihr. Wer die Punkte nach der Höhe sortiert, ein Element einfügt oder entfernt, muss dieselbe Operation in allen beteiligten Arrays ausführen. Vergisst man eines, gehören die Werte nicht mehr zusammen, und keine Warnung weist darauf hin. Ebenso müssen alle Arrays dieselbe Anzahl von Elementen haben, und eine Funktion erhält jedes Array als eigenen Parameter.</p>
+<p>Die Engine löst das anders, wie die Folie „Das Gelände der Engine“ gleich zeigt: <code>terrain[i]</code> ist ein Element vom Strukturtyp <code>Point</code>, und <code>terrain[i].x</code> und <code>terrain[i].y</code> gehören fest zusammen. Strukturen sind Thema von Termin 8; in Labor 9 bauen Sie die parallelen Arrays der Landezonen in ein Array von Strukturen um. Bis dahin sind parallele Arrays das Mittel der Wahl.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="arrays-als-funktionsparameter" class="slide level2">
 <h2>Arrays als Funktionsparameter</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">double</span> mittelwert<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-2"><a aria-label="2"></a>    <span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb8-3"><a aria-label="3"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb8-4"><a aria-label="4"></a>        summe <span class="op">=</span> summe <span class="op">+</span> werte<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="op">}</span></span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="cf">return</span> summe <span class="op">/</span> n<span class="op">;</span>          <span class="co">// Vorbedingung: n &gt; 0</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="op">}</span></span>
-<span id="cb8-8"><a aria-label="8"></a><span class="co">// Aufruf: mittelwert(hoehe, 9) liefert 8800 / 9 = 977.8</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="dt">double</span> mittelwert<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-2"><a aria-label="2"></a>    <span class="dt">double</span> summe <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb10-3"><a aria-label="3"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-4"><a aria-label="4"></a>        summe <span class="op">=</span> summe <span class="op">+</span> werte<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb10-5"><a aria-label="5"></a>    <span class="op">}</span></span>
+<span id="cb10-6"><a aria-label="6"></a>    <span class="cf">return</span> summe <span class="op">/</span> n<span class="op">;</span>          <span class="co">// Vorbedingung: n &gt; 0</span></span>
+<span id="cb10-7"><a aria-label="7"></a><span class="op">}</span></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co">// Aufruf: mittelwert(hoehe, 9) liefert 8800 / 9 = 977.8</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Parameter <code>double werte[]</code> ohne Anzahl, die Anzahl <code>n</code> als eigener Parameter</li>
 <li>In der Funktion liefert <code>sizeof werte</code> nicht die Arraygröße (GCC warnt).</li>
@@ -715,13 +771,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="die-funktion-arbeitet-auf-dem-original" class="slide level2">
 <h2>Die Funktion arbeitet auf dem Original</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">void</span> skaliere<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">double</span> faktor<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a aria-label="2"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-3"><a aria-label="3"></a>        werte<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> werte<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> faktor<span class="op">;</span></span>
-<span id="cb9-4"><a aria-label="4"></a>    <span class="op">}</span></span>
-<span id="cb9-5"><a aria-label="5"></a><span class="op">}</span></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="dt">double</span> u<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">11.8</span><span class="op">,</span> <span class="fl">12.1</span><span class="op">,</span> <span class="fl">12.4</span><span class="op">,</span> <span class="fl">11.9</span><span class="op">,</span> <span class="fl">12.3</span><span class="op">};</span>   <span class="co">// in V</span></span>
-<span id="cb9-7"><a aria-label="7"></a>skaliere<span class="op">(</span>u<span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="fl">1000.0</span><span class="op">);</span>   <span class="co">// danach u[0] = 11800.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">void</span> skaliere<span class="op">(</span><span class="dt">double</span> werte<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">double</span> faktor<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb11-3"><a aria-label="3"></a>        werte<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> werte<span class="op">[</span>i<span class="op">]</span> <span class="op">*</span> faktor<span class="op">;</span></span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="op">}</span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="op">}</span></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="dt">double</span> u<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="fl">11.8</span><span class="op">,</span> <span class="fl">12.1</span><span class="op">,</span> <span class="fl">12.4</span><span class="op">,</span> <span class="fl">11.9</span><span class="op">,</span> <span class="fl">12.3</span><span class="op">};</span>   <span class="co">// in V</span></span>
+<span id="cb11-7"><a aria-label="7"></a>skaliere<span class="op">(</span>u<span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="fl">1000.0</span><span class="op">);</span>   <span class="co">// danach u[0] = 11800.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Anders als <code>int x</code> in <code>verdopple</code> (Termin 5): Änderungen erreichen den Aufrufer.</li>
 </ul>
@@ -743,14 +799,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="das-gelände-der-engine" class="slide level2">
 <h2>Das Gelände der Engine</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="co">// aus mars_lander.h</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="kw">extern</span> Point terrain<span class="op">[];</span>      <span class="co">// von links nach rechts</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="kw">extern</span> <span class="dt">int</span> terrain_points<span class="op">;</span>   <span class="co">// Anzahl gültiger Punkte</span></span>
-<span id="cb10-4"><a aria-label="4"></a></span>
-<span id="cb10-5"><a aria-label="5"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> terrain_points<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb10-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">: x = </span><span class="sc">%6.0f</span><span class="st"> m, y = </span><span class="sc">%6.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
-<span id="cb10-7"><a aria-label="7"></a>           i<span class="op">,</span> terrain<span class="op">[</span>i<span class="op">].</span>x<span class="op">,</span> terrain<span class="op">[</span>i<span class="op">].</span>y<span class="op">);</span></span>
-<span id="cb10-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="co">// aus mars_lander.h</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="kw">extern</span> Point terrain<span class="op">[];</span>      <span class="co">// von links nach rechts</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="kw">extern</span> <span class="dt">int</span> terrain_points<span class="op">;</span>   <span class="co">// Anzahl gültiger Punkte</span></span>
+<span id="cb12-4"><a aria-label="4"></a></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> terrain_points<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb12-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">: x = </span><span class="sc">%6.0f</span><span class="st"> m, y = </span><span class="sc">%6.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb12-7"><a aria-label="7"></a>           i<span class="op">,</span> terrain<span class="op">[</span>i<span class="op">].</span>x<span class="op">,</span> terrain<span class="op">[</span>i<span class="op">].</span>y<span class="op">);</span></span>
+<span id="cb12-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Jedes Element ist ein Punkt mit zwei Werten, <code>.x</code> und <code>.y</code> (Strukturen: Termin 8).</li>
 </ul>
@@ -772,7 +828,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="übung-a-eine-messreihe-auswerten" class="slide level2">
 <h2>Übung A: Eine Messreihe auswerten</h2>
-<p><strong>Übungsblatt 6, Aufgabe 1 a–c</strong> · Bearbeitung 15 min · Besprechung 10 min</p>
+<p><strong>Übungsblatt 6, Aufgabe 1 a–c</strong> · Bearbeitung 15 min · Besprechung 8 min</p>
 <ol type="a">
 <li>Funktion: Anzahl der Werte unter einer Grenze</li>
 <li>Funktion: Index des ersten Werts über einer Grenze, sonst −1</li>
@@ -788,6 +844,38 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li><p>Die gegebene Funktion <code>index_maximum</code> soll den Index des ersten größten Werts liefern und hat zwei Fehler, die beide zu bestimmten falschen Ergebnissen führen. Erstens läuft die Schleife nur bis <code>i &lt; n - 1</code> und prüft das letzte Element nie: Für <code>{11.2, 11.8, 12.6}</code> liefert sie 1 statt 2. Diese Grenze gehört zum Nachbarvergleich, nicht zum Durchlaufen aller Elemente. Zweitens wählt der Vergleich <code>&gt;=</code> bei gleichen Werten das spätere Element: Für <code>{12.6, 12.6, 11.0}</code> liefert sie 1 statt 0. Für die Batteriespannungen des Blatts liefert die fehlerhafte Funktion zufällig das richtige Ergebnis 5, weil das Maximum weder am Ende steht noch doppelt vorkommt; gute Testfälle setzen deshalb gezielt ein Maximum ans Ende und gleiche Werte nebeneinander. Korrektur: <code>for (int i = 1; i &lt; n; i++)</code> und <code>&gt;</code> statt <code>&gt;=</code>. Alle Ergebnisse mit GCC 13.3 nachgeprüft.</p></li>
 </ol>
 <p><em>Typische Fehler:</em> <code>anzahl</code> nicht mit 0 initialisieren; in b) <code>return -1;</code> in einen <code>else</code>-Zweig innerhalb der Schleife setzen, sodass die Funktion schon nach dem ersten Element endet; in c) die Funktion nur mit der Messreihe des Blatts prüfen, für die beide Fehler unsichtbar bleiben, oder <code>&gt;=</code> für harmlos halten, weil der Wert derselbe ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="muster-auswählen-in-ein-zweites-array" class="slide level2">
+<h2>Muster: Auswählen in ein zweites Array</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">int</span> hoch<span class="op">[</span><span class="dv">9</span><span class="op">];</span>       <span class="co">// Indizes der Punkte über 1000 m</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="dt">int</span> max_anzahl <span class="op">=</span> <span class="kw">sizeof</span> hoch <span class="op">/</span> <span class="kw">sizeof</span> hoch<span class="op">[</span><span class="dv">0</span><span class="op">];</span>   <span class="co">// 9</span></span>
+<span id="cb13-3"><a aria-label="3"></a><span class="dt">int</span> anzahl <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>    <span class="co">// belegte Elemente von hoch</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb13-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>hoehe<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> <span class="fl">1000.0</span> <span class="op">&amp;&amp;</span> anzahl <span class="op">&lt;</span> max_anzahl<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-6"><a aria-label="6"></a>        hoch<span class="op">[</span>anzahl<span class="op">]</span> <span class="op">=</span> i<span class="op">;</span></span>
+<span id="cb13-7"><a aria-label="7"></a>        anzahl<span class="op">++;</span></span>
+<span id="cb13-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb13-9"><a aria-label="9"></a><span class="op">}</span></span>
+<span id="cb13-10"><a aria-label="10"></a><span class="co">// hoch: 1, 2, 7   anzahl: 3</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Anzahl der Elemente (9) und Anzahl belegter Elemente unterscheiden</li>
+<li><code>anzahl</code> ist der nächste freie Index; vorher <code>anzahl &lt; max_anzahl</code> sicherstellen</li>
+</ul>
+<aside class="notes">
+<p>In Übung A haben Sie gezählt, wie viele Werte eine Bedingung erfüllen. Oft will man diese Werte nicht nur zählen, sondern sammeln, um sie später weiterzuverarbeiten. Dann schreibt man sie in ein zweites Array. Das Beispiel sammelt die Indizes aller Geländepunkte, die höher als 1000 m liegen: 1, 2 und 7 (mit GCC 13.3 nachgeprüft). Gespeichert werden die Indizes, nicht die Höhen, weil man aus dem Index alle zugehörigen Werte der parallelen Arrays erhält, die Weite ebenso wie die Höhe; das ist dieselbe Überlegung wie beim Maximum mit Index.</p>
+<p>Neu ist die Unterscheidung zweier Zahlen. Die Anzahl der Elemente, mit der <code>hoch</code> angelegt wurde, hier 9, ändert sich nie; das Programm bestimmt sie wie auf der Folie „Ein Array durchlaufen“ mit <code>sizeof</code>, statt die 9 ein zweites Mal hinzuschreiben. Die Variable <code>anzahl</code> zählt dagegen, wie viele Elemente bisher belegt sind. Weil die Indizes bei 0 beginnen, ist <code>anzahl</code> zugleich der Index des nächsten freien Elements: Das Programm schreibt nach <code>hoch[anzahl]</code> und erhöht danach <code>anzahl</code>. Die Elemente ab Index <code>anzahl</code> sind nicht belegt und enthalten unbestimmte Werte. Schleifen über das Ergebnis laufen deshalb bis <code>anzahl</code>, nicht bis 9.</p>
+<p>Vor jedem Schreiben muss feststehen, dass <code>anzahl &lt; max_anzahl</code> gilt. Das Beispiel prüft es mit einer Abfrage. Ebenso gut ist eine Begründung, warum es nicht mehr Treffer als Elemente geben kann: Hier sind es höchstens 9 Punkte, die Abfrage greift also nie. Ist das Ergebnisarray aber kleiner als die Eingabe, verhindert sie, dass das Programm hinter das Array schreibt. In Labor 6 sammeln Sie mit diesem Muster die ebenen Abschnitte des Geländes in drei parallelen Arrays; dort übernimmt die vorgegebene Konstante <code>GELAENDE_MAX</code> die Rolle der 9.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -821,7 +909,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="ein-string-endet-mit-dem-nullzeichen" class="slide level2">
 <h2>Ein String endet mit dem Nullzeichen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">char</span> ziel<span class="op">[]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>        <span class="co">// 5 Elemente</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="dt">char</span> ziel<span class="op">[]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>        <span class="co">// 5 Elemente</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -875,10 +963,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="länge-und-größe-strlen-und-sizeof" class="slide level2">
 <h2>Länge und Größe: <code>strlen</code> und <code>sizeof</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span></span>
-<span id="cb12-2"><a aria-label="2"></a><span class="dt">char</span> name<span class="op">[]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>     <span class="co">// sizeof: 5, strlen: 4</span></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="dt">char</span> text<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>   <span class="co">// sizeof: 10, strlen: 4</span></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="dt">char</span> kurz<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>    <span class="co">// kein Platz für '\0'!</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="dt">char</span> name<span class="op">[]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>     <span class="co">// sizeof: 5, strlen: 4</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="dt">char</span> text<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>   <span class="co">// sizeof: 10, strlen: 4</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="dt">char</span> kurz<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>    <span class="co">// kein Platz für '\0'!</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>sizeof</code>: Größe des Arrays in Byte</li>
 <li><code>strlen</code>: Anzahl der Zeichen vor dem <code>'\0'</code></li>
@@ -901,13 +989,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="zeichen-für-zeichen-bis-zum-nullzeichen" class="slide level2">
 <h2>Zeichen für Zeichen bis zum Nullzeichen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">char</span> t<span class="op">[]</span> <span class="op">=</span> <span class="st">"Scan the Planet"</span><span class="op">;</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t<span class="op">[</span>i<span class="op">]</span> <span class="op">!=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb13-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>t<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> <span class="ch">' '</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb13-4"><a aria-label="4"></a>        t<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="ch">'_'</span><span class="op">;</span></span>
-<span id="cb13-5"><a aria-label="5"></a>    <span class="op">}</span></span>
-<span id="cb13-6"><a aria-label="6"></a><span class="op">}</span></span>
-<span id="cb13-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> t<span class="op">);</span>         <span class="co">// Scan_the_Planet</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="dt">char</span> t<span class="op">[]</span> <span class="op">=</span> <span class="st">"Scan the Planet"</span><span class="op">;</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t<span class="op">[</span>i<span class="op">]</span> <span class="op">!=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>t<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> <span class="ch">' '</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-4"><a aria-label="4"></a>        t<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="ch">'_'</span><span class="op">;</span></span>
+<span id="cb16-5"><a aria-label="5"></a>    <span class="op">}</span></span>
+<span id="cb16-6"><a aria-label="6"></a><span class="op">}</span></span>
+<span id="cb16-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> t<span class="op">);</span>         <span class="co">// Scan_the_Planet</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Die Schleife endet am <code>'\0'</code>, nicht an einer Anzahl.</li>
 <li><code>%s</code> gibt die Zeichen bis zum <code>'\0'</code> aus.</li>
@@ -928,11 +1016,42 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
+<section id="strings-an-funktionen-übergeben" class="slide level2">
+<h2>Strings an Funktionen übergeben</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">int</span> position<span class="op">(</span><span class="dt">char</span> t<span class="op">[],</span> <span class="dt">char</span> c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a aria-label="2"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t<span class="op">[</span>i<span class="op">]</span> <span class="op">!=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb17-3"><a aria-label="3"></a>        <span class="cf">if</span> <span class="op">(</span>t<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-4"><a aria-label="4"></a>            <span class="cf">return</span> i<span class="op">;</span>      <span class="co">// erstes Vorkommen</span></span>
+<span id="cb17-5"><a aria-label="5"></a>        <span class="op">}</span></span>
+<span id="cb17-6"><a aria-label="6"></a>    <span class="op">}</span></span>
+<span id="cb17-7"><a aria-label="7"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>             <span class="co">// nicht enthalten</span></span>
+<span id="cb17-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb17-9"><a aria-label="9"></a><span class="co">// position("Scan the Planet", ' ') liefert 4</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Lesen: keine Anzahl nötig, das <code>'\0'</code> markiert das Ende.</li>
+<li>Neuen Text erzeugen: Die Funktion braucht die Größe des Arrays.</li>
+</ul>
+<aside class="notes">
+<p>Ein String lässt sich wie jedes Array an eine Funktion übergeben; der Parameter heißt <code>char t[]</code>. Ein Unterschied zu Arrays aus Zahlen fällt auf: Die Funktion braucht keine Anzahl. Bei <code>mittelwert</code> musste <code>n</code> mitgegeben werden, weil die Funktion sonst nicht weiß, wo das Array endet. Ein String trägt sein Ende selbst in sich, das Nullzeichen. Die Funktion läuft deshalb Zeichen für Zeichen, bis sie es erreicht, wie auf der vorigen Folie. Das Beispiel verbindet das mit der Suche aus Übung A b): Es liefert den Index des ersten Vorkommens eines Zeichens oder −1. <code>position("Scan the Planet", ' ')</code> liefert 4, <code>position("Mars", 'x')</code> liefert −1 (mit GCC 13.3 nachgeprüft); als Argument kann ein Stringliteral oder ein eigenes <code>char</code>-Array stehen.</p>
+<p>Das gilt nur, solange die Funktion liest und der String sicher mit <code>'\0'</code> endet. Fehlt das Nullzeichen, läuft die Schleife über das Ende des Arrays hinaus: undefiniertes Verhalten. Ein Unterschied zwischen den beiden Argumenten zählt, sobald die Funktion Zeichen ändert. <code>char t[] = "Mars";</code> legt ein eigenes Array an und kopiert die Zeichen hinein; diese Kopie darf geändert werden, wie <code>'_'</code> auf der vorigen Folie. Ein direkt übergebenes Stringliteral ist dagegen das Original im Programm und darf nur gelesen werden. Schreibt die Funktion hinein, ist das undefiniertes Verhalten; GCC 13.3 übersetzt das mit <code>-Wall -Wextra</code> ohne Meldung, das Programm bricht unter Linux mit „Segmentation fault“ ab. Termin 8 zeigt, wie <code>const</code> im Funktionskopf festhält, dass eine Funktion nur liest.</p>
+<p>Einzelne Zeichen eines vorhandenen Strings zu ersetzen geht ohne Größe, denn das Ende ist bekannt. Soll die Funktion dagegen einen neuen Text erzeugen, etwa eine Meldung zusammensetzen, nützt das Nullzeichen nichts: Es steht ja noch gar nicht fest, und die Funktion muss wissen, wie viel Platz sie hat. Dann gehört die Größe des Arrays als Parameter dazu. Genau so arbeitet <code>snprintf</code>, das gleich folgt, und so ist auch die Funktion <code>balken</code> in Labor 6, Teil A aufgebaut.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="was-mit-strings-nicht-geht" class="slide level2">
 <h2>Was mit Strings nicht geht</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="dt">char</span> ziel<span class="op">[</span><span class="dv">8</span><span class="op">];</span></span>
-<span id="cb14-2"><a aria-label="2"></a>ziel <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>              <span class="co">// Fehler: nicht zuweisbar</span></span>
-<span id="cb14-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>name <span class="op">==</span> <span class="st">"Mars"</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>   <span class="co">// vergleicht nicht Inhalt</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a aria-label="1"></a><span class="dt">char</span> ziel<span class="op">[</span><span class="dv">8</span><span class="op">];</span></span>
+<span id="cb18-2"><a aria-label="2"></a>ziel <span class="op">=</span> <span class="st">"Mars"</span><span class="op">;</span>              <span class="co">// Fehler: nicht zuweisbar</span></span>
+<span id="cb18-3"><a aria-label="3"></a><span class="cf">if</span> <span class="op">(</span>name <span class="op">==</span> <span class="st">"Mars"</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>   <span class="co">// vergleicht nicht Inhalt</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Belegen: bei der Initialisierung, Zeichen für Zeichen oder mit <code>snprintf</code></li>
 <li>Inhalte vergleichen: Zeichen für Zeichen</li>
@@ -955,10 +1074,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="meldungen-zusammensetzen-snprintf" class="slide level2">
 <h2>Meldungen zusammensetzen: <code>snprintf</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="dt">char</span> status<span class="op">[</span><span class="dv">32</span><span class="op">];</span></span>
-<span id="cb15-2"><a aria-label="2"></a>snprintf<span class="op">(</span>status<span class="op">,</span> <span class="kw">sizeof</span> status<span class="op">,</span> <span class="st">"Zone </span><span class="sc">%.0f</span><span class="st">-</span><span class="sc">%.0f</span><span class="st"> m"</span><span class="op">,</span></span>
-<span id="cb15-3"><a aria-label="3"></a>         <span class="fl">2500.0</span><span class="op">,</span> <span class="fl">3500.0</span><span class="op">);</span></span>
-<span id="cb15-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>       <span class="co">// Zone 2500-3500 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">char</span> status<span class="op">[</span><span class="dv">32</span><span class="op">];</span></span>
+<span id="cb19-2"><a aria-label="2"></a>snprintf<span class="op">(</span>status<span class="op">,</span> <span class="kw">sizeof</span> status<span class="op">,</span> <span class="st">"Zone </span><span class="sc">%.0f</span><span class="st">-</span><span class="sc">%.0f</span><span class="st"> m"</span><span class="op">,</span></span>
+<span id="cb19-3"><a aria-label="3"></a>         <span class="fl">2500.0</span><span class="op">,</span> <span class="fl">3500.0</span><span class="op">);</span></span>
+<span id="cb19-4"><a aria-label="4"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> status<span class="op">);</span>       <span class="co">// Zone 2500-3500 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Wie <code>printf</code>, schreibt aber in ein <code>char</code>-Array</li>
 <li>Schreibt höchstens <code>sizeof status - 1</code> Zeichen und immer ein <code>'\0'</code></li>
@@ -981,13 +1100,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="zu-wenig-platz-erkennen" class="slide level2">
 <h2>Zu wenig Platz erkennen</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="dt">char</span> status<span class="op">[</span><span class="dv">8</span><span class="op">];</span></span>
-<span id="cb16-2"><a aria-label="2"></a><span class="dt">int</span> n <span class="op">=</span> snprintf<span class="op">(</span>status<span class="op">,</span> <span class="kw">sizeof</span> status<span class="op">,</span></span>
-<span id="cb16-3"><a aria-label="3"></a>                 <span class="st">"RESERVE </span><span class="sc">%d</span><span class="st"> l"</span><span class="op">,</span> <span class="dv">95</span><span class="op">);</span></span>
-<span id="cb16-4"><a aria-label="4"></a><span class="co">// status: "RESERVE" (7 Zeichen), n: 12</span></span>
-<span id="cb16-5"><a aria-label="5"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span><span class="kw">sizeof</span> status<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb16-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"Meldung gekuerzt</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb16-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a aria-label="1"></a><span class="dt">char</span> status<span class="op">[</span><span class="dv">8</span><span class="op">];</span></span>
+<span id="cb20-2"><a aria-label="2"></a><span class="dt">int</span> n <span class="op">=</span> snprintf<span class="op">(</span>status<span class="op">,</span> <span class="kw">sizeof</span> status<span class="op">,</span></span>
+<span id="cb20-3"><a aria-label="3"></a>                 <span class="st">"RESERVE </span><span class="sc">%d</span><span class="st"> l"</span><span class="op">,</span> <span class="dv">95</span><span class="op">);</span></span>
+<span id="cb20-4"><a aria-label="4"></a><span class="co">// status: "RESERVE" (7 Zeichen), n: 12</span></span>
+<span id="cb20-5"><a aria-label="5"></a><span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span><span class="kw">sizeof</span> status<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb20-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"Meldung gekuerzt</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb20-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Rückgabewert: Länge, die der vollständige Text hätte</li>
 <li>Kürzung, wenn Rückgabewert ≥ Größe des Arrays</li>
@@ -1010,8 +1129,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="wie-groß-muss-das-array-sein" class="slide level2">
 <h2>Wie groß muss das Array sein?</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">char</span> zeile<span class="op">[</span>N<span class="op">];</span>          <span class="co">// fuel liegt zwischen 0 und 1500</span></span>
-<span id="cb17-2"><a aria-label="2"></a>snprintf<span class="op">(</span>zeile<span class="op">,</span> <span class="kw">sizeof</span> zeile<span class="op">,</span> <span class="st">"Treibstoff: </span><span class="sc">%4d</span><span class="st"> l"</span><span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb21-1"><a aria-label="1"></a><span class="dt">char</span> zeile<span class="op">[</span>N<span class="op">];</span>          <span class="co">// fuel liegt zwischen 0 und 1500</span></span>
+<span id="cb21-2"><a aria-label="2"></a>snprintf<span class="op">(</span>zeile<span class="op">,</span> <span class="kw">sizeof</span> zeile<span class="op">,</span> <span class="st">"Treibstoff: </span><span class="sc">%4d</span><span class="st"> l"</span><span class="op">,</span> fuel<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1053,7 +1172,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="übung-b-strings" class="slide level2">
 <h2>Übung B: Strings</h2>
-<p><strong>Übungsblatt 6, Aufgabe 2 a–c</strong> · Bearbeitung 15 min · Besprechung 10 min</p>
+<p><strong>Übungsblatt 6, Aufgabe 2 a–c</strong> · Bearbeitung 15 min · Besprechung 8 min</p>
 <ol type="a">
 <li><code>sizeof</code> und <code>strlen</code> für fünf Definitionen bestimmen</li>
 <li>Eine Akkumeldung mit <code>snprintf</code>: Format und nötige Arraygröße</li>
@@ -1087,7 +1206,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Array: <span class="math inline">\(n\)</span> Elemente gleichen Typs, lückenlos; Indizes 0 bis <span class="math inline">\(n-1\)</span></li>
 <li>Adresse von <code>a[i]</code>: Start <span class="math inline">\(+\ i\,\cdot\)</span> Elementgröße; C prüft keine Grenzen</li>
 <li>Zugriff außerhalb: undefiniertes Verhalten; Grenzen selbst prüfen, <code>i &lt; n</code></li>
-<li>Muster: Summe, Maximum mit Index, Nachbarn mit <code>i &lt; n - 1</code></li>
+<li>Muster: Summe, Maximum mit Index, Nachbarn mit <code>i &lt; n - 1</code>, Auswählen</li>
 <li>An Funktionen: Array ohne Anzahl plus Anzahl <code>n</code>; die Funktion arbeitet auf dem Original</li>
 <li>String: <code>char</code>-Array mit <code>'\0'</code>; <span class="math inline">\(n\)</span> Zeichen brauchen <span class="math inline">\(n + 1\)</span> Elemente</li>
 <li><code>strlen</code> zählt Zeichen, <code>sizeof</code> misst das Array; <code>snprintf</code> mit <code>sizeof</code> kürzt sicher</li>
@@ -1095,7 +1214,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </div>
 <aside class="notes">
 <p>Fassen wir zusammen. Ein Array speichert eine feste Anzahl von Elementen gleichen Typs lückenlos hintereinander. Die Indizes laufen von 0 bis <span class="math inline">\(n-1\)</span>, weil der Index den Abstand vom Anfang in Elementen angibt; die Adresse eines Elements ist Startadresse plus Index mal Elementgröße. C prüft bei dieser Rechnung nicht, ob der Index gültig ist. Ein Zugriff außerhalb der Grenzen ist undefiniertes Verhalten. Das war die Antwort auf die Einstiegsfrage: Das Programm liest einfach den Speicher hinter dem Array. Grenzen prüft deshalb das Programm selbst, und Schleifen über alle Elemente schreibt man mit <code>i &lt; n</code>.</p>
-<p>Arrays verarbeitet man mit Mustern: Summe und Mittelwert, Maximum mit Index und Vergleich benachbarter Elemente, bei dem die Schleife wegen des Zaunpfahls nur bis <span class="math inline">\(n - 2\)</span> läuft. Solche Muster schreibt man als Funktionen. Sie erhalten das Array ohne Anzahl und die Länge als eigenen Parameter, und weil keine Kopie der Elemente übergeben wird, arbeiten sie auf dem Original.</p>
+<p>Arrays verarbeitet man mit Mustern: Summe und Mittelwert, Maximum mit Index, Vergleich benachbarter Elemente, bei dem die Schleife wegen des Zaunpfahls nur bis <span class="math inline">\(n - 2\)</span> läuft, und Auswählen in ein zweites Array, bei dem man die Anzahl belegter Elemente getrennt führt. Solche Muster schreibt man als Funktionen. Sie erhalten das Array ohne Anzahl und die Anzahl der Elemente als eigenen Parameter, und weil keine Kopie der Elemente übergeben wird, arbeiten sie auf dem Original.</p>
 <p>Ein String ist ein <code>char</code>-Array, dessen Text mit dem Nullzeichen endet. Für <span class="math inline">\(n\)</span> Zeichen braucht er <span class="math inline">\(n + 1\)</span> Elemente. <code>strlen</code> zählt die Zeichen vor dem Nullzeichen, <code>sizeof</code> liefert die Größe des Arrays. Strings durchläuft man bis zum Nullzeichen, gibt sie mit <code>%s</code> aus und setzt Meldungen mit <code>snprintf</code> zusammen, das mit der Arraygröße nie über das Ende schreibt und eine Kürzung über den Rückgabewert anzeigt. Die nötige Größe bestimmt man, indem man den längsten möglichen Text zählt und eins addiert.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
