@@ -173,6 +173,9 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Dereferenzierung | Zugriff auf das Objekt, auf das ein Zeiger verweist. In einer Deklaration kennzeichnet `*` einen Zeigertyp, zweistellig die Multiplikation. | Indirektion; dereference | `*p` | T7 |
 | Wertübergabe | Der Parameter erhält eine Kopie des Arguments; Änderungen am Parameter wirken nicht auf den Aufrufer. In C die einzige Übergabeart. | Call-by-Value | `void f(int x)` | T5 |
 | Referenzübergabe | Die Funktion greift auf das Objekt des Aufrufers zu. In C nachgebildet, indem die Adresse als Wert übergeben und dereferenziert wird; C++ kennt zusätzlich Referenzparameter. | Call-by-Reference (Gliederung, Termin 7) | C: `void f(int *x)`; C++: `void f(int &x)` | T7 |
+| Nullzeiger | Zeigerwert, der garantiert auf kein Objekt zeigt; darf verglichen, aber nicht dereferenziert werden | null pointer | `NULL` (aus `<stdio.h>` u. a.) | T7 |
+| Ausgabeparameter | Zeigerparameter, über den eine Funktion ein Ergebnis in eine Variable des Aufrufers schreibt; oft zusammen mit einem Status als Rückgabewert | output parameter, out-Parameter | `int *out_power`, `&stufe` bei `scanf` | T7; vorgegeben seit L1 |
+| Speicherbild | Darstellung von Variablen mit Name, Adresse und Wert; ein Pfeil führt von einem Zeiger zu der Variablen, auf die er zeigt | memory diagram | — | T5 (Stack-Frames), T6, T7 |
 
 ## Steuerung und Projekt „Mars Lander“
 
