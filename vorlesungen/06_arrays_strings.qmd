@@ -44,7 +44,7 @@ Bisher hat jede Variable genau einen Wert gespeichert: eine Höhe, eine Geschwin
 
 Der Weg führt in zwei Schritten. Im ersten Abschnitt legen Sie Arrays an, greifen über einen Index auf einzelne Werte zu und verarbeiten sie mit Schleifen. Sie sehen, wie ein Array im Speicher liegt, und daraus folgt die Antwort auf die Einstiegsfrage. Dazu kommen typische Muster wie das Maximum einer Messreihe und die Übergabe von Arrays an Funktionen. Im zweiten Abschnitt geht es um Text. C hat keinen eigenen Datentyp für Text, sondern speichert ihn als Array von Zeichen mit einer Endmarke. Sie lernen, wie lang ein solcher Text ist, wie viel Speicher er braucht und wie man Meldungen mit `snprintf` sicher zusammensetzt, ohne über das Ende des Arrays zu schreiben. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays 30, Übung A 25, Strings 25, Übung B 25, Abschluss 5 min. *Zeitreserve:* Der Abschnitt Arrays ist mit 30 min knapp; planen Sie „Grenzfehler in der Praxis“ und „Muster: Nachbarn vergleichen“ von vornherein mit je 2 min und verweisen Sie für Details auf das Handout. Wird die Zeit noch knapper, geht Übung A b) ins Selbststudium; „Die Funktion arbeitet auf dem Original“ und „Das Gelände der Engine“ bleiben, weil Labor 6 darauf aufbaut.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Arrays mit Kurzfrage 31, Übung A 23, Muster Auswählen 3, Strings 25, Übung B 23, Abschluss 5 min. *Zeitreserve:* Der Abschnitt Arrays ist mit 31 min für 16 Folien sehr knapp. Zeigen Sie „Grenzfehler in der Praxis“ im Vortrag nur mit einem Satz (1 min) und verweisen Sie auf das Handout, planen Sie „Muster: Nachbarn vergleichen“ und „Zusammengehörige Werte: parallele Arrays“ mit je 2 min. Wird die Zeit noch knapper, geht Übung A b) ins Selbststudium; die Kurzfrage, „Die Funktion arbeitet auf dem Original“, „Das Gelände der Engine“ und „Muster: Auswählen in ein zweites Array“ bleiben, weil Labor 6 darauf aufbaut.
 :::
 
 ## Termin 6: Lernziele
@@ -260,6 +260,27 @@ In Schleifen, die alle Elemente durchlaufen, braucht man keine zusätzliche Prü
 Prüfen Sie jede Schleife über ein Array mit zwei Fragen: Welchen Wert hat der Index im ersten Durchlauf, und welchen im letzten? Beide Werte müssen gültige Indizes sein. Für die Standardschleife sind das 0 und $n - 1$.
 :::
 
+## Kurzfrage: Was summiert diese Schleife?
+
+```c
+double w[4] = {1.0, 2.0, 3.0, 4.0};
+double summe = 0.0;
+for (int i = 1; i <= 4; i++) {
+    summe = summe + w[i];
+}
+printf("%.1f\n", summe);
+```
+
+- A: `10.0` · B: `9.0` · C: übersetzt nicht · D: unvorhersagbar
+
+::: notes
+*Ablauf:* eine Minute Einzelarbeit ohne Rechner, Abstimmung per Handzeichen, danach Auflösung (zusammen etwa 3 min). Die Frage prüft, ob Sie die Grenzregel der vorigen Folie an beiden Enden einer Schleife anwenden.
+
+*Auflösung:* D. Die Schleife beginnt bei 1 und überspringt `w[0]`. Sie endet erst nach `i == 4` und liest dabei `w[4]`, ein Element hinter dem Array. Dieser Zugriff ist undefiniertes Verhalten, und damit ist das ganze Programm nicht mehr vorhersagbar. Wie wenig, zeigt ein Versuch: GCC 13.3 gab `9.0` aus, Clang 18 mit `-O2` dagegen `0.0`. Dieser Wert ist kein Rechenergebnis: Der Optimierer darf annehmen, dass undefiniertes Verhalten nie eintritt, entfernt die Rechnung, und `printf` gibt aus, was gerade zufällig im Register steht. GCC 13.3 warnt erst bei eingeschalteter Optimierung, ab `-O1` auch ohne `-Wall`: `iteration 3 invokes undefined behavior`; mit `-Wall -O2` kommt `array subscript 4 is above array bounds of 'double[4]'` hinzu. Ohne Optimierung bleibt der Fehler stumm. Richtig ist `for (int i = 0; i < 4; i++)` mit dem Ergebnis `10.0`.
+
+*Typische Fehlvorstellungen:* Antwort A entsteht aus der Vorstellung, Indizes liefen wie in der Mathematik oder in MATLAB von 1 bis $n$; dann wäre die Schleife richtig. Antwort B entsteht, wenn man den übersprungenen Anfang bemerkt, den Zugriff auf `w[4]` aber für harmlos hält, etwa weil dort „sicher 0“ stehe. Sie ist die gefährlichste, weil GCC tatsächlich `9.0` ausgibt; ein Test beweist bei undefiniertem Verhalten nichts. Antwort C setzt voraus, dass der Compiler Indizes prüft; das tut C nicht, wie die Einstiegsfrage gezeigt hat.
+:::
+
 ## Muster: Maximum mit Index
 
 ```c
@@ -302,6 +323,29 @@ Manche Aufgaben vergleichen nicht ein Element mit einem Kandidaten, sondern jede
 Der Abschnitt zwischen Punkt $i$ und $i+1$ hat die Steigung Höhenunterschied durch Weitenunterschied, eine Größe ohne Einheit (Meter je Meter). Für den Abschnitt 3 von 2000 m bis 2500 m ist das $(100 - 1000) / (2500 - 2000) = -1{,}8$: Das Gelände fällt dort auf 1 m Weite um 1,8 m. Gesucht ist die betragsmäßig größte Steigung; `fabs` aus `<math.h>` liefert den Betrag (Termin 3), unter Linux braucht das Programm beim Binden `-lm`. Die Schleife liefert Abschnitt 3, die übrigen Beträge liegen zwischen 0 (Landezone) und 1,4.
 
 Die Schleifengrenze ist der Kern dieses Musters. Im Rumpf wird `i + 1` verwendet. Damit auch dieser Index gültig ist, muss $i + 1 \le n - 1$ gelten, also $i < n - 1$. Neun Punkte begrenzen acht Abschnitte, wie neun Pfähle acht Zaunfelder: Das ist der Zaunpfahl von der vorigen Folie. Mit `i < n` würde der letzte Durchlauf `hoehe[9]` lesen. Dasselbe Muster brauchen Sie in Labor 6, wenn Sie ebene Abschnitte suchen: Dort vergleichen Sie die Höhen benachbarter Punkte.
+:::
+
+## Zusammengehörige Werte: parallele Arrays
+
+```c
+double weite[9] = {0, 1000, 1500, 2000, 2500,
+                   3500, 4000, 5500, 7000};  // in m
+double hoehe[9] = {1000, 2000, 1500, 1000, 100,
+                   100, 800, 1500, 800};     // in m
+printf("Punkt 4: x = %.0f m, y = %.0f m\n",
+       weite[4], hoehe[4]);   // 2500 m, 100 m
+```
+
+- Derselbe Index verbindet zusammengehörige Werte.
+- Sortieren, Einfügen, Entfernen: immer alle Arrays gleich
+- Termin 8: Strukturen bündeln die Werte eines Elements.
+
+::: notes
+Das vorige Muster hat zwei Arrays verwendet, `weite` und `hoehe`, verbunden über den gemeinsamen Index. Diese Konstruktion hat einen Namen: parallele Arrays. Der gemeinsame Index ist das Einzige, was die Werte eines Punkts verbindet. Sie sind die einfachste Art, mehrere zusammengehörige Größen je Element zu speichern, und Sie brauchen sie in Labor 6: Dort sammeln Sie für jeden ebenen Abschnitt linke Grenze, rechte Grenze und Höhe in drei parallelen Arrays.
+
+Die Verbindung über den Index ist zugleich die Schwäche. Der Compiler weiß nichts von ihr. Wer die Punkte nach der Höhe sortiert, ein Element einfügt oder entfernt, muss dieselbe Operation in allen beteiligten Arrays ausführen. Vergisst man eines, gehören die Werte nicht mehr zusammen, und keine Warnung weist darauf hin. Ebenso müssen alle Arrays dieselbe Anzahl von Elementen haben, und eine Funktion erhält jedes Array als eigenen Parameter.
+
+Die Engine löst das anders, wie die Folie „Das Gelände der Engine“ gleich zeigt: `terrain[i]` ist ein Element vom Strukturtyp `Point`, und `terrain[i].x` und `terrain[i].y` gehören fest zusammen. Strukturen sind Thema von Termin 8; in Labor 9 bauen Sie die parallelen Arrays der Landezonen in ein Array von Strukturen um. Bis dahin sind parallele Arrays das Mittel der Wahl.
 :::
 
 ## Arrays als Funktionsparameter
@@ -375,7 +419,7 @@ Die Schleife gibt für das Standardgelände 9 Zeilen aus, von `0: x =      0 m, 
 
 ## Übung A: Eine Messreihe auswerten
 
-**Übungsblatt 6, Aufgabe 1 a–c** · Bearbeitung 15 min · Besprechung 10 min
+**Übungsblatt 6, Aufgabe 1 a–c** · Bearbeitung 15 min · Besprechung 8 min
 
 a) Funktion: Anzahl der Werte unter einer Grenze
 b) Funktion: Index des ersten Werts über einer Grenze, sonst −1
@@ -394,6 +438,32 @@ b) Die Funktion `int erster_ueber(double werte[], int n, double grenze)` durchl�
 c) Die gegebene Funktion `index_maximum` soll den Index des ersten größten Werts liefern und hat zwei Fehler, die beide zu bestimmten falschen Ergebnissen führen. Erstens läuft die Schleife nur bis `i < n - 1` und prüft das letzte Element nie: Für `{11.2, 11.8, 12.6}` liefert sie 1 statt 2. Diese Grenze gehört zum Nachbarvergleich, nicht zum Durchlaufen aller Elemente. Zweitens wählt der Vergleich `>=` bei gleichen Werten das spätere Element: Für `{12.6, 12.6, 11.0}` liefert sie 1 statt 0. Für die Batteriespannungen des Blatts liefert die fehlerhafte Funktion zufällig das richtige Ergebnis 5, weil das Maximum weder am Ende steht noch doppelt vorkommt; gute Testfälle setzen deshalb gezielt ein Maximum ans Ende und gleiche Werte nebeneinander. Korrektur: `for (int i = 1; i < n; i++)` und `>` statt `>=`. Alle Ergebnisse mit GCC 13.3 nachgeprüft.
 
 *Typische Fehler:* `anzahl` nicht mit 0 initialisieren; in b) `return -1;` in einen `else`-Zweig innerhalb der Schleife setzen, sodass die Funktion schon nach dem ersten Element endet; in c) die Funktion nur mit der Messreihe des Blatts prüfen, für die beide Fehler unsichtbar bleiben, oder `>=` für harmlos halten, weil der Wert derselbe ist.
+:::
+
+## Muster: Auswählen in ein zweites Array
+
+```c
+int hoch[9];       // Indizes der Punkte über 1000 m
+int max_anzahl = sizeof hoch / sizeof hoch[0];   // 9
+int anzahl = 0;    // belegte Elemente von hoch
+for (int i = 0; i < n; i++) {
+    if (hoehe[i] > 1000.0 && anzahl < max_anzahl) {
+        hoch[anzahl] = i;
+        anzahl++;
+    }
+}
+// hoch: 1, 2, 7   anzahl: 3
+```
+
+- Anzahl der Elemente (9) und Anzahl belegter Elemente unterscheiden
+- `anzahl` ist der nächste freie Index; vorher `anzahl < max_anzahl` sicherstellen
+
+::: notes
+In Übung A haben Sie gezählt, wie viele Werte eine Bedingung erfüllen. Oft will man diese Werte nicht nur zählen, sondern sammeln, um sie später weiterzuverarbeiten. Dann schreibt man sie in ein zweites Array. Das Beispiel sammelt die Indizes aller Geländepunkte, die höher als 1000 m liegen: 1, 2 und 7 (mit GCC 13.3 nachgeprüft). Gespeichert werden die Indizes, nicht die Höhen, weil man aus dem Index alle zugehörigen Werte der parallelen Arrays erhält, die Weite ebenso wie die Höhe; das ist dieselbe Überlegung wie beim Maximum mit Index.
+
+Neu ist die Unterscheidung zweier Zahlen. Die Anzahl der Elemente, mit der `hoch` angelegt wurde, hier 9, ändert sich nie; das Programm bestimmt sie wie auf der Folie „Ein Array durchlaufen“ mit `sizeof`, statt die 9 ein zweites Mal hinzuschreiben. Die Variable `anzahl` zählt dagegen, wie viele Elemente bisher belegt sind. Weil die Indizes bei 0 beginnen, ist `anzahl` zugleich der Index des nächsten freien Elements: Das Programm schreibt nach `hoch[anzahl]` und erhöht danach `anzahl`. Die Elemente ab Index `anzahl` sind nicht belegt und enthalten unbestimmte Werte. Schleifen über das Ergebnis laufen deshalb bis `anzahl`, nicht bis 9.
+
+Vor jedem Schreiben muss feststehen, dass `anzahl < max_anzahl` gilt. Das Beispiel prüft es mit einer Abfrage. Ebenso gut ist eine Begründung, warum es nicht mehr Treffer als Elemente geben kann: Hier sind es höchstens 9 Punkte, die Abfrage greift also nie. Ist das Ergebnisarray aber kleiner als die Eingabe, verhindert sie, dass das Programm hinter das Array schreibt. In Labor 6 sammeln Sie mit diesem Muster die ebenen Abschnitte des Geländes in drei parallelen Arrays; dort übernimmt die vorgegebene Konstante `GELAENDE_MAX` die Rolle der 9.
 :::
 
 ## Strings: Text als `char`-Array
@@ -473,6 +543,31 @@ Weil ein String sein Ende selbst markiert, durchläuft man ihn mit einer Schleif
 Für die Ausgabe eines Strings dient die Umwandlungsangabe `%s`, die Termin 2 angekündigt hat. `printf` erhält dabei das Array, gibt Zeichen für Zeichen aus und hört beim Nullzeichen auf. Feldbreite und Ausrichtung funktionieren wie bei Zahlen: `%8s` füllt links mit Leerzeichen auf acht Zeichen auf, `%-8s` rechts. `printf("[%8s|%-8s]", "Mars", "Mars")` gibt `[    Mars|Mars    ]` aus.
 
 Diese Folie zeigt auch, wie `strlen` intern arbeiten kann: Eine Schleife zählt, bis sie auf `'\0'` trifft, zum Beispiel `int n = 0; while (t[n] != '\0') { n++; }`. Fehlt das Nullzeichen, laufen solche Schleifen, `strlen` und `%s` über das Ende des Arrays hinaus. `printf` gibt dann weiter aus, was hinter dem Array im Speicher steht, bis es zufällig auf ein Byte 0 trifft oder das Programm abstürzt. Das ist wieder undefiniertes Verhalten, derselbe Fehlertyp wie bei Heartbleed: Lesen über das Ende eines Arrays hinaus.
+:::
+
+## Strings an Funktionen übergeben
+
+```c
+int position(char t[], char c) {
+    for (int i = 0; t[i] != '\0'; i++) {
+        if (t[i] == c) {
+            return i;      // erstes Vorkommen
+        }
+    }
+    return -1;             // nicht enthalten
+}
+// position("Scan the Planet", ' ') liefert 4
+```
+
+- Lesen: keine Anzahl nötig, das `'\0'` markiert das Ende.
+- Neuen Text erzeugen: Die Funktion braucht die Größe des Arrays.
+
+::: notes
+Ein String lässt sich wie jedes Array an eine Funktion übergeben; der Parameter heißt `char t[]`. Ein Unterschied zu Arrays aus Zahlen fällt auf: Die Funktion braucht keine Anzahl. Bei `mittelwert` musste `n` mitgegeben werden, weil die Funktion sonst nicht weiß, wo das Array endet. Ein String trägt sein Ende selbst in sich, das Nullzeichen. Die Funktion läuft deshalb Zeichen für Zeichen, bis sie es erreicht, wie auf der vorigen Folie. Das Beispiel verbindet das mit der Suche aus Übung A b): Es liefert den Index des ersten Vorkommens eines Zeichens oder −1. `position("Scan the Planet", ' ')` liefert 4, `position("Mars", 'x')` liefert −1 (mit GCC 13.3 nachgeprüft); als Argument kann ein Stringliteral oder ein eigenes `char`-Array stehen.
+
+Das gilt nur, solange die Funktion liest und der String sicher mit `'\0'` endet. Fehlt das Nullzeichen, läuft die Schleife über das Ende des Arrays hinaus: undefiniertes Verhalten. Ein Unterschied zwischen den beiden Argumenten zählt, sobald die Funktion Zeichen ändert. `char t[] = "Mars";` legt ein eigenes Array an und kopiert die Zeichen hinein; diese Kopie darf geändert werden, wie `'_'` auf der vorigen Folie. Ein direkt übergebenes Stringliteral ist dagegen das Original im Programm und darf nur gelesen werden. Schreibt die Funktion hinein, ist das undefiniertes Verhalten; GCC 13.3 übersetzt das mit `-Wall -Wextra` ohne Meldung, das Programm bricht unter Linux mit „Segmentation fault“ ab. Termin 8 zeigt, wie `const` im Funktionskopf festhält, dass eine Funktion nur liest.
+
+Einzelne Zeichen eines vorhandenen Strings zu ersetzen geht ohne Größe, denn das Ende ist bekannt. Soll die Funktion dagegen einen neuen Text erzeugen, etwa eine Meldung zusammensetzen, nützt das Nullzeichen nichts: Es steht ja noch gar nicht fest, und die Funktion muss wissen, wie viel Platz sie hat. Dann gehört die Größe des Arrays als Parameter dazu. Genau so arbeitet `snprintf`, das gleich folgt, und so ist auch die Funktion `balken` in Labor 6, Teil A aufgebaut.
 :::
 
 ## Was mit Strings nicht geht
@@ -560,7 +655,7 @@ In der Praxis rundet man oft auf, etwa auf 32 Elemente. Speicher ist selbst in e
 
 ## Übung B: Strings
 
-**Übungsblatt 6, Aufgabe 2 a–c** · Bearbeitung 15 min · Besprechung 10 min
+**Übungsblatt 6, Aufgabe 2 a–c** · Bearbeitung 15 min · Besprechung 8 min
 
 a) `sizeof` und `strlen` für fünf Definitionen bestimmen
 b) Eine Akkumeldung mit `snprintf`: Format und nötige Arraygröße
@@ -586,7 +681,7 @@ c) Das Array `kopie[3]` ist zu klein für `"R47"`, das mit Nullzeichen 4 Element
 - Array: $n$ Elemente gleichen Typs, lückenlos; Indizes 0 bis $n-1$
 - Adresse von `a[i]`: Start $+\ i\,\cdot$ Elementgröße; C prüft keine Grenzen
 - Zugriff außerhalb: undefiniertes Verhalten; Grenzen selbst prüfen, `i < n`
-- Muster: Summe, Maximum mit Index, Nachbarn mit `i < n - 1`
+- Muster: Summe, Maximum mit Index, Nachbarn mit `i < n - 1`, Auswählen
 - An Funktionen: Array ohne Anzahl plus Anzahl `n`; die Funktion arbeitet auf dem Original
 - String: `char`-Array mit `'\0'`; $n$ Zeichen brauchen $n + 1$ Elemente
 - `strlen` zählt Zeichen, `sizeof` misst das Array; `snprintf` mit `sizeof` kürzt sicher
@@ -595,7 +690,7 @@ c) Das Array `kopie[3]` ist zu klein für `"R47"`, das mit Nullzeichen 4 Element
 ::: notes
 Fassen wir zusammen. Ein Array speichert eine feste Anzahl von Elementen gleichen Typs lückenlos hintereinander. Die Indizes laufen von 0 bis $n-1$, weil der Index den Abstand vom Anfang in Elementen angibt; die Adresse eines Elements ist Startadresse plus Index mal Elementgröße. C prüft bei dieser Rechnung nicht, ob der Index gültig ist. Ein Zugriff außerhalb der Grenzen ist undefiniertes Verhalten. Das war die Antwort auf die Einstiegsfrage: Das Programm liest einfach den Speicher hinter dem Array. Grenzen prüft deshalb das Programm selbst, und Schleifen über alle Elemente schreibt man mit `i < n`.
 
-Arrays verarbeitet man mit Mustern: Summe und Mittelwert, Maximum mit Index und Vergleich benachbarter Elemente, bei dem die Schleife wegen des Zaunpfahls nur bis $n - 2$ läuft. Solche Muster schreibt man als Funktionen. Sie erhalten das Array ohne Anzahl und die Länge als eigenen Parameter, und weil keine Kopie der Elemente übergeben wird, arbeiten sie auf dem Original.
+Arrays verarbeitet man mit Mustern: Summe und Mittelwert, Maximum mit Index, Vergleich benachbarter Elemente, bei dem die Schleife wegen des Zaunpfahls nur bis $n - 2$ läuft, und Auswählen in ein zweites Array, bei dem man die Anzahl belegter Elemente getrennt führt. Solche Muster schreibt man als Funktionen. Sie erhalten das Array ohne Anzahl und die Anzahl der Elemente als eigenen Parameter, und weil keine Kopie der Elemente übergeben wird, arbeiten sie auf dem Original.
 
 Ein String ist ein `char`-Array, dessen Text mit dem Nullzeichen endet. Für $n$ Zeichen braucht er $n + 1$ Elemente. `strlen` zählt die Zeichen vor dem Nullzeichen, `sizeof` liefert die Größe des Arrays. Strings durchläuft man bis zum Nullzeichen, gibt sie mit `%s` aus und setzt Meldungen mit `snprintf` zusammen, das mit der Arraygröße nie über das Ende schreibt und eine Kürzung über den Rückgabewert anzeigt. Die nötige Größe bestimmt man, indem man den längsten möglichen Text zählt und eins addiert.
 :::
