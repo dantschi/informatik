@@ -48,7 +48,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | 4 | 4 | Treibstoff-Vorhersage: Vorflugprognose mit Schleifen | Schleifen | 2 | [Anleitung](labs/lab_04_treibstoff_vorhersage.pdf) · [Lösung](labs/lab_04_treibstoff_vorhersage-musterloesung.pdf) | [ZIP](labs/lab_04_treibstoff_vorhersage-startcode.zip) |
 | 5 | 5 | Refactoring: Physikfunktionen in ein eigenes Modul, Regler nach Bremsweg | Funktionen | 2 | [Anleitung](labs/lab_05_flugcomputer.pdf) · [Lösung](labs/lab_05_flugcomputer-musterloesung.pdf) | [ZIP](labs/lab_05_flugcomputer-startcode.zip) |
 | 6 | 6 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden | Arrays & Strings | 2 | [Anleitung](labs/lab_06_scan_the_planet.pdf) · [Lösung](labs/lab_06_scan_the_planet-musterloesung.pdf) | [ZIP](labs/lab_06_scan_the_planet-startcode.zip) |
-| 7 | 7 | Sanftes Aufsetzen: Ausgabeparameter und Schubrampe über Zeiger | Zeiger (Teil 1) | 2 | — | — |
+| 7 | 7 | Sanftes Aufsetzen: Ausgabeparameter und Schubrampe über Zeiger | Zeiger (Teil 1) | 2 | [Anleitung](labs/lab_07_sanftes_aufsetzen.pdf) · [Lösung](labs/lab_07_sanftes_aufsetzen-musterloesung.pdf) | [ZIP](labs/lab_07_sanftes_aufsetzen-startcode.zip) |
 | 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | — | — |
 | 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | — | — |
 | 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | — | — |

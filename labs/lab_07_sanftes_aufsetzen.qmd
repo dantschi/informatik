@@ -1,0 +1,718 @@
+---
+title: "Labor 7: Sanftes Aufsetzen"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Seit Labor 1 schreibt Ihre Steuerung mit `*out_power = 5;` in eine Variable der Engine, ohne deren Namen zu kennen. Seit Termin 7 wissen Sie, wie das geht: Die Engine übergibt die Adresse ihrer Variablen, und Ihre Steuerung schreibt über diese Adresse. Heute schreiben Sie selbst Funktionen, die so arbeiten. Zum Einstieg rechnet ein kleines eigenständiges Programm die Rohwerte eines Analog-Digital-Umsetzers in Spannungen um; die Funktion liefert zwei Ergebnisse über Ausgabeparameter und meldet mit dem Rückgabewert, ob der Rohwert gültig war (Teil A). Danach bauen Sie die Suche nach der Landezone aus Labor 6 in eine solche Funktion um und weisen mit einem Regressionstest nach, dass sich am Flug nichts ändert (Teil B). Zum Schluss erhält der Regler eine Schubrampe: Eine Funktion führt die Schubstufe über einen Zeiger schrittweise an die gewünschte Stufe heran, statt sie springen zu lassen. Ob die Sonde damit auch sanfter aufsetzt, messen Sie (Teil C).
+
+Nach diesem Labor können Sie
+
+- Funktionen mit Ausgabeparametern und einem Rückgabewert als Status schreiben und aufrufen, also Adressen mit `&` übergeben und über `*` schreiben, und begründen, warum die Ausgabeparameter bei einem Fehler unverändert bleiben,
+- Adressen mit `%p` ausgeben und an einem Speicherbild erklären, warum eine Funktion, die nur eine Kopie einer Adresse erhält, trotzdem eine Variable des Aufrufers ändert,
+- einen Zeiger, den eine Funktion als Parameter erhalten hat, an eine weitere Funktion weitergeben und vergessene oder überzählige `&` und `*` an Compilermeldungen und am Verhalten erkennen,
+- einen Umbau mit Kontrollausgaben und Regressionstest absichern und die Wirkung einer Änderung am Regler messen und physikalisch begründen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand prüfen, Ausgaben sichern, Speicherbild zu `*out_power` | zu Hause, ca. 25 min |
+| A | Eigenständiges Programm: Analog-Digital-Umsetzer | 19 min |
+| B | Landezone über Ausgabeparameter, Regressionstest | 24 min |
+| C | Schubrampe | 21 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre Dateien `student_control.c` und `lander_physik.c` aus Labor 6, das Startcode-Paket [lab_07_sanftes_aufsetzen-startcode.zip](lab_07_sanftes_aufsetzen-startcode.zip) und Termin 7 der Vorlesung (Adressen und Adressoperator `&`, Ausgabe mit `%p`, Zeigervariablen, Dereferenzierung `*`, Speicherbilder, Nullzeiger, Zeiger als Parameter, Ausgabeparameter, Rückgabewert als Status, Array-Parameter als Zeiger). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 6. In Szenario 0 startet die Sonde bei $x = 3000\,\mathrm{m}$ in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone von $2500$ bis $3500\,\mathrm{m}$ in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Szenario 4 hat denselben Startzustand, aber ein anderes Gelände mit drei ebenen Abschnitten; die Sonde startet dort über einem Hang. Schubstufe $p$ (0 bis 5) beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ nach oben und verbraucht $p\,\mathrm{l/s}$; die Fallbeschleunigung beträgt $g = 3{,}711\,\mathrm{m/s^2}$. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$ und ruft Ihre Steuerung vor jedem Schritt auf. Als Landung zählt ein Aufsetzen auf einem ebenen Abschnitt von mindestens $500\,\mathrm{m}$ Breite mit weniger als $40\,\mathrm{m/s}$ Vertikal- und weniger als $20\,\mathrm{m/s}$ Horizontalgeschwindigkeit.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_07_sanftes_aufsetzen-startcode.zip](lab_07_sanftes_aufsetzen-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 6, etwa nach `C:\DHBW\Info1`.
+2. Kopieren Sie Ihre eigenen Dateien `student_control.c` und `lander_physik.c` aus Labor 6 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferten Dateien, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_07_sanftes_aufsetzen/starter
+   cp ../../lab_06_scan_the_planet/starter/student_control.c .
+   cp ../../lab_06_scan_the_planet/starter/lander_physik.c .
+   ```
+
+   Kopieren Sie `lander_physik.h` **nicht**. Das Paket enthält eine ergänzte Fassung mit der neuen Funktion `finde_landezone`; die Deklarationen aus Labor 5 und 6 sind darin unverändert. Steht in Ihrer `lander_physik.c` die Funktion `bremszeit` aus der Zusatzaufgabe von Labor 5, übertragen Sie ihre Deklaration mit Spezifikation aus Ihrer alten `lander_physik.h` in die neue, unter die vorgegebenen Deklarationen.
+3. Übersetzen Sie Ihren Stand mit dem Befehl aus Labor 6 und sichern Sie die Ausgaben von Szenario 0, 1 und 4. Sie zeigen, ob Ihr Stand vollständig ist, und dienen in Teil B als Vergleich für den Regressionstest und in Teil C als Vergleich für die Schubrampe:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation > vorher_sz0.txt
+   ./lander --ohne-animation --szenario 1 > vorher_sz1.txt
+   ./lander --ohne-animation --szenario 4 > vorher_sz4.txt
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows lautet der Programmaufruf `.\lander.exe --ohne-animation > vorher_sz0.txt`. Erzeugen Sie die Dateien im Terminal von VS Code, das Sie auch im Labor verwenden (Labor 5, Teil C). Ihr Stand aus Labor 6 ist vollständig, wenn er ohne Meldung übersetzt und `vorher_sz0.txt` so beginnt und endet (die Zeilen dazwischen sind hier ausgelassen):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+     Brenndauer bei Vollgas: 300.0 s
+     Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
+   Gelaendeanalyse: 9 Punkte, ebene Abschnitte: 1
+     2500 ... 3500 m in  100 m Hoehe, 1000 m breit
+   Landezone 2500-3500 m, Hoehe 100 m
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0
+   ...
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 66.3 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -22.0 | Fuel: 1276
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   `vorher_sz1.txt` endet ebenso, aber mit `Fuel: 76`. `vorher_sz4.txt` endet mit
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   >>> CRASH! <<<
+   Grund: Landezone verfehlt.
+   Endzustand nach 59.8 s: x = 3000 m | H: 533 m | H-Speed: 0.0 | V-Speed: -21.9 | Fuel: 1300
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Ausgaben aus den Zusatzaufgaben früherer Labore enthalten die erwarteten Ausgaben dieses Blatts nicht; entfernen Sie sie oder kommentieren Sie sie aus, bevor Sie vergleichen. Weicht eine der gezeigten Zeilen ab, fehlt eine, oder lässt sich Ihr Stand nicht übersetzen, ist er unvollständig. Verwenden Sie dann die beiden mitgelieferten Dateien `student_control.c` und `lander_physik.c` aus dem ZIP-Archiv: Sie sind der Aufholstand, also der Pflichtstand von Labor 6, und enthalten zusätzlich TODOs für dieses Labor. Erzeugen Sie die drei Dateien `vorher_sz…` danach mit dem Aufholstand neu.
+4. **Speicherbild zu `*out_power`.** So ruft die Engine Ihre Steuerung in jedem Schritt auf (Ausschnitt aus `run_simulation()` in `mars_lander_engine.c`, gekürzt):
+
+   ```c
+   for (;;) {
+       int req_power = s.power, req_angle = s.angle;  // zuletzt gültige Stellwerte
+       student_control_logic(s.x, s.y, s.hs, s.vs, s.fuel,
+                             &req_power, &req_angle);
+       // Stellwerte auf den zulässigen Bereich begrenzen
+       if (req_power > 5) { req_power = 5; }
+       if (req_power < 0) { req_power = 0; }
+       // ... Winkel und Treibstoff ebenso ...
+       s.power = req_power;
+       // ... Physik: Stufe s.power beschleunigt die Sonde ...
+   }
+   ```
+
+   In `s.power` merkt sich die Engine die Schubstufe, mit der sie rechnet. Zeichnen Sie ein Speicherbild mit Name, Adresse, Wert und Pfeil (Termin 7) für den Moment, in dem Ihre Steuerung im Schritt bei $t = 18{,}7\,\mathrm{s}$ die Zeile `*out_power = 5;` ausführt; vorher war die Stufe 0. Tragen Sie `req_power` im Stack-Frame von `run_simulation` und `vs` und `out_power` im Stack-Frame von `student_control_logic` ein, mit frei gewählten Adressen. Beantworten Sie damit:
+
+   a) Welchen Wert haben `out_power` und `*out_power` unmittelbar vor der Zuweisung, und welche Variable ändert die Zuweisung?
+
+   b) Angenommen, Ihr Regler weist im nächsten Schritt nichts zu. Welche Stufe zeigt die Telemetrie dann, und warum?
+
+   c) Was würde `out_power = 5;` ohne Stern ändern, und was nicht?
+
+5. Lesen Sie Teil A und rechnen Sie mit der Formel dort von Hand aus, welche Spannung und welcher Anteil zu den Rohwerten 300 und 1023 gehören.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Vorbereitung**
+
+Speicherbild beim Ausführen von `*out_power = 5;` bei $t = 18{,}7\,\mathrm{s}$ (Adressen frei gewählt; `vs` ist die Vertikalgeschwindigkeit dieses Schritts). „Engine“ steht für den Stack-Frame von `run_simulation`, „Steuerung“ für den von `student_control_logic`:
+
+| Frame | Name | Typ | Adresse | Wert vorher | Wert nachher |
+|-----------|-------------|----------|----------|----------------------------------|-------------|
+| Engine | `req_power` | `int` | `0x1000` | `0` | `5` |
+| Steuerung | `vs` | `double` | `0x2010` | `-69.4` | `-69.4` |
+| Steuerung | `out_power` | `int *` | `0x2028` | `0x1000`, Pfeil auf `req_power` | `0x1000` |
+
+a) `out_power` enthält die Adresse von `req_power`, im Bild `0x1000`; `*out_power` ist das Objekt an dieser Adresse, also `req_power` mit dem Wert 0. Die Zuweisung schreibt 5 an diese Adresse und ändert damit `req_power` im Frame der Engine; `out_power` selbst bleibt unverändert. Nach der Rückkehr liest die Engine `req_power`, begrenzt den Wert auf 0 bis 5 und übernimmt ihn in `s.power`. Die Steuerung hat damit eine Variable eines anderen Programmteils geändert, ohne ihren Namen zu kennen, nur über die Adresse. Die Adresse selbst kam als Wert in den Parameter `out_power`: C übergibt auch hier eine Kopie, nur ist der kopierte Wert eine Adresse (Referenzübergabe, in C nachgebildet).
+
+b) Die Telemetrie zeigt wieder 5. Vor jedem Aufruf belegt die Engine `req_power` mit `s.power` vor, also mit der zuletzt gültigen Stufe. Weist die Steuerung nichts zu, bleibt dieser Wert stehen, und die Telemetrie gibt mit `*out_power` genau ihn aus. Darauf beruht seit Labor 3 die Hysterese: Zwischen den Schwellwerten bleibt der Schaltzustand erhalten. Im tatsächlichen Flug weist der Regler bei $18{,}8\,\mathrm{s}$ übrigens wieder 5 zu, weil die Sonde noch schneller als $30\,\mathrm{m/s}$ sinkt; das Ergebnis ist dasselbe.
+
+c) `out_power = 5;` änderte nur den Parameter `out_power`, die Kopie der Adresse im Frame der Steuerung; `req_power` bliebe unverändert, die Sonde bekäme also keinen Schub. Danach enthielte `out_power` keine gültige Adresse mehr, und das `printf` der Telemetrie mit `*out_power` griffe auf die „Adresse“ 5 zu. Das ist undefiniertes Verhalten; im Versuch mit GCC 13.3 unter Linux endete das Programm mit einem Speicherzugriffsfehler (`Segmentation fault`). So weit kommt es aber meist nicht: GCC 13 warnt `assignment to 'int *' from 'int' makes pointer from integer without a cast`, GCC ab Version 14 (aktuelle w64devkit-Versionen) und Clang brechen mit einem Fehler ab.
+
+Handrechnung zu Teil A: Eine Stufe ist $4{,}096\,\mathrm{V} / 1024 = 4\,\mathrm{mV}$ breit. Rohwert 300 ergibt $300 \cdot 4\,\mathrm{mV} = 1{,}200\,\mathrm{V}$ und $300 / 1024 \approx 29{,}3\,\%$, Rohwert 1023 ergibt $4{,}092\,\mathrm{V}$ und $1023/1024 \approx 99{,}9\,\%$.
+:::
+
+Teil A bearbeiten Sie in `adc.c`, Teil B in `lander_physik.c` und `student_control.c`, Teil C in `student_control.c`. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihren eigenen Dateien.
+
+## Arbeitsweise im Labor
+
+Sie arbeiten wie in den Laboren 1 bis 6 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in den Dateien einer Person; die andere Person übernimmt am Ende `student_control.c` und `lander_physik.c` in ihr eigenes Paket, denn Labor 8 baut auf beiden auf. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+
+## Teil A: Analog-Digital-Umsetzer
+
+Ein Mikrocontroller misst Spannungen mit einem Analog-Digital-Umsetzer (ADC, analog-to-digital converter) mit 10 Bit Auflösung. Der Umsetzer liefert für jede Messung einen ganzzahligen **Rohwert** von 0 bis $2^{10} - 1 = 1023$. Für dieses Labor gilt ein idealer Umsetzer mit der Referenzspannung $U_\text{ref} = 4{,}096\,\mathrm{V}$ (Annahme, gewählt, weil eine Stufe dann genau $4\,\mathrm{mV}$ breit ist): Er teilt den Bereich von 0 bis $U_\text{ref}$ in 1024 gleich breite Stufen, und der Rohwert $N$ steht für die Stufe von $N \cdot 4\,\mathrm{mV}$ bis $(N+1) \cdot 4\,\mathrm{mV}$. Das Programm gibt die untere Grenze der Stufe und den Anteil am Messbereich aus:
+$$
+U = N \cdot \frac{U_\text{ref}}{1024}, \qquad \text{Anteil} = \frac{N}{1024} \cdot 100\,\%.
+$$
+Rohwerte außerhalb von 0 bis 1023 kann der Umsetzer nicht liefern; kommen sie trotzdem an, etwa nach einem Übertragungsfehler, muss das Programm sie zurückweisen.
+
+Die Umrechnung liefert zwei Ergebnisse, Spannung und Anteil, und muss zusätzlich melden, ob der Rohwert gültig war. Ein Rückgabewert reicht dafür nicht. Die Funktion `adc_umrechnen` gibt deshalb wie `scanf` den Status als Rückgabewert zurück und schreibt die Ergebnisse über zwei **Ausgabeparameter**, also über Adressen von Variablen des Aufrufers. Ihre Spezifikation steht über der Funktion in `adc.c`:
+
+```c
+// Rechnet einen Rohwert in Spannung und Anteil am Messbereich um.
+// Eingabe:      roh       Rohwert des Umsetzers
+// Ausgaben:     *spannung Spannung in V: roh * U_REF / STUFEN
+//               *prozent  Anteil am Messbereich in %: roh * 100.0 / STUFEN
+// Rückgabe:     1, wenn 0 <= roh <= STUFEN - 1 (gültiger Rohwert);
+//               sonst 0, und *spannung und *prozent bleiben unverändert.
+// Vorbedingung: spannung und prozent zeigen auf double-Variablen des
+//               Aufrufers (nicht geprüft)
+int adc_umrechnen(int roh, double *spannung, double *prozent);
+```
+
+`STUFEN` (1024) und `U_REF` (4.096) sind am Anfang der Datei als Konstanten festgelegt. Öffnen Sie in VS Code den Ordner `lab_07_sanftes_aufsetzen/starter`. Das Gerüst lässt sich übersetzen; die Schritte sind im Code als TODO A1 bis A3 markiert. Übersetzt und gestartet wird das Programm allein, ohne Engine (Windows: `.\adc.exe`):
+
+```bash
+gcc -std=c17 -Wall -Wextra adc.c -o adc
+./adc
+```
+
+Das Gerüst meldet jeden Testwert als ungültig, weil `ok` in `main` noch fest 0 ist.
+
+1. **Umrechnen (TODO A1).** Schreiben Sie den Rumpf von `adc_umrechnen` nach der Spezifikation. Prüfen Sie zuerst den Rohwert; ist er ungültig, geben Sie sofort 0 zurück. Sonst schreiben Sie die beiden Ergebnisse an die Adressen in `spannung` und `prozent` und geben 1 zurück. Löschen Sie die Zeilen mit `(void)`.
+2. **Aufrufen (TODO A2).** Rufen Sie in der Schleife von `main` die Funktion für `rohwerte[i]` mit den Adressen von `spannung` und `prozent` auf und speichern Sie den Rückgabewert in `ok` statt der vorläufigen 0. Die Ausgabe je nach `ok` ist vorgegeben.
+3. Übersetzen Sie ohne Warnung und starten Sie. Die ersten Zeilen der Ausgabe lauten
+
+   ```text
+   ADC: 1024 Stufen, U_ref = 4.096 V, Stufenbreite 4.0 mV
+   Rohwert   512: 2.048 V,  50.0 %
+   Rohwert  1023: 4.092 V,  99.9 %
+   Rohwert  1024: ungueltig, Anzeige bleibt 4.092 V
+   Rohwert     0: 0.000 V,   0.0 %
+   Rohwert    -1: ungueltig, Anzeige bleibt 0.000 V
+   Rohwert   300: 1.200 V,  29.3 %
+   ```
+
+4. **Adressen ausgeben (TODO A3).** Schreiben Sie den Rumpf der Funktion `zeige_adresse`: Sie gibt mit der ersten der beiden Zeilen unten den Wert ihres Parameters `p` aus, also die Adresse, die sie erhalten hat, und mit der zweiten die Adresse von `p` selbst. Geben Sie in `main` hinter der Schleife zuerst mit dem dritten Formatstring die Adresse von `spannung` aus und rufen Sie dann `zeige_adresse` mit dieser Adresse auf:
+
+   ```c
+   "zeige_adresse: p         = %p\n"
+   "zeige_adresse: &p        = %p\n"
+   "main:          &spannung = %p\n"
+   ```
+
+   `%p` erwartet einen Zeiger vom Typ `void *`; wandeln Sie jede Adresse deshalb mit `(void *)` um, etwa `(void *)&spannung`. Ohne die Umwandlung warnt GCC nur mit der zusätzlichen Option `-pedantic`. Die drei neuen Zeilen sehen etwa so aus (Beispiel aus einem Lauf unter Linux):
+
+   ```text
+   main:          &spannung = 0x7fff63c5bfe0
+   zeige_adresse: p         = 0x7fff63c5bfe0
+   zeige_adresse: &p        = 0x7fff63c5bfb8
+   ```
+
+   Ihre Adressen sind andere, die Schreibweise hängt vom System ab, und auf vielen Systemen ändern sich die Adressen bei jedem Start. Vergleichen Sie deshalb nur, welche Zeilen übereinstimmen.
+
+a) Lassen Sie beim Aufruf von `adc_umrechnen` probeweise das `&` vor `spannung` weg und übersetzen Sie. Was meldet der Compiler, und woher weiß er, dass hier etwas nicht stimmt? Stellen Sie das `&` wieder her.
+
+b) Bei den Rohwerten 1024 und $-1$ bleiben `spannung` und `prozent` unverändert, und die Ausgabe zeigt den letzten gültigen Wert. Woran erkennt `main`, dass die Werte nicht neu sind? Warum ist es sinnvoll, dass die Funktion bei einem Fehler nichts schreibt? Wo im Mars Lander verhält sich ein Wert genauso?
+
+c) Welche Zeilen der Ausgabe prüfen die Grenzen des gültigen Bereichs? Welche Zeilen würden sich ändern, wenn Ihre Prüfung `roh > STUFEN` statt `roh > STUFEN - 1` lautete, und welche bei `roh <= 0` statt `roh < 0`? *Falls Zeit:* Warum zeigt der größte Rohwert 1023 nicht $4{,}096\,\mathrm{V}$?
+
+d) Warum zeigen die Zeilen `main: &spannung` und `zeige_adresse: p` dieselbe Adresse, die Zeile `zeige_adresse: &p` aber eine andere? Was bedeutet das für die Aussage, C kenne nur die Wertübergabe?
+
+e) *Falls Zeit:* Ein anderer Aufrufer braucht nur die Spannung und übergibt für `prozent` den Nullzeiger `NULL`. Was geschähe in Ihrer Funktion? Wie müssten Spezifikation und Code geändert werden, damit dieser Aufruf erlaubt ist?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Rumpf von `adc_umrechnen`, Ergänzungen in `zeige_adresse` und `main` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+int adc_umrechnen(int roh, double *spannung, double *prozent) {
+    if (roh < 0 || roh > STUFEN - 1) {
+        return 0;                  // ungültig: nichts schreiben
+    }
+    *spannung = roh * U_REF / STUFEN;        // in V
+    *prozent = roh * 100.0 / STUFEN;         // in %; 100.0, nicht 100
+    return 1;
+}
+
+void zeige_adresse(double *p) {
+    printf("zeige_adresse: p         = %p\n", (void *)p);
+    printf("zeige_adresse: &p        = %p\n", (void *)&p);
+}
+```
+
+```c
+        int ok = adc_umrechnen(rohwerte[i], &spannung, &prozent);
+```
+
+```c
+    printf("main:          &spannung = %p\n", (void *)&spannung);
+    zeige_adresse(&spannung);
+```
+
+In `*spannung = …` ist `*` die Dereferenzierung: Geschrieben wird nicht in den Parameter, sondern in die Variable von `main`, deren Adresse er enthält. `roh * U_REF` ist schon ein `double`, weil `U_REF` eine Gleitkommakonstante ist; beim Anteil sorgt `100.0` aus der Spezifikation dafür, dass nicht ganzzahlig dividiert wird. Mit `roh * 100 / STUFEN` rechnete das Programm mit `int`, schnitte ab und zeigte `29.0 %` statt `29.3 %` und `99.0 %` statt `99.9 %` (Termin 2). Die Handrechnung aus der Vorbereitung stimmt mit den Zeilen für 300 und 1023 überein.
+
+a) GCC 13.3 bricht ab: `error: incompatible type for argument 2 of 'adc_umrechnen'` mit dem Hinweis `expected 'double *' but argument is of type 'double'`; Clang 18 schlägt ausdrücklich vor: `take the address with &`. Der Compiler kennt den Typ des Parameters, `double *`, aus der Definition der Funktion oberhalb von `main`, und `spannung` hat den Typ `double`. Bei `scanf` fällt derselbe Fehler nur als Warnung auf (`format '%d' expects argument of type 'int *'`), weil die Typen der Argumente hinter dem Formatstring nicht im Prototyp von `scanf` stehen; GCC prüft sie nur anhand des Formatstrings.
+
+b) `main` wertet den Rückgabewert aus: Nur bei `ok == 1` sind `spannung` und `prozent` neu. Schreibt die Funktion im Fehlerfall nichts, behält der Aufrufer seinen letzten gültigen Wert, wie die Anzeige eines Messgeräts, die bei einer gestörten Messung den alten Wert stehen lässt, statt eine sinnlose Zahl wie $4{,}096\,\mathrm{V}$ oder $-0{,}004\,\mathrm{V}$ anzuzeigen. Der Aufrufer entscheidet selbst, wie er mit dem Fehler umgeht. Genauso verhält sich `scanf`: Scheitert eine Umwandlung, bleibt die Variable unverändert, und der Rückgabewert zeigt es an (Labor 2). Im Mars Lander verhält sich `*out_power` so: Weist die Steuerung nichts zu, bleibt der zuletzt gültige Stellwert erhalten (Vorbereitung, Frage b).
+
+c) Die Zeilen für 1023 und 1024 prüfen die obere Grenze (größter gültiger und kleinster ungültiger Wert), die Zeilen für 0 und $-1$ die untere. Mit `roh > STUFEN` würde 1024 angenommen: `Rohwert  1024: 4.096 V, 100.0 %`. Mit `roh <= 0` würde 0 abgewiesen: `Rohwert     0: ungueltig, Anzeige bleibt 4.092 V`, und die Zeile für $-1$ zeigte dann ebenfalls `4.092 V`. Beides wurde mit GCC 13.3 geprüft. Der größte Rohwert 1023 steht für die oberste Stufe von $4{,}092$ bis $4{,}096\,\mathrm{V}$; das Programm gibt ihre untere Grenze aus. Für $U_\text{ref}$ selbst bräuchte der Umsetzer den Rohwert 1024, den es mit 10 Bit nicht gibt.
+
+d) `zeige_adresse` erhält beim Aufruf `zeige_adresse(&spannung)` die Adresse von `spannung` als Wert in ihren Parameter `p`. Deshalb zeigen `&spannung` in `main` und `p` dieselbe Adresse. `p` ist aber eine eigene Variable im Stack-Frame von `zeige_adresse`, mit einer eigenen Adresse `&p`; sie enthält eine Kopie der Adresse. C übergibt also auch hier einen Wert, eben eine Adresse. Über diese Kopie erreicht die Funktion trotzdem das Original, weil beide Kopien auf dasselbe Objekt zeigen. Die sogenannte Referenzübergabe (Call-by-Reference) wird so in C nachgebildet. Dass sich die Adressen von Start zu Start ändern, liegt daran, dass viele Betriebssysteme den Speicher eines Programms bei jedem Start an eine andere, zufällige Stelle legen, um Angriffe zu erschweren; im Versuch unter Linux war das so.
+
+e) `*prozent = …` dereferenzierte den Nullzeiger. Das ist undefiniertes Verhalten; im Versuch mit GCC 13.3 unter Linux endete das Programm mit einem Speicherzugriffsfehler. Soll der Aufruf erlaubt sein, muss die Spezifikation es sagen, etwa „prozent darf NULL sein; dann wird kein Anteil geliefert“, und der Code muss vor dem Schreiben prüfen:
+
+```c
+    if (prozent != NULL) {
+        *prozent = roh * 100.0 / STUFEN;
+    }
+```
+
+*Typische Fehler:* `spannung = roh * U_REF / STUFEN;` ohne `*` versucht, dem Zeiger eine Zahl zuzuweisen; GCC bricht ab mit `incompatible types when assigning to type 'double *' from type 'double'`. Wer die Ergebnisse vor der Prüfung schreibt und erst danach 0 zurückgibt, sieht `Anzeige bleibt 4.096 V` bei 1024 und `Anzeige bleibt -0.004 V` bei $-1$: Der Rückgabewert stimmt, aber die Ausgabeparameter sind entgegen der Spezifikation verändert. `(void *)spannung` statt `(void *)&spannung` in `main` versucht, eine Gleitkommazahl in einen Zeiger umzuwandeln; GCC meldet `cannot convert to a pointer type`. `%d` statt `%p` für eine Adresse ist eine falsche Umwandlungsangabe, GCC warnt mit `-Wall`, die Ausgabe ist undefiniert.
+:::
+
+## Teil B: Landezone über Ausgabeparameter
+
+In Labor 6 haben Sie die Landezone in `student_init()` gewählt und Grenzen und Höhe direkt in die Variablen `zone_links`, `zone_rechts` und `zone_hoehe` geschrieben. Diese Suche wird jetzt eine eigene Funktion im Modul `lander_physik`, wie `gelaende_hoehe` aus Labor 6: Sie rechnet nur, gibt nichts aus und erhält das Gelände als Parameter. Da sie drei Werte und eine Erfolgsmeldung liefern muss, schreibt sie wie `adc_umrechnen` die Ergebnisse über Ausgabeparameter und meldet mit dem Rückgabewert, ob es eine Landezone gibt. Ihre Deklaration mit Spezifikation steht in der ergänzten Datei `lander_physik.h`:
+
+```c
+// Labor 7: Landezone im Gelände suchen.
+// Eingaben:     gelaende  Array der Geländepunkte von links nach rechts,
+//                         etwa terrain
+//               n         Anzahl der Punkte in gelaende, etwa
+//                         terrain_points
+// Ausgaben:     *links    linke Grenze der Landezone in m
+//               *rechts   rechte Grenze der Landezone in m
+//               *hoehe    Höhe der Landezone in m
+// Rückgabe:     1, wenn der breiteste ebene Abschnitt (zwei benachbarte
+//               Punkte gleicher Höhe) mindestens LANDEZONE_MIN_BREITE
+//               breit ist; er ist dann die Landezone, und die Funktion
+//               schreibt seine Grenzen und seine Höhe in die drei
+//               Ausgabeparameter. Bei mehreren gleich breiten Abschnitten
+//               gilt der am weitesten links liegende.
+//               0, wenn es keine Landezone gibt; *links, *rechts und
+//               *hoehe bleiben dann unverändert.
+// Vorbedingungen: n >= 1, die x-Werte der Punkte steigen streng an;
+//                 links, rechts und hoehe zeigen auf double-Variablen
+//                 des Aufrufers (nicht geprüft, Aufrufer verantwortlich)
+int finde_landezone(Point gelaende[], int n,
+                    double *links, double *rechts, double *hoehe);
+```
+
+Der Parameter `Point gelaende[]` ist, wie jeder Array-Parameter, ein Zeiger: gleichbedeutend mit `Point *gelaende`. Die Funktion erhält die Adresse des ersten Geländepunkts und greift mit `gelaende[k]` auf das Original zu (Termin 7). Weil die Anzahl der Punkte ein eigener Parameter ist, können Sie die Funktion auch mit weniger Punkten als `terrain_points` aufrufen und so Fälle prüfen, die in keinem Szenario vorkommen.
+
+1. Schreiben Sie die Definition von `finde_landezone` in `lander_physik.c`. Im Aufholstand ersetzen Sie den Platzhalter am Ende der Datei; in Ihrer eigenen Datei ergänzen Sie die Funktion am Ende und übernehmen den Funktionskopf aus der Header-Datei. Vergleichen Sie wie in Labor 6 jeden Punkt mit seinem rechten Nachbarn und merken Sie sich den breitesten ebenen Abschnitt (Muster „Maximum mit Index“); die drei Arrays aus Labor 6 brauchen Sie dafür nicht, der Index des linken Punkts genügt. Verwenden Sie in der Funktion nur ihre Parameter, nicht `terrain` und `terrain_points`. Schreiben Sie die Ergebnisse erst am Ende in die drei Ausgabeparameter, und nur dann, wenn der Abschnitt breit genug ist.
+2. Ersetzen Sie in `student_init()` den Teil, der den breitesten Abschnitt wählt und die Variablen der Landezone setzt (im Aufholstand der mit TODO markierte Block von `zone_gefunden = 0;` bis vor die Definition von `status`), durch einen einzigen Aufruf. Er übergibt das Gelände und die Adressen der drei Variablen der Landezone und speichert den Rückgabewert in `zone_gefunden`. Die Ausgabe der ebenen Abschnitte davor und der Statustext danach bleiben unverändert.
+3. Fügen Sie am Ende von `student_init()` diese Kontrollausgaben ein. Sie rufen `finde_landezone` mit dem Gelände `terrain`, aber mit verschiedenen Anzahlen von Punkten auf; vor jedem Aufruf stehen die drei Ergebnisvariablen auf $-1{,}0$, damit Sie sehen, ob die Funktion sie verändert:
+
+   ```c
+       int test_n[] = {terrain_points, 6, 5, 1};   // Anzahlen der Punkte
+       int anzahl_tests = sizeof test_n / sizeof test_n[0];
+       for (int k = 0; k < anzahl_tests; k++) {
+           double links = -1.0, rechts = -1.0, hoehe = -1.0;
+           int gefunden = finde_landezone(terrain, test_n[k],
+                                          &links, &rechts, &hoehe);
+           printf("finde_landezone(n = %2d): %d, %4.0f ... %4.0f m, "
+                  "Hoehe %4.0f m\n", test_n[k], gefunden, links, rechts, hoehe);
+       }
+   ```
+
+   Übersetzen Sie und starten Sie Szenario 0 und 4. Hinter dem Statustext stehen in Szenario 0 diese Zeilen
+
+   ```text
+   finde_landezone(n =  9): 1, 2500 ... 3500 m, Hoehe  100 m
+   finde_landezone(n =  6): 1, 2500 ... 3500 m, Hoehe  100 m
+   finde_landezone(n =  5): 0,   -1 ...   -1 m, Hoehe   -1 m
+   finde_landezone(n =  1): 0,   -1 ...   -1 m, Hoehe   -1 m
+   ```
+
+   und in Szenario 4 diese:
+
+   ```text
+   finde_landezone(n = 12): 1, 4300 ... 5500 m, Hoehe  200 m
+   finde_landezone(n =  6): 1, 2200 ... 2800 m, Hoehe  300 m
+   finde_landezone(n =  5): 0,   -1 ...   -1 m, Hoehe   -1 m
+   finde_landezone(n =  1): 0,   -1 ...   -1 m, Hoehe   -1 m
+   ```
+
+   Löschen Sie die Kontrollausgaben, sobald alle Zeilen stimmen.
+4. **Regressionstest.** Übersetzen Sie, speichern Sie die neuen Ausgaben von Szenario 0 und 4 und vergleichen Sie sie mit den Dateien aus der Vorbereitung (Windows: `fc.exe` statt `diff`):
+
+   ```bash
+   ./lander --ohne-animation > nachher_sz0.txt
+   ./lander --ohne-animation --szenario 4 > nachher_sz4.txt
+   diff vorher_sz0.txt nachher_sz0.txt
+   diff vorher_sz4.txt nachher_sz4.txt
+   ```
+
+   Für beide Szenarien meldet der Vergleich keinen Unterschied.
+
+a) Beim Aufruf stehen `&` vor `zone_links`, `zone_rechts` und `zone_hoehe`, aber nicht vor `terrain`. Warum ist beides richtig?
+
+b) In Szenario 4 enthalten die ersten 5 Punkte nur den zu schmalen Abschnitt von 800 bis $1100\,\mathrm{m}$. Welchen Fehler in `finde_landezone` würde die Kontrollausgabe für $n = 5$ dort aufdecken? *Falls Zeit:* Welchen Fehler deckt die Kontrollausgabe für $n = 5$ in Szenario 0 auf, und warum zeigen die Szenarien selbst keinen der beiden Fehler?
+
+c) *Falls Zeit:* `gelaende_hoehe` meldet einen Fehler mit dem Fehlerwert $-1{,}0$ im Rückgabewert, `finde_landezone` mit einem eigenen Rückgabewert. Könnte `finde_landezone` auch die Höhe der Landezone zurückgeben und $-1{,}0$ für „keine Landezone“? Was spricht für die gewählte Form?
+
+d) *Falls Zeit:* Was belegt der Regressionstest, und was nicht?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+In `lander_physik.c` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+int finde_landezone(Point gelaende[], int n,
+                    double *links, double *rechts, double *hoehe) {
+    int beste = -1;              // linker Punkt des breitesten Abschnitts;
+                                 // -1: noch keiner gefunden
+    double beste_breite = 0.0;   // seine Breite in m
+    for (int k = 0; k < n - 1; k++) {
+        double breite = gelaende[k + 1].x - gelaende[k].x;   // in m, > 0
+        // nur bei echt größerer Breite: bei Gleichstand bleibt der linke
+        if (gelaende[k].y == gelaende[k + 1].y && breite > beste_breite) {
+            beste = k;
+            beste_breite = breite;
+        }
+    }
+    // Ohne ebenen Abschnitt ist beste_breite noch 0.0, also auch hier.
+    if (beste_breite < LANDEZONE_MIN_BREITE) {
+        return 0;                // keine Landezone: nichts schreiben
+    }
+    // Ergebnisse über die Adressen des Aufrufers zurückgeben
+    *links = gelaende[beste].x;
+    *rechts = gelaende[beste + 1].x;
+    *hoehe = gelaende[beste].y;
+    return 1;
+}
+```
+
+In `student_init()` ersetzt der Aufruf den Block aus Labor 6:
+
+```c
+    zone_gefunden = finde_landezone(terrain, terrain_points,
+                                    &zone_links, &zone_rechts, &zone_hoehe);
+```
+
+Wer die drei Arrays und die beiden Schleifen aus Labor 6 als lokale Variablen in die Funktion übernimmt und nur am Ende über die Ausgabeparameter schreibt, ist ebenso richtig; mit dieser Fassung waren die Kontrollausgaben und die Ausgaben der Szenarien 0 bis 5 im Versuch gleich. Mit $n = 6$ enthält das Gelände in Szenario 0 die Punkte 0 bis 5, also den Abschnitt von 2500 bis $3500\,\mathrm{m}$; mit $n = 5$ endet es bei $2500\,\mathrm{m}$ und hat keinen ebenen Abschnitt. In Szenario 4 enthalten 5 Punkte nur den zu schmalen Abschnitt von 800 bis $1100\,\mathrm{m}$, 6 Punkte zusätzlich den von 2200 bis $2800\,\mathrm{m}$. Mit $n = 1$ läuft die Schleife nicht. `diff` meldet für Szenario 0 und 4 keinen Unterschied; Szenario 1 ist ebenfalls Byte für Byte gleich.
+
+a) Die Funktion soll in `zone_links`, `zone_rechts` und `zone_hoehe` schreiben; dazu braucht sie ihre Adressen, und `&` liefert sie. `terrain` ist ein Array. Als Argument steht der Name eines Arrays bereits für die Adresse seines ersten Elements, `terrain` ist also gleichbedeutend mit `&terrain[0]`, und der Parameter `Point gelaende[]` ist ein Zeiger `Point *`. Ein zusätzliches `&` ergäbe die Adresse des ganzen Arrays mit einem anderen Typ, `Point (*)[]`; GCC 13.3 warnt dann `passing argument 1 of 'finde_landezone' from incompatible pointer type`. Ohne `&` vor `zone_links` bräche GCC ab (`incompatible type for argument 3`), wie in Teil A, Frage a).
+
+b) Für $n = 5$ in Szenario 4 gibt es nur den Abschnitt von 800 bis $1100\,\mathrm{m}$, der mit $300\,\mathrm{m}$ zu schmal ist. Eine Funktion, die den breitesten Abschnitt in die Ausgabeparameter schreibt, bevor sie die Mindestbreite prüft, zeigt hier `0,  800 ... 1100 m, Hoehe  900 m` statt `-1`: Rückgabewert richtig, Ausgabeparameter entgegen der Spezifikation verändert. Für $n = 5$ in Szenario 0 gibt es gar keinen ebenen Abschnitt. Eine Funktion, deren Schleife bis `terrain_points` statt bis `n` läuft, findet trotzdem den Abschnitt von 2500 bis $3500\,\mathrm{m}$ und zeigt `1, 2500 ... 3500 m`; GCC warnt dabei `unused parameter 'n'`. Anders der Fehler, in der Schleife `terrain[k]` statt `gelaende[k]` zu lesen, aber `n` zu verwenden: Weil die Kontrollausgaben `terrain` übergeben, liefert diese Funktion überall dieselben Zeilen wie die richtige; nur die Warnung `unused parameter 'gelaende'` verrät ihn (beides im Versuch geprüft). Die Szenarien zeigen keinen dieser Fehler: Sie rufen die Funktion nur mit dem ganzen Gelände auf, und dort gibt es immer eine Landezone. Die Fälle „keine Landezone“ und „nur ein zu schmaler Abschnitt“ lassen sich erst prüfen, seit das Gelände und seine Anzahl Parameter sind.
+
+c) Möglich wäre es, weil Geländehöhen nie negativ sind, aber nur für die Höhe: Die beiden Grenzen müssten trotzdem über Ausgabeparameter kommen. Ein Fehlerwert vermischt außerdem Ergebnis und Status in einer Zahl, und der Aufrufer muss wissen, welcher Wert der Fehlerwert ist. Mit einem eigenen Status als Rückgabewert sind alle drei Ergebnisse gleich behandelt, der Aufruf lässt sich direkt in `zone_gefunden` speichern oder in einem `if` prüfen, und die Ergebnisse brauchen keinen reservierten Wert. Das ist das Muster von `scanf` und `adc_umrechnen`. `gelaende_hoehe` hat dagegen nur ein Ergebnis mit einem Wertebereich, der $-1{,}0$ frei lässt; dort genügt ein Fehlerwert.
+
+d) Die gleiche Ausgabe belegt, dass `finde_landezone` für das ganze Gelände von Szenario 0, 1 und 4 dieselbe Landezone liefert wie der Code aus Labor 6 und dass der Umbau sonst nichts verändert hat. Sie belegt nicht, dass die Funktion für andere Gelände richtig arbeitet, insbesondere nicht den Fall ohne Landezone und die Forderung, dass die Ausgabeparameter dann unverändert bleiben. Das prüfen die Kontrollausgaben.
+
+*Typische Fehler:* Ohne `&` beim Aufruf bricht GCC ab (siehe a). `links = gelaende[beste].x;` ohne `*` in der Funktion versucht, dem Zeiger eine Zahl zuzuweisen; GCC bricht ab mit `incompatible types when assigning to type 'double *' from type 'double'`. Wer die Mindestbreite nicht prüft, liefert in Szenario 4 mit $n = 5$ die Zeile `1,  800 ... 1100 m, Hoehe  900 m`. Ein `>=` beim Vergleich der Breiten wählt bei gleich breiten Abschnitten den rechten; in keinem Szenario gibt es zwei gleich breite Abschnitte, die Ausgabe zeigt den Fehler deshalb nicht. Wer den alten Block in `student_init()` stehen lässt und den Aufruf nur ergänzt, erhält dieselbe Ausgabe; die Suche läuft dann aber doppelt. Kontrollausgaben, die nicht gelöscht sind, zeigt `diff` als zusätzliche Zeilen.
+:::
+
+## Teil C: Schubrampe
+
+Die Engine schaltet die Schubstufe sofort um: Von einem Schritt zum nächsten springt die Stufe von 0 auf 5, und die Beschleunigung der Sonde von $-3{,}711$ auf $+1{,}289\,\mathrm{m/s^2}$. Echte Triebwerke brauchen Zeit, um ihren Schub zu ändern, und Sprünge belasten die Struktur der Sonde. Eine **Schubrampe** begrenzt deshalb die Änderung: Die Stufe ändert sich je Schritt um höchstens 1, von 0 auf 5 also in fünf Schritten, und die Beschleunigung je Schritt um höchstens $1\,\mathrm{m/s^2}$. „Sanft“ heißt in diesem Labor zunächst: ohne Sprünge im Schub. Ob die Sonde dadurch auch sanfter aufsetzt, messen Sie.
+
+Die Rampe ist eine Funktion mit einem Ein- und Ausgabeparameter: Sie liest die bisherige Stufe über den Zeiger und schreibt die neue Stufe dorthin zurück (Termin 7, „Eingabe, Ausgabe oder beides?“). Sie gehört zum Regler, nicht zur Physik, und steht deshalb in `student_control.c`, oberhalb von `student_control_logic`, damit sie vor ihrem Aufruf bekannt ist (Termin 5). Spezifikation:
+
+```c
+// Labor 7, Teil C: Schubrampe.
+// Führt die Schubstufe, auf die stufe zeigt, um höchstens eine Stufe an
+// die Zielstufe heran.
+// Ein- und Ausgabe: *stufe  aktuelle Schubstufe; die Funktion liest sie
+//                           und schreibt die neue Stufe dorthin zurück
+// Eingabe:          ziel    gewünschte Schubstufe 0 bis 5
+// Ergebnis:     *stufe ist um 1 größer, wenn es kleiner als ziel war, um
+//               1 kleiner, wenn es größer als ziel war, sonst unverändert.
+// Vorbedingung: stufe zeigt auf eine int-Variable, die der Aufrufer mit
+//               der aktuellen Stufe vorbelegt hat; bei out_power tut das
+//               die Engine (nicht geprüft)
+void schubrampe(int *stufe, int ziel);
+```
+
+Bisher hat Ihr Regler die Stufe 0 oder 5 direkt in `*out_power` geschrieben, und zwischen den Schwellwerten blieb sie erhalten: `*out_power` war der Schaltzustand der Hysterese (Labor 3). Mit der Rampe enthält `*out_power` auch die Zwischenstufen 1 bis 4. Der Regler legt deshalb nur noch die **Zielstufe** fest, 0 oder 5, und merkt sie sich in einer eigenen Variablen; die Rampe führt `*out_power` schrittweise dorthin.
+
+1. Schreiben Sie die Funktion `schubrampe` mit dem Kommentar der Spezifikation oberhalb von `student_control_logic`. Im Aufholstand ersetzen Sie den Platzhalter.
+2. Legen Sie unter den Variablen der Landezone eine Variable außerhalb jeder Funktion an und setzen Sie sie in `student_init()` neben `flugzeit = 0.0;` auf den Anfangszustand 0:
+
+   ```c
+   int zielstufe = 0;   // Schaltzustand des Reglers: Zielstufe 0 oder 5
+   ```
+
+3. Ändern Sie den Regler in `student_control_logic`: Die drei Zweige der Kette aus Labor 5 weisen `zielstufe` statt `*out_power` zu; Bedingungen und Reihenfolge bleiben. Rufen Sie hinter der Kette `schubrampe` so auf, dass die Funktion die Stufe in der Engine ändert und sie an `zielstufe` heranführt. Die Telemetriezeile bleibt unverändert und zeigt weiter `*out_power`.
+4. Sagen Sie vor dem ersten Lauf voraus und notieren Sie: Setzt die Sonde in Szenario 0 mit der Rampe langsamer oder schneller auf als bisher ($-22{,}0\,\mathrm{m/s}$), und verbraucht sie mehr oder weniger Treibstoff?
+5. Übersetzen Sie ohne Warnung und speichern Sie die Ausgaben von Szenario 0 und 1:
+
+   ```bash
+   ./lander --ohne-animation > rampe_sz0.txt
+   ./lander --ohne-animation --szenario 1 > rampe_sz1.txt
+   ```
+
+   Bis zum Bremspunkt ist die Telemetrie unverändert. Am Bremspunkt lauten die Zeilen in Szenario 0 jetzt
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   t =  18.6 s | H =  2054.6 m | Abstand =  1954.6 m | V =   -69.0 m/s | Schub = 0
+   t =  18.7 s | H =  2047.7 m | Abstand =  1947.7 m | V =   -69.4 m/s | Schub = 1
+   t =  18.8 s | H =  2040.7 m | Abstand =  1940.7 m | V =   -69.7 m/s | Schub = 2
+   t =  18.9 s | H =  2033.7 m | Abstand =  1933.7 m | V =   -69.8 m/s | Schub = 3
+   t =  19.0 s | H =  2026.7 m | Abstand =  1926.7 m | V =   -69.9 m/s | Schub = 4
+   t =  19.1 s | H =  2019.8 m | Abstand =  1919.8 m | V =   -69.9 m/s | Schub = 5
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+6. Notieren Sie für Szenario 0 und 1 Ergebnis, Flugzeit, Vertikalgeschwindigkeit beim Aufsetzen (`V-Speed`) und Resttreibstoff und vergleichen Sie mit den Endzeilen von `vorher_sz0.txt` und `vorher_sz1.txt`.
+
+a) Warum steht beim Aufruf von `schubrampe` kein `&` vor `out_power`? Ergänzen Sie Ihr Speicherbild aus der Vorbereitung um den Stack-Frame von `schubrampe` für den Schritt bei $18{,}7\,\mathrm{s}$. *Falls Zeit:* Was meldet der Compiler, wenn Sie probeweise `&out_power` schreiben?
+
+b) Stimmt Ihre Vorhersage? Gehen Sie in zwei Schritten vor:
+
+   1. Suchen Sie in `vorher_sz0.txt` und in `rampe_sz0.txt` die erste Zeile, in der der Schub nach einer Zeile mit `Schub = 5` wieder kleiner wird, also die Stelle, an der der Regler nach dem Bremsen zum ersten Mal abschaltet. Bei welchem Abstand geschieht das ohne und mit Rampe?
+   2. Der Bremspunkt rechnet mit `bremsweg(v, 5)`. Was nimmt diese Rechnung über den Schub an, und was macht die Rampe daraus? Erklären Sie damit, warum die Sonde mit Rampe später abbremst und schneller aufsetzt. Warum landet sie trotzdem?
+
+   *Falls Zeit:* Um wie viel ist die Sonde bei $19{,}1\,\mathrm{s}$ mit Rampe schneller als ohne, woher kommt dieser Unterschied, und wie viel länger wird der Bremsweg dadurch? Prüfen Sie den Resttreibstoff mit der Bilanz $V = g\,T - |v_\text{Aufsetzen}|$ aus Labor 3.
+
+Kontrolle nach Ihrer Messung: Mit Rampe landet die Sonde in Szenario 0 nach $64{,}7\,\mathrm{s}$ mit $-26{,}1\,\mathrm{m/s}$ und $1286\,\mathrm{l}$ Rest, in Szenario 1 ebenso mit $86\,\mathrm{l}$; Szenario 4 endet weiterhin mit einem Absturz am Hang (`Landezone verfehlt`). Weichen Ihre Werte ab, vergleichen Sie Ihre Zeilen am Bremspunkt mit denen in Schritt 5.
+
+c) *Falls Zeit:* Passen Sie den Bremspunkt an die Rampe an. Lassen Sie den Regler den Bremsweg so berechnen, als wäre die Sonde um den Wert schneller, den die Rampe am Bremspunkt kostet: `bremsweg(v + 1.0, 5)` statt `bremsweg(v, 5)`. Wo schaltet der Regler jetzt zum ersten Mal ab, und wie landet die Sonde in Szenario 0? Warum ist das Aufsetzen trotzdem noch etwas härter als ohne Rampe? Welche Lehre ziehen Sie daraus für die Änderung eines Stellglieds? Nehmen Sie die Änderung danach zurück; der Pflichtstand für Labor 8 rechnet ohne Zuschlag.
+
+d) *Falls Zeit:* Statt der Variablen `zielstufe` könnte man im Regler `int ziel = *out_power;` schreiben, die drei Zweige `ziel` zuweisen lassen und `schubrampe(out_power, ziel)` aufrufen. Sagen Sie voraus, was dann geschieht, sobald der Regler nach dem Bremsen zum ersten Mal abschaltet, und prüfen Sie es. Stellen Sie danach `zielstufe` wieder her.
+
+e) *Falls Zeit:* Was bewirken die Zeilen `*stufe++;` und `stufe = stufe + 1;` in `schubrampe`, und warum landet die Sonde mit keiner von beiden?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+In `student_control.c` (vollständig in der Referenzlösung des Startcode-Projekts), oberhalb von `student_control_logic`:
+
+```c
+int zielstufe = 0;   // Schaltzustand des Reglers: Zielstufe 0 oder 5
+
+void schubrampe(int *stufe, int ziel) {
+    if (*stufe < ziel) {
+        *stufe = *stufe + 1;       // eine Stufe hoch
+    } else if (*stufe > ziel) {
+        *stufe = *stufe - 1;       // eine Stufe herunter
+    }
+}
+```
+
+Regler in `student_control_logic` und Anfangszustand in `student_init()`:
+
+```c
+    if (v >= 0.0 && abstand > bremsweg(v, 5) + sicherheit) {
+        zielstufe = 0;
+    } else if (vs < -30.0 && fuel > 0) {
+        zielstufe = 5;
+    } else if (vs > -20.0 || fuel <= 0) {
+        zielstufe = 0;
+    }
+    schubrampe(out_power, zielstufe);
+    *out_angle = 0;
+```
+
+```c
+    flugzeit = 0.0;
+    zielstufe = 0;
+```
+
+`(*stufe)++;` statt `*stufe = *stufe + 1;` ist ebenso richtig; die Klammern sind nötig (siehe e). Zwischen den Schwellwerten weist der Regler nichts zu, `zielstufe` behält ihren Wert, und die Rampe führt die Stufe weiter dorthin; dafür liest sie mit `*stufe` die Vorbelegung, die die Engine in `req_power` geschrieben hat. Der Anfangszustand in `student_init()` entspricht `flugzeit = 0.0;` aus Labor 4: Er gilt für den Flug, nicht nur für den Programmstart; zu sehen ist er nicht, weil die Engine je Programmlauf nur einen Flug simuliert.
+
+Endzustände (in Klammern ohne Rampe, also Labor 6):
+
+| Szenario | Ergebnis | Flugzeit | Aufsetzen mit | Resttreibstoff |
+|----------:|--------------|---------------:|--------------------:|-----------------:|
+| 0 | gelandet | $64{,}7\,\mathrm{s}$ ($66{,}3$) | $-26{,}1\,\mathrm{m/s}$ ($-22{,}0$) | $1286\,\mathrm{l}$ ($1276$) |
+| 1 | gelandet | $64{,}7\,\mathrm{s}$ ($66{,}3$) | $-26{,}1\,\mathrm{m/s}$ ($-22{,}0$) | $86\,\mathrm{l}$ ($76$) |
+| 4 | Absturz (Landezone verfehlt) | $58{,}4\,\mathrm{s}$ ($59{,}8$) | $-25{,}7\,\mathrm{m/s}$ ($-21{,}9$) | $1309\,\mathrm{l}$ ($1300$) |
+
+a) `out_power` ist ein Parameter vom Typ `int *` und enthält schon die Adresse von `req_power` in der Engine. Diese Adresse soll `schubrampe` erhalten, also wird `out_power` unverändert übergeben, als Kopie. Im Speicherbild kommt ein Frame für `schubrampe` hinzu: `stufe` vom Typ `int *` mit dem Wert `0x1000`, Pfeil auf `req_power`, und `ziel` mit dem Wert 5. Beim Aufruf ist `req_power` 0; `*stufe = *stufe + 1` macht daraus 1. Drei Variablen in drei Frames hängen so zusammen: `req_power` in der Engine, `out_power` und `stufe` enthalten dieselbe Adresse. `&out_power` wäre die Adresse des Parameters `out_power` selbst, vom Typ `int **`. GCC 13.3 warnt `passing argument 1 of 'schubrampe' from incompatible pointer type`, GCC ab Version 14 bricht mit einem Fehler ab, Clang 18 warnt und schlägt vor: `remove &`. Ein trotz Warnung erzeugtes Programm schriebe in den Zeiger statt in die Stufe; das Verhalten ist undefiniert. Mit `*out_power` als Argument erhielte die Funktion die Stufe statt ihrer Adresse (`makes pointer from integer without a cast`; Clang und GCC ab 14 brechen ab).
+
+b) Die Vorhersage „sanfter“ ist naheliegend, trifft aber nicht zu: Die Sonde setzt mit $-26{,}1$ statt $-22{,}0\,\mathrm{m/s}$ auf und verbraucht $10\,\mathrm{l}$ weniger.
+
+1. Ohne Rampe schaltet der Regler bei $57{,}1\,\mathrm{s}$ in $235{,}7\,\mathrm{m}$ Abstand ab (`Schub = 0`), mit Rampe erst bei $57{,}8\,\mathrm{s}$ in $183{,}1\,\mathrm{m}$ Abstand (`Schub = 4`), also gut $50\,\mathrm{m}$ tiefer:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   t =  57.1 s | H =   335.7 m | Abstand =   235.7 m | V =   -19.9 m/s | Schub = 0
+   t =  57.8 s | H =   283.1 m | Abstand =   183.1 m | V =   -20.0 m/s | Schub = 4
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Die erste Zeile stammt aus `vorher_sz0.txt`, die zweite aus `rampe_sz0.txt`. `V = -20.0` ist gerundet; der Wert liegt bei $57{,}8\,\mathrm{s}$ knapp über $-20$ ($-19{,}996\,\mathrm{m/s}$). Danach bleibt die Zielstufe 0, und die Rampe führt die Stufe bis $58{,}2\,\mathrm{s}$ auf 0 herunter.
+2. `bremsweg(v, 5)` nimmt an, dass die Sonde vom Bremspunkt an sofort mit Stufe 5 bremst. Mit der Rampe erreicht sie Stufe 5 erst nach fünf Schritten; in den Schritten mit den Stufen 1 bis 4 bremst sie weniger, mit 1 bis 3 sogar gar nicht, weil diese Stufen unter $g$ liegen. Die Sonde ist danach etwas schneller, als der Regler angenommen hat, und braucht für das Abbremsen auf $-20\,\mathrm{m/s}$ einen längeren Weg. Deshalb schaltet sie tiefer ab, das letzte Bremsen vor dem Boden beginnt ebenfalls tiefer ($109$ statt $165\,\mathrm{m}$ Abstand), und auf dem kürzeren Weg baut sie weniger Geschwindigkeit ab. Sie landet trotzdem, weil der Sicherheitsabstand von $100\,\mathrm{m}$ aus Labor 5 die etwa $50\,\mathrm{m}$ auffängt und die Hysterese die Geschwindigkeit danach zwischen etwa $-20$ und $-30\,\mathrm{m/s}$ hält, weit unter der Grenze von $40\,\mathrm{m/s}$. Sanft ist damit der Verlauf des Schubs, nicht das Aufsetzen. Der Befund ist kein Zufall des Szenarios: Für Starthöhen von 1500 bis $3000\,\mathrm{m}$ (in Schritten von $100\,\mathrm{m}$ geprüft) setzt die Sonde mit Rampe stets um $2{,}6$ bis $4{,}8\,\mathrm{m/s}$ schneller auf und landet jedes Mal.
+
+*Falls Zeit:* Bei $19{,}1\,\mathrm{s}$ zeigt `vorher_sz0.txt` `V = -68.9 m/s`, `rampe_sz0.txt` $-69{,}9\,\mathrm{m/s}$, also $1{,}0\,\mathrm{m/s}$ mehr. In den vier Schritten mit den Stufen 1 bis 4 fehlen gegenüber Stufe 5 zusammen $4 + 3 + 2 + 1 = 10$ Stufen; je Stufe und Schritt sind das $1\,\mathrm{m/s^2} \cdot 0{,}1\,\mathrm{s}$, zusammen $1{,}0\,\mathrm{m/s}$. Der Bremsweg wächst mit $v^2$: $1\,\mathrm{m/s}$ mehr bei etwa $69\,\mathrm{m/s}$ kostet $(69{,}9^2 - 68{,}9^2)\,\mathrm{m^2/s^2} / (2 \cdot 1{,}289\,\mathrm{m/s^2}) \approx 54\,\mathrm{m}$, passend zu den $52{,}6\,\mathrm{m}$ aus Schritt 1. Treibstoff: $3{,}711\,\mathrm{m/s^2} \cdot 64{,}7\,\mathrm{s} - 26{,}1\,\mathrm{m/s} \approx 214\,\mathrm{l}$ Verbrauch, also $1286\,\mathrm{l}$ bzw. $86\,\mathrm{l}$ Rest; ohne Rampe $3{,}711 \cdot 66{,}3 - 22{,}0 \approx 224\,\mathrm{l}$. Die Rampe spart $10\,\mathrm{l}$, weil der Flug $1{,}6\,\mathrm{s}$ kürzer ist und die Sonde schneller aufsetzt. In Szenario 4 bleibt der Absturz: Die Sonde setzt weiterhin auf dem Hang unter dem Startpunkt auf; erst Labor 9 und 10 fliegen zur Landezone.
+
+c) Mit `bremsweg(v + 1.0, 5)` beginnt die Rampe schon bei $18{,}5\,\mathrm{s}$, und der Regler schaltet bei $57{,}1\,\mathrm{s}$ in $235{,}8\,\mathrm{m}$ Abstand ab, fast genau dort, wo er es ohne Rampe tat. Die Sonde landet in Szenario 0 nach $66{,}1\,\mathrm{s}$ mit $-23{,}3\,\mathrm{m/s}$ und $1278\,\mathrm{l}$ Rest, in Szenario 1 mit $78\,\mathrm{l}$; Szenario 4 stürzt mit $-23{,}0\,\mathrm{m/s}$ am Hang ab. Ein fester Zuschlag von $55\,\mathrm{m}$ (`bremsweg(v, 5) + sicherheit + 55.0`) ergibt im Versuch dieselben Endzustände. Der Rest von etwa $1{,}3\,\mathrm{m/s}$ gegenüber dem Regler ohne Rampe stammt aus der zweiten Rampe vor dem letzten Bremsen: Auch an der Schwelle $-30\,\mathrm{m/s}$ dauert es fünf Schritte bis Vollgas (im Versuch von $161{,}7\,\mathrm{m}$ bis $149{,}5\,\mathrm{m}$ Abstand), und diese Verzögerung berücksichtigt der Zuschlag nicht. Für Starthöhen von 1500 bis $3000\,\mathrm{m}$ setzt die Sonde mit Zuschlag nur noch $0{,}2$ bis $1{,}9\,\mathrm{m/s}$ schneller auf als ohne Rampe. Die Lehre: Eine glattere Stellgröße ist nicht automatisch ein besseres Regelergebnis. Ändert man ein Stellglied, hier durch eine Rampe, die es langsamer macht, muss man die Auslegung des Reglers anpassen, hier den Bremspunkt, der sofortiges Vollgas angenommen hat. Wirklich sanft setzt die Sonde erst auf, wenn der Regler im Endanflug langsamer sinken soll (Teil D, Level 3).
+
+d) Mit `int ziel = *out_power;` beginnt jeder Schritt mit der aktuellen Stufe als Ziel; weist der Regler nichts zu, hält die Rampe die Stufe an, wo sie gerade steht. Ab $57{,}8\,\mathrm{s}$ führt die Rampe die Stufe von 5 herunter. Bei Stufe 3 sinkt die Sonde wieder etwas schneller, die Geschwindigkeit fällt unter $-20\,\mathrm{m/s}$ in den Bereich zwischen den Schwellwerten, und dort wird nichts zugewiesen. Im Versuch bleibt die Telemetrie ab $57{,}9\,\mathrm{s}$ bis zum Aufsetzen bei `Schub = 3`; die Sonde landet nach $65{,}9\,\mathrm{s}$ mit $-25{,}7\,\mathrm{m/s}$ und $1281\,\mathrm{l}$. Der Schaltzustand der Hysterese ist verloren, weil `*out_power` jetzt auch Zwischenstufen enthält; der Regler arbeitet nicht mehr als Zweipunktregler. Deshalb braucht die Zielstufe eine eigene Variable, die zwischen den Aufrufen erhalten bleibt.
+
+e) In `*stufe++;` bindet `++` stärker als `*`: Die Zeile liest `*stufe`, verwirft den Wert und erhöht den Zeiger `stufe`, eine lokale Kopie. GCC 13.3 warnt `value computed is not used`. `stufe = stufe + 1;` erhöht ebenfalls nur die Kopie der Adresse, sodass sie auf das nächste `int` im Speicher zeigen würde; das übersetzt ohne Warnung. In beiden Fällen bleibt `req_power` 0: Die Telemetrie zeigt immer `Schub = 0`, und die Sonde schlägt nach $37{,}4\,\mathrm{s}$ mit $-138{,}8\,\mathrm{m/s}$ auf, wie im freien Fall aus Labor 2. Das ist die Wertübergabe aus Termin 7: Eine Funktion kann ihren Zeigerparameter beliebig ändern, der Aufrufer merkt davon nichts; wirksam ist nur, was über `*stufe` geschrieben wird.
+
+*Typische Fehler:* Wer `zielstufe` zuweist, aber `schubrampe` nicht aufruft, ändert die Stufe nie; die Sonde stürzt wie in e) ab. Steht `schubrampe` unterhalb von `student_control_logic`, kennt der Compiler sie beim Aufruf nicht: GCC 13 warnt `implicit declaration of function 'schubrampe'` und `conflicting types for 'schubrampe'`, Clang 18 bricht mit `call to undeclared function 'schubrampe'` ab, GCC ab Version 14 ebenso.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Die Ausgaben und Änderungen dieser Zusatzaufgaben gehören nicht zum Pflichtstand, und die erwarteten Ausgaben dieses und späterer Laborblätter enthalten sie nicht. Entfernen Sie sie wieder oder kommentieren Sie sie aus, bevor Sie Ihre Ausgaben mit erwarteten Ausgaben vergleichen.
+
+**Level 1 – Flugzeit in Minuten und Sekunden.** Schreiben Sie eine Funktion `void zerlege_zeit(double t, int *minuten, double *sekunden)`, die eine Zeit in ganze Minuten und die restlichen Sekunden zerlegt, mit Spezifikation. Rufen Sie sie in `student_finish()` mit `flugzeit` auf und geben Sie das Ergebnis mit `"Flugzeit: %d min %.1f s\n"` aus; die Zeile erscheint vor dem Ergebnis der Engine. In Szenario 0 lautet sie `Flugzeit: 1 min 4.7 s`. Welche Ausgabe liefert Ihre Funktion für $t = 59{,}96\,\mathrm{s}$, und ist sie richtig?
+
+**Level 2 – Größe der Rampe.** Schreiben Sie eine Fassung `void schubrampe_n(int *stufe, int ziel, int schritt)`, die die Stufe um höchstens `schritt` Stufen je Aufruf ändert und genau auf `ziel` stehen bleibt. Fliegen Sie Szenario 0 und 1 mit `schritt` = 1, 2, 3, 4 und 5 und tragen Sie Aufsetzgeschwindigkeit und Resttreibstoff in eine Tabelle ein. Welcher Wert entspricht dem Regler ohne Rampe, und warum?
+
+**Level 3 – Wirklich sanft aufsetzen.** Lassen Sie den Regler im Endanflug langsamer sinken: Ist der Abstand kleiner als $300\,\mathrm{m}$, gelten statt $-30$ und $-20\,\mathrm{m/s}$ die Schwellwerte $-10$ und $-5\,\mathrm{m/s}$. Speichern Sie die Schwellwerte dazu in zwei Variablen, die der Regler vor der Kette festlegt. Mit welcher Geschwindigkeit setzt die Sonde in Szenario 0 jetzt auf, und reicht der Treibstoff in Szenario 1 noch? Warum ändert sich nichts, wenn Sie die Grenze auf $200$ oder $500\,\mathrm{m}$ setzen?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+*Level 1:* In `student_control.c` vor `student_finish()`:
+
+```c
+// Zerlegt eine Zeit in ganze Minuten und die restlichen Sekunden.
+// Eingabe:      t          Zeit in s
+// Ausgaben:     *minuten   ganze Minuten
+//               *sekunden  restliche Sekunden, 0 <= *sekunden < 60
+// Vorbedingung: t >= 0; minuten und sekunden zeigen auf Variablen
+//               (nicht geprüft)
+void zerlege_zeit(double t, int *minuten, double *sekunden) {
+    *minuten = (int)(t / 60.0);              // Abschneiden: ganze Minuten
+    *sekunden = t - *minuten * 60.0;
+}
+
+void student_finish(int ergebnis) {
+    (void)ergebnis;
+    int min;
+    double sek;
+    zerlege_zeit(flugzeit, &min, &sek);
+    printf("Flugzeit: %d min %.1f s\n", min, sek);
+}
+```
+
+`(int)` schneidet ab (Termin 2) und liefert für nicht negative Zeiten die ganzen Minuten. In Szenario 0 und 1 lautet die Zeile `Flugzeit: 1 min 4.7 s`, in Szenario 4 `Flugzeit: 0 min 58.4 s`. Für $t = 59{,}96\,\mathrm{s}$ liefert die Funktion richtig 0 Minuten und $59{,}96\,\mathrm{s}$, die Ausgabe mit `%.1f` rundet aber auf `0 min 60.0 s`. Der Fehler liegt in der Darstellung, nicht in der Rechnung; Abhilfe schafft etwa, vor dem Zerlegen auf Zehntelsekunden zu runden. $t = 120{,}0$ ergibt `2 min 0.0 s`, $t = 0{,}0$ ergibt `0 min 0.0 s` (Kontrollausgaben mit GCC 13.3 geprüft). Die Variablen `min` und `sek` werden ohne Initialisierung angelegt; das ist hier zulässig, weil die Funktion beide immer beschreibt, bevor sie gelesen werden.
+
+*Level 2:*
+
+```c
+void schubrampe_n(int *stufe, int ziel, int schritt) {
+    if (*stufe < ziel - schritt) {
+        *stufe = *stufe + schritt;
+    } else if (*stufe > ziel + schritt) {
+        *stufe = *stufe - schritt;
+    } else {
+        *stufe = ziel;             // höchstens schritt entfernt: Ziel
+    }
+}
+```
+
+| `schritt` | Aufsetzen Sz. 0 und 1 | Rest Sz. 0 | Rest Sz. 1 | Flugzeit |
+|---:|---:|---:|---:|---:|
+| 1 | $-26{,}1\,\mathrm{m/s}$ | $1286\,\mathrm{l}$ | $86\,\mathrm{l}$ | $64{,}7\,\mathrm{s}$ |
+| 2 | $-24{,}0\,\mathrm{m/s}$ | $1280\,\mathrm{l}$ | $80\,\mathrm{l}$ | $65{,}5\,\mathrm{s}$ |
+| 3 | $-22{,}8\,\mathrm{m/s}$ | $1278\,\mathrm{l}$ | $78\,\mathrm{l}$ | $65{,}9\,\mathrm{s}$ |
+| 4 | $-22{,}4\,\mathrm{m/s}$ | $1277\,\mathrm{l}$ | $77\,\mathrm{l}$ | $66{,}1\,\mathrm{s}$ |
+| 5 | $-22{,}0\,\mathrm{m/s}$ | $1276\,\mathrm{l}$ | $76\,\mathrm{l}$ | $66{,}3\,\mathrm{s}$ |
+
+Mit `schritt = 5` erreicht die Rampe jede Stufe von 0 bis 5 in einem Schritt; das ist der Regler ohne Rampe, die Ausgabe ist in allen drei Szenarien gleich der aus Labor 6. Je kleiner der Schritt, desto länger dauert der Übergang zu Vollgas, desto später bremst die Sonde voll und desto schneller setzt sie auf; der Flug wird kürzer und verbraucht etwas weniger. Mit `schritt = 1` ist `schubrampe_n` gleichwertig zu `schubrampe`.
+
+*Level 3:* Vor der Kette des Reglers, die dann `ein` und `aus` statt der Zahlen verwendet:
+
+```c
+    double ein = -30.0;           // Einschaltschwelle in m/s
+    double aus = -20.0;           // Ausschaltschwelle in m/s
+    if (abstand < 300.0) {        // Endanflug: langsamer sinken
+        ein = -10.0;
+        aus = -5.0;
+    }
+```
+
+```c
+    } else if (vs < ein && fuel > 0) {
+        zielstufe = 5;
+    } else if (vs > aus || fuel <= 0) {
+        zielstufe = 0;
+    }
+```
+
+Szenario 0 endet mit `ERFOLG` nach $74{,}0\,\mathrm{s}$ mit $-7{,}6\,\mathrm{m/s}$ und $1233\,\mathrm{l}$, Szenario 1 ebenso mit $33\,\mathrm{l}$ Rest; der Treibstoff reicht also knapp. Szenario 4 stürzt weiterhin am Hang ab, jetzt mit $-6{,}1\,\mathrm{m/s}$. Die Bilanz $V = g\,T - |v_\text{Aufsetzen}|$ erklärt den Preis: $3{,}711 \cdot 74{,}0 - 7{,}6 \approx 267\,\mathrm{l}$ Verbrauch statt $214\,\mathrm{l}$, weil die Sonde langsamer und damit länger sinkt. Mit $200$ oder $500\,\mathrm{m}$ als Grenze ist das Ergebnis gleich (geprüft): Die Sonde bremst in diesem Bereich ohnehin mit Zielstufe 5, und die neuen Schwellwerte lassen sie bis $-10\,\mathrm{m/s}$ weiterbremsen. Entscheidend ist nur, dass der Endanflug beginnt, bevor der Regler das erste Mal abschaltet ($183\,\mathrm{m}$ Abstand); mit $150\,\mathrm{m}$ beginnt er zu spät, und die Sonde setzt mit $-17{,}0\,\mathrm{m/s}$ auf.
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihr Programm `adc` mit allen Zeilen der erwarteten Ausgabe und den drei Adressen, und erklären Sie, warum zwei Adressen gleich sind und eine verschieden ist (Frage A d) und warum die Funktion bei einem ungültigen Rohwert nichts schreibt (Frage A b),
+2. Ihre Funktion `finde_landezone`, ihren Aufruf mit `&` und das Ergebnis Ihres Regressionstests, und erklären Sie, warum vor `terrain` kein `&` steht (Frage B a),
+3. Ihr Speicherbild aus der Vorbereitung mit dem Frame von `schubrampe` (Frage C a),
+4. die Telemetrie am Bremspunkt, die Abstände beim ersten Abschalten ohne und mit Schubrampe und Ihre Erklärung, warum die Sonde jetzt schneller aufsetzt (Frage C b).
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| Alle Rohwerte `ungueltig`, `Anzeige bleibt 0.000 V` | `adc_umrechnen` ist noch der Platzhalter, oder `ok` ist noch 0 statt des Rückgabewerts | TODO A1 und A2 |
+| `error: incompatible type for argument 2 of 'adc_umrechnen'` | `&` beim Aufruf vergessen | Adresse übergeben: `&spannung` |
+| `error: incompatible types when assigning to type 'double *' from type 'double'` | `*` beim Schreiben über einen Ausgabeparameter vergessen | `*spannung = ...` |
+| `29.0 %` statt `29.3 %`, `99.0 %` statt `99.9 %` | Ganzzahldivision `roh * 100 / STUFEN` | `100.0` statt `100`, wie in der Spezifikation |
+| `Anzeige bleibt 4.096 V` bzw. `-0.004 V` | Ausgabeparameter vor der Prüfung geschrieben | erst prüfen, nur bei gültigem Rohwert schreiben |
+| `format '%p' expects argument of type 'void *'` (nur mit `-pedantic`) | Adresse ohne Umwandlung an `%p` übergeben | `(void *)&spannung` |
+| `implicit declaration of function 'finde_landezone'` (GCC 13, Warnung) bzw. `call to undeclared function` (Clang, Fehler; GCC ab 14 ebenfalls Fehler) | Alte `lander_physik.h` aus Labor 6 kopiert | `lander_physik.h` aus dem ZIP-Archiv verwenden; ein trotz Warnung erzeugtes Programm nicht starten |
+| ``undefined reference to `finde_landezone'`` | Definition fehlt in `lander_physik.c`, oder `lander_physik.c` fehlt im Befehl | Funktion in `lander_physik.c` ergänzen; Befehl aus der Vorbereitung |
+| Kontrollausgaben aus Teil B weichen ab | Fehler in `finde_landezone` | Spezifikation Zeile für Zeile mit dem Code vergleichen (Frage B b) |
+| `diff` zeigt Zeilen `finde_landezone(n = ...)` | Kontrollausgaben nicht gelöscht | Kontrollausgaben löschen, neu übersetzen, Vergleich wiederholen |
+| `makes pointer from integer without a cast` beim Aufruf von `schubrampe` | `*out_power` übergeben, also die Stufe statt ihrer Adresse | `out_power` ohne `*` |
+| Warnung beim Aufruf von `schubrampe` mit `out_power` | Argument passt nicht zum Parametertyp `int *` | Frage C a) |
+| Immer `Schub = 0`, Absturz nach $37{,}4\,\mathrm{s}$ mit $-138{,}8\,\mathrm{m/s}$ | `schubrampe` wird nicht aufgerufen oder ändert die Stufe nicht | Aufruf hinter der Kette ergänzen; ist er vorhanden, Frage C e) |
+| Schub springt weiterhin von 0 auf 5 | Regler weist noch `*out_power` zu, `schubrampe` wird nicht aufgerufen | in den drei Zweigen `zielstufe` zuweisen, dahinter `schubrampe` aufrufen |
+| `implicit declaration of function 'schubrampe'` (GCC 13, Warnung) bzw. `call to undeclared function 'schubrampe'` (Clang, Fehler) | `schubrampe` steht unterhalb von `student_control_logic` | Funktion oberhalb definieren |
+| `./lander > datei.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
+
+::: {.content-visible when-profile="solution"}
+**Fehlerbilder zu den Fragen (nur Musterlösung)**
+
+Diese Zeilen beantworten Fragen des Blatts und stehen deshalb nicht in der Fassung für Studierende:
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `Rohwert  1024: 4.096 V, 100.0 %` | Obergrenze `roh > STUFEN` geprüft (Frage A c) | `roh > STUFEN - 1` |
+| Kontrollausgabe `n =  5` zeigt in Szenario 4 `800 ... 1100 m` | Ausgabeparameter geschrieben, obwohl der Abschnitt zu schmal ist (Frage B b) | Mindestbreite vor dem Schreiben prüfen |
+| Kontrollausgabe `n =  5` zeigt in Szenario 0 `1, 2500 ... 3500 m`, Warnung `unused parameter 'n'` | Schleife läuft bis `terrain_points` statt bis `n` (Frage B b) | nur die Parameter verwenden |
+| Kontrollausgaben stimmen, aber Warnung `unused parameter 'gelaende'` | Funktion liest `terrain[k]` statt `gelaende[k]`; die Kontrollausgaben übergeben `terrain` und verraten es nicht | nur die Parameter verwenden |
+| `passing argument 1 of 'schubrampe' from incompatible pointer type` (GCC 13, Warnung; GCC ab 14 Fehler) | `&out_power` übergeben; `out_power` ist schon eine Adresse (Frage C a) | `schubrampe(out_power, zielstufe)` |
+| `value computed is not used` in `schubrampe` | `*stufe++` erhöht den Zeiger, nicht die Stufe (Frage C e) | `*stufe = *stufe + 1` oder `(*stufe)++` |
+| Immer `Schub = 0` ohne Warnung | `stufe = stufe + 1` ändert nur die Kopie des Zeigers (Frage C e) | über `*stufe` schreiben |
+| Ab $57{,}9\,\mathrm{s}$ bleibt `Schub = 3` bis zum Aufsetzen | Ziel mit `*out_power` statt einer eigenen Variablen gemerkt (Frage C d) | Variable `zielstufe` außerhalb der Funktion |
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm ohne Mars Lander. Es übt eine Funktion mit zwei Ausgabeparametern und einem Rückgabewert als Status (Lernziel 2 von Termin 7) und die Ausgabe von Adressen mit `%p` und `(void *)` (Lernziel 1). Die Denkschritte sind die Diagnose eines vergessenen `&` an der Compilermeldung und der Vergleich mit `scanf` (a), die Begründung, warum Ausgabeparameter im Fehlerfall unverändert bleiben, mit dem Bezug zur Vorbelegung von `*out_power` (b), die Randwerte des gültigen Bereichs und ihre Wirkung auf die Ausgabe (c), die Deutung der drei Adressen als Beleg, dass auch eine Adresse als Kopie übergeben wird (d), und, falls Zeit, der Nullzeiger und seine Aufnahme in die Spezifikation (e). Die Vorbereitung lässt das Speicherbild zu `*out_power` an echtem Engine-Code zeichnen (Pflichtkern a des Kursplans). Teil B (Pflichtkern b) baut die Suche aus Labor 6 in eine Funktion mit Array-Parameter, drei Ausgabeparametern und Status um; die Denkschritte sind die Unterscheidung von Adresse einer Variablen und Arrayname als Adresse des ersten Elements (a), die Zuordnung einer Kontrollausgabe zu dem Fehler, den sie aufdeckt, und, falls Zeit, die Einsicht, dass die Szenarien den Fehlerfall nie erreichen (b), die Abwägung zwischen Fehlerwert und Status (c) und die Grenze des Regressionstests (d). Teil C (Pflichtkern c) verlangt einen Ein- und Ausgabeparameter, der gelesen und geschrieben wird, und das Weitergeben eines erhaltenen Zeigers; die Denkschritte sind das Speicherbild mit drei Frames und, falls Zeit, die Diagnose von `&out_power` (a), die Vorhersage, das Ablesen der Abschaltstelle und die qualitative Erklärung der gemessenen Wirkung mit der Annahme sofortigen Vollgases im Bremspunkt, falls Zeit auch quantitativ mit dem $v^2$-Gesetz des Bremswegs (b), die Anpassung der Auslegung an das geänderte Stellglied (c), die Trennung von Schaltzustand und Stellwert (d) und die Wertübergabe des Zeigers bei `*stufe++` und `stufe = stufe + 1` (e). Teil D übt weitere Ausgabeparameter (Level 1), variiert die Rampe (Level 2) und zeigt den Zielkonflikt zwischen sanftem Aufsetzen und Treibstoff (Level 3).
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (19 min), B (24 min) und C (21 min), zusammen 64 min, und die Ergebnissicherung (10 min); die Einführung (10 min) ist nicht eingerechnet. Teil A hat wenig Schreibarbeit (Rumpf mit sechs Zeilen, ein Aufruf, drei `printf`), dafür einen Versuch (a) und Deutungen (b bis d); etwa 9 min Code, 4 min Übersetzen und Vergleichen, 6 min Fragen. Teil B ist der umfangreichste Teil: Die Funktion nach Spezifikation mit Schreiben nur bei Erfolg kostet etwa 12 min, auch wenn sich die Logik aus Labor 6 übernehmen lässt; das Ersetzen des Blocks 3 min, die vorgegebenen Kontrollausgaben einfügen, vergleichen und löschen 4 min, der Regressionstest mit zwei Szenarien 2 min, Fragen a) und b) 3 min. Eine unabhängige Prüfung schätzte die erste Fassung von B (Kontrollschleife selbst schreiben, drei Szenarien im Regressionstest, B b) ganz Pflicht) auf 28 bis 35 min; deshalb ist die Kontrollschleife jetzt vorgegeben, der Regressionstest auf Szenario 0 und 4 beschränkt und die zweite Hälfte von B b) „falls Zeit“. In Teil C kosten Funktion, Variable und Umbau des Reglers etwa 10 min, Vorhersage, Lauf und Vergleich der Zeilen 5 min, a) und b) 6 min; die meisten Fragen erwarten wir bei der Trennung von Zielstufe und Stufe. Die Vorhersage in Schritt 4 sollte nicht übersprungen werden, weil Frage C b) davon lebt; die Endzustände stehen im Blatt deshalb erst nach Frage b). A c) (zweiter Teil), A e), B b) (zweiter Teil), B c), B d), C a) (Versuch), C b) (quantitativ), C c), C d) und C e) sind „falls Zeit“. Kalibrieren Sie die Schätzung nach dem ersten Durchgang. Prüfen Sie in den ersten Minuten, dass alle Paare die neue `lander_physik.h` verwenden.
+
+*Entscheidungen:* Teil A weicht vom Vorschlag im Kursplan ab (`widerstaende.c` mit Reihen- und Parallelschaltung über zwei Ausgabeparameter), weil Labor 5, Teil A (`heizung.c` mit `widerstand.c`) bereits Reihen- und Parallelschaltung verwendet; der Analog-Digital-Umsetzer kommt in keinem anderen Material des Kurses vor und unterscheidet sich vom Übungsblatt 7 (Speicherbilder, `tausche`, `teile`, Zeigerfehler, quadratische Gleichung). Die Referenzspannung $4{,}096\,\mathrm{V}$ ist eine didaktische Annahme, damit die Handrechnung $N \cdot 4\,\mathrm{mV}$ ergibt; das Modell (1024 Stufen, Ausgabe der unteren Stufengrenze, ohne Offset und Rundung um eine halbe Stufe) ist im Blatt genannt. Die Adressen gibt eine eigene Funktion `zeige_adresse` aus, nicht `adc_umrechnen`: Eine Rechenfunktion soll nichts ausgeben, die Zeile erschiene sonst für jeden Testwert, und `&p` zeigt zusätzlich, dass der Parameter eine eigene Variable mit einer Kopie der Adresse ist. Konkrete Adressen stehen nur als gekennzeichnetes Beispiel im Blatt. `finde_landezone` steht mit vorgegebener Spezifikation im Modul `lander_physik`, nicht in `student_control.c`: Sie rechnet nur wie `gelaende_hoehe`, der vorgegebene Header sichert allen dieselbe Schnittstelle, und mit `Point gelaende[]` und `int n` als Parametern lassen sich die Fälle ohne Landezone mit Teilen des Geländes prüfen; über globale Variablen wäre das nicht möglich. Die Signatur erweitert den Vorschlag aus den Hinweisen zu Labor 6 (`suche_landezone(&zone_links, &zone_rechts, &zone_hoehe)`) um das Gelände und seine Anzahl als Parameter. Die Ausgabe der ebenen Abschnitte bleibt in `student_init()`, die Suche nach ebenen Abschnitten läuft damit zweimal; Labor 9 fasst die Abschnitte ohnehin zu einem Array von Strukturen zusammen. `schubrampe` steht in `student_control.c`, weil sie zum Regler gehört und kein Physikmodell ist; der Parametertyp `int *` passt zu `out_power` (Kursplan). Die Zielstufe ist eine Variable außerhalb der Funktionen wie `flugzeit` und die Variablen der Landezone, mit Anfangszustand in `student_init()`; Labor 8 bündelt diesen Zustand in einer Struktur. Die gemessene Wirkung der Rampe ist ein schnelleres Aufsetzen ($-26{,}1$ statt $-22{,}0\,\mathrm{m/s}$) bei $10\,\mathrm{l}$ weniger Verbrauch; für Starthöhen von 1500 bis $3000\,\mathrm{m}$ ist das Aufsetzen stets um $2{,}6$ bis $4{,}8\,\mathrm{m/s}$ härter. Das Blatt nutzt das als Vorhersagefrage, deutet „sanft“ als Verlauf des Schubs und lässt den Befund in Stufen erklären: erst ablesen, wo der Regler abschaltet, dann qualitativ begründen; die Rechnung mit $v^2$ ist „falls Zeit“. Frage C c) löst den Konflikt im selben Teil auf: Mit `bremsweg(v + 1.0, 5)` ist das Aufsetzen nur noch $0{,}2$ bis $1{,}9\,\mathrm{m/s}$ härter als ohne Rampe. Die ausdrücklich formulierte Lehre lautet, dass eine glattere Stellgröße nicht automatisch ein besseres Regelergebnis ist und dass man nach einer Änderung des Stellglieds die Auslegung anpassen muss. Die Anpassung bleibt bewusst „falls Zeit“ und wird zurückgenommen, damit der Pflichtstand für Labor 8 einheitlich bleibt. Der Titel „Sanftes Aufsetzen“ stammt aus der Gliederung; ein tatsächlich sanftes Aufsetzen zeigt Level 3. Die Sonde landet mit Rampe in Szenario 0 und 1 (geprüft auch mit `schritt` 1 bis 5); in Szenario 4 stürzt sie wie in Labor 6 am Hang ab. Die Telemetriezeile bleibt unverändert (Leitlinie „Feste Telemetriezeile“), die Ausbaustufen aus Labor 1 bis 6 bleiben erhalten.
+
+*Grenzen der Kontrollen:* Die Adressen in Teil A lassen sich nicht mit einer erwarteten Ausgabe vergleichen; lassen Sie sich die Deutung in der Ergebnissicherung erklären. Ob die Ausgabeparameter von `finde_landezone` im Fehlerfall unverändert bleiben, zeigen nur die Kontrollausgaben, nicht die Szenarien und nicht der Regressionstest. Liest die Funktion `terrain[k]` statt `gelaende[k]`, liefern auch die Kontrollausgaben dieselben Zeilen, weil sie `terrain` übergeben; nur die Warnung `unused parameter 'gelaende'` verrät den Fehler. Ein `>=` beim Vergleich der Breiten fällt in keinem Szenario auf, weil es nie zwei gleich breite ebene Abschnitte gibt. Das Zurücksetzen von `zielstufe` in `student_init()` ist unsichtbar, weil die Engine je Programmlauf nur einen Flug simuliert. Das Paket enthält erwartete Ausgaben nur für Szenario 0, 1 und 4.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, dem Aufholstand (Pflichtstand Labor 6), einem Zwischenstand nach Teil B mit und ohne Kontrollausgaben und den genannten Varianten (Teil A: ohne `&`, ohne `*`, Ganzzahldivision, `roh > STUFEN`, `roh <= 0`, Schreiben vor der Prüfung, `NULL` für `prozent`, ohne Umwandlung `(void *)`, `%d` für eine Adresse; Teil B: ohne `*` beim Schreiben, Schreiben vor der Prüfung der Mindestbreite, ohne Prüfung der Mindestbreite, `terrain_points` statt `n`, `terrain[k]` statt `gelaende[k]`, `&terrain`, ohne `&` vor `zone_links`, ohne Definition (Linkermeldung), Arrays aus Labor 6 in der Funktion, Kontrollschleife in der Fassung des Blatts; Teil C: `out_power = 5` ohne Stern, `&out_power`, `*out_power` als Argument, `*stufe++`, `stufe = stufe + 1`, `int ziel = *out_power`, `schubrampe` unterhalb von `student_control_logic`, Bremspunkt mit `bremsweg(v + 1.0, 5)` und mit Zuschlag `+ 55.0`, Vergleich mit und ohne Rampe und mit Zuschlag für Starthöhen von 1500 bis $3000\,\mathrm{m}$ in Schritten von $100\,\mathrm{m}$; Zusatzaufgaben mit `schritt` 1 bis 5 und Endanflug ab 150, 200, 300 und $500\,\mathrm{m}$). Regressionstest: Der Zwischenstand nach Teil B liefert in den Szenarien 0 bis 5 und mit `--start-x 2600`, `--treibstoff 0` und `--start-y 1000 --start-vs -20` Byte für Byte dieselbe Ausgabe wie die Referenzlösung von Labor 6. Die Handrechnungen (ADC, Geschwindigkeitsdifferenz, Bremsweg, Treibstoffbilanz) wurden mit Python nachgerechnet. Der Build prüft über `lab.json` Startcode und Referenzlösung: `adc.c` übersetzt und gestartet, Lander übersetzt und in Szenario 0, 1 und 4 gestartet, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` und Rückgabewert 0. Startcode, Referenzlösung und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 ohne Meldung, die Referenzlösung läuft ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, ausgeführt wurde der Code unter Windows nicht. Die Meldungen von GCC 13.3 und Clang 18 sind wörtlich zitiert; dass GCC ab Version 14 unverträgliche Zeigertypen, Umwandlungen zwischen Ganzzahl und Zeiger und implizite Deklarationen als Fehler meldet, folgt aus den Versionshinweisen von GCC 14 und wurde nicht ausgeführt. macOS ist nicht geprüft. Die Speicherzugriffsfehler in Vorbereitung c) und A e) sind Beobachtungen eines Laufs; das Verhalten ist undefiniert.
+
+*Begriffe:* Das Blatt verwendet Adresse, Adressoperator, Zeiger, Dereferenzierung, Nullzeiger, Speicherbild, Wertübergabe und Referenzübergabe (in C nachgebildet) wie Termin 7 und das Kursglossar, dazu Ausgabeparameter, Rückgabewert als Status und Stack-Frame (Termin 5). Aus Labor 3 bis 6 stammen Schaltzustand, Stellwert, Hysterese, Kontrollausgabe, Regressionstest, Fehlerwert und ebener Abschnitt. Neu und lokal erklärt sind Analog-Digital-Umsetzer, Rohwert, Stufe des Umsetzers (Stufenbreite), Schubrampe und Zielstufe. „Stufe“ bezeichnet in Teil A eine Quantisierungsstufe des Umsetzers, in Teil C eine Schubstufe; die Teile sind getrennt, die Zuordnung steht jeweils im Text.
+:::
