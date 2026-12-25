@@ -41,11 +41,11 @@ Der zweite Teil verlangt, diese Erfahrung auf C zu übertragen. Zwei Erinnerunge
 Roter Faden: **… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …**
 
 ::: notes
-Termin 5 hat Funktionen eingeführt und gezeigt, dass Parameter Kopien der Argumente sind. Termin 6 hat Arrays behandelt und dabei zwei Fragen offengelassen: Was genau erhält eine Funktion, der man ein Array übergibt, und warum kann sie dann das Original ändern? Heute beantworten wir beide Fragen mit Zeigern und schließen damit im roten Faden den Abschnitt „Funktionen, Arrays und Zeiger“ vorläufig ab; Termin 8 setzt ihn mit Strukturen fort.
+Termin 5 hat Funktionen eingeführt und gezeigt, dass Parameter Kopien der Argumente sind. Termin 6 hat Arrays behandelt und dabei zwei Fragen offengelassen: Was genau erhält eine Funktion, der man ein Array übergibt, sodass sie das Original ändern kann? Und was vergleicht `==` bei zwei Strings? Heute beantworten wir beide Fragen mit Zeigern und schließen damit im roten Faden den Abschnitt „Funktionen, Arrays und Zeiger“ vorläufig ab; Termin 8 setzt ihn mit Strukturen fort.
 
 Ein Zeiger ist eine Variable, die eine Adresse speichert, also die Angabe, wo eine andere Variable im Speicher liegt. Im ersten Abschnitt lernen Sie, Adressen zu ermitteln, Zeiger anzulegen und über einen Zeiger auf die Variable zuzugreifen, auf die er zeigt. Dazu gehören Speicherbilder, mit denen Sie Programme mit Zeigern Schritt für Schritt verfolgen. Im zweiten Abschnitt übergeben Sie Zeiger an Funktionen. So kann eine Funktion Variablen des Aufrufers ändern und mehrere Ergebnisse liefern; genau so arbeiten `scanf` und Ihre Steuerfunktion. Der kurze dritte Abschnitt zeigt, dass Arrays als Parameter in Wahrheit Zeiger sind. Alle Ausgaben, Warnungen und Werte auf den Folien haben wir mit GCC 13.3 unter Linux auf x86-64 nachgeprüft.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Adressen und Zeiger mit Kurzfrage 23, Übung A 22, Zeiger als Parameter 24, Übung B 28, Zeiger und Arrays mit Kurzfrage 8, Abschluss 5 min. Zeiger gelten erfahrungsgemäß als einer der schwierigsten Inhalte des Semesters; der Übungsanteil ist deshalb der höchste aller Termine. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Wozu Zeiger?“, „Ausblick: Zeiger auf Hardware-Register“ und „Die Bedeutungen von `*` und `&`“ nur kurz und verweisen auf das Handout; die Übungen und die beiden Kurzfragen haben Vorrang.
+*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Adressen und Zeiger mit Kurzfrage 23, Übung A 22, Zeiger als Parameter 24, Übung B 28, Zeiger und Arrays mit Kurzfrage 8, Abschluss 5 min. Zeiger gelten erfahrungsgemäß als einer der schwierigsten Inhalte des Semesters; der Übungsanteil ist deshalb der höchste aller Termine. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Wozu Zeiger?“, „Ausblick: Zeiger auf Hardware-Register“, „Eingabe, Ausgabe oder beides?“ und „Die Bedeutungen von `*` und `&`“ nur kurz und verweisen auf das Handout; die Übungen und die beiden Kurzfragen haben Vorrang.
 :::
 
 ## Termin 7: Lernziele
@@ -59,7 +59,7 @@ Am Ende dieses Termins können Sie
 ::: notes
 Das erste Lernziel ist die Grundlage für alles Weitere. Ein Speicherbild zeigt für jede Variable ihren Namen, ihre Adresse und ihren Wert, und für jeden Zeiger, worauf er zeigt. Wer Speicherbilder sicher zeichnen kann, kann auch verwickelte Anweisungsfolgen mit Zeigern verfolgen; das ist eine typische Klausuraufgabe und der Inhalt von Übung A.
 
-Das zweite Lernziel betrifft Funktionen. Mit Zeigern kann eine Funktion Variablen des Aufrufers ändern und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division. Die Fachbegriffe dafür sind Wertübergabe (englisch *call by value*) und Referenzübergabe (*call by reference*). Wir werden genau klären, in welchem Sinn C eine Referenzübergabe kennt und in welchem nicht.
+Das zweite Lernziel betrifft Funktionen. Mit Zeigern kann eine Funktion Variablen des Aufrufers ändern und so mehrere Ergebnisse liefern, etwa Quotient und Rest einer Division. Die Fachbegriffe dafür sind Wertübergabe (Call-by-Value) und Referenzübergabe (Call-by-Reference). Wir werden genau klären, in welchem Sinn C eine Referenzübergabe kennt und in welchem nicht.
 
 Das dritte Lernziel betrifft Fehler. Zeiger sind mächtig, weil sie beliebigen Speicher erreichen, und gefährlich aus demselben Grund. Ein Zeiger, der auf nichts Sinnvolles zeigt, führt zu undefiniertem Verhalten, ähnlich wie ein Index außerhalb eines Arrays aus Termin 6. Drei Fehlerarten kommen besonders häufig vor; Sie sollen sie in Code erkennen und vermeiden.
 :::
@@ -80,7 +80,7 @@ void student_control_logic(double x, double y,
 ::: notes
 Ihre Steuerfunktion hat sieben Parameter. Die ersten fünf sind gewöhnliche Werte: Position, Geschwindigkeiten und Tankinhalt. Die Engine übergibt Kopien ihrer Zustandsgrößen, und was Ihre Funktion mit diesen Kopien macht, berührt die Engine nicht. Die letzten beiden Parameter haben einen anderen Typ: `int *out_power` bedeutet „Zeiger auf `int`“. Über sie gibt Ihre Steuerung Ergebnisse an die Engine zurück, nämlich Schubstufe und Neigung.
 
-Seit Labor 1 schreiben Sie dafür `*out_power = 5;`. Das Sternchen vor dem Namen ist kein Tippfehler und keine Multiplikation; es bedeutet „die Variable, auf die `out_power` zeigt“. Diese Variable gehört der Engine. Am Ende dieses Termins können Sie genau erklären, was bei dieser Zuweisung im Speicher geschieht, und in Labor 7 schreiben Sie selbst Funktionen, die nach demselben Prinzip mehrere Ergebnisse liefern.
+Seit Labor 1 schreiben Sie dafür `*out_power = 5;`. Das Sternchen vor dem Namen ist kein Tippfehler und keine Multiplikation; es bedeutet „die Variable, auf die `out_power` zeigt“. Welche Variable das ist und warum die Engine danach Ihren Wert kennt, bleibt vorerst offen. Am Ende dieses Termins können Sie genau erklären, was bei dieser Zuweisung im Speicher geschieht, und in Labor 7 schreiben Sie selbst Funktionen, die nach demselben Prinzip mehrere Ergebnisse liefern.
 
 Die Bezeichnung `out_` steht für *output*, also Ausgabe. Parameter, über die eine Funktion Ergebnisse an ihren Aufrufer zurückgibt, heißen Ausgabeparameter. Bevor wir sie verstehen können, brauchen wir zwei neue Operatoren und einen neuen Typ.
 :::
@@ -128,7 +128,7 @@ printf("%p\n", (void *)&fuel);  // etwa 0x7ffeb08a687c
 ::: notes
 Jede Variable liegt an einer bestimmten Stelle im Arbeitsspeicher. Der Adressoperator `&` vor einem Variablennamen liefert diese Stelle, die Adresse der Variablen. Bei `int`-Variablen ist das die Adresse des ersten der vier Bytes, die die Variable belegt.
 
-Mit der Umwandlungsangabe `%p` gibt `printf` eine Adresse aus, mit GCC unter Linux als Hexadezimalzahl mit vorangestelltem `0x`. Die Angabe `(void *)` vor `&fuel` ist ein Cast wie in Termin 2: `%p` erwartet nach dem Standard eine Adresse vom allgemeinen Typ `void *`. Ohne Cast funktioniert die Ausgabe in der Praxis auch, GCC warnt dann aber mit `-pedantic`. Was `void *` genau ist, brauchen Sie in diesem Kurs nicht; schreiben Sie den Cast bei `%p` einfach dazu.
+Mit der Umwandlungsangabe `%p` gibt `printf` eine Adresse aus, mit GCC unter Linux als Hexadezimalzahl mit vorangestelltem `0x`, unter Windows meist ohne `0x` und mit führenden Nullen. Die Angabe `(void *)` vor `&fuel` ist ein Cast wie in Termin 2: `%p` erwartet nach dem Standard eine Adresse vom allgemeinen Typ `void *`. Ohne Cast passen Argument und Umwandlungsangabe nicht zusammen, und das ist nach dem Standard undefiniertes Verhalten, auch wenn die Ausgabe auf üblichen Systemen trotzdem stimmt; GCC warnt nur mit `-pedantic`. Schreiben Sie den Cast deshalb bei `%p` immer dazu. Was `void *` genau ist, brauchen Sie in diesem Kurs nicht.
 
 Welche Adresse erscheint, lässt sich nicht vorhersagen. Zwei Läufe desselben Programms ergaben mit GCC 13.3 unter Linux `0x7ffeb08a687c` und `0x7fff275f295c`. Moderne Betriebssysteme legen den Speicher eines Programms bei jedem Start an eine zufällige Stelle, um Angriffe zu erschweren. Für das Verständnis spielen die konkreten Werte keine Rolle. In Speicherbildern verwenden wir deshalb kleine, frei gewählte Adressen wie 2000; das ist eine didaktische Vereinfachung wie die Startadresse 1000 in Termin 6.
 
@@ -184,14 +184,14 @@ p = &y;
 printf("%d %d\n", x, y);
 ```
 
-- A: `2 7` · B: `5 10` · C: `5 5` · D: `2 10`
+- A: `2 7` · B: `5 10` · C: `10 5` · D: `10 10`
 
 ::: notes
 *Ablauf:* eine Minute Einzelarbeit ohne Rechner, dann Abstimmung per Handzeichen, danach Auflösung (insgesamt etwa 3 min). Die Frage prüft, ob die Unterscheidung zwischen „Ziel ändern“ und „Zeiger umhängen“ schon sitzt, bevor die Folie „Ein Speicherbild Schritt für Schritt“ sie systematisch übt.
 
 *Auflösung:* B, `5 10` (mit GCC 13.3 nachgeprüft). Zeile 2 lässt `p` auf `x` zeigen. Zeile 3 schreibt den Wert von `y`, also 5, in die Variable, auf die `p` zeigt: `x` wird 5. Zeile 4 ist eine Zuweisung ohne Stern und hängt `p` um, jetzt zeigt `p` auf `y`. Zeile 5 liest `*p`, also `y` mit 5, addiert `x`, inzwischen ebenfalls 5, und schreibt 10 nach `y`.
 
-*Typische Fehlvorstellungen:* Antwort A entsteht, wenn man Zeile 3 übersieht oder als Änderung von `y` liest und dann mit dem alten `x = 2` rechnet: $5 + 2 = 7$. Antwort D entsteht, wenn man Zeile 3 ignoriert, aber Zeile 5 mit `x = 5` rechnet, also inkonsistent verfolgt. Antwort C entsteht, wenn man annimmt, `p = &y` verbinde `x` und `y` dauerhaft. Wer falsch lag, sollte die Zeilen mit einer kleinen Tabelle nachvollziehen, wie sie die Folie „Ein Speicherbild Schritt für Schritt“ gleich einführt.
+*Typische Fehlvorstellungen:* Antwort C entsteht, wenn man das Umhängen in Zeile 4 übersieht: Dann zeigt `p` weiter auf `x`, und Zeile 5 verdoppelt `x` auf 10, während `y` 5 bleibt. Das ist genau die Fehlvorstellung, die diese Frage aufdecken soll. Antwort D entsteht, wenn man annimmt, `p = &y` verbinde `x` und `y` dauerhaft, sodass jede Änderung beide trifft. Antwort A entsteht, wenn man Zeile 3 übersieht und mit dem alten `x = 2` rechnet. Wer falsch lag, sollte die Zeilen mit einer kleinen Tabelle nachvollziehen, wie sie die Folie „Ein Speicherbild Schritt für Schritt“ gleich einführt.
 :::
 
 ## Zeiger haben einen Typ
@@ -203,12 +203,12 @@ double *d = &fuel;     // falsch: Zeiger auf double
 ```
 
 - Der Typ legt fest, wie viele Byte `*p` liest und wie sie gedeutet werden.
-- GCC 13.3: „initialization of 'double *' from incompatible pointer type 'int *'“
+- GCC 13.3: `initialization of 'double *' from incompatible pointer type 'int *'`
 
 ::: notes
 Ein Zeiger speichert nur eine Adresse, die Adresse des ersten Bytes einer Variablen. Woher weiß der Compiler beim Dereferenzieren, wie viele Byte er dort lesen und wie er sie deuten soll? Aus dem Typ des Zeigers. Über einen `int *` liest `*p` mit GCC auf x86-64 4 Byte und deutet sie als Ganzzahl im Zweierkomplement; über einen `double *` würde `*d` 8 Byte lesen und sie als Gleitkommazahl nach IEEE 754 deuten (Termin 2).
 
-Die dritte Zeile zeigt, was schiefgeht, wenn Zeiger- und Variablentyp nicht passen. `d` soll auf ein `double` zeigen, erhält aber die Adresse einer `int`-Variablen. Ein Zugriff `*d` würde 8 Byte lesen, von denen nur 4 zu `fuel` gehören, und das Bitmuster als Gleitkommazahl deuten; das Ergebnis wäre sinnlos und der Zugriff undefiniert. GCC 13.3 warnt mit `-Wall` wie auf der Folie; ab GCC 14 ist das ein Übersetzungsfehler.
+Die dritte Zeile zeigt, was schiefgeht, wenn Zeiger- und Variablentyp nicht passen. `d` soll auf ein `double` zeigen, erhält aber die Adresse einer `int`-Variablen. Ein Zugriff `*d` würde 8 Byte lesen, von denen nur 4 zu `fuel` gehören, und das Bitmuster als Gleitkommazahl deuten; das Ergebnis wäre sinnlos und der Zugriff undefiniert. GCC 13.3 warnt schon ohne zusätzliche Optionen wie auf der Folie, Clang 18 ebenfalls; ab GCC 14 ist das ein Übersetzungsfehler.
 
 Deshalb gibt es für jeden Typ einen eigenen Zeigertyp: `int *`, `double *`, `char *` und so weiter. Ein Zeiger selbst ist dagegen immer gleich groß, auf x86-64 8 Byte, egal worauf er zeigt; das gilt für alle Zeigertypen dieses Kurses. Die Regel für Ihre Programme ist einfach: Der Zeigertyp muss zum Typ der Variablen passen, deren Adresse er speichert. Der Compiler hilft dabei zuverlässig, wenn Sie seine Warnungen lesen.
 :::
@@ -277,7 +277,7 @@ Manchmal gibt es noch kein sinnvolles Ziel für einen Zeiger, etwa bevor eine Su
 
 Einen Nullzeiger darf man vergleichen und weitergeben, aber nicht dereferenzieren. `*ziel = 5;` mit `ziel == NULL` ist undefiniertes Verhalten. Unter Linux beendet das Betriebssystem ein solches Programm meist mit der Meldung „Segmentation fault“ (Speicherzugriffsfehler), weil der Speicher an der Adresse 0 für Programme gesperrt ist; garantiert ist das nicht.
 
-Noch tückischer ist ein nicht initialisierter Zeiger. Wie jede lokale Variable hat `x` ohne Initialisierung einen unbestimmten Wert, hier also eine zufällige Adresse. `*x = 5;` schreibt an diese Adresse: Das Programm kann abstürzen, eine andere Variable überschreiben oder scheinbar funktionieren. GCC 13.3 warnt mit `-Wall` in einfachen Fällen wie diesem: „'x' is used uninitialized“. Daraus folgt eine einfache Regel: Initialisieren Sie jeden Zeiger bei der Definition, entweder mit einer gültigen Adresse oder mit `NULL`.
+Noch tückischer ist ein nicht initialisierter Zeiger. Wie jede lokale Variable hat `x` ohne Initialisierung einen unbestimmten Wert, hier also eine zufällige Adresse. `*x = 5;` schreibt an diese Adresse: Das Programm kann abstürzen, eine andere Variable überschreiben oder scheinbar funktionieren. GCC 13.3 warnt mit `-Wall` in einfachen Fällen wie diesem: `'x' is used uninitialized`. Daraus folgt eine einfache Regel: Initialisieren Sie jeden Zeiger bei der Definition, entweder mit einer gültigen Adresse oder mit `NULL`.
 :::
 
 ## Übung A: Speicherbilder
@@ -295,7 +295,7 @@ Ohne Rechner, wie in der Klausur.
 
 *Musterlösung:* a) Gegeben sind `int a = 4, b = 9; int *p = &a; int *q = &b;`, danach `*p = *q - 2;`, `q = p;`, `*q = *q * 3;` und `b = *p + 1;`. Nach `*p = *q - 2` ist `a = 9 - 2 = 7`. `q = p` hängt `q` um: Beide Zeiger enthalten jetzt 100 und zeigen auf `a`. `*q = *q * 3` ergibt `a = 21`. `b = *p + 1` liest `a` und schreibt 22 in `b`. Am Ende gilt `a = 21`, `b = 22`, `p = 100`, `q = 100`; die Ausgabe `printf("%d %d %d %d\n", a, b, *p, *q)` lautet `21 22 21 21` (mit GCC 13.3 nachgeprüft).
 
-b) `p = q;` passt: Zeiger an Zeiger gleichen Typs. `*p = *q;` passt: `int` an `int`. `p = a;` passt nicht: `a` ist ein `int`, kein Zeiger; GCC 13.3 warnt „assignment to 'int *' from 'int' makes pointer from integer without a cast“, ab GCC 14 ist das ein Fehler. `*p = &b;` passt nicht: Links steht ein `int`, rechts eine Adresse. `q = &p;` passt nicht: `&p` ist die Adresse eines Zeigers, Typ `int **`, nicht `int *`.
+b) `p = q;` passt: Zeiger an Zeiger gleichen Typs. `*p = *q;` passt: `int` an `int`. `p = a;` passt nicht: `a` ist ein `int`, kein Zeiger; GCC 13.3 warnt `assignment to 'int *' from 'int' makes pointer from integer without a cast`, ab GCC 14 ist das ein Fehler. `*p = &b;` passt nicht: Links steht ein `int`, rechts eine Adresse. `q = &p;` passt nicht: `&p` ist die Adresse eines Zeigers, Typ `int **`, nicht `int *`.
 
 c) `int *x, y;` legt einen Zeiger `x` und einen `int` namens `y` an; der Stern gilt nur für `x`. `*x = 5;` schreibt an eine unbestimmte Adresse, weil `x` nicht initialisiert ist: undefiniertes Verhalten. Abhilfe: `int *x = &y;` oder `int *x = NULL;` mit Prüfung vor dem Zugriff.
 
@@ -373,10 +373,12 @@ Nach dem `return` verschwindet der Frame von `verdopple` samt `x`. Die Änderung
 
 `*out_power = 5;` entspricht dem Link.
 
+C kennt nur Call-by-Value; Call-by-Reference wird mit einer Adresse als Wert nachgebildet.
+
 ::: notes
 Jetzt lässt sich die Einstiegsfrage beantworten. Die Kopie der Datei entspricht der Wertübergabe: Die Funktion erhält eine Kopie des Werts und kann das Original nicht ändern, wie bei `verdopple` aus Termin 5. Der Link entspricht der Übergabe einer Adresse: Die Funktion erhält einen Zeiger und ändert über ihn das Original. `*out_power = 5;` ist der Link: Die Engine übergibt Ihrer Steuerung die Adresse ihrer eigenen Variablen, und Ihre Zuweisung schreibt dorthin. Wer „Link“ gewählt hat, lag richtig.
 
-Die dritte Zeile zeigt, warum auch die Antwort „Kopie“ etwas Richtiges enthält. Auch der Link wird verschickt, also kopiert; die Kollegin erhält eine Kopie des Links, nicht Ihren Bildschirm. Ebenso kopiert C beim Aufruf den Zeiger; die Regel aus Termin 5, dass Parameter Kopien sind, gilt ausnahmslos. Fachlich sagt man deshalb: C kennt nur die Wertübergabe (*call by value*). Die Referenzübergabe (*call by reference*), bei der eine Funktion direkt mit der Variablen des Aufrufers arbeitet, wird in C nachgebildet, indem man eine Adresse als Wert übergibt und dereferenziert. Wenn in Büchern oder in der Gliederung dieses Kurses von Call-by-Reference in C die Rede ist, ist genau diese Nachbildung gemeint. Sprachen wie C++ kennen eine echte Referenzübergabe; Termin 11 gibt einen Ausblick darauf.
+Die dritte Zeile zeigt, warum auch die Antwort „Kopie“ etwas Richtiges enthält. Auch der Link wird verschickt, also kopiert; die Kollegin erhält eine Kopie des Links, nicht Ihren Bildschirm. Ebenso kopiert C beim Aufruf den Zeiger; die Regel aus Termin 5, dass Parameter Kopien sind, gilt ausnahmslos. Fachlich sagt man deshalb: C kennt nur die Wertübergabe (Call-by-Value). Die Referenzübergabe (Call-by-Reference), bei der eine Funktion direkt mit der Variablen des Aufrufers arbeitet, wird in C nachgebildet, indem man eine Adresse als Wert übergibt und dereferenziert. Wenn in Büchern oder in der Gliederung dieses Kurses von Call-by-Reference in C die Rede ist, ist genau diese Nachbildung gemeint. Sprachen wie C++ kennen zusätzlich eine echte Referenzübergabe.
 
 Die Analogie hat Grenzen. Ein Link kann ins Leere führen, wenn die Datei gelöscht wurde; ein Zeiger ebenso, wenn die Variable, auf die er zeigt, nicht mehr existiert. Das ist einer der typischen Fehler, die gleich folgen.
 :::
@@ -419,11 +421,11 @@ if (scanf("%d", &stufe) != 1) {   // Adresse von stufe
 ```
 
 - Rückgabewert: Status (Anzahl gelesener Werte)
-- `&stufe`: Ausgabeparameter, dorthin schreibt `scanf`
-- Ohne `&` warnt GCC: „format '%d' expects argument of type 'int *', but argument 2 has type 'int'“
+- `&stufe`: Adresse für den Ausgabeparameter, dorthin schreibt `scanf`
+- Ohne `&` warnt GCC: `format '%d' expects argument of type 'int *', but argument 2 has type 'int'`
 
 ::: notes
-Seit Termin 2 schreiben Sie bei `scanf` ein `&` vor die Variable, bisher als Regel ohne Begründung. Jetzt sehen Sie, dass `scanf` genau das Muster der vorigen Folie verwendet. Die Funktion soll einen gelesenen Wert in Ihre Variable `stufe` schreiben. Mit einer Kopie von `stufe` könnte sie das nicht; deshalb übergeben Sie die Adresse, und `scanf` schreibt über diese Adresse in Ihre Variable. Der Rückgabewert meldet den Status, nämlich wie viele Werte gelesen wurden. Die Prüfung `!= 1` aus Termin 3 ist also die Prüfung des Status einer Funktion mit Ausgabeparameter.
+Seit Termin 2 schreiben Sie bei `scanf` ein `&` vor die Variable, bisher als Regel ohne Begründung. Jetzt sehen Sie, dass `scanf` genau das Muster der vorigen Folie verwendet. Die Funktion soll einen gelesenen Wert in Ihre Variable `stufe` schreiben. Mit einer Kopie von `stufe` könnte sie das nicht; deshalb übergeben Sie die Adresse, und `scanf` schreibt über diese Adresse in Ihre Variable. Der Rückgabewert meldet den Status, nämlich wie viele Werte gelesen wurden. Die Prüfung `!= 1` aus Termin 2 ist also die Prüfung des Status einer Funktion mit Ausgabeparameter.
 
 Fehlt das `&`, übergibt der Aufruf den Wert von `stufe`, hier 0, und `scanf` würde diesen Wert als Adresse behandeln und dorthin schreiben: undefiniertes Verhalten. GCC erkennt den Fehler am Formatstring und warnt mit `-Wall` wie auf der Folie. Diese Warnung ist ein gutes Beispiel dafür, warum Sie Warnungen nie ignorieren sollten.
 
@@ -457,18 +459,19 @@ In Labor 7 zeichnen Sie zu diesem Aufruf ein Speicherbild. Die Kopplung über ei
 
 ```c
 // Lehrcode für einen Mikrocontroller, nicht für den PC:
-// Ausgangsregister an einer (fiktiven) Adresse
-volatile unsigned int *ausgang =
-    (volatile unsigned int *)0x40020014;
+// Stellwert-Register eines D/A-Umsetzers,
+// Adresse laut Datenblatt (hier ein Beispielwert)
+volatile unsigned int *dac_wert =
+    (volatile unsigned int *)0x40007408;
 
-*ausgang = 1;    // Ausgang einschalten
+*dac_wert = 2048;  // 12 Bit: etwa halbe Referenz
 ```
 
-- Adresse aus dem Datenblatt des Bausteins
-- Prinzip wie `*out_power`: Schreiben über eine Adresse
+- Prinzip wie `*out_power`: Stellwert über eine Adresse schreiben
+- Einzelne Bits in Registern setzen: Termin 10
 
 ::: notes
-Diese Folie ist ein Ausblick auf hardwarenahe Programmierung, die Sie in späteren Modulen zu Mikrocomputern vertiefen. Der Code läuft nicht auf Ihrem PC: Dort gehört die Adresse keiner Variablen, und der Zugriff wäre undefiniert. Auf einem Mikrocontroller dagegen liegen an bestimmten Adressen keine gewöhnlichen Speicherzellen, sondern Steuerregister der Peripherie. Schreibt das Programm eine 1 in ein solches Register, schaltet die Hardware etwa einen Ausgangspin auf High-Pegel. Die Adressen stehen im Datenblatt bzw. Referenzhandbuch des Bausteins; die Adresse auf der Folie ist frei gewählt.
+Diese Folie ist ein Ausblick auf hardwarenahe Programmierung, die Termin 10 mit Bitoperationen auf Registern fortsetzt und die Sie in späteren Modulen vertiefen. Der Code läuft nicht auf Ihrem PC: Dort gehört die Adresse keiner Variablen, und der Zugriff wäre undefiniert. Auf einem Mikrocontroller dagegen liegen an bestimmten Adressen keine gewöhnlichen Speicherzellen, sondern Steuerregister der Peripherie. Das Beispiel zeigt das Stellwert-Register eines Digital-Analog-Umsetzers mit 12 Bit. Schreibt das Programm dort einen Wert hinein, gibt der Umsetzer die zugehörige Spannung aus; 2048 von 4096 Stufen ergeben etwa die halbe Referenzspannung. Die Adressen stehen im Datenblatt bzw. Referenzhandbuch des Bausteins; die Adresse auf der Folie ist nur ein Beispielwert.
 
 Der Code verwendet zwei Dinge, die über diesen Kurs hinausgehen und hier nur benannt werden. Der Cast `(volatile unsigned int *)` wandelt eine Zahl in eine Adresse um; das ist nur für solche festen Hardware-Adressen sinnvoll. Das Schlüsselwort `volatile` sagt dem Compiler, dass sich der Wert an dieser Adresse ohne Zutun des Programms ändern kann und dass jeder Zugriff tatsächlich ausgeführt werden muss; ohne `volatile` dürfte der Compiler wiederholte Zugriffe zusammenfassen oder weglassen. `volatile` macht einen Zugriff aber weder atomar, noch synchronisiert es nebenläufige Programmteile.
 
@@ -513,18 +516,40 @@ Mehrere Ergebnisse gibt man über mehrere Ausgabeparameter zurück, etwa Quotien
 
 | Code | Meldung von GCC 13.3 | Folge |
 |---|---|---|
-| `verdopple(a);` | „makes pointer from integer without a cast“ | Wert als Adresse benutzt |
-| `out_power = 5;` | „assignment to 'int *' from 'int' …“ | nur Kopie der Adresse geändert |
-| `scanf("%d", stufe);` | „expects argument of type 'int *'“ | Wert als Adresse benutzt |
+| `verdopple(a);` | `makes pointer from integer without a cast` | Wert als Adresse benutzt |
+| `out_power = 5;` | `assignment to 'int *' from 'int' …` | nur Kopie der Adresse geändert |
+| `scanf("%d", stufe);` | `expects argument of type 'int *'` | Wert als Adresse benutzt |
 
-Ab GCC 14 (aktuelles w64devkit) sind die ersten beiden Zeilen Übersetzungsfehler.
+Ab GCC 14 (aktuelles w64devkit) und mit Clang sind die ersten beiden Zeilen Übersetzungsfehler.
 
 ::: notes
 Die meisten Zeigerfehler in Anfängerprogrammen entstehen, weil an einer der drei Stellen aus „`verdopple` mit Zeiger“ ein Zeichen fehlt. Der Compiler hilft hier zuverlässig, weil die Typen nicht passen: Ein `int` ist kein `int *` und umgekehrt.
 
 Fehlt beim Aufruf das `&`, übergibt `verdopple(a)` den Wert 5, wo eine Adresse erwartet wird; die Funktion würde an die Adresse 5 schreiben. Fehlt in der Steuerung der Stern, weist `out_power = 5;` dem Zeiger die Zahl 5 zu und ändert damit nur die eigene Kopie der Adresse; die Engine behält die alte Schubstufe, und beim nächsten Zugriff über `out_power` würde an Adresse 5 geschrieben. Fehlt bei `scanf` das `&`, gilt dasselbe wie bei `verdopple`. Die Meldungen auf der Folie sind gekürzt; GCC 13.3 gibt sie mit `-Wall -Wextra` als Warnungen aus. Ab GCC 14, das aktuelle Versionen von w64devkit enthalten, sind die Umwandlungen zwischen Ganzzahl und Zeiger in den ersten beiden Zeilen standardmäßig Fehler, und das Programm entsteht gar nicht erst. Die `scanf`-Meldung bleibt auch dort eine Warnung.
 
-Ein weiterer Fehler übersetzt dagegen ohne Warnung: Vergisst man in einer Funktion mit Zeigerparameter `int *wert` den Stern in `wert = wert + 1;`, ist das eine gültige Rechnung mit einer Adresse, die die Kopie des Zeigers um ein Element weiterschiebt. Der Wert des Aufrufers ändert sich nicht, und GCC 13.3 übersetzt die Zeile auch mit `-Wall -Wextra` ohne jede Warnung. Übung B c) enthält diesen Fall.
+Formal verletzen die ersten beiden Zeilen eine Bedingung (Constraint) des C-Standards. Der Compiler muss dazu eine Meldung ausgeben; ob als Warnung oder als Fehler, überlässt ihm der Standard. Clang 18, unter macOS hinter dem Befehl `gcc`, meldet die Umwandlungen zwischen Ganzzahl und Zeiger ebenfalls als Fehler. Weil GCC 14 nach einem Fehler abbricht, können Warnungen zu späteren Zeilen dann fehlen; korrigieren Sie Meldungen deshalb von oben nach unten und übersetzen Sie danach erneut.
+:::
+
+## Vorrang: `(*p)++` oder `*p++`?
+
+```c
+void erhoehe(int *z) {
+    (*z)++;      // erhöht die Variable, auf die z zeigt
+}
+void erhoehe_falsch(int *z) {
+    *z++;        // wie *(z++): verschiebt nur die Kopie z
+}
+```
+
+- `++` bindet stärker als `*`: Klammern setzen oder `*z = *z + 1;` schreiben
+- GCC 13.3 zu `*z++;`: `value computed is not used`
+
+::: notes
+Die Operatoren `++` und `--` aus Termin 4 lassen sich auf eine dereferenzierte Variable anwenden, aber nur mit Klammern. `(*z)++` liest man „die Variable, auf die `z` zeigt, um eins erhöhen“; mit `int n = 3;` und `erhoehe(&n)` ist `n` danach 4.
+
+Ohne Klammern greift der Vorrang der Operatoren: Das nachgestellte `++` bindet stärker als der Dereferenzierungsoperator. `*z++` bedeutet deshalb `*(z++)`. Der Ausdruck erhöht den Zeiger `z`, also die Kopie der Adresse im Frame der Funktion, und liest den Wert an der alten Adresse, den dann niemand verwendet. Die Variable des Aufrufers bleibt unverändert; mit GCC 13.3 nachgeprüft bleibt `n` bei 3. Immerhin warnt GCC hier mit `-Wall`, dass der berechnete Wert nicht verwendet wird.
+
+Die einfachste Abhilfe ist, auf `++` bei Zeigerzugriffen zu verzichten und `*z = *z + 1;` zu schreiben. Das ist eine Zeile länger im Kopf, aber eindeutig. Wer `++` verwenden möchte, setzt die Klammern. Die Schreibweise `*p++` ist übrigens kein Fehler an sich: In Programmen, die mit Zeigern durch Arrays laufen, wird sie absichtlich so eingesetzt. Diese Art der Zeigerrechnung behandelt dieser Kurs aber nicht.
 :::
 
 ## Typische Fehler (2): Zeiger ins Leere
@@ -547,9 +572,9 @@ Alle drei: undefiniertes Verhalten. GCC warnt bei (1) und (3), nicht bei (2).
 ::: notes
 Die zweite Gruppe von Fehlern betrifft Zeiger, die auf nichts Gültiges zeigen. Die Typen stimmen hier, der Compiler hat es deshalb schwerer.
 
-(1) Der nicht initialisierte Zeiger enthält eine zufällige Adresse, wie auf der Folie „Zeiger auf nichts“. GCC 13.3 warnt mit `-Wall`: „'x' is used uninitialized“. (2) Ein Nullzeiger darf nicht dereferenziert werden; hier warnt GCC 13.3 ohne Optimierung nicht, und unter Linux endet das Programm meist mit „Segmentation fault“. In echten Programmen entsteht dieser Fehler selten so offensichtlich, sondern weil eine Suchfunktion `NULL` für „nicht gefunden“ liefert und der Aufrufer das Ergebnis nicht prüft.
+Die Fälle (1) und (2) kennen Sie von der Folie „Zeiger auf nichts“; fassen Sie sie kurz zusammen und nehmen Sie sich Zeit für (3). (1) Der nicht initialisierte Zeiger enthält eine zufällige Adresse. GCC 13.3 warnt mit `-Wall`: `'x' is used uninitialized`. (2) Ein Nullzeiger darf nicht dereferenziert werden; hier warnt GCC 13.3 ohne Optimierung nicht, und unter Linux endet das Programm meist mit „Segmentation fault“. In echten Programmen entsteht dieser Fehler selten so offensichtlich, sondern weil eine Suchfunktion `NULL` für „nicht gefunden“ liefert und der Aufrufer das Ergebnis nicht prüft.
 
-(3) ist der heimtückischste Fall. Die Funktion gibt die Adresse ihrer lokalen Variablen `wert` zurück. Diese Variable lebt aber nur im Stack-Frame der Funktion, und der verschwindet mit dem `return` (Termin 5). Der Aufrufer erhält eine Adresse, an der keine Variable mehr existiert; jeder Zugriff darauf ist undefiniert. In der Analogie der Einstiegsfrage ist das ein Link auf eine gelöschte Datei. GCC 13.3 warnt: „function returns address of local variable“. Abhilfe: Ergebnisse als Wert zurückgeben oder über einen Ausgabeparameter in eine Variable des Aufrufers schreiben, deren Lebensdauer länger ist. Eine `static`-Variable aus Termin 5 lebt ebenfalls weiter; für Ergebnisse ist sie aber selten die beste Wahl.
+(3) ist der heimtückischste Fall. Die Funktion gibt die Adresse ihrer lokalen Variablen `wert` zurück. Diese Variable lebt aber nur im Stack-Frame der Funktion, und der verschwindet mit dem `return` (Termin 5). Der Aufrufer erhält eine Adresse, an der keine Variable mehr existiert; jeder Zugriff darauf ist undefiniert. Mit GCC 13.3 liefert die Funktion sogar einen Nullzeiger, und das Programm stürzt beim ersten Zugriff ab; mit Clang 18 erscheint ein beliebiger Wert. Garantiert ist keines von beiden. In der Analogie der Einstiegsfrage ist das ein Link auf eine gelöschte Datei. GCC 13.3 warnt: `function returns address of local variable`. Abhilfe: Ergebnisse als Wert zurückgeben oder über einen Ausgabeparameter in eine Variable des Aufrufers schreiben, deren Lebensdauer länger ist. Eine `static`-Variable aus Termin 5 lebt ebenfalls weiter; für Ergebnisse ist sie aber selten die beste Wahl.
 
 Allen drei Fällen ist gemeinsam: Ein Zeiger darf nur dereferenziert werden, wenn er auf ein Objekt zeigt, das gerade existiert. Prüfen Sie das bei jedem `*`, so wie Sie bei jedem Array-Zugriff den Index prüfen.
 :::
@@ -571,7 +596,7 @@ Ohne Rechner, wie in der Klausur.
 
 b) `int teile(int a, int b, int *quotient, int *rest) { if (b == 0) { return 0; } *quotient = a / b; *rest = a % b; return 1; }`. Aufruf: `int q, r; if (teile(17, 5, &q, &r)) { printf("%d %d\n", q, r); }` gibt `3 2` aus. Für `b = 0` liefert die Funktion 0 und schreibt nichts; `q` und `r` bleiben unbestimmt und dürfen nicht ausgegeben werden. Für negative Zahlen gilt die Rundung zur Null aus Termin 2: `teile(-17, 5, …)` liefert −3 und −2.
 
-c) Das Programm auf dem Blatt enthält drei Fehler. In `verschiebe(int *wert, int delta)` fehlt der Stern: `wert = wert + delta;` verschiebt die Kopie der Adresse und ändert den Wert des Aufrufers nicht; richtig ist `*wert = *wert + delta;`. GCC 13.3 übersetzt die falsche Zeile ohne jede Warnung; diesen Fehler findet nur, wer den Code liest. Beim Aufruf `verschiebe(stufe, 1)` fehlt das `&`: Warnung „makes pointer from integer without a cast“, ab GCC 14 Fehler. Und `int *ziel;` wird ohne Initialisierung mit `*ziel = stufe;` beschrieben: undefiniertes Verhalten, GCC warnt „'ziel' is used uninitialized“. Korrektur: `int *ziel = &stufe;` oder den Zeiger weglassen.
+c) Das Programm auf dem Blatt enthält drei Fehler. In `verschiebe(int *wert, int delta)` fehlt der Stern: `wert = wert + delta;` verschiebt die Kopie der Adresse und ändert den Wert des Aufrufers nicht; richtig ist `*wert = *wert + delta;`. GCC 13.3 übersetzt die falsche Zeile ohne jede Warnung; diesen Fehler findet nur, wer den Code liest. Beim Aufruf `verschiebe(stufe, 1)` fehlt das `&`: Warnung `makes pointer from integer without a cast`, ab GCC 14 Fehler. Und `int *ziel;` wird ohne Initialisierung mit `*ziel = stufe;` beschrieben: undefiniertes Verhalten, GCC warnt `'ziel' is used uninitialized`. Korrektur: `int *ziel = &stufe;` oder den Zeiger weglassen.
 
 *Typische Fehler:* in a) ohne Hilfsvariable tauschen; den Aufruf ohne `&`; in b) bei `b == 0` trotzdem teilen; in c) nur die beiden Fehler finden, zu denen der Compiler eine deutliche Meldung gibt.
 :::
@@ -628,7 +653,7 @@ printf("%d %d %d\n", a[0], a[1], a[2]);
 
 *Auflösung:* C, `0 0 6` (mit GCC 13.3 nachgeprüft). `nullen` erhält mit `a` die Adresse von `a[0]` und arbeitet auf dem Original; die Schleife läuft wegen `n = 2` nur über die Indizes 0 und 1. `a[2]` bleibt 6.
 
-*Typische Fehlvorstellungen:* Antwort A setzt voraus, dass das Array wie eine `int`-Variable kopiert wird; das ist die Wertübergabe-Vorstellung aus Termin 5, die für Arrays nicht gilt. Antwort B nimmt an, die Funktion kenne die Länge des Arrays selbst und arbeite immer über alle Elemente; tatsächlich kennt sie nur die Anfangsadresse und das übergebene `n`. Antwort D wäre richtig, wenn `n` größer als die Anzahl der Elemente wäre, etwa bei `nullen(a, 4)`: Dann schriebe die Funktion hinter das Array.
+*Typische Fehlvorstellungen:* Antwort A setzt voraus, dass das Array wie eine `int`-Variable kopiert wird; das ist die Wertübergabe-Vorstellung aus Termin 5, die für Arrays nicht gilt. Antwort B nimmt an, die Funktion kenne die Anzahl der Elemente selbst und arbeite immer über alle Elemente; tatsächlich kennt sie nur die Anfangsadresse und das übergebene `n`. Antwort D wäre richtig, wenn `n` größer als die Anzahl der Elemente wäre, etwa bei `nullen(a, 4)`: Dann schriebe die Funktion hinter das Array.
 :::
 
 ## Strings mit `==` vergleichen, jetzt verstanden
@@ -645,7 +670,7 @@ if (name == "Mars") { … }    // vergleicht Adressen
 ::: notes
 In Termin 6 hat GCC bei `name == "Mars"` gewarnt, und wir haben die Erklärung auf heute verschoben. Wie ein Arrayname im Aufruf einer Funktion steht auch `name` in einem Vergleich für die Adresse des ersten Elements. Ein Stringliteral wie `"Mars"` ist ebenfalls ein Array von Zeichen, das der Compiler irgendwo im Speicher anlegt, und steht hier ebenfalls für die Adresse seines ersten Zeichens. Der Operator `==` vergleicht also zwei Adressen, nicht zwei Texte.
 
-Das Array `name` und das Literal sind verschiedene Objekte an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten. Ihre Adressen sind verschieden, und der Vergleich ergibt 0. Um Inhalte zu vergleichen, durchläuft man beide Strings Zeichen für Zeichen bis zum ersten Unterschied oder bis zum Nullzeichen, wie in Termin 6 gezeigt; die Standardbibliothek bietet dafür `strcmp`. Die Warnung „comparison with string literal results in unspecified behavior“ erklärt sich ebenfalls: Ob zwei gleiche Stringliterale an derselben Stelle liegen, legt der Standard nicht fest.
+Das Array `name` und das Literal sind verschiedene Objekte an verschiedenen Stellen, auch wenn sie dieselben Zeichen enthalten. Ihre Adressen sind verschieden, und der Vergleich ergibt 0. Um Inhalte zu vergleichen, durchläuft man beide Strings Zeichen für Zeichen bis zum ersten Unterschied oder bis zum Nullzeichen, wie in Termin 6 gezeigt; die Standardbibliothek bietet dafür `strcmp`. Die Warnung `comparison with string literal results in unspecified behavior` erklärt sich ebenfalls: Ob zwei gleiche Stringliterale an derselben Stelle liegen, legt der Standard nicht fest.
 
 Damit sind beide offenen Fragen aus Termin 6 beantwortet. Die übrigen Möglichkeiten, mit Zeigern zu rechnen, etwa Zeiger zu vergleichen oder voneinander abzuziehen, behandelt dieser Kurs nicht; Sie brauchen sie weder im Labor noch in der Klausur.
 :::
@@ -676,7 +701,7 @@ Zeiger dürfen nur dereferenziert werden, wenn sie auf ein existierendes Objekt 
 
 - 3 Drei Zeigerfehler finden, erklären und beheben
 - 4 Quadratische Gleichung: Lösungen über Ausgabeparameter, Anzahl als Rückgabewert
-- Vor Labor 7: Startcode laden, eigene Dateien aus Labor 6 übernehmen, Vorbereitung im Laborblatt (ca. 20 min)
+- Vor Labor 7: Startcode laden, eigene Dateien aus Labor 6 übernehmen, Vorbereitung mit Speicherbild im Laborblatt (ca. 25 min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 7 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. Aufgabe 3 zeigt drei kurze Programmausschnitte mit je einem Zeigerfehler der Folie „Typische Fehler (2)“ in einer neuen Umgebung; Sie benennen den Fehler, erklären, wann er sich auswirkt, und beheben ihn. In Aufgabe 4 schreiben Sie eine Funktion, die die reellen Lösungen einer quadratischen Gleichung über zwei Ausgabeparameter liefert und mit dem Rückgabewert meldet, wie viele es gibt, einschließlich passender Testfälle. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
