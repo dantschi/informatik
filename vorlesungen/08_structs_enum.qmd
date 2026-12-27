@@ -13,19 +13,20 @@ format: revealjs
 
 ## Zwei Lander, eine Funktion
 
-Ein Programm verwaltet einen Lander in sieben einzelnen Variablen: Position $x$ und $y$, Geschwindigkeiten `hs` und `vs`, Treibstoff, Neigung und Schubstufe.
+Ein Programm verwaltet einen Lander in sieben einzelnen Variablen: Position `x` und `y`, Geschwindigkeiten `hs` und `vs`, Treibstoff, Neigung und Schubstufe.
 
 Nun sollen **zwei** Lander gleichzeitig simuliert werden, und eine Funktion `aktualisiere(…)` soll den Zustand eines Landers ändern.
 
 - Wie viele Parameter braucht `aktualisiere`?
 - Wie ließe sich das besser organisieren?
+- Wo speichert das Programm, ob ein Lander fällt, bremst oder landet?
 
 ::: notes
 *Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 7 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit oder Arbeit mit der Nachbarin oder dem Nachbarn, dann Sammeln der Ideen. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des zweiten Abschnitts.
 
-Die erste Teilfrage lässt sich mit dem Wissen aus Termin 7 beantworten. Eine Funktion, die den Zustand eines Landers ändern soll, braucht für jede der sieben Größen einen Zeigerparameter, denn sie soll Variablen des Aufrufers schreiben. Dazu kommt meist noch ein Zeitschritt, zusammen also acht Parameter. Für den zweiten Lander braucht das Programm sieben weitere Variablen, und jeder Aufruf muss vierzehn Adressen in der richtigen Reihenfolge übergeben. Vertauscht man zwei davon, etwa `hs` und `vs`, übersetzt das Programm trotzdem, rechnet aber falsch.
+Die erste Teilfrage lässt sich mit dem Wissen aus Termin 7 beantworten. Eine Funktion, die den Zustand eines Landers ändern soll, braucht für jede der sieben Größen einen Zeigerparameter, denn sie soll Variablen des Aufrufers schreiben. Dazu kommt meist noch ein Zeitschritt, zusammen also acht Parameter. Für den zweiten Lander braucht das Programm sieben weitere Variablen und einen zweiten Aufruf; jeder der beiden Aufrufe muss sieben Adressen in der richtigen Reihenfolge übergeben. Vertauscht man zwei davon, etwa `hs` und `vs`, übersetzt das Programm trotzdem, rechnet aber falsch.
 
-Die zweite Teilfrage ist offen. Erwartbare Vorschläge sind globale Variablen, ein Array oder „irgendwie bündeln“. Globale Variablen lösen das Problem nicht, weil es von jeder Größe nur eine gibt, nicht eine je Lander. Ein Array scheitert daran, dass die Größen verschiedene Typen haben: Treibstoff und Schubstufe sind ganze Zahlen, die übrigen Gleitkommazahlen; außerdem müsste man sich merken, dass Element 3 die Vertikalgeschwindigkeit ist. Halten Sie die Vorschläge fest; am Ende des Termins steht eine Lösung, die alle Größen eines Landers unter einem Namen bündelt und die Flugphase des Landers gleich mitführt.
+Die zweite Teilfrage ist offen. Erwartbare Vorschläge sind globale Variablen, ein Array oder „irgendwie bündeln“. Globale Variablen lösen das Problem nicht, weil es von jeder Größe nur eine gibt, nicht eine je Lander. Ein Array scheitert daran, dass die Größen verschiedene Typen haben: Treibstoff und Schubstufe sind ganze Zahlen, die übrigen Gleitkommazahlen; außerdem müsste man sich merken, dass Element 3 die Vertikalgeschwindigkeit ist. Die dritte Teilfrage zielt auf die Flugphase. Naheliegend ist eine weitere Variable mit den Werten 0, 1 und 2; dann muss man sich aber merken, welche Zahl welche Phase bedeutet. Halten Sie die Vorschläge fest; am Ende des Termins steht eine Lösung, die alle Größen eines Landers unter einem Namen bündelt und die Flugphase mit Namen statt Zahlen mitführt.
 :::
 
 ## Lernweg heute
@@ -134,7 +135,7 @@ struct Sonde {
 ::: notes
 Eine Struktur ist ein zusammengesetzter Datentyp aus mehreren Komponenten, die verschiedene Typen haben dürfen. Die Definition beginnt mit dem Schlüsselwort `struct` und einem Namen, hier `Sonde`. In geschweiften Klammern folgen die Komponenten, jede wie eine Variablendefinition mit Typ und Name. Die Komponenten heißen im Englischen *members*; im Kurs sagen wir Komponenten. Der vollständige Name des neuen Typs ist `struct Sonde`, mit dem Schlüsselwort.
 
-Die Definition beschreibt nur, wie eine Sonde aufgebaut ist, so wie ein Formular festlegt, welche Felder es gibt, ohne schon ausgefüllt zu sein. Sie belegt keinen Speicher und speichert keine Werte; das geschieht erst, wenn Sie Variablen dieses Typs anlegen. Strukturtypen definiert man deshalb meist außerhalb von Funktionen, oft in einer Header-Datei, damit alle Funktionen und Module den Typ kennen. In Labor 8 legen Sie dafür eine Datei `steuerung.h` an.
+Die Definition beschreibt nur, wie eine Sonde aufgebaut ist, so wie ein Formular festlegt, welche Felder es gibt, ohne schon ausgefüllt zu sein. Sie belegt keinen Speicher und speichert keine Werte; das geschieht erst, wenn Sie Variablen dieses Typs anlegen. Strukturtypen definiert man deshalb meist außerhalb von Funktionen, oft in einer Header-Datei, damit alle Funktionen und Module den Typ kennen. In Labor 8 ergänzen Sie dafür die vorgegebene Datei `steuerung.h` um Ihren eigenen Strukturtyp.
 
 Das Semikolon nach der schließenden Klammer ist Pflicht und ein häufiger Stolperstein. Fehlt es, meldet GCC 13.3 den Fehler erst in der nächsten Zeile, etwa `expected ';', identifier or '(' before 'int'`, wenn danach `int main(void)` folgt. Die Meldung zeigt dann auf eine Zeile, an der nichts falsch ist; der Fehler liegt eine Zeile davor.
 :::
@@ -174,12 +175,12 @@ struct Sonde c = {0};        // alle Komponenten 0
 ```
 
 - Liste in der Reihenfolge der Komponenten
-- Mit Bezeichnern: Reihenfolge egal, fehlende Komponenten werden 0.
+- Mit Komponentennamen: Reihenfolge egal; fehlende Komponenten werden 0.
 
 ::: notes
 Wie Arrays lassen sich Strukturen bei der Definition mit einer Liste in geschweiften Klammern initialisieren. In der ersten Form stehen die Werte in der Reihenfolge, in der die Komponenten in der Definition des Typs stehen: `x`, `y`, `hs`, `vs`, `fuel`. Das ist kurz, aber fehleranfällig, denn man muss die Reihenfolge kennen, und ein vertauschter Wert fällt nicht auf.
 
-Die zweite Form nennt die Komponenten beim Namen: `.y = 2000.0` setzt die Komponente `y`. Diese Initialisierung mit Bezeichnern gibt es seit C99. Die Reihenfolge spielt keine Rolle, und alle Komponenten, die nicht genannt werden, erhalten den Wert 0. Für Strukturen mit vielen Komponenten ist das die lesbarste und sicherste Form; der Kurs verwendet sie bevorzugt. Die dritte Zeile ist ein Sonderfall davon: `{0}` setzt die erste Komponente auf 0 und damit alle übrigen ebenfalls. So erhält man eine vollständig mit 0 belegte Struktur, eine gute Vorbelegung für Zustände.
+Die zweite Form nennt die Komponenten beim Namen: `.y = 2000.0` setzt die Komponente `y`. Diese Initialisierung mit Komponentennamen (englisch *designated initializer*) gibt es seit C99. Die Reihenfolge spielt keine Rolle. Für Strukturen mit vielen Komponenten ist das die lesbarste und sicherste Form; der Kurs verwendet sie bevorzugt. Für beide Formen gilt: Komponenten, für die die Liste keinen Wert enthält, erhalten den Wert 0. Die dritte Zeile nutzt das: `{0}` setzt die erste Komponente auf 0 und alle übrigen ebenfalls; so erhält man eine vollständig mit 0 belegte Struktur, eine gute Vorbelegung für Zustände. Eine unvollständige Liste in der ersten Form, etwa `{0.0, 2000.0, 0.0}`, kommentiert GCC 13.3 mit `-Wextra` allerdings mit `missing initializer for field 'vs'`, weil sie oft ein Versehen ist; die Form mit Namen und `{0}` lösen keine Warnung aus.
 
 Eine Liste geht nur bei der Definition. Einer bereits angelegten Variablen kann man später nicht `a = {…};` zuweisen; dann setzt man die Komponenten einzeln oder weist eine andere Struktur zu. Alle Werte im Beispiel sind mit GCC 13.3 nachgeprüft, auch dass `b.x` danach 0.0 ist.
 :::
@@ -384,7 +385,7 @@ printf("%d\n", t.fuel);
 
 *Auflösung:* B, `600` (mit GCC 13.3 nachgeprüft). `tanke_a` erhält eine Kopie von `t` und erhöht nur die Kopie; beide Aufrufe bleiben ohne Wirkung auf `t`. `tanke_b` erhält die Adresse von `t` und erhöht über den Pfeil das Original von 500 auf 600. Die einzeilige Schreibweise der Funktionen dient nur der Übersicht auf der Folie.
 
-*Typische Fehlvorstellungen:* Antwort D entsteht, wenn man annimmt, jede Funktion ändere die übergebene Struktur, etwa weil Strukturen „wie Arrays“ als Adresse übergeben würden. Antwort A entsteht, wenn man den Unterschied zwischen `t` und `&t` übersieht und alle drei Aufrufe für wirkungslos hält. Antwort C entsteht, wenn man annimmt, eine Kopie werde nach der Rückkehr zurückgeschrieben, sodass nur ein Aufruf verloren geht. Wer falsch lag, sollte sich die Stack-Frames der drei Aufrufe aufzeichnen.
+*Typische Fehlvorstellungen:* Antwort D entsteht, wenn man annimmt, jede Funktion ändere die übergebene Struktur, etwa weil Strukturen „wie Arrays“ als Adresse übergeben würden. Antwort A entsteht, wenn man den Unterschied zwischen `t` und `&t` übersieht und alle drei Aufrufe für wirkungslos hält. Antwort C entsteht, wenn man annimmt, nach `tanke_b(&t)` arbeite auch der zweite Aufruf von `tanke_a` auf dem Original. Wer falsch lag, sollte sich die Stack-Frames der drei Aufrufe aufzeichnen.
 :::
 
 ## Nur lesen: `const`-Zeiger
@@ -432,16 +433,16 @@ Wo die Grenze zwischen klein und groß liegt, ist eine Abwägung. Als Faustregel
 
 a) Strukturtyp für einen Messwert mit Zeitpunkt, Wert und Gültigkeit
 b) Ausgabe über einen `const`-Zeiger, Aktualisieren über einen Zeiger
-c) Fehler in einem kurzen Programm finden: `.`, `->`, `const`
+c) Zwei Fehler finden: einen meldet der Compiler, einen nicht
 
 Ohne Rechner, wie in der Klausur.
 
 ::: notes
 *Ablauf:* Bearbeiten Sie a) bis c) einzeln, vergleichen Sie danach paarweise. Begründen Sie in b) für jeden Parameter, warum Sie Wert, Zeiger oder `const`-Zeiger gewählt haben.
 
-*Musterlösung:* Die vollständige Lösung mit Code steht in der Musterlösung des Übungsblatts. a) `typedef struct { double zeit; double wert; int gueltig; } Messwert;` mit Zeit in s, Wert in der jeweiligen Einheit und Gültigkeit als 0 oder 1. b) `void zeige_messwert(const Messwert *m)` gibt bei gültigem Wert `t = 12.5 s: 3.30 V` aus, sonst `t = 12.5 s: ungueltig`; `void aktualisiere(Messwert *m, double t, double w, double min, double max)` setzt Zeit und Wert und `gueltig` auf 1, wenn `w` im Bereich liegt, sonst auf 0. c) Drei Fehler: `m.wert` mit einem Zeiger `m` (Pfeil nötig), eine Zuweisung über einen `const`-Zeiger und ein Aufruf ohne `&`.
+*Musterlösung:* Die vollständige Lösung mit Code steht in der Musterlösung des Übungsblatts. a) `typedef struct { double zeit; double wert; int gueltig; } Messwert;` mit Zeit in s, Wert in der jeweiligen Einheit und Gültigkeit als 0 oder 1. b) `void zeige_messwert(const Messwert *m)` gibt bei gültigem Wert `t = 12.5 s: 3.30 V` aus, sonst `t = 12.5 s: ungueltig`; `void aktualisiere(Messwert *m, double t, double w, double min, double max)` setzt Zeit und Wert und `gueltig` auf 1, wenn `w` im Bereich liegt, sonst auf 0. c) Zwei Fehler: `verdopple_wert` erhält den Messwert als Wert und verdoppelt nur eine Kopie; das übersetzt ohne Warnung, und das Programm gibt `2.50 V` statt `5.00 V` aus. In `zeige_kurz` steht `if (m->gueltig = 1)` statt `==`; weil `m` ein `const`-Zeiger ist, lehnt GCC die Zuweisung mit `assignment of member 'gueltig' in read-only object` ab. Das `const` fängt hier den Fehler aus Termin 3 ab.
 
-*Typische Fehler:* in a) die Einheit nicht festlegen; Gültigkeit als `double`; in b) `zeige_messwert(Messwert m)` als Wertparameter, was zwar funktioniert, aber die Begründung verfehlt; `aktualisiere` ohne Zeiger, sodass der Aufrufer nichts erhält; in c) nur die Fehler finden, deren Compilermeldung man kennt.
+*Typische Fehler:* in a) die Einheit nicht festlegen; Gültigkeit als `double`; in b) `aktualisiere` ohne Zeiger, sodass der Aufrufer nichts erhält; eine Parameterwahl ohne Begründung (für `zeige_messwert` sind Wert und `const`-Zeiger beide vertretbar); in c) den stillen Fehler übersehen, weil der Compiler nichts meldet, oder den zweiten Fehler durch Entfernen von `const` „beheben“.
 :::
 
 ## Aufzählungstypen und Zustandsautomaten
@@ -467,7 +468,7 @@ typedef enum { FALLING, BRAKING, LANDING } Phase;
 Phase phase = LANDING;           // Wert 2, aber lesbar
 ```
 
-- Konstanten zählen ab 0: `FALLING` 0, `BRAKING` 1, `LANDING` 2.
+- Ohne Angabe: erste Konstante 0, jede weitere ihre Vorgängerin plus 1
 - Eigene Werte möglich: `enum { AUS = 0, EIN = 5 };`
 
 ::: notes
@@ -514,28 +515,29 @@ Ihr Zweipunktregler aus Labor 3 ist ein Automat mit zwei Zuständen.
 ::: notes
 Ein endlicher Zustandsautomat (englisch *finite state machine*) beschreibt ein System, das sich zu jedem Zeitpunkt in genau einem von endlich vielen Zuständen befindet. Ein Zustand fasst zusammen, was das System aus der Vergangenheit wissen muss, um auf die nächste Eingabe richtig zu reagieren. Beim Start befindet es sich im Anfangszustand. Übergänge legen fest, bei welcher Bedingung oder welchem Ereignis es in welchen Zustand wechselt. Aktionen beschreiben, was das System in einem Zustand tut; bei einer Steuerung ist das meist ein Stellwert.
 
-Diese Begriffe sind Ihnen begegnet, ohne dass wir sie so genannt haben. Der Zweipunktregler mit Hysterese aus Termin 3 und Labor 3 ist ein Automat mit den Zuständen „aus“ und „ein“. Anfangszustand ist „aus“; der Übergang nach „ein“ erfolgt, wenn die Sonde schneller als 30 m/s sinkt, der Übergang zurück, wenn sie langsamer als 20 m/s sinkt. Die Aktionen sind die Schubstufen 0 und 5. Zwischen den Schwellwerten gibt es keinen Übergang; das System bleibt in seinem Zustand, und genau deshalb musste es sich den Zustand merken.
+Die Begriffe kennen Sie aus Termin 3: Dort zeigte ein Zustandsdiagramm den Heizungsregler mit Hysterese, mit den Zuständen „aus“ und „ein“, dem Anfangszustand „aus“ und Übergängen an den Schwellwerten. Ebenso ist Ihr Zweipunktregler aus Labor 3 ein Automat mit den Zuständen „aus“ und „ein“. Anfangszustand ist „aus“; der Übergang nach „ein“ erfolgt, wenn die Sonde schneller als 30 m/s sinkt, der Übergang zurück, wenn sie langsamer als 20 m/s sinkt. Die Aktionen sind die Schubstufen 0 und 5. Zwischen den Schwellwerten gibt es keinen Übergang; das System bleibt in seinem Zustand, und genau deshalb musste es sich den Zustand merken.
 
-Ein Zustandsautomat ist also kein besonderes Programmkonstrukt, sondern eine Art, Verhalten zu beschreiben. In der Digitaltechnik setzen Sie Automaten als Schaltwerke mit Flipflops in Hardware um; hier setzen wir sie als Software mit einer Variablen und `switch` um. Die Beschreibung ist in beiden Fällen dieselbe, und sie beginnt mit einem Diagramm.
+Aktionen können auch an Übergängen hängen statt an Zuständen, etwa ein Zähler, der beim Wechsel erhöht wird; Aufgabe 4 des Übungsblatts zählt so. In der Digitaltechnik heißen die beiden Formen Moore-Automat (Ausgabe hängt nur vom Zustand ab) und Mealy-Automat (Ausgabe hängt von Zustand und Eingabe ab). Ein Zustandsautomat ist also kein besonderes Programmkonstrukt, sondern eine Art, Verhalten zu beschreiben. In der Digitaltechnik setzen Sie Automaten als Schaltwerke mit Flipflops in Hardware um; hier setzen wir sie als Software mit einer Variablen und `switch` um. Die Beschreibung ist in beiden Fällen dieselbe, und sie beginnt mit einem Diagramm.
 :::
 
 ## Ein Zustandsdiagramm
 
+Kästchen: Zustand mit Aktion · Pfeil: Übergang · Vorrang: `abstand < 100` zuerst
+
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
 graph LR
-  S(("Start")) --> F["FALLING<br/>Schub 0"]
+  S((" ")) --> F["FALLING<br/>Schub 0"]
   F -->|"vs &lt; −30"| B["BRAKING<br/>Schub 5"]
   B -->|"vs &gt; −20"| F
   F -->|"abstand &lt; 100"| L["LANDING<br/>Schub 4"]
   B -->|"abstand &lt; 100"| L
   style F fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style S fill:#656D76,stroke:#656D76 !important;
 ```
 
-Vorrang: Gilt `abstand < 100`, wechselt der Automat nach `LANDING`, auch wenn eine Geschwindigkeitsbedingung erfüllt ist.
-
 ::: notes
-Das Diagramm erweitert den Zweipunktregler um einen Endanflug. Kästchen sind Zustände; unter dem Namen steht die Aktion, hier die Schubstufe. Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Der Pfeil vom Startpunkt markiert den Anfangszustand `FALLING`, rot hervorgehoben. Gibt es aus einem Zustand keinen Pfeil, dessen Bedingung erfüllt ist, bleibt der Automat in seinem Zustand; diese Schleifen zeichnet man meist nicht ein.
+Das Diagramm erweitert den Zweipunktregler um einen Endanflug. Kästchen sind Zustände; unter dem Namen steht die Aktion, hier die Schubstufe. Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Der Pfeil vom grauen Startpunkt markiert den Anfangszustand `FALLING`, rot hervorgehoben. Gibt es aus einem Zustand keinen Pfeil, dessen Bedingung erfüllt ist, bleibt der Automat in seinem Zustand; diese Schleifen zeichnet man meist nicht ein.
 
 Lesen wir das Diagramm. Im freien Fall gibt der Lander keinen Schub. Sinkt er schneller als 30 m/s, wechselt er in den Bremsflug mit Vollgas; sinkt er dort langsamer als 20 m/s, zurück in den freien Fall. Das ist die Hysterese aus Labor 3. Neu ist der dritte Zustand: Liegt der Abstand über Grund unter 100 m, wechselt der Lander aus beiden Zuständen in den Endanflug mit Schubstufe 4 und bleibt dort bis zum Aufsetzen. Stufe 4 bremst mit $4 - 3{,}711 = 0{,}289\,\mathrm{m/s^2}$ nur schwach; der Automat ist ein Lehrbeispiel, nicht für eine sichere Landung ausgelegt.
 
@@ -567,7 +569,7 @@ default:                           // unerwarteter Wert:
 ::: notes
 Die Umsetzung in C folgt dem Diagramm Zustand für Zustand. Der aktuelle Zustand steht in einer Variablen vom Typ `Phase`. Sie muss ihren Wert von einem Aufruf der Steuerfunktion zum nächsten behalten; deshalb ist sie `static` wie der Zähler aus Termin 5, oder sie steht außerhalb jeder Funktion. Ihr Anfangswert ist der Anfangszustand des Automaten.
 
-Bei jedem Aufruf wählt ein `switch` den Zweig des aktuellen Zustands. In jedem Zweig stehen die Übergänge, die aus diesem Zustand herausführen, als `if`-Kette in der Reihenfolge ihres Vorrangs: zuerst der Abstand, dann die Geschwindigkeit. Ist eine Bedingung erfüllt, erhält `phase` den Folgezustand; sonst bleibt sie unverändert, und der Automat bleibt im Zustand. Aus `LANDING` führt kein Übergang heraus; sein Zweig enthält nur `break`, steht aber trotzdem da, damit der Compiler bei einem vergessenen Zustand warnen kann. Der `default`-Zweig fängt unerwartete Werte der Zustandsvariablen ab und setzt den Automaten in einen sicheren Zustand; für einen fallenden Lander ist das der Bremsflug. In der Steuerfunktion Ihres Landers stünde dieser Code am Anfang von `student_control_logic`; `abstand` wäre der Abstand über Grund aus Labor 6.
+Bei jedem Aufruf wählt ein `switch` den Zweig des aktuellen Zustands. In jedem Zweig stehen die Übergänge, die aus diesem Zustand herausführen, als `if`-Kette in der Reihenfolge ihres Vorrangs: zuerst der Abstand, dann die Geschwindigkeit. Ist eine Bedingung erfüllt, erhält `phase` den Folgezustand; sonst bleibt sie unverändert, und der Automat bleibt im Zustand. Aus `LANDING` führt kein Übergang heraus; sein Zweig enthält nur `break`, steht aber trotzdem da, damit jeder Zustand sichtbar behandelt ist; mit `-Wswitch-enum` warnt GCC dann bei einem vergessenen Zustand auch trotz `default`. Der `default`-Zweig fängt unerwartete Werte der Zustandsvariablen ab und setzt den Automaten in einen sicheren Zustand; für einen fallenden Lander ist das der Bremsflug. In der Steuerfunktion Ihres Landers stünde dieser Code am Anfang von `student_control_logic`; `abstand` wäre der Abstand über Grund aus Labor 6.
 
 Der Code prüft in jedem Zweig nur die Bedingungen, die im Diagramm aus diesem Zustand herausführen. Das ist der entscheidende Unterschied zu einer langen `if`-Kette über alle Messwerte: Dieselbe Eingabe `vs = -25` führt im Zustand `FALLING` zu keinem Wechsel und im Zustand `BRAKING` ebenfalls nicht, aber `vs = -19` nur im Zustand `BRAKING`. Das Verhalten hängt vom Zustand ab, und genau das soll ein Automat leisten.
 :::
@@ -606,7 +608,7 @@ Die Trennung in zwei `switch`-Anweisungen hält den Code übersichtlich: Der ers
 | 4 | −19 | 300 | `BRAKING` | `FALLING` | 0 |
 | 5 | −35 | 150 | `FALLING` | `BRAKING` | 5 |
 | 6 | −28 | 90 | `BRAKING` | `LANDING` | 4 |
-| 7 | −22 | 40 | `LANDING` | `LANDING` | 4 |
+| 7 | −15 | 40 | `LANDING` | `LANDING` | 4 |
 
 ::: notes
 Ob ein Automat tut, was er soll, prüft man, indem man ihn für eine Folge von Eingaben Schritt für Schritt verfolgt. Die Tabelle ist das Gegenstück zum Speicherbild aus Termin 7: Für jeden Schritt stehen die Eingaben, der Zustand vor dem Schritt, der Zustand danach und die Aktion. Der Zustand nachher eines Schritts ist der Zustand vorher des nächsten.
@@ -660,25 +662,28 @@ Zwei weitere Fragen gehören zur Prüfung auf Vollständigkeit. Erstens: Ist der
 
 ```c
 typedef struct {
-    double x, y, hs, vs;    // Position und Geschwindigkeit
+    Point pos;              // Position in m
+    double hs, vs;          // Geschwindigkeiten in m/s
     int fuel, angle, power; // Tank, Neigung, Schub
     Phase phase;            // Flugphase
 } Lander;
 
 void aktualisiere(Lander *l, double dt);
 
-Lander a = {.y = 2000.0, .fuel = 1500};   // phase: FALLING
-Lander b = {.y = 2500.0, .fuel = 1200};
+Lander a = {.pos.y = 2000.0, .fuel = 1500};  // FALLING
+Lander b = {.pos.y = 2500.0, .fuel = 1200};
 aktualisiere(&a, 0.1);
 aktualisiere(&b, 0.1);
 ```
 
+Vorher acht Parameter je Aufruf, jetzt zwei; die Phase hat Namen statt Zahlen.
+
 ::: notes
-Jetzt lässt sich die Einstiegsfrage beantworten. Ohne Strukturen braucht `aktualisiere` sieben Zeigerparameter und den Zeitschritt, und jeder Lander sieben eigene Variablen. Mit einer Struktur fasst der Typ `Lander` alle Größen eines Landers zusammen. Die Funktion erhält einen einzigen Zeiger auf einen Lander und greift im Rumpf mit `->` auf seine Komponenten zu, etwa `l->vs = l->vs + beschleunigung * dt;`. Zwei Lander sind zwei Variablen, und jeder Aufruf übergibt genau eine Adresse. Ein Vertauschen von `hs` und `vs` beim Aufruf ist nicht mehr möglich.
+Jetzt lässt sich die Einstiegsfrage beantworten. Ohne Strukturen braucht `aktualisiere` sieben Zeigerparameter und den Zeitschritt, und jeder Lander sieben eigene Variablen. Mit einer Struktur fasst der Typ `Lander` alle Größen eines Landers zusammen; er erweitert den Typ von der Folie „Strukturen in Strukturen“ um Neigung, Schub und Flugphase. Die Funktion erhält einen einzigen Zeiger auf einen Lander und greift im Rumpf mit `->` auf seine Komponenten zu, etwa `l->vs = l->vs + beschleunigung * dt;`. Zwei Lander sind zwei Variablen, und jeder Aufruf übergibt genau eine Adresse. Ein Vertauschen von `hs` und `vs` beim Aufruf ist nicht mehr möglich.
 
-Die Struktur enthält auch die Flugphase als Komponente vom Aufzählungstyp aus dem zweiten Abschnitt. Weil sie mit `{.y = …, .fuel = …}` initialisiert wird, erhalten alle übrigen Komponenten den Wert 0, die Phase also `FALLING`, den Wert 0 des Aufzählungstyps; der Anfangszustand ist damit festgelegt. Jeder Lander hat so seinen eigenen Automaten, und `aktualisiere` kann darin die Übergänge der vorigen Folien ausführen, mit `l->phase` statt einer `static`-Variablen.
+Die Struktur enthält auch die Flugphase als Komponente vom Aufzählungstyp aus dem zweiten Abschnitt. Weil sie mit `{.pos.y = …, .fuel = …}` initialisiert wird, erhalten alle übrigen Komponenten den Wert 0, die Phase also `FALLING`, den Wert 0 des Aufzählungstyps; der Anfangszustand ist damit festgelegt. Jeder Lander hat so seinen eigenen Automaten, und `aktualisiere` kann darin die Übergänge der vorigen Folien ausführen, mit `l->phase` statt einer `static`-Variablen.
 
-Kommt später eine Größe hinzu, etwa ein Hitzeschild, ändert sich nur die Definition von `Lander`; Funktionsköpfe und Aufrufe bleiben gleich. Typische Fehlvorstellungen aus der Einstiegsfrage waren globale Variablen, die es nur einmal gibt, und Zustände als Zahlen 0, 1, 2. Beides haben die zwei Abschnitte dieses Termins ersetzt: Strukturen für zusammengehörige Daten, Aufzählungstypen für Zustände.
+Kommt später eine Größe hinzu, etwa ein Hitzeschild, ändert sich nur die Definition von `Lander`; Funktionsköpfe und Aufrufe bleiben gleich. Typische Fehlvorstellungen aus der Einstiegsfrage waren globale Variablen, die es nur einmal gibt, und eine Flugphase als Zahl 0, 1 oder 2. Beides haben die zwei Abschnitte dieses Termins ersetzt: Strukturen für zusammengehörige Daten, Aufzählungstypen für Zustände.
 :::
 
 ## Übung B: Ein Garagentor als Automat

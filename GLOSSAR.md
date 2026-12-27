@@ -104,6 +104,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Struktur | Zusammengesetzter Datentyp aus benannten Komponenten, auch verschiedenen Typs | Struct (Termintitel der Gliederung), Verbundtyp; structure | `struct`, Zugriff mit `.` bzw. `->` | T8; vorgegebener Typ `Point` bereits in L6 |
 | Aufzählungstyp | Typ mit benannten ganzzahligen Konstanten, im Kurs vor allem für Zustände | Enum; enumeration | `enum` | T8 |
 | Komponente | Benannter Bestandteil einer Struktur mit eigenem Typ | Member; Element (nur in Zitaten, sonst für Arrays reserviert) | `s.fuel`, `p->fuel` | T8 |
+| Punktoperator | Zugriff auf eine Komponente einer Strukturvariablen | dot operator | `a.fuel`, `terrain[i].y` | T8; Zugriff `terrain[i].y` bereits L6 |
+| Initialisierung mit Komponentennamen | Initialisierung einer Struktur, bei der jede Komponente mit Namen genannt wird; nicht genannte Komponenten werden 0 | designated initializer | `{.y = 2000.0, .fuel = 1500}` | T8 |
 | Pfeiloperator | Zugriff auf eine Komponente über einen Zeiger auf eine Struktur; `p->x` ist `(*p).x` | arrow operator | `->` | T8 |
 | Füllbyte | Ungenutztes Byte, das der Compiler zur Ausrichtung zwischen oder hinter Komponenten einer Struktur einfügt | Padding; Ausrichtung = alignment | `sizeof` statt Addition der Komponentengrößen | T8 |
 | Undefiniertes Verhalten | Verhalten, für das der C-Standard keine Anforderungen stellt; das Ergebnis ist nicht vorhersagbar, und kein Compilerlauf belegt ein „richtiges“ Ergebnis | undefined behavior | Indexüberschreitung, Überlauf bei vorzeichenbehafteten Ganzzahlen | T2, T6 |
@@ -124,6 +126,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Escape-Sequenz | Folge aus Rückstrich und Zeichen für ein Zeichen, das sich nicht direkt in eine Zeichenkette schreiben lässt | escape sequence | `\n` Zeilenende, `\t` Tabulator, `\0` Nullzeichen | T1 (`\n`), T2 |
 | Formatstring | Erstes Argument von `printf` bzw. `scanf`: gewöhnlicher Text und Umwandlungsangaben | Formatzeichenkette; format string | `"H = %7.1f m\n"` | T2 |
 | Umwandlungsangabe | Platzhalter im Formatstring, beginnend mit `%`, der Typ und Darstellung eines Arguments festlegt; muss zum Typ des Arguments passen | Formatangabe, Formatelement; conversion specification | `%d`, `%f`, `%x`, `%c`; in `scanf` für `double` `%lf` | T2 |
+| Standardfehlerausgabe | Zweiter Ausgabekanal eines Programms neben der Standardausgabe, für Fehlermeldungen und Protokolle; getrennt umleitbar mit `2>` | stderr; standard error | `fprintf(stderr, …)`, `./lander 2> blackbox.csv` | L8 |
 | Feldbreite | Mindestanzahl der ausgegebenen Zeichen; kürzere Ausgaben werden links mit Leerzeichen aufgefüllt, längere nicht abgeschnitten | field width | `%7.1f`: Breite 7 | T2 |
 | Genauigkeit | Bei `%f` die Anzahl der Nachkommastellen; gerundet wird nur die Darstellung, nicht der gespeicherte Wert | precision | `%.1f` | T2 |
 | Rückgabewert | Wert, den eine Funktion an den Aufrufer zurückgibt. Bei `scanf` die Anzahl der erfolgreich eingelesenen Werte oder `EOF`; bei `main` der Status an das Betriebssystem | return value | `if (scanf("%lf", &h) != 1)` | T2; Funktionen T5 |
@@ -186,6 +189,8 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L9 |
 | Übergangstabelle | Tabelle mit einem Folgezustand für jede Kombination aus Zustand und Ereignis bzw. Bedingung; dient der Prüfung eines Automaten auf Vollständigkeit | Zustandsübergangstabelle; state transition table | — | T8 |
+| Zustandsdiagramm | Grafische Darstellung eines Zustandsautomaten: Zustände als Knoten, Übergänge als beschriftete Pfeile, Anfangszustand durch einen Pfeil ohne Quelle | state diagram | — | T3 (Hysterese), T8 |
+| Aktion | Was ein Automat in einem Zustand oder bei einem Übergang tut, etwa einen Stellwert setzen; hängt sie nur vom Zustand ab, spricht man vom Moore-, sonst vom Mealy-Automaten | action; Ausgabe | — | T8 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert, mit Hysterese mit zwei | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Schwellwert | Grenzwert, bei dessen Über- bzw. Unterschreiten ein Regler schaltet. Mit Hysterese: Einschaltschwelle und Ausschaltschwelle | Schwelle; threshold | `vs < -30.0` | T3, L3 |
 | Bremsweg | Weg in m, den die Sonde braucht, um mit Schubstufe $p$ von der Sinkgeschwindigkeit $v$ auf 0 abzubremsen: $v^2 / (2\,(p - g))$; nur für $p > g$ definiert (Stufen 4 und 5) | — | `bremsweg(v, stufe)` | L5 |
@@ -206,6 +211,9 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
 | Schubrampe | Begrenzung der Änderung der Schubstufe auf höchstens eine Stufe je Simulationsschritt; Funktion mit Zeigerparameter auf die Stufe | ramp, rate limiter | `void schubrampe(int *stufe, int ziel)` | L7 |
 | Analog-Digital-Umsetzer | Wandelt eine Spannung in einen ganzzahligen Rohwert um; bei $n$ Bit gibt es $2^n$ Stufen | ADU; Analog-Digital-Wandler; ADC | `int roh` von 0 bis 1023 bei 10 Bit | L7 |
+| Ringpuffer | Array fester Größe, in das zyklisch geschrieben wird: Der Schreibindex läuft mit dem Rest-Operator wieder auf 0, die ältesten Einträge werden überschrieben; dazu die Anzahl gültiger Einträge | Ringspeicher; circular buffer, ring buffer | `puffer[schreib] = …; schreib = (schreib + 1) % N;` | L8 |
+| Blackbox | Speicher der letzten 50 s eines Flugs als Ringpuffer aus Strukturen, nach dem Flug als CSV ausgegeben | Flugschreiber; flight recorder | `blackbox[500]` | L8 |
+| Sondenzustand | Struktur mit den Messgrößen der Sonde zu einem Zeitpunkt (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand, Schub); nicht zu verwechseln mit dem Zustand eines Zustandsautomaten | — | `Sondenzustand` in `steuerung.h` | L8 |
 
 ## Qualität und Ausblick
 

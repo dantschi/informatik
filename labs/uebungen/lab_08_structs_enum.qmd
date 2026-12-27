@@ -31,16 +31,17 @@ b) Schreiben Sie zwei Funktionen und begründen Sie für jeden Parameter, warum 
 
 Schreiben Sie außerdem einen Aufruf beider Funktionen für einen Messwert `m` mit $t = 12{,}6\,\mathrm{s}$, $w = 7{,}2\,\mathrm{V}$ und dem Messbereich 0 bis 5 V. Was gibt `zeige_messwert` aus?
 
-c) Das folgende Programm soll einen Messwert verdoppeln und ausgeben. Es enthält drei Fehler. Finden Sie sie, sagen Sie, wie GCC jeweils reagiert, und korrigieren Sie das Programm. Welche Ausgabe erzeugt das korrigierte Programm?
+c) Das folgende Programm soll einen gültigen Messwert verdoppeln und ausgeben. Es enthält zwei Fehler. Finden Sie sie, sagen Sie, wie GCC jeweils reagiert, und korrigieren Sie das Programm. Welche Ausgabe erwarten Sie vom korrigierten Programm, und welche erzeugt das Programm, wenn Sie nur den Fehler beheben, den GCC meldet?
 
 ```c
-void verdopple_wert(Messwert *m) {
+void verdopple_wert(Messwert m) {
     m.wert = 2 * m.wert;
 }
 
 void zeige_kurz(const Messwert *m) {
-    printf("%.2f V\n", m->wert);
-    m->gueltig = 1;
+    if (m->gueltig = 1) {
+        printf("%.2f V\n", m->wert);
+    }
 }
 
 int main(void) {
@@ -91,17 +92,16 @@ aktualisiere(&m, 12.6, 7.2, 0.0, 5.0);
 zeige_messwert(&m);          // t = 12.6 s: ungueltig
 ```
 
-Begründung: `zeige_messwert` liest den Messwert nur; der `const`-Zeiger vermeidet die Kopie und sichert zu, dass die Funktion nichts ändert. Mit 20 Byte wäre auch die Wertübergabe vertretbar; die Begründung muss dann „klein und nur gelesen“ lauten. `aktualisiere` soll den Messwert des Aufrufers ändern, braucht also einen Zeiger ohne `const`. Die übrigen Parameter sind einfache Eingabewerte und werden als Wert übergeben. Der Vergleich `w >= min && w <= max` liefert 1 oder 0 und passt damit direkt zur Komponente `gueltig`. Ausgabe mit GCC 13.3: `t = 12.6 s: ungueltig`; für $w = 3{,}3\,\mathrm{V}$ bei $t = 12{,}5\,\mathrm{s}$ erscheint `t = 12.5 s: 3.30 V`.
+Begründung: `zeige_messwert` liest den Messwert nur. Der `const`-Zeiger vermeidet die Kopie und sichert zu, dass die Funktion nichts ändert. Ebenso richtig ist die Wertübergabe `zeige_messwert(Messwert m)`, wenn sie mit „klein und nur gelesen“ begründet wird: `sizeof(Messwert)` ist mit GCC 13.3 auf x86-64 24 Byte (20 Byte Komponenten und 4 Füllbytes), und die Struktur hat nur drei Komponenten. Bewertet wird die Begründung, nicht die Wahl allein. `aktualisiere` soll den Messwert des Aufrufers ändern, braucht also einen Zeiger ohne `const`. Die übrigen Parameter sind einfache Eingabewerte und werden als Wert übergeben. Der Vergleich `w >= min && w <= max` liefert 1 oder 0 und passt damit direkt zur Komponente `gueltig`. Ausgabe mit GCC 13.3: `t = 12.6 s: ungueltig`; für $w = 3{,}3\,\mathrm{V}$ bei $t = 12{,}5\,\mathrm{s}$ erscheint `t = 12.5 s: 3.30 V`.
 
-c) Die drei Fehler, mit GCC 13.3 nachgeprüft:
+c) Die zwei Fehler, mit GCC 13.3 nachgeprüft:
 
-1. In `verdopple_wert` ist `m` ein Zeiger; `m.wert` ist falsch. GCC bricht ab: `'m' is a pointer; did you mean to use '->'?`. Richtig: `m->wert = 2 * m->wert;`.
-2. `zeige_kurz` versucht, über einen `const`-Zeiger zu schreiben. GCC bricht ab: `assignment of member 'gueltig' in read-only object`. Die Zeile gehört nicht in eine Ausgabefunktion und wird gestrichen; soll die Funktion wirklich ändern, darf der Parameter nicht `const` sein.
-3. Der Aufruf `verdopple_wert(x)` übergibt die Struktur statt ihrer Adresse. GCC bricht ab: `incompatible type for argument 1 of 'verdopple_wert'`. Richtig: `verdopple_wert(&x);`.
+1. `verdopple_wert` erhält den Messwert als Wert und verdoppelt nur die Kopie. Das übersetzt ohne jede Meldung, auch mit `-Wall -Wextra` und mit Clang 18, denn `m.wert` wird im selben Ausdruck gelesen. Richtig: `void verdopple_wert(Messwert *m) { m->wert = 2 * m->wert; }` und der Aufruf `verdopple_wert(&x);`.
+2. In `zeige_kurz` steht `if (m->gueltig = 1)`, eine Zuweisung statt des Vergleichs `==` (Termin 3). Weil `m` ein `const`-Zeiger ist, bricht GCC ab: `assignment of member 'gueltig' in read-only object`. Das `const` deckt hier einen Fehler auf, der sonst nur eine Warnung ergäbe und die Gültigkeit stillschweigend auf 1 setzen würde. Richtig: `if (m->gueltig == 1)` oder kurz `if (m->gueltig)`.
 
-Das korrigierte Programm gibt `5.00 V` aus.
+Korrigiert gibt das Programm `5.00 V` aus. Behebt man nur den gemeldeten zweiten Fehler, übersetzt das Programm und gibt `2.50 V` aus: Der stille erste Fehler fällt erst an der falschen Ausgabe auf.
 
-*Typische Fehler:* in a) Einheiten nicht festlegen; in b) `aktualisiere` ohne Zeiger schreiben, sodass nur eine Kopie geändert wird; `const` bei `aktualisiere`; `m->gueltig = 1` ohne Prüfung des Bereichs; Grenzen mit `<` statt `<=`; in c) nur die Fehler finden, deren Meldung man kennt, oder den zweiten Fehler durch Entfernen von `const` „beheben“, statt die Schreibzeile zu entfernen.
+*Typische Fehler:* in a) Einheiten nicht festlegen; in b) `aktualisiere` ohne Zeiger schreiben, sodass nur eine Kopie geändert wird; `const` bei `aktualisiere`; `m->gueltig = 1` ohne Prüfung des Bereichs; Grenzen mit `<` statt `<=`; in c) den ersten Fehler übersehen, weil der Compiler nichts meldet; den zweiten Fehler durch Entfernen von `const` „beheben“, sodass das Programm übersetzt, aber die Gültigkeit überschreibt.
 :::
 
 ## Aufgabe 2: Ein Garagentor als Zustandsautomat (Übung B)
@@ -152,7 +152,7 @@ Tor naechster_zustand(Tor z, Ereignis e) {
 }
 ```
 
-Der Parameter `z` ist eine Kopie; die Funktion darf ihn deshalb als Arbeitsvariable verwenden und gibt ihn am Ende zurück. Gleichwertig sind `return`-Anweisungen in jedem Zweig. Alle vier Zustände stehen als `case` da, damit GCC bei einem vergessenen Zustand warnen könnte, und der `default`-Zweig behandelt unerwartete Werte, wie im Termin festgelegt.
+Der Parameter `z` ist eine Kopie; die Funktion darf ihn deshalb als Arbeitsvariable verwenden und gibt ihn am Ende zurück. Gleichwertig sind `return`-Anweisungen in jedem Zweig. Alle vier Zustände stehen als `case` da, damit jeder Zustand sichtbar behandelt ist; mit `-Wswitch-enum` warnt GCC dann bei einem vergessenen Zustand auch trotz `default`. Der `default`-Zweig behandelt unerwartete Werte, wie im Termin festgelegt.
 
 b) Mit GCC 13.3 nachgeprüft:
 
@@ -228,7 +228,7 @@ a) Ausgabe: `U1 10 2 3 | 1 77 30` (mit GCC 13.3 nachgeprüft).
 
 Der Kern: Anders als ein Array als Parameter (Termin 7) wird eine Struktur mit allen enthaltenen Arrays kopiert.
 
-b) GCC 13.3 warnt zu `setze`: `parameter 'k' set but not used`. Die Funktion schreibt in ihren Parameter, liest ihn aber nie wieder; nach der Rückkehr verschwindet die Kopie. Die Zuweisung ist also wirkungslos, was fast immer bedeutet, dass ein Zeiger gemeint war.
+b) GCC 13.3 warnt zu `setze`: `parameter 'k' set but not used`; Clang 18 meldet hier nichts, unter macOS fehlt der Hinweis also. Die Funktion schreibt in ihren Parameter, liest ihn aber nie wieder; nach der Rückkehr verschwindet die Kopie. Die Zuweisung ist also wirkungslos, was fast immer bedeutet, dass ein Zeiger gemeint war.
 
 c) Erstens mit Zeiger: `void setze(Kanal *k) { k->werte[0] = 99; }`, Aufruf `setze(&a);`. Zweitens mit Rückgabewert: `Kanal setze(Kanal k) { k.werte[0] = 99; return k; }`, Aufruf `a = setze(a);`. Die zweite Form kopiert die Struktur zweimal, ist bei kleinen Strukturen aber ebenfalls korrekt.
 
@@ -313,10 +313,10 @@ d) In der Lösung aus b) wird jedes Zeichen außer `'1'` wie `'0'` behandelt bzw
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |---|----------------|----------------------------------------|------------|
-| 1 | Strukturen modellieren, Zugriff mit `.` und `->`, Parameterwahl | Komponenten mit Einheiten festlegen (a); Wert, Zeiger oder `const`-Zeiger begründen, Gültigkeit aus dem Bereich ableiten (b); drei verschiedene Fehlerarten an fremdem Code erkennen (c) | 14 min + 8 min Besprechung |
+| 1 | Strukturen modellieren, Zugriff mit `.` und `->`, Parameterwahl | Komponenten mit Einheiten festlegen (a); Wert, Zeiger oder `const`-Zeiger begründen, Gültigkeit aus dem Bereich ableiten (b); einen Fehler finden, den der Compiler nicht meldet, und erkennen, dass `const` einen Vergleichsfehler aufdeckt (c) | 14 min + 8 min Besprechung |
 | 2 | Automat aus Beschreibung implementieren, Zustandsfolge bestimmen, Vollständigkeit prüfen | Pflichtenheft in `enum` und `switch` übersetzen (a); erkennen, dass ein nicht geregeltes Ereignis den Zustand nicht ändert (b); Lücken systematisch mit der Übergangstabelle finden und nach Sicherheit bewerten (c) | 17 min + 8 min Besprechung |
 | 3 | Kopie und Zeiger bei Strukturen unterscheiden | Erkennen, dass ein Array in einer Struktur mitkopiert wird; eine Compilerwarnung als Hinweis auf einen Denkfehler deuten; zwei Lösungswege vergleichen | 20 min + 5 min am Rechner |
 | 4 | Automat selbst entwerfen und verfolgen | Zustände als „bisher gelesener Anfang der Folge“ wählen; Übergang nach einem Treffer und bei `11` + `1` begründen; Verhalten für unerwartete Eingaben bewusst festlegen | 35 min + 10 min am Rechner |
 
-Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen `struct Sonde`, `Point` und `Lander`, `tanke` als Kopie und über Zeiger, `zeige` mit `const`-Zeiger und einen Automaten für den Lander mit Übergangstabelle. Aufgabe 1 überträgt die Parameterwahl auf einen neuen Typ und verlangt in c) die Diagnose von drei verschiedenen Fehlerarten. Aufgabe 2 setzt keinen vorgegebenen Automaten um, sondern ein Pflichtenheft in Worten; der Schwerpunkt liegt in c), wo eine sicherheitsrelevante Lücke zu finden ist, die der Code aus a) stillschweigend mit „bleibt“ füllt. Aufgabe 3 unterscheidet sich von der Kurzfrage im Termin durch das Array in der Struktur und die Zuweisung `b = a`. Aufgabe 4 verlangt den Entwurf der Zustände selbst; Folgeerkenner kommen in der Digitaltechnik als Schaltwerke wieder vor. Labor 8 beginnt mit einem eigenständigen Programm zu einem anderen Thema (Stückliste aus Bauteilen als Array von Strukturen). Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen `struct Sonde`, `Point` und `Lander`, `tanke` als Kopie und über Zeiger, `zeige` mit `const`-Zeiger und einen Automaten für den Lander mit Übergangstabelle. Aufgabe 1 überträgt die Parameterwahl auf einen neuen Typ und lässt dabei Wert und `const`-Zeiger mit Begründung zu; c) verlangt einen Fehler, den kein Compiler meldet, und einen, den erst `const` sichtbar macht. Aufgabe 2 setzt keinen vorgegebenen Automaten um, sondern ein Pflichtenheft in Worten; der Schwerpunkt liegt in c), wo eine sicherheitsrelevante Lücke zu finden ist, die der Code aus a) stillschweigend mit „bleibt“ füllt. Aufgabe 3 unterscheidet sich von der Kurzfrage im Termin durch das Array in der Struktur und die Zuweisung `b = a`. Aufgabe 4 verlangt den Entwurf der Zustände selbst; Folgeerkenner kommen in der Digitaltechnik als Schaltwerke wieder vor. Labor 8 beginnt mit einem eigenständigen Programm zu einem anderen Thema (Stückliste aus Bauteilen als Array von Strukturen). Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
 :::
