@@ -1,0 +1,322 @@
+---
+title: "Übungsblatt 8: Strukturen und Zustandsautomaten"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 8 „Structs & Zeiger Teil II“. Sie üben, einen Strukturtyp zu entwerfen und Funktionen mit Wert-, Zeiger- und `const`-Zeigerparametern zu schreiben und Fehler beim Zugriff zu finden (Aufgabe 1), einen Zustandsautomaten aus einer Beschreibung umzusetzen, seine Zustandsfolge zu bestimmen und ihn auf Vollständigkeit zu prüfen (Aufgabe 2), ein Programm mit Strukturkopien und Zeigern zu verfolgen (Aufgabe 3) sowie einen Automaten selbst zu entwerfen (Aufgabe 4).
+
+- **Aufgaben 1 und 2** werden im Termin als Übung A und Übung B bearbeitet und besprochen.
+- **Aufgaben 3 und 4** sind für das Selbststudium bis Termin 9 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit, `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Die notwendigen `#include`-Zeilen sind in Ausschnitten weggelassen.
+
+## Aufgabe 1: Ein Messwert als Struktur (Übung A)
+
+Ein Datenlogger speichert Spannungsmesswerte. Zu jedem Messwert gehören der Zeitpunkt der Messung in Sekunden, der Wert in Volt und die Angabe, ob der Wert gültig ist.
+
+a) Definieren Sie mit `typedef` einen Strukturtyp `Messwert` für einen solchen Messwert. Geben Sie zu jeder Komponente die Einheit bzw. die Bedeutung ihrer Werte an.
+
+b) Schreiben Sie zwei Funktionen und begründen Sie für jeden Parameter, warum Sie Wert, Zeiger oder `const`-Zeiger gewählt haben:
+
+- `zeige_messwert` gibt einen Messwert aus, für einen gültigen Wert etwa `t = 12.5 s: 3.30 V`, sonst `t = 12.5 s: ungueltig`.
+- `aktualisiere` trägt einen neuen Zeitpunkt `t` und einen neuen Wert `w` in einen Messwert ein. Der Wert ist gültig, wenn er im Messbereich von `min` bis `max` (jeweils einschließlich) liegt.
+
+Schreiben Sie außerdem einen Aufruf beider Funktionen für einen Messwert `m` mit $t = 12{,}6\,\mathrm{s}$, $w = 7{,}2\,\mathrm{V}$ und dem Messbereich 0 bis 5 V. Was gibt `zeige_messwert` aus?
+
+c) Das folgende Programm soll einen gültigen Messwert verdoppeln und ausgeben. Es enthält zwei Fehler. Finden Sie sie, sagen Sie, wie GCC jeweils reagiert, und korrigieren Sie das Programm. Welche Ausgabe erwarten Sie vom korrigierten Programm, und welche erzeugt das Programm, wenn Sie nur den Fehler beheben, den GCC meldet?
+
+```c
+void verdopple_wert(Messwert m) {
+    m.wert = 2 * m.wert;
+}
+
+void zeige_kurz(const Messwert *m) {
+    if (m->gueltig = 1) {
+        printf("%.2f V\n", m->wert);
+    }
+}
+
+int main(void) {
+    Messwert x = {.zeit = 1.0, .wert = 2.5, .gueltig = 1};
+    verdopple_wert(x);
+    zeige_kurz(&x);
+    return 0;
+}
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+```c
+typedef struct {
+    double zeit;     // Zeitpunkt der Messung in s
+    double wert;     // Messwert in V
+    int gueltig;     // 1: gültig, 0: ungültig
+} Messwert;
+```
+
+Andere Namen sind gleichwertig. Die Gültigkeit ist eine ganze Zahl, die als Wahrheitswert dient (Termin 3); ein `double` wäre ungeeignet, weil nur zwei Werte vorkommen.
+
+b)
+
+```c
+// Gibt m aus; m wird nur gelesen.
+void zeige_messwert(const Messwert *m) {
+    if (m->gueltig) {
+        printf("t = %.1f s: %.2f V\n", m->zeit, m->wert);
+    } else {
+        printf("t = %.1f s: ungueltig\n", m->zeit);
+    }
+}
+
+// Trägt Zeitpunkt t in s und Wert w in V in *m ein (Ausgabeparameter);
+// gültig, wenn min <= w <= max.
+void aktualisiere(Messwert *m, double t, double w, double min, double max) {
+    m->zeit = t;
+    m->wert = w;
+    m->gueltig = (w >= min && w <= max);
+}
+
+Messwert m = {0};
+aktualisiere(&m, 12.6, 7.2, 0.0, 5.0);
+zeige_messwert(&m);          // t = 12.6 s: ungueltig
+```
+
+Begründung: `zeige_messwert` liest den Messwert nur. Der `const`-Zeiger vermeidet die Kopie und sichert zu, dass die Funktion nichts ändert. Ebenso richtig ist die Wertübergabe `zeige_messwert(Messwert m)`, wenn sie mit „klein und nur gelesen“ begründet wird: `sizeof(Messwert)` ist mit GCC 13.3 auf x86-64 24 Byte (20 Byte Komponenten und 4 Füllbytes), und die Struktur hat nur drei Komponenten. Bewertet wird die Begründung, nicht die Wahl allein. `aktualisiere` soll den Messwert des Aufrufers ändern, braucht also einen Zeiger ohne `const`. Die übrigen Parameter sind einfache Eingabewerte und werden als Wert übergeben. Der Vergleich `w >= min && w <= max` liefert 1 oder 0 und passt damit direkt zur Komponente `gueltig`. Ausgabe mit GCC 13.3: `t = 12.6 s: ungueltig`; für $w = 3{,}3\,\mathrm{V}$ bei $t = 12{,}5\,\mathrm{s}$ erscheint `t = 12.5 s: 3.30 V`.
+
+c) Die zwei Fehler, mit GCC 13.3 nachgeprüft:
+
+1. `verdopple_wert` erhält den Messwert als Wert und verdoppelt nur die Kopie. Das übersetzt ohne jede Meldung, auch mit `-Wall -Wextra` und mit Clang 18, denn `m.wert` wird im selben Ausdruck gelesen. Richtig: `void verdopple_wert(Messwert *m) { m->wert = 2 * m->wert; }` und der Aufruf `verdopple_wert(&x);`.
+2. In `zeige_kurz` steht `if (m->gueltig = 1)`, eine Zuweisung statt des Vergleichs `==` (Termin 3). Weil `m` ein `const`-Zeiger ist, bricht GCC ab: `assignment of member 'gueltig' in read-only object`. Das `const` deckt hier einen Fehler auf, der sonst nur eine Warnung ergäbe und die Gültigkeit stillschweigend auf 1 setzen würde. Richtig: `if (m->gueltig == 1)` oder kurz `if (m->gueltig)`.
+
+Korrigiert gibt das Programm `5.00 V` aus. Behebt man nur den gemeldeten zweiten Fehler, übersetzt das Programm und gibt `2.50 V` aus: Der stille erste Fehler fällt erst an der falschen Ausgabe auf.
+
+*Typische Fehler:* in a) Einheiten nicht festlegen; in b) `aktualisiere` ohne Zeiger schreiben, sodass nur eine Kopie geändert wird; `const` bei `aktualisiere`; `m->gueltig = 1` ohne Prüfung des Bereichs; Grenzen mit `<` statt `<=`; in c) den ersten Fehler übersehen, weil der Compiler nichts meldet; den zweiten Fehler durch Entfernen von `const` „beheben“, sodass das Programm übersetzt, aber die Gültigkeit überschreibt.
+:::
+
+## Aufgabe 2: Ein Garagentor als Zustandsautomat (Übung B)
+
+Die Steuerung eines Garagentors kennt die Zustände geschlossen, öffnet, offen und schließt. Sie erhält vier Ereignisse: Taste gedrückt, Endschalter oben erreicht, Endschalter unten erreicht, Lichtschranke meldet ein Hindernis. Das Pflichtenheft beschreibt das Verhalten so:
+
+- Anfangs ist das Tor geschlossen.
+- Geschlossen: Ein Tastendruck startet das Öffnen.
+- Öffnet: Erreicht das Tor den Endschalter oben, ist es offen.
+- Offen: Ein Tastendruck startet das Schließen.
+- Schließt: Erreicht das Tor den Endschalter unten, ist es geschlossen. Ein Tastendruck öffnet das Tor wieder.
+
+a) Definieren Sie Aufzählungstypen `Tor` für die Zustände und `Ereignis` für die Ereignisse. Schreiben Sie eine Funktion `Tor naechster_zustand(Tor z, Ereignis e)`, die genau das Pflichtenheft umsetzt; in allen nicht genannten Fällen bleibt der Zustand unverändert. Unerwartete Werte von `z` sollen zum Öffnen führen.
+
+b) Bestimmen Sie mit Ihrer Funktion die Zustandsfolge für die Ereignisfolge Taste, Endschalter oben, Taste, Hindernis, Endschalter unten, Taste. Führen Sie dazu eine Tabelle mit Ereignis, Zustand vorher und Zustand nachher.
+
+c) Stellen Sie die Übergangstabelle mit den vier Zuständen als Zeilen und den vier Ereignissen als Spalten auf. Markieren Sie die Zellen, die das Pflichtenheft nicht festlegt. Welche dieser Lücken ist sicherheitsrelevant, was tut Ihr Code aus a) dort, und wie ändern Sie Pflichtenheft und Code?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+```c
+typedef enum { GESCHLOSSEN, OEFFNET, OFFEN, SCHLIESST } Tor;
+typedef enum { TASTE, OBEN, UNTEN, HINDERNIS } Ereignis;
+
+Tor naechster_zustand(Tor z, Ereignis e) {
+    switch (z) {
+    case GESCHLOSSEN:
+        if (e == TASTE) { z = OEFFNET; }
+        break;
+    case OEFFNET:
+        if (e == OBEN) { z = OFFEN; }
+        break;
+    case OFFEN:
+        if (e == TASTE) { z = SCHLIESST; }
+        break;
+    case SCHLIESST:
+        if (e == UNTEN) { z = GESCHLOSSEN; }
+        else if (e == TASTE) { z = OEFFNET; }
+        break;
+    default:                // unerwarteter Zustand
+        z = OEFFNET;
+        break;
+    }
+    return z;
+}
+```
+
+Der Parameter `z` ist eine Kopie; die Funktion darf ihn deshalb als Arbeitsvariable verwenden und gibt ihn am Ende zurück. Gleichwertig sind `return`-Anweisungen in jedem Zweig. Alle vier Zustände stehen als `case` da, damit jeder Zustand sichtbar behandelt ist; mit `-Wswitch-enum` warnt GCC dann bei einem vergessenen Zustand auch trotz `default`. Der `default`-Zweig behandelt unerwartete Werte, wie im Termin festgelegt.
+
+b) Mit GCC 13.3 nachgeprüft:
+
+| Ereignis | Zustand vorher | Zustand nachher |
+|---|---|---|
+| Taste | `GESCHLOSSEN` | `OEFFNET` |
+| Endschalter oben | `OEFFNET` | `OFFEN` |
+| Taste | `OFFEN` | `SCHLIESST` |
+| Hindernis | `SCHLIESST` | `SCHLIESST` |
+| Endschalter unten | `SCHLIESST` | `GESCHLOSSEN` |
+| Taste | `GESCHLOSSEN` | `OEFFNET` |
+
+Die vierte Zeile ist der Kern der Aufgabe: Das Hindernis ändert nichts, das Tor schließt weiter.
+
+c) Übergangstabelle; `(fehlt)` markiert Zellen, die das Pflichtenheft nicht festlegt, in Klammern das Verhalten des Codes aus a):
+
+| Zustand | Taste | Endschalter oben | Endschalter unten | Hindernis |
+|---|---|---|---|---|
+| `GESCHLOSSEN` | `OEFFNET` | (fehlt; bleibt) | (fehlt; bleibt) | (fehlt; bleibt) |
+| `OEFFNET` | (fehlt; bleibt) | `OFFEN` | (fehlt; bleibt) | (fehlt; bleibt) |
+| `OFFEN` | `SCHLIESST` | (fehlt; bleibt) | (fehlt; bleibt) | (fehlt; bleibt) |
+| `SCHLIESST` | `OEFFNET` | (fehlt; bleibt) | `GESCHLOSSEN` | (fehlt; bleibt) |
+
+Sicherheitsrelevant ist die Zelle Schließt/Hindernis: Das Pflichtenheft sagt nicht, was geschieht, wenn beim Schließen ein Hindernis erkannt wird, und der Code schließt stillschweigend weiter. Ein Mensch oder ein Fahrzeug unter dem Tor würde eingeklemmt. Festlegung: Ein Hindernis beim Schließen öffnet das Tor wieder. Im Code wird der Zweig `SCHLIESST` ergänzt um `else if (e == HINDERNIS) { z = OEFFNET; }`. Mit dieser Änderung lautet die Zustandsfolge aus b) `OEFFNET`, `OFFEN`, `SCHLIESST`, `OEFFNET`, `OEFFNET`, `OEFFNET` (mit GCC 13.3 nachgeprüft); der Endschalter unten und die Taste haben im Zustand öffnet keine Wirkung.
+
+Die übrigen Lücken sind weniger kritisch, aber ebenfalls zu entscheiden. Die Taste im Zustand öffnet könnte das Tor anhalten oder ignoriert werden; das Pflichtenheft muss es festlegen. Endschalter, die im falschen Zustand auslösen, deuten auf einen Sensorfehler hin; eine robuste Steuerung würde in einen Fehlerzustand wechseln. Die Lehre der Aufgabe: Ein Programm füllt jede Lücke der Beschreibung, meist unbemerkt durch „bleibt“. Nur die Übergangstabelle zeigt, welche Entscheidungen niemand bewusst getroffen hat.
+
+*Typische Fehler:* in a) Ereignisse als Zustände modellieren; `break` vergessen, sodass ein Zweig in den nächsten durchläuft; `default` weglassen; in b) Ereignisse statt Zustände in die Spalte „nachher“ schreiben; in c) nur fehlende Pfeile im Diagramm suchen statt die Tabelle vollständig aufzustellen.
+:::
+
+## Aufgabe 3: Strukturen kopieren und ändern (Selbststudium)
+
+```c
+typedef struct {
+    char name[8];
+    int werte[3];
+} Kanal;
+
+void setze(Kanal k)    { k.werte[0] = 99; }
+void setze_p(Kanal *k) { k->werte[1] = 77; }
+
+int main(void) {
+    Kanal a = {"U1", {1, 2, 3}};
+    Kanal b = a;
+    b.werte[2] = 30;
+    setze(a);
+    setze_p(&b);
+    Kanal *p = &a;
+    p->werte[0] = 10;
+    printf("%s %d %d %d | %d %d %d\n", b.name, a.werte[0], a.werte[1],
+           a.werte[2], b.werte[0], b.werte[1], b.werte[2]);
+    return 0;
+}
+```
+
+a) Geben Sie die Ausgabe an und begründen Sie jeden der sieben Werte.
+
+b) Zu einer Funktion gibt GCC mit `-Wall -Wextra` eine Warnung aus. Zu welcher, und warum weist die Warnung hier auf einen Fehler hin?
+
+c) Ändern Sie `setze` auf zwei verschiedene Arten so, dass der Aufrufer die 99 tatsächlich erhält. Wie lauten jeweils der Funktionskopf und der Aufruf?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Ausgabe: `U1 10 2 3 | 1 77 30` (mit GCC 13.3 nachgeprüft).
+
+- `b.name` ist `U1`: `Kanal b = a;` kopiert alle Komponenten, auch das Array `name`.
+- `a.werte[0]` ist 10: `setze(a)` erhält eine Kopie, die 99 erreicht `a` nicht. Erst `p->werte[0] = 10` schreibt über den Zeiger `p` in `a`.
+- `a.werte[1]` ist 2 und `a.werte[2]` ist 3: Die Änderungen an `b` betreffen nur `b`, denn `b` ist eine eigene Kopie, auch ihr Array `werte`.
+- `b.werte[0]` ist 1: Für `b` wurde Element 0 nie geändert.
+- `b.werte[1]` ist 77: `setze_p(&b)` schreibt über den Zeiger in `b`.
+- `b.werte[2]` ist 30: direkt zugewiesen.
+
+Der Kern: Anders als ein Array als Parameter (Termin 7) wird eine Struktur mit allen enthaltenen Arrays kopiert.
+
+b) GCC 13.3 warnt zu `setze`: `parameter 'k' set but not used`; Clang 18 meldet hier nichts, unter macOS fehlt der Hinweis also. Die Funktion schreibt in ihren Parameter, liest ihn aber nie wieder; nach der Rückkehr verschwindet die Kopie. Die Zuweisung ist also wirkungslos, was fast immer bedeutet, dass ein Zeiger gemeint war.
+
+c) Erstens mit Zeiger: `void setze(Kanal *k) { k->werte[0] = 99; }`, Aufruf `setze(&a);`. Zweitens mit Rückgabewert: `Kanal setze(Kanal k) { k.werte[0] = 99; return k; }`, Aufruf `a = setze(a);`. Die zweite Form kopiert die Struktur zweimal, ist bei kleinen Strukturen aber ebenfalls korrekt.
+
+*Typische Fehler:* in a) annehmen, `b = a` lasse `b` auf `a` „zeigen“, sodass Änderungen an `b` auch `a` treffen; annehmen, ein Array in einer Struktur werde wie ein Array-Parameter als Adresse übergeben; in c) nur den Funktionskopf ändern und das `&` beim Aufruf vergessen.
+:::
+
+## Aufgabe 4: Eine Bitfolge erkennen (Selbststudium)
+
+Ein Empfänger erhält einen Bitstrom als String aus den Zeichen `'0'` und `'1'`. Er soll zählen, wie oft darin die Folge `110` vorkommt. Beispiel: `"0110110"` enthält die Folge zweimal.
+
+a) Entwerfen Sie einen Automaten mit drei Zuständen, der nach jedem Zeichen weiß, welcher Anfang der Folge `110` zuletzt gelesen wurde. Zeichnen Sie das Zustandsdiagramm mit Anfangszustand und allen Übergängen für die Zeichen `'0'` und `'1'`, und kennzeichnen Sie, bei welchem Übergang ein Treffer gezählt wird.
+
+b) Setzen Sie den Automaten in einer Funktion `int zaehle_110(const char t[])` mit einem Aufzählungstyp und `switch` um.
+
+c) Verfolgen Sie Ihre Funktion für `"0110110"` in einer Tabelle mit Zeichen, Zustand vorher, Zustand nachher und Trefferzahl. Welche Werte liefert sie für `"1110"`, `"11"` und `"110110110"`?
+
+d) Was tut Ihre Funktion bei einem String mit anderen Zeichen, etwa `"11x0"`? Ist das Verhalten festgelegt? Schlagen Sie eine Festlegung vor.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Zustände: `S0` (kein Anfang der Folge gelesen, Anfangszustand), `S1` (zuletzt eine `1` gelesen, die eine Folge beginnen kann), `S11` (zuletzt `11` gelesen). Übergänge:
+
+| Zustand | Zeichen `'0'` | Zeichen `'1'` |
+|---|---|---|
+| `S0` | `S0` | `S1` |
+| `S1` | `S0` | `S11` |
+| `S11` | `S0`, Treffer zählen | `S11` |
+
+Bei `S11` und `'1'` bleibt der Automat in `S11`, denn die letzten beiden Zeichen sind wieder `11`. Nach einem Treffer beginnt er in `S0`, weil die Folge auf `0` endet und `0` kein Anfang von `110` ist.
+
+b)
+
+```c
+typedef enum { S0, S1, S11 } Erkenner;
+
+// Zählt die Vorkommen von 110 im String t aus '0' und '1'.
+int zaehle_110(const char t[]) {
+    Erkenner z = S0;                 // Anfangszustand
+    int treffer = 0;
+    for (int i = 0; t[i] != '\0'; i++) {
+        switch (z) {
+        case S0:
+            if (t[i] == '1') { z = S1; }
+            break;
+        case S1:
+            if (t[i] == '1') { z = S11; } else { z = S0; }
+            break;
+        case S11:
+            if (t[i] == '0') { treffer++; z = S0; }
+            break;
+        default:
+            z = S0;
+            break;
+        }
+    }
+    return treffer;
+}
+```
+
+c) Für `"0110110"`:
+
+| Zeichen | vorher | nachher | Treffer |
+|---|---|---|---:|
+| `0` | `S0` | `S0` | 0 |
+| `1` | `S0` | `S1` | 0 |
+| `1` | `S1` | `S11` | 0 |
+| `0` | `S11` | `S0` | 1 |
+| `1` | `S0` | `S1` | 1 |
+| `1` | `S1` | `S11` | 1 |
+| `0` | `S11` | `S0` | 2 |
+
+Ergebnis 2. Weiter: `"1110"` liefert 1, `"11"` liefert 0, `"110110110"` liefert 3 (alle mit GCC 13.3 nachgeprüft).
+
+d) In der Lösung aus b) wird jedes Zeichen außer `'1'` wie `'0'` behandelt bzw. in `S11` ignoriert: Für `"11x0"` liefert sie 1, weil `x` den Zustand `S11` nicht ändert. Das ist eine Zufallsfolge der gewählten Bedingungen, keine bewusste Festlegung. Sinnvoll ist zum Beispiel: Ein ungültiges Zeichen setzt den Automaten auf `S0` zurück (Folge unterbrochen), oder die Funktion meldet einen Fehler mit dem Rückgabewert −1. Die Festlegung gehört in die Spezifikation.
+
+*Typische Fehler:* in a) nach einem Treffer in `S1` statt `S0` weitermachen; bei `S11` und `'1'` nach `S0` zurückfallen, sodass `"1110"` nicht erkannt wird; in b) die Zustandsvariable in der Schleife neu anlegen, sodass der Zustand verloren geht; in d) das Verhalten für undefiniert halten, obwohl der Code es eindeutig festlegt, nur nicht bewusst.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|----------------|----------------------------------------|------------|
+| 1 | Strukturen modellieren, Zugriff mit `.` und `->`, Parameterwahl | Komponenten mit Einheiten festlegen (a); Wert, Zeiger oder `const`-Zeiger begründen, Gültigkeit aus dem Bereich ableiten (b); einen Fehler finden, den der Compiler nicht meldet, und erkennen, dass `const` einen Vergleichsfehler aufdeckt (c) | 14 min + 8 min Besprechung |
+| 2 | Automat aus Beschreibung implementieren, Zustandsfolge bestimmen, Vollständigkeit prüfen | Pflichtenheft in `enum` und `switch` übersetzen (a); erkennen, dass ein nicht geregeltes Ereignis den Zustand nicht ändert (b); Lücken systematisch mit der Übergangstabelle finden und nach Sicherheit bewerten (c) | 17 min + 8 min Besprechung |
+| 3 | Kopie und Zeiger bei Strukturen unterscheiden | Erkennen, dass ein Array in einer Struktur mitkopiert wird; eine Compilerwarnung als Hinweis auf einen Denkfehler deuten; zwei Lösungswege vergleichen | 20 min + 5 min am Rechner |
+| 4 | Automat selbst entwerfen und verfolgen | Zustände als „bisher gelesener Anfang der Folge“ wählen; Übergang nach einem Treffer und bei `11` + `1` begründen; Verhalten für unerwartete Eingaben bewusst festlegen | 35 min + 10 min am Rechner |
+
+Die Aufgaben sind bewusst wenige und klausurnah: Alle sind ohne Rechner lösbar und verlangen offene Lösungswege wie in der Klausur (60 min, ohne Hilfsmittel). Die Folien zeigen `struct Sonde`, `Point` und `Lander`, `tanke` als Kopie und über Zeiger, `zeige` mit `const`-Zeiger und einen Automaten für den Lander mit Übergangstabelle. Aufgabe 1 überträgt die Parameterwahl auf einen neuen Typ und lässt dabei Wert und `const`-Zeiger mit Begründung zu; c) verlangt einen Fehler, den kein Compiler meldet, und einen, den erst `const` sichtbar macht. Aufgabe 2 setzt keinen vorgegebenen Automaten um, sondern ein Pflichtenheft in Worten; der Schwerpunkt liegt in c), wo eine sicherheitsrelevante Lücke zu finden ist, die der Code aus a) stillschweigend mit „bleibt“ füllt. Aufgabe 3 unterscheidet sich von der Kurzfrage im Termin durch das Array in der Struktur und die Zuweisung `b = a`. Aufgabe 4 verlangt den Entwurf der Zustände selbst; Folgeerkenner kommen in der Digitaltechnik als Schaltwerke wieder vor. Labor 8 beginnt mit einem eigenständigen Programm zu einem anderen Thema (Stückliste aus Bauteilen als Array von Strukturen). Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::

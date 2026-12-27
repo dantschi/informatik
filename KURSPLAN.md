@@ -69,16 +69,16 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 3 | Logik & Kontrollstrukturen | 10 | 10 | 55 | 50 | 10 | 135 |
 | 4 | Schleifen (Loops) | 10 | 10 | 50 | 55 | 10 | 135 |
 | 5 | Funktionen & Modularisierung | 10 | 10 | 55 | 50 | 10 | 135 |
-| 6 | Arrays & Strings | 10 | 10 | 55 | 50 | 10 | 135 |
-| 7 | Zeiger (Pointers) Teil I | 10 | 10 | 50 | 55 | 10 | 135 |
-| 8 | Structs & Zeiger Teil II | 10 | 10 | 55 | 50 | 10 | 135 |
+| 6 | Arrays & Strings | 10 | 10 | 64 | 46 | 5 | 135 |
+| 7 | Zeiger (Pointers) Teil I | 10 | 10 | 60 | 50 | 5 | 135 |
+| 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
 | 9 | Algorithmen | 10 | 10 | 50 | 55 | 10 | 135 |
 | 10 | Qualität & Hardwarenähe | 10 | 10 | 60 | 45 | 10 | 135 |
 | 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **650** | **605** | **120** | **1620** |
+| | **Gesamt** | **125** | **120** | **677** | **593** | **105** | **1620** |
 
-1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger.
+1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
 ## Ablauf eines Labortermins
 
@@ -318,7 +318,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 8 – Structs & Zeiger Teil II
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 55 · Übungen 50 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/08_structs_enum.qmd) (36 Folien), [Übungsblatt 8](labs/uebungen/lab_08_structs_enum.qmd), [Quiz zu Termin 8](quizacademy/termin_08.csv) (Einsatz zu Beginn von Termin 9); Zustandsdiagramm als Mermaid-Diagramm in den Folien
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 63 · Übungen 47 · Abschluss 5 min
 - **Inhalte:** Definition von `struct`; `enum` für Zustandsautomaten; Pfeiloperator (`->`)
 - **Projektbezug:** Zustandsautomat: den Lander als Objekt (`struct`) modellieren; Flugphasen mit `enum` steuern (`FALLING`, `LANDING`)
 - **Lernziele:** Die Studierenden können
@@ -329,9 +330,12 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Auflösung: Ohne Strukturen sieben Zeigerparameter je Lander. Eine Struktur bündelt die Werte zu einem Typ; die Funktion erhält einen Zeiger auf eine Struktur und greift mit `->` auf die Komponenten zu. Die Flugphase wird als weitere Komponente mit Aufzählungstyp geführt.
   - Typische Fehlvorstellung: Mehr Variablen oder globale Variablen lösen das Problem; Zustände ließen sich ebenso gut mit den Zahlen 0, 1, 2 kennzeichnen.
 - **Theorie mit eingestreuten Übungen:**
-  1. Strukturen definieren, initialisieren, kopieren; Komponentenzugriff; Zeiger auf Strukturen und `->`; `const`-Zeiger für Lesezugriffe (30 min) → Übung A: Struktur für einen Messwert (Zeitpunkt, Wert, Gültigkeit) entwerfen; Funktionen zum Ausgeben (mit `const`-Zeiger) und Aktualisieren schreiben (25 min)
-  2. Aufzählungstypen, Zustandsautomat mit Anfangszustand, Übergängen und `switch`; Auflösung der Einstiegsfrage (25 min) → Übung B: Zustandsdiagramm eines Garagentors (geschlossen, öffnet, offen, schließt) in `enum` und `switch` umsetzen und eine Ereignisfolge verfolgen (25 min)
-- **Fachliche Festlegungen:** Bei Automaten Anfangszustand und Umgang mit nicht vorgesehenen Werten (`default`-Zweig) angeben. Die Zustandsnamen unterscheiden sich in der Gliederung: Vorlesung `FALLING`, `LANDING`; Blatt „Labor“ `FALLING`, `BRAKING`, `LANDING`; Blatt „Labor_mit_Testat“ `SEARCH`, `CRUISE`, `LAND`. Die Vorlesung verwendet ihr Beispiel, das Projekt die Namen aus „Labor_mit_Testat“.
+  1. Sieben Einzelvariablen als Motivation, Strukturtyp definieren (Bauplan), Variablen und Punktoperator, Initialisierung mit Liste und mit Komponentennamen, Zuweisung kopiert alles (kein `==`), Größe und Füllbytes, `typedef` (Erklärung von `Point`), verschachtelte Strukturen, Arrays von Strukturen statt paralleler Arrays, Struktur als Wertparameter (Kopie), Zeiger auf Strukturen mit `(*s).x` und `->`, Kurzfrage Kopie gegenüber Zeiger, `const`-Zeiger für Lesezugriffe, Entscheidung Wert/Zeiger/`const`-Zeiger/Rückgabewert (32 min) → Übung A: Strukturtyp `Messwert` (Zeitpunkt, Wert, Gültigkeit) entwerfen; Ausgabe über `const`-Zeiger und Aktualisieren über Zeiger mit Begründung der Parameterwahl; zwei Fehler finden: Wertparameter ohne Wirkung (keine Compilermeldung) und `=` statt `==` über einen `const`-Zeiger (22 min)
+  2. Aufzählungstypen statt magischer Zahlen, `enum` und `switch` mit `-Wswitch` und `default`, Begriffe des Zustandsautomaten (Zweipunktregler aus Labor 3 als Automat), Zustandsdiagramm (FALLING, BRAKING, LANDING mit Vorrang), Umsetzung mit `static`-Zustandsvariable und zwei `switch` (Übergänge, Aktionen), Zustandsfolge in einer Tabelle, Kurzfrage zur Zustandsfolge, Übergangstabelle zur Prüfung auf Vollständigkeit; Auflösung der Einstiegsfrage (26 min) → Übung B: Garagentor (geschlossen, öffnet, offen, schließt; Taste, Endschalter, Hindernis) aus einem Pflichtenheft in `enum` und `switch` umsetzen, Ereignisfolge verfolgen, mit der Übergangstabelle die sicherheitsrelevante Lücke Schließt/Hindernis finden (25 min)
+- **Bezug zu den Vorjahresfolien:** Übernommen sind Ideen, nicht Texte oder Bilder: lange Parameterliste als Einstieg, Bauplan gegenüber Variable, verschachtelte Strukturen, Kosten der Wertübergabe großer Strukturen, Vorrang bei `(*p).x` und der Pfeiloperator, `typedef`, magische Zahlen gegenüber `enum`, Zustandsautomat mit `switch`. Verkettete Listen und Blockchain-Exkurs sowie `<stdint.h>` (Termin 10) entfallen in Termin 8.
+- **Zeitreserve:** Bei Zeitmangel werden „Eine Struktur im Speicher“ und „Strukturen in Strukturen“ nur kurz gezeigt; die beiden Kurzfragen und die Übungen haben Vorrang. Übung A c) kann ins Selbststudium gehen.
+- **Selbststudium:** Übungsblatt 8, Aufgabe 3 (Programm mit Strukturkopie, Zeiger und Array in einer Struktur verfolgen, Warnung `set but not used` deuten) und 4 (Automat zum Erkennen der Bitfolge 110 in einem String entwerfen, umsetzen, verfolgen und für ungültige Zeichen festlegen), zusammen etwa 60 min auf Papier und 15 min am Rechner; vor Labor 8 Startcode laden, die eigenen Dateien aus Labor 7 übernehmen und die Vorbereitung im Laborblatt bearbeiten (ca. 35 min)
+- **Fachliche Festlegungen:** Bei Automaten Anfangszustand und Umgang mit nicht vorgesehenen Werten (`default`-Zweig) angeben. Die Zustandsnamen unterscheiden sich in der Gliederung: Vorlesung `FALLING`, `LANDING`; Blatt „Labor“ `FALLING`, `BRAKING`, `LANDING`; Blatt „Labor_mit_Testat“ `SEARCH`, `CRUISE`, `LAND`. Die Vorlesung verwendet `FALLING`, `BRAKING`, `LANDING` (Zweipunktregler aus Labor 3 als Automat mit Endanflug), das Projekt ab Labor 9 die Namen aus „Labor_mit_Testat“. Im `switch` über einen Aufzählungstyp stehen alle Konstanten als `case` und zusätzlich ein `default`-Zweig für unerwartete Werte; `-Wswitch-enum` wird als Option erwähnt, damit GCC auch mit `default` vor fehlenden Konstanten warnt.
 - **Abstimmung:** Zustandsautomaten behandelt Digitaltechnik als Schaltwerke (T4EIT1010, Termine 11–12); hier als Softwarestruktur.
 - **Literatur (Gliederung):** Kap. 10 Strukturen, Unionen und Bitfelder (Verbundtypen), Kap. 6 Aufzählungstypen (`enum`)
 - **Prüfungsbezug:** Struktur und Funktionen mit Zeigerparameter schreiben; Zustandsfolge bestimmen; Automat aus Beschreibung implementieren.
@@ -611,11 +615,14 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 8 – Telemetrie-Paket und Blackbox (Woche 8, 2 UE)
 
-- **Voraussetzung:** Termin 8 (Strukturen, `->`, `const`-Zeiger, Aufzählungstypen); Rest-Operator aus Termin 2, Schleifen aus Termin 4
-- **Teil A (Vorschlag, eigenständiges Programm):** `bauteile.c`: Struktur für ein Bauteil (Bezeichnung, Art als `enum`, Nennwert, Toleranz), ein Array solcher Strukturen, Ausgabe einer Stückliste über eine Funktion mit `const`-Zeiger und eine Funktion, die über `->` den Wert eines Bauteils ändert
-- **Pflichtkern:** (a) Den Sondenzustand (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand über Grund) in einer Struktur bündeln; Typen und Funktionsdeklarationen in `steuerung.h`. Eine Funktion aktualisiert den Zustand aus den Parametern der Engine, eine weitere gibt die Telemetriezeile über einen `const`-Zeiger aus. (b) Blackbox: Die letzten 50 s des Flugs (500 Datensätze bei 10 Schritten je Sekunde) in einem statischen Array von Strukturen als Ringpuffer speichern; in `student_finish()` chronologisch als CSV mit Rückwärtszeit ausgeben (0,0 = Ende des Flugs, −0,1 = ein Schritt davor). Die CSV-Zeilen gehen mit `fprintf(stderr, …)` auf einen eigenen Ausgabekanal und werden mit `2> blackbox.csv` in eine Datei umgeleitet; Dateifunktionen wie `fopen` sind nicht Teil der Vorlesung.
-- **Zusatz:** Flugphase als `enum` statt als Zahl aus Labor 3; Blackbox-Datei in einer Tabellenkalkulation darstellen
-- **Ausbaustufe:** Zustandsstruktur und `steuerung.h`; Blackbox, die nach jedem Flug die letzten 50 s liefert
+- **Materialien:** [Laborblatt](labs/lab_08_blackbox.qmd) mit Musterlösung; Startcode mit Programm `bauteile.c`, Gerüst `steuerung.h` (Typ `Sondenzustand` mit zu ergänzenden Komponenten, Funktionsdeklarationen) und Aufholstand (Pflichtstand Labor 7 mit TODOs) unter `code/labs/lab_08_blackbox/`
+- **Voraussetzung:** Termin 8 (Strukturen, `typedef`, Initialisierung mit Komponentennamen, Arrays von Strukturen, `->`, `const`-Zeiger, Aufzählungstypen mit `switch`); Rest-Operator aus Termin 2, Schleifen aus Termin 4. Ringpuffer, `fprintf(stderr, …)` und die Umleitung mit `2>` erklärt das Laborblatt lokal.
+- **Vorbereitung zu Hause (ca. 35 min):** Stand aus Labor 7 übernehmen und Ausgaben sichern; einen Ringpuffer mit 4 Plätzen auf Papier verfolgen, einschließlich des allgemeinen Index `(start + k) % N` des k-ten ausgegebenen Datensatzes; Teile A bis C vorab lesen
+- **Teil A (eigenständiges Programm, 20 min):** `bauteile.c`: Aufzählungstyp `Bauart` und Struktur `Bauteil` (Kennzeichen als `char`-Array, Art, Nennwert, Toleranz) sind vorgegeben; die Studierenden ergänzen Array-Elemente mit Liste und mit Komponentennamen, geben die Art über `switch` mit `default` als Text aus, berechnen Grenzwerte über einen `const`-Zeiger und ersetzen ein Bauteil über `->`. Erwartete Ausgabe beginnt mit `Stueckliste: 6 Bauteile, je 32 Byte`.
+- **Pflichtkern (Mars Lander):** Teil B (21 min): Typ `Sondenzustand` in `steuerung.h` mit `t`, `x`, `y`, `hs`, `vs`, `fuel`, `abstand` und `schub` (die Schubstufe ergänzt den Vorschlag, weil Telemetrie und Blackbox sie brauchen); `void zustand_aktualisieren(Sondenzustand *z, …)` aus den Parametern der Engine und `void telemetrie_ausgeben(const Sondenzustand *z)`; Regressionstest: die Standardausgabe bleibt byte-gleich zu Labor 7 (Pflicht Szenario 0, weitere Szenarien falls Zeit). Teil C (23 min): `void blackbox_speichern(const Sondenzustand *z)` mit einem statischen Array aus `BLACKBOX_PLAETZE` = 500 Strukturen als Ringpuffer (Schreibindex, Anzahl gültiger Einträge); in `student_finish()` chronologische CSV-Ausgabe mit Rückwärtszeit über `fprintf(stderr, …)`. Kontrolle: Szenario 0 liefert 501 CSV-Zeilen (Kopfzeile und 500 Datensätze), erste Datenzeile bei −49,9 s, letzte bei 0,0 s; ein Start mit `--start-y 1000` liefert einen kürzeren Flug mit 346 Zeilen. Pflicht zusammen 64 min.
+- **Windows:** Die Umleitung erfolgt über `cmd /c ".\lander.exe --ohne-animation 2> blackbox_sz0.csv"`, weil Windows PowerShell 5.1 Umleitungen als UTF-16 schreibt und Zeilen der Fehlerausgabe als Fehlerdatensätze verpackt (nicht unter Windows ausgeführt, aus Dokumentation abgeleitet; PowerShell 7 unter Linux geprüft).
+- **Zusatz (Teil D):** Flugphase als `enum` statt als Zahl; Blackbox-Datei in einer Tabellenkalkulation als Diagramm (Dezimaltrennzeichen bei deutscher Spracheinstellung beachten); Randfälle mit genau 500 und 501 Schritten
+- **Ausbaustufe:** Zustandsstruktur und `steuerung.h`; Blackbox, die nach jedem Flug die letzten 50 s liefert. Ab Labor 9 enthalten die Pakete keinen Aufholstand mehr.
 - **Didaktisches Ziel:** Komplexe Datenstrukturen; Übergabe großer Daten per Zeiger; Lese- und Schreibzugriff durch `const` unterscheiden; Ringpuffer mit Rest-Operator als typische Datenstruktur eingebetteter Systeme
 - **Ergebnis:** Unveränderte Telemetrie und unverändertes Flugverhalten bei neuer Struktur (Regressionstest); die Blackbox gibt die erwarteten Datensätze in der richtigen Reihenfolge aus, auch für Flüge kürzer als 50 s
 - **Bezug zum Vorjahr:** Der „Flight Recorder“ war im Vorjahr Testataufgabe mit eigenem Startcode. Hier wird er Teil der eigenen Steuerung und dient in Projektwerkstatt und Testat zur Analyse von Fehlversuchen.

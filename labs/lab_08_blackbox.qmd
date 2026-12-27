@@ -1,0 +1,752 @@
+---
+title: "Labor 8: Telemetrie-Paket und Blackbox"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Bisher stehen die Werte Ihrer Sonde in einzelnen Parametern und Variablen: Position, Geschwindigkeiten, Treibstoff, Abstand und Schubstufe. Seit Termin 8 können Sie zusammengehörige Werte zu einer Struktur bündeln. Zum Einstieg verwaltet ein kleines eigenständiges Programm die Stückliste einer Sensorplatine als Array von Strukturen; die Art jedes Bauteils ist ein Aufzählungstyp (Teil A). Danach fassen Sie alle Werte eines Simulationsschritts zu einem Telemetrie-Paket zusammen, einer Struktur vom Typ `Sondenzustand`. Eine Funktion füllt sie über einen Zeiger, eine zweite gibt sie über einen `const`-Zeiger als Telemetriezeile aus, und ein Regressionstest weist nach, dass sich an Ausgabe und Flug nichts ändert (Teil B). Zum Schluss erhält die Sonde eine Blackbox wie ein Flugschreiber: Sie speichert die letzten 50 s des Flugs in einem Array von Strukturen, das als Ringpuffer immer wieder von vorn beschrieben wird, und gibt sie nach dem Flug als Tabelle aus (Teil C). Ab Labor 9 hilft sie Ihnen, Fehlversuche zu untersuchen.
+
+Nach diesem Labor können Sie
+
+- Arrays von Strukturen mit Listen und mit Komponentennamen initialisieren und Werte eines Aufzählungstyps mit `switch` einschließlich `default`-Zweig auswerten,
+- mit `.` und `->` auf Komponenten zugreifen und die Wahl begründen, zwischen Wertübergabe, Zeiger und `const`-Zeiger begründet wählen und die Compilermeldung zu einem Schreibversuch über einen `const`-Zeiger deuten,
+- den Zustand der Sonde auf eine Struktur umbauen, ohne das Verhalten zu ändern, und das mit einem Regressionstest belegen,
+- einen Ringpuffer mit Schreibindex, Restoperator und Anzahl gültiger Datensätze programmieren und seine Ausgabe für Flüge kürzer und länger als 50 s kontrollieren.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand prüfen, Ausgaben sichern, Ringpuffer auf Papier, Teile A bis C lesen | zu Hause, ca. 35 min |
+| A | Eigenständiges Programm: Stückliste | 20 min |
+| B | Sondenzustand als Struktur, Regressionstest | 21 min |
+| C | Blackbox als Ringpuffer | 23 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre Dateien `student_control.c` und `lander_physik.c` aus Labor 7, das Startcode-Paket [lab_08_blackbox-startcode.zip](lab_08_blackbox-startcode.zip) und Termin 8 der Vorlesung (Strukturen und Punktoperator, Initialisierung mit Liste und mit Komponentennamen, Zuweisung von Strukturen, `sizeof` und Füllbytes, `typedef`, Arrays von Strukturen, Strukturen als Parameter, Zeiger auf Strukturen und Pfeiloperator `->`, `const`-Zeiger, Aufzählungstypen mit `switch`). Was das Labor darüber hinaus braucht, den Ringpuffer, die Standardfehlerausgabe `stderr` und das CSV-Format, erklärt dieses Blatt. Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 7. In Szenario 0 startet die Sonde bei $x = 3000\,\mathrm{m}$ in $2700\,\mathrm{m}$ Höhe in Ruhe mit $1500\,\mathrm{l}$ Treibstoff über der Landezone von $2500$ bis $3500\,\mathrm{m}$ in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$. Szenario 4 hat denselben Startzustand, aber ein anderes Gelände; die Sonde startet dort über einem Hang. Die Engine rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$ und ruft Ihre Steuerung vor jedem Schritt auf, also zehnmal je Sekunde Simulationszeit.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_08_blackbox-startcode.zip](lab_08_blackbox-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 7, etwa nach `C:\DHBW\Info1`.
+2. Kopieren Sie Ihre eigenen Dateien `student_control.c` und `lander_physik.c` aus Labor 7 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die mitgelieferten Dateien, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_08_blackbox/starter
+   cp ../../lab_07_sanftes_aufsetzen/starter/student_control.c .
+   cp ../../lab_07_sanftes_aufsetzen/starter/lander_physik.c .
+   ```
+
+   `lander_physik.h` ist dieselbe Datei wie in Labor 7; kopieren Sie Ihre eigene Fassung nur, wenn Sie sie um `bremszeit` aus der Zusatzaufgabe von Labor 5 ergänzt haben. Neu ist die Header-Datei `steuerung.h`; sie stammt immer aus diesem Paket.
+3. Übersetzen Sie Ihren Stand mit dem Befehl aus Labor 7 und sichern Sie die Ausgaben von Szenario 0, 1 und 4. Sie zeigen, ob Ihr Stand vollständig ist, und dienen in Teil B als Vergleich für den Regressionstest:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation > vorher_sz0.txt
+   ./lander --ohne-animation --szenario 1 > vorher_sz1.txt
+   ./lander --ohne-animation --szenario 4 > vorher_sz4.txt
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows lautet der Programmaufruf `.\lander.exe --ohne-animation > vorher_sz0.txt`. Erzeugen Sie die Dateien im Terminal von VS Code, das Sie auch im Labor verwenden (Labor 5, Teil C). Ihr Stand aus Labor 7 ist vollständig, wenn er ohne Meldung übersetzt und `vorher_sz0.txt` so beginnt und endet (die Zeilen dazwischen sind hier ausgelassen):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+     Brenndauer bei Vollgas: 300.0 s
+     Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
+   Gelaendeanalyse: 9 Punkte, ebene Abschnitte: 1
+     2500 ... 3500 m in  100 m Hoehe, 1000 m breit
+   Landezone 2500-3500 m, Hoehe 100 m
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0
+   ...
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 64.7 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -26.1 | Fuel: 1286
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   `vorher_sz1.txt` endet ebenso, aber mit `Fuel: 86`. `vorher_sz4.txt` endet mit
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   >>> CRASH! <<<
+   Grund: Landezone verfehlt.
+   Endzustand nach 58.4 s: x = 3000 m | H: 533 m | H-Speed: 0.0 | V-Speed: -25.7 | Fuel: 1309
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Ausgaben aus den Zusatzaufgaben früherer Labore, etwa die Flugzeit in Minuten aus Labor 7, enthalten die erwarteten Ausgaben dieses Blatts nicht; entfernen Sie sie oder kommentieren Sie sie aus, bevor Sie vergleichen. Weicht eine der gezeigten Zeilen ab, fehlt eine, oder lässt sich Ihr Stand nicht übersetzen, ist er unvollständig. Verwenden Sie dann die beiden mitgelieferten Dateien `student_control.c` und `lander_physik.c` aus dem ZIP-Archiv: Sie sind der Aufholstand, also der Pflichtstand von Labor 7, und enthalten zusätzlich Platzhalter und TODOs für dieses Labor. Erzeugen Sie die drei Dateien `vorher_…` danach mit dem Aufholstand neu.
+4. **Ringpuffer auf Papier.** Die Blackbox in Teil C behält die letzten 500 Zustände der Sonde in einem Array mit 500 Elementen. Das gelingt mit einem **Ringpuffer**: Das Array wird von vorn nach hinten beschrieben, und nach dem letzten Element geht es wieder beim ersten weiter, sodass jeder neue Datensatz den ältesten überschreibt. Zwei Variablen verwalten den Puffer:
+
+   - Der **Schreibindex** `schreib` gibt an, in welches Element der nächste Datensatz kommt; am Anfang ist er 0. Nach jedem Speichern rückt er mit `schreib = (schreib + 1) % N` um eins weiter, wobei $N$ die Anzahl der Elemente ist. Der Restoperator aus Termin 2 macht aus dem Index $N$ wieder 0, für alle kleineren Indizes ändert er nichts.
+   - Die **Anzahl** `anzahl` zählt die gültigen Datensätze. Sie steigt mit jedem Speichern um 1, bis der Puffer voll ist, und bleibt dann bei $N$. So weiß die Ausgabe auch nach einem kurzen Flug, wie viele Elemente schon einen Datensatz enthalten.
+
+   Verfolgen Sie einen Puffer mit nur $N = 4$ Elementen, in den nacheinander sechs Datensätze D0 bis D5 kommen, einer je Schritt; D0 hat den Zeitstempel $0{,}0\,\mathrm{s}$, D5 den Zeitstempel $0{,}5\,\mathrm{s}$. Übertragen Sie die Tabelle in Ihre Notizen und füllen Sie sie aus; die ersten Zeilen sind vorgegeben, „–“ steht für ein Element ohne gültigen Datensatz.
+
+   | gespeichert | Index 0 | Index 1 | Index 2 | Index 3 | `schreib` danach | `anzahl` danach |
+   |-------------|:-------:|:-------:|:-------:|:-------:|:----------------:|:---------------:|
+   | (Anfang) | – | – | – | – | 0 | 0 |
+   | D0 | D0 | – | – | – | 1 | 1 |
+   | D1 | D0 | D1 | – | – | 2 | 2 |
+   | D2 | | | | | | |
+   | D3 | | | | | | |
+   | D4 | | | | | | |
+   | D5 | | | | | | |
+
+   a) Die Blackbox soll ihren Inhalt zeitlich geordnet ausgeben, den ältesten Datensatz zuerst. In welcher Reihenfolge der Indizes geschieht das nach D5? Die Ausgabe zählt die Zeit rückwärts vom jüngsten Datensatz aus: Er erhält die **Rückwärtszeit** $0{,}0\,\mathrm{s}$, der Datensatz davor $-0{,}1\,\mathrm{s}$. Welche Rückwärtszeit hat jeder der vier ausgegebenen Datensätze?
+
+   b) An welchem Index steht der älteste Datensatz, solange der Puffer noch nicht voll ist, etwa nach D2? Wo steht er, sobald der Puffer voll ist, und wie hängt dieser Index mit `schreib` zusammen? An welchem Index steht jeweils der jüngste Datensatz?
+
+   c) Die Ausgabe zählt die Datensätze in zeitlicher Reihenfolge mit $k = 0, 1, 2, \ldots$ ab; $k = 0$ ist der älteste, der jüngste hat $k$ = `anzahl - 1`. Wie berechnen Sie allgemein aus dem Index `start` des ältesten Datensatzes den Index des $k$-ten ausgegebenen Datensatzes, sodass nach Index $N - 1$ wieder Index 0 folgt? Prüfen Sie Ihre Formel an der Reihenfolge aus a).
+5. Lesen Sie die Teile A bis C einmal vollständig, besonders die Tabelle und die Spezifikationen in Teil B und die Erklärungen am Anfang von Teil C. Im Labor reicht die Zeit nur, um nachzuschlagen.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Vorbereitung**
+
+| gespeichert | Index 0 | Index 1 | Index 2 | Index 3 | `schreib` danach | `anzahl` danach |
+|-------------|:-------:|:-------:|:-------:|:-------:|:----------------:|:---------------:|
+| (Anfang) | – | – | – | – | 0 | 0 |
+| D0 | D0 | – | – | – | 1 | 1 |
+| D1 | D0 | D1 | – | – | 2 | 2 |
+| D2 | D0 | D1 | D2 | – | 3 | 3 |
+| D3 | D0 | D1 | D2 | D3 | 0 | 4 |
+| D4 | **D4** | D1 | D2 | D3 | 1 | 4 |
+| D5 | D4 | **D5** | D2 | D3 | 2 | 4 |
+
+Nach D3 ist der Puffer voll, und `schreib` springt mit $(3 + 1) \bmod 4 = 0$ auf den Anfang. D4 und D5 überschreiben die beiden ältesten Datensätze D0 und D1; `anzahl` bleibt 4.
+
+a) Nach D5 lautet die Reihenfolge der Indizes 2, 3, 0, 1, also D2, D3, D4, D5 mit den Rückwärtszeiten $-0{,}3$, $-0{,}2$, $-0{,}1$ und $0{,}0\,\mathrm{s}$. Die Rückwärtszeit ist der Zeitstempel minus dem Zeitstempel des jüngsten Datensatzes, etwa $0{,}2\,\mathrm{s} - 0{,}5\,\mathrm{s} = -0{,}3\,\mathrm{s}$ für D2.
+
+b) Solange der Puffer nicht voll ist, steht der älteste Datensatz bei Index 0; dann ist `schreib` gleich `anzahl`. Ist der Puffer voll, steht der älteste Datensatz genau am Schreibindex, denn dort würde als Nächstes überschrieben; nach D5 ist das Index 2. Beide Fälle fasst der Ausdruck `(schreib - anzahl + N) % N` zusammen: nach D2 $(3 - 3 + 4) \bmod 4 = 0$, nach D5 $(2 - 4 + 4) \bmod 4 = 2$. Gleichwertig ist eine Verzweigung: Index 0, solange `anzahl < N`, sonst `schreib`. Der jüngste Datensatz steht immer ein Element vor dem Schreibindex, also bei `(schreib - 1 + N) % N`: nach D2 Index 2, nach D3 Index 3 (hier ist `schreib` schon wieder 0), nach D5 Index 1. Das `+ N` hält in beiden Ausdrücken den linken Operanden des Restoperators nicht negativ (siehe Teil C, Frage e).
+
+c) Der $k$-te ausgegebene Datensatz steht bei `(start + k) % N`. Nach D5 ist `start` gleich 2, und $k = 0, 1, 2, 3$ ergibt die Indizes 2, 3, 0 und 1 wie in a); der Restoperator macht aus 4 und 5 wieder 0 und 1. Solange der Puffer nicht voll ist, ist `start` gleich 0, und die Formel liefert einfach $k$.
+:::
+
+Teil A bearbeiten Sie in `bauteile.c`, Teil B in `steuerung.h` und `student_control.c`, Teil C in `student_control.c`. Die Arbeitsschritte in diesem Blatt beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden sie deshalb auch in Ihren eigenen Dateien.
+
+## Arbeitsweise im Labor
+
+Sie arbeiten wie in den Laboren 1 bis 7 im **Pair Programming**: Driver und Navigator wechseln nach jeder Teilaufgabe, spätestens alle 10 Minuten. Arbeiten Sie gemeinsam in den Dateien einer Person. Dieses Labor ist das letzte in Paaren: Ab Labor 9 arbeitet jede Person an ihrem eigenen Entwurf weiter, und kein späteres Paket enthält einen Aufholstand. Übernehmen Sie deshalb am Ende alle vier Dateien `student_control.c`, `steuerung.h`, `lander_physik.c` und `lander_physik.h` in Ihr eigenes Paket und prüfen Sie dort, dass Ihr Stand übersetzt. Das Testat in Labor 12 ist eine Einzelleistung; jede Person muss den Code selbst erklären und ändern können. Beantworten Sie die Fragen zu den einzelnen Teilen in eigenen Notizen; sie helfen bei der Ergebnissicherung und bei der Vorbereitung auf das Testat.
+
+## Teil A: Stückliste mit Strukturen
+
+Die Sensorplatine einer Sonde trägt Widerstände, Kondensatoren und Spulen. Eine Stückliste nennt für jedes Bauteil sein Kennzeichen auf der Platine, seine Art, den Nennwert und die Toleranz, also die zulässige Abweichung vom Nennwert in Prozent. Der tatsächliche Wert eines Bauteils mit Nennwert $W$ und Toleranz $p$ (in Prozent) liegt zwischen
+$$
+W_\text{min} = W \cdot \left(1 - \frac{p}{100}\right) \quad\text{und}\quad W_\text{max} = W \cdot \left(1 + \frac{p}{100}\right),
+$$
+bei einem Widerstand mit $4{,}7\,\mathrm{k}\Omega$ und $5\,\%$ also zwischen $4465$ und $4935\,\Omega$. Das Programm `bauteile.c` gibt eine solche Stückliste aus. Aufzählungstyp und Struktur sind vorgegeben:
+
+```c
+// Art eines Bauteils. Die Konstanten haben die Werte 0, 1 und 2.
+typedef enum { WIDERSTAND, KONDENSATOR, SPULE } Bauart;
+
+// Ein Bauteil der Stückliste
+typedef struct {
+    char bezeichnung[8];   // Kennzeichen auf der Platine, etwa "R1"
+    Bauart art;            // Widerstand, Kondensator oder Spule
+    double nennwert;       // Widerstand in Ohm, Kapazität in nF,
+                           // Induktivität in uH
+    double toleranz;       // zulässige Abweichung vom Nennwert in %
+} Bauteil;
+```
+
+Die Einheit des Nennwerts hängt von der Art ab, damit die Zahlen ohne Zehnerpotenzen auskommen. Die Funktion `bauteil_ausgeben` gibt ein Bauteil als Zeile aus; sie erhält es über einen `const`-Zeiger, weil sie es nur liest. Die Funktion `bauteil_ersetzen` ändert Nennwert und Toleranz eines Bauteils über einen Zeiger. Ihre Spezifikationen stehen in `bauteile.c`. In `bauteil_ausgeben` sind `art` und `einheit` Zeiger auf Stringliterale vom Typ `const char *`: Das `const` sagt wie bei `const Bauteil *`, dass die Texte über diese Zeiger nur gelesen werden; zuweisen dürfen Sie den Zeigern aber ein anderes Stringliteral, etwa `art = "Spule";`.
+
+Öffnen Sie in VS Code den Ordner `lab_08_blackbox/starter`. Das Gerüst lässt sich übersetzen; die Schritte sind im Code als TODO A1 bis A3 markiert. Übersetzt und gestartet wird das Programm allein, ohne Engine (Windows: `.\bauteile.exe`):
+
+```bash
+gcc -std=c17 -Wall -Wextra bauteile.c -o bauteile
+./bauteile
+```
+
+Das Gerüst gibt vier Bauteile aus, alle mit der Art `unbekannt` und dem Bereich `0.0 ... 0.0`.
+
+1. **Stückliste ergänzen (TODO A1).** In `main` steht ein Array `liste` mit vier Bauteilen; R1 bis C1 sind mit einer Liste in der Reihenfolge der Komponenten initialisiert, L1 mit Komponentennamen. Ergänzen Sie hinter C1 den Kondensator C2 mit $4700\,\mathrm{nF}$ und $20\,\%$ als Liste. Ergänzen Sie am Ende J1, einen Nullohmwiderstand: eine Drahtbrücke in der Bauform eines Widerstands mit $0\,\Omega$ und ohne Toleranz. Initialisieren Sie J1 mit Komponentennamen und nennen Sie dabei nur die Komponenten, deren Wert nicht 0 ist. Die Anzahl `n` bestimmt das Programm mit `sizeof` selbst.
+2. **Art als Text (TODO A2).** Setzen Sie in `bauteil_ausgeben` mit einer `switch`-Anweisung über die Art des Bauteils die Texte `art` und `einheit`: `"Widerstand"` mit `"Ohm"`, `"Kondensator"` mit `"nF"`, `"Spule"` mit `"uH"`. Schreiben Sie wie in Termin 8 für jede Konstante einen `case` und zusätzlich einen `default`-Zweig, der die Vorbelegung `"unbekannt"` stehen lässt. Berechnen Sie außerdem `min` und `max` nach der Formel oben.
+3. **Bauteil ersetzen (TODO A3).** R2 ist nicht lieferbar; eingebaut wird ein Widerstand mit $5{,}1\,\mathrm{k}\Omega$ und $1\,\%$. Schreiben Sie den Rumpf von `bauteil_ersetzen` und rufen Sie die Funktion in `main` an der markierten Stelle für R2 mit `5100.0` und `1.0` auf. Löschen Sie die Zeilen mit `(void)`.
+4. Übersetzen Sie ohne Warnung und starten Sie. Die Ausgabe lautet vollständig
+
+   ```text
+   Stueckliste: 6 Bauteile, je 32 Byte
+   R1  Widerstand  10000.0 Ohm  1.0 %  9900.0 ... 10100.0
+   R2  Widerstand   4700.0 Ohm  5.0 %  4465.0 ...  4935.0
+   C1  Kondensator   100.0 nF  10.0 %    90.0 ...   110.0
+   C2  Kondensator  4700.0 nF  20.0 %  3760.0 ...  5640.0
+   L1  Spule          22.0 uH  20.0 %    17.6 ...    26.4
+   J1  Widerstand      0.0 Ohm  0.0 %     0.0 ...     0.0
+   Nach dem Ersatz:
+   R2  Widerstand   5100.0 Ohm  1.0 %  5049.0 ...  5151.0
+   ```
+
+a) Fügen Sie in `bauteil_ausgeben` probeweise die Zeile `b->toleranz = 0.0;` ein und übersetzen Sie. Was meldet der Compiler? Was sichert das `const` im Funktionskopf dem Aufrufer zu, und woran erkennt er das, ohne den Rumpf zu lesen? Entfernen Sie die Zeile wieder.
+
+b) *Falls Zeit:* Schreiben Sie in `bauteil_ersetzen` probeweise `b.nennwert` statt `b->nennwert`. Was meldet der Compiler? In `main` greift man auf denselben Nennwert mit `liste[1].nennwert` zu, in der Funktion mit `b->nennwert`. Warum? Stellen Sie den Code wieder her.
+
+c) Die erste Zeile meldet $32$ Byte je Bauteil. Wie viele Byte belegen die vier Komponenten zusammen? Ein Aufzählungstyp belegt hier wie `int` $4$ Byte. Woher kommt der Unterschied, und an welcher Stelle der Struktur liegt er?
+
+d) *Falls Zeit:* Haben Sie J1 ohne `.art` initialisiert? Falls nicht, lassen Sie `.art` probeweise weg. Warum erscheint J1 trotzdem als Widerstand? Was geschähe, wenn jemand später im Aufzählungstyp eine Konstante `DIODE` an den Anfang stellt? Wie schreiben Sie J1 robuster?
+
+e) *Falls Zeit:* Sagen Sie voraus, was sich an der Ausgabe ändert, wenn `bauteil_ersetzen` das Bauteil als Wert erhält: Parameter `Bauteil b`, im Rumpf `b.nennwert` und `b.toleranz`, Aufruf mit `liste[1]`. Prüfen Sie Ihre Vorhersage. Was meldet GCC dabei, und was bedeutet die Meldung? Stellen Sie den Zeiger wieder her.
+
+f) *Falls Zeit:* Entfernen Sie probeweise den Zweig für `SPULE`. Wie lautet die Zeile von L1 jetzt, und warum warnt der Compiler nicht? Entfernen Sie zusätzlich den `default`-Zweig: Was meldet er nun? Warum verlangt der Kurs trotzdem beides, alle Konstanten und einen `default`-Zweig? Stellen Sie den Code wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Rumpf von `bauteil_ausgeben` und `bauteil_ersetzen` und die Ergänzungen in `main` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+void bauteil_ausgeben(const Bauteil *b) {
+    const char *art = "unbekannt";   // Text zur Art
+    const char *einheit = "?";       // Einheit des Nennwerts
+    switch (b->art) {
+    case WIDERSTAND:
+        art = "Widerstand";
+        einheit = "Ohm";
+        break;
+    case KONDENSATOR:
+        art = "Kondensator";
+        einheit = "nF";
+        break;
+    case SPULE:
+        art = "Spule";
+        einheit = "uH";
+        break;
+    default:                         // kein Wert von Bauart: Text bleibt
+        break;                       // "unbekannt"
+    }
+    double min = b->nennwert * (1.0 - b->toleranz / 100.0);
+    double max = b->nennwert * (1.0 + b->toleranz / 100.0);
+    printf("%-3s %-11s %7.1f %-3s %4.1f %% %7.1f ... %7.1f\n",
+           b->bezeichnung, art, b->nennwert, einheit, b->toleranz, min, max);
+}
+
+void bauteil_ersetzen(Bauteil *b, double nennwert, double toleranz) {
+    b->nennwert = nennwert;
+    b->toleranz = toleranz;
+}
+```
+
+```c
+        {"C2", KONDENSATOR, 4700.0, 20.0},
+        {.bezeichnung = "J1"},
+```
+
+```c
+    bauteil_ersetzen(&liste[1], 5100.0, 1.0);
+```
+
+`b` ist ein Zeiger, deshalb steht vor jeder Komponente der Pfeil. Das Kennzeichen `"J1"` kopiert die Initialisierung in das Array `bezeichnung`; einem Array kann man dagegen später nicht mit `=` ein Stringliteral zuweisen (Termin 6). `liste[1]` ist ein Element des Arrays, also eine Struktur; `&liste[1]` ist seine Adresse.
+
+a) GCC 13.3 bricht ab mit `assignment of member 'toleranz' in read-only object`, Clang 18 mit `cannot assign to variable 'b' with const-qualified type 'const Bauteil *'`. Das `const` vor dem Typ im Funktionskopf ist eine Zusage, die der Compiler überwacht: Die Funktion verändert das Bauteil nicht, auf das `b` zeigt. Der Aufrufer liest das am Prototyp ab und kann `bauteil_ausgeben(&liste[i])` aufrufen, ohne den Rumpf zu kennen; seine Stückliste bleibt sicher unverändert. Ohne `const` müsste er dem Rumpf vertrauen.
+
+b) GCC 13.3: `'b' is a pointer; did you mean to use '->'?`, Clang 18: `member reference type 'Bauteil *' is a pointer; did you mean to use '->'?`. Entscheidend ist der Typ links vom Operator: `liste[1]` ist eine Struktur vom Typ `Bauteil`, also folgt ein Punkt; `b` ist ein Zeiger `Bauteil *`, also folgt der Pfeil. `b->nennwert` bedeutet `(*b).nennwert`: erst dem Zeiger folgen, dann die Komponente wählen. Umgekehrt meldet GCC für `liste[1]->nennwert` `invalid type argument of '->' (have 'Bauteil')`.
+
+c) $8 + 4 + 8 + 8 = 28$ Byte; `sizeof` liefert mit GCC 13.3 und Clang 18 unter Linux (x86-64) und mit MinGW-GCC 13 für Windows $32$ Byte. Die $4$ Füllbytes liegen zwischen `art` und `nennwert`: `bezeichnung` belegt die Byte 0 bis 7, `art` die Byte 8 bis 11, und `nennwert` beginnt erst bei Byte 16, damit der `double` an einer durch 8 teilbaren Adresse liegt (Ausrichtung). Die Größe ist implementierungsabhängig; deshalb bestimmt man sie mit `sizeof`.
+
+d) Komponenten, die eine Initialisierung mit Komponentennamen nicht nennt, erhalten den Wert 0: `nennwert` und `toleranz` werden 0.0, `art` wird 0, und 0 ist der Wert der ersten Konstanten `WIDERSTAND`. Für eine Drahtbrücke stimmt das, aber nur zufällig. Stünde `DIODE` am Anfang des Aufzählungstyps, hätte `DIODE` den Wert 0, und J1 wäre ohne jede Änderung an der Stückliste eine Diode. Mit dem vorhandenen `switch`, der `DIODE` nicht kennt, erscheint J1 dann als `unbekannt` mit der Einheit `?` (geprüft), mit einem ergänzten Zweig für `DIODE` als Diode. Der Compiler meldet in keinem Fall etwas; wegen des `default`-Zweigs warnt er auch nicht vor der fehlenden Konstanten. Robuster ist es, die Art immer zu nennen: `{.bezeichnung = "J1", .art = WIDERSTAND}`. Eine Aufzählungskonstante sollte man nie über ihren Zahlenwert verwenden, auch nicht stillschweigend über die Vorbelegung mit 0.
+
+e) Die letzte Zeile zeigt wieder `R2  Widerstand   4700.0 Ohm  5.0 %  4465.0 ...  4935.0`. Die Funktion erhält eine Kopie des Bauteils in ihrem Stack-Frame und ändert nur diese Kopie; nach der Rückkehr ist sie verschwunden, `liste[1]` ist unverändert (Wertübergabe, Termin 5 und 8). GCC 13.3 warnt `parameter 'b' set but not used`: Die Funktion schreibt in den Parameter, liest ihn aber nie, die Zuweisungen sind also wirkungslos. Clang 18 meldet mit `-Wall -Wextra` nichts. Ändert man nur den Funktionskopf und ruft weiter mit `&liste[1]` auf, bricht GCC mit `incompatible type for argument 1 of 'bauteil_ersetzen'` ab, Clang schlägt `remove &` vor.
+
+f) Ohne den Zweig für `SPULE` übernimmt der `default`-Zweig: `L1  unbekannt      22.0 ?   20.0 %    17.6 ...    26.4`. Eine Warnung gibt es nicht, weil der `default`-Zweig alle übrigen Werte abdeckt; `-Wswitch` (in `-Wall` enthalten) warnt nur bei einem `switch` über einen Aufzählungstyp ohne `default`. Ohne beide Zweige melden GCC 13.3 und Clang 18 `enumeration value 'SPULE' not handled in switch`. Der Kurs verlangt beides, weil die Teile Verschiedenes leisten: Die ausgeschriebenen Konstanten machen sichtbar, dass jede Art bedacht ist; der `default`-Zweig fängt Werte ab, die keiner Konstanten entsprechen, denn C prüft das nicht. `{"X1", 7, 1.0, 1.0}` übersetzt ohne Warnung und erscheint als `unbekannt`. Wer zusätzlich vor vergessenen Konstanten gewarnt werden will, übersetzt mit `-Wswitch-enum` (Termin 8).
+
+*Typische Fehler:* Ein fehlendes `break` lässt die Ausführung in den nächsten Zweig laufen; mit fehlendem `break` hinter dem Widerstand erscheint R1 als `Kondensator` mit `nF`, und GCC warnt mit `-Wextra` `this statement may fall through` (Clang 18 warnt mit `-Wall -Wextra` nicht). Fehlt das Semikolon hinter `} Bauteil`, meldet GCC 13.3 den Fehler in dieser Zeile, `expected ';' before 'void'`, und schlägt dort ein `;` vor; gemeint ist das `void` der folgenden Funktion. Dazu kommen Folgefehler wie `unknown type name 'Bauteil'`, die mit dem Semikolon verschwinden. Clang 18 meldet `expected ';' after top level declarator`. `bauteil_ausgeben(liste[i])` ohne `&` bricht ab: `incompatible type for argument 1 of 'bauteil_ausgeben'`; Clang schlägt `take the address with &` vor. `toleranz / 100` wäre hier unproblematisch, weil `toleranz` ein `double` ist; mit einer Toleranz vom Typ `int` ergäbe die Ganzzahldivision 0 und den Bereich `W ... W`.
+:::
+
+## Teil B: Sondenzustand als Struktur
+
+Seit Labor 2 gibt `student_control_logic` in jedem Schritt eine Telemetriezeile aus. Die Werte dafür stehen in den Parametern der Engine und in lokalen Variablen. Jetzt fassen Sie alle Werte eines Schritts zu einem Telemetrie-Paket zusammen, einer Struktur vom Typ `Sondenzustand`. Eine Funktion füllt sie aus den Parametern der Engine, eine zweite gibt sie als Telemetriezeile aus, und in Teil C speichert die Blackbox genau diese Strukturen.
+
+Typ und Funktionsdeklarationen stehen in der neuen Header-Datei `steuerung.h`, die das Paket als Gerüst enthält. Deklarationen und Spezifikationen sind vorgegeben, damit alle dieselbe Schnittstelle verwenden; ergänzen Sie dort nur die Komponenten der Struktur. Die Spezifikationen kennzeichnen jeden Parameter als Eingabe, Ausgabe oder Ein- und Ausgabe (Termin 7). Auch `schubrampe` aus Labor 7 ist dort deklariert. Weil `student_control.c` die Header-Datei einbindet, spielt die Reihenfolge der Funktionen in `student_control.c` keine Rolle mehr. Der Übersetzungsbefehl bleibt derselbe; Header-Dateien stehen nicht im Befehl.
+
+Die Struktur erhält diese Komponenten, in dieser Reihenfolge:
+
+| Komponente | Typ | Bedeutung und Einheit | Wert im Schritt |
+|------------|-----|-----------------------|-----------------|
+| `t` | `double` | Flugzeit seit dem Start in s | `flugzeit` |
+| `x` | `double` | Weite in m | Parameter `x` |
+| `y` | `double` | Höhe in m | Parameter `y` |
+| `hs` | `double` | Horizontalgeschwindigkeit in m/s | Parameter `hs` |
+| `vs` | `double` | Vertikalgeschwindigkeit in m/s | Parameter `vs` |
+| `fuel` | `int` | Treibstoff in ganzen Litern | Parameter `fuel` |
+| `abstand` | `double` | Abstand über dem Gelände in m | $y$ minus Geländehöhe an der Stelle $x$ (Labor 6) |
+| `schub` | `int` | Schubstufe 0 bis 5 nach dem Regler | `*out_power` nach `schubrampe` |
+
+`flugzeit` bleibt eine Variable außerhalb der Funktionen, denn sie zählt über alle Schritte. Die Struktur dagegen ist eine lokale Variable von `student_control_logic`, die in jedem Schritt neu gefüllt wird; ihre Komponente `t` hält fest, zu welcher Zeit die Werte gehören, wie der Zeitstempel eines Messwerts. Die beiden neuen Funktionen sind in `steuerung.h` so spezifiziert:
+
+```c
+// Labor 8, Teil B: Zustand aus den Werten eines Schritts übernehmen.
+// Ausgabe:      *z    Zustand der Sonde; die Funktion schreibt t, x, y,
+//                     hs, vs und fuel aus den Eingaben und abstand =
+//                     y - Geländehöhe an der Stelle x. Die Komponente
+//                     schub bleibt unverändert; sie setzt der Regler.
+// Eingaben:     t     Flugzeit in s
+//               x, y  Position in m, wie von der Engine übergeben
+//               hs, vs Geschwindigkeiten in m/s, wie von der Engine
+//               fuel  Treibstoff in l, wie von der Engine
+// Vorbedingung: z zeigt auf eine Variable vom Typ Sondenzustand
+//               (nicht geprüft)
+void zustand_aktualisieren(Sondenzustand *z, double t, double x, double y,
+                           double hs, double vs, int fuel);
+
+// Labor 8, Teil B: Telemetriezeile ausgeben, Format wie seit Labor 3:
+// Zeit, Höhe, Abstand, Vertikalgeschwindigkeit und Schubstufe, dahinter
+// " | RESERVE", wenn weniger als 100 l im Tank sind.
+// Eingabe:      *z  Zustand der Sonde; die Funktion liest ihn nur
+//                   (const-Zeiger)
+// Vorbedingung: z zeigt auf einen vollständig gesetzten Zustand
+//               (nicht geprüft)
+void telemetrie_ausgeben(const Sondenzustand *z);
+```
+
+1. Ergänzen Sie in `steuerung.h` im Strukturtyp `Sondenzustand` hinter `t` die übrigen Komponenten der Tabelle, jede mit Einheit im Kommentar.
+2. Im Aufholstand bindet `student_control.c` die Datei `steuerung.h` schon ein. In Ihrer eigenen Datei ergänzen Sie unter `#include "lander_physik.h"` die Zeile `#include "steuerung.h"`.
+3. Schreiben Sie `zustand_aktualisieren` nach der Spezifikation in `student_control.c`; im Aufholstand ersetzen Sie den Platzhalter. Den Abstand berechnet die Funktion so, wie es bisher `student_control_logic` getan hat: `y` minus `gelaende_hoehe(terrain, terrain_points, x)`.
+4. Schreiben Sie `telemetrie_ausgeben`: Verschieben Sie die `printf`-Anweisungen der Telemetrie und die Variable `reserve` aus `student_control_logic` in diese Funktion und lesen Sie alle Werte über `z`. Format und Text der Zeile bleiben Zeichen für Zeichen gleich.
+5. Bauen Sie `student_control_logic` um:
+   - Legen Sie am Anfang eine lokale Variable `sonde` vom Typ `Sondenzustand` an und rufen Sie `zustand_aktualisieren` so auf, dass die Funktion `sonde` füllt; als Zeit übergeben Sie `flugzeit`. Die lokale Variable `abstand` entfällt, der Regler liest den Abstand aus `sonde`. Die Zeile `(void)hs;` können Sie löschen, denn `hs` wird jetzt verwendet.
+   - Setzen Sie hinter dem Aufruf von `schubrampe` die Komponente `schub` von `sonde` auf die Stufe, auf die `out_power` zeigt, und rufen Sie dann `telemetrie_ausgeben` mit `sonde` auf, wo bisher die `printf`-Anweisungen standen.
+   - `flugzeit = flugzeit + SCHRITTWEITE;` bleibt am Ende der Funktion.
+6. **Regressionstest.** Übersetzen Sie ohne Warnung, speichern Sie die neue Ausgabe von Szenario 0 und vergleichen Sie sie mit der Datei aus der Vorbereitung (Windows: `.\lander.exe` und `fc.exe` statt `diff`):
+
+   ```bash
+   ./lander --ohne-animation > nachher_sz0.txt
+   diff vorher_sz0.txt nachher_sz0.txt
+   ```
+
+   Der Vergleich meldet keinen Unterschied. *Falls Zeit:* Vergleichen Sie ebenso Szenario 4 mit `vorher_sz4.txt`. Zeigt er Unterschiede, suchen Sie in den Zeilen, in denen sie beginnen, nach dem Wert, der abweicht, und vergleichen Sie, wie er vorher und jetzt entsteht.
+
+a) Beim Aufruf von `zustand_aktualisieren` steht `&sonde`, im Regler `sonde.abstand`, in den beiden Funktionen `z->abstand`. Begründen Sie jede der drei Schreibweisen.
+
+b) Beide Funktionen erhalten einen Zeiger auf einen `Sondenzustand`, doch die Spezifikation nennt `*z` bei `zustand_aktualisieren` eine Ausgabe, bei `telemetrie_ausgeben` eine Eingabe. Woran entscheidet sich das, und wie zeigt es der Funktionskopf? *Falls Zeit:* Fügen Sie in `telemetrie_ausgeben` probeweise `z->schub = 0;` ein und übersetzen Sie. Was meldet der Compiler? Entfernen Sie die Zeile wieder.
+
+c) *Falls Zeit:* Sagen Sie voraus, welche Telemetriezeilen sich ändern, wenn `sonde.schub = *out_power;` vor statt hinter dem Aufruf von `schubrampe` steht. Prüfen Sie es mit dem Regressionstest und stellen Sie die Reihenfolge wieder her. Ändert sich auch der Flug?
+
+d) *Falls Zeit:* `telemetrie_ausgeben` ließe sich auch mit einem Wertparameter `Sondenzustand z` schreiben und mit `sonde` aufrufen. Würde das funktionieren? Wie viele Byte würden in jedem Schritt kopiert (geben Sie `sizeof(Sondenzustand)` vorübergehend mit `%zu` aus), und warum ist der `const`-Zeiger trotzdem die bessere Wahl? Warum ginge dasselbe bei `zustand_aktualisieren` nicht?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+In `steuerung.h` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+typedef struct {
+    double t;         // Flugzeit seit dem Start in s
+    double x;         // Weite in m
+    double y;         // Höhe in m
+    double hs;        // Horizontalgeschwindigkeit in m/s, positiv nach rechts
+    double vs;        // Vertikalgeschwindigkeit in m/s, negativ beim Sinken
+    int fuel;         // Treibstoff in ganzen Litern
+    double abstand;   // Abstand über dem Gelände unter der Sonde in m
+    int schub;        // Schubstufe 0 bis 5, die der Regler gewählt hat
+} Sondenzustand;
+```
+
+In `student_control.c`:
+
+```c
+void zustand_aktualisieren(Sondenzustand *z, double t, double x, double y,
+                           double hs, double vs, int fuel) {
+    z->t = t;
+    z->x = x;
+    z->y = y;
+    z->hs = hs;
+    z->vs = vs;
+    z->fuel = fuel;
+    // Labor 6, Teil C: Abstand über dem Gelände unter der Sonde
+    z->abstand = y - gelaende_hoehe(terrain, terrain_points, x);
+}
+
+void telemetrie_ausgeben(const Sondenzustand *z) {
+    int reserve = 100;            // Reservegrenze in l
+    printf("t = %5.1f s | H = %7.1f m | Abstand = %7.1f m"
+           " | V = %7.1f m/s | Schub = %d",
+           z->t, z->y, z->abstand, z->vs, z->schub);
+    if (z->fuel < reserve) {
+        printf(" | RESERVE");
+    }
+    printf("\n");
+}
+```
+
+Umbau von `student_control_logic` (Kommentare des Reglers gekürzt):
+
+```c
+    Sondenzustand sonde;          // alle Werte dieses Schritts
+    zustand_aktualisieren(&sonde, flugzeit, x, y, hs, vs, fuel);
+
+    double sicherheit = 100.0;    // Sicherheitsabstand in m
+    double v = 0.0 - vs;          // Sinkgeschwindigkeit in m/s
+    if (v >= 0.0 && sonde.abstand > bremsweg(v, 5) + sicherheit) {
+        zielstufe = 0;
+    } else if (vs < -30.0 && fuel > 0) {
+        zielstufe = 5;
+    } else if (vs > -20.0 || fuel <= 0) {
+        zielstufe = 0;
+    }
+    schubrampe(out_power, zielstufe);
+    *out_angle = 0;
+    sonde.schub = *out_power;     // Stufe nach dem Regler
+
+    telemetrie_ausgeben(&sonde);
+
+    flugzeit = flugzeit + SCHRITTWEITE;   // nächster Aufruf 0,1 s später
+```
+
+Ebenso richtig ist es, im Regler `sonde.vs` und `sonde.fuel` statt der Parameter zu lesen; die Werte sind gleich. `diff` meldet für Szenario 0 keinen Unterschied, ebenso für Szenario 4; im Versuch war der Zwischenstand nach Teil B auch in Szenario 1 bis 5 und mit `--treibstoff 0`, `--treibstoff 42`, `--start-y 1000` und `--start-y 1000 --start-vs -20` Byte für Byte gleich zum Pflichtstand von Labor 7.
+
+a) `zustand_aktualisieren` soll die Variable `sonde` des Aufrufers füllen; dazu braucht sie deren Adresse, und `&sonde` liefert sie (Ausgabeparameter, Termin 7). Im Regler ist `sonde` selbst eine Strukturvariable, also folgt ein Punkt. In den Funktionen ist `z` ein Zeiger auf eine Struktur, also folgt der Pfeil; `z->abstand` ist `(*z).abstand`, die Komponente `abstand` der Variablen `sonde` im Stack-Frame von `student_control_logic`. Ohne `&` bricht GCC 13.3 ab: `incompatible type for argument 1 of 'zustand_aktualisieren'`. Mit `sonde->abstand` im Regler meldet GCC `invalid type argument of '->' (have 'Sondenzustand')`, mit `z.t` in der Funktion `'z' is a pointer; did you mean to use '->'?`.
+
+b) GCC 13.3 bricht ab mit `assignment of member 'schub' in read-only object`. Ob ein Zeigerparameter Eingabe oder Ausgabe ist, entscheidet nicht sein Typ, sondern was die Funktion über ihn tut: `zustand_aktualisieren` schreibt die Komponenten von `*z` und liest keine davon, `*z` ist also eine Ausgabe; `telemetrie_ausgeben` liest `*z` nur, also eine Eingabe, die nur deshalb über einen Zeiger kommt, weil das die Kopie spart. Der Funktionskopf zeigt das mit `const`: `const Sondenzustand *z` erlaubt nur Lesen, und der Compiler setzt das durch. Bei `zustand_aktualisieren` wäre `const` falsch; die Funktion ließe sich nicht mehr übersetzen.
+
+c) Steht die Zuweisung vor `schubrampe`, enthält `*out_power` noch die Stufe des vorigen Schritts, und die Telemetrie zeigt den Schub um einen Schritt verspätet. Im Versuch unterscheiden sich in Szenario 0 genau 15 Telemetriezeilen, jeweils während der drei Rampen, etwa bei $18{,}7\,\mathrm{s}$ `Schub = 0` statt `Schub = 1`. Der Flug ändert sich nicht, denn die Engine liest den Schub aus `*out_power`, nicht aus `sonde`; Endzeile und alle übrigen Werte bleiben gleich. Der Regressionstest deckt den Fehler trotzdem auf. Fehlt die Zuweisung ganz, ist `sonde.schub` nicht initialisiert und die Ausgabe undefiniert; im Versuch zeigte die erste Zeile `Schub = 1701340527`.
+
+d) Ja, mit `Sondenzustand z` und `z.t` usw. lieferte der Regressionstest im Versuch dieselbe Ausgabe. Dann kopiert jeder Aufruf die ganze Struktur, `sizeof(Sondenzustand)` ist mit GCC 13.3 unter Linux und MinGW-GCC 13 $64$ Byte, statt nur ihre Adresse mit $8$ Byte. Bei 10 Aufrufen je Sekunde ist das unerheblich, doch der `const`-Zeiger kostet nichts, sagt dasselbe zu (die Funktion ändert nichts) und bleibt richtig, wenn die Struktur wächst; das ist die Regel aus Termin 8 für Strukturen mit mehr als zwei oder drei Komponenten. Bei `zustand_aktualisieren` ginge es nicht: Die Funktion füllte ihre eigene Kopie, `sonde` im Aufrufer bliebe uninitialisiert. GCC warnt `parameter 'z' set but not used`; im Versuch zeigte die Telemetrie unsinnige Werte, und der Flug verlief anders (undefiniertes Verhalten).
+
+*Typische Fehler:* Ohne `#include "steuerung.h"` kennt der Compiler den Typ nicht: `unknown type name 'Sondenzustand'`. Eine fehlende oder anders geschriebene Komponente meldet GCC als `'Sondenzustand' has no member named 'abstand'`. Wer `zustand_aktualisieren` erst hinter dem Regler aufruft, liest `sonde.abstand`, bevor es gesetzt ist; GCC 13.3 warnt `'sonde.abstand' may be used uninitialized`, und im Versuch landete die Sonde erst nach $105{,}8\,\mathrm{s}$. Bleibt die alte `printf`-Anweisung neben dem neuen Aufruf stehen, erscheint jede Zeile doppelt, was `diff` sofort zeigt.
+:::
+
+## Teil C: Blackbox
+
+Ein Flugschreiber, umgangssprachlich Blackbox, zeichnet fortlaufend die Flugdaten auf und behält die letzten Minuten; nach einem Unfall zeigen sie, was zuletzt geschah. Ihre Blackbox speichert in jedem Schritt den Zustand der Sonde und behält die letzten $50\,\mathrm{s}$, bei 10 Schritten je Sekunde also 500 Datensätze. Das ist der Ringpuffer aus der Vorbereitung mit $N = 500$ statt 4; `steuerung.h` legt die Anzahl der Elemente als `BLACKBOX_PLAETZE` fest. Nach dem Flug gibt `student_finish()` den Inhalt in zeitlicher Reihenfolge aus, mit der Rückwärtszeit aus der Vorbereitung: $0{,}0\,\mathrm{s}$ ist der letzte gespeicherte Zustand am Ende des Flugs, $-0{,}1\,\mathrm{s}$ der Schritt davor.
+
+**CSV-Format.** Die Ausgabe ist eine Tabelle im CSV-Format (comma-separated values): eine Textzeile je Datensatz, die Werte durch Kommas getrennt, in der ersten Zeile die Namen der Spalten. Tabellenkalkulationen lesen dieses Format (Teil D, Level 2).
+
+**Zweiter Ausgabekanal.** Die Telemetrie soll unverändert bleiben, damit Regressionstests weiter funktionieren. Die Blackbox schreibt deshalb auf einen anderen Ausgabekanal. Jedes C-Programm hat zwei Kanäle für Textausgaben: die Standardausgabe `stdout`, auf die `printf` schreibt, und die Standardfehlerausgabe `stderr` (englisch standard error), gedacht für Meldungen, die nicht zu den eigentlichen Ausgabedaten gehören; die Engine meldet dort etwa ungültige Optionen. `fprintf(stderr, …)` schreibt wie `printf`, aber auf `stderr`; beide Namen deklariert `<stdio.h>`. Im Terminal erscheinen beide Kanäle gemeinsam, umleiten lassen sie sich aber getrennt: `>` leitet `stdout` in eine Datei, `2>` den Kanal `stderr`, der die Nummer 2 trägt. Eine Datei selbst zu öffnen und zu beschreiben ist nicht Thema der Vorlesung; die Umleitung erledigt das Terminal.
+
+`steuerung.h` spezifiziert das Speichern so:
+
+```c
+// Labor 8, Teil C: Zustand in der Blackbox speichern.
+// Eingabe:      *z  Zustand der Sonde; die Funktion liest ihn nur
+//                   (const-Zeiger)
+// Wirkung:      kopiert *z in den Ringpuffer der Blackbox an den
+//               Schreibindex, rückt den Schreibindex um 1 weiter (nach
+//               dem letzten Element wieder auf 0) und zählt die Anzahl
+//               gültiger Datensätze bis höchstens BLACKBOX_PLAETZE hoch.
+//               Ist der Puffer voll, überschreibt die Funktion den
+//               ältesten Datensatz.
+// Vorbedingung: z zeigt auf einen vollständig gesetzten Zustand
+//               (nicht geprüft)
+void blackbox_speichern(const Sondenzustand *z);
+```
+
+1. Legen Sie in `student_control.c` unter der Variablen `zielstufe` den Ringpuffer und seine beiden Variablen an. Sie stehen wie `flugzeit` außerhalb jeder Funktion: So leben sie den ganzen Programmlauf (statische Lebensdauer, Termin 5), behalten ihre Werte zwischen den Aufrufen, und `student_finish()` erreicht sie:
+
+   ```c
+   Sondenzustand blackbox[BLACKBOX_PLAETZE];  // Ringpuffer der Blackbox
+   int blackbox_schreib = 0;   // Index, an dem der nächste Zustand landet
+   int blackbox_anzahl = 0;    // Anzahl gültiger Datensätze
+   ```
+
+   Setzen Sie beide Variablen in `student_init()` neben `zielstufe = 0;` auf den Anfangszustand 0.
+2. Schreiben Sie `blackbox_speichern` nach der Spezifikation; im Aufholstand ersetzen Sie den Platzhalter. Eine Zuweisung kopiert eine ganze Struktur (Termin 8). Rücken Sie den Schreibindex mit dem Restoperator weiter. Rufen Sie die Funktion in `student_control_logic` direkt hinter `telemetrie_ausgeben` mit `sonde` auf.
+3. Fügen Sie vorübergehend in `student_finish()` diese Kontrollausgabe ein und starten Sie Szenario 0 und 4:
+
+   ```c
+       printf("Blackbox: %d Datensaetze, Schreibindex %d\n",
+              blackbox_anzahl, blackbox_schreib);
+   ```
+
+   Die Zeile erscheint vor dem Ergebnis der Engine und lautet in Szenario 0 `Blackbox: 500 Datensaetze, Schreibindex 147`, in Szenario 4 `Blackbox: 500 Datensaetze, Schreibindex 84`. Löschen Sie sie, sobald beide stimmen.
+4. Schreiben Sie die Ausgabe in `student_finish()`. Sie gibt zuerst die Kopfzeile aus und dann für jeden gültigen Datensatz, vom ältesten zum jüngsten, eine Zeile mit diesen Werten: Rückwärtszeit, `x`, `y`, `abstand`, `hs`, `vs`, `fuel` und `schub`. Die Rückwärtszeit ist der Zeitstempel `t` des Datensatzes minus dem Zeitstempel des jüngsten Datensatzes. Verwenden Sie diese beiden Formatstrings:
+
+   ```c
+   fprintf(stderr, "t,x,y,abstand,hs,vs,fuel,schub\n");
+   "%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d\n"
+   ```
+
+   An welchem Index der älteste und der jüngste Datensatz stehen und wie Sie vom $k$-ten Datensatz der Ausgabe zu seinem Index kommen, haben Sie in der Vorbereitung herausgefunden (Fragen b und c). `(void)ergebnis;` bleibt stehen.
+5. Übersetzen Sie ohne Warnung und leiten Sie die Blackbox von Szenario 0 und 4 in Dateien um. Die Telemetrie läuft dabei weiter durch das Terminal. Unter macOS und Linux:
+
+   ```bash
+   ./lander --ohne-animation 2> blackbox_sz0.csv
+   ./lander --ohne-animation --szenario 4 2> blackbox_sz4.csv
+   wc -l blackbox_sz0.csv blackbox_sz4.csv
+   ```
+
+   `wc -l` zählt die Zeilen einer Datei. Unter Windows lassen Sie die Umleitung von der Eingabeaufforderung `cmd` ausführen, auch im PowerShell-Terminal von VS Code, und zählen die Zeilen in PowerShell:
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation 2> blackbox_sz0.csv"
+   cmd /c ".\lander.exe --ohne-animation --szenario 4 2> blackbox_sz4.csv"
+   (Get-Content blackbox_sz0.csv).Count
+   (Get-Content blackbox_sz4.csv).Count
+   ```
+
+   Der Umweg ist nötig, weil Windows PowerShell 5.1, die unter Windows vorinstallierte PowerShell, die VS Code im Terminal startet, solange PowerShell 7 nicht installiert ist, mit `2>` umgeleitete Zeilen eines Programms als Fehlermeldungen behandelt und als UTF-16 speichert; die Datei kann dann zusätzliche Fehlertexte enthalten und lässt sich nicht als CSV-Datei lesen. `cmd` schreibt die Zeilen unverändert in die Datei, gleich welche PowerShell Sie verwenden.
+
+   Beide Dateien haben 501 Zeilen. Öffnen Sie sie in VS Code; `blackbox_sz0.csv` beginnt und endet so:
+
+   ```text
+   t,x,y,abstand,hs,vs,fuel,schub
+   -49.9,3000.0,2296.3,2196.3,0.0,-54.6,1500,0
+   -49.8,3000.0,2290.8,2190.8,0.0,-54.9,1500,0
+   ...
+   -0.1,3000.0,102.8,2.8,0.0,-26.4,1287,5
+   0.0,3000.0,100.2,0.2,0.0,-26.2,1286,5
+   ```
+
+   `blackbox_sz4.csv` beginnt und endet so:
+
+   ```text
+   t,x,y,abstand,hs,vs,fuel,schub
+   -49.9,3000.0,2567.5,2034.2,0.0,-31.2,1500,0
+   ...
+   0.0,3000.0,535.6,2.3,0.0,-25.9,1309,5
+   ```
+6. **Kurzer Flug.** Mit `--start-y 1000` startet die Sonde in nur $1000\,\mathrm{m}$ Höhe in Ruhe; die Engine meldet am Ende `Endzustand nach 34.5 s`. Sagen Sie voraus: Wie viele Zeilen hat die Blackbox dieses Flugs, welche Rückwärtszeit hat ihre erste Datenzeile, und welche Werte von `y`, `vs` und `schub` stehen darin? Prüfen Sie Ihre Vorhersage mit der Umleitung in `blackbox_kurz.csv`.
+
+a) Erklären Sie den Schreibindex 147 der Kontrollausgabe in Szenario 0 mit der Flugzeit aus der Endzeile. Welche Datensätze sind überschrieben worden?
+
+b) *Falls Zeit:* Zu welcher Flugzeit gehört in Szenario 0 die Zeile mit der Rückwärtszeit `0.0`? Suchen Sie die Telemetriezeile mit denselben Werten. Warum zeigt die Blackbox dort eine Höhe von $100{,}2\,\mathrm{m}$, die Endzeile der Engine aber `H: 100 m` nach $64{,}7\,\mathrm{s}$?
+
+c) Wo erscheinen beim Aufruf mit `2> blackbox_sz0.csv` die Telemetriezeilen und wo die Zeilen der Blackbox, und warum? *Falls Zeit:* Speichern Sie die Ausgabe von Szenario 0 wie in Teil B in `nachher_sz0.txt` und vergleichen Sie sie mit `vorher_sz0.txt`. Was zeigt das Ergebnis, und was erscheint dabei im Terminal?
+
+d) *Falls Zeit:* Mit `--start-y 1748` dauert der Flug genau $50{,}0\,\mathrm{s}$, mit `--start-y 1750` einen Schritt länger. Sagen Sie für beide Starts die Kontrollausgabe aus Schritt 3 und die erste Datenzeile der Blackbox voraus und prüfen Sie. Warum sind gerade diese beiden Starts gute Testfälle? Jemand beginnt die Ausgabe immer bei Index 0. Welchen der beiden Testfälle besteht diese Fassung, welchen nicht?
+
+e) *Falls Zeit:* Jemand bestimmt den Index des ältesten Datensatzes mit `(blackbox_schreib - blackbox_anzahl) % BLACKBOX_PLAETZE`. Welchen Wert ergibt das in Szenario 0, und was folgt daraus für die Ausgabe? Denken Sie an das Vorzeichen beim Restoperator (Termin 2).
+
+Kontrolle nach Ihrer Messung in Schritt 6: `blackbox_kurz.csv` hat 346 Zeilen und beginnt und endet so:
+
+```text
+t,x,y,abstand,hs,vs,fuel,schub
+-34.4,3000.0,1000.0,900.0,0.0,0.0,1500,0
+...
+0.0,3000.0,101.0,1.0,0.0,-24.7,1397,5
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+In `student_control.c` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+Sondenzustand blackbox[BLACKBOX_PLAETZE];  // Ringpuffer der Blackbox
+int blackbox_schreib = 0;   // Index, an dem der nächste Zustand landet
+int blackbox_anzahl = 0;    // Anzahl gültiger Datensätze
+
+void blackbox_speichern(const Sondenzustand *z) {
+    blackbox[blackbox_schreib] = *z;   // kopiert alle Komponenten
+    // Schreibindex weiterrücken; nach BLACKBOX_PLAETZE - 1 folgt 0
+    blackbox_schreib = (blackbox_schreib + 1) % BLACKBOX_PLAETZE;
+    if (blackbox_anzahl < BLACKBOX_PLAETZE) {
+        blackbox_anzahl++;             // ist der Puffer voll, bleibt es
+    }                                  // bei BLACKBOX_PLAETZE
+}
+```
+
+```c
+    telemetrie_ausgeben(&sonde);
+    blackbox_speichern(&sonde);
+```
+
+```c
+    blackbox_schreib = 0;              // in student_init(): Blackbox leer
+    blackbox_anzahl = 0;
+```
+
+```c
+void student_finish(int ergebnis) {
+    (void)ergebnis;
+    if (blackbox_anzahl == 0) {
+        return;                        // kein Schritt gespeichert
+    }
+    // ältester Datensatz: Index 0, solange der Puffer nicht voll ist,
+    // sonst der Schreibindex; + BLACKBOX_PLAETZE hält den linken
+    // Operanden von % nicht negativ
+    int start = (blackbox_schreib - blackbox_anzahl + BLACKBOX_PLAETZE)
+                % BLACKBOX_PLAETZE;
+    // jüngster Datensatz: eins vor dem Schreibindex
+    int letzter = (blackbox_schreib - 1 + BLACKBOX_PLAETZE) % BLACKBOX_PLAETZE;
+    double t_ende = blackbox[letzter].t;
+
+    fprintf(stderr, "t,x,y,abstand,hs,vs,fuel,schub\n");
+    for (int k = 0; k < blackbox_anzahl; k++) {
+        const Sondenzustand *d = &blackbox[(start + k) % BLACKBOX_PLAETZE];
+        fprintf(stderr, "%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d\n",
+                d->t - t_ende, d->x, d->y, d->abstand, d->hs, d->vs,
+                d->fuel, d->schub);
+    }
+}
+```
+
+`blackbox[blackbox_schreib] = *z;` kopiert die Struktur, auf die `z` zeigt, mit allen Komponenten in das Array; danach ist der Datensatz unabhängig von `sonde`, die nach dem Schritt verschwindet. Der Zeiger `d` in der Schleife spart Schreibarbeit und Kopien; `blackbox[(start + k) % BLACKBOX_PLAETZE].x` usw. ist ebenso richtig. Ebenfalls richtig und im Versuch mit gleicher Ausgabe: `start` mit einer Verzweigung (`0`, solange `blackbox_anzahl < BLACKBOX_PLAETZE`, sonst `blackbox_schreib`), der Schreibindex mit `blackbox_schreib++` und einem Rücksprung auf 0 bei `BLACKBOX_PLAETZE`, und die Rückwärtszeit aus dem Index statt aus den Zeitstempeln, `(k - (blackbox_anzahl - 1)) * SCHRITTWEITE`. Das Blatt verlangt für den Schreibindex den Restoperator, weil er das Kennzeichen des Ringpuffers ist. Die Abfrage `blackbox_anzahl == 0` ist eine Vorsichtsmaßnahme; die Engine ruft die Steuerung vor dem Ende immer mindestens einmal auf (`--treibstoff 0`: ein Datensatz, Ausgabe `0.0,3000.0,2700.0,2600.0,0.0,0.0,0,0`).
+
+Die Kontrollausgabe und die Zeilenzahlen stimmen mit dem Blatt überein; die vollständige Ausgabe von Szenario 0 und 4 auf `stdout` ist auch mit Blackbox Byte für Byte gleich zum Pflichtstand von Labor 7.
+
+a) Die Sonde landet in Szenario 0 nach $64{,}7\,\mathrm{s}$; die Engine hat die Steuerung also 647-mal aufgerufen, bei $t = 0{,}0$ bis $64{,}6\,\mathrm{s}$, und 647 Datensätze gespeichert. Die ersten 500 füllen die Indizes 0 bis 499, die übrigen 147 überschreiben die Indizes 0 bis 146, und der Schreibindex steht danach auf $647 \bmod 500 = 147$. Überschrieben sind die 147 ältesten Datensätze, die Zustände von $t = 0{,}0$ bis $14{,}6\,\mathrm{s}$. Der älteste erhaltene Datensatz steht bei Index 147 und gehört zu $t = 14{,}7\,\mathrm{s}$, also zur Rückwärtszeit $-49{,}9\,\mathrm{s}$. In Szenario 4 sind es 584 Aufrufe und Schreibindex 84.
+
+b) Die Zeile `0.0` gehört zum letzten Aufruf der Steuerung bei $t = 64{,}6\,\mathrm{s}$; dieselben Werte zeigt die letzte Telemetriezeile `t =  64.6 s | H =   100.2 m | Abstand =     0.2 m | V =   -26.2 m/s | Schub = 5`. Die Engine ruft die Steuerung vor jedem Schritt auf und rechnet danach den Schritt. Im letzten Schritt von $64{,}6$ auf $64{,}7\,\mathrm{s}$ erreicht die Sonde den Boden; die Engine setzt die Höhe dann auf die Geländehöhe von $100\,\mathrm{m}$ und meldet das Ergebnis, ohne die Steuerung noch einmal aufzurufen. Den Endzustand sieht die Steuerung also nie; „Ende des Flugs“ heißt für die Blackbox: der letzte Zustand, den die Steuerung gesehen hat, $0{,}1\,\mathrm{s}$ vor dem Aufsetzen. Im letzten Schritt bremst die Sonde mit Stufe 5 noch etwas, deshalb ist `V-Speed` in der Endzeile mit $-26{,}1\,\mathrm{m/s}$ etwas kleiner im Betrag als in der Blackbox.
+
+c) Die Telemetrie geht wie bisher auf `stdout` und erscheint im Terminal; die Zeilen der Blackbox gehen auf `stderr`, und nur dieser Kanal wird mit `2>` in die Datei umgeleitet. Ohne Umleitung erscheinen die 501 Zeilen der Blackbox im Terminal zwischen der letzten Telemetriezeile und dem Ergebnis der Engine, weil die Engine `student_finish()` vor ihrer Ergebnisausgabe aufruft. Der Vergleich mit `vorher_sz0.txt` meldet keinen Unterschied: Die Blackbox ändert `stdout` nicht, der Regressionstest bleibt gültig, und spätere Labore können ihre Telemetrie weiter mit früheren Ständen vergleichen. Bei `> nachher_sz0.txt` erscheinen dafür die 501 Zeilen der Blackbox im Terminal. Mit `printf` statt `fprintf(stderr, …)` stünde die Tabelle zwischen Telemetrie und Ergebnis in `stdout`; die Datei `blackbox_sz0.csv` bliebe leer, und der Regressionstest zeigte 501 zusätzliche Zeilen.
+
+d) `--start-y 1748`: 500 Aufrufe, der Puffer ist genau voll, und der Schreibindex ist gerade wieder auf 0 gesprungen; Kontrollausgabe `Blackbox: 500 Datensaetze, Schreibindex 0`, erste Datenzeile `-49.9,3000.0,1748.0,1648.0,0.0,0.0,1500,0`, also der Startzustand. `--start-y 1750`: 501 Aufrufe, der Startzustand ist als erster Datensatz überschrieben; Kontrollausgabe `Blackbox: 500 Datensaetze, Schreibindex 1`, erste Datenzeile `-49.9,3000.0,1750.0,1650.0,0.0,-0.4,1500,0` mit dem Zustand nach dem ersten Schritt. Beide Dateien haben 501 Zeilen. Die beiden Starts liegen genau an der Grenze, an der der Puffer voll wird bzw. zum ersten Mal überschrieben wird, und prüfen damit die Grenzfälle des Ringpuffers, wie die Grenzfälle in Labor 3 und 4; systematisch behandelt Termin 10 solche Testfälle als Randwertanalyse. Eine Ausgabe, die immer bei Index 0 beginnt, besteht `--start-y 1748`, weil dort der älteste Datensatz zufällig bei Index 0 steht. Bei `--start-y 1750` beginnt sie mit dem jüngsten Datensatz, Zeile `0.0,3000.0,100.1,0.1,0.0,-25.0,1339,5`, und gibt danach die übrigen in richtiger Reihenfolge aus. In Szenario 0 zeigt dieselbe Fassung `-14.6` in der ersten Datenzeile und springt in Zeile 149 von `0.0` auf `-49.9`. Auch kurze Flüge wie mit `--start-y 1000` deckt sie nicht auf.
+
+e) $147 - 500 = -353$, und nach der Regel aus Termin 2 hat ein Rest ungleich 0 das Vorzeichen des Dividenden: $-353 \,\%\, 500 = -353$. Die Ausgabe greift dann auf `blackbox[-353]` und folgende Elemente zu, also vor den Anfang des Arrays. Das ist undefiniertes Verhalten; im Versuch mit GCC 13.3 enthielt die Datei unsinnige Zahlen wie `-nan`, und mit `-fsanitize=address,undefined` meldete das Programm `index -353 out of bounds for type 'Sondenzustand [500]'`. `+ BLACKBOX_PLAETZE` macht den linken Operanden nicht negativ, ohne das Ergebnis modulo 500 zu ändern. Solange der Puffer nicht voll ist, ist der Ausdruck 0 und der Fehler unsichtbar, etwa bei `--start-y 1000`.
+
+*Typische Fehler:* Ohne `% BLACKBOX_PLAETZE` beim Schreibindex schreibt das Programm ab dem 501. Schritt hinter das Ende des Arrays, ein Pufferüberlauf mit undefiniertem Verhalten. Im Versuch überschrieb es dabei offenbar seine eigenen Variablen und schrieb, bis es nach 10 s abgebrochen wurde, über sieben Millionen Zeilen in die Datei; mit dem Sanitizer meldet es `index 500 out of bounds`. Wird `blackbox_anzahl` nicht begrenzt, hat die Datei in Szenario 0 648 statt 501 Zeilen, und die ersten 147 Datenzeilen erscheinen doppelt. Wer am Index `blackbox_anzahl` statt am Schreibindex speichert, schreibt nach 500 Schritten ebenfalls hinter das Array; im Versuch endete das Programm mit einem Speicherzugriffsfehler. Wird die Rückwärtszeit nicht gebildet, zeigt die Spalte `t` die Flugzeit, in Szenario 0 von `14.7` bis `64.6`. Fehlt das Zurücksetzen in `student_init()`, ändert sich nichts, weil die Engine je Programmlauf nur einen Flug simuliert; der Anfangszustand gehört trotzdem dorthin wie bei `flugzeit` und `zielstufe`.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Die Ausgaben und Änderungen dieser Zusatzaufgaben gehören nicht zum Pflichtstand, und die erwarteten Ausgaben dieses und späterer Laborblätter enthalten sie nicht. Entfernen Sie sie wieder oder kommentieren Sie sie aus, bevor Sie Ihre Ausgaben mit erwarteten Ausgaben vergleichen.
+
+**Level 1 – Flugphase als Aufzählungstyp.** In Labor 3 (Zusatz Level 1) haben Sie die Flugphase als Zahl 1, 2 oder 3 bestimmt. Ergänzen Sie in `steuerung.h` unter den vorgegebenen Deklarationen einen Aufzählungstyp `Flugphase` mit den Konstanten `ANFLUG`, `SINKFLUG` und `LANDUNG`. Schreiben Sie in `student_control.c` eine Funktion `Flugphase flugphase(double abstand)`, die über $1000\,\mathrm{m}$ Abstand `ANFLUG`, über $200\,\mathrm{m}$ `SINKFLUG` und sonst `LANDUNG` liefert, und eine Funktion `const char *phase_text(Flugphase p)`, die mit `switch` den Text `"Anflug"`, `"Sinkflug"` bzw. `"Landung"` und im `default`-Zweig `"unbekannt"` liefert. Hängen Sie in `telemetrie_ausgeben` ` | ` und den Text der Phase an, vor `RESERVE`. Bei welchen Flugzeiten wechselt die Phase in Szenario 0? Warum braucht diese Flugphase keine Variable, die ihren Wert zwischen den Aufrufen behält, die Zielstufe aus Labor 7 aber schon?
+
+**Level 2 – Blackbox als Diagramm.** Stellen Sie `blackbox_sz0.csv` in einer Tabellenkalkulation als Diagramm dar: Höhe `y` und Schubstufe `schub` über der Rückwärtszeit `t`, am besten als Punkt- bzw. XY-Diagramm mit Linien, die Schubstufe auf einer zweiten Achse. Achtung: Die Datei verwendet das Komma als Trennzeichen und den Punkt als Dezimaltrennzeichen, wie `printf` sie ausgibt. Eine deutsch eingestellte Tabellenkalkulation erwartet das Komma als Dezimaltrennzeichen und liest `2296.3` deshalb nicht als Zahl, sondern als Text. Geben Sie beim Import ausdrücklich das Komma als Trennzeichen und Englisch (USA) als Sprache bzw. Gebietsschema an:
+
+- LibreOffice Calc: Datei öffnen; im Dialog „Textimport“ unter „Trennoptionen“ „Getrennt“ und „Komma“ wählen, unter „Sprache“ „Englisch (USA)“.
+- Microsoft Excel: „Daten“, „Aus Text/CSV“, Datei wählen; im Vorschaufenster als Trennzeichen „Komma“ und unter „Datentyperkennung“ „Datentypen nicht erkennen“ wählen, sonst wandelt Excel die Zahlen womöglich schon hier mit dem deutschen Gebietsschema falsch um. Dann „Daten transformieren“, die Zahlenspalten markieren und mit „Typ ändern“, „Mit Gebietsschema …“ den Typ „Dezimalzahl“ und das Gebietsschema „Englisch (USA)“ wählen; fragt Excel, ob ein vorhandener Schritt ersetzt werden soll, wählen Sie „Aktuellen ersetzen“. Zum Schluss „Schließen & laden“. Die Bezeichnungen können je nach Version abweichen.
+
+Lesen Sie im Diagramm ab, wie viele Sekunden vor dem Aufsetzen die Sonde zu bremsen beginnt, wann der Regler das erste Mal abschaltet und wann er wieder bremst. Stellen Sie danach `blackbox_sz4.csv` ebenso dar und begründen Sie am Verlauf von `y` und `abstand`, warum die Sonde dort abstürzt, obwohl sie langsam genug aufsetzt.
+
+**Level 3 – Speicherbedarf der Blackbox.** Wie viele Byte belegt die Blackbox? Geben Sie dazu vorübergehend `sizeof(Sondenzustand)` und `sizeof blackbox` aus. Ordnen Sie die Komponenten von `Sondenzustand` so um, dass die Struktur kleiner wird, ohne dass eine Komponente entfällt, und prüfen Sie mit `diff` (Windows: `fc.exe`) an der Telemetrie von Szenario 0 und an `blackbox_sz0.csv`, dass sich die Ausgaben nicht ändern. Warum funktioniert Ihr Programm nach dem Umordnen unverändert? Welche Art von Initialisierung einer Struktur wäre nach dem Umordnen falsch geworden? Stellen Sie danach die Reihenfolge der Tabelle aus Teil B wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+*Level 1:* In `steuerung.h`:
+
+```c
+// Labor 8, Zusatz Level 1: Flugphase nach dem Abstand über Grund
+typedef enum { ANFLUG, SINKFLUG, LANDUNG } Flugphase;
+```
+
+In `student_control.c`:
+
+```c
+Flugphase flugphase(double abstand) {    // abstand in m
+    if (abstand > 1000.0) {
+        return ANFLUG;
+    } else if (abstand > 200.0) {
+        return SINKFLUG;
+    }
+    return LANDUNG;
+}
+
+const char *phase_text(Flugphase p) {
+    switch (p) {
+    case ANFLUG:
+        return "Anflug";
+    case SINKFLUG:
+        return "Sinkflug";
+    case LANDUNG:
+        return "Landung";
+    default:
+        return "unbekannt";
+    }
+}
+```
+
+In `telemetrie_ausgeben` hinter dem ersten `printf`:
+
+```c
+    printf(" | %s", phase_text(flugphase(z->abstand)));
+```
+
+Die Funktion liefert einen Zeiger auf ein Stringliteral. Das ist zulässig, weil Stringliterale den ganzen Programmlauf existieren; die Adresse einer lokalen Variablen dürfte sie dagegen nicht zurückgeben (Termin 7). In Szenario 0 wechselt die Phase bei $t = 34{,}5\,\mathrm{s}$ ($997{,}4\,\mathrm{m}$ Abstand) zu `Sinkflug` und bei $t = 57{,}0\,\mathrm{s}$ ($199{,}5\,\mathrm{m}$) zu `Landung`; in Szenario 1 lautet die erste Zeile mit Reserve-Warnung bei $62{,}0\,\mathrm{s}$ `… | Schub = 5 | Landung | RESERVE`. Ohne den Text der Phase ist die Ausgabe gleich der aus Teil B (geprüft). Die Phase hängt nur vom Abstand im aktuellen Schritt ab; sie lässt sich in jedem Aufruf aus den Messwerten neu bestimmen und braucht kein Gedächtnis. Die Zielstufe dagegen hängt bei Geschwindigkeiten zwischen $-30$ und $-20\,\mathrm{m/s}$ davon ab, was der Regler vorher entschieden hat (Hysterese); dieser Schaltzustand muss zwischen den Aufrufen erhalten bleiben.
+
+*Level 2:* Die Werte stammen aus `blackbox_sz0.csv`. Die Schubstufe steigt bei $-45{,}9\,\mathrm{s}$ zum ersten Mal von 0 auf 1 (Bremspunkt bei $18{,}7\,\mathrm{s}$, $1947{,}7\,\mathrm{m}$ Abstand), fällt bei $-6{,}8\,\mathrm{s}$ zum ersten Mal von 5 auf 4 ($183{,}1\,\mathrm{m}$ Abstand) und steigt bei $-3{,}8\,\mathrm{s}$ wieder ($108{,}8\,\mathrm{m}$), bis die Sonde mit Stufe 5 aufsetzt. Bis $-45{,}9\,\mathrm{s}$ fällt die Sonde immer schneller, bis etwa $-70\,\mathrm{m/s}$; danach sinkt sie immer langsamer, und die Höhenkurve wird flacher, bis die Hysterese die Geschwindigkeit zwischen etwa $-30$ und $-20\,\mathrm{m/s}$ hält. In Szenario 4 ist der Verlauf ähnlich (erstes Bremsen bei $-41{,}3\,\mathrm{s}$, Abschalten bei $-7{,}0\,\mathrm{s}$, erneutes Bremsen bei $-4{,}0\,\mathrm{s}$), aber `y` endet bei $535{,}6\,\mathrm{m}$, während `abstand` auf $2{,}3\,\mathrm{m}$ fällt: Die Sonde setzt mit $-25{,}9\,\mathrm{m/s}$ langsam genug auf, aber auf dem Hang bei $x = 3000\,\mathrm{m}$ (Gelände $533\,\mathrm{m}$ hoch), nicht auf einer Landezone; erst Labor 9 und 10 fliegen dorthin. Dass eine deutsch eingestellte Tabellenkalkulation die Werte mit Dezimalpunkt als Text liest und mit Englisch (USA) als Zahlen, wurde mit LibreOffice Calc 24.2 geprüft (Import mit deutscher bzw. US-englischer Spracheinstellung); die Menüpfade von Excel wurden nicht ausgeführt.
+
+*Level 3:* `sizeof(Sondenzustand)` ist mit GCC 13.3 und Clang 18 unter Linux und mit MinGW-GCC 13 $64$ Byte, die Blackbox belegt $500 \cdot 64 = 32\,000$ Byte. Die Komponenten selbst brauchen $6 \cdot 8 + 2 \cdot 4 = 56$ Byte. Füllbytes entstehen, weil auf `fuel` (4 Byte) der `double` `abstand` folgt, der an einer durch 8 teilbaren Adresse beginnen muss, und weil hinter `schub` 4 Byte bis zur Gesamtgröße 64 fehlen, damit im Array auch das nächste Element ausgerichtet ist. Stehen die beiden `int` nebeneinander am Ende, etwa `t, x, y, hs, vs, abstand, fuel, schub`, belegt die Struktur $56$ Byte und die Blackbox $28\,000$ Byte. Telemetrie und `blackbox_sz0.csv` blieben im Versuch Byte für Byte gleich, ebenso in Szenario 4. Das Programm greift überall über die Namen der Komponenten zu, und die Reihenfolge bestimmt nur, wo sie im Speicher liegen. Falsch würde eine Initialisierung mit einer Liste in der Reihenfolge der Komponenten, etwa `Sondenzustand s = {0.0, 3000.0, 2700.0, 0.0, 0.0, 1500, 2600.0, 0};`: Nach dem Umordnen landete `1500` in `abstand` und `2600.0` in `fuel`; die Initialisierung mit Komponentennamen bleibt richtig. Labor 10 spart in einer Zusatzaufgabe weiter, mit kleineren Ganzzahltypen.
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihr Programm `bauteile` mit der erwarteten Ausgabe, und erklären Sie die Compilermeldung zum Schreiben über den `const`-Zeiger (Frage A a) und die 32 Byte je Bauteil (Frage A c),
+2. Ihren Typ `Sondenzustand`, Ihre beiden Funktionen aus Teil B und das Ergebnis Ihres Regressionstests, und begründen Sie `&sonde`, `sonde.abstand` und `z->abstand` (Frage B a),
+3. Ihre Funktion `blackbox_speichern` und die Ausgabe in `student_finish()`, und erklären Sie den Schreibindex 147 (Frage C a),
+4. die Zeilenzahlen und die erste und letzte Datenzeile von `blackbox_sz0.csv` und `blackbox_kurz.csv`, und erklären Sie, warum die Telemetrie trotz Blackbox unverändert bleibt (Frage C c).
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| Alle Bauteile `unbekannt`, Bereich `0.0 ... 0.0` | TODO A2 noch offen | `switch` und `min`, `max` ergänzen |
+| `this statement may fall through`; ein Bauteil hat die Art des nächsten `case` | `break` fehlt | jeden `case` mit `break` beenden |
+| `expected ';' before 'void'` bei `} Bauteil` bzw. `} Sondenzustand`, dazu viele Folgefehler | Semikolon hinter der Strukturdefinition fehlt | Semikolon ergänzen; die Folgefehler verschwinden mit |
+| Übersetzungsfehler bei einem Zugriff mit `.` oder `->` | Punkt und Pfeil verwechselt | Frage A b) und B a) |
+| Übersetzungsfehler bei einer Zuweisung in einer Funktion mit `const`-Zeigerparameter | Schreibversuch über den `const`-Zeiger | Frage A a) und B b) |
+| `incompatible type for argument 1 of …` | Argument passt nicht zum Parametertyp | Funktionskopf mit dem Aufruf vergleichen; Frage B a) |
+| `unknown type name 'Sondenzustand'` | `steuerung.h` nicht eingebunden | `#include "steuerung.h"` unter `#include "lander_physik.h"` |
+| `'Sondenzustand' has no member named …` | Komponente fehlt in `steuerung.h` oder heißt anders | Namen mit der Tabelle in Teil B vergleichen |
+| `diff` bzw. `fc.exe` zeigt nach Teil B Unterschiede | Der Umbau berechnet einen Wert anders oder zu einem anderen Zeitpunkt | abweichenden Wert suchen und mit Schritt 5 in Teil B vergleichen |
+| `Schub` zeigt riesige oder wechselnde Zahlen | `sonde.schub` nie gesetzt | Schritt 5 in Teil B |
+| Jede Telemetriezeile erscheint doppelt | alte `printf`-Anweisungen stehen noch neben dem neuen Aufruf | alte Anweisungen löschen |
+| Kontrollausgabe zeigt `0 Datensaetze` | `blackbox_speichern` noch Platzhalter oder nicht aufgerufen | Schritt 2 in Teil C |
+| CSV-Datei leer, die Tabelle steht in der Telemetrie | Ausgabe mit `printf` statt `fprintf(stderr, …)` | `fprintf(stderr, …)`; Frage C c) |
+| Datenzeilen in Szenario 0 weichen von den erwarteten ab | Startindex, Index des $k$-ten Datensatzes oder Rückwärtszeit falsch berechnet | Vorbereitung, Fragen a) bis c); Schritt 4 in Teil C |
+| Mehr als 501 Zeilen in Szenario 0 | Anzahl über `BLACKBOX_PLAETZE` hinaus gezählt | Spezifikation von `blackbox_speichern` |
+| Programm endet nicht, die CSV-Datei wird sehr groß, oder das Programm bricht ab | Zugriff außerhalb des Arrays `blackbox` | mit Strg+C abbrechen; `blackbox_speichern` mit der Spezifikation vergleichen |
+| Spalte `t` zeigt positive Zeiten | Zeitstempel statt Rückwärtszeit ausgegeben | Schritt 4 in Teil C |
+| Windows: CSV-Datei enthält Zeilen mit `NativeCommandError`, oder VS Code zeigt unten rechts `UTF-16 LE` | in PowerShell mit `2>` umgeleitet | `cmd /c "…"` wie in Teil C, Schritt 5 |
+| `cmd /c` meldet, der Befehl sei falsch geschrieben oder nicht gefunden | Programm nicht übersetzt oder Terminal nicht im Ordner `starter` | übersetzen; mit `cd` in den Ordner wechseln |
+| `./lander > datei.txt` scheint zu hängen | Ohne `--ohne-animation` wartet die Simulation auf ENTER | Beim Umleiten immer `--ohne-animation` verwenden |
+| Tabellenkalkulation zeigt alles in einer Spalte oder Zahlen als Text | Trennzeichen bzw. Dezimaltrennzeichen beim Import nicht angegeben | Teil D, Level 2 |
+
+::: {.content-visible when-profile="solution"}
+**Fehlerbilder zu den Fragen (nur Musterlösung)**
+
+Diese Zeilen beantworten Fragen des Blatts und stehen deshalb nicht in der Fassung für Studierende:
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `assignment of member 'toleranz' in read-only object` (GCC 13.3) | Schreibversuch über den `const`-Zeiger (Frage A a, B b) | nur lesen; ändernde Funktionen erhalten einen Zeiger ohne `const` |
+| `'b' is a pointer; did you mean to use '->'?` bzw. `invalid type argument of '->' (have 'Bauteil')` | Punkt bei einem Zeiger bzw. Pfeil bei einer Struktur (Frage A b, B a) | Typ links vom Operator prüfen |
+| J1 erscheint als `unbekannt` (mit Zweig für `DIODE`: als Diode), nachdem `DIODE` an den Anfang des Aufzählungstyps gesetzt wurde | Art bei J1 nicht genannt, Vorbelegung 0 (Frage A d) | `.art = WIDERSTAND` angeben |
+| R2 bleibt nach dem Ersatz unverändert | `bauteil_ersetzen` noch Platzhalter oder nicht aufgerufen; oder Bauteil als Wert übergeben (Frage A e) | TODO A3; Zeiger übergeben |
+| `parameter 'b' set but not used`, R2 bleibt unverändert | Bauteil als Wert übergeben (Frage A e) | Zeiger `Bauteil *b` und Aufruf mit `&liste[1]` |
+| Telemetrie zeigt an den Rampen den Schub des vorigen Schritts | `sonde.schub` vor `schubrampe` gesetzt (Frage B c) | Zuweisung hinter `schubrampe` |
+| `parameter 'z' set but not used` in `zustand_aktualisieren`, unsinnige Telemetrie | Struktur als Wert übergeben (Frage B d) | Zeiger `Sondenzustand *z` und `&sonde` |
+| Erste Datenzeile in Szenario 0 `-14.6`, Sprung von `0.0` auf `-49.9` in Zeile 149 | Ausgabe beginnt immer bei Index 0 (Frage C d) | ältesten Datensatz am Schreibindex suchen, sobald der Puffer voll ist |
+| Erste Datenzeile mit `-nan` oder riesigen Zahlen | Index des ältesten Datensatzes negativ (Frage C e) | `+ BLACKBOX_PLAETZE` vor `%` |
+| Programm endet nicht, CSV-Datei mit Millionen Zeilen, oder Speicherzugriffsfehler | Schreibindex ohne Restoperator oder Speichern am Index `blackbox_anzahl`: Schreiben hinter das Array (Pufferüberlauf, undefiniertes Verhalten) | `blackbox_schreib = (blackbox_schreib + 1) % BLACKBOX_PLAETZE;` |
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm ohne Mars Lander. Es übt Arrays von Strukturen mit Listen und mit Komponentennamen, `switch` über einen Aufzählungstyp mit `default`, Lesen über einen `const`-Zeiger und Schreiben über einen Zeiger mit `->` (Lernziele 1 und 2 von Termin 8). Die Denkschritte sind die Deutung der Meldung beim Schreiben über `const` als überwachte Zusage an den Aufrufer (a) und die Füllbytes als Folge der Ausrichtung (c), falls Zeit die Wahl von Punkt oder Pfeil nach dem Typ links vom Operator (b, Pflicht in B a), die Vorbelegung mit 0 in Verbindung mit dem Zahlenwert der ersten Aufzählungskonstanten und die daraus folgende Fragilität (d), die Vorhersage der Wertübergabe mit der Deutung der GCC-Warnung (e) sowie die Abgrenzung von `-Wswitch` und `default` (f). Teil B (Pflichtkern a des Kursplans) baut den Zustand der Sonde auf eine Struktur um; die Denkschritte sind die Begründung von `&`, `.` und `->` an drei Stellen desselben Ablaufs (a), die Einordnung eines Zeigerparameters als Eingabe oder Ausgabe nach dem, was die Funktion mit ihm tut, und die Rolle von `const` im Funktionskopf (b; der Versuch dazu ist „falls Zeit“, weil A a) ihn schon enthält), und, falls Zeit, die Vorhersage, was eine falsch platzierte Zuweisung an der Telemetrie ändert und am Flug nicht (c), und die Abwägung Wert gegenüber `const`-Zeiger mit `sizeof` (d). Teil C (Pflichtkern b) verlangt einen Ringpuffer; die Vorbereitung lässt ihn mit $N = 4$ als Wertetabelle verfolgen, sodass im Labor nur noch die Übertragung auf 500 Elemente und C bleibt. Die Denkschritte sind die Erklärung des Schreibindex aus der Flugzeit mit dem Restoperator (a), die Trennung der Ausgabekanäle als Grund, warum die Telemetrie und damit der Regressionstest unverändert bleiben (c), die Vorhersage für einen kurzen Flug (Schritt 6) und, falls Zeit, die Zuordnung des letzten Datensatzes zum letzten Aufruf der Steuerung statt zum Endzustand der Engine (b), die Randwerte 500 und 501 Schritte mit der Einsicht, welche falsche Fassung welchen Test besteht (d), und das Vorzeichen des Restoperators bei negativem Dividenden (e). Teil D übt einen Aufzählungstyp in der Steuerung (Level 1, Zusatz des Kursplans), die Auswertung der Blackbox in einer Tabellenkalkulation mit dem Problem des Dezimaltrennzeichens (Level 2) und Füllbytes am eigenen Typ (Level 3).
+
+*Abgrenzung zum Übungsblatt 8:* Aufgabe 1 (Messwert mit Ausgabe über `const`-Zeiger, Aktualisieren und Fehlersuche), Aufgabe 2 (Garagentor als Automat), Aufgabe 3 (Strukturkopie, Zeiger und Array in einer Struktur verfolgen) und Aufgabe 4 (Automat für eine Bitfolge) kommen im Labor nicht vor. Teil A verwendet Bauteile mit Aufzählungstyp, keinen Automaten; der Zustandsautomat der Steuerung bleibt Labor 9 vorbehalten, ebenso das Array von Strukturen für die Landezonen. Level 1 aus Teil D bestimmt die Flugphase in jedem Schritt neu und ist bewusst kein Automat. Teil A wiederholt weder das Widerstandsnetz aus Labor 5 noch die Toleranzrechnung als eigene Funktion mit Ausgabeparametern (Termin 7); die Toleranz liefert nur die Zahlen der Stückliste.
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (20 min), B (21 min) und C (23 min), zusammen 64 min, und die Ergebnissicherung (10 min); die Einführung (10 min) ist nicht eingerechnet. Die Schätzung setzt voraus, dass die Studierenden die Teile A bis C zu Hause gelesen und die Tabelle zum Ringpuffer ausgefüllt haben (Vorbereitung, 35 min). Teil A: Nachschlagen 1 min, zwei Initialisierungen 3 min, `switch` mit `default` und die Grenzwerte 7 min, `bauteil_ersetzen` mit Aufruf 2 min, Übersetzen und Vergleichen 3 min, Frage a) mit einem Übersetzungsversuch 2 min, Frage c) 2 min. Teil B: Nachschlagen 1 min, acht Komponenten 3 min, `zustand_aktualisieren` 4 min, `telemetrie_ausgeben` durch Verschieben der Ausgabe 3 min, Umbau des Reglers 4 min, Übersetzen und Fehler beheben 2 min, Regressionstest mit Szenario 0 1 min, Fragen a) und b) ohne Versuch 3 min. Teil C: Nachschlagen 1 min, Variablen und Anfangszustand 2 min, `blackbox_speichern` 3 min, Kontrollausgabe mit zwei Läufen 2 min, Ausgabe in `student_finish()` mit Startindex, jüngstem Zeitstempel und Schleife 8 min, Läufe mit Umleitung und Vergleich der Zeilen 3 min, Frage a) 2 min, Frage c) ohne den Teil „falls Zeit“ 1 min, Vorhersage und Lauf für den kurzen Flug 1 min. Eine unabhängige Prüfung schätzte die erste Fassung (neun Pflichtfragen, davon fünf mit Versuch, Regressionstest mit zwei Szenarien, Lesen im Labor) realistisch auf 75 bis 80 min. Deshalb sind A b), A d), C b) und der Versuch in B b) jetzt „falls Zeit“, der Regressionstest in Teil B ist auf Szenario 0 beschränkt, die Flugzeit des kurzen Flugs steht im Blatt, und das Lesen ist in die Vorbereitung verlegt. „Falls Zeit“ sind A b), A d), A e), A f), der Versuch in B b), B c), B d), Szenario 4 im Regressionstest, C b), C c) (zweiter Teil), C d) und C e). Die meisten Fragen erwarten wir bei der Ausgabe in zeitlicher Reihenfolge und, unter Windows, bei der Umleitung. Prüfen Sie zu Beginn, ob die Tabelle der Vorbereitung ausgefüllt ist; ohne Vorbereitung reicht die Zeit für Teil C kaum. Kalibrieren Sie die Schätzung nach dem ersten Durchgang; reicht die Zeit trotzdem nicht, lässt sich die Vorhersage in Teil C, Schritt 6, als „falls Zeit“ behandeln.
+
+*Entscheidungen:* `steuerung.h` liegt als Gerüst im Paket: Include-Guard, Konstante `BLACKBOX_PLAETZE`, Strukturtyp mit der Komponente `t` und einem TODO, Deklarationen mit Spezifikation für `schubrampe`, `zustand_aktualisieren`, `telemetrie_ausgeben` und `blackbox_speichern`. Gründe: Alle arbeiten ab Labor 9 einzeln und ohne Aufholstand weiter und sollen dieselben Namen verwenden; Include-Guard und Spezifikation sind seit Labor 5 bekannt, und die Laborzeit geht in die Struktur und die Funktionen. Die Komponenten tippen die Studierenden selbst nach einer Tabelle; damit definieren sie den Typ, ohne ihn entwerfen zu müssen. Der Typ heißt wie im Kursplan `Sondenzustand`, die Variable aber `sonde`, damit „Zustand“ in Labor 9 für die Zustände des Automaten frei bleibt. Gegenüber dem Kursplan enthält die Struktur zusätzlich die Schubstufe, weil Telemetriezeile und Blackbox sie brauchen; `zustand_aktualisieren` übernimmt nur die Werte der Engine, die Schubstufe setzt der Regler. Die Reihenfolge der Komponenten folgt dem Kursplan und ergibt 64 Byte; Level 3 nutzt die Füllbytes. Die Konstante für die Anzahl der Elemente heißt `BLACKBOX_PLAETZE`, nicht „…GROESSE“, weil „Größe“ im Kurs den Speicherbedarf in Byte meint (`sizeof`, Level 3). `flugzeit` bleibt global (Ausbaustufe aus Labor 3), `sonde` ist lokal und wird je Schritt neu gefüllt; der Zeitstempel `t` ist eine Kopie für die Blackbox. Die Telemetriezeile bleibt Zeichen für Zeichen gleich (Leitlinie „Feste Telemetriezeile“); auch mit Blackbox ist `stdout` gleich dem Pflichtstand von Labor 7, weil die Blackbox nur `stderr` verwendet. So bleiben Regressionstests über Labor 8 hinaus möglich. Die Blackbox speichert den Zustand, den die Steuerung sieht; der letzte Datensatz ist der letzte Aufruf, $0{,}1\,\mathrm{s}$ vor dem Endzustand der Engine, den `student_finish()` nicht erhält. Die Rückwärtszeit entsteht aus den Zeitstempeln, weil das die Bedeutung „Zeit vor dem Ende“ direkt abbildet; die Variante aus dem Index ist gleichwertig. Ringpuffer, `stderr`, `fprintf`, `2>` und CSV erklärt das Blatt lokal; die Vorlesung behandelt sie nicht. Die Ausgabe steht in `student_finish()` ohne eigene Funktion, wie im Kursplan formuliert. Für die Kontrolle des Ringpuffers ist die Kontrollausgabe mit Anzahl und Schreibindex vorgegeben; sie prüft das Speichern, bevor die Ausgabe geschrieben ist. Unter Windows verlangt das Blatt `cmd /c ".\lander.exe … 2> datei.csv"`. Windows PowerShell 5.1 schreibt Umleitungen mit `>` und `>>` als UTF-16LE mit BOM (Microsoft-Dokumentation about_Character_Encoding für 5.1); die Seite about_Redirection für 5.1 nennt dagegen `UTF8NoBOM`, was der Seite zur Kodierung widerspricht. Zeilen auf `stderr` eines Programms verpackt PowerShell bei `2>` als Fehlerdatensätze; im Quelltext von PowerShell erhält die erste Zeile die Kennung `NativeCommandError`, die übrigen `NativeCommandErrorMessage`, und Windows PowerShell 5.1 formatiert die erste Zeile laut übereinstimmenden Berichten mit Befehlsname, Zeilenangabe und `NativeCommandError`. PowerShell 7 gibt beide Kennungen als reinen Text aus; mit PowerShell 7.4.6 unter Linux war die mit `2>` erzeugte Datei Byte für Byte gleich zur Umleitung in der Bash. Weil Studierende nicht wissen, welche PowerShell ihr Terminal startet, gilt für alle der Weg über `cmd`, der von der PowerShell-Version nicht abhängt. Teil A erhält Struktur und Aufzählungstyp vorgegeben, damit 19 min reichen; das Definieren eines Strukturtyps üben die Studierenden in Teil B. Die Einheit des Nennwerts hängt von der Art ab, damit die Ausgabe ohne Exponentenschreibweise auskommt. J1 als Nullohmwiderstand ist ein reales Bauteil und zeigt, dass die Vorbelegung mit 0 die erste Aufzählungskonstante ergibt. Zusatz Level 1 verwendet die Phasen aus Labor 3, nicht die Phasen des Automaten aus Labor 9.
+
+*Grenzen der Kontrollen:* Die erwarteten Ausgaben decken Szenario 0 und 4 mit vollem Puffer und den kurzen Flug mit `--start-y 1000` ab. Ein Ringpuffer, der die Ausgabe immer bei Index 0 beginnt, fällt in Szenario 0 und 4 an der ersten Datenzeile auf, nicht aber im kurzen Flug und nicht bei `--start-y 1748`. Ein negativer Startindex ist undefiniertes Verhalten; was dann in der Datei steht, ist nicht vorhersagbar, im Versuch waren es unsinnige Zahlen. Das Zurücksetzen der Blackbox in `student_init()` ist unsichtbar, weil die Engine je Programmlauf nur einen Flug simuliert. Ob `telemetrie_ausgeben` wirklich nur liest, sichert der Compiler über `const`, nicht der Regressionstest. Das Paket enthält erwartete Ausgaben nur für Szenario 0, 1 und 4 und die im Blatt genannten Starts.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, dem Aufholstand (Pflichtstand Labor 7, verglichen mit der Referenzlösung von Labor 7), einem Zwischenstand nach Teil B, einem Stand mit der Kontrollausgabe aus Teil C und den genannten Varianten (Teil A: Schreiben über `const`, Punkt statt Pfeil und umgekehrt, Wertparameter mit und ohne `&` im Aufruf, ohne `&` bei `bauteil_ausgeben`, ohne Zweig `SPULE` mit und ohne `default`, ohne `break`, Art 7, ohne Semikolon; Teil B: `schub` vor der Rampe, ohne `schub`, `zustand_aktualisieren` hinter dem Regler, Punkt und Pfeil vertauscht, Schreiben über `const`, ohne `&`, ohne `#include`, beide Funktionen mit Wertparameter; Teil C: Start immer bei 0, Startindex ohne `+ BLACKBOX_PLAETZE`, Start mit Verzweigung, Rückwärtszeit aus dem Index, Zeitstempel ohne Rückwärtszeit, `printf` statt `fprintf(stderr, …)`, ohne Zurücksetzen, Schreibindex ohne Rest, Schreibindex mit Verzweigung, Anzahl unbegrenzt, Speichern am Index `blackbox_anzahl`; Starts in Szenario 0 bis 5, mit `--treibstoff 0`, `--treibstoff 42`, `--start-y 1000`, `--start-y 1000 --start-vs -20`, `--start-x 2600` und mit `--start-y` von 1700 bis $1800\,\mathrm{m}$ für die Randfälle 500 und 501 Schritte; Zusatz Level 1 und 3). Der Regressionstest wurde für den Zwischenstand nach Teil B und für die Referenzlösung in allen genannten Starts mit `cmp` gegen die Referenzlösung von Labor 7 geprüft. Der Build prüft über `lab.json` Startcode und Referenzlösung: `bauteile.c` übersetzt und gestartet, Lander übersetzt und in Szenario 0, 1 und 4 sowie mit `--start-y 1000` und `--treibstoff 0` gestartet, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` und Rückgabewert 0. Startcode, Referenzlösung und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 ohne Meldung, die Referenzlösung läuft ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, ausgeführt wurde der Code unter Windows nicht. Die Größen 32 und 64 Byte (und 56 Byte nach dem Umordnen) gelten für GCC 13.3 und Clang 18 unter Linux (x86-64) und MinGW-GCC 13 (geprüft mit `_Static_assert`); macOS ist nicht geprüft. Die Meldungen von GCC 13.3 und Clang 18 sind wörtlich zitiert. Die Umleitung mit `cmd /c` und das Verhalten von Windows PowerShell 5.1 wurden nicht unter Windows ausgeführt; die Aussagen dazu stammen aus der Dokumentation und dem Quelltext von PowerShell (siehe Entscheidungen). `(Get-Content …).Count` und die Umleitung mit `2>` wurden mit PowerShell 7.4.6 unter Linux ausgeführt. Der Import der CSV-Datei mit deutscher und US-englischer Spracheinstellung wurde mit LibreOffice 24.2 (Kommandozeilenimport) geprüft; die Menüpfade in LibreOffice und Excel, auch die Hinweise zu „Datentyperkennung“ und „Aktuellen ersetzen“ in Power Query, wurden nicht ausgeführt. Die Speicherzugriffsfehler und die endlose Ausgabe in den Fehlervarianten sind Beobachtungen einzelner Läufe; das Verhalten ist undefiniert.
+
+*Begriffe:* Das Blatt verwendet Struktur, Komponente, Punktoperator, Pfeiloperator, Initialisierung mit Liste und mit Komponentennamen, Füllbytes, Ausrichtung, `typedef`, Aufzählungstyp und `const`-Zeiger wie Termin 8 und das Kursglossar, dazu Eingabe, Ausgabe sowie Ein- und Ausgabe in Spezifikationen (Termin 7), Restoperator (Termin 2), Regressionstest und Kontrollausgabe (Labor 5) und Aufholstand. Neu und lokal erklärt sind Sondenzustand, Telemetrie-Paket (Umschreibung für die Struktur aller Werte eines Schritts), Blackbox bzw. Flugschreiber, Ringpuffer, Schreibindex, Anzahl gültiger Datensätze, Rückwärtszeit, Standardausgabe `stdout` und Standardfehlerausgabe `stderr` (standard error; das Blatt sagt allgemein „Ausgabekanal“, nicht „Fehlerkanal“), Umleitung mit `2>`, CSV-Format, Stückliste, Nennwert, Toleranz und Nullohmwiderstand. „Zustand“ bezeichnet in diesem Blatt nur den physikalischen Zustand der Sonde (`Sondenzustand`); die Zustände eines Zustandsautomaten folgen in Labor 9.
+:::

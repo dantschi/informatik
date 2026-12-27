@@ -29,7 +29,7 @@ Die Präsenzzeit verteilt sich auf **36 UE Vorlesung mit Übungen** und **24 UE 
 | 5 | Funktionen & Modularisierung | Parameter und Rückgabewerte, Stack-Frame und Gültigkeitsbereich (lokal/global), Header-Dateien | 3 | [Folien](vorlesungen/05_funktionen_modularisierung.html) · [Handout](vorlesungen/05_funktionen_modularisierung-handout.pdf) | [Blatt](labs/uebungen/lab_05_funktionen.pdf) · [Lösung](labs/uebungen/lab_05_funktionen-musterloesung.pdf) |
 | 6 | Arrays & Strings | Speicherlayout von Arrays, Indizes und Grenzprüfung, Strings als `char`-Arrays | 3 | [Folien](vorlesungen/06_arrays_strings.html) · [Handout](vorlesungen/06_arrays_strings-handout.pdf) | [Blatt](labs/uebungen/lab_06_arrays_strings.pdf) · [Lösung](labs/uebungen/lab_06_arrays_strings-musterloesung.pdf) |
 | 7 | Zeiger (Pointers) Teil I | Adressoperator `&` und Dereferenzierung `*`, Schwerpunkt Call-by-Reference | 3 | [Folien](vorlesungen/07_zeiger.html) · [Handout](vorlesungen/07_zeiger-handout.pdf) | [Blatt](labs/uebungen/lab_07_zeiger.pdf) · [Lösung](labs/uebungen/lab_07_zeiger-musterloesung.pdf) |
-| 8 | Structs & Zeiger Teil II | Definition von `struct`, `enum` für Zustandsautomaten, Pfeiloperator `->` | 3 | — | — |
+| 8 | Structs & Zeiger Teil II | Definition von `struct`, `enum` für Zustandsautomaten, Pfeiloperator `->` | 3 | [Folien](vorlesungen/08_structs_enum.html) · [Handout](vorlesungen/08_structs_enum-handout.pdf) | [Blatt](labs/uebungen/lab_08_structs_enum.pdf) · [Lösung](labs/uebungen/lab_08_structs_enum-musterloesung.pdf) |
 | 9 | Algorithmen | Suchen (linear, binär), einfaches Sortieren (Bubble Sort), Komplexität (Grundidee) | 3 | — | — |
 | 10 | Qualität & Hardwarenähe | Bitmanipulation (bitweises ODER und UND, Schieben), Testen und Debugging, Präprozessor (`#define`) | 3 | — | — |
 | 11 | Ausblick OOP (C++) | Klassen und Structs, Kapselung, Ausblick auf Informatik II | 3 | — | — |
@@ -49,7 +49,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | 5 | 5 | Refactoring: Physikfunktionen in ein eigenes Modul, Regler nach Bremsweg | Funktionen | 2 | [Anleitung](labs/lab_05_flugcomputer.pdf) · [Lösung](labs/lab_05_flugcomputer-musterloesung.pdf) | [ZIP](labs/lab_05_flugcomputer-startcode.zip) |
 | 6 | 6 | Scan the Planet: Geländeprofil `terrain[]` analysieren und Landezone finden | Arrays & Strings | 2 | [Anleitung](labs/lab_06_scan_the_planet.pdf) · [Lösung](labs/lab_06_scan_the_planet-musterloesung.pdf) | [ZIP](labs/lab_06_scan_the_planet-startcode.zip) |
 | 7 | 7 | Sanftes Aufsetzen: Ausgabeparameter und Schubrampe über Zeiger | Zeiger (Teil 1) | 2 | [Anleitung](labs/lab_07_sanftes_aufsetzen.pdf) · [Lösung](labs/lab_07_sanftes_aufsetzen-musterloesung.pdf) | [ZIP](labs/lab_07_sanftes_aufsetzen-startcode.zip) |
-| 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | — | — |
+| 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | [Anleitung](labs/lab_08_blackbox.pdf) · [Lösung](labs/lab_08_blackbox-musterloesung.pdf) | [ZIP](labs/lab_08_blackbox-startcode.zip) |
 | 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | — | — |
 | 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | — | — |
 | 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | — | — |
