@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 8 · Structs &amp; Zeiger Teil II</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 8 · Structs &amp; Zeiger Teil II</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="zwei-lander-eine-funktion" class="slide level2">
+<h2>Zwei Lander, eine Funktion</h2>
+<p>Ein Programm verwaltet einen Lander in sieben einzelnen Variablen: Position <code>x</code> und <code>y</code>, Geschwindigkeiten <code>hs</code> und <code>vs</code>, Treibstoff, Neigung und Schubstufe.</p>
+<p>Nun sollen <strong>zwei</strong> Lander gleichzeitig simuliert werden, und eine Funktion <code>aktualisiere(…)</code> soll den Zustand eines Landers ändern.</p>
+<ul>
+<li>Wie viele Parameter braucht <code>aktualisiere</code>?</li>
+<li>Wie ließe sich das besser organisieren?</li>
+<li>Wo speichert das Programm, ob ein Lander fällt, bremst oder landet?</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 7 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit oder Arbeit mit der Nachbarin oder dem Nachbarn, dann Sammeln der Ideen. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des zweiten Abschnitts.</p>
+<p>Die erste Teilfrage lässt sich mit dem Wissen aus Termin 7 beantworten. Eine Funktion, die den Zustand eines Landers ändern soll, braucht für jede der sieben Größen einen Zeigerparameter, denn sie soll Variablen des Aufrufers schreiben. Dazu kommt meist noch ein Zeitschritt, zusammen also acht Parameter. Für den zweiten Lander braucht das Programm sieben weitere Variablen und einen zweiten Aufruf; jeder der beiden Aufrufe muss sieben Adressen in der richtigen Reihenfolge übergeben. Vertauscht man zwei davon, etwa <code>hs</code> und <code>vs</code>, übersetzt das Programm trotzdem, rechnet aber falsch.</p>
+<p>Die zweite Teilfrage ist offen. Erwartbare Vorschläge sind globale Variablen, ein Array oder „irgendwie bündeln“. Globale Variablen lösen das Problem nicht, weil es von jeder Größe nur eine gibt, nicht eine je Lander. Ein Array scheitert daran, dass die Größen verschiedene Typen haben: Treibstoff und Schubstufe sind ganze Zahlen, die übrigen Gleitkommazahlen; außerdem müsste man sich merken, dass Element 3 die Vertikalgeschwindigkeit ist. Die dritte Teilfrage zielt auf die Flugphase. Naheliegend ist eine weitere Variable mit den Werten 0, 1 und 2; dann muss man sich aber merken, welche Zahl welche Phase bedeutet. Halten Sie die Vorschläge fest; am Ende des Termins steht eine Lösung, die alle Größen eines Landers unter einem Namen bündelt und die Flugphase mit Namen statt Zahlen mitführt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Leitfrage</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strukturen</td>
+<td>Wie bündelt man zusammengehörige Werte verschiedener Typen?</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Aufzählungstypen und Zustandsautomaten</td>
+<td>Wie beschreibt man, in welcher Phase sich ein System befindet?</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>Roter Faden: <strong>… → Funktionen, Arrays und Zeiger → Strukturen und Automaten → Algorithmen → …</strong></p>
+<aside class="notes">
+<p>Termin 7 hat Zeiger eingeführt und gezeigt, wie eine Funktion über eine Adresse Variablen ihres Aufrufers ändert. Heute kommen zwei Sprachmittel hinzu, mit denen Programme ihre Daten besser ordnen. Im ersten Abschnitt bündeln Sie zusammengehörige Werte verschiedener Typen zu einer Struktur. Sie legen Strukturtypen an, greifen auf ihre Komponenten zu, bauen Arrays aus Strukturen und übergeben Strukturen an Funktionen, als Kopie oder über einen Zeiger. Dafür gibt es den Pfeiloperator <code>-&gt;</code>, und mit <code>const</code> kann eine Funktion versprechen, über einen Zeiger nur zu lesen. Übung A wendet das auf einen Messwert an.</p>
+<p>Im zweiten Abschnitt geht es um Zustände. Ein Lander ist mal im freien Fall, mal im Bremsflug, mal im Endanflug; eine Ampel ist rot, gelb oder grün. Aufzählungstypen geben solchen Zuständen Namen statt Nummern, und ein Zustandsautomat beschreibt, wann ein System von einem Zustand in einen anderen wechselt. Sie lernen, einen Automaten als Diagramm zu zeichnen, ihn mit <code>switch</code> umzusetzen, seine Zustandsfolge zu verfolgen und ihn auf Vollständigkeit zu prüfen. Übung B setzt einen Automaten für ein Garagentor um.</p>
+<p><em>Zeitplan (135 min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Strukturen mit Kurzfrage 32, Übung A 22, Aufzählungstypen und Automaten mit Kurzfrage 26, Übung B 25, Abschluss 5 min. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „Eine Struktur im Speicher“ und „Strukturen in Strukturen“ nur kurz und verweisen auf das Handout; die beiden Kurzfragen und die Übungen haben Vorrang. Übung A c) kann ins Selbststudium gehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-8-lernziele" class="slide level2">
+<h2>Termin 8: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>zusammengehörige Daten als Struktur modellieren, Variablen davon anlegen und auf Komponenten mit <code>.</code> bzw. über einen Zeiger mit <code>-&gt;</code> zugreifen,</li>
+<li>Zustände mit einem Aufzählungstyp darstellen und einen Zustandsautomaten mit <code>switch</code> implementieren,</li>
+<li>die Zustandsfolge eines Automaten für eine gegebene Folge von Eingaben bestimmen und den Automaten auf Vollständigkeit prüfen.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel betrifft Daten. Sie sollen für eine Aufgabe entscheiden können, welche Werte zusammengehören, daraus einen Strukturtyp entwerfen und mit Variablen dieses Typs arbeiten, direkt mit dem Punktoperator oder über einen Zeiger mit dem Pfeiloperator. Dazu gehört die Entscheidung, ob eine Funktion eine Struktur als Kopie, über einen Zeiger oder über einen <code>const</code>-Zeiger erhält. Das ist typischer Klausurstoff und Inhalt von Übung A.</p>
+<p>Das zweite und dritte Lernziel betreffen Abläufe. Viele technische Systeme reagieren auf dieselbe Eingabe unterschiedlich, je nachdem, in welchem Zustand sie sind: Ein Garagentor, das gerade schließt, reagiert auf einen Tastendruck anders als ein geschlossenes. Ein Zustandsautomat beschreibt solches Verhalten vollständig und überprüfbar. Sie sollen einen Automaten aus einer Beschreibung in C umsetzen, für eine Folge von Eingaben vorhersagen, welche Zustände er durchläuft, und Lücken finden, also Situationen, für die nichts festgelegt ist. Zustandsautomaten begegnen Ihnen in der Digitaltechnik als Schaltwerke wieder; dort in Hardware, hier als Struktur eines Programms.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="seit-labor-6-in-ihrer-steuerung" class="slide level2">
+<h2>Seit Labor 6 in Ihrer Steuerung</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="dt">double</span> x<span class="op">;</span>   <span class="co">// Weite in m</span></span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="dt">double</span> y<span class="op">;</span>   <span class="co">// Höhe in m</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="op">}</span> Point<span class="op">;</span></span>
+<span id="cb1-5"><a aria-label="5"></a></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="kw">extern</span> Point terrain<span class="op">[];</span></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="op">...</span></span>
+<span id="cb1-8"><a aria-label="8"></a><span class="dt">double</span> h <span class="op">=</span> terrain<span class="op">[</span>i<span class="op">].</span>y<span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Was ist <code>Point</code>, und was bedeutet der Punkt in <code>terrain[i].y</code>?</li>
+<li>Labor 8 bündelt den Zustand Ihrer Sonde, Labor 9 steuert die Flugphasen mit einem Automaten.</li>
+</ul>
+<aside class="notes">
+<p>Den Ausschnitt kennen Sie aus <code>mars_lander.h</code>. Seit Labor 6 lesen Sie mit <code>terrain[i].x</code> und <code>terrain[i].y</code> die Weite und Höhe eines Geländepunkts. Damals hieß es: Jedes Element von <code>terrain</code> ist ein Punkt aus zwei <code>double</code>-Werten, und wie man solche zusammengesetzten Typen selbst anlegt, folgt in Termin 8. Heute ist es so weit. <code>Point</code> ist ein Strukturtyp mit den Komponenten <code>x</code> und <code>y</code>; <code>terrain</code> ist ein Array aus solchen Strukturen, und der Punkt in <code>terrain[i].y</code> wählt aus dem Element <code>i</code> die Komponente <code>y</code> aus. Die Zeile mit <code>typedef</code> gibt dem Typ den kurzen Namen <code>Point</code>. Am Ende des ersten Abschnitts können Sie jeden Teil dieses Ausschnitts erklären; nur <code>extern</code> bleibt außen vor, es sagt, dass die Variable in einer anderen Quelldatei definiert ist.</p>
+<p>Im Projekt brauchen Sie beide Themen des Termins unmittelbar. In Labor 8 bündeln Sie den Zustand Ihrer Sonde, also Zeit, Position, Geschwindigkeiten, Treibstoff und Abstand über Grund, in einer eigenen Struktur und speichern die letzten 50 Sekunden des Flugs als Array von Strukturen in einer Blackbox. In Labor 9 wird Ihre Steuerung zu einem Zustandsautomaten mit den Phasen Suche, Reiseflug und Landung; dafür brauchen Sie Aufzählungstypen und <code>switch</code> aus dem zweiten Abschnitt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturen" class="slide level2">
+<h2>Strukturen</h2>
+<p><strong>Bisher:</strong> Werte gleichen Typs bündelt ein Array; zusammengehörige Werte verschiedenen Typs stehen in einzelnen Variablen oder parallelen Arrays (Termin 6).</p>
+<p><strong>Jetzt:</strong> Wie fasst man Werte verschiedener Typen zu einem neuen Typ zusammen, und wie übergibt man ihn an Funktionen?</p>
+<aside class="notes">
+<p>In Termin 6 haben Sie parallele Arrays kennengelernt: <code>weite[i]</code> und <code>hoehe[i]</code> beschreiben denselben Geländepunkt, verbunden nur über den gemeinsamen Index. Die Folie dazu endete mit dem Hinweis, dass Strukturen diese Werte zu einem Element bündeln. In diesem Abschnitt definieren Sie eigene Strukturtypen, legen Variablen davon an, initialisieren und kopieren sie und sehen, wie eine Struktur im Speicher liegt. Danach geht es um Strukturen in Funktionen: als Kopie, über einen Zeiger mit dem neuen Pfeiloperator und über einen <code>const</code>-Zeiger, der nur Lesen erlaubt. Übung A wendet das auf einen Messwert an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sieben-variablen-für-eine-sonde" class="slide level2">
+<h2>Sieben Variablen für eine Sonde</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">double</span> x<span class="op">,</span> y<span class="op">,</span> hs<span class="op">,</span> vs<span class="op">;</span>          <span class="co">// Position, Geschwindigkeit</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="dt">int</span> fuel<span class="op">,</span> angle<span class="op">,</span> power<span class="op">;</span>       <span class="co">// Tank, Neigung, Schub</span></span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="dt">void</span> aktualisiere<span class="op">(</span><span class="dt">double</span> <span class="op">*</span>x<span class="op">,</span> <span class="dt">double</span> <span class="op">*</span>y<span class="op">,</span> <span class="dt">double</span> <span class="op">*</span>hs<span class="op">,</span></span>
+<span id="cb2-5"><a aria-label="5"></a>                  <span class="dt">double</span> <span class="op">*</span>vs<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>fuel<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>angle<span class="op">,</span></span>
+<span id="cb2-6"><a aria-label="6"></a>                  <span class="dt">int</span> <span class="op">*</span>power<span class="op">,</span> <span class="dt">double</span> dt<span class="op">);</span></span>
+<span id="cb2-7"><a aria-label="7"></a></span>
+<span id="cb2-8"><a aria-label="8"></a>aktualisiere<span class="op">(&amp;</span>x<span class="op">,</span> <span class="op">&amp;</span>y<span class="op">,</span> <span class="op">&amp;</span>hs<span class="op">,</span> <span class="op">&amp;</span>vs<span class="op">,</span> <span class="op">&amp;</span>fuel<span class="op">,</span> <span class="op">&amp;</span>angle<span class="op">,</span></span>
+<span id="cb2-9"><a aria-label="9"></a>             <span class="op">&amp;</span>power<span class="op">,</span> <span class="fl">0.1</span><span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Die Werte gehören zusammen, stehen aber getrennt.</li>
+<li>Ein zweiter Lander braucht sieben weitere Variablen.</li>
+</ul>
+<aside class="notes">
+<p>So sähe die erste Antwort auf die Einstiegsfrage in C aus. Sieben Variablen beschreiben einen Lander, und eine Funktion, die ihn um einen Zeitschritt weiterrechnet, braucht sieben Zeigerparameter und den Zeitschritt. Das funktioniert, hat aber drei Schwächen.</p>
+<p>Erstens ist der Zusammenhang nur in den Köpfen der Programmierenden. Für den Compiler sind <code>x</code> und <code>fuel</code> beliebige Variablen; nichts sagt ihm, dass sie zum selben Lander gehören. Zweitens wachsen Parameterlisten mit jeder neuen Größe: Kommt ein Hitzeschild oder ein zweites Triebwerk hinzu, ändern sich der Kopf der Funktion und jeder Aufruf. Drittens ist der Aufruf fehleranfällig. Vertauscht man <code>&amp;hs</code> und <code>&amp;vs</code>, passen die Typen weiterhin, der Compiler schweigt, und die Simulation rechnet mit falschen Werten. Für einen zweiten Lander bräuchte man zudem <code>x2</code>, <code>y2</code> und so weiter und hätte das Problem doppelt.</p>
+<p>Ein Array löst das nicht, weil die Größen verschiedene Typen haben. Was fehlt, ist ein Typ, der mehrere Werte verschiedener Typen unter einem Namen zusammenfasst, so wie ein Datenblatt alle Kennwerte eines Bauteils auf einer Seite sammelt. Diesen Typ nennt C eine Struktur.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="einen-strukturtyp-definieren" class="slide level2">
+<h2>Einen Strukturtyp definieren</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="kw">struct</span> Sonde <span class="op">{</span></span>
+<span id="cb3-2"><a aria-label="2"></a>    <span class="dt">double</span> x<span class="op">;</span>      <span class="co">// Weite in m</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="dt">double</span> y<span class="op">;</span>      <span class="co">// Höhe in m</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="dt">double</span> hs<span class="op">;</span>     <span class="co">// horizontal in m/s</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="dt">double</span> vs<span class="op">;</span>     <span class="co">// vertikal in m/s, &lt; 0: Sinken</span></span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="dt">int</span> fuel<span class="op">;</span>      <span class="co">// Tankinhalt in l</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="op">};</span>                 <span class="co">// Semikolon nicht vergessen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Neuer Typ <code>struct Sonde</code> mit fünf Komponenten</li>
+<li>Die Definition ist ein Bauplan: Sie belegt noch keinen Speicher.</li>
+</ul>
+<aside class="notes">
+<p>Eine Struktur ist ein zusammengesetzter Datentyp aus mehreren Komponenten, die verschiedene Typen haben dürfen. Die Definition beginnt mit dem Schlüsselwort <code>struct</code> und einem Namen, hier <code>Sonde</code>. In geschweiften Klammern folgen die Komponenten, jede wie eine Variablendefinition mit Typ und Name. Die Komponenten heißen im Englischen <em>members</em>; im Kurs sagen wir Komponenten. Der vollständige Name des neuen Typs ist <code>struct Sonde</code>, mit dem Schlüsselwort.</p>
+<p>Die Definition beschreibt nur, wie eine Sonde aufgebaut ist, so wie ein Formular festlegt, welche Felder es gibt, ohne schon ausgefüllt zu sein. Sie belegt keinen Speicher und speichert keine Werte; das geschieht erst, wenn Sie Variablen dieses Typs anlegen. Strukturtypen definiert man deshalb meist außerhalb von Funktionen, oft in einer Header-Datei, damit alle Funktionen und Module den Typ kennen. In Labor 8 ergänzen Sie dafür die vorgegebene Datei <code>steuerung.h</code> um Ihren eigenen Strukturtyp.</p>
+<p>Das Semikolon nach der schließenden Klammer ist Pflicht und ein häufiger Stolperstein. Fehlt es, meldet GCC 13.3 den Fehler erst in der nächsten Zeile, etwa <code>expected ';', identifier or '(' before 'int'</code>, wenn danach <code>int main(void)</code> folgt. Die Meldung zeigt dann auf eine Zeile, an der nichts falsch ist; der Fehler liegt eine Zeile davor.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturvariablen-und-punktoperator" class="slide level2">
+<h2>Strukturvariablen und Punktoperator</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="kw">struct</span> Sonde a<span class="op">;</span>               <span class="co">// erste Sonde</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="kw">struct</span> Sonde b<span class="op">;</span>               <span class="co">// zweite Sonde</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>a<span class="op">.</span>y <span class="op">=</span> <span class="fl">2000.0</span><span class="op">;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>a<span class="op">.</span>fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>b<span class="op">.</span>y <span class="op">=</span> a<span class="op">.</span>y <span class="op">-</span> <span class="fl">500.0</span><span class="op">;</span></span>
+<span id="cb4-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> b<span class="op">.</span>y<span class="op">,</span> a<span class="op">.</span>fuel<span class="op">);</span>   <span class="co">// 1500.0 1500</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>a.y</code>: Komponente <code>y</code> der Variablen <code>a</code> (Punktoperator)</li>
+<li><code>a.y</code> verhält sich wie eine Variable vom Typ <code>double</code>.</li>
+</ul>
+<aside class="notes">
+<p>Mit dem Typ <code>struct Sonde</code> legen Sie Variablen an wie mit <code>int</code> oder <code>double</code>. Jede Variable enthält einen vollständigen Satz von Komponenten: <code>a</code> hat ihr eigenes <code>x</code>, <code>y</code>, <code>hs</code>, <code>vs</code> und <code>fuel</code>, <code>b</code> ebenso. Zwei Lander sind damit zwei Variablen statt vierzehn.</p>
+<p>Auf eine Komponente greift man mit dem Punktoperator zu: Variablenname, Punkt, Komponentenname. <code>a.y</code> ist die Höhe der Sonde <code>a</code> und verhält sich in jeder Hinsicht wie eine Variable vom Typ <code>double</code>: Man kann sie lesen, ihr zuweisen, sie in Ausdrücken verwenden, mit <code>printf</code> ausgeben oder ihre Adresse mit <code>&amp;a.y</code> bilden. Die Ausgabe <code>1500.0 1500</code> ist mit GCC 13.3 nachgeprüft.</p>
+<p>Wie bei einfachen lokalen Variablen gilt: Ohne Initialisierung sind die Komponenten unbestimmt. Im Beispiel haben <code>a.x</code>, <code>a.hs</code>, <code>a.vs</code> und die meisten Komponenten von <code>b</code> noch keinen Wert; das Programm darf sie erst lesen, nachdem es ihnen etwas zugewiesen hat. Bequemer ist es, Strukturen gleich bei der Definition zu initialisieren. Das zeigt die nächste Folie.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturen-initialisieren" class="slide level2">
+<h2>Strukturen initialisieren</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="kw">struct</span> Sonde a <span class="op">=</span> <span class="op">{</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">2000.0</span><span class="op">,</span> <span class="fl">0.0</span><span class="op">,</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dv">1500</span><span class="op">};</span></span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="kw">struct</span> Sonde b <span class="op">=</span> <span class="op">{.</span>y <span class="op">=</span> <span class="fl">2000.0</span><span class="op">,</span> <span class="op">.</span>fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">};</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">// b.x, b.hs, b.vs sind 0.0</span></span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="kw">struct</span> Sonde c <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span>        <span class="co">// alle Komponenten 0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Liste in der Reihenfolge der Komponenten</li>
+<li>Mit Komponentennamen: Reihenfolge egal; fehlende Komponenten werden 0.</li>
+</ul>
+<aside class="notes">
+<p>Wie Arrays lassen sich Strukturen bei der Definition mit einer Liste in geschweiften Klammern initialisieren. In der ersten Form stehen die Werte in der Reihenfolge, in der die Komponenten in der Definition des Typs stehen: <code>x</code>, <code>y</code>, <code>hs</code>, <code>vs</code>, <code>fuel</code>. Das ist kurz, aber fehleranfällig, denn man muss die Reihenfolge kennen, und ein vertauschter Wert fällt nicht auf.</p>
+<p>Die zweite Form nennt die Komponenten beim Namen: <code>.y = 2000.0</code> setzt die Komponente <code>y</code>. Diese Initialisierung mit Komponentennamen (englisch <em>designated initializer</em>) gibt es seit C99. Die Reihenfolge spielt keine Rolle. Für Strukturen mit vielen Komponenten ist das die lesbarste und sicherste Form; der Kurs verwendet sie bevorzugt. Für beide Formen gilt: Komponenten, für die die Liste keinen Wert enthält, erhalten den Wert 0. Die dritte Zeile nutzt das: <code>{0}</code> setzt die erste Komponente auf 0 und alle übrigen ebenfalls; so erhält man eine vollständig mit 0 belegte Struktur, eine gute Vorbelegung für Zustände. Eine unvollständige Liste in der ersten Form, etwa <code>{0.0, 2000.0, 0.0}</code>, kommentiert GCC 13.3 mit <code>-Wextra</code> allerdings mit <code>missing initializer for field 'vs'</code>, weil sie oft ein Versehen ist; die Form mit Namen und <code>{0}</code> lösen keine Warnung aus.</p>
+<p>Eine Liste geht nur bei der Definition. Einer bereits angelegten Variablen kann man später nicht <code>a = {…};</code> zuweisen; dann setzt man die Komponenten einzeln oder weist eine andere Struktur zu. Alle Werte im Beispiel sind mit GCC 13.3 nachgeprüft, auch dass <code>b.x</code> danach 0.0 ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zuweisen-kopiert-alles" class="slide level2">
+<h2>Zuweisen kopiert alles</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="kw">struct</span> Sonde c <span class="op">=</span> a<span class="op">;</span>        <span class="co">// kopiert alle Komponenten</span></span>
+<span id="cb6-2"><a aria-label="2"></a>c<span class="op">.</span>fuel <span class="op">=</span> <span class="dv">900</span><span class="op">;</span>              <span class="co">// a.fuel bleibt 1500</span></span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(</span>c <span class="op">==</span> a<span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>          <span class="co">// Fehler beim Übersetzen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Anders als Arrays lassen sich Strukturen zuweisen.</li>
+<li>Vergleichen nur Komponente für Komponente</li>
+<li>GCC 13.3: <code>invalid operands to binary == (have 'struct Sonde' and 'struct Sonde')</code></li>
+</ul>
+<aside class="notes">
+<p>Strukturen verhalten sich bei der Zuweisung wie einfache Variablen. <code>struct Sonde c = a;</code> legt eine neue Sonde an und kopiert jede Komponente von <code>a</code> hinein. Danach sind <code>a</code> und <code>c</code> zwei unabhängige Variablen mit gleichem Inhalt: Ändert man <code>c.fuel</code>, bleibt <code>a.fuel</code> bei 1500. Dasselbe gilt für eine spätere Zuweisung <code>c = a;</code>.</p>
+<p>Das ist bemerkenswert, denn ein Array lässt sich nach Termin 6 nicht zuweisen. Enthält eine Struktur ein Array als Komponente, wird dieses bei der Zuweisung der Struktur sogar mitkopiert, Element für Element. Mit GCC 13.3 nachgeprüft: Bei einer Struktur mit einem Array <code>w[3]</code> ändert eine Zuweisung an <code>r2.w[0]</code> nach <code>r2 = r1;</code> das Original <code>r1.w[0]</code> nicht.</p>
+<p>Vergleichen lassen sich Strukturen mit <code>==</code> dagegen nicht. Der Compiler lehnt das ab, weil nicht festgelegt ist, was Gleichheit zweier Strukturen bedeuten soll; außerdem können zwischen den Komponenten Füllbytes mit beliebigem Inhalt liegen, wie die nächste Folie zeigt. Wer zwei Strukturen vergleichen will, schreibt eine Funktion, die die maßgeblichen Komponenten einzeln vergleicht, bei Gleitkommazahlen mit Toleranz wie in Termin 3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eine-struktur-im-speicher" class="slide level2">
+<h2>Eine Struktur im Speicher</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%zu\n</span><span class="st">"</span><span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span><span class="kw">struct</span> Sonde<span class="op">));</span>   <span class="co">// 40</span></span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="kw">struct</span> Messung <span class="op">{</span></span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="dt">char</span> kanal<span class="op">;</span>     <span class="co">// 1 Byte</span></span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="dt">double</span> wert<span class="op">;</span>    <span class="co">// 8 Byte</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="op">};</span></span>
+<span id="cb7-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%zu\n</span><span class="st">"</span><span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span><span class="kw">struct</span> Messung<span class="op">));</span> <span class="co">// 16, nicht 9</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Komponenten liegen in der Reihenfolge der Definition hintereinander.</li>
+<li>Dazwischen oder dahinter kann der Compiler Füllbytes einfügen.</li>
+</ul>
+<aside class="notes">
+<p>Die Komponenten einer Struktur liegen im Speicher in der Reihenfolge, in der sie definiert sind, die erste am Anfang der Struktur. Die Größe einer Struktur ist aber nicht immer die Summe der Größen ihrer Komponenten. <code>struct Sonde</code> hat vier <code>double</code> mit je 8 Byte und einen <code>int</code> mit 4 Byte, zusammen 36 Byte; <code>sizeof</code> liefert mit GCC 13.3 auf x86-64 aber 40.</p>
+<p>Der Grund ist die Ausrichtung (englisch <em>alignment</em>). Viele Prozessoren lesen einen <code>double</code> am schnellsten, oft überhaupt nur, wenn seine Adresse ein Vielfaches von 8 ist. Der Compiler fügt deshalb Füllbytes (englisch <em>padding</em>) ein. Bei <code>struct Messung</code> folgt auf das eine Byte von <code>kanal</code> eine Lücke von 7 Byte, damit <code>wert</code> an einer durch 8 teilbaren Adresse beginnt; die Struktur belegt 16 statt 9 Byte. Bei <code>struct Sonde</code> stehen die 4 Füllbytes am Ende, damit in einem Array auch das nächste Element richtig ausgerichtet beginnt.</p>
+<p>Für Ihre Programme folgt daraus zweierlei. Bestimmen Sie die Größe einer Struktur immer mit <code>sizeof</code>, nie durch Addieren. Und gehen Sie nicht davon aus, dass eine Struktur Byte für Byte einem festen Format entspricht, etwa einem Datenpaket einer Schnittstelle oder der Registerbelegung eines Bausteins; die Füllbytes hängen von Prozessor und Compiler ab. Wie man solche Formate genau festlegt, ist Thema der Mikrocomputertechnik.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurze-namen-mit-typedef" class="slide level2">
+<h2>Kurze Namen mit <code>typedef</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb8-2"><a aria-label="2"></a>    <span class="dt">double</span> x<span class="op">;</span>      <span class="co">// Weite in m</span></span>
+<span id="cb8-3"><a aria-label="3"></a>    <span class="dt">double</span> y<span class="op">;</span>      <span class="co">// Höhe in m</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="op">}</span> Point<span class="op">;</span>           <span class="co">// neuer Typname</span></span>
+<span id="cb8-5"><a aria-label="5"></a></span>
+<span id="cb8-6"><a aria-label="6"></a>Point ziel <span class="op">=</span> <span class="op">{.</span>x <span class="op">=</span> <span class="fl">3000.0</span><span class="op">,</span> <span class="op">.</span>y <span class="op">=</span> <span class="fl">100.0</span><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>typedef</code> gibt einem Typ einen neuen Namen.</li>
+<li><code>Point</code> statt <code>struct …</code>: So ist der Typ in <code>mars_lander.h</code> definiert.</li>
+</ul>
+<aside class="notes">
+<p>Den Namen <code>struct Sonde</code> muss man bei jeder Variablen und jedem Parameter vollständig schreiben. Mit <code>typedef</code> gibt man einem Typ einen zusätzlichen Namen. Die allgemeine Form ist <code>typedef alter_Typ neuer_Name;</code>. Hier ist der alte Typ eine Struktur, die gleich an Ort und Stelle definiert wird, und der neue Name lautet <code>Point</code>. Die Struktur selbst braucht dann keinen eigenen Namen nach <code>struct</code>. Danach schreibt man einfach <code>Point ziel;</code> wie bei einem eingebauten Typ.</p>
+<p>Genau so ist <code>Point</code> in <code>mars_lander.h</code> definiert; damit ist der Ausschnitt vom Anfang des Termins vollständig erklärt. Ebenso könnte man <code>typedef struct Sonde Sonde;</code> schreiben und danach <code>Sonde</code> und <code>struct Sonde</code> gleichwertig verwenden. Beide Schreibweisen sind verbreitet. Im Kurs verwenden wir für eigene Typen meist <code>typedef</code>, wie die Engine; in Beispielen, in denen der Unterschied zwischen Typ und Variable im Vordergrund steht, bleibt <code>struct Sonde</code> stehen.</p>
+<p><code>typedef</code> erzeugt keinen neuen Typ im strengen Sinn, sondern nur einen weiteren Namen für denselben Typ. Bekannte Beispiele aus der Standardbibliothek sind <code>size_t</code>, der Typ, den <code>sizeof</code> liefert, und die Ganzzahltypen mit fester Breite wie <code>uint8_t</code>, die Termin 10 im Zusammenhang mit Hardware-Registern vorstellt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturen-in-strukturen" class="slide level2">
+<h2>Strukturen in Strukturen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    Point pos<span class="op">;</span>        <span class="co">// Position: pos.x, pos.y in m</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="dt">double</span> hs<span class="op">,</span> vs<span class="op">;</span>    <span class="co">// Geschwindigkeiten in m/s</span></span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="dt">int</span> fuel<span class="op">;</span>         <span class="co">// Tankinhalt in l</span></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="op">}</span> Lander<span class="op">;</span></span>
+<span id="cb9-6"><a aria-label="6"></a></span>
+<span id="cb9-7"><a aria-label="7"></a>Lander l <span class="op">=</span> <span class="op">{.</span>pos <span class="op">=</span> <span class="op">{</span><span class="fl">2500.0</span><span class="op">,</span> <span class="fl">100.0</span><span class="op">},</span> <span class="op">.</span>vs <span class="op">=</span> <span class="op">-</span><span class="fl">5.0</span><span class="op">,</span></span>
+<span id="cb9-8"><a aria-label="8"></a>            <span class="op">.</span>fuel <span class="op">=</span> <span class="dv">300</span><span class="op">};</span></span>
+<span id="cb9-9"><a aria-label="9"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> l<span class="op">.</span>pos<span class="op">.</span>x<span class="op">);</span>         <span class="co">// 2500 m</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Eine Komponente kann selbst eine Struktur sein.</li>
+<li>Zugriff von außen nach innen: <code>l.pos.x</code></li>
+</ul>
+<aside class="notes">
+<p>Komponenten einer Struktur können beliebige Typen haben, auch selbst Strukturen. <code>Lander</code> enthält eine Komponente <code>pos</code> vom Typ <code>Point</code>, die wiederum <code>x</code> und <code>y</code> enthält. Der Zugriff folgt dem Aufbau von außen nach innen: <code>l.pos</code> ist der Punkt des Landers <code>l</code>, <code>l.pos.x</code> dessen Weite. Man liest den Ausdruck wie einen Pfad von links nach rechts.</p>
+<p>Die Initialisierung verschachtelt sich entsprechend: <code>.pos = {2500.0, 100.0}</code> initialisiert die innere Struktur mit einer eigenen Liste. Die Ausgabe <code>2500 m</code> ist mit GCC 13.3 nachgeprüft. Die Zeile <code>double hs, vs;</code> zeigt außerdem, dass man wie bei Variablen mehrere Komponenten gleichen Typs in einer Zeile definieren darf.</p>
+<p>Verschachtelung lohnt sich, wenn eine Teilgruppe von Werten auch für sich allein Sinn ergibt. Eine Position ist so ein Fall: Gelände, Landezone und Sonde haben alle eine Position, und Funktionen wie ein Abstand zweier Punkte lassen sich einmal für <code>Point</code> schreiben und überall verwenden. Wird die Verschachtelung dagegen tiefer als zwei oder drei Ebenen, werden die Zugriffe lang; dann lohnt es sich, die Aufteilung zu überdenken.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="arrays-von-strukturen" class="slide level2">
+<h2>Arrays von Strukturen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a>Point gelaende<span class="op">[</span><span class="dv">9</span><span class="op">]</span> <span class="op">=</span> <span class="op">{{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1000</span><span class="op">},</span> <span class="op">{</span><span class="dv">1000</span><span class="op">,</span> <span class="dv">2000</span><span class="op">},</span></span>
+<span id="cb10-2"><a aria-label="2"></a>    <span class="op">{</span><span class="dv">1500</span><span class="op">,</span> <span class="dv">1500</span><span class="op">},</span> <span class="op">{</span><span class="dv">2000</span><span class="op">,</span> <span class="dv">1000</span><span class="op">},</span> <span class="op">{</span><span class="dv">2500</span><span class="op">,</span> <span class="dv">100</span><span class="op">},</span> <span class="op">{</span><span class="dv">3500</span><span class="op">,</span> <span class="dv">100</span><span class="op">},</span></span>
+<span id="cb10-3"><a aria-label="3"></a>    <span class="op">{</span><span class="dv">4000</span><span class="op">,</span> <span class="dv">800</span><span class="op">},</span> <span class="op">{</span><span class="dv">5500</span><span class="op">,</span> <span class="dv">1500</span><span class="op">},</span> <span class="op">{</span><span class="dv">7000</span><span class="op">,</span> <span class="dv">800</span><span class="op">}};</span></span>
+<span id="cb10-4"><a aria-label="4"></a></span>
+<span id="cb10-5"><a aria-label="5"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">9</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a aria-label="6"></a>    printf<span class="op">(</span><span class="st">"</span><span class="sc">%.0f</span><span class="st">: </span><span class="sc">%.0f</span><span class="st"> m</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> gelaende<span class="op">[</span>i<span class="op">].</span>x<span class="op">,</span> gelaende<span class="op">[</span>i<span class="op">].</span>y<span class="op">);</span></span>
+<span id="cb10-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>gelaende[i].y</code>: erst Element <code>i</code>, dann Komponente <code>y</code></li>
+<li>Ersetzt parallele Arrays: Weite und Höhe gehören fest zusammen.</li>
+</ul>
+<aside class="notes">
+<p>Strukturen lassen sich wie jeder andere Typ zu Arrays zusammenfassen. <code>gelaende</code> ist ein Array aus 9 Punkten; jedes Element ist eine vollständige Struktur mit <code>x</code> und <code>y</code>. Die Initialisierung schachtelt Listen: Die äußere Liste enthält die Elemente, jede innere Liste die Komponenten eines Punkts. Das ist das Standardgelände der Engine aus Termin 6.</p>
+<p>Der Zugriff <code>gelaende[i].y</code> liest sich von links nach rechts: zuerst das Element mit dem Index <code>i</code>, dann davon die Komponente <code>y</code>. Genau so greifen Sie seit Labor 6 auf <code>terrain[i].y</code> zu. Gegenüber den parallelen Arrays <code>weite</code> und <code>hoehe</code> aus Termin 6 gehören die Werte eines Punkts jetzt fest zusammen. Sortiert man das Array oder kopiert man ein Element, wandern Weite und Höhe gemeinsam; ein Vertauschen ist nicht mehr möglich.</p>
+<p>Für alles, was Sie über Arrays wissen, ändert sich nichts. Die Indizes laufen von 0 bis <span class="math inline">\(n - 1\)</span>, C prüft die Grenzen nicht, und eine Funktion erhält ein Array von Strukturen wie jedes Array als Adresse des ersten Elements, zusammen mit der Anzahl der Elemente. In Labor 8 speichern Sie die letzten 50 Sekunden Ihres Flugs als Array von 500 Strukturen, in Labor 9 machen Sie aus den parallelen Arrays der Landezonen ein Array von Strukturen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturen-als-parameter-eine-kopie" class="slide level2">
+<h2>Strukturen als Parameter: eine Kopie</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">void</span> tanke_kopie<span class="op">(</span><span class="kw">struct</span> Sonde s<span class="op">,</span> <span class="dt">int</span> liter<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    s<span class="op">.</span>fuel <span class="op">=</span> s<span class="op">.</span>fuel <span class="op">+</span> liter<span class="op">;</span>   <span class="co">// ändert nur die Kopie</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb11-4"><a aria-label="4"></a></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="kw">struct</span> Sonde a <span class="op">=</span> <span class="op">{.</span>fuel <span class="op">=</span> <span class="dv">500</span><span class="op">};</span></span>
+<span id="cb11-6"><a aria-label="6"></a>tanke_kopie<span class="op">(</span>a<span class="op">,</span> <span class="dv">100</span><span class="op">);</span>           <span class="co">// a.fuel bleibt 500</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Wertübergabe: Die Funktion erhält eine Kopie der ganzen Struktur.</li>
+<li>Kopiert werden alle Komponenten, hier 40 Byte.</li>
+</ul>
+<aside class="notes">
+<p>Strukturen lassen sich an Funktionen übergeben. Ohne weitere Vorkehrung gilt die Regel aus Termin 5: Der Parameter ist eine Kopie des Arguments. Beim Aufruf <code>tanke_kopie(a, 100)</code> legt die Funktion in ihrem Stack-Frame eine eigene Struktur <code>s</code> an und kopiert alle Komponenten von <code>a</code> hinein. Die Zuweisung im Rumpf ändert nur diese Kopie; nach der Rückkehr ist <code>a.fuel</code> weiterhin 500.</p>
+<p>Hier unterscheiden sich Strukturen von Arrays. Ein Array wird nach Termin 7 als Adresse seines ersten Elements übergeben, eine Funktion kann es deshalb immer ändern. Eine Struktur dagegen wird vollständig kopiert, auch wenn sie ein Array enthält. Das hat zwei Folgen. Erstens kann die Funktion die Variable des Aufrufers nicht ändern. Zweitens kostet die Kopie Zeit und Platz auf dem Stack: Bei <code>struct Sonde</code> sind es 40 Byte und damit nicht der Rede wert, bei einer Struktur mit einem Array aus 500 Messwerten wären es Kilobyte bei jedem Aufruf.</p>
+<p>Für kleine Strukturen, die eine Funktion nur liest, ist die Wertübergabe trotzdem oft die beste Wahl, weil sie einfach und sicher ist; ein <code>Point</code> mit 16 Byte ist ein typisches Beispiel. Soll die Funktion die Struktur dagegen ändern oder ist sie groß, übergibt man ihre Adresse.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeiger-auf-strukturen" class="slide level2">
+<h2>Zeiger auf Strukturen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="dt">void</span> tanke<span class="op">(</span><span class="kw">struct</span> Sonde <span class="op">*</span>s<span class="op">,</span> <span class="dt">int</span> liter<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-2"><a aria-label="2"></a>    <span class="op">(*</span>s<span class="op">).</span>fuel <span class="op">=</span> <span class="op">(*</span>s<span class="op">).</span>fuel <span class="op">+</span> liter<span class="op">;</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb12-4"><a aria-label="4"></a></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="kw">struct</span> Sonde a <span class="op">=</span> <span class="op">{.</span>fuel <span class="op">=</span> <span class="dv">500</span><span class="op">};</span></span>
+<span id="cb12-6"><a aria-label="6"></a>tanke<span class="op">(&amp;</span>a<span class="op">,</span> <span class="dv">100</span><span class="op">);</span>                  <span class="co">// a.fuel ist 600</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>(*s).fuel</code>: erst dereferenzieren, dann Komponente wählen</li>
+<li>Ohne Klammern: <code>*s.fuel</code> wäre <code>*(s.fuel)</code>, ein Fehler.</li>
+</ul>
+<aside class="notes">
+<p>Mit Zeigern aus Termin 7 lässt sich das lösen. Die Funktion erhält einen Zeiger auf eine Sonde, der Aufruf übergibt mit <code>&amp;a</code> die Adresse von <code>a</code>. Im Rumpf ist <code>*s</code> die Sonde des Aufrufers selbst, und <code>(*s).fuel</code> ist deren Treibstoff. Die Zuweisung ändert also <code>a.fuel</code>; nach dem Aufruf ist der Wert 600 (mit GCC 13.3 nachgeprüft). Kopiert wird nur die Adresse, 8 Byte, egal wie groß die Struktur ist.</p>
+<p>Die Klammern um <code>*s</code> sind nötig. Der Punktoperator bindet stärker als der Dereferenzierungsoperator, ähnlich wie <code>++</code> in Termin 7. Ohne Klammern würde <code>*s.fuel</code> als <code>*(s.fuel)</code> gelesen: erst die Komponente <code>fuel</code> von <code>s</code> wählen, dann dereferenzieren. Weil <code>s</code> aber ein Zeiger und keine Struktur ist, hat er keine Komponenten. GCC 13.3 lehnt das mit einer hilfreichen Meldung ab: <code>'s' is a pointer; did you mean to use '-&gt;'?</code>.</p>
+<p>Die Schreibweise <code>(*s).fuel</code> ist korrekt, aber umständlich und bei mehreren Zugriffen schwer lesbar. Weil Zeiger auf Strukturen in C so häufig sind, gibt es dafür einen eigenen Operator, auf den die Compilermeldung schon hinweist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-pfeiloperator--" class="slide level2">
+<h2>Der Pfeiloperator <code>-&gt;</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">void</span> tanke<span class="op">(</span><span class="kw">struct</span> Sonde <span class="op">*</span>s<span class="op">,</span> <span class="dt">int</span> liter<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-2"><a aria-label="2"></a>    s<span class="op">-&gt;</span>fuel <span class="op">=</span> s<span class="op">-&gt;</span>fuel <span class="op">+</span> liter<span class="op">;</span>   <span class="co">// wie (*s).fuel</span></span>
+<span id="cb13-3"><a aria-label="3"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Sie haben …</th>
+<th>Zugriff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>eine Strukturvariable <code>a</code></td>
+<td><code>a.fuel</code></td>
+</tr>
+<tr class="even">
+<td>einen Zeiger <code>p</code> auf eine Struktur</td>
+<td><code>p-&gt;fuel</code></td>
+</tr>
+<tr class="odd">
+<td>ein Element eines Arrays <code>flotte</code></td>
+<td><code>flotte[i].fuel</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Der Pfeiloperator <code>-&gt;</code> verbindet Dereferenzieren und Komponentenwahl: <code>s-&gt;fuel</code> bedeutet genau dasselbe wie <code>(*s).fuel</code>. Er wird aus einem Minuszeichen und einem Größer-Zeichen geschrieben und liest sich als „die Komponente <code>fuel</code> der Struktur, auf die <code>s</code> zeigt“. Das Bild passt: Der Pfeil führt vom Zeiger zur Struktur, wie im Speicherbild aus Termin 7.</p>
+<p>Die Tabelle fasst die Regel zusammen. Entscheidend ist der Typ des Ausdrucks links vom Operator. Ist er eine Struktur, folgt ein Punkt; ist er ein Zeiger auf eine Struktur, folgt ein Pfeil. Ein Arrayelement <code>flotte[i]</code> ist eine Struktur, also <code>flotte[i].fuel</code>. Verwechslungen fängt der Compiler zuverlässig ab: Für <code>s.fuel</code> mit einem Zeiger <code>s</code> fragt GCC 13.3 <code>did you mean to use '-&gt;'?</code>, für <code>a-&gt;fuel</code> mit einer Struktur <code>a</code> meldet er <code>invalid type argument of '-&gt;'</code>, Clang fragt hier sogar <code>did you mean to use '.'?</code>.</p>
+<p>In Labor 8 schreiben Sie Funktionen, die den Zustand Ihrer Sonde über einen Zeiger aktualisieren; in deren Rumpf steht dann fast jede Zeile mit <code>-&gt;</code>. Der Pfeil kommt außerdem in nahezu jeder Bibliothek für Mikrocontroller vor, wo Registergruppen einer Peripherie als Struktur beschrieben und über einen Zeiger angesprochen werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-was-gibt-das-programm-aus" class="slide level2">
+<h2>Kurzfrage: Was gibt das Programm aus?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="dt">void</span> tanke_a<span class="op">(</span><span class="kw">struct</span> Sonde s<span class="op">)</span>  <span class="op">{</span> s<span class="op">.</span>fuel <span class="op">=</span> s<span class="op">.</span>fuel <span class="op">+</span> <span class="dv">100</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="dt">void</span> tanke_b<span class="op">(</span><span class="kw">struct</span> Sonde <span class="op">*</span>s<span class="op">)</span> <span class="op">{</span> s<span class="op">-&gt;</span>fuel <span class="op">=</span> s<span class="op">-&gt;</span>fuel <span class="op">+</span> <span class="dv">100</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="kw">struct</span> Sonde t <span class="op">=</span> <span class="op">{.</span>fuel <span class="op">=</span> <span class="dv">500</span><span class="op">};</span></span>
+<span id="cb14-5"><a aria-label="5"></a>tanke_a<span class="op">(</span>t<span class="op">);</span></span>
+<span id="cb14-6"><a aria-label="6"></a>tanke_b<span class="op">(&amp;</span>t<span class="op">);</span></span>
+<span id="cb14-7"><a aria-label="7"></a>tanke_a<span class="op">(</span>t<span class="op">);</span></span>
+<span id="cb14-8"><a aria-label="8"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> t<span class="op">.</span>fuel<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>500</code> · B: <code>600</code> · C: <code>700</code> · D: <code>800</code></li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit ohne Rechner, Abstimmung per Handzeichen, danach Auflösung (zusammen etwa 3 min). Die Frage prüft, ob der Unterschied zwischen Kopie und Zeiger bei Strukturen sitzt.</p>
+<p><em>Auflösung:</em> B, <code>600</code> (mit GCC 13.3 nachgeprüft). <code>tanke_a</code> erhält eine Kopie von <code>t</code> und erhöht nur die Kopie; beide Aufrufe bleiben ohne Wirkung auf <code>t</code>. <code>tanke_b</code> erhält die Adresse von <code>t</code> und erhöht über den Pfeil das Original von 500 auf 600. Die einzeilige Schreibweise der Funktionen dient nur der Übersicht auf der Folie.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort D entsteht, wenn man annimmt, jede Funktion ändere die übergebene Struktur, etwa weil Strukturen „wie Arrays“ als Adresse übergeben würden. Antwort A entsteht, wenn man den Unterschied zwischen <code>t</code> und <code>&amp;t</code> übersieht und alle drei Aufrufe für wirkungslos hält. Antwort C entsteht, wenn man annimmt, nach <code>tanke_b(&amp;t)</code> arbeite auch der zweite Aufruf von <code>tanke_a</code> auf dem Original. Wer falsch lag, sollte sich die Stack-Frames der drei Aufrufe aufzeichnen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="nur-lesen-const-zeiger" class="slide level2">
+<h2>Nur lesen: <code>const</code>-Zeiger</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="dt">void</span> zeige<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> Sonde <span class="op">*</span>s<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-2"><a aria-label="2"></a>    printf<span class="op">(</span><span class="st">"y = </span><span class="sc">%.1f</span><span class="st"> m, fuel = </span><span class="sc">%d</span><span class="st"> l</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> s<span class="op">-&gt;</span>y<span class="op">,</span> s<span class="op">-&gt;</span>fuel<span class="op">);</span></span>
+<span id="cb15-3"><a aria-label="3"></a>    s<span class="op">-&gt;</span>fuel <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                 <span class="co">// Fehler beim Übersetzen</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb15-5"><a aria-label="5"></a></span>
+<span id="cb15-6"><a aria-label="6"></a>zeige<span class="op">(&amp;</span>a<span class="op">);</span>                       <span class="co">// Aufruf wie gewohnt</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Zeiger: keine Kopie; <code>const</code>: Die Funktion verspricht, nur zu lesen.</li>
+<li>GCC 13.3: <code>assignment of member 'fuel' in read-only object</code></li>
+</ul>
+<aside class="notes">
+<p>Oft soll eine Funktion eine Struktur nur lesen, etwa um eine Telemetriezeile auszugeben. Die Wertübergabe kopiert dafür die ganze Struktur. Die Übergabe über einen Zeiger spart die Kopie, erlaubt der Funktion aber auch, die Struktur zu ändern, und der Aufrufer kann am Funktionskopf nicht erkennen, ob sie das tut.</p>
+<p>Das Schlüsselwort <code>const</code> vor dem Typ löst den Widerspruch. <code>const struct Sonde *s</code> ist ein Zeiger auf eine Sonde, die über diesen Zeiger nicht verändert werden darf. Die Funktion kann <code>s-&gt;y</code> und <code>s-&gt;fuel</code> lesen; eine Zuweisung wie in der dritten Zeile lehnt der Compiler ab, mit GCC 13.3 mit der Meldung auf der Folie. Damit ist <code>const</code> eine Zusage im Funktionskopf, die der Compiler überwacht: Wer <code>zeige(&amp;a)</code> aufruft, weiß ohne Blick in den Rumpf, dass <code>a</code> danach unverändert ist.</p>
+<p>Der Aufruf sieht aus wie bei einem gewöhnlichen Zeiger; die Adresse einer veränderbaren Variablen darf man ohne Weiteres an einen <code>const</code>-Zeiger übergeben. Umgekehrt geht es nicht ohne Warnung. Gewöhnen Sie sich an, jeden Zeigerparameter, über den eine Funktion nur liest, mit <code>const</code> zu kennzeichnen. Das gilt auch für Arrays, etwa <code>double mittelwert(const double werte[], int n)</code>, und für Strings: Eine Funktion mit <code>const char t[]</code> darf ein Stringliteral nicht versehentlich verändern, das Problem aus Termin 6. In Labor 8 gibt Ihre Telemetriefunktion den Zustand über einen <code>const</code>-Zeiger aus.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wert-zeiger-oder-const-zeiger" class="slide level2">
+<h2>Wert, Zeiger oder <code>const</code>-Zeiger?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Die Funktion soll …</th>
+<th>Parameter</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kleine Struktur lesen</td>
+<td>Wert</td>
+<td><code>double abstand(Point a, Point b)</code></td>
+</tr>
+<tr class="even">
+<td>große Struktur lesen</td>
+<td><code>const</code>-Zeiger</td>
+<td><code>void zeige(const struct Sonde *s)</code></td>
+</tr>
+<tr class="odd">
+<td>Struktur ändern</td>
+<td>Zeiger</td>
+<td><code>void tanke(struct Sonde *s, int liter)</code></td>
+</tr>
+<tr class="even">
+<td>neue Struktur liefern</td>
+<td>Rückgabewert</td>
+<td><code>Point mitte(Point a, Point b)</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die Tabelle fasst die Entscheidung zusammen, die Sie bei jeder Funktion mit Strukturen treffen. Kleine Strukturen, die nur gelesen werden, übergibt man als Wert. Ein <code>Point</code> hat 16 Byte, die Kopie kostet kaum mehr als zwei <code>double</code>-Parameter, und die Funktion kann das Original sicher nicht ändern. Große Strukturen, die nur gelesen werden, übergibt man als <code>const</code>-Zeiger: keine Kopie, und trotzdem die Zusage, nichts zu ändern. Soll die Funktion die Struktur des Aufrufers ändern, bleibt nur der Zeiger ohne <code>const</code>.</p>
+<p>Die letzte Zeile ist neu. Eine Funktion darf eine Struktur auch als Ergebnis zurückgeben. <code>Point mitte(Point a, Point b)</code> legt eine lokale Struktur an, berechnet ihre Komponenten und gibt sie mit <code>return</code> zurück; der Aufrufer erhält eine Kopie, etwa <code>Point m = mitte(p, q);</code>. Anders als die Adresse einer lokalen Variable aus Termin 7 ist das unbedenklich, weil der Wert kopiert wird. So kann eine Funktion mehrere zusammengehörige Ergebnisse auch ohne Ausgabeparameter liefern, etwa Quotient und Rest in einer Struktur.</p>
+<p>Wo die Grenze zwischen klein und groß liegt, ist eine Abwägung. Als Faustregel gilt im Kurs: Strukturen bis zu etwa zwei oder drei Komponenten wie <code>Point</code> als Wert, alles darüber, und insbesondere Strukturen mit Arrays, als Zeiger. Im Zweifel ist der <code>const</code>-Zeiger nie falsch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-ein-messwert-als-struktur" class="slide level2">
+<h2>Übung A: Ein Messwert als Struktur</h2>
+<p><strong>Übungsblatt 8, Aufgabe 1 a–c</strong> · Bearbeitung 14 min · Besprechung 8 min</p>
+<ol type="a">
+<li>Strukturtyp für einen Messwert mit Zeitpunkt, Wert und Gültigkeit</li>
+<li>Ausgabe über einen <code>const</code>-Zeiger, Aktualisieren über einen Zeiger</li>
+<li>Zwei Fehler finden: einen meldet der Compiler, einen nicht</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln, vergleichen Sie danach paarweise. Begründen Sie in b) für jeden Parameter, warum Sie Wert, Zeiger oder <code>const</code>-Zeiger gewählt haben.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung mit Code steht in der Musterlösung des Übungsblatts. a) <code>typedef struct { double zeit; double wert; int gueltig; } Messwert;</code> mit Zeit in s, Wert in der jeweiligen Einheit und Gültigkeit als 0 oder 1. b) <code>void zeige_messwert(const Messwert *m)</code> gibt bei gültigem Wert <code>t = 12.5 s: 3.30 V</code> aus, sonst <code>t = 12.5 s: ungueltig</code>; <code>void aktualisiere(Messwert *m, double t, double w, double min, double max)</code> setzt Zeit und Wert und <code>gueltig</code> auf 1, wenn <code>w</code> im Bereich liegt, sonst auf 0. c) Zwei Fehler: <code>verdopple_wert</code> erhält den Messwert als Wert und verdoppelt nur eine Kopie; das übersetzt ohne Warnung, und das Programm gibt <code>2.50 V</code> statt <code>5.00 V</code> aus. In <code>zeige_kurz</code> steht <code>if (m-&gt;gueltig = 1)</code> statt <code>==</code>; weil <code>m</code> ein <code>const</code>-Zeiger ist, lehnt GCC die Zuweisung mit <code>assignment of member 'gueltig' in read-only object</code> ab. Das <code>const</code> fängt hier den Fehler aus Termin 3 ab.</p>
+<p><em>Typische Fehler:</em> in a) die Einheit nicht festlegen; Gültigkeit als <code>double</code>; in b) <code>aktualisiere</code> ohne Zeiger, sodass der Aufrufer nichts erhält; eine Parameterwahl ohne Begründung (für <code>zeige_messwert</code> sind Wert und <code>const</code>-Zeiger beide vertretbar); in c) den stillen Fehler übersehen, weil der Compiler nichts meldet, oder den zweiten Fehler durch Entfernen von <code>const</code> „beheben“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aufzählungstypen-und-zustandsautomaten" class="slide level2">
+<h2>Aufzählungstypen und Zustandsautomaten</h2>
+<p><strong>Bisher:</strong> Flugphasen und Schaltzustände als Zahlen oder als Schubstufe, die zugleich den Zustand speichert (Labor 3).</p>
+<p><strong>Jetzt:</strong> Wie gibt man Zuständen Namen, und wie beschreibt man vollständig, wann ein System den Zustand wechselt?</p>
+<aside class="notes">
+<p>In Labor 3 hat Ihr Zweipunktregler mit Hysterese seinen Schaltzustand in der Schubstufe selbst gespeichert: Stufe 5 hieß „eingeschaltet“, Stufe 0 „ausgeschaltet“. Das ging, weil es nur zwei Zustände gab und jeder genau einer Schubstufe entsprach. Sobald ein System mehr Zustände hat oder mehrere Zustände dieselbe Ausgabe haben, braucht es eine eigene Variable für den Zustand, und deren Werte sollten Namen tragen.</p>
+<p>In diesem Abschnitt lernen Sie dafür Aufzählungstypen kennen, die Zuständen Namen geben und gut mit <code>switch</code> zusammenarbeiten. Danach beschreiben Sie Verhalten mit Zustandsautomaten: Sie zeichnen ein Zustandsdiagramm, setzen es in C um, verfolgen die Zustandsfolge für eine Reihe von Eingaben und prüfen mit einer Übergangstabelle, ob der Automat für jede Situation festlegt, was geschieht. Übung B wendet das auf ein Garagentor an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aufzählungstypen-mit-enum" class="slide level2">
+<h2>Aufzählungstypen mit <code>enum</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="co">// vorher: magische Zahl</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="dt">int</span> phase_alt <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>               <span class="co">// was bedeutet 2?</span></span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co">// mit Aufzählungstyp</span></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="kw">typedef</span> <span class="kw">enum</span> <span class="op">{</span> FALLING<span class="op">,</span> BRAKING<span class="op">,</span> LANDING <span class="op">}</span> Phase<span class="op">;</span></span>
+<span id="cb16-6"><a aria-label="6"></a>Phase phase <span class="op">=</span> LANDING<span class="op">;</span>           <span class="co">// Wert 2, aber lesbar</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Ohne Angabe: erste Konstante 0, jede weitere ihre Vorgängerin plus 1</li>
+<li>Eigene Werte möglich: <code>enum { AUS = 0, EIN = 5 };</code></li>
+</ul>
+<aside class="notes">
+<p>Ein Zustand als Zahl ist eine sogenannte magische Zahl: Der Wert 2 sagt nichts über seine Bedeutung, man muss sie nachschlagen oder sich merken. Ändert jemand die Nummerierung, muss er jede Stelle im Programm finden. Ein Aufzählungstyp gibt den Werten Namen. <code>enum { FALLING, BRAKING, LANDING }</code> definiert drei ganzzahlige Konstanten; mit <code>typedef</code> erhält der Typ den kurzen Namen <code>Phase</code>, wie bei Strukturen. Eine Variable vom Typ <code>Phase</code> nimmt dann einen dieser Namen auf, und der Code liest sich wie die Beschreibung des Systems.</p>
+<p>Die Konstanten sind ganze Zahlen. Ohne Angabe beginnt die Zählung bei 0 und erhöht sich je Konstante um 1; man kann Werte aber auch selbst festlegen, etwa wenn sie einem vorgegebenen Code einer Schnittstelle entsprechen müssen. Die Namen schreibt man üblicherweise in Großbuchstaben, um sie von Variablen zu unterscheiden. Die englischen Namen der Phasen folgen der Gliederung des Kurses; im Projekt verwenden Sie in Labor 9 die Phasen <code>SEARCH</code>, <code>CRUISE</code> und <code>LAND</code>.</p>
+<p>Wichtig ist, was ein Aufzählungstyp nicht leistet. Für den Prozessor ist eine Variable vom Typ <code>Phase</code> eine ganze Zahl, mit GCC 13.3 auf x86-64 4 Byte groß. C prüft nicht, ob sie einen der aufgezählten Werte enthält: <code>Phase p = 7;</code> übersetzt ohne Warnung. Die Namen helfen den Menschen, die das Programm lesen, und dem Compiler bei <code>switch</code>, wie die nächste Folie zeigt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="enum-und-switch" class="slide level2">
+<h2><code>enum</code> und <code>switch</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">void</span> zeige_phase<span class="op">(</span>Phase p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a aria-label="2"></a>    <span class="cf">switch</span> <span class="op">(</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-3"><a aria-label="3"></a>    <span class="cf">case</span> FALLING<span class="op">:</span> printf<span class="op">(</span><span class="st">"freier Fall</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="cf">case</span> BRAKING<span class="op">:</span> printf<span class="op">(</span><span class="st">"Bremsen</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>     <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="cf">case</span> LANDING<span class="op">:</span> printf<span class="op">(</span><span class="st">"Endanflug</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span>   <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-6"><a aria-label="6"></a>    <span class="cf">default</span><span class="op">:</span>      printf<span class="op">(</span><span class="st">"ungueltig: </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">);</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb17-7"><a aria-label="7"></a>    <span class="op">}</span></span>
+<span id="cb17-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Fehlt ein <code>case</code> und gibt es kein <code>default</code>, warnt GCC: <code>enumeration value 'LANDING' not handled in switch</code></li>
+<li><code>default</code> fängt Werte ab, die keiner Konstanten entsprechen.</li>
+</ul>
+<aside class="notes">
+<p>Aufzählungstypen und <code>switch</code> aus Termin 3 passen gut zusammen: Für jede Konstante gibt es einen <code>case</code>. Dass jeder Zweig mit <code>break</code> endet, kennen Sie; ohne <code>break</code> liefe die Ausführung in den nächsten Zweig weiter.</p>
+<p>Der Compiler hilft dabei, keinen Zustand zu vergessen. Steht in einem <code>switch</code> über einen Aufzählungstyp nicht jede Konstante, und gibt es keinen <code>default</code>-Zweig, warnt GCC 13.3 mit <code>-Wall</code> wie auf der Folie. Das ist besonders wertvoll, wenn später ein Zustand hinzukommt: Der Compiler zeigt jede Stelle, an der er noch fehlt.</p>
+<p>Der <code>default</code>-Zweig hat eine andere Aufgabe. Weil eine Variable vom Aufzählungstyp auch Werte enthalten kann, die keiner Konstanten entsprechen, etwa nach einem Programmierfehler oder einem gestörten Speicher, fängt <code>default</code> solche Werte ab; die Funktion gibt dann <code>ungueltig: 7</code> aus, statt stillschweigend nichts zu tun. In der Technik gehört zu jedem Automaten eine Festlegung, was bei einem unerwarteten Zustand geschieht, meist der Übergang in einen sicheren Zustand. Allerdings unterdrückt ein <code>default</code>-Zweig die Warnung über fehlende Konstanten. Wer beides möchte, schreibt alle Konstanten aus und übersetzt zusätzlich mit <code>-Wswitch-enum</code>; dann warnt GCC auch mit <code>default</code>. Im Kurs gilt: alle Konstanten ausschreiben und einen <code>default</code>-Zweig für unerwartete Werte vorsehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zustandsautomaten" class="slide level2">
+<h2>Zustandsautomaten</h2>
+<ul>
+<li>Zustand: was sich das System merkt; zu jedem Zeitpunkt genau einer</li>
+<li>Anfangszustand: der Zustand beim Start</li>
+<li>Übergang: Bedingung oder Ereignis, bei dem der Zustand wechselt</li>
+<li>Aktion: was im Zustand geschieht, hier die Schubstufe</li>
+</ul>
+<p>Ihr Zweipunktregler aus Labor 3 ist ein Automat mit zwei Zuständen.</p>
+<aside class="notes">
+<p>Ein endlicher Zustandsautomat (englisch <em>finite state machine</em>) beschreibt ein System, das sich zu jedem Zeitpunkt in genau einem von endlich vielen Zuständen befindet. Ein Zustand fasst zusammen, was das System aus der Vergangenheit wissen muss, um auf die nächste Eingabe richtig zu reagieren. Beim Start befindet es sich im Anfangszustand. Übergänge legen fest, bei welcher Bedingung oder welchem Ereignis es in welchen Zustand wechselt. Aktionen beschreiben, was das System in einem Zustand tut; bei einer Steuerung ist das meist ein Stellwert.</p>
+<p>Die Begriffe kennen Sie aus Termin 3: Dort zeigte ein Zustandsdiagramm den Heizungsregler mit Hysterese, mit den Zuständen „aus“ und „ein“, dem Anfangszustand „aus“ und Übergängen an den Schwellwerten. Ebenso ist Ihr Zweipunktregler aus Labor 3 ein Automat mit den Zuständen „aus“ und „ein“. Anfangszustand ist „aus“; der Übergang nach „ein“ erfolgt, wenn die Sonde schneller als 30 m/s sinkt, der Übergang zurück, wenn sie langsamer als 20 m/s sinkt. Die Aktionen sind die Schubstufen 0 und 5. Zwischen den Schwellwerten gibt es keinen Übergang; das System bleibt in seinem Zustand, und genau deshalb musste es sich den Zustand merken.</p>
+<p>Aktionen können auch an Übergängen hängen statt an Zuständen, etwa ein Zähler, der beim Wechsel erhöht wird; Aufgabe 4 des Übungsblatts zählt so. In der Digitaltechnik heißen die beiden Formen Moore-Automat (Ausgabe hängt nur vom Zustand ab) und Mealy-Automat (Ausgabe hängt von Zustand und Eingabe ab). Ein Zustandsautomat ist also kein besonderes Programmkonstrukt, sondern eine Art, Verhalten zu beschreiben. In der Digitaltechnik setzen Sie Automaten als Schaltwerke mit Flipflops in Hardware um; hier setzen wir sie als Software mit einer Variablen und <code>switch</code> um. Die Beschreibung ist in beiden Fällen dieselbe, und sie beginnt mit einem Diagramm.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-zustandsdiagramm" class="slide level2">
+<h2>Ein Zustandsdiagramm</h2>
+<p>Kästchen: Zustand mit Aktion · Pfeil: Übergang · Vorrang: <code>abstand &lt; 100</code> zuerst</p>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph LR
+  S((" ")) --&gt; F["FALLING&lt;br/&gt;Schub 0"]
+  F --&gt;|"vs &amp;lt; −30"| B["BRAKING&lt;br/&gt;Schub 5"]
+  B --&gt;|"vs &amp;gt; −20"| F
+  F --&gt;|"abstand &amp;lt; 100"| L["LANDING&lt;br/&gt;Schub 4"]
+  B --&gt;|"abstand &amp;lt; 100"| L
+  style F fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style S fill:#656D76,stroke:#656D76 !important;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Das Diagramm erweitert den Zweipunktregler um einen Endanflug. Kästchen sind Zustände; unter dem Namen steht die Aktion, hier die Schubstufe. Pfeile sind Übergänge, beschriftet mit der Bedingung, unter der sie stattfinden. Der Pfeil vom grauen Startpunkt markiert den Anfangszustand <code>FALLING</code>, rot hervorgehoben. Gibt es aus einem Zustand keinen Pfeil, dessen Bedingung erfüllt ist, bleibt der Automat in seinem Zustand; diese Schleifen zeichnet man meist nicht ein.</p>
+<p>Lesen wir das Diagramm. Im freien Fall gibt der Lander keinen Schub. Sinkt er schneller als 30 m/s, wechselt er in den Bremsflug mit Vollgas; sinkt er dort langsamer als 20 m/s, zurück in den freien Fall. Das ist die Hysterese aus Labor 3. Neu ist der dritte Zustand: Liegt der Abstand über Grund unter 100 m, wechselt der Lander aus beiden Zuständen in den Endanflug mit Schubstufe 4 und bleibt dort bis zum Aufsetzen. Stufe 4 bremst mit <span class="math inline">\(4 - 3{,}711 = 0{,}289\,\mathrm{m/s^2}\)</span> nur schwach; der Automat ist ein Lehrbeispiel, nicht für eine sichere Landung ausgelegt.</p>
+<p>Die Zeile unter dem Diagramm ist ebenso wichtig wie das Diagramm. Aus <code>FALLING</code> führen zwei Pfeile heraus, und beide Bedingungen können zugleich erfüllt sein, etwa bei <code>vs = -35</code> und <code>abstand = 90</code>. Ein Automat muss dann eindeutig festlegen, welcher Übergang gilt. Hier hat der Abstand Vorrang. Fehlt eine solche Festlegung, ist das Verhalten nicht vollständig beschrieben; eine Folie weiter unten zeigt, wie man solche Lücken systematisch findet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-automat-in-c-übergänge" class="slide level2">
+<h2>Ein Automat in C: Übergänge</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a aria-label="1"></a><span class="dt">static</span> Phase phase <span class="op">=</span> FALLING<span class="op">;</span>      <span class="co">// Anfangszustand</span></span>
+<span id="cb18-2"><a aria-label="2"></a></span>
+<span id="cb18-3"><a aria-label="3"></a><span class="cf">switch</span> <span class="op">(</span>phase<span class="op">)</span> <span class="op">{</span>                   <span class="co">// 1. Übergänge</span></span>
+<span id="cb18-4"><a aria-label="4"></a><span class="cf">case</span> FALLING<span class="op">:</span></span>
+<span id="cb18-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&lt;</span> <span class="fl">100.0</span><span class="op">)</span>  <span class="op">{</span> phase <span class="op">=</span> LANDING<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb18-6"><a aria-label="6"></a>    <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&lt;</span> <span class="op">-</span><span class="fl">30.0</span><span class="op">)</span>  <span class="op">{</span> phase <span class="op">=</span> BRAKING<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb18-7"><a aria-label="7"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb18-8"><a aria-label="8"></a><span class="cf">case</span> BRAKING<span class="op">:</span></span>
+<span id="cb18-9"><a aria-label="9"></a>    <span class="cf">if</span> <span class="op">(</span>abstand <span class="op">&lt;</span> <span class="fl">100.0</span><span class="op">)</span>  <span class="op">{</span> phase <span class="op">=</span> LANDING<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb18-10"><a aria-label="10"></a>    <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>vs <span class="op">&gt;</span> <span class="op">-</span><span class="fl">20.0</span><span class="op">)</span>  <span class="op">{</span> phase <span class="op">=</span> FALLING<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb18-11"><a aria-label="11"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb18-12"><a aria-label="12"></a><span class="cf">case</span> LANDING<span class="op">:</span>                      <span class="co">// bleibt bis zum Ende</span></span>
+<span id="cb18-13"><a aria-label="13"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb18-14"><a aria-label="14"></a><span class="cf">default</span><span class="op">:</span>                           <span class="co">// unerwarteter Wert:</span></span>
+<span id="cb18-15"><a aria-label="15"></a>    phase <span class="op">=</span> BRAKING<span class="op">;</span>               <span class="co">// sicher bremsen</span></span>
+<span id="cb18-16"><a aria-label="16"></a>    <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb18-17"><a aria-label="17"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Die Umsetzung in C folgt dem Diagramm Zustand für Zustand. Der aktuelle Zustand steht in einer Variablen vom Typ <code>Phase</code>. Sie muss ihren Wert von einem Aufruf der Steuerfunktion zum nächsten behalten; deshalb ist sie <code>static</code> wie der Zähler aus Termin 5, oder sie steht außerhalb jeder Funktion. Ihr Anfangswert ist der Anfangszustand des Automaten.</p>
+<p>Bei jedem Aufruf wählt ein <code>switch</code> den Zweig des aktuellen Zustands. In jedem Zweig stehen die Übergänge, die aus diesem Zustand herausführen, als <code>if</code>-Kette in der Reihenfolge ihres Vorrangs: zuerst der Abstand, dann die Geschwindigkeit. Ist eine Bedingung erfüllt, erhält <code>phase</code> den Folgezustand; sonst bleibt sie unverändert, und der Automat bleibt im Zustand. Aus <code>LANDING</code> führt kein Übergang heraus; sein Zweig enthält nur <code>break</code>, steht aber trotzdem da, damit jeder Zustand sichtbar behandelt ist; mit <code>-Wswitch-enum</code> warnt GCC dann bei einem vergessenen Zustand auch trotz <code>default</code>. Der <code>default</code>-Zweig fängt unerwartete Werte der Zustandsvariablen ab und setzt den Automaten in einen sicheren Zustand; für einen fallenden Lander ist das der Bremsflug. In der Steuerfunktion Ihres Landers stünde dieser Code am Anfang von <code>student_control_logic</code>; <code>abstand</code> wäre der Abstand über Grund aus Labor 6.</p>
+<p>Der Code prüft in jedem Zweig nur die Bedingungen, die im Diagramm aus diesem Zustand herausführen. Das ist der entscheidende Unterschied zu einer langen <code>if</code>-Kette über alle Messwerte: Dieselbe Eingabe <code>vs = -25</code> führt im Zustand <code>FALLING</code> zu keinem Wechsel und im Zustand <code>BRAKING</code> ebenfalls nicht, aber <code>vs = -19</code> nur im Zustand <code>BRAKING</code>. Das Verhalten hängt vom Zustand ab, und genau das soll ein Automat leisten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-automat-in-c-aktionen" class="slide level2">
+<h2>Ein Automat in C: Aktionen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a><span class="dt">int</span> schub <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb19-2"><a aria-label="2"></a><span class="cf">switch</span> <span class="op">(</span>phase<span class="op">)</span> <span class="op">{</span>                   <span class="co">// 2. Aktion</span></span>
+<span id="cb19-3"><a aria-label="3"></a><span class="cf">case</span> FALLING<span class="op">:</span> schub <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb19-4"><a aria-label="4"></a><span class="cf">case</span> BRAKING<span class="op">:</span> schub <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb19-5"><a aria-label="5"></a><span class="cf">case</span> LANDING<span class="op">:</span> schub <span class="op">=</span> <span class="dv">4</span><span class="op">;</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb19-6"><a aria-label="6"></a><span class="cf">default</span><span class="op">:</span>      schub <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="cf">break</span><span class="op">;</span>    <span class="co">// unerwarteter Wert</span></span>
+<span id="cb19-7"><a aria-label="7"></a><span class="op">}</span></span>
+<span id="cb19-8"><a aria-label="8"></a><span class="op">*</span>out_power <span class="op">=</span> schub<span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Erst Übergänge, dann Aktion: Die Steuerung reagiert im selben Schritt.</li>
+<li>Jeder Zustand hat genau eine Aktion, auch ein unerwarteter.</li>
+</ul>
+<aside class="notes">
+<p>Nach den Übergängen bestimmt ein zweiter <code>switch</code> die Aktion des jetzt gültigen Zustands. Jeder Zustand erhält seine Schubstufe; der <code>default</code>-Zweig legt fest, was bei einem unerwarteten Wert der Zustandsvariablen geschieht. Weil der erste <code>switch</code> einen solchen Wert schon durch <code>BRAKING</code> ersetzt hat, wird er hier nie erreicht; er steht trotzdem da, damit jeder Zweig eine festgelegte Aktion hat, und gibt wie der Bremsflug Vollgas. Danach schreibt die Steuerung den Wert über den Ausgabeparameter in die Engine, wie seit Labor 1.</p>
+<p>Die Reihenfolge ist eine Entwurfsentscheidung. Weil zuerst die Übergänge geprüft werden, gilt die Aktion des neuen Zustands schon im selben Simulationsschritt: Sinkt die Sonde schneller als 30 m/s, gibt die Steuerung sofort Vollgas. So verhielt sich auch Ihr Regler aus Labor 3. Würde man umgekehrt erst die Aktion des alten Zustands ausführen und dann wechseln, käme der Schub einen Schritt, also 0,1 s, später. Beides ist ein gültiger Automat, aber man muss sich entscheiden und es dokumentieren.</p>
+<p>Die Trennung in zwei <code>switch</code>-Anweisungen hält den Code übersichtlich: Der erste beantwortet „Wohin?“, der zweite „Was tun?“. Bei kleinen Automaten schreibt man beides oft in einen <code>switch</code>. Für Labor 9 empfiehlt sich die Trennung, weil dort jeder Zustand mehr tut als nur eine Schubstufe zu setzen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zustandsfolge-verfolgen" class="slide level2">
+<h2>Zustandsfolge verfolgen</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Schritt</th>
+<th style="text-align: right;"><code>vs</code> in m/s</th>
+<th style="text-align: right;"><code>abstand</code> in m</th>
+<th>Zustand vorher</th>
+<th>Zustand nachher</th>
+<th style="text-align: right;">Schub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−10</td>
+<td style="text-align: right;">900</td>
+<td><code>FALLING</code></td>
+<td><code>FALLING</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−31</td>
+<td style="text-align: right;">700</td>
+<td><code>FALLING</code></td>
+<td><code>BRAKING</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">−25</td>
+<td style="text-align: right;">500</td>
+<td><code>BRAKING</code></td>
+<td><code>BRAKING</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">−19</td>
+<td style="text-align: right;">300</td>
+<td><code>BRAKING</code></td>
+<td><code>FALLING</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">−35</td>
+<td style="text-align: right;">150</td>
+<td><code>FALLING</code></td>
+<td><code>BRAKING</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">−28</td>
+<td style="text-align: right;">90</td>
+<td><code>BRAKING</code></td>
+<td><code>LANDING</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">−15</td>
+<td style="text-align: right;">40</td>
+<td><code>LANDING</code></td>
+<td><code>LANDING</code></td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Ob ein Automat tut, was er soll, prüft man, indem man ihn für eine Folge von Eingaben Schritt für Schritt verfolgt. Die Tabelle ist das Gegenstück zum Speicherbild aus Termin 7: Für jeden Schritt stehen die Eingaben, der Zustand vor dem Schritt, der Zustand danach und die Aktion. Der Zustand nachher eines Schritts ist der Zustand vorher des nächsten.</p>
+<p>Gehen wir die Zeilen durch. In Schritt 1 ist keine Bedingung erfüllt; der Automat bleibt im freien Fall. In Schritt 2 sinkt die Sonde schneller als 30 m/s: Wechsel nach <code>BRAKING</code>, Schub 5. In Schritt 3 ist <span class="math inline">\(-25\)</span> zwar schneller als <span class="math inline">\(-20\)</span>, aber im Zustand <code>BRAKING</code> zählt nur die Bedingung <code>vs &gt; -20</code>, und die ist nicht erfüllt; der Automat bleibt. In Schritt 4 ist sie erfüllt: zurück nach <code>FALLING</code>. Schritt 5 wechselt wieder nach <code>BRAKING</code>. In Schritt 6 ist der Abstand unter 100 m; der Abstand hat Vorrang, also <code>LANDING</code>. In Schritt 7 bleibt der Automat dort, obwohl <code>vs &gt; -20</code> gilt, denn aus <code>LANDING</code> führt kein Übergang heraus. Die Tabelle ist mit dem Code der vorigen Folien und GCC 13.3 nachgeprüft.</p>
+<p>Die Schritte 3 und 7 sind die lehrreichsten. Dieselbe Eingabe führt je nach Zustand zu verschiedenen Ergebnissen; wer nur auf die Eingabe schaut, liegt falsch. Solche Tabellen sind eine typische Klausuraufgabe, und Übung B verlangt eine für das Garagentor.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-welche-schubstufen" class="slide level2">
+<h2>Kurzfrage: Welche Schubstufen?</h2>
+<p>Der Automat startet in <code>FALLING</code> und erhält nacheinander:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Schritt</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>vs</code> in m/s</td>
+<td style="text-align: right;">−32</td>
+<td style="text-align: right;">−21</td>
+<td style="text-align: right;">−19</td>
+<td style="text-align: right;">−25</td>
+<td style="text-align: right;">−31</td>
+</tr>
+<tr class="even">
+<td><code>abstand</code> in m</td>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">95</td>
+</tr>
+</tbody>
+</table>
+<p>Welche Schubstufen gibt er aus?</p>
+<ul>
+<li>A: <code>5 5 0 0 4</code> · B: <code>5 0 0 0 4</code> · C: <code>5 5 0 5 4</code> · D: <code>0 5 5 0 0</code></li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> zwei Minuten Einzelarbeit mit einer Tabelle wie auf der vorigen Folie, Abstimmung per Handzeichen, Auflösung (zusammen etwa 4 min).</p>
+<p><em>Auflösung:</em> A, <code>5 5 0 0 4</code> (mit GCC 13.3 nachgeprüft). Schritt 1: <span class="math inline">\(-32 &lt; -30\)</span>, Wechsel nach <code>BRAKING</code>, Schub 5. Schritt 2: Im Zustand <code>BRAKING</code> zählt <code>vs &gt; -20</code>; <span class="math inline">\(-21\)</span> ist nicht größer als <span class="math inline">\(-20\)</span>, der Automat bleibt, Schub 5. Schritt 3: <span class="math inline">\(-19 &gt; -20\)</span>, zurück nach <code>FALLING</code>, Schub 0. Schritt 4: Im Zustand <code>FALLING</code> zählt <code>vs &lt; -30</code>; <span class="math inline">\(-25\)</span> erfüllt das nicht, und 120 m sind nicht unter 100 m; der Automat bleibt, Schub 0. Schritt 5: Der Abstand ist unter 100 m, Wechsel nach <code>LANDING</code>, Schub 4, obwohl auch <span class="math inline">\(-31 &lt; -30\)</span> gilt; der Abstand hat Vorrang.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort B entsteht, wenn man in Schritt 2 <span class="math inline">\(-21 &gt; -20\)</span> für wahr hält; Vergleiche mit negativen Zahlen sind eine häufige Fehlerquelle, Termin 3 hat sie geübt. Antwort C entsteht, wenn man die Hysterese vergisst und in Schritt 4 mit der Ausschaltschwelle <span class="math inline">\(-20\)</span> statt der Einschaltschwelle <span class="math inline">\(-30\)</span> prüft. Antwort D entsteht, wenn man erst die Aktion des alten Zustands ausführt und dann wechselt; dieser Automat wechselt aber zuerst. Aus derselben Verwechslung zeigt D im letzten Schritt 0 statt 4: Ausgegeben wird noch die Aktion von <code>FALLING</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vollständig-die-übergangstabelle" class="slide level2">
+<h2>Vollständig? Die Übergangstabelle</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Zustand</th>
+<th>abstand &lt; 100</th>
+<th>sonst vs &lt; −30</th>
+<th>sonst vs &gt; −20</th>
+<th>sonst</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FALLING</code></td>
+<td><code>LANDING</code></td>
+<td><code>BRAKING</code></td>
+<td>bleibt</td>
+<td>bleibt</td>
+</tr>
+<tr class="even">
+<td><code>BRAKING</code></td>
+<td><code>LANDING</code></td>
+<td>bleibt</td>
+<td><code>FALLING</code></td>
+<td>bleibt</td>
+</tr>
+<tr class="odd">
+<td><code>LANDING</code></td>
+<td>bleibt</td>
+<td>bleibt</td>
+<td>bleibt</td>
+<td>bleibt</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Jede Zelle hat einen Folgezustand: Der Automat ist vollständig.</li>
+<li>Spalten in der Reihenfolge des Vorrangs; Grenzfälle wie genau −30 m/s fallen in „sonst“.</li>
+</ul>
+<aside class="notes">
+<p>Ein Diagramm zeigt die Übergänge, die es gibt, aber nicht die, die fehlen. Um zu prüfen, ob ein Automat für jede Situation festlegt, was geschieht, schreibt man ihn als Übergangstabelle. Jede Zeile ist ein Zustand, jede Spalte eine Bedingung, und jede Zelle nennt den Folgezustand. Ein Automat ist vollständig, wenn keine Zelle leer ist. Ist eine Zelle leer, hat der Entwurf eine Lücke: Niemand hat entschieden, was dort geschehen soll, und das Programm tut dann irgendetwas, meist das, was zufällig im Code steht.</p>
+<p>Die Spalten stehen in der Reihenfolge des Vorrangs, und jede Spalte gilt nur, wenn die vorherigen nicht zutreffen; deshalb das Wort „sonst“. Die letzte Spalte erfasst alle übrigen Fälle. Hier fallen auch Grenzwerte hinein: Bei <code>vs</code> genau <span class="math inline">\(-30\)</span> ist weder <code>vs &lt; -30</code> noch <code>vs &gt; -20</code> erfüllt, der Automat bleibt in seinem Zustand. Ob das gewollt ist, muss man bewusst entscheiden; bei einer Hysterese ist es gewollt.</p>
+<p>Zwei weitere Fragen gehören zur Prüfung auf Vollständigkeit. Erstens: Ist der Anfangszustand festgelegt? Hier ja, <code>FALLING</code>. Zweitens: Was geschieht bei einem Wert der Zustandsvariablen, der in keiner Zeile steht? Dafür sorgt der <code>default</code>-Zweig. Mit diesen drei Prüfungen, Tabelle, Anfangszustand und unerwartete Werte, finden Sie in Übung B c) eine Lücke im Automaten eines Garagentors, die dort ein Sicherheitsproblem ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb20-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb20-2"><a aria-label="2"></a>    Point pos<span class="op">;</span>              <span class="co">// Position in m</span></span>
+<span id="cb20-3"><a aria-label="3"></a>    <span class="dt">double</span> hs<span class="op">,</span> vs<span class="op">;</span>          <span class="co">// Geschwindigkeiten in m/s</span></span>
+<span id="cb20-4"><a aria-label="4"></a>    <span class="dt">int</span> fuel<span class="op">,</span> angle<span class="op">,</span> power<span class="op">;</span> <span class="co">// Tank, Neigung, Schub</span></span>
+<span id="cb20-5"><a aria-label="5"></a>    Phase phase<span class="op">;</span>            <span class="co">// Flugphase</span></span>
+<span id="cb20-6"><a aria-label="6"></a><span class="op">}</span> Lander<span class="op">;</span></span>
+<span id="cb20-7"><a aria-label="7"></a></span>
+<span id="cb20-8"><a aria-label="8"></a><span class="dt">void</span> aktualisiere<span class="op">(</span>Lander <span class="op">*</span>l<span class="op">,</span> <span class="dt">double</span> dt<span class="op">);</span></span>
+<span id="cb20-9"><a aria-label="9"></a></span>
+<span id="cb20-10"><a aria-label="10"></a>Lander a <span class="op">=</span> <span class="op">{.</span>pos<span class="op">.</span>y <span class="op">=</span> <span class="fl">2000.0</span><span class="op">,</span> <span class="op">.</span>fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">};</span>  <span class="co">// FALLING</span></span>
+<span id="cb20-11"><a aria-label="11"></a>Lander b <span class="op">=</span> <span class="op">{.</span>pos<span class="op">.</span>y <span class="op">=</span> <span class="fl">2500.0</span><span class="op">,</span> <span class="op">.</span>fuel <span class="op">=</span> <span class="dv">1200</span><span class="op">};</span></span>
+<span id="cb20-12"><a aria-label="12"></a>aktualisiere<span class="op">(&amp;</span>a<span class="op">,</span> <span class="fl">0.1</span><span class="op">);</span></span>
+<span id="cb20-13"><a aria-label="13"></a>aktualisiere<span class="op">(&amp;</span>b<span class="op">,</span> <span class="fl">0.1</span><span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vorher acht Parameter je Aufruf, jetzt zwei; die Phase hat Namen statt Zahlen.</p>
+<aside class="notes">
+<p>Jetzt lässt sich die Einstiegsfrage beantworten. Ohne Strukturen braucht <code>aktualisiere</code> sieben Zeigerparameter und den Zeitschritt, und jeder Lander sieben eigene Variablen. Mit einer Struktur fasst der Typ <code>Lander</code> alle Größen eines Landers zusammen; er erweitert den Typ von der Folie „Strukturen in Strukturen“ um Neigung, Schub und Flugphase. Die Funktion erhält einen einzigen Zeiger auf einen Lander und greift im Rumpf mit <code>-&gt;</code> auf seine Komponenten zu, etwa <code>l-&gt;vs = l-&gt;vs + beschleunigung * dt;</code>. Zwei Lander sind zwei Variablen, und jeder Aufruf übergibt genau eine Adresse. Ein Vertauschen von <code>hs</code> und <code>vs</code> beim Aufruf ist nicht mehr möglich.</p>
+<p>Die Struktur enthält auch die Flugphase als Komponente vom Aufzählungstyp aus dem zweiten Abschnitt. Weil sie mit <code>{.pos.y = …, .fuel = …}</code> initialisiert wird, erhalten alle übrigen Komponenten den Wert 0, die Phase also <code>FALLING</code>, den Wert 0 des Aufzählungstyps; der Anfangszustand ist damit festgelegt. Jeder Lander hat so seinen eigenen Automaten, und <code>aktualisiere</code> kann darin die Übergänge der vorigen Folien ausführen, mit <code>l-&gt;phase</code> statt einer <code>static</code>-Variablen.</p>
+<p>Kommt später eine Größe hinzu, etwa ein Hitzeschild, ändert sich nur die Definition von <code>Lander</code>; Funktionsköpfe und Aufrufe bleiben gleich. Typische Fehlvorstellungen aus der Einstiegsfrage waren globale Variablen, die es nur einmal gibt, und eine Flugphase als Zahl 0, 1 oder 2. Beides haben die zwei Abschnitte dieses Termins ersetzt: Strukturen für zusammengehörige Daten, Aufzählungstypen für Zustände.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-ein-garagentor-als-automat" class="slide level2">
+<h2>Übung B: Ein Garagentor als Automat</h2>
+<p><strong>Übungsblatt 8, Aufgabe 2 a–c</strong> · Bearbeitung 17 min · Besprechung 8 min</p>
+<ol type="a">
+<li>Zustände und Ereignisse als <code>enum</code>, Übergänge mit <code>switch</code></li>
+<li>Zustandsfolge für eine gegebene Ereignisfolge</li>
+<li>Übergangstabelle: Welche Situation ist nicht geregelt?</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln oder zu zweit. Zeichnen Sie vor dem Programmieren das Zustandsdiagramm nach der Beschreibung auf dem Blatt.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. a) <code>typedef enum { GESCHLOSSEN, OEFFNET, OFFEN, SCHLIESST } Tor;</code> und <code>typedef enum { TASTE, OBEN, UNTEN, HINDERNIS } Ereignis;</code>, eine Funktion <code>Tor naechster_zustand(Tor z, Ereignis e)</code> mit einem <code>switch</code> über <code>z</code>, darin Bedingungen über <code>e</code>, alle Zustände als <code>case</code> und ein <code>default</code>-Zweig, der unerwartete Werte zum Öffnen führt. b) Die Ereignisfolge führt über <code>OEFFNET</code>, <code>OFFEN</code> und <code>SCHLIESST</code>; das Hindernis ändert nichts, weil das Pflichtenheft dafür keinen Übergang nennt, und das Tor schließt weiter bis <code>GESCHLOSSEN</code>. c) Die Übergangstabelle zeigt mehrere nicht festgelegte Zellen. Sicherheitsrelevant ist Schließt/Hindernis: Der Code füllt die Lücke stillschweigend mit „bleibt“, ein Hindernis würde eingeklemmt. Festlegung: Ein Hindernis beim Schließen öffnet das Tor wieder.</p>
+<p><em>Typische Fehler:</em> in a) Ereignisse als Zustände modellieren; <code>break</code> vergessen; in b) beim Hindernis in den Zustand öffnet wechseln, weil man das erwartet, obwohl das Pflichtenheft es nicht sagt; in c) nur im Diagramm nach fehlenden Pfeilen suchen statt die Tabelle vollständig aufzustellen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<div style="font-size: 0.9em;">
+<ul>
+<li>Struktur: Werte verschiedener Typen unter einem Namen; Zugriff mit <code>.</code>; <code>typedef</code> für kurze Namen</li>
+<li>Zuweisung kopiert alle Komponenten; kein <code>==</code>; Größe nur mit <code>sizeof</code> (Füllbytes)</li>
+<li>Parameter: kleine Struktur als Wert, große lesend als <code>const</code>-Zeiger, ändernd als Zeiger</li>
+<li>Zeiger auf Struktur: <code>p-&gt;x</code> ist <code>(*p).x</code></li>
+<li><code>enum</code>: Namen für Zustände statt magischer Zahlen; im <code>switch</code> alle Konstanten und <code>default</code></li>
+<li>Automat: Zustände, Anfangszustand, Übergänge, Aktionen; prüfen mit Zustandsfolge und Übergangstabelle</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Fassen wir zusammen. Eine Struktur bündelt zusammengehörige Werte verschiedener Typen zu einem neuen Typ. Die Definition ist ein Bauplan; Variablen davon enthalten je einen vollständigen Satz von Komponenten, auf die man mit dem Punktoperator zugreift. Strukturen lassen sich mit Bezeichnern initialisieren, zuweisen und als Rückgabewert liefern, aber nicht mit <code>==</code> vergleichen; ihre Größe bestimmt man mit <code>sizeof</code>, weil der Compiler Füllbytes einfügen kann. <code>typedef</code> gibt Typen kurze Namen, wie <code>Point</code> in der Engine. Strukturen lassen sich verschachteln und zu Arrays zusammenfassen, die parallele Arrays ersetzen.</p>
+<p>An Funktionen übergibt man kleine Strukturen, die nur gelesen werden, als Wert, große als <code>const</code>-Zeiger und solche, die geändert werden sollen, als Zeiger. Über einen Zeiger greift man mit dem Pfeiloperator auf Komponenten zu; <code>p-&gt;x</code> ist eine Abkürzung für <code>(*p).x</code>.</p>
+<p>Aufzählungstypen geben Zuständen Namen. Für den Prozessor bleiben es ganze Zahlen, aber der Code wird lesbar, und der Compiler warnt im <code>switch</code> vor vergessenen Zuständen. Ein Zustandsautomat beschreibt Verhalten durch Zustände, Anfangszustand, Übergänge und Aktionen. In C setzt man ihn mit einer Zustandsvariablen, die ihren Wert behält, und <code>switch</code> um. Prüfen lässt er sich mit einer Tabelle der Zustandsfolge für Beispieleingaben und mit einer Übergangstabelle auf Vollständigkeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-9" class="slide level2">
+<h2>Selbststudium bis Termin 9</h2>
+<p>Übungsblatt 8, Aufgaben 3 und 4 (ca. 60 min auf Papier, 15 min am Rechner):</p>
+<ul>
+<li>3 Ein Programm mit Strukturkopie, Zeiger und Array in einer Struktur verfolgen</li>
+<li>4 Ein Automat, der eine Bitfolge in einem String erkennt</li>
+<li>Vor Labor 8: Startcode laden, eigene Dateien aus Labor 7 übernehmen, Vorbereitung im Laborblatt (ca. 35 min)</li>
+</ul>
+<aside class="notes">
+<p>Wie die bisherigen Übungsblätter enthält Übungsblatt 8 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. Aufgabe 3 verlangt, ein kurzes Programm zu verfolgen, in dem Strukturen kopiert, über Zeiger geändert und mit einem enthaltenen Array zugewiesen werden; es prüft, ob Sie Kopie und Original sicher unterscheiden. In Aufgabe 4 entwerfen Sie einen Automaten, der in einem String aus Nullen und Einsen eine bestimmte Bitfolge erkennt, setzen ihn in C um und verfolgen ihn für eine Eingabe. Diese Art Automat begegnet Ihnen in der Digitaltechnik als Folgeerkenner wieder. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.</p>
+<p>Laden Sie vor Labor 8 das Startcode-Paket herunter und übernehmen Sie Ihre Dateien aus Labor 7, wie es die Vorbereitung im Laborblatt beschreibt; das Paket enthält den Pflichtstand von Labor 7 als Aufholstand. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 8 „Telemetrie-Paket und Blackbox“: Sondenzustand als Struktur, letzte 50 s des Flugs als Array von Strukturen</li>
+<li>Termin 9 „Algorithmen“: Suchen und Sortieren, auch in Arrays von Strukturen; Grundidee der Komplexität</li>
+<li>Labor 9: Ihre Steuerung wird ein Zustandsautomat mit den Phasen <code>SEARCH</code>, <code>CRUISE</code> und <code>LAND</code>.</li>
+</ul>
+<p><strong>… → Funktionen, Arrays und Zeiger → Strukturen und Automaten → Algorithmen → …</strong></p>
+<aside class="notes">
+<p>Im Labor dieser Woche beginnen Sie mit einem kleinen eigenständigen Programm, das eine Stückliste aus Bauteilen als Array von Strukturen verwaltet. Danach fassen Sie den Zustand Ihrer Sonde in einer eigenen Struktur zusammen und bauen eine Blackbox, die wie ein Flugschreiber die letzten 50 Sekunden jedes Flugs speichert und nach dem Flug ausgibt. Damit können Sie in den folgenden Laboren nachvollziehen, was vor einem Absturz geschah.</p>
+<p>Termin 9 wendet sich Algorithmen zu: Wie findet man ein Element in einem Array schnell, wie sortiert man es, und wie wächst der Aufwand mit der Anzahl der Elemente? Die Beispiele arbeiten auch mit Arrays von Strukturen, etwa mit einer Liste von Landezonen. In Labor 9 verbinden Sie beides: Ihre Steuerung wird ein Zustandsautomat, der zuerst eine Landezone sucht, dann dorthin fliegt und schließlich landet. Strukturen und Automaten aus diesem Termin sind dafür das Gerüst.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
