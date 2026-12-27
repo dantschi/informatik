@@ -729,7 +729,7 @@ Aufzählungstypen geben Zuständen Namen. Für den Prozessor bleiben es ganze Za
 
 - 3 Ein Programm mit Strukturkopie, Zeiger und Array in einer Struktur verfolgen
 - 4 Ein Automat, der eine Bitfolge in einem String erkennt
-- Vor Labor 8: Startcode laden, eigene Dateien aus Labor 7 übernehmen, Vorbereitung im Laborblatt
+- Vor Labor 8: Startcode laden, eigene Dateien aus Labor 7 übernehmen, Vorbereitung im Laborblatt (ca. 35 min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 8 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. Aufgabe 3 verlangt, ein kurzes Programm zu verfolgen, in dem Strukturen kopiert, über Zeiger geändert und mit einem enthaltenen Array zugewiesen werden; es prüft, ob Sie Kopie und Original sicher unterscheiden. In Aufgabe 4 entwerfen Sie einen Automaten, der in einem String aus Nullen und Einsen eine bestimmte Bitfolge erkennt, setzen ihn in C um und verfolgen ihn für eine Eingabe. Diese Art Automat begegnet Ihnen in der Digitaltechnik als Folgeerkenner wieder. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
