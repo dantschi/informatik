@@ -712,7 +712,7 @@ Laden Sie vor Labor 7 das Startcode-Paket herunter und übernehmen Sie Ihre Date
 ## Ausblick
 
 - Labor 7 „Sanftes Aufsetzen“: Funktionen mit Ausgabeparametern, Landezone über Zeiger liefern, Schubrampe
-- Termin 8 „Structs & Zeiger Teil II“: zusammengehörige Werte in einer Struktur, Zugriff über Zeiger mit `->`, Schreibschutz mit `const`
+- Termin 8 „Structs & Zeiger Teil II“: zusammengehörige Werte in einer Struktur, Zugriff über Zeiger mit `->`, Schreibschutz mit `const`, Zustandsautomaten mit `enum`
 - Aus heute wird dort gebraucht: Zeiger als Parameter, Speicherbilder
 
 **… → Daten und Kontrollstrukturen → Funktionen, Arrays und Zeiger → …**

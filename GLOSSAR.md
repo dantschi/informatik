@@ -103,6 +103,9 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Stringliteral | Text in doppelten Anführungszeichen im Quelltext; der Compiler fügt das Nullzeichen an | string literal | `"Mars"` belegt 5 Byte | T6 |
 | Struktur | Zusammengesetzter Datentyp aus benannten Komponenten, auch verschiedenen Typs | Struct (Termintitel der Gliederung), Verbundtyp; structure | `struct`, Zugriff mit `.` bzw. `->` | T8; vorgegebener Typ `Point` bereits in L6 |
 | Aufzählungstyp | Typ mit benannten ganzzahligen Konstanten, im Kurs vor allem für Zustände | Enum; enumeration | `enum` | T8 |
+| Komponente | Benannter Bestandteil einer Struktur mit eigenem Typ | Member; Element (nur in Zitaten, sonst für Arrays reserviert) | `s.fuel`, `p->fuel` | T8 |
+| Pfeiloperator | Zugriff auf eine Komponente über einen Zeiger auf eine Struktur; `p->x` ist `(*p).x` | arrow operator | `->` | T8 |
+| Füllbyte | Ungenutztes Byte, das der Compiler zur Ausrichtung zwischen oder hinter Komponenten einer Struktur einfügt | Padding; Ausrichtung = alignment | `sizeof` statt Addition der Komponentengrößen | T8 |
 | Undefiniertes Verhalten | Verhalten, für das der C-Standard keine Anforderungen stellt; das Ergebnis ist nicht vorhersagbar, und kein Compilerlauf belegt ein „richtiges“ Ergebnis | undefined behavior | Indexüberschreitung, Überlauf bei vorzeichenbehafteten Ganzzahlen | T2, T6 |
 
 ## Ausdrücke, Bedingungen und Verzweigungen, Ein- und Ausgabe
@@ -182,6 +185,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Zustandsautomat | Modell mit endlich vielen Zuständen, festgelegtem Anfangszustand und Übergängen bei Ereignissen bzw. Bedingungen. Dasselbe Konzept beschreibt in Digitaltechnik Schaltwerke. | State Machine; endlicher Automat | `enum` und `switch` | T8, L9 |
+| Übergangstabelle | Tabelle mit einem Folgezustand für jede Kombination aus Zustand und Ereignis bzw. Bedingung; dient der Prüfung eines Automaten auf Vollständigkeit | Zustandsübergangstabelle; state transition table | — | T8 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert, mit Hysterese mit zwei | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Schwellwert | Grenzwert, bei dessen Über- bzw. Unterschreiten ein Regler schaltet. Mit Hysterese: Einschaltschwelle und Ausschaltschwelle | Schwelle; threshold | `vs < -30.0` | T3, L3 |
 | Bremsweg | Weg in m, den die Sonde braucht, um mit Schubstufe $p$ von der Sinkgeschwindigkeit $v$ auf 0 abzubremsen: $v^2 / (2\,(p - g))$; nur für $p > g$ definiert (Stufen 4 und 5) | — | `bremsweg(v, stufe)` | L5 |
