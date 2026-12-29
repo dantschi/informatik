@@ -13,27 +13,27 @@ format: revealjs
 
 ## Eine Million Namen
 
-In einer alphabetisch sortierten Liste mit 1 000 000 Namen suchen Sie einen bestimmten Namen.
+In einer alphabetisch sortierten Liste mit 1\ 000\ 000 Namen suchen Sie einen bestimmten Namen.
 
 Wie viele Einträge müssen Sie höchstens ansehen, wenn Sie
 
-- a) vorne beginnen und Eintrag für Eintrag weitergehen,
-- b) geschickt vorgehen?
+a) vorne beginnen und Eintrag für Eintrag weitergehen,
+b) geschickt vorgehen?
 
 Was ändert sich, wenn die Liste **nicht** sortiert ist?
 
 ::: notes
-*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 8 in QuizAcademy (10 min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Sammeln der Zahlen für a) und b) an der Tafel. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des ersten Abschnitts.
+*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 8 in QuizAcademy (10\ min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Sammeln der Zahlen für a) und b) an der Tafel. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des ersten Abschnitts.
 
-Teil a) ist schnell beantwortet: Wer vorne beginnt, muss im ungünstigsten Fall alle Einträge ansehen, nämlich wenn der gesuchte Name ganz hinten steht oder gar nicht vorkommt. Das sind 1 000 000 Einträge. Interessant ist Teil b). Erwartbare Antworten reichen von „die Hälfte“ über „irgendwo bei tausend“ bis zu kleinen Zahlen von Studierenden, die an ein Telefonbuch oder an das Zahlenraten denken, bei dem man „zu hoch“ oder „zu niedrig“ erfährt. Notieren Sie die Spannweite; sie ist meist erstaunlich groß.
+Teil a) ist schnell beantwortet: Wer vorne beginnt, muss im ungünstigsten Fall alle Einträge ansehen, nämlich wenn der gesuchte Name ganz hinten steht oder gar nicht vorkommt. Das sind 1\ 000\ 000 Einträge. Interessant ist Teil b). Erwartbare Antworten reichen von „die Hälfte“ über „irgendwo bei tausend“ bis zu kleinen Zahlen von Studierenden, die an ein Telefonbuch oder an das Zahlenraten denken, bei dem man „zu hoch“ oder „zu niedrig“ erfährt. Notieren Sie die Spannweite; sie ist meist erstaunlich groß.
 
-Die Frage nach der unsortierten Liste prüft, ob das „geschickte Vorgehen“ an eine Voraussetzung gebunden ist. Wer in b) eine kleine Zahl genannt hat, sollte begründen können, welche Eigenschaft der Liste er dafür nutzt. Zwei Fehlvorstellungen tauchen häufig auf: „Geschickt“ heiße, in der Mitte zu beginnen und dann Eintrag für Eintrag zu suchen, also höchstens 500 000; und bei heutigen Rechnern sei der Unterschied ohnehin unerheblich. Beide greift der Termin auf: die erste am Ende des ersten Abschnitts, die zweite im dritten Abschnitt über den Aufwand.
+Die Frage nach der unsortierten Liste prüft, ob das „geschickte Vorgehen“ an eine Voraussetzung gebunden ist. Wer in b) eine kleine Zahl genannt hat, sollte begründen können, welche Eigenschaft der Liste er dafür nutzt. Zwei Fehlvorstellungen tauchen häufig auf: „Geschickt“ heiße, in der Mitte zu beginnen und dann Eintrag für Eintrag zu suchen, also höchstens 500\ 000; und bei heutigen Rechnern sei der Unterschied ohnehin unerheblich. Beide greift der Termin auf: die erste am Ende des ersten Abschnitts, die zweite im dritten Abschnitt über den Aufwand.
 :::
 
 ## Lernweg heute
 
 | Abschnitt | Leitfrage | Übung |
-|---|---|---|
+|-----|----------------|---|
 | Suchen | Wie findet man ein Element, und wie schnell geht es, wenn die Daten sortiert sind? | A |
 | Sortieren | Wie bringt man Daten in Ordnung, und warum ist das Ergebnis sicher richtig? | B |
 | Aufwand | Wie vergleicht man Verfahren, unabhängig vom Rechner? | C |
@@ -45,7 +45,7 @@ Bisher haben Sie Sprachmittel gelernt: Datentypen, Kontrollstrukturen, Funktione
 
 Der Termin hat drei Abschnitte mit je einer Übung. Im ersten Abschnitt suchen Sie Elemente in Arrays, zuerst Element für Element, dann mit der binären Suche, die bei sortierten Daten mit erstaunlich wenigen Schritten auskommt. Im zweiten Abschnitt sortieren Sie mit Bubble Sort und begründen mit einer Schleifeninvariante, warum das Ergebnis immer sortiert ist. Im dritten Abschnitt lernen Sie, den Aufwand eines Verfahrens als Anzahl der Vergleiche anzugeben und Verfahren damit zu vergleichen. Diese Denkweise ist in der Klausur gefragt und im Berufsleben wichtiger als jeder einzelne Algorithmus.
 
-*Zeitplan (135 min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Suchen mit Kurzfrage 24, Übung A 18, Sortieren mit Kurzfrage 18, Übung B 18, Aufwand 14, Übung C 13, Abschluss 5 min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Was ist ein Algorithmus?“ und „Strukturen sortieren“ nur kurz und verweisen auf das Handout; die Übungen haben Vorrang. Übung C kann im Notfall ins Selbststudium gehen, weil das Übungsblatt sie vollständig enthält.
+*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Suchen mit Kurzfrage 24, Übung A 18, Sortieren mit Kurzfrage 18, Übung B 18, Aufwand 14, Übung C 13, Abschluss 5\ min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Drei Fragen an einen Algorithmus“ und „Strukturen sortieren“ nur kurz und verweisen auf das Handout; die Übungen haben Vorrang. Übung C kann im Notfall ins Selbststudium gehen, weil das Übungsblatt sie vollständig enthält.
 :::
 
 ## Termin 9: Lernziele
@@ -57,9 +57,9 @@ Am Ende dieses Termins können Sie
 - den Aufwand im schlechtesten Fall als Anzahl der Vergleiche in Abhängigkeit von $n$ angeben und Verfahren mit linearem, logarithmischem und quadratischem Aufwand vergleichen.
 
 ::: notes
-Das erste Lernziel umfasst zwei Suchverfahren. Die lineare Suche kennen Sie im Kern schon aus Termin 6; neu ist, sie als Verfahren mit Ergebnis „Index oder −1“ zu fassen und die Vergleiche zu zählen. Die binäre Suche ist neu. Sie sollen sie von Hand für eine gegebene Eingabe durchführen können, Schritt für Schritt mit den Grenzen des Suchbereichs, und wissen, unter welcher Bedingung sie funktioniert.
+Das erste Lernziel umfasst zwei Suchverfahren. Die lineare Suche kennen Sie im Kern schon aus Termin 6, etwa als `erster_ueber` in Übung A b) mit dem Ergebnis Index oder −1; neu ist, sie als allgemeines Verfahren zu betrachten und die Vergleiche zu zählen. Die binäre Suche ist neu. Sie sollen sie von Hand für eine gegebene Eingabe durchführen können, Schritt für Schritt mit den Grenzen des Suchbereichs, und wissen, unter welcher Bedingung sie funktioniert.
 
-Das zweite Lernziel betrifft Sortieren. Bubble Sort ist nicht das schnellste Verfahren, aber das einfachste, an dem man alle wichtigen Begriffe zeigen kann: Durchläufe, Vergleiche, Vertauschungen und eine Schleifeninvariante, also eine Aussage, die nach jedem Durchlauf gilt und am Ende beweist, dass das Ergebnis sortiert ist.
+Das zweite Lernziel betrifft Sortieren. Bubble Sort ist nicht das schnellste Verfahren, aber das einfachste, an dem man alle wichtigen Begriffe zeigen kann: Durchläufe, Vergleiche, Vertauschungen und eine Schleifeninvariante, also eine Aussage, die nach jedem Durchlauf gilt und mit der man am Ende begründet, dass das Ergebnis sortiert ist.
 
 Das dritte Lernziel ist das allgemeinste. Sie sollen für ein Verfahren angeben können, wie viele Vergleiche es im schlechtesten Fall braucht, und daraus ablesen, wie es sich bei großen Datenmengen verhält. Wichtig ist dabei, immer drei Dinge zu nennen: die Eingabegröße $n$, das Kostenmodell, hier die Anzahl der Vergleiche, und den betrachteten Fall, meist den schlechtesten. Ohne diese Angaben ist eine Aufwandsangabe nicht prüfbar.
 :::
@@ -67,7 +67,7 @@ Das dritte Lernziel ist das allgemeinste. Sie sollen für ein Verfahren angeben 
 ## Suchen im Projekt
 
 ```c
-// Labor 6: Landezone im Gelände suchen
+// Labor 6: ebene Abschnitte im Gelände suchen
 for (int i = 0; i < terrain_points - 1; i++) {
     if (terrain[i].y == terrain[i + 1].y) { … }
 }
@@ -79,7 +79,7 @@ for (int i = 0; i < terrain_points - 1; i++) {
 ::: notes
 Suchen ist Ihnen im Projekt schon begegnet. In Labor 6 haben Sie das Gelände nach ebenen Abschnitten durchsucht: Element für Element, mit einem Vergleich benachbarter Punkte. Das war eine lineare Suche, auch wenn wir sie nicht so genannt haben. In Labor 7 haben Sie die Suche in eine Funktion mit Ausgabeparametern verpackt.
 
-In Labor 9 kommt eine neue Frage hinzu. Ein Gelände kann mehrere ebene Abschnitte enthalten, die breit genug zum Landen sind. Die Steuerung soll den nächstgelegenen auswählen, also unter allen geeigneten Zonen diejenige mit dem kleinsten Abstand zur Sonde. Das ist eine Minimumsuche unter einer Bedingung, und Sie lernen sie heute im ersten Abschnitt kennen. Ab Labor 10 soll Ihre Steuerung in verschiedenen Szenarien landen, und die Wahl der Zone wird Teil der bewerteten Projektarbeit.
+In Labor 9 kommt eine neue Frage hinzu. Ein Gelände kann mehrere ebene Abschnitte enthalten, die breit genug zum Landen sind. Die Steuerung soll den nächstgelegenen auswählen, also unter allen geeigneten Zonen diejenige mit dem kleinsten Abstand zur Sonde. Das ist eine Minimumsuche unter einer Bedingung, und Sie lernen sie heute im ersten Abschnitt kennen. Die Wahl der Zone gehört zur bewerteten Projektarbeit, die mit Labor 9 beginnt; ab Labor 10 soll Ihre Steuerung damit in verschiedenen Szenarien landen.
 
 Die Gelände der Engine haben höchstens 32 Punkte. Bei so wenigen Daten ist jedes Verfahren schnell genug. Die Frage nach dem Aufwand wird erst bei großen Datenmengen wichtig: in Messdatenreihen mit Millionen Werten, in Datenbanken oder in Steuergeräten, die in jedem Zyklus nur wenige Mikrosekunden Rechenzeit haben. Dort entscheidet das Verfahren, ob eine Aufgabe überhaupt lösbar ist.
 :::
@@ -91,24 +91,25 @@ Die Gelände der Engine haben höchstens 32 Punkte. Bei so wenigen Daten ist jed
 **Jetzt:** Wie findet man ein Element, wie viele Vergleiche kostet das, und was ändert sich, wenn die Daten sortiert sind?
 
 ::: notes
-In Termin 6 haben Sie Arrays mit Schleifen durchlaufen und das Maximum mit seinem Index bestimmt. Dieser Abschnitt macht daraus allgemeine Verfahren. Zuerst klären wir, was einen Algorithmus ausmacht. Dann folgt die lineare Suche, die in jedem Array funktioniert, mit der Frage, wie viele Vergleiche sie im besten und im schlechtesten Fall braucht. Als Variante betrachten wir die Suche nach dem Minimum unter einer Bedingung, die Sie in Labor 9 brauchen. Danach kommt die binäre Suche, die sortierte Daten voraussetzt und dafür mit sehr wenigen Vergleichen auskommt. Am Ende des Abschnitts lösen wir die Einstiegsfrage auf, und in Übung A führen Sie eine binäre Suche von Hand durch.
+In Termin 6 haben Sie Arrays mit Schleifen durchlaufen und das Maximum mit seinem Index bestimmt. Dieser Abschnitt macht daraus allgemeine Verfahren. Zuerst halten wir fest, welche drei Fragen wir an jedes Verfahren stellen. Dann folgt die lineare Suche, die in jedem Array funktioniert, mit der Frage, wie viele Vergleiche sie im besten und im schlechtesten Fall braucht. Als Variante betrachten wir die Suche nach dem Minimum unter einer Bedingung, die Sie in Labor 9 brauchen. Danach kommt die binäre Suche, die sortierte Daten voraussetzt und dafür mit sehr wenigen Vergleichen auskommt. Am Ende des Abschnitts lösen wir die Einstiegsfrage auf, und in Übung A führen Sie eine binäre Suche von Hand durch.
 :::
 
-## Was ist ein Algorithmus?
+## Drei Fragen an einen Algorithmus
 
-Eine eindeutige Handlungsvorschrift aus endlich vielen Schritten, die zu einer Eingabe eine Ausgabe liefert.
+Termin 1: endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst, samt ihren Voraussetzungen
 
-- endlich beschrieben und nach endlich vielen Schritten fertig (Terminierung)
-- jeder Schritt eindeutig festgelegt
-- gleiche Eingabe, gleiche Ausgabe (Determiniertheit)
-- Korrektheit: Die Ausgabe erfüllt die Spezifikation.
+| Frage | Womit man sie beantwortet |
+|-----|--------|
+| Endet er immer? | abnehmende Größe (Termin 4) |
+| Ist das Ergebnis immer richtig? | Schleifeninvariante (heute neu) |
+| Was kostet er? | Vergleiche im schlechtesten Fall (heute neu) |
 
 ::: notes
-Ein Algorithmus ist eine eindeutige Handlungsvorschrift, die aus endlich vielen Schritten besteht und zu jeder zulässigen Eingabe eine Ausgabe liefert. Das Wort geht auf den Mathematiker al-Chwarizmi zurück, der im 9. Jahrhundert in Bagdad Rechenverfahren beschrieb. Ein Algorithmus muss kein Programm sein: Das schriftliche Dividieren, eine Bauanleitung oder die Prüfung einer Prüfsumme sind ebenfalls Algorithmen. Ein Programm ist eine mögliche Formulierung eines Algorithmus in einer Programmiersprache.
+Den Begriff Algorithmus kennen Sie aus Termin 1: eine endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst. Zu ihm gehören seine Voraussetzungen, damals das zusammenhängende Labyrinth, heute zum Beispiel sortierte Daten. Seitdem haben Sie viele Algorithmen programmiert, ohne sie so zu nennen. Heute betrachten wir sie genauer: Wir stellen an jedes Verfahren drei Fragen, und für jede gibt es ein Werkzeug.
 
-Von einem brauchbaren Algorithmus erwartet man einige Eigenschaften. Er ist endlich beschrieben und hält nach endlich vielen Schritten an; diese Eigenschaft heißt Terminierung. Jeder Schritt ist eindeutig festgelegt, sodass man ihn ohne Nachdenken ausführen kann. Gleiche Eingaben führen zu gleichen Ausgaben; man nennt das Determiniertheit. Und schließlich soll er korrekt sein: Seine Ausgabe erfüllt die Spezifikation, also das, was die Funktion laut Termin 5 zusichert.
+Die erste Frage lautet, ob das Verfahren für jede zulässige Eingabe nach endlich vielen Schritten endet. Das ist die Terminierung aus Termin 1. Das Werkzeug dafür kennen Sie aus Termin 4: eine abnehmende Größe, also eine ganze Zahl, die nie negativ wird und in jedem Durchlauf kleiner wird. Die zweite Frage ist, ob das Ergebnis immer stimmt, also die Spezifikation aus Termin 5 erfüllt. Einzelne Testläufe beantworten sie nicht, denn man kann nicht alle Eingaben ausprobieren. Dafür lernen Sie heute die Schleifeninvariante kennen.
 
-Für die Verfahren dieses Termins werden wir zwei dieser Eigenschaften ausdrücklich begründen. Bei der binären Suche zeigen wir, dass die Schleife terminiert, und bei Bubble Sort, dass das Ergebnis korrekt sortiert ist. Dazu kommt eine dritte Frage, die nicht zur Definition gehört, aber in der Praxis entscheidet: Wie viele Schritte braucht das Verfahren? Ein korrekter Algorithmus, der für eine Aufgabe Jahre braucht, hilft niemandem.
+Die dritte Frage ist neu: Wie viele Schritte braucht das Verfahren, und wie wächst diese Zahl mit der Datenmenge? Sie entscheidet in der Praxis oft über die Brauchbarkeit. Ein korrektes Verfahren, das für die Auswertung einer Messreihe mehrere Tage braucht, hilft im Labor niemandem. Das Werkzeug ist hier das Zählen von Vergleichen im schlechtesten Fall. Behalten Sie die drei Fragen im Hinterkopf; bei der binären Suche beantworten wir alle drei.
 :::
 
 ## Lineare Suche
@@ -119,7 +120,7 @@ Für die Verfahren dieses Termins werden wir zwei dieser Eigenschaften ausdrück
 int lineare_suche(const int a[], int n, int x) {
     for (int i = 0; i < n; i++) {
         if (a[i] == x) {
-            return i;        // gefunden: sofort fertig
+            return i;        // erster Treffer
         }
     }
     return -1;               // alle n Elemente geprüft
@@ -130,7 +131,7 @@ int lineare_suche(const int a[], int n, int x) {
 - `-1` ist kein gültiger Index und meldet „nicht gefunden“.
 
 ::: notes
-Die lineare Suche ist das einfachste Suchverfahren: Sie betrachtet die Elemente der Reihe nach, bis sie den gesuchten Wert findet oder das Ende erreicht. Findet sie ihn, gibt sie sofort seinen Index zurück; das vorzeitige `return` beendet Schleife und Funktion zugleich. Erreicht sie das Ende, gibt sie −1 zurück. Weil gültige Indizes nie negativ sind, kann −1 nicht mit einem Treffer verwechselt werden; das ist dasselbe Muster wie der Fehlerwert bei `bremsweg` aus Labor 5.
+Die lineare Suche ist das einfachste Suchverfahren: Sie betrachtet die Elemente der Reihe nach, bis sie den gesuchten Wert findet oder das Ende erreicht. Findet sie ihn, gibt sie sofort seinen Index zurück; das vorzeitige `return` beendet Schleife und Funktion zugleich. Erreicht sie das Ende, gibt sie −1 zurück. Weil gültige Indizes nie negativ sind, kann −1 nicht mit einem Treffer verwechselt werden; das haben Sie schon in Übung A b) von Termin 6 begründet. Verwandt ist der Fehlerwert −1,0 von `bremsweg` aus Labor 5, der allerdings eine verletzte Vorbedingung meldet.
 
 Der Parameter ist `const int a[]`, weil die Funktion das Array nur liest; das ist die Zusage aus Termin 8. Die Funktion funktioniert in jedem Array, ob sortiert oder nicht, und findet das erste Vorkommen, falls der Wert mehrfach vorkommt.
 
@@ -175,11 +176,11 @@ for (int i = 0; i < n; i++) {
 - Kurzschluss: `y[i_min]` wird erst gelesen, wenn `i_min` gültig ist.
 
 ::: notes
-Eine häufige Variante der linearen Suche sucht nicht einen bestimmten Wert, sondern das beste Element unter allen, die eine Bedingung erfüllen. Das Muster kennen Sie aus Termin 6 als Maximum mit Index. Neu ist die Bedingung: Hier zählen nur Geländepunkte rechts von 2000 m, und unter ihnen wird der niedrigste gesucht.
+Eine häufige Variante der linearen Suche sucht nicht einen bestimmten Wert, sondern das beste Element unter allen, die eine Bedingung erfüllen. Das Muster kennen Sie aus Termin 6 als Maximum mit Index; in Labor 7 haben Sie damit in `finde_landezone` schon den breitesten unter den ebenen Abschnitten gesucht. Heute betrachten wir die Bedingung und den Anfang der Suche allgemein: Hier zählen nur Geländepunkte rechts von 2000\ m, und unter ihnen wird der niedrigste gesucht.
 
 Die Schwierigkeit liegt im Anfang. Beim Maximum aus Termin 6 war Element 0 der erste Kandidat. Hier ist unklar, ob Element 0 die Bedingung erfüllt, und vielleicht erfüllt sie gar kein Element. Deshalb beginnt die Suche mit dem Wert −1 für „noch kein Kandidat“. Ein Element wird Kandidat, wenn es die Bedingung erfüllt und entweder noch keiner gefunden ist oder es besser ist als der bisherige. Die Kurzschlussauswertung aus Termin 3 sorgt dafür, dass `y[i_min]` nur gelesen wird, wenn `i_min` nicht −1 ist; vertauscht man die beiden Teile der Klammer, liest das Programm `y[-1]`. Am Ende ist `i_min` entweder ein gültiger Index oder −1, und der Aufrufer muss beides behandeln.
 
-Für das Standardgelände liefert die Schleife den Punkt 4 bei 2500 m mit 100 m Höhe; Punkt 5 hat dieselbe Höhe, wird aber nicht gewählt, weil `<` bei Gleichstand den ersten Kandidaten behält (mit GCC 13.3 nachgeprüft). Das Muster braucht wie die lineare Suche $n$ Vergleiche der Bedingung, denn ein Minimum kann man erst nach dem letzten Element sicher kennen. In Labor 9 wenden Sie es an, um unter den ausreichend breiten Landezonen die nächstgelegene zu wählen.
+`x` und `y` sind parallele Arrays mit den $n = 9$ Punkten des Standardgeländes (Termin 6, Folie „Das Gelände unter der Sonde“). Rechts von 2000\ m liegen die Punkte 4 bis 8 mit den Höhen 100, 100, 800, 1500 und 800\ m. Die Schleife liefert den Punkt 4 bei 2500\ m mit 100\ m Höhe; Punkt 5 hat dieselbe Höhe, wird aber nicht gewählt, weil `<` bei Gleichstand den ersten Kandidaten behält (mit GCC 13.3 nachgeprüft). Das Muster braucht wie die lineare Suche $n$ Vergleiche der Bedingung, denn ein Minimum kann man erst nach dem letzten Element sicher kennen. In Labor 9 wenden Sie es an, um unter den ausreichend breiten ebenen Abschnitten den nächstgelegenen zu wählen.
 :::
 
 ## Binäre Suche: die Idee
@@ -189,14 +190,14 @@ Für das Standardgelände liefert die Schleife den Punkt 4 bei 2500 m mit 100 m 
   - gleich `x`: gefunden
   - kleiner als `x`: `x` kann nur rechts davon liegen
   - größer als `x`: `x` kann nur links davon liegen
-- Jeder Vergleich halbiert den Suchbereich.
+- Jeder Vergleich halbiert den Suchbereich ungefähr.
 
 ::: notes
-Die lineare Suche nutzt keine Information über die Daten. Sind die Daten aber sortiert, verrät jeder Vergleich mehr als nur „gleich“ oder „ungleich“. Sieht man sich ein Element in der Mitte an und ist es kleiner als der gesuchte Wert, dann sind auch alle Elemente links davon kleiner; der gesuchte Wert kann nur rechts liegen. Mit einem einzigen Vergleich scheidet so die Hälfte der Elemente aus.
+Die lineare Suche geht in jedem Array gleich vor, ob es sortiert ist oder nicht. Ist es sortiert, verrät jeder Vergleich mehr als nur „gleich“ oder „ungleich“. Sieht man sich ein Element in der Mitte an und ist es kleiner als der gesuchte Wert, dann sind auch alle Elemente links davon kleiner; der gesuchte Wert kann nur rechts liegen. Mit einem einzigen Vergleich scheidet so die Hälfte der Elemente aus.
 
 Die binäre Suche wiederholt diesen Schritt. Sie hält einen Suchbereich fest, anfangs das ganze Array, und betrachtet dessen mittleres Element. Ist es der gesuchte Wert, ist sie fertig. Ist es kleiner, sucht sie in der rechten Hälfte weiter, ist es größer, in der linken. Jeder Schritt halbiert den Suchbereich ungefähr. So sucht man auch in einem gedruckten Wörterbuch oder beim Zahlenraten mit den Antworten „zu hoch“ und „zu niedrig“.
 
-Die Voraussetzung ist hart: Das Array muss aufsteigend sortiert sein. Ist es das nicht, liefert die binäre Suche keine Fehlermeldung, sondern ein falsches Ergebnis, weil ihre Schlussfolgerung „alles links ist kleiner“ nicht mehr stimmt. Die Kurzfrage später in diesem Abschnitt zeigt das an einem Beispiel. In einer Spezifikation gehört die Sortierung deshalb als Vorbedingung dazu.
+Dieser Schluss gilt nur, wenn das Array aufsteigend sortiert ist. Ist es das nicht, kann man sich auf das Ergebnis nicht verlassen, weil die Schlussfolgerung „alles links ist kleiner“ nicht mehr stimmt. Was dann geschieht, untersuchen wir gleich an einem Beispiel. In einer Spezifikation gehört die Sortierung deshalb als Vorbedingung dazu.
 :::
 
 ## Binäre Suche Schritt für Schritt
@@ -217,7 +218,7 @@ Die Tabelle zeigt eine binäre Suche Schritt für Schritt; so führen Sie sie in
 
 Schritt 1: Die Mitte ist $0 + (9 - 0) / 2 = 4$, ganzzahlig gerechnet. `a[4]` ist 21, kleiner als 30. Also liegt 30, wenn überhaupt, rechts von Index 4; der neue linke Rand ist 5. Schritt 2: Die Mitte von 5 bis 9 ist 7, `a[7]` ist 35, größer als 30; der neue rechte Rand ist 6. Schritt 3: Mitte von 5 bis 6 ist 5, `a[5]` ist 26, kleiner; `l` wird 6. Schritt 4: `l` und `r` sind beide 6, die Mitte ist 6, und `a[6]` ist 30. Gefunden nach vier Vergleichen, die lineare Suche hätte sieben gebraucht. Die Tabelle ist mit GCC 13.3 nachgeprüft.
 
-Beachten Sie die neuen Grenzen: Nach einem Vergleich wird nicht `m` selbst zur Grenze, sondern `m + 1` bzw. `m - 1`, denn das Element `a[m]` ist schon geprüft. Die Formel `l + (r - l) / 2` liefert dieselbe Mitte wie `(l + r) / 2`; sie vermeidet aber einen Überlauf, falls `l + r` bei sehr großen Arrays den Wertebereich von `int` überschreitet. Diesen Fehler enthielt jahrelang auch die binäre Suche der Java-Standardbibliothek.
+Beachten Sie die neuen Grenzen: Nach einem Vergleich wird nicht `m` selbst zur Grenze, sondern `m + 1` bzw. `m - 1`, denn das Element `a[m]` ist schon geprüft. Die Formel `l + (r - l) / 2` liefert dieselbe Mitte wie `(l + r) / 2`; sie vermeidet aber einen Überlauf, falls `l + r` bei sehr großen Arrays den Wertebereich von `int` überschreitet. Auch die binäre Suche der Java-Standardbibliothek enthielt diesen Fehler; ihr Autor Joshua Bloch beschrieb ihn am 2. Juni 2006 im Google Research Blog.
 :::
 
 ## Binäre Suche in C
@@ -271,9 +272,9 @@ Erfolglos: `x = 18`
 ::::
 
 ::: notes
-Warum hält die binäre Suche immer an, und warum ist ihr Ergebnis richtig? Beides folgt aus zwei Aussagen. Erstens gilt vor jedem Durchlauf: Wenn `x` im Array vorkommt, dann an einer Stelle zwischen `l` und `r`. Am Anfang stimmt das, weil der Bereich das ganze Array ist. Ein Durchlauf schließt nur Stellen aus, an denen `x` wegen der Sortierung nicht stehen kann. Zweitens wird der Bereich in jedem Durchlauf um mindestens ein Element kleiner, weil `m` im Bereich liegt und nach dem Vergleich ausgeschlossen ist. Ein Bereich, der ständig kleiner wird, ist nach endlich vielen Schritten leer.
+Warum hält die binäre Suche immer an, und warum ist ihr Ergebnis richtig? Beides folgt aus zwei Aussagen. Erstens gilt vor jedem Durchlauf: Wenn `x` im Array vorkommt, dann an einer Stelle zwischen `l` und `r`. Am Anfang stimmt das, weil der Bereich das ganze Array ist. Ein Durchlauf schließt nur Stellen aus, an denen `x` wegen der Sortierung nicht stehen kann. Zweitens wird der Bereich in jedem Durchlauf um mindestens ein Element kleiner, weil `m` im Bereich liegt und nach dem Vergleich ausgeschlossen ist. Die Anzahl der Elemente im Bereich, $r - l + 1$, ist damit eine abnehmende Größe wie in Termin 4: Sie ist nicht negativ und sinkt in jedem Durchlauf um mindestens 1. Nach endlich vielen Durchläufen ist der Bereich leer.
 
-Damit ist die Funktion korrekt: Findet sie `x`, liefert sie eine richtige Stelle. Wird der Bereich leer, ohne dass sie `x` gefunden hat, enthält er keine Stelle mehr, an der `x` stehen kann; also kommt `x` nicht vor, und −1 ist richtig. Eine solche Aussage, die vor jedem Schleifendurchlauf gilt, heißt Schleifeninvariante. Wir verwenden sie gleich auch für Bubble Sort.
+Damit ist die Funktion korrekt: Findet sie `x`, liefert sie eine richtige Stelle. Wird der Bereich leer, ohne dass sie `x` gefunden hat, enthält er keine Stelle mehr, an der `x` stehen kann; also kommt `x` nicht vor, und −1 ist richtig. Eine solche Aussage, die vor dem ersten und nach jedem Durchlauf gilt, heißt Schleifeninvariante. Wir verwenden sie gleich auch für Bubble Sort.
 
 Die Tabelle zeigt eine erfolglose Suche nach 18. Der Bereich schrumpft von zehn auf vier, zwei und ein Element. Nach dem vierten Vergleich mit 17 rückt `l` auf 4, während `r` bei 3 steht; der Bereich ist leer, und die Suche meldet −1 nach vier Vergleichen (mit GCC 13.3 nachgeprüft). Das Ergebnis passt: 18 läge zwischen 17 und 21, also zwischen den Indizes 3 und 4, und dort steht kein Element.
 :::
@@ -289,11 +290,11 @@ printf("%d\n", i);
 - A: `6` · B: `-1` · C: Endlosschleife · D: Absturz
 
 ::: notes
-*Ablauf:* eine Minute Einzelarbeit mit einer kleinen Tabelle für `l`, `r` und `m`, Abstimmung per Handzeichen, Auflösung (zusammen etwa 3 min).
+*Ablauf:* eine Minute Einzelarbeit mit einer kleinen Tabelle für `l`, `r` und `m`, Abstimmung per Handzeichen, Auflösung (zusammen etwa 3\ min).
 
-*Auflösung:* B, `-1` (mit GCC 13.3 nachgeprüft). Schritt 1: `l = 0`, `r = 6`, `m = 3`, `u[3]` ist 7, kleiner als 9; also `l = 4`. Schritt 2: `m = 5`, `u[5]` ist 30, größer als 9; also `r = 4`. Schritt 3: `m = 4`, `u[4]` ist 18, größer als 9; also `r = 3`. Der Bereich ist leer, die Funktion meldet −1, obwohl die 9 bei Index 6 steht. Die Folgerung „7 ist kleiner als 9, also liegt 9 rechts davon“ war richtig, aber „30 ist größer als 9, also liegt 9 links davon“ war falsch, weil das Array nicht sortiert ist.
+*Auflösung:* B, `-1` (mit GCC 13.3 nachgeprüft). Schritt 1: `l = 0`, `r = 6`, `m = 3`, `u[3]` ist 7, kleiner als 9; also `l = 4`. Schritt 2: `m = 5`, `u[5]` ist 30, größer als 9; also `r = 4`. Schritt 3: `m = 4`, `u[4]` ist 18, größer als 9; also `r = 3`. Der Bereich ist leer, die Funktion meldet −1, obwohl die 9 bei Index 6 steht. Die Folgerung „7 ist kleiner als 9, also liegt 9 rechts davon“ traf zufällig zu, „30 ist größer als 9, also liegt 9 links davon“ dagegen nicht. Beide Folgerungen sind nur bei sortierten Daten erlaubt.
 
-*Typische Fehlvorstellungen:* Antwort A setzt voraus, dass ein Suchverfahren ein vorhandenes Element immer findet; das gilt nur, wenn seine Vorbedingung erfüllt ist. Antworten C und D erwarten, dass eine verletzte Vorbedingung zu einem auffälligen Fehler führt. Die binäre Suche terminiert aber auch bei unsortierten Daten, weil ihre Terminierung nur von den Grenzen abhängt, und greift nie außerhalb des Arrays zu. Sie liefert schlicht ein falsches Ergebnis. Genau das macht verletzte Vorbedingungen gefährlich: Das Programm läuft, und niemand bemerkt den Fehler.
+*Typische Fehlvorstellungen:* Antwort A setzt voraus, dass ein Suchverfahren ein vorhandenes Element immer findet; das gilt nur, wenn seine Vorbedingung erfüllt ist. Antworten C und D erwarten, dass eine verletzte Vorbedingung zu einem auffälligen Fehler führt. Die binäre Suche terminiert aber auch bei unsortierten Daten, weil ihre Terminierung nur von den Grenzen abhängt, und greift nie außerhalb des Arrays zu. Sie liefert dann manchmal das richtige und manchmal ein falsches Ergebnis; die 12 am Anfang dieses Arrays findet sie zum Beispiel ebenfalls nicht, die 7 dagegen sofort. Genau das macht verletzte Vorbedingungen gefährlich: Das Programm läuft, und niemand bemerkt den Fehler.
 :::
 
 ## Wie viele Vergleiche?
@@ -301,14 +302,16 @@ printf("%d\n", i);
 | Elemente $n$ | lineare Suche | binäre Suche |
 |---:|---:|---:|
 | 10 | 10 | 4 |
-| 1 000 | 1 000 | 10 |
-| 1 000 000 | 1 000 000 | 20 |
+| 1\ 000 | 1\ 000 | 10 |
+| 1\ 000\ 000 | 1\ 000\ 000 | 20 |
 | allgemein | $n$ | $\lfloor \log_2 n \rfloor + 1$ |
 
 Schlechtester Fall, Kostenmodell: Vergleiche mit Elementen des Arrays
 
 ::: notes
-Wie viele Vergleiche braucht die binäre Suche höchstens? Jeder Vergleich halbiert den Suchbereich ungefähr. Nach einem Vergleich bleibt etwa die Hälfte, nach zwei ein Viertel, nach $k$ Vergleichen ein $2^k$-tel. Die Suche ist spätestens dann fertig, wenn kein Element mehr übrig ist. Genauer gerechnet braucht sie im schlechtesten Fall $\lfloor \log_2 n \rfloor + 1$ Vergleiche; die eckigen Klammern bedeuten Abrunden auf eine ganze Zahl. Für $n = 10$ ist $\log_2 10 \approx 3{,}32$, abgerundet 3, plus 1 ergibt 4; genau so viele brauchte die Beispielsuche.
+Wie viele Vergleiche braucht die binäre Suche höchstens? Im ungünstigsten Fall bleibt nach jedem Vergleich die abgerundete Hälfte der Elemente übrig, bei 10 Elementen also 5, dann 2, dann 1. Bis zum letzten Element sind das $\lfloor \log_2 n \rfloor$ Halbierungen; die eckigen Klammern bedeuten Abrunden auf eine ganze Zahl. Auch dieses letzte Element muss noch verglichen werden, daher das $+ 1$ in der Formel $\lfloor \log_2 n \rfloor + 1$.
+
+Den Zweierlogarithmus brauchen Sie dafür nicht auszurechnen. Es genügt, die größte Zweierpotenz $2^k \le n$ zu suchen; dann ist $k = \lfloor \log_2 n \rfloor$. Für $n = 10$ gilt $2^3 = 8 \le 10 < 16 = 2^4$, also $3 + 1 = 4$ Vergleiche; genau so viele brauchte die Beispielsuche. Für $n = 1000$ gilt $2^9 = 512 \le 1000 < 1024 = 2^{10}$, also 10 Vergleiche. So kommen Sie auch in der Klausur ohne Taschenrechner aus.
 
 Die Tabelle zeigt den Unterschied. Bei zehn Elementen spielt er keine Rolle. Bei tausend braucht die lineare Suche hundertmal so viele Vergleiche, bei einer Million fünfzigtausendmal so viele. Verdoppelt man $n$, verdoppelt sich der Aufwand der linearen Suche, während die binäre Suche nur einen einzigen Vergleich mehr braucht. Diese Eigenschaft macht sie in Datenbanken, Wörterbüchern und Kennlinientabellen von Steuergeräten unverzichtbar.
 
@@ -319,22 +322,22 @@ Die Werte der Tabelle sind aus der Formel berechnet und für $n = 10$ mit dem Co
 
 | | sortiert | unsortiert |
 |---|---:|---:|
-| von vorne | bis zu 1 000 000 | bis zu 1 000 000 |
+| von vorne | bis zu 1\ 000\ 000 | bis zu 1\ 000\ 000 |
 | binäre Suche | höchstens 20 | nicht anwendbar |
 
 $\lfloor \log_2 1\,000\,000 \rfloor + 1 = 19 + 1 = 20$
 
 ::: notes
-Jetzt lässt sich die Einstiegsfrage beantworten. Wer vorne beginnt, muss im schlechtesten Fall alle 1 000 000 Einträge ansehen, sortiert oder nicht. Wer die Sortierung nutzt, schlägt in der Mitte auf, entscheidet, in welcher Hälfte der Name stehen muss, und halbiert so bei jedem Blick den Bereich. Nach 20 Blicken ist der Bereich auf ein Element geschrumpft, denn $2^{20}$ ist etwas mehr als eine Million. Mehr als 20 Einträge muss man also nie ansehen. Wer in der Einstiegsfrage eine Zahl um 20 genannt hat, lag richtig.
+Jetzt lässt sich die Einstiegsfrage beantworten. Wer vorne beginnt, muss im schlechtesten Fall alle 1\ 000\ 000 Einträge ansehen, sortiert oder nicht. Wer die Sortierung nutzt, schlägt in der Mitte auf, entscheidet, in welcher Hälfte der Name stehen muss, und halbiert so bei jedem Blick den Bereich. Nach 19 Blicken bleibt höchstens ein Eintrag übrig, denn $2^{19} = 524\,288$ ist die größte Zweierpotenz unter einer Million; der 20. Blick prüft diesen letzten Eintrag. Mehr als 20 Einträge muss man also nie ansehen. Wer in der Einstiegsfrage eine Zahl um 20 genannt hat, lag richtig.
 
-Die beiden Fehlvorstellungen aus der Einstiegsfrage lassen sich nun einordnen. „In der Mitte beginnen und dann Eintrag für Eintrag suchen“ halbiert nur einmal; das ergibt höchstens 500 000, eine Verbesserung um den Faktor 2, nicht um den Faktor 50 000. Der Gewinn der binären Suche entsteht dadurch, dass sie bei jedem Schritt halbiert. Ist die Liste unsortiert, gibt es keinen solchen Trick: Jeder Eintrag kann der gesuchte sein, und man muss sie alle ansehen.
+Die beiden Fehlvorstellungen aus der Einstiegsfrage lassen sich nun einordnen. „In der Mitte beginnen und dann Eintrag für Eintrag suchen“ halbiert nur einmal; das ergibt höchstens 500\ 000, eine Verbesserung um den Faktor 2, nicht um den Faktor 50\ 000. Der Gewinn der binären Suche entsteht dadurch, dass sie bei jedem Schritt halbiert. Ist die Liste unsortiert, gibt es keinen solchen Trick: Jeder Eintrag kann der gesuchte sein, und man muss sie alle ansehen.
 
 Die zweite Fehlvorstellung, dass schnelle Rechner den Unterschied unerheblich machen, greift der dritte Abschnitt auf. Vorweg: Ein Rechner, der eine Million Vergleiche in einer Millisekunde schafft, braucht für die binäre Suche 20 Nanosekunden. Muss er aber eine Million solcher Suchen ausführen, sind es mit der linearen Suche über 16 Minuten statt 20 Millisekunden.
 :::
 
 ## Übung A: Binäre Suche von Hand
 
-**Übungsblatt 9, Aufgabe 1 a–c** · Bearbeitung 12 min · Besprechung 6 min
+**Übungsblatt 9, Aufgabe 1 a–c** · Bearbeitung 12\ min · Besprechung 6\ min
 
 a) Binäre Suche in 15 sortierten Werten: Tabelle mit `l`, `r`, `m`
 b) Eine erfolglose Suche: Wo endet sie, und was bedeutet das?
@@ -359,12 +362,12 @@ Ohne Rechner, wie in der Klausur.
 ::: notes
 Die binäre Suche ist schnell, aber nur auf sortierten Daten. Messwerte, Landezonen oder Bauteile liegen aber selten von vornherein sortiert vor. Dieser Abschnitt zeigt ein einfaches Sortierverfahren, Bubble Sort. Sie führen es zuerst von Hand durch, dann in C. Danach begründen wir mit einer Schleifeninvariante, warum das Ergebnis immer sortiert ist, verbessern das Verfahren durch einen vorzeitigen Abbruch und sortieren zum Schluss Strukturen statt Zahlen. Übung B protokolliert Bubble Sort an einem neuen Array.
 
-Bubble Sort ist nicht das schnellste Verfahren; für große Datenmengen gibt es deutlich bessere, die Sie in Informatik II kennenlernen. Es ist aber kurz, leicht zu verstehen und zeigt alle Begriffe, die man für die Beurteilung von Sortierverfahren braucht.
+Bubble Sort ist nicht das schnellste Verfahren; für große Datenmengen gibt es deutlich bessere, die über diesen Kurs hinausgehen. Es ist aber kurz, leicht zu verstehen und zeigt alle Begriffe, die man für die Beurteilung von Sortierverfahren braucht.
 :::
 
 ## Bubble Sort: die Idee
 
-- Benachbarte Elemente vergleichen; stehen sie falsch herum, tauschen.
+- Benachbarte Elemente vergleichen; ist das linke größer als das rechte, beide tauschen.
 - Ein Durchlauf von vorne nach hinten schiebt das größte Element ans Ende.
 - Durchläufe wiederholen, jeweils ein Element weniger
 
@@ -373,7 +376,7 @@ Erster Durchlauf für `{7, 3, 9, 2, 6}`:
 | Vergleich | 7 · 3 | 7 · 9 | 9 · 2 | 9 · 6 |
 |---|---|---|---|---|
 | Tausch? | ja | nein | ja | ja |
-| danach | `3 7 9 2 6` | `3 7 9 2 6` | `3 7 2 9 6` | `3 7 2 6 9` |
+| danach | 3 7 9 2 6 | 3 7 9 2 6 | 3 7 2 9 6 | 3 7 2 6 9 |
 
 ::: notes
 Bubble Sort vergleicht immer zwei benachbarte Elemente. Stehen sie in der falschen Reihenfolge, also das größere vorne, werden sie getauscht. Ein Durchlauf geht so von vorne bis hinten durch das Array. Der Name kommt von dem Bild, dass große Elemente dabei wie Luftblasen nach oben, hier nach hinten, steigen.
@@ -387,17 +390,17 @@ Ein Durchlauf sortiert das Array im Allgemeinen nicht vollständig; vorne steht 
 
 | nach Durchlauf | Array | Vergleiche im Durchlauf |
 |---:|---|---:|
-| 1 | `3 7 2 6 9` | 4 |
-| 2 | `3 2 6 7 9` | 3 |
-| 3 | `2 3 6 7 9` | 2 |
-| 4 | `2 3 6 7 9` | 1 |
+| 1 | 3 7 2 6 9 | 4 |
+| 2 | 3 2 6 7 9 | 3 |
+| 3 | 2 3 6 7 9 | 2 |
+| 4 | 2 3 6 7 9 | 1 |
 
 Zusammen $4 + 3 + 2 + 1 = 10 = \frac{5 \cdot 4}{2}$ Vergleiche, 6 Vertauschungen
 
 ::: notes
 Die Tabelle zeigt das Array nach jedem der vier Durchläufe. Nach Durchlauf 1 steht die 9 hinten, nach Durchlauf 2 die 7 davor, nach Durchlauf 3 sind 6, 7 und 9 an ihrem Platz, und zufällig ist das ganze Array schon sortiert. Durchlauf 4 vergleicht nur noch die ersten beiden Elemente und tauscht nichts. Die Werte sind mit GCC 13.3 nachgeprüft.
 
-Die rechte Spalte zählt die Vergleiche. Der erste Durchlauf vergleicht vier Paare, jeder weitere eines weniger. Zusammen sind es $4 + 3 + 2 + 1 = 10$ Vergleiche. Allgemein braucht Bubble Sort für $n$ Elemente $(n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}$ Vergleiche, unabhängig davon, wie die Daten anfangs angeordnet sind. Das ist die Gaußsche Summenformel, die Sie aus der Mathematik kennen.
+Die rechte Spalte zählt die Vergleiche. Der erste Durchlauf vergleicht vier Paare, jeder weitere eines weniger. Zusammen sind es $4 + 3 + 2 + 1 = 10$ Vergleiche. Allgemein braucht Bubble Sort für $n$ Elemente $(n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}$ Vergleiche, unabhängig davon, wie die Daten anfangs angeordnet sind. Das ist die Summenformel $1 + 2 + \dots + n = \frac{n(n+1)}{2}$ von den abhängigen verschachtelten Schleifen aus Termin 4, hier mit $n - 1$ statt $n$.
 
 Die Zahl der Vertauschungen hängt dagegen von den Daten ab: hier 6, bei einem bereits sortierten Array 0, bei einem absteigend sortierten Array so viele wie Vergleiche. Für das Kostenmodell dieses Termins zählen wir Vergleiche. Eine Vertauschung kostet mit drei Zuweisungen zwar mehr als ein Vergleich, tritt aber höchstens so oft auf wie ein Vergleich; am Wachstumsverhalten ändert sie deshalb nichts.
 :::
@@ -406,10 +409,10 @@ Die Zahl der Vertauschungen hängt dagegen von den Daten ab: hier 6, bei einem b
 
 ```c
 void bubble_sort(int a[], int n) {
-    for (int k = 0; k < n - 1; k++) {        // Durchlauf k
+    for (int k = 0; k < n - 1; k++) { // k Durchläufe fertig
         for (int i = 0; i < n - 1 - k; i++) {
-            if (a[i] > a[i + 1]) {           // falsch herum
-                int hilf = a[i];             // tauschen
+            if (a[i] > a[i + 1]) {    // linkes größer
+                int hilf = a[i];      // tauschen
                 a[i] = a[i + 1];
                 a[i + 1] = hilf;
             }
@@ -422,7 +425,7 @@ void bubble_sort(int a[], int n) {
 - Innere Schleife: ohne die `k` schon sortierten Elemente am Ende
 
 ::: notes
-Der Code besteht aus zwei geschachtelten Schleifen wie in Termin 4. Die äußere Schleife zählt die Durchläufe; bei $n$ Elementen sind es $n - 1$, denn danach steht auch das letzte Element richtig. Die innere Schleife vergleicht die benachbarten Paare eines Durchlaufs. Ihre Grenze ist `n - 1 - k`: Das `- 1` braucht sie wegen des Zugriffs auf `a[i + 1]`, der Zaunpfahl aus Termin 6; das `- k` lässt die `k` Elemente aus, die nach `k` Durchläufen schon endgültig am Ende stehen.
+Der Code besteht aus zwei verschachtelten Schleifen; wie bei den abhängigen Schleifen in Termin 4 hängt die Grenze der inneren vom Zähler der äußeren ab. `k` zählt die bereits abgeschlossenen Durchläufe: Beim ersten Durchlauf ist `k` 0, beim zweiten 1. Bei $n$ Elementen genügen $n - 1$ Durchläufe, denn danach steht auch das letzte Element richtig. Die innere Schleife vergleicht die benachbarten Paare eines Durchlaufs. Ihre Grenze ist `n - 1 - k`: Das `- 1` braucht sie wegen des Zugriffs auf `a[i + 1]`, der Zaunpfahl aus Termin 6; das `- k` lässt die `k` Elemente aus, die nach `k` Durchläufen schon endgültig am Ende stehen.
 
 Das Tauschen kennen Sie aus Übung B von Termin 7, dort als Funktion `tausche(int *a, int *b)`. Hier steht es direkt im Code, mit einer Hilfsvariablen, damit der alte Wert von `a[i]` nicht verloren geht. Ebenso gut könnte man `tausche(&a[i], &a[i + 1])` aufrufen.
 
@@ -440,7 +443,7 @@ Die Funktion ändert das Array des Aufrufers, denn ein Array-Parameter ist ein Z
 ::: notes
 Dass Bubble Sort für das Beispiel ein sortiertes Array liefert, haben wir gesehen. Aber gilt das für jedes Array? Ausprobieren kann man nicht alle Eingaben. Stattdessen begründet man die Korrektheit mit einer Schleifeninvariante, einer Aussage, die nach jedem Durchlauf der äußeren Schleife gilt.
 
-Die Invariante lautet: Nach $k$ Durchläufen stehen die $k$ größten Elemente am Ende des Arrays, in aufsteigender und endgültiger Reihenfolge. Für $k = 1$ stimmt das, wie die Folie „Bubble Sort: die Idee“ gezeigt hat: Der erste Durchlauf trägt das größte Element ans Ende. Gilt sie nach $k$ Durchläufen, dann betrachtet Durchlauf $k + 1$ genau die übrigen Elemente vorne und trägt das größte von ihnen bis an ihr Ende, also direkt vor die $k$ schon sortierten. Es ist kleiner oder gleich jedem von ihnen, denn diese sind die $k$ größten. Also gilt die Invariante auch nach $k + 1$ Durchläufen. Dieses Schlussmuster, Anfang und Schritt, ist die vollständige Induktion aus der Mathematik.
+Die Invariante lautet: Nach $k$ Durchläufen stehen die $k$ größten Elemente am Ende des Arrays, in aufsteigender und endgültiger Reihenfolge. Für $k = 1$ stimmt das, wie die Folie „Bubble Sort: die Idee“ gezeigt hat: Der erste Durchlauf trägt das größte Element ans Ende. Gilt sie nach $k$ Durchläufen, dann betrachtet Durchlauf $k + 1$ genau die übrigen Elemente vorne und trägt das größte von ihnen bis an ihr Ende, also direkt vor die $k$ schon sortierten. Es ist kleiner oder gleich jedem von ihnen, denn diese sind die $k$ größten. Also gilt die Invariante auch nach $k + 1$ Durchläufen. Dieses Schlussmuster aus Anfang und Schritt heißt in der Mathematik vollständige Induktion.
 
 Nach dem letzten der $n - 1$ Durchläufe stehen die $n - 1$ größten Elemente richtig. Das verbleibende Element vorne ist dann das kleinste und steht ebenfalls richtig; das Array ist sortiert. Die Invariante liefert außerdem den Grund für die Grenze `n - 1 - k`: Die hinteren `k` Elemente braucht der Durchlauf nicht mehr anzusehen. Solche Begründungen sind der Kern von Korrektheitsnachweisen, mit denen man in sicherheitskritischer Software arbeitet.
 :::
@@ -485,7 +488,7 @@ Wie viele Vergleiche `a[i] > a[i + 1]` führt er aus?
 - A: `0` · B: `5` · C: `6` · D: `15`
 
 ::: notes
-*Ablauf:* eine Minute Bedenkzeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 2 min).
+*Ablauf:* eine Minute Bedenkzeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 2\ min).
 
 *Auflösung:* B, `5` (mit GCC 13.3 nachgeprüft). Der erste Durchlauf vergleicht alle $n - 1 = 5$ benachbarten Paare und tauscht keines; danach bricht das Verfahren ab. Weniger geht nicht, denn ob ein Array sortiert ist, kann man erst wissen, wenn man jedes benachbarte Paar geprüft hat.
 
@@ -496,34 +499,34 @@ Wie viele Vergleiche `a[i] > a[i + 1]` führt er aus?
 
 ```c
 typedef struct {
-    double links, rechts;   // Grenzen in m
-    double hoehe;           // Höhe in m
-} Zone;
+    char name[8];              // Bezeichnung, etwa "R1"
+    double ohm;                // Nennwert in Ohm
+} Widerstand;
 
-// absteigend nach Breite sortieren
-double b1 = z[i].rechts - z[i].links;
-double b2 = z[i + 1].rechts - z[i + 1].links;
-if (b1 < b2) {
-    Zone hilf = z[i];       // ganze Struktur tauschen
-    z[i] = z[i + 1];
-    z[i + 1] = hilf;
+// innere Schleife, aufsteigend nach Nennwert
+if (b[i].ohm > b[i + 1].ohm) {
+    Widerstand hilf = b[i];    // ganze Struktur tauschen
+    b[i] = b[i + 1];
+    b[i + 1] = hilf;
 }
 ```
 
+- Verglichen wird der Schlüssel, getauscht die ganze Struktur.
+
 ::: notes
-In der Praxis sortiert man selten bloße Zahlen, sondern Datensätze nach einem ihrer Werte, dem Sortierschlüssel. Mit Strukturen aus Termin 8 geht das ohne Umweg. Der Ausschnitt zeigt den inneren Teil von Bubble Sort für ein Array von Landezonen, absteigend sortiert nach der Breite. Der Vergleich verwendet die berechnete Breite jeder Zone, und weil die breiteste vorne stehen soll, wird bei `b1 < b2` getauscht statt bei `>`.
+In der Praxis sortiert man selten bloße Zahlen, sondern Datensätze nach einem ihrer Werte, dem Sortierschlüssel. Mit Strukturen aus Termin 8 geht das ohne Umweg. Der Ausschnitt zeigt den Rumpf der inneren Schleife von Bubble Sort für ein Array `b` von Widerständen, aufsteigend sortiert nach dem Nennwert. Verglichen wird nur die Komponente `ohm`.
 
-Getauscht wird die ganze Struktur. Das geht, weil Strukturen sich zuweisen lassen (Termin 8). Mit parallelen Arrays aus Termin 6 müsste man jedes der drei Arrays einzeln tauschen und dürfte keines vergessen; hier wandern linke und rechte Grenze und Höhe einer Zone automatisch gemeinsam. Für die drei Zonen 1000 bis 1300 m, 2500 bis 3500 m und 4300 bis 5500 m ergibt sich die Reihenfolge 4300 bis 5500 (1200 m breit), 2500 bis 3500 (1000 m) und 1000 bis 1300 (300 m), mit GCC 13.3 nachgeprüft.
+Getauscht wird dagegen die ganze Struktur. Das geht, weil sich Strukturen zuweisen lassen, einschließlich des enthaltenen `char`-Arrays (Termin 8). Tauschte man nur die Nennwerte, stünde danach der falsche Name neben jedem Wert. Mit parallelen Arrays aus Termin 6 müsste man jedes Array einzeln tauschen und dürfte keines vergessen; hier wandern Name und Wert automatisch gemeinsam. Aus R1 mit 10\ 000\ Ω, R2 mit 330\ Ω und R3 mit 4700\ Ω wird die Reihenfolge R2, R3, R1 (mit GCC 13.3 nachgeprüft).
 
-Bei großen Strukturen kostet jede Vertauschung drei Kopien der ganzen Struktur. Man sortiert dann oft nicht die Strukturen selbst, sondern ein Array ihrer Indizes und lässt die Strukturen an ihrem Platz. Das Prinzip bleibt dasselbe, nur der Tausch betrifft die Indizes. Für die wenigen Zonen eines Mars-Geländes ist das unerheblich.
+Bei großen Strukturen kostet jede Vertauschung drei Kopien der ganzen Struktur. Man sortiert dann oft nicht die Strukturen selbst, sondern ein Array ihrer Indizes und lässt die Strukturen an ihrem Platz. Das Prinzip bleibt dasselbe, nur der Tausch betrifft die Indizes. Bei einer Stückliste mit einigen Dutzend Bauteilen ist das unerheblich.
 :::
 
 ## Übung B: Bubble Sort protokollieren
 
-**Übungsblatt 9, Aufgabe 2 a–c** · Bearbeitung 12 min · Besprechung 6 min
+**Übungsblatt 9, Aufgabe 2 a–c** · Bearbeitung 12\ min · Besprechung 6\ min
 
 a) Array nach jedem Durchlauf, Vergleiche und Vertauschungen zählen
-b) Wie viele Durchläufe spart der vorzeitige Abbruch hier?
+b) Nach welchem Durchlauf greift der vorzeitige Abbruch, wie viele Vergleiche spart er, und wann keinen?
 c) Den Abbruch in eine gegebene Funktion einbauen
 
 Ohne Rechner, wie in der Klausur.
@@ -531,9 +534,9 @@ Ohne Rechner, wie in der Klausur.
 ::: notes
 *Ablauf:* Bearbeiten Sie a) bis c) einzeln. Protokollieren Sie in a) wie auf der Folie „Alle Durchläufe“ das Array nach jedem Durchlauf und die Anzahl der Vergleiche und Vertauschungen je Durchlauf.
 
-*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Das Array auf dem Blatt hat sieben Elemente; ohne Abbruch braucht Bubble Sort $\frac{7 \cdot 6}{2} = 21$ Vergleiche. Mit vorzeitigem Abbruch ist er früher fertig, und b) fragt, wie viele Durchläufe und Vergleiche das spart. In c) wird eine Variable `getauscht` vor der inneren Schleife auf 0 gesetzt, beim Tausch auf 1, und nach der inneren Schleife beendet `break` die äußere, wenn sie 0 geblieben ist.
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Das Array auf dem Blatt hat sieben Elemente; ohne Abbruch braucht Bubble Sort $\frac{7 \cdot 6}{2} = 21$ Vergleiche. In b) tauscht Durchlauf 3 nichts mehr; das Verfahren endet nach $6 + 5 + 4 = 15$ Vergleichen und spart 6. Keinen Vergleich spart der Abbruch, wenn vor einem Element mindestens fünf größere stehen, zum Beispiel wenn das kleinste ganz hinten steht: Es rückt je Durchlauf nur eine Stelle nach vorn. In c) wird eine Variable `getauscht` vor der inneren Schleife auf 0 gesetzt, beim Tausch auf 1, und nach der inneren Schleife beendet `break` die äußere, wenn sie 0 geblieben ist.
 
-*Typische Fehler:* in a) nach jedem einzelnen Tausch eine Zeile schreiben statt nach jedem Durchlauf; die Vergleiche des letzten Durchlaufs ohne Tausch vergessen, obwohl gerade er den Abbruch auslöst; in c) `getauscht = 0` außerhalb der äußeren Schleife, sodass der Abbruch nie greift, oder `break` in der inneren Schleife.
+*Typische Fehler:* in a) nach jedem einzelnen Tausch eine Zeile schreiben statt nach jedem Durchlauf; die Vergleiche des letzten Durchlaufs ohne Tausch vergessen, obwohl gerade er den Abbruch auslöst; in c) `getauscht = 0` außerhalb der äußeren Schleife, sodass die Variable nach dem ersten Tausch 1 bleibt und der Abbruch nicht mehr greift (an einem schon sortierten Array fällt das nicht auf), oder `break` in der inneren Schleife.
 :::
 
 ## Aufwand
@@ -543,14 +546,14 @@ Ohne Rechner, wie in der Klausur.
 **Jetzt:** Wie vergleicht man Verfahren für große $n$, und warum zählt man Vergleiche statt Sekunden?
 
 ::: notes
-In den beiden ersten Abschnitten haben Sie für jedes Verfahren die Vergleiche im schlechtesten Fall gezählt. Dieser Abschnitt stellt die Ergebnisse nebeneinander und fragt, was sie für große Datenmengen bedeuten. Zuerst klären wir, warum gemessene Laufzeiten für diesen Vergleich ungeeignet sind. Dann sehen Sie, wie unterschiedlich schnell die drei Formeln wachsen, und lernen mit der O-Notation eine kurze Schreibweise dafür kennen. Zum Schluss lesen Sie den Aufwand direkt am Code ab. Übung C wendet das auf eine Entscheidung zwischen drei Verfahren an.
+In den beiden ersten Abschnitten haben Sie für jedes Verfahren die Vergleiche im schlechtesten Fall gezählt. Den Aufwand in Abhängigkeit von der Eingabegröße nennt man auch Komplexität; unter diesem Stichwort hat Termin 4 das Thema angekündigt. Im Kurs verwenden wir das Wort Aufwand. Dieser Abschnitt stellt die Ergebnisse nebeneinander und fragt, was sie für große Datenmengen bedeuten. Zuerst klären wir, warum gemessene Laufzeiten für diesen Vergleich ungeeignet sind. Dann sehen Sie, wie unterschiedlich schnell die drei Formeln wachsen, und lernen mit der O-Notation eine kurze Schreibweise dafür kennen. Zum Schluss lesen Sie den Aufwand direkt am Code ab. Übung C wendet das auf eine Entscheidung zwischen drei Verfahren an.
 :::
 
 ## Warum nicht in Sekunden?
 
 - Die Laufzeit hängt vom Rechner, vom Compiler, von seinen Optionen und von der übrigen Last ab.
 - Eine Messung gilt nur für die gemessene Eingabe.
-- Gezählte Vergleiche hängen nur vom Verfahren und von $n$ ab.
+- Die Vergleiche im schlechtesten Fall hängen nur vom Verfahren und von $n$ ab.
 
 Gemessene Laufzeiten ersetzen keine Aufwandsanalyse.
 
@@ -559,7 +562,7 @@ Man könnte zwei Verfahren einfach messen und das schnellere nehmen. Dagegen spr
 
 Schwerer wiegt, dass eine Messung nur für die gemessene Eingabe gilt. Wer Bubble Sort an einem fast sortierten Array misst, sieht den vorzeitigen Abbruch und hält das Verfahren für schnell. Bei einem absteigend sortierten Array derselben Größe sieht das ganz anders aus. Was mit einer Million Elementen geschieht, verrät eine Messung mit tausend Elementen ebenfalls nicht.
 
-Gezählte Vergleiche haben diese Schwächen nicht. Sie hängen nur vom Verfahren und von $n$ ab, gelten auf jedem Rechner und lassen sich für den schlechtesten Fall vorab bestimmen. Deshalb gilt im Kurs: Gemessene Laufzeiten ersetzen keine Aufwandsanalyse. Messungen sind nützlich, um eine Analyse zu bestätigen oder um zwischen Verfahren gleichen Aufwands zu entscheiden; Termin 10 kommt beim Testen darauf zurück.
+Die Anzahl der Vergleiche im schlechtesten Fall hat diese Schwächen nicht. Sie hängt nur vom Verfahren und von $n$ ab, gilt auf jedem Rechner und lässt sich vorab bestimmen. Deshalb gilt im Kurs: Gemessene Laufzeiten ersetzen keine Aufwandsanalyse. Messungen sind nützlich, um eine Analyse zu bestätigen oder um zwischen Verfahren gleichen Aufwands zu entscheiden.
 :::
 
 ## Wie schnell wächst der Aufwand?
@@ -567,21 +570,21 @@ Gezählte Vergleiche haben diese Schwächen nicht. Sie hängen nur vom Verfahren
 | $n$ | binäre Suche | lineare Suche | Bubble Sort |
 |---:|---:|---:|---:|
 | 10 | 4 | 10 | 45 |
-| 1 000 | 10 | 1 000 | 499 500 |
-| 1 000 000 | 20 | 1 000 000 | rund $5 \cdot 10^{11}$ |
-| bei 1 µs je Vergleich, $n = 10^6$ | 20 µs | 1 s | rund 5,8 Tage |
+| 1\ 000 | 10 | 1\ 000 | 499\ 500 |
+| 1\ 000\ 000 | 20 | 1\ 000\ 000 | rund $5 \cdot 10^{11}$ |
+| größtes $n$ in 1\ ms bei 1\ µs je Vergleich | praktisch unbegrenzt | 1\ 000 | 45 |
 
 ::: notes
 Die Tabelle stellt die drei Formeln für wachsende $n$ nebeneinander. Bei zehn Elementen sind alle Verfahren schnell genug; die Unterschiede sind kleiner als die Zeit, die das Programm zum Starten braucht. Bei tausend Elementen braucht Bubble Sort schon eine halbe Million Vergleiche. Bei einer Million Elementen wird der Unterschied dramatisch: Die binäre Suche braucht 20 Vergleiche, die lineare Suche eine Million, Bubble Sort rund 500 Milliarden. Die Zahlen sind aus den Formeln berechnet: $\frac{10^6 \cdot (10^6 - 1)}{2} = 499\,999\,500\,000$.
 
-Die letzte Zeile rechnet das in Zeit um, unter der Annahme, dass ein Vergleich eine Mikrosekunde dauert, was für einen einfachen Mikrocontroller realistisch ist. Die binäre Suche ist nach 20 Mikrosekunden fertig, die lineare nach einer Sekunde, Bubble Sort nach knapp sechs Tagen. Ein tausendmal schnellerer Rechner macht daraus gut acht Minuten; das Verfahren bleibt der entscheidende Faktor. Damit ist die zweite Fehlvorstellung aus der Einstiegsfrage widerlegt: Schnelle Rechner verschieben die Grenze, aber sie heben den Unterschied zwischen Verfahren nicht auf.
+Die letzte Zeile dreht die Frage um: Wie viele Elemente schafft ein Mikrocontroller in einem Regelzyklus von 1\ ms, wenn ein Vergleich 1\ µs dauert (didaktische Annahme)? Das sind 1000 Vergleiche. Sie reichen für eine lineare Suche in 1000 Werten, mit Bubble Sort aber nur für 45 Werte, denn 45 Werte brauchen 990 Vergleiche und 46 schon 1035. Ein tausendmal schnellerer Rechner schafft in derselben Zeit linear 1\ 000\ 000 Werte, mit Bubble Sort nur 1414, also rund 31-mal so viele statt tausendmal. Damit ist die zweite Fehlvorstellung aus der Einstiegsfrage widerlegt: Schnelle Rechner verschieben die Grenze, aber sie heben den Unterschied zwischen Verfahren nicht auf.
 
 Lesen Sie die Tabelle auch spaltenweise. Wird $n$ tausendmal größer, braucht die binäre Suche 10 Vergleiche mehr, die lineare Suche tausendmal so viele, Bubble Sort eine Million mal so viele. Dieses Wachstumsverhalten, nicht der Wert für ein einzelnes $n$, beschreibt ein Verfahren.
 :::
 
 ## O-Notation: obere Schranke für das Wachstum
 
-| Klasse | wächst wie | Beispiel | $n$ doppelt so groß |
+| Klasse | wächst höchstens | Beispiel | $n$ doppelt so groß |
 |---|---|---|---|
 | $O(1)$ | konstant | Zugriff `a[i]` | gleich |
 | $O(\log n)$ | logarithmisch | binäre Suche | ein Schritt mehr |
@@ -591,46 +594,46 @@ Lesen Sie die Tabelle auch spaltenweise. Wird $n$ tausendmal größer, braucht d
 $\frac{n(n-1)}{2} = \frac{1}{2}n^2 - \frac{1}{2}n$: Konstanten und kleinere Terme fallen weg, also $O(n^2)$.
 
 ::: notes
-Für das Wachstumsverhalten gibt es eine kurze Schreibweise, die O-Notation, nach dem Mathematiker Landau auch Landau-Notation genannt. $O(f(n))$ bedeutet, dass der Aufwand für große $n$ höchstens so schnell wächst wie $f(n)$, bis auf einen konstanten Faktor. Die O-Notation ist also eine obere Schranke. Sie lässt bewusst Details weg: Ob ein Verfahren $\frac{1}{2}n^2$ oder $3n^2$ Vergleiche braucht, ist für das Wachstum gleich; beide sind $O(n^2)$. Auch Terme, die langsamer wachsen, wie das $-\frac{1}{2}n$ bei Bubble Sort, fallen weg, weil sie für große $n$ keine Rolle spielen.
+Für das Wachstumsverhalten gibt es eine kurze Schreibweise, die O-Notation, nach dem Mathematiker Landau auch Landau-Notation genannt. $O(f(n))$ bedeutet, dass der Aufwand für große $n$ höchstens so schnell wächst wie $f(n)$, bis auf einen konstanten Faktor. Die O-Notation ist also eine obere Schranke. Angegeben wird üblicherweise die kleinste passende Klasse: Als obere Schranke gilt für die lineare Suche auch $O(n^2)$, gefragt ist aber $O(n)$. Sie lässt bewusst Details weg: Ob ein Verfahren $\frac{1}{2}n^2$ oder $3n^2$ Vergleiche braucht, ist für das Wachstum gleich; beide sind $O(n^2)$. Auch Terme, die langsamer wachsen, wie das $-\frac{1}{2}n$ bei Bubble Sort, fallen weg, weil sie für große $n$ keine Rolle spielen.
 
-Die Tabelle zeigt die vier Klassen, die Ihnen in diesem Kurs begegnen. Ein Arrayzugriff `a[i]` kostet unabhängig von der Größe des Arrays immer gleich viel, er ist $O(1)$; das ist die Adressrechnung aus Termin 6. Die binäre Suche ist $O(\log n)$, die lineare Suche und die Minimumsuche $O(n)$, Bubble Sort $O(n^2)$. Die rechte Spalte gibt eine Faustregel, die man sich leicht merken kann: Was passiert, wenn man $n$ verdoppelt?
+Die Tabelle zeigt die vier Klassen, die Ihnen in diesem Kurs begegnen. Ein Arrayzugriff `a[i]` kostet unabhängig von der Größe des Arrays immer gleich viel, er ist $O(1)$; das ist die Adressrechnung aus Termin 6. Die binäre Suche ist $O(\log n)$, die lineare Suche und die Minimumsuche $O(n)$, Bubble Sort $O(n^2)$. Die Basis des Logarithmus lässt man weg, weil sich Logarithmen verschiedener Basis nur um einen konstanten Faktor unterscheiden. Die rechte Spalte gibt eine Faustregel, die man sich leicht merken kann: Was passiert, wenn man $n$ verdoppelt?
 
-Die O-Notation ist eine Grundidee, keine vollständige Theorie; die genaue Definition und weitere Klassen wie $O(n \log n)$ für gute Sortierverfahren oder $O(2^n)$ für das Durchprobieren aller Kombinationen folgen in Informatik II. Für die Klausur genügt: Vergleiche im schlechtesten Fall zählen, die Klasse angeben und wissen, was sie für große $n$ bedeutet.
+Die O-Notation ist eine Grundidee, keine vollständige Theorie; die genaue Definition und weitere Klassen wie $O(n \log n)$ für gute Sortierverfahren oder $O(2^n)$ für das Durchprobieren aller Kombinationen gehen über diesen Kurs hinaus. Für die Klausur genügt: Vergleiche im schlechtesten Fall zählen, die Klasse angeben und wissen, was sie für große $n$ bedeutet.
 :::
 
 ## Aufwand am Code ablesen
 
 | Code | Vergleiche im schlechtesten Fall | Klasse |
-|---|---|---|
+|----------|-------|----|
 | eine Schleife über alle $n$ Elemente | $n$ | $O(n)$ |
-| zwei geschachtelte Schleifen über alle Paare | $\frac{n(n-1)}{2}$ | $O(n^2)$ |
+| zwei verschachtelte Schleifen über alle Paare | $\frac{n(n-1)}{2}$ | $O(n^2)$ |
 | Schleife, die den Bereich jedes Mal halbiert | $\lfloor \log_2 n \rfloor + 1$ | $O(\log n)$ |
 | zwei Schleifen nacheinander | $n + n = 2n$ | $O(n)$ |
 
 ::: notes
-Oft lässt sich der Aufwand direkt am Aufbau des Codes ablesen. Eine Schleife, die jedes Element einmal betrachtet und darin einen Vergleich ausführt, braucht $n$ Vergleiche; das ist die lineare Suche oder die Minimumsuche. Zwei geschachtelte Schleifen, bei denen die innere für jeden Durchlauf der äußeren läuft, multiplizieren ihre Anzahlen. Läuft die innere wie bei Bubble Sort über alle noch nicht betrachteten Paare, ergibt sich die Summe $\frac{n(n-1)}{2}$, also quadratischer Aufwand. Dasselbe gilt, wenn man prüft, ob in einem Array zwei gleiche Werte vorkommen, indem man jedes Element mit jedem späteren vergleicht.
+Oft lässt sich der Aufwand direkt am Aufbau des Codes ablesen. Eine Schleife, die jedes Element einmal betrachtet und darin einen Vergleich ausführt, braucht $n$ Vergleiche; das ist die lineare Suche oder die Minimumsuche. Zwei verschachtelte Schleifen, bei denen die innere für jeden Durchlauf der äußeren läuft, multiplizieren ihre Anzahlen. Läuft die innere wie bei Bubble Sort über alle noch nicht betrachteten Paare, ergibt sich die Summe $\frac{n(n-1)}{2}$, also quadratischer Aufwand. Das gilt für jedes Verfahren, das alle Paare von Elementen betrachtet, nicht nur für das Sortieren.
 
-Eine Schleife, die ihren Bereich jedes Mal halbiert, braucht nur logarithmisch viele Durchläufe; das ist die binäre Suche, aber auch jede Schleife wie `while (n > 1) { n = n / 2; }`. Zwei Schleifen nacheinander addieren ihren Aufwand, statt ihn zu multiplizieren: Erst das Minimum und dann das Maximum zu suchen, kostet $2n$ Vergleiche und bleibt linear.
+Eine Schleife, die ihren Bereich jedes Mal halbiert, braucht nur logarithmisch viele Durchläufe; das ist die binäre Suche, aber auch jede Schleife wie `while (n > 1) { n = n / 2; }`. Zwei Schleifen nacheinander addieren ihren Aufwand, statt ihn zu multiplizieren: Erst nach einem Wert und danach nach einem zweiten zu suchen, kostet höchstens $2n$ Vergleiche und bleibt linear.
 
 Diese Faustregeln ersetzen nicht das Zählen, sie helfen beim Abschätzen. Vorsicht ist geboten, wenn eine Schleife vorzeitig mit `return` oder `break` endet oder wenn ihre Grenze nicht $n$, sondern ein anderer Wert ist. Dann zählt man die Durchläufe im schlechtesten Fall wie in Übung B. Aufgabe 5 des Übungsblatts übt das an weiteren Schleifen.
 :::
 
 ## Übung C: Ein Verfahren wählen
 
-**Übungsblatt 9, Aufgabe 3 a–c** · Bearbeitung 8 min · Besprechung 5 min
+**Übungsblatt 9, Aufgabe 3 a–c** · Bearbeitung 8\ min · Besprechung 5\ min
 
-Ein Datenlogger hat 1000 Messwerte. Drei Verfahren zur Beantwortung vieler Suchanfragen:
+200 unsortierte Messwerte, $k$ Suchanfragen. Zur Wahl: (1) jedes Mal linear suchen, (2) einmal sortieren, dann binär suchen, (3) einmal sortieren, dann linear suchen
 
-a) Vergleiche je Verfahren für eine Anfrage und für $k$ Anfragen
+a) Vergleiche je Verfahren als Formel in $n$ und $k$, dann für $n = 200$
 b) Ab wie vielen Anfragen lohnt sich das Sortieren?
-c) Wahl begründen
+c) Wahl für 10 und für 10\ 000 Anfragen begründen; wann wäre sie falsch?
 
 ::: notes
 *Ablauf:* Bearbeiten Sie a) bis c) einzeln oder zu zweit. Schreiben Sie für jedes Verfahren eine Formel für die Vergleiche bei $k$ Anfragen auf, bevor Sie Zahlen einsetzen.
 
-*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Die drei Verfahren sind: jede Anfrage linear suchen; einmal mit Bubble Sort sortieren und dann binär suchen; einmal sortieren und dann linear suchen. Für $n = 1000$ und $k$ Anfragen kostet das erste $1000k$ Vergleiche, das zweite $499\,500 + 10k$, das dritte $499\,500 + 1000k$ und ist damit nie besser als das erste. Das Sortieren lohnt sich ab $k = 505$ Anfragen. Die Begründung in c) muss die Annahmen nennen: schlechtester Fall, Kostenmodell Vergleiche, keine Änderung der Messwerte zwischen den Anfragen.
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Für $n = 200$ und $k$ Anfragen kostet Verfahren 1 im schlechtesten Fall $200k$ Vergleiche, Verfahren 2 $19\,900 + 8k$ und Verfahren 3 $19\,900 + 200k$; Verfahren 3 ist damit nie besser als Verfahren 1. Das Sortieren lohnt sich ab $k = 104$ Anfragen. Für 10 Anfragen ist Verfahren 1 günstiger (2000 gegenüber 19\ 980 Vergleichen), für 10\ 000 Anfragen Verfahren 2 (99\ 900 gegenüber 2\ 000\ 000). Die Begründung in c) stützt sich auf die Vergleiche im schlechtesten Fall und setzt voraus, dass sich die Messwerte zwischen den Anfragen nicht ändern.
 
-*Typische Fehler:* das Sortieren bei jeder Anfrage erneut einrechnen; Verfahren 3 für sinnvoll halten, weil „sortiert besser ist“; in b) eine Zeitmessung statt einer Rechnung vorschlagen; in c) eine Wahl ohne Annahmen über die Zahl der Anfragen treffen.
+*Typische Fehler:* das Sortieren bei jeder Anfrage erneut einrechnen; Verfahren 3 für sinnvoll halten, weil „sortiert besser ist“; in b) eine Zeitmessung statt einer Rechnung vorschlagen; in c) eine Wahl ohne Bezug auf die Anzahl der Anfragen treffen.
 :::
 
 ## Zusammenfassung
@@ -639,29 +642,31 @@ c) Wahl begründen
 - Lineare Suche: jedes Array, Index oder −1, $n$ Vergleiche im schlechtesten Fall
 - Minimum unter Bedingung: Startwert −1 für „noch kein Kandidat“
 - Binäre Suche: nur sortiert; `l <= r`, `m ± 1`; $\lfloor \log_2 n \rfloor + 1$ Vergleiche
-- Bubble Sort: Nachbarn tauschen; $\frac{n(n-1)}{2}$ Vergleiche; vorzeitiger Abbruch hilft nur im besten Fall
-- Korrektheit mit Schleifeninvariante, Terminierung über schrumpfenden Bereich
+- Bubble Sort: Nachbarn tauschen; $\frac{n(n-1)}{2}$ Vergleiche; vorzeitiger Abbruch hilft nicht im schlechtesten Fall
+- Korrektheit mit Schleifeninvariante, Terminierung mit abnehmender Größe
 - Aufwand: Eingabegröße, Kostenmodell, schlechtester Fall; $O(1)$, $O(\log n)$, $O(n)$, $O(n^2)$
 :::
 
 ::: notes
 Fassen wir zusammen. Die lineare Suche funktioniert in jedem Array und liefert den Index des ersten Treffers oder −1; im schlechtesten Fall braucht sie $n$ Vergleiche. Ihre Variante, das Minimum unter einer Bedingung, beginnt mit −1 für „noch kein Kandidat“ und nutzt die Kurzschlussauswertung. Die binäre Suche setzt sortierte Daten voraus und halbiert mit jedem Vergleich den Suchbereich; sie braucht höchstens $\lfloor \log_2 n \rfloor + 1$ Vergleiche, für eine Million Elemente 20. Ihre Grenzen müssen genau stimmen: Schleife mit `l <= r`, neue Grenzen `m + 1` und `m - 1`.
 
-Bubble Sort vertauscht benachbarte Elemente, die falsch herum stehen, und braucht $\frac{n(n-1)}{2}$ Vergleiche. Der vorzeitige Abbruch beendet das Verfahren, sobald ein Durchlauf nichts mehr tauscht; das verbessert den besten Fall, nicht den schlechtesten. Dass das Ergebnis sortiert ist, begründet die Schleifeninvariante „nach $k$ Durchläufen stehen die $k$ größten Elemente endgültig am Ende“. Dass die binäre Suche terminiert, begründet der Suchbereich, der in jedem Schritt kleiner wird.
+Bubble Sort vertauscht benachbarte Elemente, wenn das linke größer ist als das rechte, und braucht $\frac{n(n-1)}{2}$ Vergleiche. Der vorzeitige Abbruch beendet das Verfahren, sobald ein Durchlauf nichts mehr tauscht; das verbessert den besten Fall, nicht den schlechtesten; dazwischen spart er je nach Eingabe Vergleiche. Dass das Ergebnis sortiert ist, begründet die Schleifeninvariante „nach $k$ Durchläufen stehen die $k$ größten Elemente endgültig am Ende“. Dass die binäre Suche terminiert, begründet der Suchbereich, der in jedem Schritt kleiner wird.
 
 Den Aufwand eines Verfahrens gibt man als Anzahl der Vergleiche im schlechtesten Fall in Abhängigkeit von $n$ an, und man nennt dabei immer Eingabegröße, Kostenmodell und Fall. Die O-Notation fasst das Wachstum zusammen. Gemessene Laufzeiten ersetzen keine Aufwandsanalyse.
 :::
 
 ## Selbststudium bis Termin 10
 
-Übungsblatt 9, Aufgaben 4 und 5 (ca. 60 min auf Papier, 15 min am Rechner):
+Übungsblatt 9, Aufgaben 2 d), 4 und 5 (ca. 65\ min auf Papier, 15\ min am Rechner):
 
-- 4 Kennlinie eines NTC-Widerstands: Intervall mit binärer Suche finden, linear interpolieren
-- 5 Vergleiche in gegebenen Schleifen zählen und die Klasse angeben
+- 2 d) Messwerte absteigend sortieren und begründen
+- 4 Kennlinie: binär suchen, linear interpolieren
+- 5 Aufwand am Code ablesen
+- 6 (Vertiefung, ca. 20\ min) Stapel und Queue als Array
 - Vor Labor 9: eigene Dateien aus Labor 8 bereithalten, Vorbereitung im Laborblatt
 
 ::: notes
-Wie die bisherigen Übungsblätter enthält Übungsblatt 9 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie in der Vorlesung bearbeitet. Aufgabe 4 verbindet die binäre Suche mit einer typischen Aufgabe eingebetteter Software: Ein Steuergerät kennt die Kennlinie eines Temperatursensors als Tabelle von Stützstellen und soll zu einem gemessenen Widerstand die Temperatur bestimmen. Dazu sucht es binär das passende Intervall und interpoliert linear. In Aufgabe 5 zählen Sie Vergleiche in kurzen Codeausschnitten und geben die Aufwandsklasse an. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
+Wie die bisherigen Übungsblätter enthält Übungsblatt 9 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie bis auf 2 d) in der Vorlesung bearbeitet. In Aufgabe 2 d) schreiben Sie selbst eine Sortierfunktion für ein Array von Strukturen und begründen mit einer angepassten Schleifeninvariante, dass sie richtig sortiert. Aufgabe 4 verbindet die binäre Suche mit einer typischen Aufgabe eingebetteter Software: Ein Steuergerät kennt die Kennlinie eines Temperatursensors als Tabelle von Stützstellen und soll zu einem gemessenen Widerstand die Temperatur bestimmen. Dazu sucht es binär das passende Intervall und interpoliert linear. In Aufgabe 5 zählen Sie Vergleiche in kurzen Codeausschnitten und geben die Aufwandsklasse an. Die Vertiefung in Aufgabe 6 stellt zwei verbreitete Datenstrukturen vor, den Stapel und die Queue. Den Stapel hat Termin 5 bei den Stack-Frames angekündigt; die Queue ist mit dem Ringpuffer aus Labor 8 verwandt. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
 
 Mit Labor 9 beginnt die bewertete Projektarbeit, und ab dort arbeiten Sie einzeln. Das Laborpaket enthält keinen Aufholstand mehr; halten Sie Ihre eigenen Dateien aus Labor 8 bereit und prüfen Sie sie mit der Vorbereitung im Laborblatt. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
@@ -675,7 +680,7 @@ Mit Labor 9 beginnt die bewertete Projektarbeit, und ab dort arbeiten Sie einzel
 **… → Strukturen und Automaten → Algorithmen → Qualität und Hardwarenähe → …**
 
 ::: notes
-Im Labor dieser Woche beginnt die bewertete Projektarbeit. Nach einem kurzen eigenständigen Programm, einer Fußgängerampel als Automat, bauen Sie Ihre Steuerung zu einem Zustandsautomaten mit den Phasen Suche, Reiseflug und Landung um. In der Phase Suche wählt sie mit einer Minimumsuche aus dem heutigen Termin die nächstgelegene Landezone, die breit genug ist. Die Phase Reiseflug arbeiten Sie in Labor 10 aus.
+Im Labor dieser Woche beginnt die bewertete Projektarbeit. Nach einem kurzen eigenständigen Programm, einer Fußgängerampel als Automat, bauen Sie Ihre Steuerung zu einem Zustandsautomaten mit den Phasen Suche, Reiseflug und Landung um. In der Phase Suche wählt sie mit einer Minimumsuche aus dem heutigen Termin die nächstgelegene Landezone. Die Phase Reiseflug arbeiten Sie in Labor 10 aus.
 
 Termin 10 wendet sich der Qualität und der Hardwarenähe zu. Sie lernen, Programme systematisch mit Randwerten zu testen, also genau dort, wo binäre Suche und Bubble Sort heute ihre Fallstricke hatten. Dazu kommen Bitoperationen, mit denen man einzelne Bits in Registern von Mikrocontrollern setzt und abfragt, und Konstanten mit `#define`. Beides brauchen Sie in Labor 10 für Abstimmparameter und Warnungen Ihrer Steuerung.
 :::
