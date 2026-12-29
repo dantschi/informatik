@@ -215,6 +215,23 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Blackbox | Speicher der letzten 50 s eines Flugs als Ringpuffer aus Strukturen, nach dem Flug als CSV ausgegeben | Flugschreiber; flight recorder | `blackbox[500]` | L8 |
 | Sondenzustand | Struktur mit den Messgrößen der Sonde zu einem Zeitpunkt (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand, Schub); nicht zu verwechseln mit dem Zustand eines Zustandsautomaten | — | `Sondenzustand` in `steuerung.h` | L8 |
 
+## Algorithmen
+
+| Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
+|--------------------|----------------------|----------------------------------|---------|------------|
+| Algorithmus | Eindeutige Handlungsvorschrift aus endlich vielen Schritten, die zu einer zulässigen Eingabe eine Ausgabe liefert; ein Programm ist eine mögliche Formulierung | Verfahren; algorithm | — | T9 |
+| Lineare Suche | Vergleicht die Elemente der Reihe nach bis zum Treffer oder Ende; braucht keine Sortierung, $n$ Vergleiche im schlechtesten Fall | sequenzielle Suche; linear search | Ergebnis Index oder −1 | T9; Vorstufe T6, L6 |
+| Binäre Suche | Halbiert den Suchbereich mit jedem Vergleich; Vorbedingung: sortierte Daten; höchstens $\lfloor \log_2 n \rfloor + 1$ Vergleiche | binary search | `while (l <= r)`, `m = l + (r - l) / 2` | T9 |
+| Suchbereich | Teil des Arrays, in dem der gesuchte Wert noch stehen kann; bei der binären Suche die Indizes `l` bis `r` einschließlich | search range | `l`, `r` | T9 |
+| Bubble Sort | Sortierverfahren, das benachbarte Elemente in falscher Reihenfolge tauscht; $\frac{n(n-1)}{2}$ Vergleiche ohne vorzeitigen Abbruch | — | zwei geschachtelte `for`-Schleifen | T9 |
+| Durchlauf | Bei Sortierverfahren ein Gang der äußeren Schleife über den noch nicht sortierten Teil; bei Schleifen allgemein eine Ausführung des Rumpfs | pass; Iteration | — | T4, T9 |
+| Schleifeninvariante | Aussage, die vor bzw. nach jedem Schleifendurchlauf gilt; dient der Begründung der Korrektheit | loop invariant | — | T9 |
+| Terminierung | Eigenschaft, nach endlich vielen Schritten zu enden; bei Schleifen begründet durch eine Größe, die in jedem Durchlauf abnimmt | termination | — | T9; Endlosschleife T4 |
+| Aufwand | Anzahl der Schritte eines Verfahrens in Abhängigkeit von der Eingabegröße $n$; immer mit Kostenmodell und betrachtetem Fall angeben. Nicht gleichbedeutend mit gemessener Laufzeit | Komplexität; complexity, cost | — | T9 |
+| Kostenmodell | Festlegung, was als ein Schritt zählt; im Kurs Vergleiche mit Elementen des Arrays, ein Durchlauf der binären Suche zählt als ein Vergleich | cost model | — | T9 |
+| Schlechtester Fall | Eingabe, die für gegebenes $n$ den größten Aufwand verursacht; Gegenstück: bester Fall | worst case; best case | — | T9 |
+| O-Notation | Obere Schranke für das Wachstum des Aufwands ohne konstante Faktoren und langsamer wachsende Terme; im Kurs $O(1)$, $O(\log n)$, $O(n)$, $O(n^2)$ | Landau-Notation; big O | — | T9 |
+
 ## Qualität und Ausblick
 
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |

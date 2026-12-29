@@ -72,11 +72,11 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 6 | Arrays & Strings | 10 | 10 | 64 | 46 | 5 | 135 |
 | 7 | Zeiger (Pointers) Teil I | 10 | 10 | 60 | 50 | 5 | 135 |
 | 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
-| 9 | Algorithmen | 10 | 10 | 50 | 55 | 10 | 135 |
+| 9 | Algorithmen | 10 | 10 | 61 | 49 | 5 | 135 |
 | 10 | Qualität & Hardwarenähe | 10 | 10 | 60 | 45 | 10 | 135 |
 | 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **677** | **593** | **105** | **1620** |
+| | **Gesamt** | **125** | **120** | **688** | **587** | **100** | **1620** |
 
 1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
@@ -342,7 +342,8 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 9 – Algorithmen
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 50 · Übungen 55 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/09_algorithmen.qmd) (35 Folien), [Übungsblatt 9](labs/uebungen/lab_09_algorithmen.qmd), [Quiz zu Termin 9](quizacademy/termin_09.csv) (Einsatz zu Beginn von Termin 10)
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 61 · Übungen 49 · Abschluss 5 min
 - **Inhalte:** Suchen (linear, binär); einfaches Sortieren (Bubble Sort); Komplexität (Grundidee)
 - **Projektbezug:** Navigation: einen Algorithmus schreiben, der im Array `terrain[]` den optimalen Landeplatz findet (Minimum- bzw. Maximumsuche)
 - **Lernziele:** Die Studierenden können
@@ -353,10 +354,13 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Auflösung: (a) bis zu 1 000 000. (b) Mit binärer Suche höchstens 20 Einträge, weil jeder Vergleich den Suchbereich halbiert: $\lfloor \log_2 1\,000\,000 \rfloor + 1 = 19 + 1 = 20$. Unsortiert bleibt nur die lineare Suche. Kostenmodell: Anzahl der betrachteten Einträge im schlechtesten Fall.
   - Typische Fehlvorstellungen: „Geschickt“ heiße 500 000; bei schnellen Rechnern sei der Unterschied unerheblich.
 - **Theorie mit eingestreuten Übungen:**
-  1. Lineare Suche, Minimum und Maximum, binäre Suche mit Vorbedingung, Grenzen und Terminierung; Auflösung der Einstiegsfrage (20 min) → Übung A: Binäre Suche von Hand an einem sortierten Array mit 15 Elementen durchführen, auch erfolglos; Anzahl der Vergleiche angeben (20 min)
-  2. Bubble Sort, Schleifeninvariante (nach $k$ Durchläufen stehen die $k$ größten Elemente am Ende in endgültiger Reihenfolge), vorzeitiger Abbruch (15 min) → Übung B: Durchläufe protokollieren, Vergleiche zählen, vorzeitigen Abbruch ergänzen (20 min)
-  3. Aufwand als Anzahl der Vergleiche im schlechtesten Fall: $n$, $\lfloor \log_2 n \rfloor + 1$ und $n(n-1)/2$; Grundidee der O-Notation als obere Schranke (15 min) → Übung C: Drei Verfahren für $n = 1000$ vergleichen und eine Wahl begründen (15 min)
-- **Fachliche Festlegungen:** Bei Aufwandsangaben stets Eingabegröße, Kostenmodell (Vergleiche) und betrachteten Fall (schlechtester Fall) nennen. Gemessene Laufzeiten ersetzen keine Aufwandsanalyse.
+  1. Algorithmusbegriff, lineare Suche mit Ergebnis Index oder −1, Vergleiche zählen (bester und schlechtester Fall, Kostenmodell), Minimum unter einer Bedingung, binäre Suche (Idee, Schritt für Schritt, C-Code, Grenzen und Terminierung), Kurzfrage zu unsortierten Daten, Höchstzahl der Vergleiche; Auflösung der Einstiegsfrage (24 min) → Übung A: Binäre Suche von Hand an einem sortierten Array mit 15 Elementen, erfolgreich und erfolglos, Einfügestelle ablesen; Höchstzahl der Vergleiche für 15 und 16 Elemente begründen (18 min)
+  2. Bubble Sort (Idee, Durchläufe, C-Code), Korrektheit mit Schleifeninvariante (nach $k$ Durchläufen stehen die $k$ größten Elemente am Ende in endgültiger Reihenfolge), vorzeitiger Abbruch, Kurzfrage zum besten Fall, Strukturen sortieren (18 min) → Übung B: Durchläufe protokollieren, Vergleiche zählen, eine Eingabe ohne Ersparnis angeben, vorzeitigen Abbruch ergänzen (18 min)
+  3. Warum nicht in Sekunden, Wachstum von $\lfloor \log_2 n \rfloor + 1$, $n$ und $\frac{n(n-1)}{2}$ im Vergleich, Grundidee der O-Notation als obere Schranke, Aufwand am Code ablesen (14 min) → Übung C: Drei Verfahren für 1000 Messwerte und $k$ Suchanfragen vergleichen, Schwelle berechnen und eine Wahl begründen (13 min)
+- **Bezug zu den Vorjahresfolien:** Übernommen sind Ideen, nicht Texte oder Bilder: Eigenschaften eines Algorithmus, schrumpfender Suchbereich der binären Suche, Vergleichstabelle für wachsende $n$, die Frage, warum Sekunden kein Maß sind, und das Verdoppeln von $n$ als Merkhilfe für die O-Notation. Berechenbarkeit und Turingmaschine, weitere Algorithmenklassen sowie exponentieller Aufwand entfallen.
+- **Zeitreserve:** Bei Zeitmangel werden „Was ist ein Algorithmus?“ und „Strukturen sortieren“ nur kurz gezeigt; im Notfall geht Übung C ins Selbststudium, weil das Übungsblatt sie vollständig enthält.
+- **Selbststudium:** Übungsblatt 9, Aufgabe 4 (Kennlinie eines NTC-Widerstands: Intervall mit angepasster binärer Suche, lineare Interpolation) und 5 (Aufwand an vier Codeausschnitten ablesen, Aufwand und Korrektheit unterscheiden), zusammen etwa 60 min auf Papier und 15 min am Rechner; vor Labor 9 die eigenen Dateien aus Labor 8 bereithalten
+- **Fachliche Festlegungen:** Bei Aufwandsangaben stets Eingabegröße, Kostenmodell (Vergleiche) und betrachteten Fall (schlechtester Fall) nennen. Gemessene Laufzeiten ersetzen keine Aufwandsanalyse. Ein Durchlauf der binären Suche zählt als ein Vergleich, auch wenn der C-Code dafür zwei Vergleichsoperatoren braucht.
 - **Literatur (Gliederung):** Kap. 13 Algorithmen und Datenstrukturen (Suchen & Sortieren)
 - **Prüfungsbezug:** Suchen und Sortieren von Hand durchführen; Vergleiche zählen; Such- oder Sortierfunktion schreiben.
 

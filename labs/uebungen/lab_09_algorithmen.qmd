@@ -1,0 +1,336 @@
+---
+title: "Übungsblatt 9: Suchen, Sortieren, Aufwand"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 9 „Algorithmen“. Sie üben, eine binäre Suche von Hand durchzuführen und ihre Höchstzahl an Vergleichen zu bestimmen (Aufgabe 1), Bubble Sort zu protokollieren und um einen vorzeitigen Abbruch zu ergänzen (Aufgabe 2), Verfahren anhand ihres Aufwands zu vergleichen und eine Wahl zu begründen (Aufgabe 3), eine Variante der binären Suche für eine Kennlinie zu entwerfen (Aufgabe 4) sowie den Aufwand am Code abzulesen (Aufgabe 5).
+
+- **Aufgaben 1 bis 3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4 und 5** sind für das Selbststudium bis Termin 10 vorgesehen, zusammen etwa 60 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner.
+
+Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
+
+**Annahmen für alle Aufgaben:** C17; `int` hat 32 Bit, `double` ist eine Gleitkommazahl nach IEEE 754 mit 64 Bit. Als Aufwand zählen Vergleiche mit Elementen des Arrays; ein Durchlauf der binären Suche zählt als ein Vergleich. Ohne andere Angabe ist der schlechteste Fall gemeint.
+
+## Aufgabe 1: Binäre Suche von Hand (Übung A)
+
+Gegeben ist das aufsteigend sortierte Array mit den Indizes 0 bis 14:
+
+```c
+int a[15] = {3, 8, 11, 15, 19, 24, 27, 31,
+             36, 40, 44, 52, 58, 63, 71};
+```
+
+a) Führen Sie die binäre Suche aus dem Termin für `x = 58` durch. Tragen Sie für jeden Schritt `l`, `r`, `m` und `a[m]` in eine Tabelle ein, und geben Sie das Ergebnis und die Anzahl der Vergleiche an.
+
+b) Führen Sie die Suche für `x = 20` durch. Welche Werte haben `l` und `r` am Ende, und was sagen sie darüber aus, wo die 20 im Array einzufügen wäre? Wie viele Vergleiche hätte die lineare Suche aus dem Termin für `x = 20` gebraucht?
+
+c) Wie viele Vergleiche braucht die binäre Suche höchstens für 15 und wie viele für 16 Elemente? Begründen Sie den Unterschied ohne Rechner.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a)
+
+| Schritt | `l` | `r` | `m` | `a[m]` | Folgerung |
+|---:|---:|---:|---:|---:|---|
+| 1 | 0 | 14 | 7 | 31 | $31 < 58$: `l = 8` |
+| 2 | 8 | 14 | 11 | 52 | $52 < 58$: `l = 12` |
+| 3 | 12 | 14 | 13 | 63 | $63 > 58$: `r = 12` |
+| 4 | 12 | 12 | 12 | 58 | gefunden |
+
+Ergebnis: Index 12 nach 4 Vergleichen.
+
+b)
+
+| Schritt | `l` | `r` | `m` | `a[m]` | Folgerung |
+|---:|---:|---:|---:|---:|---|
+| 1 | 0 | 14 | 7 | 31 | $31 > 20$: `r = 6` |
+| 2 | 0 | 6 | 3 | 15 | $15 < 20$: `l = 4` |
+| 3 | 4 | 6 | 5 | 24 | $24 > 20$: `r = 4` |
+| 4 | 4 | 4 | 4 | 19 | $19 < 20$: `l = 5` |
+
+Danach ist `l = 5` und `r = 4`; der Suchbereich ist leer, das Ergebnis ist −1 nach 4 Vergleichen. Die beiden Grenzen zeigen die Lücke: `a[r]` = `a[4]` = 19 ist das letzte Element, das kleiner als 20 ist, `a[l]` = `a[5]` = 24 das erste größere. Die 20 wäre also bei Index `l = 5` einzufügen.
+
+Die lineare Suche aus dem Termin vergleicht bei einem fehlenden Wert alle 15 Elemente, denn sie nutzt die Sortierung nicht. Wer sie so abändert, dass sie beim ersten größeren Element aufhört, kommt hier mit 6 Vergleichen aus; das hilft aber nur bei sortierten Daten und bleibt im schlechtesten Fall bei 15.
+
+c) Für 15 Elemente höchstens 4, für 16 Elemente höchstens 5 Vergleiche. Nach dem ersten Vergleich mit dem mittleren Element bleiben bei 15 Elementen auf jeder Seite 7 übrig, dann 3, dann 1: zusammen 4 Vergleiche. Bei 16 Elementen gibt es kein genau mittleres Element; auf der größeren Seite bleiben 8 Elemente, dann 4, 2 und 1, zusammen 5 Vergleiche. Mit der Formel: $\lfloor \log_2 15 \rfloor + 1 = 3 + 1 = 4$ und $\lfloor \log_2 16 \rfloor + 1 = 4 + 1 = 5$, denn $2^3 = 8 \le 15 < 16 = 2^4$. Alle Ergebnisse mit GCC 13.3 nachgeprüft, in c) durch Ausprobieren aller Suchwerte.
+
+*Typische Fehler:* die Mitte aufrunden; nach einem Vergleich `l = m` statt `l = m + 1` setzen; in b) schon bei `l == r` aufhören und damit `a[4]` nicht mehr prüfen; in c) für beide Größen denselben Wert angeben, weil 15 und 16 „fast gleich“ sind.
+:::
+
+## Aufgabe 2: Bubble Sort protokollieren (Übung B)
+
+Die folgende Funktion sortiert ein Array aufsteigend, ohne vorzeitigen Abbruch:
+
+```c
+void bubble_sort(int a[], int n) {
+    for (int k = 0; k < n - 1; k++) {
+        for (int i = 0; i < n - 1 - k; i++) {
+            if (a[i] > a[i + 1]) {
+                int hilf = a[i];
+                a[i] = a[i + 1];
+                a[i + 1] = hilf;
+            }
+        }
+    }
+}
+```
+
+Sie wird für `int b[7] = {6, 2, 9, 4, 11, 13, 15};` aufgerufen.
+
+a) Geben Sie das Array nach jedem Durchlauf an, bis es sortiert ist, und zu jedem dieser Durchläufe die Anzahl der Vergleiche und der Vertauschungen. Wie viele Vergleiche führt die Funktion insgesamt aus?
+
+b) Ab welchem Durchlauf könnte ein vorzeitiger Abbruch das Verfahren beenden, und wie viele Vergleiche spart er hier? Geben Sie eine Anordnung derselben sieben Zahlen an, bei der er keinen einzigen Vergleich spart.
+
+c) Ergänzen Sie den vorzeitigen Abbruch in der Funktion. Schreiben Sie nur die geänderten und neuen Zeilen mit ihrer Position auf.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+| nach Durchlauf | Array | Vergleiche | Vertauschungen |
+|---:|---|---:|---:|
+| 1 | `2 6 4 9 11 13 15` | 6 | 2 |
+| 2 | `2 4 6 9 11 13 15` | 5 | 1 |
+
+Nach Durchlauf 2 ist das Array sortiert. Die Funktion läuft trotzdem weiter und führt insgesamt $\frac{7 \cdot 6}{2} = 21$ Vergleiche aus.
+
+b) Durchlauf 3 vergleicht vier Paare und tauscht nichts; danach steht fest, dass das Array sortiert ist. Mit vorzeitigem Abbruch braucht das Verfahren $6 + 5 + 4 = 15$ statt 21 Vergleiche, es spart also 6 Vergleiche und die Durchläufe 4 bis 6 (mit GCC 13.3 nachgeprüft). Wer nach Durchlauf 2 abbrechen möchte, übersieht, dass das Programm die Sortierung erst an einem Durchlauf ohne Tausch erkennt.
+
+Keinen Vergleich spart er zum Beispiel bei absteigender Anordnung `{15, 13, 11, 9, 6, 4, 2}`: In jedem Durchlauf wird getauscht, und es bleibt bei 21 Vergleichen. Ebenso genügt es, das kleinste Element ans Ende zu stellen, etwa `{4, 6, 9, 11, 13, 15, 2}`: Die 2 rückt je Durchlauf nur eine Stelle nach vorn, sodass auch der letzte Durchlauf noch tauscht.
+
+c)
+
+```c
+    for (int k = 0; k < n - 1; k++) {
+        int getauscht = 0;                    // neu: vor der inneren Schleife
+        for (int i = 0; i < n - 1 - k; i++) {
+            if (a[i] > a[i + 1]) {
+                ...                           // tauschen wie bisher
+                getauscht = 1;                // neu: im if-Zweig
+            }
+        }
+        if (!getauscht) { break; }            // neu: nach der inneren Schleife
+    }
+```
+
+*Typische Fehler:* in a) nach jedem einzelnen Tausch eine Zeile schreiben; in b) den Durchlauf ohne Tausch nicht mitzählen und 10 Vergleiche statt 6 sparen; in c) `getauscht = 0` vor die äußere Schleife setzen, sodass die Variable nach dem ersten Tausch dauerhaft 1 bleibt und der Abbruch nie greift; `break` in der inneren Schleife, das nur diese beendet.
+:::
+
+## Aufgabe 3: Ein Verfahren wählen (Übung C)
+
+Ein Datenlogger hat $n = 1000$ Messwerte in einem unsortierten Array gespeichert. Danach beantwortet er $k$ Anfragen der Form „Kommt der Wert $x$ vor?“. Zur Wahl stehen:
+
+- **Verfahren 1:** jede Anfrage mit der linearen Suche beantworten,
+- **Verfahren 2:** das Array einmal mit Bubble Sort sortieren, dann jede Anfrage mit der binären Suche beantworten,
+- **Verfahren 3:** das Array einmal mit Bubble Sort sortieren, dann jede Anfrage mit der linearen Suche beantworten.
+
+a) Geben Sie für jedes Verfahren die Anzahl der Vergleiche für $k$ Anfragen an, zuerst als Formel in $n$ und $k$, dann für $n = 1000$.
+
+b) Ab wie vielen Anfragen braucht Verfahren 2 weniger Vergleiche als Verfahren 1? Warum ist Verfahren 3 nie sinnvoll?
+
+c) Welches Verfahren wählen Sie für 10 und welches für 10 000 Anfragen? Nennen Sie eine Voraussetzung, unter der Ihre Wahl für 10 000 Anfragen falsch wäre.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Vergleiche im schlechtesten Fall:
+
+| Verfahren | Formel | $n = 1000$ |
+|---|---|---|
+| 1 | $k \cdot n$ | $1000\,k$ |
+| 2 | $\frac{n(n-1)}{2} + k \cdot (\lfloor \log_2 n \rfloor + 1)$ | $499\,500 + 10\,k$ |
+| 3 | $\frac{n(n-1)}{2} + k \cdot n$ | $499\,500 + 1000\,k$ |
+
+b) Gesucht ist das kleinste $k$ mit $499\,500 + 10\,k < 1000\,k$, also $k > \frac{499\,500}{990} \approx 504{,}5$. Ab 505 Anfragen ist Verfahren 2 günstiger. Verfahren 3 bezahlt das Sortieren, nutzt die Sortierung bei der Suche aber nicht aus; es braucht für jedes $k$ genau 499 500 Vergleiche mehr als Verfahren 1.
+
+c) Für 10 Anfragen Verfahren 1: 10 000 gegenüber 499 600 Vergleichen. Für 10 000 Anfragen Verfahren 2: 599 500 gegenüber 10 000 000 Vergleichen, also etwa ein Siebzehntel. Falsch wäre diese Wahl zum Beispiel, wenn sich die Messwerte zwischen den Anfragen ändern: Dann müsste vor jeder Anfrage neu sortiert werden, und Verfahren 1 wäre immer günstiger. Ebenso, wenn die ursprüngliche Reihenfolge der Messwerte noch gebraucht wird und kein Platz für eine sortierte Kopie vorhanden ist.
+
+Mit einem besseren Sortierverfahren verschiebt sich die Grenze deutlich nach unten; an der Art der Abwägung ändert sich nichts.
+
+*Typische Fehler:* das Sortieren für jede Anfrage erneut einrechnen; die Vergleiche der binären Suche mit $\log_2 1000 \approx 9{,}97$ statt mit der ganzen Zahl 10 ansetzen; in c) eine Wahl ohne Bezug auf die Anzahl der Anfragen treffen.
+:::
+
+## Aufgabe 4: Kennlinie eines Temperatursensors (Selbststudium)
+
+Ein NTC-Widerstand wird bei steigender Temperatur niederohmiger. Ein Steuergerät kennt seine Kennlinie nur an acht Stützstellen, aufsteigend nach dem Widerstand sortiert (berechnete Beispielwerte für $10\,\mathrm{k}\Omega$ bei $25\,\mathrm{°C}$, kein Datenblatt):
+
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $R$ in $\mathrm{k}\Omega$ | 2,49 | 3,59 | 5,30 | 8,04 | 10,00 | 12,54 | 20,18 | 33,62 |
+| $T$ in $\mathrm{°C}$ | 60 | 50 | 40 | 30 | 25 | 20 | 10 | 0 |
+
+Im Programm steht die Tabelle als Array von Strukturen:
+
+```c
+typedef struct {
+    double r_kohm;    // Widerstand in kOhm
+    double t_grad;    // Temperatur in Grad Celsius
+} Stuetzstelle;
+```
+
+Zu einem gemessenen Widerstand `r` soll das Steuergerät die Temperatur bestimmen. Dazu braucht es das Intervall, in dem `r` liegt.
+
+a) Schreiben Sie eine Funktion `int intervall(const Stuetzstelle k[], int n, double r)`, die mit einer binären Suche den Index `i` liefert, für den `k[i].r_kohm <= r` und `r < k[i + 1].r_kohm` gilt. Für Werte außerhalb der Kennlinie liefert sie −1; der größte Tabellenwert gehört zum letzten Intervall. Hinweis: Halten Sie zwei Indizes `u` und `o`, zwischen denen `r` immer liegt, und hören Sie auf, wenn sie benachbart sind.
+
+b) Schreiben Sie eine Funktion `int temperatur(const Stuetzstelle k[], int n, double r, double *t)`, die im gefundenen Intervall linear interpoliert:
+
+$$T = T_i + (r - R_i) \cdot \frac{T_{i+1} - T_i}{R_{i+1} - R_i}$$
+
+Sie meldet mit dem Rückgabewert 1 Erfolg und mit 0 einen Widerstand außerhalb der Kennlinie.
+
+c) Bestimmen Sie von Hand das Intervall und die Temperatur für $r = 6{,}00\,\mathrm{k}\Omega$.
+
+d) Warum endet Ihre Schleife in a) immer? Und warum liefert die Interpolation nur einen Näherungswert, selbst wenn alle Tabellenwerte exakt sind?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+```c
+// Vorbedingung: k aufsteigend nach r_kohm sortiert, n >= 2.
+// Liefert i mit k[i].r_kohm <= r < k[i+1].r_kohm, n-2 für den
+// größten Tabellenwert, -1 außerhalb der Kennlinie.
+int intervall(const Stuetzstelle k[], int n, double r) {
+    if (r < k[0].r_kohm || r > k[n - 1].r_kohm) {
+        return -1;
+    }
+    int u = 0, o = n - 1;            // k[u].r_kohm <= r <= k[o].r_kohm
+    while (o - u > 1) {
+        int m = u + (o - u) / 2;
+        if (k[m].r_kohm <= r) {
+            u = m;
+        } else {
+            o = m;
+        }
+    }
+    return u;
+}
+```
+
+Der Unterschied zur binären Suche aus dem Termin: Gesucht ist kein gleicher Wert, sondern eine Lücke. Deshalb bleibt `m` als neue Grenze erhalten (`u = m`, `o = m`), und die Schleife endet, wenn `u` und `o` benachbart sind. Für den größten Tabellenwert liefert die Funktion `n - 2`, also das letzte Intervall.
+
+b)
+
+```c
+// t: Ausgabeparameter, Temperatur in Grad Celsius
+// Rückgabewert 1 bei Erfolg, 0 außerhalb der Kennlinie
+int temperatur(const Stuetzstelle k[], int n, double r, double *t) {
+    int i = intervall(k, n, r);
+    if (i == -1) {
+        return 0;
+    }
+    double dr = k[i + 1].r_kohm - k[i].r_kohm;
+    double dt = k[i + 1].t_grad - k[i].t_grad;
+    *t = k[i].t_grad + (r - k[i].r_kohm) * dt / dr;
+    return 1;
+}
+```
+
+c) Suche: `u = 0`, `o = 7`: `m = 3`, $8{,}04 > 6$, `o = 3`. Dann `m = 1`, $3{,}59 \le 6$, `u = 1`. Dann `m = 2`, $5{,}30 \le 6$, `u = 2`. Jetzt sind `u = 2` und `o = 3` benachbart: Intervall 2 nach 3 Vergleichen in der Schleife (die zwei Vergleiche der Bereichsprüfung kommen hinzu). Interpolation:
+
+$$T = 40 + (6{,}00 - 5{,}30) \cdot \frac{30 - 40}{8{,}04 - 5{,}30} = 40 - \frac{7{,}0}{2{,}74} \approx 37{,}4\,\mathrm{°C}$$
+
+(mit GCC 13.3 nachgeprüft: 37,45 °C). Ein häufiger Rechenfehler ist das Vorzeichen: Die Temperatur fällt mit steigendem Widerstand, das Ergebnis muss zwischen 30 und 40 °C liegen.
+
+d) In jedem Durchlauf liegt `m` echt zwischen `u` und `o`, denn der Abstand ist größer als 1. Eine der beiden Grenzen rückt auf `m`, der Abstand `o - u` wird also in jedem Durchlauf kleiner und erreicht nach endlich vielen Schritten 1. Mit `u = m + 1` wie im Termin wäre die Funktion falsch, weil dann `k[u].r_kohm <= r` nicht mehr gesichert ist.
+
+Die Interpolation ersetzt die gekrümmte Kennlinie zwischen zwei Stützstellen durch eine Gerade. Für die Kennlinie, aus der die Tabelle berechnet wurde, gehört zu 6,00 kΩ die Temperatur 37,0 °C; die Interpolation liegt etwa 0,5 °C daneben. Mehr Stützstellen verringern diesen Fehler. Für die Suche ist das günstig: Bei 1024 statt 8 Stützstellen braucht sie nur 10 statt 3 Vergleiche in der Schleife.
+
+*Typische Fehler:* in a) `u = m + 1` und `o = m - 1` aus dem Termin übernehmen; die Schleifenbedingung `u <= o`, die hier nie endet; in b) `t` statt `*t` schreiben oder den Rückgabewert von `intervall` nicht prüfen, sodass bei −1 auf `k[-1]` zugegriffen wird; in c) das Vorzeichen der Steigung verlieren.
+:::
+
+## Aufgabe 5: Aufwand am Code ablesen (Selbststudium)
+
+Alle Ausschnitte arbeiten mit einem Array `a` mit $n$ Elementen, $n \ge 1$. Geben Sie zu jedem die Anzahl der Vergleiche mit Elementen von `a` im schlechtesten Fall an, als Formel in $n$ und für $n = 1000$, und nennen Sie die Aufwandsklasse in O-Notation. Beschreiben Sie bei a) und d) außerdem, welche Eingabe den schlechtesten Fall auslöst.
+
+a)
+
+```c
+for (int i = 0; i < n; i++) {
+    for (int j = i + 1; j < n; j++) {
+        if (a[i] == a[j]) { return 1; }
+    }
+}
+return 0;
+```
+
+b)
+
+```c
+int anzahl = 0;
+for (int i = 0; i < n; i = i + 2) {
+    if (a[i] > grenze) { anzahl++; }
+}
+```
+
+c)
+
+```c
+int i_min = 0, i_max = 0;
+for (int i = 1; i < n; i++) {
+    if (a[i] < a[i_min]) { i_min = i; }
+}
+for (int i = 1; i < n; i++) {
+    if (a[i] > a[i_max]) { i_max = i; }
+}
+```
+
+d)
+
+```c
+int i = n - 1;
+while (i > 0) {
+    if (a[i] == x) { return i; }
+    i = i / 2;
+}
+return -1;
+```
+
+e) Der Ausschnitt aus d) hat eine bessere Aufwandsklasse als die lineare Suche. Eignet er sich als Suchverfahren? Begründen Sie.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+| Ausschnitt | Vergleiche | $n = 1000$ | Klasse |
+|---|---|---:|---|
+| a) | $\frac{n(n-1)}{2}$ | 499 500 | $O(n^2)$ |
+| b) | $\lceil \frac{n}{2} \rceil$ | 500 | $O(n)$ |
+| c) | $2(n-1)$ | 1998 | $O(n)$ |
+| d) | $\lfloor \log_2 (n-1) \rfloor + 1$ für $n \ge 2$ | 10 | $O(\log n)$ |
+
+a) Die innere Schleife vergleicht `a[i]` mit allen späteren Elementen, zusammen $(n-1) + (n-2) + \dots + 1$ Paare. Der schlechteste Fall tritt ein, wenn alle Elemente verschieden sind; dann endet die Prüfung nie vorzeitig. Es ist dieselbe Zahl wie bei Bubble Sort ohne Abbruch, obwohl hier nicht sortiert wird.
+
+b) Die Schleife überspringt jedes zweite Element. Halb so viele Vergleiche sind trotzdem linear viele: Verdoppelt sich $n$, verdoppelt sich der Aufwand. Die Klammern $\lceil \cdot \rceil$ bedeuten Aufrunden; bei ungeradem $n$ wird das letzte Element noch betrachtet.
+
+c) Zwei Schleifen nacheinander addieren sich: $(n-1) + (n-1)$. Der Faktor 2 ändert die Klasse nicht.
+
+d) `i` durchläuft für $n = 1000$ die Werte 999, 499, 249, 124, 62, 31, 15, 7, 3, 1 und wird dann 0: 10 Vergleiche. Der schlechteste Fall tritt ein, wenn `x` an keiner dieser Stellen steht. Für $n = 1$ läuft die Schleife gar nicht.
+
+e) Nein. Der Ausschnitt sieht nur etwa $\log_2 n$ Stellen an und meldet −1, wenn `x` an einer anderen steht; `a[0]` betrachtet er nie. Anders als die binäre Suche nutzt er keine Sortierung, um die ausgelassenen Elemente auszuschließen. Ein geringer Aufwand ist nur dann ein Vorteil, wenn das Verfahren auch korrekt ist.
+
+*Typische Fehler:* in b) $O(n/2)$ als eigene Klasse angeben; in c) die beiden Schleifen multiplizieren statt addieren; in d) wegen `while` linearen Aufwand annehmen; in e) die Aufwandsklasse mit der Eignung gleichsetzen.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|---|----------------|----------------------------------------|------------|
+| 1 | Binäre Suche von Hand durchführen, Höchstzahl der Vergleiche | Aus den Endwerten von `l` und `r` die Einfügestelle ablesen (b); den Sprung von 15 auf 16 Elemente über die Größe der Hälften begründen statt nur einzusetzen (c) | 12 min + 6 min Besprechung |
+| 2 | Bubble Sort protokollieren und verbessern | Erkennen, dass das Verfahren die Sortierung erst an einem Durchlauf ohne Tausch bemerkt, und eine Eingabe konstruieren, bei der der Abbruch nichts bringt (b) | 12 min + 6 min Besprechung |
+| 3 | Aufwand vergleichen, Wahl begründen | Einmalige und wiederkehrende Kosten trennen, Schwelle berechnen, Voraussetzung der Wahl benennen | 8 min + 5 min Besprechung |
+| 4 | Binäre Suche an eine neue Aufgabe anpassen | Von „gleicher Wert“ auf „Intervall“ umdenken, Grenzen und Abbruchbedingung neu festlegen und die Terminierung begründen | 35 min + 10 min am Rechner |
+| 5 | Aufwand am Code ablesen | Auslösende Eingabe angeben; erkennen, dass geringer Aufwand kein Korrektheitsnachweis ist (e) | 25 min + 5 min am Rechner |
+
+Die Aufgaben 1 und 2 a) sind bewusst Routine mit neuen Zahlen, weil die Klausur das Durchführen von Hand verlangt; der Denkschritt liegt jeweils in b) und c). Aufgabe 3 ist die einzige, die Sortieren und Suchen zusammen betrachtet; die Folien nennen die Abwägung nicht vorab. Aufgabe 4 überträgt die binäre Suche auf eine typische Aufgabe eingebetteter Software; wer die Grenzen aus dem Termin unverändert übernimmt, erhält eine falsche oder endlose Suche. Die Stützstellen sind mit der B-Gleichung ($B = 3950\,\mathrm{K}$, $R_{25} = 10\,\mathrm{k}\Omega$) berechnet und gerundet; sie stammen aus keinem Datenblatt. Aufgabe 5 d) und e) trennen Aufwand und Korrektheit. Labor 9 verwendet eine Minimumsuche unter einer Bedingung für die nächstgelegene Landezone; das Übungsblatt nimmt sie nicht vorweg. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::
