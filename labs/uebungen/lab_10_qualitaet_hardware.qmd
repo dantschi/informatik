@@ -394,6 +394,8 @@ d) Kippt ein Bit, ändert sich die Anzahl der Einsen um 1 und wird ungerade; der
 :::
 
 ::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
 ## Hinweise für Lehrende {.unnumbered}
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
