@@ -193,7 +193,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Aktion | Was ein Automat in einem Zustand oder bei einem Übergang tut, etwa einen Stellwert setzen; hängt sie nur vom Zustand ab, spricht man vom Moore-, sonst vom Mealy-Automaten | action; Ausgabe | — | T8 |
 | Zweipunktregler | Regler mit nur zwei Stellwerten, etwa Schub aus oder Vollgas; vergleicht eine Messgröße mit einem Schwellwert, mit Hysterese mit zwei | Bang-Bang-Regler (Gliederung); on-off controller | `if`/`else` | T3, L3 |
 | Schwellwert | Grenzwert, bei dessen Über- bzw. Unterschreiten ein Regler schaltet. Mit Hysterese: Einschaltschwelle und Ausschaltschwelle | Schwelle; threshold | `vs < -30.0` | T3, L3 |
-| Bremsweg | Weg in m, den die Sonde braucht, um mit Schubstufe $p$ von der Sinkgeschwindigkeit $v$ auf 0 abzubremsen: $v^2 / (2\,(p - g))$; nur für $p > g$ definiert (Stufen 4 und 5) | — | `bremsweg(v, stufe)` | L5 |
+| Bremsweg | Weg in m, den die Sonde braucht, um mit Schubstufe $p$ von der Sinkgeschwindigkeit $v$ auf 0 abzubremsen: $v^2 / (2\,(p - g))$; nur für $p > g$ definiert (Stufen 4 und 5). Im Reiseflug waagerecht $v^2 / (2\,\lvert a_x \rvert)$ mit $\lvert a_x \rvert = p \sin\lvert\alpha\rvert$; dafür gilt `bremsweg` nicht | — | `bremsweg(v, stufe)` | L5; waagerecht L10 |
 | Bremspunkt | Zeitpunkt bzw. Höhe, ab der der Regler bremst: Der Abstand über Grund unterschreitet den Bremsweg plus Sicherheitsabstand | — | — | L5 |
 | Sicherheitsabstand | Zuschlag zum berechneten Bremsweg, der Modellfehler und die Schrittweite der Simulation abdeckt | Reserve | `100.0` m in Labor 5 | L5 |
 | Flattern | Schnelles Hin- und Herschalten eines Zweipunktreglers, wenn der Messwert um einen einzelnen Schwellwert schwankt. Nicht zu verwechseln mit dem Prellen mechanischer Schalter | chattering | — | T3, L3 |
@@ -219,7 +219,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Reiseflug | Phase `CRUISE`: Flug zur gewählten Landezone bei annähernd gleicher Höhe, mit Beschleunigen und rechtzeitigem Bremsen | cruise | `reiseflug_neigung`, `reiseflug_stufe` | L9 (Platzhalter), L10 |
 | Sollgeschwindigkeit | Geschwindigkeit, die eine Regelung im Augenblick anstrebt, etwa in Abhängigkeit von der Strecke zum Ziel; zu unterscheiden von der gemessenen Geschwindigkeit | target speed | `hs_soll` in der Musterlösung | L10 |
 | Aufsetzpunkt | Stelle $x$, an der die Sonde den Boden erreicht; vorausberechnet aus Position, Horizontalgeschwindigkeit und Dauer des Sinkens | touchdown point | — | L10 |
-| Abstimmparameter | Zahlenwert eines Regelverfahrens, den man durch Rechnung wählt und an Läufen anpasst; als symbolische Konstante mit Einheit und Begründung angelegt | tuning parameter | `#define NEIGUNG_REISE 22.0` | L10 |
+| Abstimmparameter | Zahlenwert eines Regelverfahrens, den man durch Rechnung wählt und an Läufen anpasst; als symbolische Konstante mit Einheit und Begründung angelegt | tuning parameter | `NEIGUNG_REISE` | L10 |
 | Statusregister | Register, in dem jedes Bit eine Ja/Nein-Aussage über den Zustand eines Geräts ist | status register | `uint8_t status` mit Bitmasken | L10; Register T10 |
 
 ## Algorithmen
@@ -246,7 +246,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Bevorzugter Begriff | Bedeutung und Kontext | Zulässige Synonyme bzw. englisch | C-Bezug | Einführung |
 |--------------------|----------------------|----------------------------------|---------|------------|
 | Bitoperator | Verknüpft bzw. verschiebt die einzelnen Bits ganzzahliger Operanden; von den logischen Operatoren UND (`&&`), ODER und NICHT (`!`) zu unterscheiden, die Wahrheitswerte verknüpfen | bitwise operator | UND `&`, ODER, XOR `^`, Komplement `~`, Schieben `<<` und `>>` | T10 |
-| Register (Hardware) | Speicherstelle, deren Bits mit der Hardware verbunden sind, etwa Ausgänge schalten oder Zustände melden. Im Kurs als gewöhnliche Variable nachgebildet; echte Peripherieregister können Nebenwirkungen haben. Zu unterscheiden vom Register des Prozessors (T1) | Steuerregister, Statusregister; hardware register | `uint8_t reg` | T7 (Ausblick), T10 |
+| Register (Hardware) | Speicherstelle, deren Bits mit der Hardware verbunden sind, etwa Ausgänge schalten oder Zustände melden. Im Kurs als gewöhnliche Variable nachgebildet; echte Peripherieregister können Nebenwirkungen haben. Zu unterscheiden vom Register des Prozessors (T1) | Arten: Steuerregister, Statusregister (siehe dort); hardware register | `uint8_t reg` | T7 (Ausblick), T10 |
 | Typ fester Breite | Ganzzahltyp, dessen Name die Bitbreite nennt; für Bitmuster immer ohne Vorzeichen | fixed-width integer type | `uint8_t`, `uint16_t`, `uint32_t`, `int8_t` aus `<stdint.h>` | T10 |
 | Bitfeld | Benachbarte Bits eines Werts, die zusammen eine kleine Zahl bilden; gelesen durch Schieben und Maskieren. Die gleichnamige C-Syntax in Strukturen verwendet der Kurs nicht | bit field | `(status >> 4) & 0x07` | T10 |
 | Heraufstufung | Umwandlung kleiner Ganzzahltypen wie `uint8_t` und `char` in `int`, bevor C mit ihnen rechnet | integer promotion | `~a` hat den Typ `int` | T10 |
