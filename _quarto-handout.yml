@@ -28,6 +28,9 @@ format:
     mainfont: TeX Gyre Heros
     sansfont: TeX Gyre Heros
     monofont: TeX Gyre Cursor
+    # Keine Ligaturen im Code: sonst rückt „fi“ in #define oder finde_… in eine Zeichenbreite
+    monofontoptions:
+      - Ligatures=NoCommon
     fontsize: 11pt
     linestretch: 1.25
     toc: false
@@ -121,6 +124,8 @@ format:
             before skip=2pt,
             after skip=12pt,
             fontupper=\small\color{softblack},
+            % tcolorbox setzt den Absatzabstand auf 0; ohne ihn sind Absätze der Notizen kaum erkennbar
+            before upper={\setlength{\parskip}{5pt plus 1pt}},
             breakable
           }
 

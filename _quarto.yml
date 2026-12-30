@@ -95,6 +95,9 @@ format:
     mainfont: TeX Gyre Heros
     sansfont: TeX Gyre Heros
     monofont: TeX Gyre Cursor
+    # Keine Ligaturen im Code: sonst rückt „fi“ in #define oder finde_… in eine Zeichenbreite
+    monofontoptions:
+      - Ligatures=NoCommon
     fontsize: 11pt
     linestretch: 1.25
     colorlinks: true
