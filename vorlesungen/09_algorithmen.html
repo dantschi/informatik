@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 9 · Algorithmen</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 9 · Algorithmen</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="eine-million-namen" class="slide level2">
+<h2>Eine Million Namen</h2>
+<p>In einer alphabetisch sortierten Liste mit 1&nbsp;000&nbsp;000 Namen suchen Sie einen bestimmten Namen.</p>
+<p>Wie viele Einträge müssen Sie höchstens ansehen, wenn Sie</p>
+<ol type="a">
+<li>vorne beginnen und Eintrag für Eintrag weitergehen,</li>
+<li>geschickt vorgehen?</li>
+</ol>
+<p>Was ändert sich, wenn die Liste <strong>nicht</strong> sortiert ist?</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 8 in QuizAcademy (10&nbsp;min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Sammeln der Zahlen für a) und b) an der Tafel. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des ersten Abschnitts.</p>
+<p>Teil a) ist schnell beantwortet: Wer vorne beginnt, muss im ungünstigsten Fall alle Einträge ansehen, nämlich wenn der gesuchte Name ganz hinten steht oder gar nicht vorkommt. Das sind 1&nbsp;000&nbsp;000 Einträge. Interessant ist Teil b). Erwartbare Antworten reichen von „die Hälfte“ über „irgendwo bei tausend“ bis zu kleinen Zahlen von Studierenden, die an ein Telefonbuch oder an das Zahlenraten denken, bei dem man „zu hoch“ oder „zu niedrig“ erfährt. Notieren Sie die Spannweite; sie ist meist erstaunlich groß.</p>
+<p>Die Frage nach der unsortierten Liste prüft, ob das „geschickte Vorgehen“ an eine Voraussetzung gebunden ist. Wer in b) eine kleine Zahl genannt hat, sollte begründen können, welche Eigenschaft der Liste er dafür nutzt. Zwei Fehlvorstellungen tauchen häufig auf: „Geschickt“ heiße, in der Mitte zu beginnen und dann Eintrag für Eintrag zu suchen, also höchstens 500&nbsp;000; und bei heutigen Rechnern sei der Unterschied ohnehin unerheblich. Beide greift der Termin auf: die erste am Ende des ersten Abschnitts, die zweite im dritten Abschnitt über den Aufwand.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 66%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Leitfrage</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Suchen</td>
+<td>Wie findet man ein Element, und wie schnell geht es, wenn die Daten sortiert sind?</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Sortieren</td>
+<td>Wie bringt man Daten in Ordnung, und warum ist das Ergebnis sicher richtig?</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Aufwand</td>
+<td>Wie vergleicht man Verfahren, unabhängig vom Rechner?</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>Roter Faden: <strong>… → Strukturen und Automaten → Algorithmen → Qualität und Hardwarenähe → …</strong></p>
+<aside class="notes">
+<p>Bisher haben Sie Sprachmittel gelernt: Datentypen, Kontrollstrukturen, Funktionen, Arrays, Zeiger, Strukturen. Heute geht es um etwas, das über die Sprache hinausgeht: um Verfahren, also Algorithmen, und um die Frage, wie gut sie sind. Die Beispiele sind in C geschrieben, die Ideen gelten in jeder Programmiersprache.</p>
+<p>Der Termin hat drei Abschnitte mit je einer Übung. Im ersten Abschnitt suchen Sie Elemente in Arrays, zuerst Element für Element, dann mit der binären Suche, die bei sortierten Daten mit erstaunlich wenigen Schritten auskommt. Im zweiten Abschnitt sortieren Sie mit Bubble Sort und begründen mit einer Schleifeninvariante, warum das Ergebnis immer sortiert ist. Im dritten Abschnitt lernen Sie, den Aufwand eines Verfahrens als Anzahl der Vergleiche anzugeben und Verfahren damit zu vergleichen. Diese Denkweise ist in der Klausur gefragt und im Berufsleben wichtiger als jeder einzelne Algorithmus.</p>
+<p><em>Zeitplan (135&nbsp;min):</em> Quiz 10, Einstiegsfrage 10, Einstieg mit Lernweg, Lernzielen und Projektbezug 5, Suchen mit Kurzfrage 24, Übung A 18, Sortieren mit Kurzfrage 18, Übung B 18, Aufwand 14, Übung C 13, Abschluss 5&nbsp;min. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „Drei Fragen an einen Algorithmus“ und „Strukturen sortieren“ nur kurz und verweisen auf das Handout; die Übungen haben Vorrang. Übung C kann im Notfall ins Selbststudium gehen, weil das Übungsblatt sie vollständig enthält.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-9-lernziele" class="slide level2">
+<h2>Termin 9: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>lineare und binäre Suche anwenden, die Vorbedingung der binären Suche (sortierte Daten) benennen und die Suchschritte für eine gegebene Eingabe angeben,</li>
+<li>Bubble Sort von Hand durchführen und implementieren sowie seine Korrektheit mit einer Schleifeninvariante begründen,</li>
+<li>den Aufwand im schlechtesten Fall als Anzahl der Vergleiche in Abhängigkeit von <span class="math inline">\(n\)</span> angeben und Verfahren mit linearem, logarithmischem und quadratischem Aufwand vergleichen.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel umfasst zwei Suchverfahren. Die lineare Suche kennen Sie im Kern schon aus Termin 6, etwa als <code>erster_ueber</code> in Übung A b) mit dem Ergebnis Index oder −1; neu ist, sie als allgemeines Verfahren zu betrachten und die Vergleiche zu zählen. Die binäre Suche ist neu. Sie sollen sie von Hand für eine gegebene Eingabe durchführen können, Schritt für Schritt mit den Grenzen des Suchbereichs, und wissen, unter welcher Bedingung sie funktioniert.</p>
+<p>Das zweite Lernziel betrifft Sortieren. Bubble Sort ist nicht das schnellste Verfahren, aber das einfachste, an dem man alle wichtigen Begriffe zeigen kann: Durchläufe, Vergleiche, Vertauschungen und eine Schleifeninvariante, also eine Aussage, die vor dem ersten und nach jedem Durchlauf gilt und mit der man am Ende begründet, dass das Ergebnis sortiert ist.</p>
+<p>Das dritte Lernziel ist das allgemeinste. Sie sollen für ein Verfahren angeben können, wie viele Vergleiche es im schlechtesten Fall braucht, und daraus ablesen, wie es sich bei großen Datenmengen verhält. Wichtig ist dabei, immer drei Dinge zu nennen: die Eingabegröße <span class="math inline">\(n\)</span>, das Kostenmodell, hier die Anzahl der Vergleiche, und den betrachteten Fall, meist den schlechtesten. Ohne diese Angaben ist eine Aufwandsangabe nicht prüfbar.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="suchen-im-projekt" class="slide level2">
+<h2>Suchen im Projekt</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="co">// Labor 6: ebene Abschnitte im Gelände suchen</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> terrain_points <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>terrain<span class="op">[</span>i<span class="op">].</span>y <span class="op">==</span> terrain<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">].</span>y<span class="op">)</span> <span class="op">{</span> … <span class="op">}</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Labor 9: Welche Landezone liegt der Sonde am nächsten?</li>
+<li>Labor 10 bis 12: Die Steuerung soll in jedem Szenario eine passende Zone finden.</li>
+</ul>
+<aside class="notes">
+<p>Suchen ist Ihnen im Projekt schon begegnet. In Labor 6 haben Sie das Gelände nach ebenen Abschnitten durchsucht: Element für Element, mit einem Vergleich benachbarter Punkte. Das war eine lineare Suche, auch wenn wir sie nicht so genannt haben. In Labor 7 haben Sie die Suche in eine Funktion mit Ausgabeparametern verpackt.</p>
+<p>In Labor 9 kommt eine neue Frage hinzu. Ein Gelände kann mehrere ebene Abschnitte enthalten, die breit genug zum Landen sind. Die Steuerung soll den nächstgelegenen auswählen, also unter allen geeigneten Zonen diejenige mit dem kleinsten Abstand zur Sonde. Das ist eine Minimumsuche unter einer Bedingung, und Sie lernen sie heute im ersten Abschnitt kennen. Die Wahl der Zone gehört zur bewerteten Projektarbeit, die mit Labor 9 beginnt; ab Labor 10 soll Ihre Steuerung damit in verschiedenen Szenarien landen.</p>
+<p>Die Gelände der Engine haben höchstens 32 Punkte. Bei so wenigen Daten ist jedes Verfahren schnell genug. Die Frage nach dem Aufwand wird erst bei großen Datenmengen wichtig: in Messdatenreihen mit Millionen Werten, in Datenbanken oder in Steuergeräten, die in jedem Zyklus nur wenige Mikrosekunden Rechenzeit haben. Dort entscheidet das Verfahren, ob eine Aufgabe überhaupt lösbar ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="suchen" class="slide level2">
+<h2>Suchen</h2>
+<p><strong>Bisher:</strong> Arrays Element für Element durchlaufen, Maximum mit Index (Termin 6)</p>
+<p><strong>Jetzt:</strong> Wie findet man ein Element, wie viele Vergleiche kostet das, und was ändert sich, wenn die Daten sortiert sind?</p>
+<aside class="notes">
+<p>In Termin 6 haben Sie Arrays mit Schleifen durchlaufen und das Maximum mit seinem Index bestimmt. Dieser Abschnitt macht daraus allgemeine Verfahren. Zuerst halten wir fest, welche drei Fragen wir an jedes Verfahren stellen. Dann folgt die lineare Suche, die in jedem Array funktioniert, mit der Frage, wie viele Vergleiche sie im besten und im schlechtesten Fall braucht. Als Variante betrachten wir die Suche nach dem Minimum unter einer Bedingung, die Sie in Labor 9 brauchen. Danach kommt die binäre Suche, die sortierte Daten voraussetzt und dafür mit sehr wenigen Vergleichen auskommt. Am Ende des Abschnitts lösen wir die Einstiegsfrage auf, und in Übung A führen Sie eine binäre Suche von Hand durch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="drei-fragen-an-einen-algorithmus" class="slide level2">
+<h2>Drei Fragen an einen Algorithmus</h2>
+<p>Termin 1: endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst, samt ihren Voraussetzungen</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Frage</th>
+<th>Womit man sie beantwortet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Endet er immer?</td>
+<td>abnehmende Größe (Termin 4)</td>
+</tr>
+<tr class="even">
+<td>Ist das Ergebnis immer richtig?</td>
+<td>Schleifeninvariante (heute neu)</td>
+</tr>
+<tr class="odd">
+<td>Was kostet er?</td>
+<td>Vergleiche im schlechtesten Fall (heute neu)</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Den Begriff Algorithmus kennen Sie aus Termin 1: eine endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst. Zu ihm gehören seine Voraussetzungen, damals die zusammenhängenden Wände des Labyrinths, heute zum Beispiel sortierte Daten. Seitdem haben Sie viele Algorithmen programmiert, ohne sie so zu nennen. Heute betrachten wir sie genauer: Wir stellen an jedes Verfahren drei Fragen, und für jede gibt es ein Werkzeug.</p>
+<p>Die erste Frage lautet, ob das Verfahren für jede zulässige Eingabe nach endlich vielen Schritten endet. Das ist die Terminierung aus Termin 1. Das Werkzeug dafür kennen Sie aus Termin 4: eine abnehmende Größe, also eine ganze Zahl, die nie negativ wird und in jedem Durchlauf kleiner wird. Die zweite Frage ist, ob das Ergebnis immer stimmt, also die Spezifikation aus Termin 5 erfüllt. Einzelne Testläufe beantworten sie nicht, denn man kann nicht alle Eingaben ausprobieren. Dafür lernen Sie heute die Schleifeninvariante kennen.</p>
+<p>Die dritte Frage ist neu: Wie viele Schritte braucht das Verfahren, und wie wächst diese Zahl mit der Datenmenge? Sie entscheidet in der Praxis oft über die Brauchbarkeit. Ein korrektes Verfahren, das für die Auswertung einer Messreihe mehrere Tage braucht, hilft im Labor niemandem. Das Werkzeug ist hier das Zählen von Vergleichen im schlechtesten Fall. Behalten Sie die drei Fragen im Hinterkopf; bei der binären Suche beantworten wir alle drei.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lineare-suche" class="slide level2">
+<h2>Lineare Suche</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="co">// Liefert den Index des ersten Elements mit Wert x,</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co">// -1, wenn x nicht vorkommt.</span></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="dt">int</span> lineare_suche<span class="op">(</span><span class="dt">const</span> <span class="dt">int</span> a<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a aria-label="5"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-6"><a aria-label="6"></a>            <span class="cf">return</span> i<span class="op">;</span>        <span class="co">// erster Treffer</span></span>
+<span id="cb2-7"><a aria-label="7"></a>        <span class="op">}</span></span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>               <span class="co">// alle n Elemente geprüft</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Funktioniert in jedem Array, sortiert oder nicht</li>
+<li><code>-1</code> ist kein gültiger Index und meldet „nicht gefunden“.</li>
+</ul>
+<aside class="notes">
+<p>Die lineare Suche ist das einfachste Suchverfahren: Sie betrachtet die Elemente der Reihe nach, bis sie den gesuchten Wert findet oder das Ende erreicht. Findet sie ihn, gibt sie sofort seinen Index zurück; das vorzeitige <code>return</code> beendet Schleife und Funktion zugleich. Erreicht sie das Ende, gibt sie −1 zurück. Weil gültige Indizes nie negativ sind, kann −1 nicht mit einem Treffer verwechselt werden; das haben Sie schon in Übung A b) von Termin 6 begründet. Verwandt ist der Fehlerwert −1,0 von <code>bremsweg</code> aus Labor 5, der allerdings eine verletzte Vorbedingung meldet.</p>
+<p>Der Parameter ist <code>const int a[]</code>, weil die Funktion das Array nur liest; das ist die Zusage aus Termin 8. Die Funktion funktioniert in jedem Array, ob sortiert oder nicht, und findet das erste Vorkommen, falls der Wert mehrfach vorkommt.</p>
+<p>Ein Beispiel: Im Array <code>{23, 8, 42, 15, 4, 16}</code> liefert die Suche nach 42 den Index 2, nach drei Vergleichen. Die Suche nach 7 liefert −1 und braucht dafür alle sechs Vergleiche (mit GCC 13.3 nachgeprüft). Wie viele Vergleiche die lineare Suche allgemein braucht, ist die Frage der nächsten Folie.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lineare-suche-vergleiche-zählen" class="slide level2">
+<h2>Lineare Suche: Vergleiche zählen</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Fall</th>
+<th>Beispiel in <code>{23, 8, 42, 15, 4, 16}</code></th>
+<th style="text-align: right;">Vergleiche</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bester Fall</td>
+<td><code>x</code> steht vorne: 23</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>schlechtester Fall, gefunden</td>
+<td><code>x</code> steht hinten: 16</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td>erfolglos</td>
+<td>7 kommt nicht vor</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>allgemein, schlechtester Fall</td>
+<td>Array mit <span class="math inline">\(n\)</span> Elementen</td>
+<td style="text-align: right;"><span class="math inline">\(n\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Kostenmodell: Anzahl der Vergleiche <code>a[i] == x</code></p>
+<aside class="notes">
+<p>Wie schnell ist die lineare Suche? Die Antwort in Sekunden hängt vom Rechner ab; deshalb zählen wir stattdessen Vergleiche des gesuchten Werts mit einem Element des Arrays. Diese Festlegung heißt Kostenmodell. Die Vergleiche <code>i &lt; n</code> der Schleifensteuerung zählen wir nicht mit; sie fallen ohnehin in etwa gleicher Anzahl an.</p>
+<p>Die Anzahl der Vergleiche hängt von der Eingabe ab. Im besten Fall steht der gesuchte Wert vorne, und ein Vergleich genügt. Im schlechtesten Fall steht er hinten oder kommt gar nicht vor; dann vergleicht die Suche alle <span class="math inline">\(n\)</span> Elemente. Eine Erfolgsmeldung kann man nie früher geben als bei dem Element, das passt, und eine Misserfolgsmeldung erst, nachdem man alle Elemente gesehen hat.</p>
+<p>Für Aufwandsangaben betrachten wir meist den schlechtesten Fall, englisch <em>worst case</em>. Er ist eine Garantie: Mehr als <span class="math inline">\(n\)</span> Vergleiche braucht die lineare Suche nie. Der Durchschnitt wäre aussagekräftiger, setzt aber voraus, dass man weiß, wie wahrscheinlich welche Eingabe ist; das wissen wir meist nicht. Merken Sie sich: Eine Aufwandsangabe nennt immer die Eingabegröße, das Kostenmodell und den Fall. „Die lineare Suche braucht <span class="math inline">\(n\)</span> Vergleiche“ ist ohne „im schlechtesten Fall“ falsch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="minimum-unter-einer-bedingung" class="slide level2">
+<h2>Minimum unter einer Bedingung</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="co">// Index des niedrigsten Geländepunkts rechts von 2000 m,</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">// -1, wenn es keinen gibt.</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="dt">int</span> i_min <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="cf">if</span> <span class="op">(</span>x<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> <span class="fl">2000.0</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>        <span class="op">(</span>i_min <span class="op">==</span> <span class="op">-</span><span class="dv">1</span> <span class="op">||</span> y<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;</span> y<span class="op">[</span>i_min<span class="op">]))</span> <span class="op">{</span></span>
+<span id="cb3-7"><a aria-label="7"></a>        i_min <span class="op">=</span> i<span class="op">;</span></span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="op">}</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="co">// Standardgelände: i_min = 4 (2500 m, 100 m hoch)</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>i_min == -1</code>: noch kein Kandidat gefunden</li>
+<li>Kurzschluss: <code>y[i_min]</code> wird erst gelesen, wenn <code>i_min</code> gültig ist.</li>
+</ul>
+<aside class="notes">
+<p>Eine häufige Variante der linearen Suche sucht nicht einen bestimmten Wert, sondern das beste Element unter allen, die eine Bedingung erfüllen. Das Muster kennen Sie aus Termin 6 als Maximum mit Index; in Labor 7 haben Sie damit in <code>finde_landezone</code> schon den breitesten unter den ebenen Abschnitten gesucht. Heute betrachten wir die Bedingung und den Anfang der Suche allgemein: Hier zählen nur Geländepunkte rechts von 2000&nbsp;m, und unter ihnen wird der niedrigste gesucht.</p>
+<p>Die Schwierigkeit liegt im Anfang. Beim Maximum aus Termin 6 war Element 0 der erste Kandidat. Hier ist unklar, ob Element 0 die Bedingung erfüllt, und vielleicht erfüllt sie gar kein Element. Deshalb beginnt die Suche mit dem Wert −1 für „noch kein Kandidat“. Ein Element wird Kandidat, wenn es die Bedingung erfüllt und entweder noch keiner gefunden ist oder es besser ist als der bisherige. Die Kurzschlussauswertung aus Termin 3 sorgt dafür, dass <code>y[i_min]</code> nur gelesen wird, wenn <code>i_min</code> nicht −1 ist; vertauscht man die beiden Teile der Klammer, liest das Programm <code>y[-1]</code>. Am Ende ist <code>i_min</code> entweder ein gültiger Index oder −1, und der Aufrufer muss beides behandeln.</p>
+<p><code>x</code> und <code>y</code> sind parallele Arrays mit den <span class="math inline">\(n = 9\)</span> Punkten des Standardgeländes (Termin 6, Folie „Das Gelände unter der Sonde“). Rechts von 2000&nbsp;m liegen die Punkte 4 bis 8 mit den Höhen 100, 100, 800, 1500 und 800&nbsp;m. Die Schleife liefert den Punkt 4 bei 2500&nbsp;m mit 100&nbsp;m Höhe; Punkt 5 hat dieselbe Höhe, wird aber nicht gewählt, weil <code>&lt;</code> bei Gleichstand den ersten Kandidaten behält (mit GCC 13.3 nachgeprüft). Das Muster braucht wie die lineare Suche <span class="math inline">\(n\)</span> Vergleiche der Bedingung, denn ein Minimum kann man erst nach dem letzten Element sicher kennen. In Labor 9 wenden Sie es an, um unter den ausreichend breiten ebenen Abschnitten den nächstgelegenen zu wählen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="binäre-suche-die-idee" class="slide level2">
+<h2>Binäre Suche: die Idee</h2>
+<ul>
+<li>Voraussetzung: Das Array ist <strong>aufsteigend sortiert</strong>.</li>
+<li>Das mittlere Element des Suchbereichs ansehen:
+<ul>
+<li>gleich <code>x</code>: gefunden</li>
+<li>kleiner als <code>x</code>: <code>x</code> kann nur rechts davon liegen</li>
+<li>größer als <code>x</code>: <code>x</code> kann nur links davon liegen</li>
+</ul></li>
+<li>Jeder Vergleich halbiert den Suchbereich ungefähr.</li>
+</ul>
+<aside class="notes">
+<p>Die lineare Suche geht in jedem Array gleich vor, ob es sortiert ist oder nicht. Ist es sortiert, verrät jeder Vergleich mehr als nur „gleich“ oder „ungleich“. Sieht man sich ein Element in der Mitte an und ist es kleiner als der gesuchte Wert, dann sind auch alle Elemente links davon kleiner; der gesuchte Wert kann nur rechts liegen. Mit einem einzigen Vergleich scheidet so die Hälfte der Elemente aus.</p>
+<p>Die binäre Suche wiederholt diesen Schritt. Sie hält einen Suchbereich fest, anfangs das ganze Array, und betrachtet dessen mittleres Element. Ist es der gesuchte Wert, ist sie fertig. Ist es kleiner, sucht sie in der rechten Hälfte weiter, ist es größer, in der linken. Jeder Schritt halbiert den Suchbereich ungefähr. So sucht man auch in einem gedruckten Wörterbuch oder beim Zahlenraten mit den Antworten „zu hoch“ und „zu niedrig“.</p>
+<p>Dieser Schluss gilt nur, wenn das Array aufsteigend sortiert ist. Ist es das nicht, kann man sich auf das Ergebnis nicht verlassen, weil die Schlussfolgerung „alles links ist kleiner“ nicht mehr stimmt. Was dann geschieht, untersuchen wir gleich an einem Beispiel. In einer Spezifikation gehört die Sortierung deshalb als Vorbedingung dazu.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="binäre-suche-schritt-für-schritt" class="slide level2">
+<h2>Binäre Suche Schritt für Schritt</h2>
+<p>Gesucht: <code>x = 30</code> in <code>{4, 9, 13, 17, 21, 26, 30, 35, 41, 48}</code> (Indizes 0 bis 9)</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Schritt</th>
+<th style="text-align: right;"><code>l</code></th>
+<th style="text-align: right;"><code>r</code></th>
+<th style="text-align: right;"><code>m</code></th>
+<th style="text-align: right;"><code>a[m]</code></th>
+<th>Folgerung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">21</td>
+<td><span class="math inline">\(21 &lt; 30\)</span>: rechts weiter, <code>l = 5</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">35</td>
+<td><span class="math inline">\(35 &gt; 30\)</span>: links weiter, <code>r = 6</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">26</td>
+<td><span class="math inline">\(26 &lt; 30\)</span>: rechts weiter, <code>l = 6</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">30</td>
+<td>gefunden: Index 6</td>
+</tr>
+</tbody>
+</table>
+<p><code>m = l + (r - l) / 2</code> (ganzzahlig, rundet ab)</p>
+<aside class="notes">
+<p>Die Tabelle zeigt eine binäre Suche Schritt für Schritt; so führen Sie sie in Übung A und in der Klausur von Hand durch. <code>l</code> und <code>r</code> sind der linke und der rechte Rand des Suchbereichs, beide einschließlich; <code>m</code> ist die Mitte. Am Anfang umfasst der Suchbereich das ganze Array, also die Indizes 0 bis 9.</p>
+<p>Schritt 1: Die Mitte ist <span class="math inline">\(0 + (9 - 0) / 2 = 4\)</span>, ganzzahlig gerechnet. <code>a[4]</code> ist 21, kleiner als 30. Also liegt 30, wenn überhaupt, rechts von Index 4; der neue linke Rand ist 5. Schritt 2: Die Mitte von 5 bis 9 ist 7, <code>a[7]</code> ist 35, größer als 30; der neue rechte Rand ist 6. Schritt 3: Mitte von 5 bis 6 ist 5, <code>a[5]</code> ist 26, kleiner; <code>l</code> wird 6. Schritt 4: <code>l</code> und <code>r</code> sind beide 6, die Mitte ist 6, und <code>a[6]</code> ist 30. Gefunden nach vier Vergleichen, die lineare Suche hätte sieben gebraucht. Die Tabelle ist mit GCC 13.3 nachgeprüft.</p>
+<p>Beachten Sie die neuen Grenzen: Nach einem Vergleich wird nicht <code>m</code> selbst zur Grenze, sondern <code>m + 1</code> bzw. <code>m - 1</code>, denn das Element <code>a[m]</code> ist schon geprüft. Die Formel <code>l + (r - l) / 2</code> liefert dieselbe Mitte wie <code>(l + r) / 2</code>; sie vermeidet aber einen Überlauf, falls <code>l + r</code> bei sehr großen Arrays den Wertebereich von <code>int</code> überschreitet. Auch die binäre Suche der Java-Standardbibliothek enthielt diesen Fehler; ihr Autor Joshua Bloch beschrieb ihn am 2. Juni 2006 im Google Research Blog.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="binäre-suche-in-c" class="slide level2">
+<h2>Binäre Suche in C</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="co">// Vorbedingung: a[0] &lt;= a[1] &lt;= ... &lt;= a[n-1]</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">// Liefert einen Index mit a[i] == x oder -1.</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="dt">int</span> binaere_suche<span class="op">(</span><span class="dt">const</span> <span class="dt">int</span> a<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="dt">int</span> l <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> r <span class="op">=</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span>         <span class="co">// Suchbereich</span></span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="cf">while</span> <span class="op">(</span>l <span class="op">&lt;=</span> r<span class="op">)</span> <span class="op">{</span>              <span class="co">// nicht leer</span></span>
+<span id="cb4-6"><a aria-label="6"></a>        <span class="dt">int</span> m <span class="op">=</span> l <span class="op">+</span> <span class="op">(</span>r <span class="op">-</span> l<span class="op">)</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb4-7"><a aria-label="7"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>m<span class="op">]</span> <span class="op">==</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-8"><a aria-label="8"></a>            <span class="cf">return</span> m<span class="op">;</span></span>
+<span id="cb4-9"><a aria-label="9"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>m<span class="op">]</span> <span class="op">&lt;</span> x<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-10"><a aria-label="10"></a>            l <span class="op">=</span> m <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// rechts weiter</span></span>
+<span id="cb4-11"><a aria-label="11"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb4-12"><a aria-label="12"></a>            r <span class="op">=</span> m <span class="op">-</span> <span class="dv">1</span><span class="op">;</span>            <span class="co">// links weiter</span></span>
+<span id="cb4-13"><a aria-label="13"></a>        <span class="op">}</span></span>
+<span id="cb4-14"><a aria-label="14"></a>    <span class="op">}</span></span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>                    <span class="co">// Bereich leer</span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Der Code setzt die Tabelle der vorigen Folie unmittelbar um. Die Vorbedingung steht als Kommentar über der Funktion, denn prüfen kann die Funktion sie nicht, ohne das ganze Array zu durchlaufen, und dann wäre ihr Vorteil dahin. Der Suchbereich sind die Indizes von <code>l</code> bis <code>r</code> einschließlich. Die Schleife läuft, solange er nicht leer ist, also solange <code>l &lt;= r</code> gilt.</p>
+<p>In jedem Durchlauf wird die Mitte berechnet und <code>a[m]</code> mit <code>x</code> verglichen. Bei Gleichheit liefert die Funktion <code>m</code>. Ist <code>a[m]</code> kleiner, kann <code>x</code> nur rechts von <code>m</code> liegen, und der linke Rand rückt auf <code>m + 1</code>. Ist <code>a[m]</code> größer, rückt der rechte Rand auf <code>m - 1</code>. Wird der Bereich leer, ist <code>l</code> größer als <code>r</code>, die Schleife endet, und die Funktion meldet −1.</p>
+<p>Zwei Feinheiten unterscheiden eine korrekte binäre Suche von einer, die meist funktioniert. Die Bedingung muss <code>l &lt;= r</code> lauten, nicht <code>l &lt; r</code>; sonst wird ein Bereich aus einem einzigen Element nie geprüft. Und die neuen Grenzen müssen <code>m + 1</code> bzw. <code>m - 1</code> sein, nicht <code>m</code>; sonst kann sich der Bereich in einer Situation mit <code>l == m</code> nicht mehr verkleinern, und die Schleife läuft endlos. Die nächste Folie zeigt, warum die Funktion mit diesen Festlegungen immer terminiert. Kommt <code>x</code> mehrfach vor, liefert sie irgendeinen passenden Index, nicht unbedingt den ersten; die Spezifikation sagt deshalb „einen Index“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="grenzen-und-terminierung" class="slide level2">
+<h2>Grenzen und Terminierung</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Der Bereich <code>l</code> bis <code>r</code> enthält immer alle Stellen, an denen <code>x</code> stehen kann.</li>
+<li>Jeder Durchlauf verkleinert ihn um mindestens ein Element.</li>
+<li>Ist er leer (<code>l &gt; r</code>), endet die Schleife.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p>Erfolglos: <code>x = 18</code></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><code>l</code></th>
+<th style="text-align: right;"><code>r</code></th>
+<th style="text-align: right;"><code>m</code></th>
+<th style="text-align: right;"><code>a[m]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">leer: −1</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<aside class="notes">
+<p>Warum hält die binäre Suche immer an, und warum ist ihr Ergebnis richtig? Beides folgt aus zwei Aussagen. Erstens gilt vor jedem Durchlauf: Wenn <code>x</code> im Array vorkommt, dann an einer Stelle zwischen <code>l</code> und <code>r</code>. Am Anfang stimmt das, weil der Bereich das ganze Array ist. Ein Durchlauf schließt nur Stellen aus, an denen <code>x</code> wegen der Sortierung nicht stehen kann. Zweitens wird der Bereich in jedem Durchlauf um mindestens ein Element kleiner, weil <code>m</code> im Bereich liegt und nach dem Vergleich ausgeschlossen ist. Die Anzahl der Elemente im Bereich, <span class="math inline">\(r - l + 1\)</span>, ist damit eine abnehmende Größe wie in Termin 4: Sie ist nicht negativ und sinkt in jedem Durchlauf um mindestens 1. Nach endlich vielen Durchläufen ist der Bereich leer.</p>
+<p>Damit ist die Funktion korrekt: Findet sie <code>x</code>, liefert sie eine richtige Stelle. Wird der Bereich leer, ohne dass sie <code>x</code> gefunden hat, enthält er keine Stelle mehr, an der <code>x</code> stehen kann; also kommt <code>x</code> nicht vor, und −1 ist richtig. Eine solche Aussage, die vor dem ersten und nach jedem Durchlauf gilt, heißt Schleifeninvariante. Wir verwenden sie gleich auch für Bubble Sort.</p>
+<p>Die Tabelle zeigt eine erfolglose Suche nach 18. Der Bereich schrumpft von zehn auf vier, zwei und ein Element. Nach dem vierten Vergleich mit 17 rückt <code>l</code> auf 4, während <code>r</code> bei 3 steht; der Bereich ist leer, und die Suche meldet −1 nach vier Vergleichen (mit GCC 13.3 nachgeprüft). Das Ergebnis passt: 18 läge zwischen 17 und 21, also zwischen den Indizes 3 und 4, und dort steht kein Element.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-unsortierte-daten" class="slide level2">
+<h2>Kurzfrage: unsortierte Daten</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">int</span> u<span class="op">[</span><span class="dv">7</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">12</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">25</span><span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">18</span><span class="op">,</span> <span class="dv">30</span><span class="op">,</span> <span class="dv">9</span><span class="op">};</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="dt">int</span> i <span class="op">=</span> binaere_suche<span class="op">(</span>u<span class="op">,</span> <span class="dv">7</span><span class="op">,</span> <span class="dv">9</span><span class="op">);</span></span>
+<span id="cb5-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>6</code> · B: <code>-1</code> · C: Endlosschleife · D: Absturz</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit mit einer kleinen Tabelle für <code>l</code>, <code>r</code> und <code>m</code>, Abstimmung per Handzeichen, Auflösung (zusammen etwa 3&nbsp;min).</p>
+<p><em>Auflösung:</em> B, <code>-1</code> (mit GCC 13.3 nachgeprüft). Schritt 1: <code>l = 0</code>, <code>r = 6</code>, <code>m = 3</code>, <code>u[3]</code> ist 7, kleiner als 9; also <code>l = 4</code>. Schritt 2: <code>m = 5</code>, <code>u[5]</code> ist 30, größer als 9; also <code>r = 4</code>. Schritt 3: <code>m = 4</code>, <code>u[4]</code> ist 18, größer als 9; also <code>r = 3</code>. Der Bereich ist leer, die Funktion meldet −1, obwohl die 9 bei Index 6 steht. Die Folgerung „7 ist kleiner als 9, also liegt 9 rechts davon“ traf zufällig zu, „30 ist größer als 9, also liegt 9 links davon“ dagegen nicht. Beide Folgerungen sind nur bei sortierten Daten erlaubt.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort A setzt voraus, dass ein Suchverfahren ein vorhandenes Element immer findet; das gilt nur, wenn seine Vorbedingung erfüllt ist. Antworten C und D erwarten, dass eine verletzte Vorbedingung zu einem auffälligen Fehler führt. Die binäre Suche terminiert aber auch bei unsortierten Daten, weil ihre Terminierung nur von den Grenzen abhängt, und greift nie außerhalb des Arrays zu. Sie liefert dann manchmal das richtige und manchmal ein falsches Ergebnis; die 12 am Anfang dieses Arrays findet sie zum Beispiel ebenfalls nicht, die 7 dagegen sofort. Genau das macht verletzte Vorbedingungen gefährlich: Das Programm läuft, und niemand bemerkt den Fehler.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wie-viele-vergleiche" class="slide level2">
+<h2>Wie viele Vergleiche?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Elemente <span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">lineare Suche</th>
+<th style="text-align: right;">binäre Suche</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1&nbsp;000</td>
+<td style="text-align: right;">1&nbsp;000</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1&nbsp;000&nbsp;000</td>
+<td style="text-align: right;">1&nbsp;000&nbsp;000</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">allgemein</td>
+<td style="text-align: right;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Schlechtester Fall, Kostenmodell: Vergleiche mit Elementen des Arrays</p>
+<aside class="notes">
+<p>Wie viele Vergleiche braucht die binäre Suche höchstens? Im ungünstigsten Fall bleibt nach jedem Vergleich die abgerundete Hälfte der Elemente übrig, bei 10 Elementen also 5, dann 2, dann 1. Bis zum letzten Element sind das <span class="math inline">\(\lfloor \log_2 n \rfloor\)</span> Halbierungen; die eckigen Klammern bedeuten Abrunden auf eine ganze Zahl. Auch dieses letzte Element muss noch verglichen werden, daher das <span class="math inline">\(+ 1\)</span> in der Formel <span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span>.</p>
+<p>Den Zweierlogarithmus brauchen Sie dafür nicht auszurechnen. Es genügt, die größte Zweierpotenz <span class="math inline">\(2^k \le n\)</span> zu suchen; dann ist <span class="math inline">\(k = \lfloor \log_2 n \rfloor\)</span>. Für <span class="math inline">\(n = 10\)</span> gilt <span class="math inline">\(2^3 = 8 \le 10 &lt; 16 = 2^4\)</span>, also <span class="math inline">\(3 + 1 = 4\)</span> Vergleiche; genau so viele brauchte die Beispielsuche. Für <span class="math inline">\(n = 1000\)</span> gilt <span class="math inline">\(2^9 = 512 \le 1000 &lt; 1024 = 2^{10}\)</span>, also 10 Vergleiche. So kommen Sie auch in der Klausur ohne Taschenrechner aus.</p>
+<p>Die Tabelle zeigt den Unterschied. Bei zehn Elementen spielt er keine Rolle. Bei tausend braucht die lineare Suche hundertmal so viele Vergleiche, bei einer Million fünfzigtausendmal so viele. Verdoppelt man <span class="math inline">\(n\)</span>, verdoppelt sich der Aufwand der linearen Suche, während die binäre Suche nur einen einzigen Vergleich mehr braucht. Diese Eigenschaft macht sie in Datenbanken, Wörterbüchern und Kennlinientabellen von Steuergeräten unverzichtbar.</p>
+<p>Die Werte der Tabelle sind aus der Formel berechnet und für <span class="math inline">\(n = 10\)</span> mit dem Code der vorigen Folien nachgeprüft. Sie gelten für das Kostenmodell „Vergleiche mit Elementen des Arrays“, und zwar im schlechtesten Fall. Ein Durchlauf der binären Suche vergleicht <code>x</code> einmal mit <code>a[m]</code> und entscheidet danach zwischen gleich, kleiner und größer; dass der Code dafür bis zu zwei Vergleichsoperatoren braucht, zählen wir als einen Vergleich, wie man es beim Suchen von Hand auch tun würde. Im besten Fall trifft die binäre Suche schon beim ersten Vergleich; das hilft aber nicht bei der Frage, mit wie viel Aufwand man rechnen muss.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">sortiert</th>
+<th style="text-align: right;">unsortiert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>von vorne</td>
+<td style="text-align: right;">bis zu 1&nbsp;000&nbsp;000</td>
+<td style="text-align: right;">bis zu 1&nbsp;000&nbsp;000</td>
+</tr>
+<tr class="even">
+<td>binäre Suche</td>
+<td style="text-align: right;">höchstens 20</td>
+<td style="text-align: right;">nicht anwendbar</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\lfloor \log_2 1\,000\,000 \rfloor + 1 = 19 + 1 = 20\)</span></p>
+<aside class="notes">
+<p>Jetzt lässt sich die Einstiegsfrage beantworten. Wer vorne beginnt, muss im schlechtesten Fall alle 1&nbsp;000&nbsp;000 Einträge ansehen, sortiert oder nicht. Wer die Sortierung nutzt, schlägt in der Mitte auf, entscheidet, in welcher Hälfte der Name stehen muss, und halbiert so bei jedem Blick den Bereich. Nach 19 Blicken bleibt höchstens ein Eintrag übrig, denn <span class="math inline">\(2^{19} = 524\,288\)</span> ist die größte Zweierpotenz unter einer Million; der 20. Blick prüft diesen letzten Eintrag. Mehr als 20 Einträge muss man also nie ansehen. Wer in der Einstiegsfrage eine Zahl um 20 genannt hat, lag richtig.</p>
+<p>Die beiden Fehlvorstellungen aus der Einstiegsfrage lassen sich nun einordnen. „In der Mitte beginnen und dann Eintrag für Eintrag suchen“ halbiert nur einmal; das ergibt höchstens 500&nbsp;000, eine Verbesserung um den Faktor 2, nicht um den Faktor 50&nbsp;000. Der Gewinn der binären Suche entsteht dadurch, dass sie bei jedem Schritt halbiert. Ist die Liste unsortiert, gibt es keinen solchen Trick: Jeder Eintrag kann der gesuchte sein, und man muss sie alle ansehen.</p>
+<p>Die zweite Fehlvorstellung, dass schnelle Rechner den Unterschied unerheblich machen, greift der dritte Abschnitt auf. Vorweg: Ein Rechner, der eine Million Vergleiche in einer Millisekunde schafft, braucht für die binäre Suche 20 Nanosekunden. Muss er aber eine Million solcher Suchen ausführen, sind es mit der linearen Suche über 16 Minuten statt 20 Millisekunden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-binäre-suche-von-hand" class="slide level2">
+<h2>Übung A: Binäre Suche von Hand</h2>
+<p><strong>Übungsblatt 9, Aufgabe 1 a–c</strong> · Bearbeitung 12&nbsp;min · Besprechung 6&nbsp;min</p>
+<ol type="a">
+<li>Binäre Suche in 15 sortierten Werten: Tabelle mit <code>l</code>, <code>r</code>, <code>m</code></li>
+<li>Eine erfolglose Suche: Wo endet sie, und was bedeutet das?</li>
+<li>Höchstzahl der Vergleiche für 15 und für 16 Elemente</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln, vergleichen Sie danach paarweise. Führen Sie die Tabelle genau wie auf der Folie „Binäre Suche Schritt für Schritt“, mit einer Zeile je Vergleich.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung mit allen Tabellen steht in der Musterlösung des Übungsblatts. Die Aufgabe verwendet ein Array mit 15 sortierten Werten; eine erfolgreiche Suche braucht dort höchstens 4 Vergleiche, eine erfolglose ebenfalls 4, weil <span class="math inline">\(\lfloor \log_2 15 \rfloor + 1 = 4\)</span>. Bei 16 Elementen sind es 5, weil <span class="math inline">\(\log_2 16 = 4\)</span> genau ist und die Formel dann eins mehr liefert. Teil b) verlangt außerdem, aus <code>l</code> und <code>r</code> am Ende abzulesen, zwischen welchen Elementen der gesuchte Wert stünde.</p>
+<p><em>Typische Fehler:</em> die Mitte als <code>(l + r) / 2</code> aufrunden statt abrunden; nach einem Vergleich <code>l = m</code> statt <code>l = m + 1</code> setzen; die erfolglose Suche zu früh beenden, wenn <code>l == r</code> ist, obwohl dieses eine Element noch geprüft werden muss; in c) für 16 Elemente 4 Vergleiche angeben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sortieren" class="slide level2">
+<h2>Sortieren</h2>
+<p><strong>Bisher:</strong> Die binäre Suche setzt sortierte Daten voraus.</p>
+<p><strong>Jetzt:</strong> Wie sortiert man ein Array, und wie begründet man, dass das Ergebnis immer sortiert ist?</p>
+<aside class="notes">
+<p>Die binäre Suche ist schnell, aber nur auf sortierten Daten. Messwerte, Landezonen oder Bauteile liegen aber selten von vornherein sortiert vor. Dieser Abschnitt zeigt ein einfaches Sortierverfahren, Bubble Sort. Sie führen es zuerst von Hand durch, dann in C. Danach begründen wir mit einer Schleifeninvariante, warum das Ergebnis immer sortiert ist, verbessern das Verfahren durch einen vorzeitigen Abbruch und sortieren zum Schluss Strukturen statt Zahlen. Übung B protokolliert Bubble Sort an einem neuen Array.</p>
+<p>Bubble Sort ist nicht das schnellste Verfahren; für große Datenmengen gibt es deutlich bessere, die über diesen Kurs hinausgehen. Es ist aber kurz, leicht zu verstehen und zeigt alle Begriffe, die man für die Beurteilung von Sortierverfahren braucht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bubble-sort-die-idee" class="slide level2">
+<h2>Bubble Sort: die Idee</h2>
+<ul>
+<li>Benachbarte Elemente vergleichen; ist das linke größer als das rechte, beide tauschen.</li>
+<li>Ein Durchlauf von vorne nach hinten schiebt das größte Element ans Ende.</li>
+<li>Durchläufe wiederholen, jeweils ein Element weniger</li>
+</ul>
+<p>Erster Durchlauf für <code>{7, 3, 9, 2, 6}</code>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Vergleich</th>
+<th>7 · 3</th>
+<th>7 · 9</th>
+<th>9 · 2</th>
+<th>9 · 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tausch?</td>
+<td>ja</td>
+<td>nein</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr class="even">
+<td>danach</td>
+<td>3 7 9 2 6</td>
+<td>3 7 9 2 6</td>
+<td>3 7 2 9 6</td>
+<td>3 7 2 6 9</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Bubble Sort vergleicht immer zwei benachbarte Elemente. Stehen sie in der falschen Reihenfolge, also das größere vorne, werden sie getauscht. Ein Durchlauf geht so von vorne bis hinten durch das Array. Der Name kommt von dem Bild, dass große Elemente dabei wie Luftblasen nach oben, hier nach hinten, steigen.</p>
+<p>Die Tabelle zeigt den ersten Durchlauf für das Array <code>{7, 3, 9, 2, 6}</code>. Zuerst werden 7 und 3 verglichen; 7 ist größer, also tauschen sie. Dann 7 und 9: richtige Reihenfolge, kein Tausch. Dann 9 und 2: Tausch. Dann 9 und 6: Tausch. Nach dem Durchlauf steht die 9, das größte Element, am Ende, und zwar endgültig. Das gilt immer: Sobald der Durchlauf das größte Element erreicht, nimmt er es bei jedem weiteren Vergleich mit, bis es hinten ankommt.</p>
+<p>Ein Durchlauf sortiert das Array im Allgemeinen nicht vollständig; vorne steht noch <code>3 7 2 6</code>. Deshalb wiederholt Bubble Sort die Durchläufe. Weil nach jedem Durchlauf ein weiteres Element am Ende endgültig steht, muss der nächste Durchlauf ein Element weniger betrachten. Bei fünf Elementen genügen vier Durchläufe, denn wenn vier Elemente an ihrem Platz stehen, steht auch das fünfte richtig.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="alle-durchläufe" class="slide level2">
+<h2>Alle Durchläufe</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">nach Durchlauf</th>
+<th>Array</th>
+<th style="text-align: right;">Vergleiche im Durchlauf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>3 7 2 6 9</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>3 2 6 7 9</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>2 3 6 7 9</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>2 3 6 7 9</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Zusammen <span class="math inline">\(4 + 3 + 2 + 1 = 10 = \frac{5 \cdot 4}{2}\)</span> Vergleiche, 6 Vertauschungen</p>
+<aside class="notes">
+<p>Die Tabelle zeigt das Array nach jedem der vier Durchläufe. Nach Durchlauf 1 steht die 9 hinten, nach Durchlauf 2 die 7 davor, nach Durchlauf 3 sind 6, 7 und 9 an ihrem Platz, und zufällig ist das ganze Array schon sortiert. Durchlauf 4 vergleicht nur noch die ersten beiden Elemente und tauscht nichts. Die Werte sind mit GCC 13.3 nachgeprüft.</p>
+<p>Die rechte Spalte zählt die Vergleiche. Der erste Durchlauf vergleicht vier Paare, jeder weitere eines weniger. Zusammen sind es <span class="math inline">\(4 + 3 + 2 + 1 = 10\)</span> Vergleiche. Allgemein braucht Bubble Sort für <span class="math inline">\(n\)</span> Elemente <span class="math inline">\((n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}\)</span> Vergleiche, unabhängig davon, wie die Daten anfangs angeordnet sind. Das ist die Summenformel <span class="math inline">\(1 + 2 + \dots + n = \frac{n(n+1)}{2}\)</span> von den abhängigen verschachtelten Schleifen aus Termin 4, hier mit <span class="math inline">\(n - 1\)</span> statt <span class="math inline">\(n\)</span>.</p>
+<p>Die Zahl der Vertauschungen hängt dagegen von den Daten ab: hier 6, bei einem bereits sortierten Array 0, bei einem absteigend sortierten Array so viele wie Vergleiche. Für das Kostenmodell dieses Termins zählen wir Vergleiche. Eine Vertauschung kostet mit drei Zuweisungen zwar mehr als ein Vergleich, tritt aber höchstens so oft auf wie ein Vergleich; am Wachstumsverhalten ändert sie deshalb nichts.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bubble-sort-in-c" class="slide level2">
+<h2>Bubble Sort in C</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">void</span> bubble_sort<span class="op">(</span><span class="dt">int</span> a<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a aria-label="2"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span> <span class="co">// k Durchläufe fertig</span></span>
+<span id="cb6-3"><a aria-label="3"></a>        <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> k<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a aria-label="4"></a>            <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> a<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">])</span> <span class="op">{</span>    <span class="co">// linkes größer</span></span>
+<span id="cb6-5"><a aria-label="5"></a>                <span class="dt">int</span> hilf <span class="op">=</span> a<span class="op">[</span>i<span class="op">];</span>      <span class="co">// tauschen</span></span>
+<span id="cb6-6"><a aria-label="6"></a>                a<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> a<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb6-7"><a aria-label="7"></a>                a<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">=</span> hilf<span class="op">;</span></span>
+<span id="cb6-8"><a aria-label="8"></a>            <span class="op">}</span></span>
+<span id="cb6-9"><a aria-label="9"></a>        <span class="op">}</span></span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="op">}</span></span>
+<span id="cb6-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Äußere Schleife: <span class="math inline">\(n - 1\)</span> Durchläufe</li>
+<li>Innere Schleife: ohne die <code>k</code> schon sortierten Elemente am Ende</li>
+</ul>
+<aside class="notes">
+<p>Der Code besteht aus zwei verschachtelten Schleifen; wie bei den abhängigen Schleifen in Termin 4 hängt die Grenze der inneren vom Zähler der äußeren ab. <code>k</code> zählt die bereits abgeschlossenen Durchläufe: Beim ersten Durchlauf ist <code>k</code> 0, beim zweiten 1. Bei <span class="math inline">\(n\)</span> Elementen genügen <span class="math inline">\(n - 1\)</span> Durchläufe, denn danach steht auch das letzte Element richtig. Die innere Schleife vergleicht die benachbarten Paare eines Durchlaufs. Ihre Grenze ist <code>n - 1 - k</code>: Das <code>- 1</code> braucht sie wegen des Zugriffs auf <code>a[i + 1]</code>, der Zaunpfahl aus Termin 6; das <code>- k</code> lässt die <code>k</code> Elemente aus, die nach <code>k</code> Durchläufen schon endgültig am Ende stehen.</p>
+<p>Das Tauschen kennen Sie aus Übung B von Termin 7, dort als Funktion <code>tausche(int *a, int *b)</code>. Hier steht es direkt im Code, mit einer Hilfsvariablen, damit der alte Wert von <code>a[i]</code> nicht verloren geht. Ebenso gut könnte man <code>tausche(&amp;a[i], &amp;a[i + 1])</code> aufrufen.</p>
+<p>Die Funktion ändert das Array des Aufrufers, denn ein Array-Parameter ist ein Zeiger (Termin 7); deshalb steht hier kein <code>const</code>. Ein häufiger Fehler ist die Grenze <code>i &lt; n - k</code> der inneren Schleife: Im ersten Durchlauf liest <code>a[i + 1]</code> dann <code>a[n]</code>, ein Element hinter dem Array, und das Verhalten ist undefiniert. Ein zweiter häufiger Fehler ist <code>&gt;=</code> statt <code>&gt;</code> im Vergleich. Das sortiert zwar auch, tauscht aber gleiche Elemente unnötig und ändert ihre Reihenfolge, was bei Strukturen mit gleichem Schlüssel stört.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-das-ergebnis-sortiert-ist" class="slide level2">
+<h2>Warum das Ergebnis sortiert ist</h2>
+<p><strong>Schleifeninvariante:</strong> Nach <span class="math inline">\(k\)</span> Durchläufen stehen die <span class="math inline">\(k\)</span> größten Elemente am Ende des Arrays, in endgültiger Reihenfolge.</p>
+<ul>
+<li><span class="math inline">\(k = 1\)</span>: Der erste Durchlauf trägt das größte Element nach hinten.</li>
+<li><span class="math inline">\(k \to k + 1\)</span>: Durchlauf <span class="math inline">\(k + 1\)</span> trägt das größte der übrigen Elemente bis vor die schon sortierten.</li>
+<li>Nach <span class="math inline">\(n - 1\)</span> Durchläufen stehen <span class="math inline">\(n - 1\)</span> Elemente richtig, also auch das erste.</li>
+</ul>
+<aside class="notes">
+<p>Dass Bubble Sort für das Beispiel ein sortiertes Array liefert, haben wir gesehen. Aber gilt das für jedes Array? Ausprobieren kann man nicht alle Eingaben. Stattdessen begründet man die Korrektheit mit einer Schleifeninvariante, einer Aussage, die vor dem ersten und nach jedem Durchlauf der äußeren Schleife gilt. Vor dem ersten Durchlauf, also für <span class="math inline">\(k = 0\)</span>, sagt sie hier noch nichts aus und gilt deshalb.</p>
+<p>Die Invariante lautet: Nach <span class="math inline">\(k\)</span> Durchläufen stehen die <span class="math inline">\(k\)</span> größten Elemente am Ende des Arrays, in aufsteigender und endgültiger Reihenfolge. Für <span class="math inline">\(k = 1\)</span> stimmt das, wie die Folie „Bubble Sort: die Idee“ gezeigt hat: Der erste Durchlauf trägt das größte Element ans Ende. Gilt sie nach <span class="math inline">\(k\)</span> Durchläufen, dann betrachtet Durchlauf <span class="math inline">\(k + 1\)</span> genau die übrigen Elemente vorne und trägt das größte von ihnen bis an ihr Ende, also direkt vor die <span class="math inline">\(k\)</span> schon sortierten. Es ist kleiner oder gleich jedem von ihnen, denn diese sind die <span class="math inline">\(k\)</span> größten. Also gilt die Invariante auch nach <span class="math inline">\(k + 1\)</span> Durchläufen. Dieses Schlussmuster aus Anfang und Schritt heißt in der Mathematik vollständige Induktion.</p>
+<p>Nach dem letzten der <span class="math inline">\(n - 1\)</span> Durchläufe stehen die <span class="math inline">\(n - 1\)</span> größten Elemente richtig. Das verbleibende Element vorne ist dann das kleinste und steht ebenfalls richtig; das Array ist sortiert. Die Invariante liefert außerdem den Grund für die Grenze <code>n - 1 - k</code>: Die hinteren <code>k</code> Elemente braucht der Durchlauf nicht mehr anzusehen. Solche Begründungen sind der Kern von Korrektheitsnachweisen, mit denen man in sicherheitskritischer Software arbeitet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vorzeitiger-abbruch" class="slide level2">
+<h2>Vorzeitiger Abbruch</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span><span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a aria-label="2"></a>    <span class="dt">int</span> getauscht <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> k<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a aria-label="4"></a>        <span class="cf">if</span> <span class="op">(</span>a<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> a<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">])</span> <span class="op">{</span></span>
+<span id="cb7-5"><a aria-label="5"></a>            <span class="co">/* tauschen wie bisher */</span></span>
+<span id="cb7-6"><a aria-label="6"></a>            getauscht <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>        <span class="op">}</span></span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="cf">if</span> <span class="op">(!</span>getauscht<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-10"><a aria-label="10"></a>        <span class="cf">break</span><span class="op">;</span>            <span class="co">// schon sortiert</span></span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="op">}</span></span>
+<span id="cb7-12"><a aria-label="12"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>{2, 3, 9, 6, 7}</code>: nach 2 Durchläufen mit 7 statt 10 Vergleichen fertig</p>
+<aside class="notes">
+<p>Bubble Sort führt immer alle <span class="math inline">\(n - 1\)</span> Durchläufe aus, auch wenn das Array schon früher sortiert ist. Das lässt sich leicht verbessern. Tauscht ein Durchlauf kein einziges Paar, sind alle benachbarten Elemente in der richtigen Reihenfolge, und damit ist das ganze Array sortiert. Weitere Durchläufe würden nichts mehr ändern, und man kann aufhören.</p>
+<p>Der Code merkt sich dafür in einer Variablen <code>getauscht</code>, ob im aktuellen Durchlauf getauscht wurde. Sie wird zu Beginn jedes Durchlaufs auf 0 gesetzt und bei jedem Tausch auf 1. Ist sie nach dem Durchlauf noch 0, beendet <code>break</code> aus Termin 4 die äußere Schleife. Für das fast sortierte Array <code>{2, 3, 9, 6, 7}</code> sortiert der erste Durchlauf mit zwei Vertauschungen alles; der zweite stellt fest, dass nichts mehr zu tauschen ist. Zusammen sind das <span class="math inline">\(4 + 3 = 7\)</span> statt 10 Vergleiche (mit GCC 13.3 nachgeprüft).</p>
+<p>Der vorzeitige Abbruch verbessert den besten Fall erheblich: Ein bereits sortiertes Array ist nach einem Durchlauf mit <span class="math inline">\(n - 1\)</span> Vergleichen erkannt. Am schlechtesten Fall ändert er nichts. Ist das Array absteigend sortiert, wird in jedem Durchlauf getauscht, und es bleibt bei <span class="math inline">\(\frac{n(n-1)}{2}\)</span> Vergleichen. Für die Aufwandsangabe im schlechtesten Fall zählt deshalb weiterhin diese Zahl.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-wie-viele-vergleiche" class="slide level2">
+<h2>Kurzfrage: Wie viele Vergleiche?</h2>
+<p>Bubble Sort <strong>mit</strong> vorzeitigem Abbruch erhält das bereits sortierte Array</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">int</span> a<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Wie viele Vergleiche <code>a[i] &gt; a[i + 1]</code> führt er aus?</p>
+<ul>
+<li>A: <code>0</code> · B: <code>5</code> · C: <code>6</code> · D: <code>15</code></li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Bedenkzeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 2&nbsp;min).</p>
+<p><em>Auflösung:</em> B, <code>5</code> (mit GCC 13.3 nachgeprüft). Der erste Durchlauf vergleicht alle <span class="math inline">\(n - 1 = 5\)</span> benachbarten Paare und tauscht keines; danach bricht das Verfahren ab. Weniger geht nicht, denn ob ein Array sortiert ist, kann man erst wissen, wenn man jedes benachbarte Paar geprüft hat.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort A nimmt an, das Verfahren erkenne ein sortiertes Array ohne Vergleich; das kann kein Algorithmus. Antwort C zählt die Elemente statt der Paare, ein Zaunpfahlfehler wie in Termin 6. Antwort D ist die Zahl der Vergleiche ohne vorzeitigen Abbruch, <span class="math inline">\(\frac{6 \cdot 5}{2} = 15\)</span>; wer sie wählt, hat die Bedingung „mit vorzeitigem Abbruch“ überlesen oder nimmt an, der Abbruch helfe erst später.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="strukturen-sortieren" class="slide level2">
+<h2>Strukturen sortieren</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="dt">char</span> name<span class="op">[</span><span class="dv">8</span><span class="op">];</span>              <span class="co">// Bezeichnung, etwa "R1"</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="dt">double</span> ohm<span class="op">;</span>                <span class="co">// Nennwert in Ohm</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="op">}</span> Widerstand<span class="op">;</span></span>
+<span id="cb9-5"><a aria-label="5"></a></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">// innere Schleife, aufsteigend nach Nennwert</span></span>
+<span id="cb9-7"><a aria-label="7"></a><span class="cf">if</span> <span class="op">(</span>b<span class="op">[</span>i<span class="op">].</span>ohm <span class="op">&gt;</span> b<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">].</span>ohm<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-8"><a aria-label="8"></a>    Widerstand hilf <span class="op">=</span> b<span class="op">[</span>i<span class="op">];</span>    <span class="co">// ganze Struktur tauschen</span></span>
+<span id="cb9-9"><a aria-label="9"></a>    b<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> b<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">];</span></span>
+<span id="cb9-10"><a aria-label="10"></a>    b<span class="op">[</span>i <span class="op">+</span> <span class="dv">1</span><span class="op">]</span> <span class="op">=</span> hilf<span class="op">;</span></span>
+<span id="cb9-11"><a aria-label="11"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Verglichen wird der Schlüssel, getauscht die ganze Struktur.</li>
+</ul>
+<aside class="notes">
+<p>In der Praxis sortiert man selten bloße Zahlen, sondern Datensätze nach einem ihrer Werte, dem Sortierschlüssel. Mit Strukturen aus Termin 8 geht das ohne Umweg. Der Ausschnitt zeigt den Rumpf der inneren Schleife von Bubble Sort für ein Array <code>b</code> von Widerständen, aufsteigend sortiert nach dem Nennwert. Verglichen wird nur die Komponente <code>ohm</code>.</p>
+<p>Getauscht wird dagegen die ganze Struktur. Das geht, weil sich Strukturen zuweisen lassen, einschließlich des enthaltenen <code>char</code>-Arrays (Termin 8). Tauschte man nur die Nennwerte, stünde danach der falsche Name neben jedem Wert. Mit parallelen Arrays aus Termin 6 müsste man jedes Array einzeln tauschen und dürfte keines vergessen; hier wandern Name und Wert automatisch gemeinsam. Aus R1 mit 10&nbsp;000&nbsp;Ω, R2 mit 330&nbsp;Ω und R3 mit 4700&nbsp;Ω wird die Reihenfolge R2, R3, R1 (mit GCC 13.3 nachgeprüft).</p>
+<p>Bei großen Strukturen kostet jede Vertauschung drei Kopien der ganzen Struktur. Man sortiert dann oft nicht die Strukturen selbst, sondern ein Array ihrer Indizes und lässt die Strukturen an ihrem Platz. Das Prinzip bleibt dasselbe, nur der Tausch betrifft die Indizes. Bei einer Stückliste mit einigen Dutzend Bauteilen ist das unerheblich.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-bubble-sort-protokollieren" class="slide level2">
+<h2>Übung B: Bubble Sort protokollieren</h2>
+<p><strong>Übungsblatt 9, Aufgabe 2 a–c</strong> · Bearbeitung 12&nbsp;min · Besprechung 6&nbsp;min</p>
+<ol type="a">
+<li>Array nach jedem Durchlauf, Vergleiche und Vertauschungen zählen</li>
+<li>Nach welchem Durchlauf greift der vorzeitige Abbruch, wie viele Vergleiche spart er, und wann keinen?</li>
+<li>Den Abbruch in eine gegebene Funktion einbauen</li>
+</ol>
+<p>Ohne Rechner, wie in der Klausur.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln. Protokollieren Sie in a) wie auf der Folie „Alle Durchläufe“ das Array nach jedem Durchlauf und die Anzahl der Vergleiche und Vertauschungen je Durchlauf.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Das Array auf dem Blatt hat sieben Elemente; ohne Abbruch braucht Bubble Sort <span class="math inline">\(\frac{7 \cdot 6}{2} = 21\)</span> Vergleiche. In b) tauscht Durchlauf 3 nichts mehr; das Verfahren endet nach <span class="math inline">\(6 + 5 + 4 = 15\)</span> Vergleichen und spart 6. Keinen Vergleich spart der Abbruch, wenn vor einem Element mindestens fünf größere stehen, zum Beispiel wenn das kleinste ganz hinten steht: Es rückt je Durchlauf nur eine Stelle nach vorn. In c) wird eine Variable <code>getauscht</code> vor der inneren Schleife auf 0 gesetzt, beim Tausch auf 1, und nach der inneren Schleife beendet <code>break</code> die äußere, wenn sie 0 geblieben ist.</p>
+<p><em>Typische Fehler:</em> in a) nach jedem einzelnen Tausch eine Zeile schreiben statt nach jedem Durchlauf; die Vergleiche des letzten Durchlaufs ohne Tausch vergessen, obwohl gerade er den Abbruch auslöst; in c) <code>getauscht = 0</code> außerhalb der äußeren Schleife, sodass die Variable nach dem ersten Tausch 1 bleibt und der Abbruch nicht mehr greift (an einem schon sortierten Array fällt das nicht auf), oder <code>break</code> in der inneren Schleife.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aufwand" class="slide level2">
+<h2>Aufwand</h2>
+<p><strong>Bisher:</strong> Vergleiche je Verfahren gezählt: <span class="math inline">\(n\)</span>, <span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span>, <span class="math inline">\(\frac{n(n-1)}{2}\)</span></p>
+<p><strong>Jetzt:</strong> Wie vergleicht man Verfahren für große <span class="math inline">\(n\)</span>, und warum zählt man Vergleiche statt Sekunden?</p>
+<aside class="notes">
+<p>In den beiden ersten Abschnitten haben Sie für jedes Verfahren die Vergleiche im schlechtesten Fall gezählt. Den Aufwand in Abhängigkeit von der Eingabegröße nennt man auch Komplexität; unter diesem Stichwort hat Termin 4 das Thema angekündigt. Im Kurs verwenden wir das Wort Aufwand. Dieser Abschnitt stellt die Ergebnisse nebeneinander und fragt, was sie für große Datenmengen bedeuten. Zuerst klären wir, warum gemessene Laufzeiten für diesen Vergleich ungeeignet sind. Dann sehen Sie, wie unterschiedlich schnell die drei Formeln wachsen, und lernen mit der O-Notation eine kurze Schreibweise dafür kennen. Zum Schluss lesen Sie den Aufwand direkt am Code ab. Übung C wendet das auf eine Entscheidung zwischen drei Verfahren an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-nicht-in-sekunden" class="slide level2">
+<h2>Warum nicht in Sekunden?</h2>
+<ul>
+<li>Die Laufzeit hängt vom Rechner, vom Compiler, von seinen Optionen und von der übrigen Last ab.</li>
+<li>Eine Messung gilt nur für die gemessene Eingabe.</li>
+<li>Die Vergleiche im schlechtesten Fall hängen nur vom Verfahren und von <span class="math inline">\(n\)</span> ab.</li>
+</ul>
+<p>Gemessene Laufzeiten ersetzen keine Aufwandsanalyse.</p>
+<aside class="notes">
+<p>Man könnte zwei Verfahren einfach messen und das schnellere nehmen. Dagegen spricht einiges. Die gemessene Zeit hängt vom Prozessor ab, vom Compiler und seinen Optionen, etwa <code>-O2</code> gegenüber keiner Optimierung, von anderen Programmen, die gleichzeitig laufen, und sogar davon, ob die Daten schon im Zwischenspeicher des Prozessors liegen. Auf einem Mikrocontroller sind dieselben Verfahren tausendmal langsamer als auf dem Laptop. Eine Messung sagt deshalb nur etwas über genau diesen Rechner.</p>
+<p>Schwerer wiegt, dass eine Messung nur für die gemessene Eingabe gilt. Wer Bubble Sort an einem fast sortierten Array misst, sieht den vorzeitigen Abbruch und hält das Verfahren für schnell. Bei einem absteigend sortierten Array derselben Größe sieht das ganz anders aus. Was mit einer Million Elementen geschieht, verrät eine Messung mit tausend Elementen ebenfalls nicht.</p>
+<p>Die Anzahl der Vergleiche im schlechtesten Fall hat diese Schwächen nicht. Sie hängt nur vom Verfahren und von <span class="math inline">\(n\)</span> ab, gilt auf jedem Rechner und lässt sich vorab bestimmen. Deshalb gilt im Kurs: Gemessene Laufzeiten ersetzen keine Aufwandsanalyse. Messungen sind nützlich, um eine Analyse zu bestätigen oder um zwischen Verfahren gleichen Aufwands zu entscheiden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wie-schnell-wächst-der-aufwand" class="slide level2">
+<h2>Wie schnell wächst der Aufwand?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">binäre Suche</th>
+<th style="text-align: right;">lineare Suche</th>
+<th style="text-align: right;">Bubble Sort</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1&nbsp;000</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1&nbsp;000</td>
+<td style="text-align: right;">499&nbsp;500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1&nbsp;000&nbsp;000</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1&nbsp;000&nbsp;000</td>
+<td style="text-align: right;">rund <span class="math inline">\(5 \cdot 10^{11}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">größtes <span class="math inline">\(n\)</span> in 1&nbsp;ms bei 1&nbsp;µs je Vergleich</td>
+<td style="text-align: right;">praktisch unbegrenzt</td>
+<td style="text-align: right;">1&nbsp;000</td>
+<td style="text-align: right;">45</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die Tabelle stellt die drei Formeln für wachsende <span class="math inline">\(n\)</span> nebeneinander. Bei zehn Elementen sind alle Verfahren schnell genug; die Unterschiede sind kleiner als die Zeit, die das Programm zum Starten braucht. Bei tausend Elementen braucht Bubble Sort schon eine halbe Million Vergleiche. Bei einer Million Elementen wird der Unterschied dramatisch: Die binäre Suche braucht 20 Vergleiche, die lineare Suche eine Million, Bubble Sort rund 500 Milliarden. Die Zahlen sind aus den Formeln berechnet: <span class="math inline">\(\frac{10^6 \cdot (10^6 - 1)}{2} = 499\,999\,500\,000\)</span>.</p>
+<p>Die letzte Zeile dreht die Frage um: Wie viele Elemente schafft ein Mikrocontroller in einem Regelzyklus von 1&nbsp;ms, wenn ein Vergleich 1&nbsp;µs dauert (didaktische Annahme)? Das sind 1000 Vergleiche. Sie reichen für eine lineare Suche in 1000 Werten, mit Bubble Sort aber nur für 45 Werte, denn 45 Werte brauchen 990 Vergleiche und 46 schon 1035. Ein tausendmal schnellerer Rechner schafft in derselben Zeit linear 1&nbsp;000&nbsp;000 Werte, mit Bubble Sort nur 1414, also rund 31-mal so viele statt tausendmal. Damit ist die zweite Fehlvorstellung aus der Einstiegsfrage widerlegt: Schnelle Rechner verschieben die Grenze, aber sie heben den Unterschied zwischen Verfahren nicht auf.</p>
+<p>Lesen Sie die Tabelle auch spaltenweise. Wird <span class="math inline">\(n\)</span> tausendmal größer, braucht die binäre Suche 10 Vergleiche mehr, die lineare Suche tausendmal so viele, Bubble Sort eine Million mal so viele. Dieses Wachstumsverhalten, nicht der Wert für ein einzelnes <span class="math inline">\(n\)</span>, beschreibt ein Verfahren.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="o-notation-obere-schranke-für-das-wachstum" class="slide level2">
+<h2>O-Notation: obere Schranke für das Wachstum</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Klasse</th>
+<th>wächst höchstens</th>
+<th>Beispiel</th>
+<th><span class="math inline">\(n\)</span> doppelt so groß</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(O(1)\)</span></td>
+<td>konstant</td>
+<td>Zugriff <code>a[i]</code></td>
+<td>gleich</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(O(\log n)\)</span></td>
+<td>logarithmisch</td>
+<td>binäre Suche</td>
+<td>ein Schritt mehr</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(O(n)\)</span></td>
+<td>linear</td>
+<td>lineare Suche, Minimum</td>
+<td>doppelt</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(O(n^2)\)</span></td>
+<td>quadratisch</td>
+<td>Bubble Sort</td>
+<td>vierfach</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(\frac{n(n-1)}{2} = \frac{1}{2}n^2 - \frac{1}{2}n\)</span>: Konstanten und kleinere Terme fallen weg, also <span class="math inline">\(O(n^2)\)</span>.</p>
+<aside class="notes">
+<p>Für das Wachstumsverhalten gibt es eine kurze Schreibweise, die O-Notation, nach dem Mathematiker Landau auch Landau-Notation genannt. <span class="math inline">\(O(f(n))\)</span> bedeutet, dass der Aufwand für große <span class="math inline">\(n\)</span> höchstens so schnell wächst wie <span class="math inline">\(f(n)\)</span>, bis auf einen konstanten Faktor. Die O-Notation ist also eine obere Schranke. Angegeben wird üblicherweise die kleinste passende Klasse: Als obere Schranke gilt für die lineare Suche auch <span class="math inline">\(O(n^2)\)</span>, gefragt ist aber <span class="math inline">\(O(n)\)</span>. Sie lässt bewusst Details weg: Ob ein Verfahren <span class="math inline">\(\frac{1}{2}n^2\)</span> oder <span class="math inline">\(3n^2\)</span> Vergleiche braucht, ist für das Wachstum gleich; beide sind <span class="math inline">\(O(n^2)\)</span>. Auch Terme, die langsamer wachsen, wie das <span class="math inline">\(-\frac{1}{2}n\)</span> bei Bubble Sort, fallen weg, weil sie für große <span class="math inline">\(n\)</span> keine Rolle spielen.</p>
+<p>Die Tabelle zeigt die vier Klassen, die Ihnen in diesem Kurs begegnen. Ein Arrayzugriff <code>a[i]</code> kostet unabhängig von der Größe des Arrays immer gleich viel, er ist <span class="math inline">\(O(1)\)</span>; das ist die Adressrechnung aus Termin 6. Die binäre Suche ist <span class="math inline">\(O(\log n)\)</span>, die lineare Suche und die Minimumsuche <span class="math inline">\(O(n)\)</span>, Bubble Sort <span class="math inline">\(O(n^2)\)</span>. Die Basis des Logarithmus lässt man weg, weil sich Logarithmen verschiedener Basis nur um einen konstanten Faktor unterscheiden. Die rechte Spalte gibt eine Faustregel, die man sich leicht merken kann: Was passiert, wenn man <span class="math inline">\(n\)</span> verdoppelt?</p>
+<p>Die O-Notation ist eine Grundidee, keine vollständige Theorie; die genaue Definition und weitere Klassen wie <span class="math inline">\(O(n \log n)\)</span> für gute Sortierverfahren oder <span class="math inline">\(O(2^n)\)</span> für das Durchprobieren aller Kombinationen gehen über diesen Kurs hinaus. Für die Klausur genügt: Vergleiche im schlechtesten Fall zählen, die Klasse angeben und wissen, was sie für große <span class="math inline">\(n\)</span> bedeutet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="aufwand-am-code-ablesen" class="slide level2">
+<h2>Aufwand am Code ablesen</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 47%">
+<col style="width: 33%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Vergleiche im schlechtesten Fall</th>
+<th>Klasse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>eine Schleife über alle <span class="math inline">\(n\)</span> Elemente</td>
+<td><span class="math inline">\(n\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+<tr class="even">
+<td>zwei verschachtelte Schleifen, die innere mit <span class="math inline">\(n-1\)</span>, <span class="math inline">\(n-2\)</span>, …, 1 Durchläufen</td>
+<td><span class="math inline">\(\frac{n(n-1)}{2}\)</span></td>
+<td><span class="math inline">\(O(n^2)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Schleife, die den Bereich jedes Mal halbiert</td>
+<td><span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span></td>
+<td><span class="math inline">\(O(\log n)\)</span></td>
+</tr>
+<tr class="even">
+<td>zwei Schleifen nacheinander</td>
+<td><span class="math inline">\(n + n = 2n\)</span></td>
+<td><span class="math inline">\(O(n)\)</span></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Oft lässt sich der Aufwand direkt am Aufbau des Codes ablesen. Eine Schleife, die jedes Element einmal betrachtet und darin einen Vergleich ausführt, braucht <span class="math inline">\(n\)</span> Vergleiche; das ist die lineare Suche oder die Minimumsuche. Zwei verschachtelte Schleifen, bei denen die innere für jeden Durchlauf der äußeren läuft, multiplizieren ihre Anzahlen. Läuft die innere wie bei Bubble Sort zuerst <span class="math inline">\(n-1\)</span>-mal und dann jedes Mal einmal weniger, ergibt sich die Summe <span class="math inline">\(\frac{n(n-1)}{2}\)</span>, also quadratischer Aufwand. Dieselbe Anzahl entsteht, wenn ein Verfahren jedes Paar von Elementen genau einmal vergleicht.</p>
+<p>Eine Schleife, die ihren Bereich jedes Mal halbiert, braucht nur logarithmisch viele Durchläufe; das ist die binäre Suche, aber auch jede Schleife wie <code>while (n &gt; 1) { n = n / 2; }</code>. Zwei Schleifen nacheinander addieren ihren Aufwand, statt ihn zu multiplizieren: Erst nach einem Wert und danach nach einem zweiten zu suchen, kostet höchstens <span class="math inline">\(2n\)</span> Vergleiche und bleibt linear.</p>
+<p>Diese Faustregeln ersetzen nicht das Zählen, sie helfen beim Abschätzen. Vorsicht ist geboten, wenn eine Schleife vorzeitig mit <code>return</code> oder <code>break</code> endet oder wenn ihre Grenze nicht <span class="math inline">\(n\)</span>, sondern ein anderer Wert ist. Dann zählt man die Durchläufe im schlechtesten Fall wie in Übung B. Aufgabe 5 des Übungsblatts übt das an weiteren Schleifen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-c-ein-verfahren-wählen" class="slide level2">
+<h2>Übung C: Ein Verfahren wählen</h2>
+<p><strong>Übungsblatt 9, Aufgabe 3 a–c</strong> · Bearbeitung 8&nbsp;min · Besprechung 5&nbsp;min</p>
+<p>200 unsortierte Messwerte, <span class="math inline">\(k\)</span> Suchanfragen. Zur Wahl: (1) jedes Mal linear suchen, (2) einmal sortieren, dann binär suchen, (3) einmal sortieren, dann linear suchen</p>
+<ol type="a">
+<li>Vergleiche je Verfahren als Formel in <span class="math inline">\(n\)</span> und <span class="math inline">\(k\)</span>, dann für <span class="math inline">\(n = 200\)</span></li>
+<li>Ab wie vielen Anfragen lohnt sich das Sortieren?</li>
+<li>Wahl für 10 und für 10&nbsp;000 Anfragen begründen; wann wäre sie falsch?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie a) bis c) einzeln oder zu zweit. Schreiben Sie für jedes Verfahren eine Formel für die Vergleiche bei <span class="math inline">\(k\)</span> Anfragen auf, bevor Sie Zahlen einsetzen.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Für <span class="math inline">\(n = 200\)</span> und <span class="math inline">\(k\)</span> Anfragen kostet Verfahren 1 im schlechtesten Fall <span class="math inline">\(200k\)</span> Vergleiche, Verfahren 2 <span class="math inline">\(19\,900 + 8k\)</span> und Verfahren 3 <span class="math inline">\(19\,900 + 200k\)</span>; Verfahren 3 ist damit nie besser als Verfahren 1. Das Sortieren lohnt sich ab <span class="math inline">\(k = 104\)</span> Anfragen. Für 10 Anfragen ist Verfahren 1 günstiger (2000 gegenüber 19&nbsp;980 Vergleichen), für 10&nbsp;000 Anfragen Verfahren 2 (99&nbsp;900 gegenüber 2&nbsp;000&nbsp;000). Die Begründung in c) stützt sich auf die Vergleiche im schlechtesten Fall und setzt voraus, dass sich die Messwerte zwischen den Anfragen nicht ändern.</p>
+<p><em>Typische Fehler:</em> das Sortieren bei jeder Anfrage erneut einrechnen; Verfahren 3 für sinnvoll halten, weil „sortiert besser ist“; in b) eine Zeitmessung statt einer Rechnung vorschlagen; in c) eine Wahl ohne Bezug auf die Anzahl der Anfragen treffen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<div style="font-size: 0.9em;">
+<ul>
+<li>Lineare Suche: jedes Array, Index oder −1, <span class="math inline">\(n\)</span> Vergleiche im schlechtesten Fall</li>
+<li>Minimum unter Bedingung: Startwert −1 für „noch kein Kandidat“</li>
+<li>Binäre Suche: nur sortiert; <code>l &lt;= r</code>, <code>m ± 1</code>; <span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span> Vergleiche</li>
+<li>Bubble Sort: Nachbarn tauschen; <span class="math inline">\(\frac{n(n-1)}{2}\)</span> Vergleiche; vorzeitiger Abbruch hilft nicht im schlechtesten Fall</li>
+<li>Korrektheit mit Schleifeninvariante, Terminierung mit abnehmender Größe</li>
+<li>Aufwand: Eingabegröße, Kostenmodell, schlechtester Fall; <span class="math inline">\(O(1)\)</span>, <span class="math inline">\(O(\log n)\)</span>, <span class="math inline">\(O(n)\)</span>, <span class="math inline">\(O(n^2)\)</span></li>
+</ul>
+</div>
+<aside class="notes">
+<p>Fassen wir zusammen. Die lineare Suche funktioniert in jedem Array und liefert den Index des ersten Treffers oder −1; im schlechtesten Fall braucht sie <span class="math inline">\(n\)</span> Vergleiche. Ihre Variante, das Minimum unter einer Bedingung, beginnt mit −1 für „noch kein Kandidat“ und nutzt die Kurzschlussauswertung. Die binäre Suche setzt sortierte Daten voraus und halbiert mit jedem Vergleich den Suchbereich; sie braucht höchstens <span class="math inline">\(\lfloor \log_2 n \rfloor + 1\)</span> Vergleiche, für eine Million Elemente 20. Ihre Grenzen müssen genau stimmen: Schleife mit <code>l &lt;= r</code>, neue Grenzen <code>m + 1</code> und <code>m - 1</code>.</p>
+<p>Bubble Sort vertauscht benachbarte Elemente, wenn das linke größer ist als das rechte, und braucht <span class="math inline">\(\frac{n(n-1)}{2}\)</span> Vergleiche. Der vorzeitige Abbruch beendet das Verfahren, sobald ein Durchlauf nichts mehr tauscht; das verbessert den besten Fall, nicht den schlechtesten; dazwischen spart er je nach Eingabe Vergleiche. Dass das Ergebnis sortiert ist, begründet die Schleifeninvariante „nach <span class="math inline">\(k\)</span> Durchläufen stehen die <span class="math inline">\(k\)</span> größten Elemente endgültig am Ende“. Dass die binäre Suche terminiert, begründet der Suchbereich, der in jedem Schritt kleiner wird.</p>
+<p>Den Aufwand eines Verfahrens gibt man als Anzahl der Vergleiche im schlechtesten Fall in Abhängigkeit von <span class="math inline">\(n\)</span> an, und man nennt dabei immer Eingabegröße, Kostenmodell und Fall. Die O-Notation fasst das Wachstum zusammen. Gemessene Laufzeiten ersetzen keine Aufwandsanalyse.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-10" class="slide level2">
+<h2>Selbststudium bis Termin 10</h2>
+<p>Übungsblatt 9, Aufgaben 2 d), 4 und 5 (ca. 65&nbsp;min auf Papier, 15&nbsp;min am Rechner):</p>
+<ul>
+<li>2 d) Messwerte absteigend sortieren und begründen</li>
+<li>4 Kennlinie: binär suchen, linear interpolieren</li>
+<li>5 Aufwand am Code ablesen</li>
+<li>6 (Vertiefung, ca. 20&nbsp;min) Stapel und Queue als Array</li>
+<li>Vor Labor 9: Startcode laden, eigene Dateien aus Labor 8 übernehmen, Vorbereitung im Laborblatt (ca. 45&nbsp;min)</li>
+</ul>
+<aside class="notes">
+<p>Wie die bisherigen Übungsblätter enthält Übungsblatt 9 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie bis auf 2 d) in der Vorlesung bearbeitet. In Aufgabe 2 d) schreiben Sie selbst eine Sortierfunktion für ein Array von Strukturen und begründen mit einer angepassten Schleifeninvariante, dass sie richtig sortiert. Aufgabe 4 verbindet die binäre Suche mit einer typischen Aufgabe eingebetteter Software: Ein Steuergerät kennt die Kennlinie eines Temperatursensors als Tabelle von Stützstellen und soll zu einem gemessenen Widerstand die Temperatur bestimmen. Dazu sucht es binär das passende Intervall und interpoliert linear. In Aufgabe 5 zählen Sie Vergleiche in kurzen Codeausschnitten und geben die Aufwandsklasse an. Die Vertiefung in Aufgabe 6 stellt zwei verbreitete Datenstrukturen vor, den Stapel und die Queue. Den Stapel hat Termin 5 bei den Stack-Frames angekündigt; die Queue ist mit dem Ringpuffer aus Labor 8 verwandt. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.</p>
+<p>Mit Labor 9 beginnt die bewertete Projektarbeit, und ab dort arbeiten Sie einzeln. Das Laborpaket enthält keinen Aufholstand mehr; übernehmen Sie Ihre eigenen Dateien aus Labor 8 und prüfen Sie sie mit der Vorbereitung im Laborblatt, für die Sie etwa 45&nbsp;min einplanen. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 9 „Zustandsautomat, Projektstart“: Steuerung als Automat mit den Phasen <code>SEARCH</code>, <code>CRUISE</code> und <code>LAND</code>; nächstgelegene Landezone mit einer Minimumsuche</li>
+<li>Termin 10 „Qualität &amp; Hardwarenähe“: Testen mit Randwerten, Bitoperationen, <code>#define</code></li>
+<li>Ab Labor 9: bewertete Projektarbeit in Einzelarbeit</li>
+</ul>
+<p><strong>… → Strukturen und Automaten → Algorithmen → Qualität und Hardwarenähe → …</strong></p>
+<aside class="notes">
+<p>Im Labor dieser Woche beginnt die bewertete Projektarbeit. Nach einem kurzen eigenständigen Programm, einer Fußgängerampel als Automat, bauen Sie Ihre Steuerung zu einem Zustandsautomaten mit den Phasen Suche, Reiseflug und Landung um. In der Phase Suche wählt sie mit einer Minimumsuche aus dem heutigen Termin die nächstgelegene Landezone. Die Phase Reiseflug arbeiten Sie in Labor 10 aus.</p>
+<p>Termin 10 wendet sich der Qualität und der Hardwarenähe zu. Sie lernen, Programme systematisch mit Randwerten zu testen, also genau dort, wo binäre Suche und Bubble Sort heute ihre Fallstricke hatten. Dazu kommen Bitoperationen, mit denen man einzelne Bits in Registern von Mikrocontrollern setzt und abfragt, und Konstanten mit <code>#define</code>. Beides brauchen Sie in Labor 10 für Abstimmparameter und Warnungen Ihrer Steuerung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
