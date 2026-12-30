@@ -73,10 +73,10 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 7 | Zeiger (Pointers) Teil I | 10 | 10 | 60 | 50 | 5 | 135 |
 | 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
 | 9 | Algorithmen | 10 | 10 | 61 | 49 | 5 | 135 |
-| 10 | Qualität & Hardwarenähe | 10 | 10 | 60 | 45 | 10 | 135 |
+| 10 | Qualität & Hardwarenähe | 10 | 10 | 66 | 44 | 5 | 135 |
 | 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **688** | **587** | **100** | **1620** |
+| | **Gesamt** | **125** | **120** | **694** | **586** | **95** | **1620** |
 
 1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
@@ -366,9 +366,10 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 10 – Qualität & Hardwarenähe
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 60 · Übungen 45 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/10_qualitaet_hardware.qmd) (37 Folien), [Übungsblatt 10](labs/uebungen/lab_10_qualitaet_hardware.qmd), [Quiz zu Termin 10](quizacademy/termin_10.csv) (Einsatz zu Beginn von Termin 11)
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 66 · Übungen 44 · Abschluss 5 min
 - **Inhalte (rekonstruiert):** Bit-Manipulation (`|`, `&`, `<<`); Testen und Debugging; Präprozessor (`#define`)
-- **Projektbezug (rekonstruiert):** Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank?
+- **Projektbezug (rekonstruiert):** Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank? Warnungen der Steuerung als Bitmaske und Abstimmparameter mit `#define` (Labor 10)
 - **Lernziele:** Die Studierenden können
   - einzelne Bits mit Masken setzen, löschen, umschalten und prüfen und dabei Bitoperatoren von logischen Operatoren unterscheiden;
   - für eine Funktion Testfälle mit Normal- und Randwerten samt erwarteten Ergebnissen ableiten und Fehler mit Ausgaben und schrittweiser Ausführung eingrenzen;
@@ -377,10 +378,14 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Auflösung: $8 = 2^3$ setzt Bit 3 (Zählung ab Bit 0 rechts), schreibt aber in alle anderen Bits eine 0 und schaltet damit Motor und Ventil ab. Richtig ist das Setzen mit Maske, `REG |= (1u << 3);`: Lesen, ODER-Verknüpfen, Zurückschreiben. Modellannahme: Das Register verhält sich wie eine gewöhnliche Speicherstelle; Nebenwirkungen realer Peripherieregister sind Thema der Mikrocomputertechnik.
   - Typische Fehlvorstellung: Eine Zuweisung verändere nur die Bits, die im Wert gesetzt sind.
 - **Theorie mit eingestreuten Übungen:**
-  1. Bitoperatoren, Masken, Setzen, Löschen, Umschalten, Prüfen; `uint8_t`; Auflösung der Einstiegsfrage (20 min) → Übung A: Ausdrücke mit Masken an einem 8-Bit-Wert auswerten und schreiben (20 min)
-  2. Präprozessor: `#define` für Konstanten und Bitmasken, Makros mit Parametern und Klammerung (10 min) → Kurzübung: Ergebnis eines unzureichend geklammerten Makros bestimmen (in Übung A enthalten)
-  3. Testen und Debugging: Testfall mit erwartetem Ergebnis, Normal- und Randfälle (Randwertanalyse), Fehlerarten (Übersetzungs-, Laufzeit-, Logikfehler), Eingrenzen mit Ausgaben und Debugger (30 min) → Übung B: Testfälle für eine Funktion zur Restflugzeit bei gegebenem Treibstoff ableiten (leerer Tank, Verbrauch 0, Grenzwerte) und einen eingebauten Fehler finden (25 min)
-- **Fachliche Festlegungen:** Bitmanipulation mit vorzeichenlosen Typen fester Breite; Bitnummerierung ab 0 beim niederwertigsten Bit. Operanden vom Typ `uint8_t` werden vor dem Schieben zu `int` heraufgestuft; ein Schieben um mindestens die Breite des heraufgestuften Typs oder um einen negativen Betrag ist undefiniert.
+  1. Einstieg mit Lernweg, Lernzielen und Projektbezug (4 min). Register als acht Schalter, Typen fester Breite, Bitoperatoren und Abgrenzung zu logischen Operatoren, Schieben und Masken, Setzen, Löschen, Umschalten, Prüfen mit Vorrangfalle, Kurzfrage, Bitfelder lesen, Heraufstufung zu `int` bei `~`; Auflösung der Einstiegsfrage (23 min) → Übung A: Ausdrücke mit Masken an einem Steuerregister auswerten, Anweisungen zum Setzen, Löschen und Umschalten schreiben, ein Bitfeld neu beschreiben (20 min einschließlich der Kurzaufgabe zum Makro)
+  2. Präprozessor: `#define` als Textersetzung, Masken und Parameter benennen, Makros mit Parametern und Klammerung, Kurzfrage, Makro oder Funktion (11 min) → Kurzaufgabe: Wirkung des Makros `BIT(n)` ohne Klammern bestimmen (Aufgabe 1 c, in Übung A enthalten)
+  3. Testen und Debugging: Fehlerarten, Testfall mit erwartetem Ergebnis, Randwertanalyse, Testtabelle als Array von Strukturen, Grenzen des Testens, Fehler eingrenzen, Kontrollausgaben mit `#ifdef DEBUG`, Debugger (28 min) → Übung B: Testfälle für eine Warnstufe nach Restbrenndauer ableiten (leerer Tank, Verbrauch 0, Grenzwerte), zwei Fehler im Code finden, Fehlerart bestimmen und eine falsche Fehlervermutung widerlegen (24 min)
+- **Bezug zu den Vorjahresfolien:** Bits und Präprozessor kamen dort nur am Rand vor und sind neu entworfen. Übernommen sind zum Testen und Debugging Ideen, nicht Texte oder Bilder: Unterscheidung der Fehlerarten, Haltepunkt und Einzelschritt, automatisierte Wiederholung von Tests. Statistiken ohne Quelle, die Geschichte des Worts „Bug“, Test-Frameworks, testgetriebene Entwicklung und Continuous Integration entfallen.
+- **Zeitreserve:** Bei Zeitmangel werden „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz gezeigt; von Übung B kann Teil d) ins Selbststudium gehen.
+- **Selbststudium:** Übungsblatt 10, Aufgabe 3 (16-Bit-Messwort eines Temperatursensors zerlegen und zusammensetzen, Randwerte testen) und 4 (fünf fehlerhafte Codeausschnitte mit Fehlerart und Korrektur), zusammen etwa 50 min auf Papier und 15 min am Rechner; Vertiefung Aufgabe 5 (Paritätsbit) etwa 20 min; vor Labor 10 Startcode laden, eigene Dateien aus Labor 9 übernehmen, Vorbereitung im Laborblatt
+- **Fachliche Festlegungen:** Bitmanipulation mit vorzeichenlosen Typen fester Breite; Bitnummerierung ab 0 beim niederwertigsten Bit; Masken als `1u << n`. Operanden vom Typ `uint8_t` werden vor dem Schieben und vor dem Komplement zu `int` heraufgestuft; ein Schieben um mindestens die Breite des heraufgestuften Typs oder um einen negativen Betrag ist undefiniert. Berechnungen als Funktion, `#define` für Konstanten und Masken. Testfälle leiten sich aus der Spezifikation ab, nicht aus dem Code.
+- **Abstimmung:** Die ursprünglich geplante Übung „Restflugzeit“ stimmte weitgehend mit `brenndauer` aus Übungsblatt 5 überein und ist durch die Warnstufe ersetzt.
 - **Literatur (Gliederung):** keine Angabe (Spalte im Blatt „Vorlesung“ verschoben)
 - **Prüfungsbezug:** Bitmasken auswerten und schreiben; Testfälle mit erwarteten Ergebnissen angeben; Fehlerart bestimmen.
 
