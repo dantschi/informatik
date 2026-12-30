@@ -24,11 +24,11 @@ REG = 8;
 Was passiert?
 
 ::: notes
-*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 9 in QuizAcademy (10\ min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Austausch mit der Nachbarin oder dem Nachbarn und Sammeln der Vermutungen an der Tafel. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des ersten Abschnitts.
+*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 9 in QuizAcademy (10\ min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Austausch mit der Nachbarin oder dem Nachbarn und Sammeln der Vermutungen an der Tafel, jede mit Begründung. Lösen Sie noch nicht auf; die Auflösung folgt am Ende des ersten Abschnitts.
 
 Ein Register ist eine Speicherstelle, deren Bits mit der Hardware verbunden sind: Jedes Bit schaltet einen Ausgang. Die Bits werden von rechts ab 0 gezählt, Bit 3 hat also das Gewicht $2^3 = 8$. Damit scheint die Zeile auf der Folie genau das Richtige zu tun, denn in der Zahl 8 ist nur Bit 3 gesetzt. Die Frage lautet, was mit den anderen sieben Ausgängen geschieht.
 
-Erwartbare Antworten sind „Die Leuchtdiode geht an, sonst ändert sich nichts“, „Es wird die Zahl 8 gespeichert, mit der Leuchtdiode hat das nichts zu tun“ und „Alles andere geht aus“. Lassen Sie jede Antwort begründen. Häufig steckt die Vorstellung dahinter, eine Zuweisung verändere nur die Bits, die im neuen Wert gesetzt sind. Wer an Variablen denkt, hat das passende Werkzeug schon: Was geschieht mit dem alten Wert einer Variablen bei einer Zuweisung? Wir nehmen für heute an, dass sich das Register wie eine gewöhnliche Speicherstelle verhält; echte Peripherieregister können beim Lesen oder Schreiben zusätzliche Wirkungen haben, das behandelt die Mikrocomputertechnik.
+Erwartbare Antworten sind „Die Leuchtdiode geht an, sonst ändert sich nichts“, „Es wird die Zahl 8 gespeichert, mit der Leuchtdiode hat das nichts zu tun“ und „Alles andere geht aus“. Häufig steckt die Vorstellung dahinter, eine Zuweisung verändere nur die Bits, die im neuen Wert gesetzt sind. Wer an Variablen denkt, hat das passende Werkzeug schon: Was geschieht mit dem alten Wert einer Variablen bei einer Zuweisung? Wir nehmen für heute an, dass sich das Register wie eine gewöhnliche Speicherstelle verhält; echte Peripherieregister können beim Lesen oder Schreiben zusätzliche Wirkungen haben, das behandelt die Mikrocomputertechnik.
 :::
 
 ## Lernweg heute
@@ -46,7 +46,7 @@ Heute kommen zwei Themen zusammen, die in der Entwicklung eingebetteter Software
 
 Der erste Abschnitt behandelt Bitoperatoren und Masken. Damit setzen, löschen und prüfen Sie einzelne Bits in einem Byte, ohne die übrigen zu verändern. Der zweite, kurze Abschnitt erklärt den Präprozessor. Sie haben `#define` schon oft gelesen, etwa bei `LANDEZONE_MIN_BREITE`; heute lernen Sie, was dabei geschieht und warum ein fehlendes Klammerpaar ein falsches Ergebnis liefert. Der dritte Abschnitt ist dem Testen und der Fehlersuche gewidmet: Welche Eingaben prüft man, wenn man nicht alle prüfen kann, und wie grenzt man einen Fehler ein?
 
-*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg, Lernziele und Projektbezug 4, Bits und Register mit Kurzfrage 23, Übung A 20, Präprozessor mit Kurzfrage 11, Testen und Debugging 28, Übung B 24, Abschluss 5\ min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz und verweisen auf das Handout. Übung A enthält die Kurzaufgabe zum Präprozessor; sie wird deshalb nach dem zweiten Abschnitt mitbesprochen. Von Übung B kann Teil d) ins Selbststudium gehen.
+*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg, Lernziele und Projektbezug 4, Bits und Register mit Kurzfrage 23, Übung A 20, Präprozessor mit Kurzfrage 11, Testen und Debugging 28, Übung B 24, Abschluss 5\ min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz und verweisen auf das Handout. Übung A enthält die Kurzaufgabe zum Präprozessor; sie wird deshalb nach dem zweiten Abschnitt mitbesprochen. Von Übung B kann Teil d) ins Selbststudium gehen. Haben viele Schwierigkeiten mit der Schleifeninvariante aus Aufgabe 2 d) von Übungsblatt 9, besprechen Sie sie nach dem Quiz und gewinnen die Zeit auf demselben Weg.
 :::
 
 ## Termin 10: Lernziele
@@ -99,7 +99,7 @@ Zuerst sehen Sie ein Register mit benannten Bits und die Datentypen, die dafür 
 ## Ein Register: acht Schalter in einem Byte
 
 | Bit | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-|----|---|---|---|---|---|---|---|---|
+|----|---|---|---|---|---|---|---|----|
 | Ausgang | Motor | frei | Ventil | frei | LED | frei | Lüfter | Heizung |
 | Wert | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 
@@ -113,7 +113,7 @@ Die Tabelle zeigt das Register aus der Einstiegsfrage. Es ist ein erfundenes Leh
 
 Gezählt wird ab 0 beim niederwertigsten Bit, also ganz rechts. Das ist nicht willkürlich: Die Nummer ist zugleich der Exponent des Gewichts, Bit 5 hat das Gewicht $2^5 = 32$. Ein Register mit acht Bits hat deshalb kein Bit 8. In der Klausur ist das eine häufige Fehlerquelle.
 
-Zum Lesen und Schreiben ganzer Muster eignet sich die Hexadezimalschreibweise aus Termin 2, weil jede Ziffer genau vier Bits beschreibt: $1010$ ist A, $0001$ ist 1, zusammen `0xA1`. Als Dezimalzahl wäre das 161, und diese Zahl verrät über die Schalter nichts. In Termin 7 haben Sie gesehen, wie ein Programm über einen Zeiger auf ein Register zugreift. Auf dem PC gibt es kein solches Register; wir üben deshalb mit einer gewöhnlichen Variablen `reg`. Alle Bitoperationen sind dieselben.
+Zum Lesen und Schreiben ganzer Muster eignet sich die Hexadezimalschreibweise aus Termin 2, weil jede Ziffer genau vier Bits beschreibt: $1010$ ist A, $0001$ ist 1, zusammen `0xA1`. Als Dezimalzahl wäre das 161, und diese Zahl verrät über die Schalter nichts. Gemeint ist ein Register der Peripherie mit eigener Adresse. Die Register im Prozessor aus Termin 1, etwa Befehlszähler und Akkumulator, tragen nur denselben Namen. In Termin 7 haben Sie gesehen, wie ein Programm über einen Zeiger auf ein solches Peripherieregister zugreift. Auf dem PC gibt es kein solches Register; wir üben deshalb mit einer gewöhnlichen Variablen `reg`. Alle Bitoperationen sind dieselben.
 :::
 
 ## Typen fester Breite
@@ -188,15 +188,18 @@ Außerdem werten `&&` und `||` ihren rechten Operanden nur aus, wenn er noch geb
 | [`1u << 3`]{style="font-size:1.5em"} | $0000\,1000_2$ | [`0x08`]{style="font-size:1.5em"} |
 | [`1u << 7`]{style="font-size:1.5em"} | $1000\,0000_2$ | [`0x80`]{style="font-size:1.5em"} |
 
-- Maske: Muster mit Einsen an den gewünschten Stellen
+- Bitmaske, kurz Maske: Einsen an den gewünschten Stellen
 - `(1u << 3) | (1u << 7)` wählt Bit 3 und Bit 7 aus.
+- Vorrang: `~`, dann `<<` und `>>`, dann Vergleiche, dann `&`
 
 ::: notes
-Der Operator `<<` schiebt alle Bits nach links und füllt rechts mit Nullen auf, `>>` schiebt nach rechts. Schiebt man eine einzelne 1 um $n$ Stellen, steht sie danach genau an der Stelle von Bit $n$. Ein solches Muster heißt Maske: Es wählt aus, um welche Bits es geht. Man könnte statt `1u << 3` auch `0x08` oder 8 schreiben. Der Ausdruck mit der Schiebeoperation hat aber einen Vorteil: Die Bitnummer steht sichtbar da, so wie im Datenblatt.
+Der Operator `<<` schiebt alle Bits nach links und füllt rechts mit Nullen auf, `>>` schiebt nach rechts. Schiebt man eine einzelne 1 um $n$ Stellen, steht sie danach genau an der Stelle von Bit $n$. Ein solches Muster heißt Bitmaske oder kurz Maske: Es wählt aus, um welche Bits es geht. Man könnte statt `1u << 3` auch `0x08` oder 8 schreiben. Der Ausdruck mit der Schiebeoperation hat aber einen Vorteil: Die Bitnummer steht sichtbar da, so wie im Datenblatt.
 
 Mehrere Masken verbindet man mit ODER. `(1u << 3) | (1u << 7)` ergibt $1000\,1000_2$, also `0x88`, und wählt zwei Bits auf einmal aus.
 
 Der Zusatz `u` macht die 1 zu einer Zahl ohne Vorzeichen. Das vermeidet Ärger mit dem Vorzeichenbit, etwa bei `1 << 31`. Erlaubt sind nur Schiebeweiten von 0 bis zur Breite des Typs minus 1, bei `unsigned int` also 0 bis 31. Alles andere ist undefiniert, auch ein negativer Betrag. Für Zahlen ohne Vorzeichen bedeutet Schieben um eine Stelle nach links Verdoppeln, solange nichts herausfällt, und nach rechts Halbieren ohne Rest.
+
+Zum Vorrang: Die Tabelle aus Termin 3 enthält das Schieben noch nicht. Das Komplement `~` gehört wie `!` zu den einstelligen Operatoren und bindet am stärksten. `<<` und `>>` stehen unter Plus und Minus, aber über den Vergleichen; `1u << 2 + 1` bedeutet also `1u << (2 + 1)`. Noch schwächer als die Vergleiche binden `&`, `^` und das bitweise ODER. Wer Klammern setzt, muss sich das nicht merken. Zum Lesen fremder Ausdrücke brauchen Sie es.
 :::
 
 ## Bits setzen, löschen, umschalten
@@ -219,7 +222,7 @@ Setzen: Die Maske hat nur an Bit 3 eine 1. Ein ODER mit 1 ergibt dort immer 1, u
 
 Löschen: Gebraucht wird ein UND mit 0 an Bit 5 und mit 1 überall sonst. Genau dieses Muster liefert das Komplement der Maske: Aus $0010\,0000_2$ wird $1101\,1111_2$. Das UND löscht Bit 5 und lässt die übrigen Bits stehen. Häufige Fehler sind das vergessene `~`, dann bleibt höchstens Bit 5 übrig, und das ODER mit dem Komplement, dann werden alle anderen Bits gesetzt.
 
-Umschalten: Das Exklusiv-Oder mit 1 kehrt Bit 0 um, aus an wird aus und umgekehrt. Zweimal ausgeführt, stellt es den alten Wert wieder her.
+Umschalten: Das Exklusiv-Oder mit 1 kehrt Bit 0 um: Aus 1 wird 0 und umgekehrt. Zweimal ausgeführt, stellt es den alten Wert wieder her.
 
 Alle drei Anweisungen lesen das Register, rechnen und schreiben das Ergebnis zurück. Zusammengesetzte Zuweisungen wie `+=` kennen Sie aus Termin 2; `|=`, `&=` und `^=` funktionieren genauso. Die Kommentare rechts zeigen den Inhalt nach der jeweiligen Zeile (mit GCC 13.3 nachgeprüft).
 :::
@@ -233,12 +236,12 @@ if ((reg & (1u << 5)) != 0) {
 ```
 
 - `reg & (1u << 5)` ist 0 oder 32, nicht 0 oder 1.
-- Ohne die inneren Klammern falsch: `==` und `!=` binden stärker als `&`.
+- Klammern um das UND sind nötig: `==` und `!=` binden stärker als `&`.
 
 ::: notes
 Zum Prüfen verwendet man das UND mit der Maske. An allen Stellen außer Bit 5 steht in der Maske eine 0, das Ergebnis ist dort also 0. Übrig bleibt Bit 5 mit seinem Gewicht: Ist das Bit gesetzt, hat der Ausdruck den Wert 32, sonst 0. Deshalb vergleicht man mit 0 und nicht mit 1. Der Vergleich `(reg & (1u << 5)) == 1` wäre nie wahr. Die Kurzform `if (reg & (1u << 5))` ist ebenfalls richtig, weil jeder Wert ungleich 0 als wahr gilt; mit `!= 0` ist die Absicht deutlicher.
 
-Die Klammern um das UND sind notwendig. In der Vorrangtabelle aus Termin 3 stehen die Bitoperatoren unter den Vergleichen. Schreibt man `reg & 0x20 == 0x20`, rechnet C zuerst den Vergleich `0x20 == 0x20` aus, der immer 1 ist, und verknüpft dann `reg & 1`. Geprüft wird so Bit 0 statt Bit 5. Das Programm wird übersetzt und läuft, es fragt nur das falsche Bit ab. GCC 13.3 warnt mit `-Wall` dabei: `suggest parentheses around comparison in operand of '&'`. Nehmen Sie diese Warnung ernst.
+Die Klammern um das UND sind notwendig, denn `&` bindet schwächer als die Vergleiche. Die inneren Klammern um `1u << 5` dienen dagegen nur der Lesbarkeit. Schreibt man `reg & 0x20 == 0x20`, rechnet C zuerst den Vergleich `0x20 == 0x20` aus, der immer 1 ist, und verknüpft dann `reg & 1`. Geprüft wird so Bit 0 statt Bit 5. Das Programm wird übersetzt und läuft, es fragt nur das falsche Bit ab. GCC 13.3 warnt mit `-Wall` dabei: `suggest parentheses around comparison in operand of '&'`. Nehmen Sie diese Warnung ernst.
 
 Soll geprüft werden, ob mehrere Bits gleichzeitig gesetzt sind, vergleicht man mit der Maske selbst: `(reg & m) == m`. Mit `(reg & m) != 0` fragt man dagegen, ob mindestens eines davon gesetzt ist.
 :::
@@ -255,11 +258,11 @@ r ^= (1u << 7);
 - A: `0x2D` · B: `0xAD` · C: `0xBD` · D: `0x81`
 
 ::: notes
-Geben Sie eine Minute Zeit, mit Stift und Papier, dann Abstimmung per Handzeichen. Richtig ist B.
+*Ablauf:* eine Minute Einzelarbeit mit Stift und Papier, Abstimmung per Handzeichen, Auflösung. Richtig ist B.
 
 Der Startwert `0x3C` ist $0011\,1100_2$. Die erste Anweisung setzt Bit 0: $0011\,1101_2$. Die zweite löscht Bit 4: $0010\,1101_2$, also `0x2D`. Die dritte schaltet Bit 7 um; es war 0 und wird 1: $1010\,1101_2$, also `0xAD` (mit GCC 13.3 nachgeprüft).
 
-Antwort A vergisst die letzte Anweisung, etwa weil jemand das Exklusiv-Oder nur für das Ausschalten hält. Antwort C lässt Bit 4 stehen; dann wurde vermutlich das falsche Bit gelöscht, oft Bit 5 oder 3, oder von 1 an gezählt. Antwort D enthält nur die Bits 0 und 7 und passt zur Vorstellung aus der Einstiegsfrage, jede Anweisung überschreibe das ganze Register. Wer sich unsicher ist, schreibt nach jeder Zeile das vollständige Muster in zwei Vierergruppen auf; das ist auch in der Klausur der sicherste Weg.
+Antwort A vergisst die letzte Anweisung, etwa weil jemand das Exklusiv-Oder nur für das Ausschalten hält. Antwort C lässt Bit 4 stehen; die zweite Anweisung wurde übersprungen oder als Setzen gelesen, und weil Bit 4 schon 1 ist, ändert sich dann nichts. Wer das falsche Bit löscht, etwa Bit 5 oder beim Zählen ab 1 Bit 3, erhält `0x9D` oder `0xB5`; beide stehen nicht zur Auswahl. Bei Antwort D ist der Startwert verloren gegangen, etwa weil die erste Anweisung wie in der Einstiegsfrage als einfache Zuweisung gelesen wurde. Wer sich unsicher ist, schreibt nach jeder Zeile das vollständige Muster in zwei Vierergruppen auf; das ist auch in der Klausur der sicherste Weg.
 :::
 
 ## Mehrere Bits auf einmal lesen
@@ -334,7 +337,7 @@ b) Je eine Anweisung: setzen, löschen, umschalten, eine Drehzahlstufe in die Bi
 c) Ein Makro mit überraschender Wirkung (nach dem nächsten Abschnitt)
 
 ::: notes
-*Ablauf:* Bearbeiten Sie a) und b) einzeln und ohne Rechner wie in der Klausur, dann vergleichen Sie zu zweit. Teil c) gehört zum nächsten Abschnitt; wer früher fertig ist, liest ihn schon und stellt eine Vermutung an. Besprochen wird er nach der Folie „Makros mit Parametern“.
+*Ablauf:* Bearbeiten Sie a) und b) einzeln und ohne Rechner wie in der Klausur, dann vergleichen Sie zu zweit. Dafür sind jetzt 10\ min und für die Besprechung 5\ min vorgesehen. Teil c) gehört zum nächsten Abschnitt und folgt nach der Folie „Makro oder Funktion?“ mit 3 und 2\ min.
 
 *Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Der Startwert ist $1010\,0101_2$. In a) ergeben sich `0x05`, `0xAD`, `0x5A`, `0x0A`, 0 sowie 1 für den logischen und 0 für den bitweisen Operator. In b) sind die Ergebnisse `0xA7`, `0x24` und `0xB5`; die Drehzahlstufe 5 schreibt man mit `s = (s & ~0x70) | (5 << 4);`, Ergebnis `0xD5`.
 
@@ -348,9 +351,9 @@ c) Ein Makro mit überraschender Wirkung (nach dem nächsten Abschnitt)
 **Jetzt:** `#define` ersetzt Namen durch Text. Was kann dabei schiefgehen?
 
 ::: notes
-Der Präprozessor ist der erste der vier Schritte, die `gcc` ausführt (Termin 1). Er bearbeitet alle Zeilen, die mit `#` beginnen, und reicht das Ergebnis an den Compiler weiter. Zwei seiner Anweisungen kennen Sie: `#include` ersetzt eine Zeile durch den Inhalt einer Datei, `#ifndef` mit `#endif` bildet den Include-Guard.
+Der Präprozessor ist der erste der vier Schritte, die `gcc` ausführt (Termin 1). Er bearbeitet alle Zeilen, die mit `#` beginnen, und reicht das Ergebnis an den Compiler weiter. Einige seiner Anweisungen kennen Sie: `#include` ersetzt eine Zeile durch den Inhalt einer Datei, und `#ifndef`, `#define` und `#endif` bilden zusammen den Include-Guard (Termin 5).
 
-Auch `#define` ist Ihnen schon begegnet, in `mars_lander.h` bei `SCHRITTWEITE` und `LANDEZONE_MIN_BREITE` und in Ihrer `steuerung.h` bei `BLACKBOX_PLAETZE`. Jetzt schauen wir hin, was dabei passiert. Der Abschnitt ist kurz, weil es im Grunde nur eine Regel gibt, und aus ihr folgen alle Vorteile und alle Fallen.
+Mit `#define` haben Sie außerdem schon Werte benannt gesehen, in `mars_lander.h` bei `SCHRITTWEITE` und `LANDEZONE_MIN_BREITE` und in Ihrer `steuerung.h` bei `BLACKBOX_PLAETZE`. Jetzt schauen wir hin, was dabei passiert. Der Abschnitt ist kurz, weil es im Grunde nur eine Regel gibt, und aus ihr folgen alle Vorteile und alle Fallen.
 :::
 
 ## `#define` ersetzt Text
@@ -374,7 +377,7 @@ double i = 5.0 / 220;
 ::: notes
 Der Präprozessor sucht im folgenden Quelltext jedes Vorkommen des Namens und setzt an seine Stelle den Text, der hinter dem Namen steht. Das Ergebnis können Sie sich mit `gcc -E` ansehen (Termin 1). Der untere Block zeigt, was der Compiler zu Gesicht bekommt: Die Namen sind verschwunden, die Kommentare ebenfalls; die Leerzeilen, die `gcc -E` an ihrer Stelle ausgibt, sind weggelassen. Der Präprozessor rechnet nicht und kennt keine Typen. Innerhalb von Zeichenketten in Anführungszeichen ersetzt er nichts.
 
-Solche Namen heißen symbolische Konstanten. Sie haben zwei Vorteile: Der Name erklärt, was der Wert bedeutet, und eine Änderung ist nur an einer Stelle nötig. Eine nackte 220 mitten im Code sagt dagegen nichts über einen Vorwiderstand.
+Ein mit `#define` festgelegter Name heißt Makro (englisch *macro*); ein Makro ohne Parameter, das für einen Wert steht, nennen wir symbolische Konstante. Sie haben zwei Vorteile: Der Name erklärt, was der Wert bedeutet, und eine Änderung ist nur an einer Stelle nötig. Eine nackte 220 mitten im Code sagt dagegen nichts über einen Vorwiderstand.
 
 Weil alles hinter dem Namen übernommen wird, darf dort weder ein Gleichheitszeichen noch ein Semikolon stehen. Mit `#define ANZAHL 8;` wird aus `double u[ANZAHL];` die Zeile `double u[8;];`. GCC 13.3 meldet `expected ']' before ';' token` und verweist mit `in expansion of macro 'ANZAHL'` auf die Zeile, die den Namen verwendet. Der Kommentar hinter dem Wert ist erlaubt, denn Kommentare werden vorher entfernt.
 :::
@@ -420,7 +423,7 @@ Genauso benennt man Abstimmparameter, etwa `#define NEIGUNG_REISE 22` mit einem 
 - Jeden Parameter und den ganzen Ausdruck einklammern
 
 ::: notes
-Ein Makro kann Parameter haben. Es sieht dann aus wie eine Funktion, verhält sich aber anders: Auch hier wird nur Text ersetzt. Der Präprozessor setzt für `x` genau das ein, was beim Aufruf zwischen den Klammern steht, Zeichen für Zeichen.
+Ein Makro kann auch Parameter haben. Es sieht dann aus wie eine Funktion, verhält sich aber anders: Auch hier wird nur Text ersetzt. Der Präprozessor setzt für `x` genau das ein, was beim Aufruf zwischen den Klammern steht, Zeichen für Zeichen.
 
 Im ersten Fall ist das `3 + 1`. Eingesetzt entsteht `3 + 1 * 3 + 1`, und weil der Compiler Punkt vor Strich rechnet, ist das Ergebnis 7 statt 16. Eine Funktion hätte zuerst 3 + 1 ausgerechnet und dann mit 4 weitergearbeitet. Im zweiten Fall steckt der Fehler außen: `100 / 5 * 5` wird von links nach rechts gerechnet und ergibt 100 statt 4.
 
@@ -438,7 +441,7 @@ int p = PROZENT(1 + 1, 4);
 - A: 50 · B: 25 · C: 100 · D: Übersetzungsfehler
 
 ::: notes
-Geben Sie eine Minute Zeit; schreiben Sie den ersetzten Text auf, bevor Sie rechnen. Richtig ist C.
+*Ablauf:* eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung. Richtig ist C. Schreiben Sie bei solchen Fragen immer zuerst den ersetzten Text auf, und rechnen Sie erst dann.
 
 Gemeint ist „2 von 4 sind 50 Prozent“, und Antwort A ist das Ergebnis, das eine Funktion liefern würde. Das Makro erzeugt aber den Text `100 * 1 + 1 / 4`. Gerechnet wird 100 plus `1 / 4`, und die Ganzzahldivision ergibt 0. Das Ergebnis ist 100 (mit GCC 13.3 nachgeprüft). Antwort B entsteht, wenn man `1 + 1` nur zur Hälfte einsetzt. Ein Übersetzungsfehler ist es nicht, der Text ist gültiges C.
 
@@ -463,7 +466,9 @@ Dieses Makro ist vorbildlich geklammert und trotzdem gefährlich. Der Ausdruck `
 
 Eine Funktion hat dieses Problem nicht. Sie wertet jedes Argument genau einmal aus, prüft die Typen, lässt sich im Debugger verfolgen und einzeln testen. Der oft genannte Vorteil von Makros, sie sparten den Funktionsaufruf, spielt heute kaum eine Rolle: Kurze Funktionen setzt ein optimierender Compiler von sich aus ein.
 
-Die Regel für diesen Kurs lautet deshalb: `#define` für Konstanten und Bitmasken, Funktionen für Berechnungen. Lesen müssen Sie Makros mit Parametern trotzdem können, denn in Hersteller-Headern für Mikrocontroller stehen viele davon. Jetzt ist der richtige Zeitpunkt, Übung A c) zu besprechen.
+Die Regel für diesen Kurs lautet deshalb: `#define` für Konstanten und Bitmasken, Funktionen für Berechnungen. Lesen müssen Sie Makros mit Parametern trotzdem können, denn in Hersteller-Headern für Mikrocontroller stehen viele davon.
+
+*Ablauf:* Jetzt Übung A c) bearbeiten (3 min) und besprechen (2 min).
 :::
 
 ## Testen und Debugging
@@ -489,9 +494,9 @@ In Termin 5 haben Sie Unit-Tests kennengelernt, also Prüfungen einzelner Funkti
 ::: notes
 Übersetzungsfehler sind die angenehmsten Fehler. Der Compiler oder der Linker nennt sie, meist mit Zeile, und es entsteht gar kein Programm. In Termin 1 haben Sie gelernt, die Meldungen den vier Schritten der Übersetzung zuzuordnen.
 
-Laufzeitfehler treten erst auf, wenn das Programm läuft, und oft nur bei bestimmten Eingaben. Bei einer ganzzahligen Division durch 0 bricht das Programm auf unseren Rechnern ab. Ein Zugriff neben das Array kann ebenfalls abstürzen, er kann aber auch unbemerkt fremde Daten verändern (Termin 6). Das Verhalten ist undefiniert. Die Option `-fsanitize=address,undefined` von GCC unter Linux und Clang hilft dabei, solche Fehler sichtbar zu machen.
+Laufzeitfehler treten erst auf, wenn das Programm läuft, und oft nur bei bestimmten Eingaben. Eine ganzzahlige Division durch 0 ist undefiniert: Auf PCs mit x86-64-Prozessor bricht das Programm meist ab, auf Macs mit Apple-Prozessor kann es mit einem falschen Wert weiterlaufen. Ein Zugriff neben das Array kann ebenfalls zum Absturz führen, er kann aber auch unbemerkt fremde Daten verändern (Termin 6). Die Option `-fsanitize=address,undefined` von GCC unter Linux und Clang hilft dabei, solche Fehler sichtbar zu machen.
 
-Logikfehler sind die tückischsten. Das Programm wird ohne Meldung übersetzt, läuft ohne Absturz und liefert ein falsches Ergebnis. Kein Werkzeug kann das von allein erkennen, denn der Compiler weiß nicht, was Sie gemeint haben. Dafür braucht es jemanden, der das richtige Ergebnis kennt. Genau das ist ein Testfall. Die Grenzen sind nicht immer scharf: Eine Endlosschleife etwa entsteht durch einen Logikfehler und zeigt sich zur Laufzeit. Für die Fehlersuche ist die Frage hilfreich, wer den Fehler überhaupt bemerken kann.
+Logikfehler sind die tückischsten. Das Programm wird übersetzt, meist ohne Meldung, läuft ohne Absturz und liefert ein falsches Ergebnis. Vor einigen verdächtigen Mustern warnt GCC, etwa vor der Vorrangfalle bei `&`. Zuverlässig erkennen kann ein Werkzeug den Fehler aber nicht, denn der Compiler weiß nicht, was Sie gemeint haben. Dafür braucht es jemanden, der das richtige Ergebnis kennt. Genau das ist ein Testfall. Die Grenzen sind nicht immer scharf: Eine Endlosschleife etwa entsteht durch einen Logikfehler und zeigt sich zur Laufzeit. Für die Fehlersuche ist die Frage hilfreich, wer den Fehler überhaupt bemerken kann.
 :::
 
 ## Ein Testfall hat ein erwartetes Ergebnis
@@ -512,9 +517,9 @@ int luefterstufe(int t);
 ::: notes
 Ein Testfall besteht aus einer Eingabe und dem erwarteten Ergebnis. „Ich rufe die Funktion mit 55 auf und schaue, was herauskommt“ ist noch kein Test, denn jede Zahl sieht plausibel aus, wenn man sie erst einmal vor sich hat. Legen Sie das erwartete Ergebnis fest, bevor Sie das Programm starten.
 
-Woher kommt die Erwartung? Aus der Spezifikation, hier aus dem Kommentar über dem Prototyp. Ein Steuergerät soll einen Lüfter in zwei Stufen schalten; der Temperatursensor liefert Werte von −40 bis 125\ °C (didaktische Annahme). Die Rümpfe der Funktionen brauchen Sie dafür nicht. Das ist sogar ein Vorteil: Wer in den Code schaut, übernimmt leicht dessen Fehler in die Erwartung. Man nennt dieses Vorgehen Black-Box-Test, weil das Innere der Funktion verborgen bleibt; mit der Blackbox Ihrer Sonde aus Labor 8 hat der Begriff nur den Namen gemeinsam.
+Woher kommt die Erwartung? Aus der Spezifikation, hier aus dem Kommentar über dem Prototyp. Ein Steuergerät soll einen Lüfter ausschalten oder mit Stufe 1 oder 2 laufen lassen; der Temperatursensor liefert Werte von −40 bis 125\ °C (didaktische Annahme). Den Rumpf der Funktion brauchen Sie dafür nicht. Das ist sogar ein Vorteil: Wer in den Code schaut, übernimmt leicht dessen Fehler in die Erwartung. Man nennt dieses Vorgehen Black-Box-Test, weil das Innere der Funktion verborgen bleibt; mit der Blackbox Ihrer Sonde aus Labor 8 hat der Begriff nur den Namen gemeinsam.
 
-Die vier Testfälle in der Tabelle sind ein vernünftiger Anfang. Sie prüfen jede der drei Stufen einmal und dazu eine verletzte Vorbedingung. Ob sie genügen, untersuchen wir auf den nächsten beiden Folien.
+Die vier Testfälle in der Tabelle sind ein vernünftiger Anfang. Sie prüfen jedes der drei Ergebnisse 0, 1 und 2 einmal und dazu eine verletzte Vorbedingung. Ob sie genügen, untersuchen wir auf den nächsten beiden Folien.
 :::
 
 ## Randwertanalyse
@@ -530,7 +535,7 @@ Die vier Testfälle in der Tabelle sind ein vernünftiger Anfang. Sie prüfen je
 ::: notes
 Alle Temperaturen zu prüfen, wäre hier noch möglich, bei den meisten Funktionen aber nicht. Man braucht eine Auswahl. Die Idee dahinter ist einfach: Die Spezifikation teilt die möglichen Eingaben in Bereiche, in denen sich die Funktion gleich verhalten soll. Ob man 50, 55 oder 60 prüft, macht vermutlich keinen Unterschied. Ein Wert je Bereich genügt. In der Fachsprache heißen solche Bereiche Äquivalenzklassen.
 
-An den Grenzen ist das anders. Dort entscheidet ein einziges Zeichen im Programm, `<` oder `<=`, `>` oder `>=`, und dort passieren die meisten Fehler. Deshalb prüft man an jeder Grenze beide Seiten: den letzten Wert des einen Bereichs und den ersten des nächsten. Dieses Verfahren heißt Randwertanalyse. Für die Lüfterstufe gibt es vier Grenzen und damit acht Randwerte, dazu einen gewöhnlichen Wert je Bereich.
+An den Grenzen ist das anders. Dort entscheidet ein einziges Zeichen im Programm, `<` oder `<=`, `>` oder `>=`, und dort passieren die meisten Fehler. Deshalb prüft man an jeder Grenze beide Seiten: den letzten Wert des einen Bereichs und den ersten des nächsten. Dieses Verfahren heißt Randwertanalyse. Den Namen kennen Sie aus Termin 3, dort mit einem Testwert je Grenze; jetzt wird die Regel genauer: beide Seiten. Für die Lüfterstufe gibt es vier Grenzen und damit acht Randwerte, dazu einen gewöhnlichen Wert je Bereich.
 
 Denken Sie bei Ihrem Projekt an besondere Eingaben, die in keiner Tabelle auffallen: der leere Tank, die Geschwindigkeit 0, der Start genau an der Grenze einer Landezone, ein Array mit nur einem Element. Bei Gleitkommawerten gibt es kein „nächstes“ ganzes Grad; dort prüft man den Grenzwert selbst und je einen Wert knapp davor und danach.
 :::
@@ -608,7 +613,8 @@ Heißt das, dass man auf Tests verzichten kann? Im Gegenteil. Es heißt, dass ma
 
 ## Einen Fehler eingrenzen
 
-`groesster({-12, -5, -20})` liefert 0 statt −5.
+`int a[] = {-12, -5, -20};`
+`groesster(a, 3)` liefert 0 statt −5.
 
 1. Fehler wiederholbar machen, mit der kleinsten Eingabe, die ihn zeigt
 2. Eine Vermutung aufschreiben
@@ -617,11 +623,11 @@ Heißt das, dass man auf Tests verzichten kann? Im Gegenteil. Es heißt, dass ma
 5. Den Fall als Testfall behalten
 
 ::: notes
-Ein Test ist fehlgeschlagen. Wie geht man vor? Das Beispiel ist eine Funktion, die den größten Messwert eines Arrays liefern soll. Mit positiven Temperaturen funktioniert sie, mit drei Minusgraden nicht. Die folgende Reihenfolge hilft fast immer, bei zehn Zeilen wie bei zehntausend.
+Ein Test ist fehlgeschlagen. Wie geht man vor? Das Beispiel ist die Funktion `int groesster(const int a[], int n)`, die den größten Messwert eines Arrays liefern soll. Mit positiven Temperaturen funktioniert sie, mit drei Minusgraden nicht. Die folgende Reihenfolge hilft fast immer, bei zehn Zeilen wie bei zehntausend.
 
 Machen Sie den Fehler zuerst wiederholbar und die Eingabe so klein wie möglich. Drei Werte lassen sich verfolgen, dreitausend nicht. Schreiben Sie dann eine Vermutung auf, etwa „`max` wird nie verändert“. Prüfen Sie sie an einer Stelle in der Mitte des verdächtigen Bereichs: Stimmt dort noch alles, liegt der Fehler dahinter, sonst davor. Jede solche Prüfung halbiert den Bereich, wie bei der binären Suche in Termin 9.
 
-Ändern Sie danach genau eine Sache und testen Sie erneut. Wer drei Dinge gleichzeitig ändert, weiß hinterher nicht, welche geholfen hat, und baut leicht neue Fehler ein. Wenn Sie raten, statt zu prüfen, erkennen Sie das daran, dass Sie Zeilen ändern, ohne vorher sagen zu können, was sich dadurch ändern soll. Behalten Sie den Fall am Ende in Ihrer Testtabelle, damit der Fehler nicht zurückkehrt. Und oft hilft das einfachste Mittel: Erklären Sie jemandem den Code Zeile für Zeile. Den Fehler findet man meist mitten im Satz.
+Ändern Sie danach genau eine Sache und testen Sie erneut. Wer drei Dinge gleichzeitig ändert, weiß hinterher nicht, welche geholfen hat, und baut leicht neue Fehler ein. Wenn Sie raten, statt zu prüfen, erkennen Sie das daran, dass Sie Zeilen ändern, ohne vorher sagen zu können, was sich dadurch ändern soll. Behalten Sie den Fall am Ende in Ihrer Testfalltabelle, damit der Fehler nicht zurückkehrt. Und oft hilft das einfachste Mittel: Erklären Sie jemandem den Code Zeile für Zeile. Den Fehler findet man meist mitten im Satz.
 :::
 
 ## Kontrollausgaben zum Umschalten
@@ -667,7 +673,7 @@ Kontrollausgaben haben Grenzen. Man muss vorher wissen, welche Werte interessier
 ::: notes
 Ein Debugger führt Ihr Programm unter Aufsicht aus. Sie setzen einen Haltepunkt; dort bleibt das Programm stehen, bevor es die Zeile ausführt. Jetzt können Sie sich jede Variable ansehen, ohne eine einzige Ausgabe eingebaut zu haben, und das Programm Zeile für Zeile weiterlaufen lassen. F10 führt eine Zeile vollständig aus, auch wenn darin eine Funktion aufgerufen wird. F11 springt in diese Funktion hinein. Der Debugger zeigt außerdem die Stack-Frames aus Termin 5: welche Funktion gerade läuft und wer sie aufgerufen hat.
 
-Damit der Debugger Zeilen und Variablennamen zuordnen kann, muss das Programm mit der Option `-g` übersetzt sein. In VS Code startet die Erweiterung „C/C++“ den Debugger über den Pfeil oben rechts neben der geöffneten Quelldatei und übersetzt dabei selbst mit `-g`; die genaue Beschriftung hängt von der Version ab. Dieser Weg übersetzt nur eine Datei; für Ihr Laborprojekt aus mehreren Dateien ist das Terminal einfacher. Dort geht es mit `gdb ./programm`; `gdb` gehört zu w64devkit unter Windows und lässt sich unter Linux nachinstallieren, unter macOS heißt das Gegenstück `lldb` und hat weitgehend dieselben Befehle.
+Damit der Debugger Zeilen und Variablennamen zuordnen kann, muss das Programm mit der Option `-g` übersetzt sein. In VS Code startet die Erweiterung „C/C++“ den Debugger über den Pfeil oben rechts neben der geöffneten Quelldatei und übersetzt dabei selbst mit `-g`; die genaue Beschriftung hängt von der Version ab. Dieser Weg übersetzt nur eine Datei; für Ihr Laborprojekt aus mehreren Dateien ist das Terminal einfacher. Dort geht es mit `gdb ./programm`; `gdb` gehört zu w64devkit unter Windows und lässt sich unter Linux nachinstallieren, unter macOS heißt das Gegenstück `lldb`. Die Befehle der Tabelle gelten auch dort, nur den Haltepunkt setzt man mit `b 6` statt `break 6`.
 
 Für das Beispiel von eben genügt ein Haltepunkt auf der Zeile mit dem Vergleich. Nach dem zweiten Halt zeigt `print a[i]` den Wert −5 und `print max` den Wert 0; damit ist klar, warum der Vergleich nie wahr wird (mit gdb unter Linux ausgeführt). Der Debugger ersetzt das Nachdenken nicht: Er zeigt, was das Programm tut. Was es tun sollte, müssen Sie wissen. In der Klausur brauchen Sie ihn nicht, dort verfolgen Sie Programme mit einer Wertetabelle, und das ist nichts anderes als Debugging auf Papier.
 :::
@@ -678,15 +684,15 @@ Für das Beispiel von eben genügt ein Haltepunkt auf der Zeile mit dem Vergleic
 
 `int warnstufe(int fuel, int stufe)`: 2 bei leerem Tank oder unter 5\ s Restbrenndauer, 1 unter 20\ s, sonst 0
 
-a) Acht Testfälle aus der Spezifikation ableiten, bevor Sie den Code lesen
-b) Zwei Fehler im Code: Welcher Testfall findet welchen?
+a) Acht Testfälle nur aus der Spezifikation ableiten
+b) Zwei verschiedene Fehler: Welcher Testfall findet welchen?
 c) Fehlerart bestimmen und korrigieren
-d) Stimmt die Vermutung, die Ganzzahldivision sei ein dritter Fehler?
+d) Ist die Ganzzahldivision ein dritter Fehler?
 
 ::: notes
 *Ablauf:* Bearbeiten Sie a) nur mit der Spezifikation. Der Code steht auf dem Übungsblatt auf der nächsten Seite; blättern Sie erst danach um. Vergleichen Sie Ihre Tabellen zu zweit: Wer hat an den leeren Tank bei abgeschaltetem Triebwerk gedacht?
 
-*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Fehler 1: Bei `fuel = 0` und `stufe = 0` liefert die Funktion 0 statt 2, weil sie die Stufe vor dem Tank prüft. Fehler 2: Die Vergleiche mit 5 und 20 verwenden `<=` statt `<`; das zeigen `(25, 5)` mit 2 statt 1 und `(100, 5)` mit 1 statt 0. Beides sind Logikfehler. Zu d): Die Vermutung ist falsch. Weil die Grenzen ganze Zahlen sind, ist der abgerundete Quotient genau dann kleiner als 5, wenn der exakte es ist (für alle `fuel` bis 2999 mit GCC 13.3 geprüft).
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Fehler 1: Die Vergleiche mit 5 und 20 verwenden `<=` statt `<`; das zeigen `(25, 5)` mit 2 statt 1 und `(100, 5)` mit 1 statt 0. Fehler 2: Bei `fuel = 0` und `stufe = 0` liefert die Funktion 0 statt 2, weil sie die Stufe vor dem Tank prüft. Beides sind Logikfehler. Zu d): Die Vermutung ist falsch. Weil die Grenzen ganze Zahlen sind, ist der abgerundete Quotient genau dann kleiner als 5, wenn der exakte es ist (für alle `fuel` bis 2999 mit GCC 13.3 geprüft).
 
 *Typische Fehler:* in a) Testfälle ohne erwartetes Ergebnis notieren, die Erwartung aus dem Code ablesen, nur gewöhnliche Werte wählen oder die verletzte Vorbedingung vergessen; in c) den Fehler für einen Laufzeitfehler halten, weil er „erst beim Laufen auffällt“; in d) der Vermutung zustimmen, ohne ein Gegenbeispiel zu suchen.
 :::
@@ -710,29 +716,29 @@ Fehler gehören zum Programmieren. Übersetzungsfehler meldet der Compiler, Lauf
 
 ## Selbststudium bis Termin 11
 
-Übungsblatt 10, Aufgaben 3 und 4 (ca. 50\ min auf Papier, 15\ min am Rechner):
+Übungsblatt 10, Aufgaben 3 und 4 (ca. 55\ min auf Papier, 15\ min am Rechner):
 
 - 3 Messwort eines Sensors zerlegen und zusammensetzen
-- 4 Fünf fehlerhafte Codeausschnitte
+- 4 Fünf fehlerhafte Codeausschnitte, eine Kontrollausgabe deuten
 - 5 (Vertiefung, ca. 20\ min) Paritätsbit
 - Vor Labor 10: Startcode laden, eigene Dateien aus Labor 9 übernehmen, Vorbereitung im Laborblatt
 
 ::: notes
-Wie die bisherigen Übungsblätter enthält Übungsblatt 10 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 3 liefert ein Temperatursensor sein Ergebnis als 16-Bit-Wort: ein Fehlerbit, ein Bit für einen neuen Wert, die Kanalnummer und der Rohwert des Analog-Digital-Umsetzers. Sie zerlegen dieses Wort von Hand und mit Funktionen und setzen es für einen Test wieder zusammen. In Aufgabe 4 finden Sie in fünf kurzen Ausschnitten je einen Fehler, bestimmen seine Art und überlegen, welcher Testfall ihn aufgedeckt hätte. Die Vertiefung in Aufgabe 5 behandelt das Paritätsbit, mit dem serielle Schnittstellen Übertragungsfehler erkennen. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
+Wie die bisherigen Übungsblätter enthält Übungsblatt 10 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 3 liefert ein Temperatursensor sein Ergebnis als 16-Bit-Wort: ein Fehlerbit, ein Bit für einen neuen Wert, die Kanalnummer und der Rohwert des Analog-Digital-Umsetzers. Sie zerlegen dieses Wort von Hand und mit Funktionen und setzen es für einen Test wieder zusammen. In Aufgabe 4 finden Sie in fünf kurzen Ausschnitten je einen Fehler und bestimmen seine Art. Für zwei davon überlegen Sie, welche Testfälle ihn aufdecken, und am Ende grenzen Sie einen Fehler anhand einer Kontrollausgabe ein. Die Vertiefung in Aufgabe 5 behandelt das Paritätsbit, mit dem serielle Schnittstellen Übertragungsfehler erkennen. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
 
-In Labor 10 beginnen Sie mit einem kleinen Programm zu einem Statusregister. Danach fliegt Ihre Sonde zum ersten Mal zur Seite. Dafür brauchen Sie Ihren vollständigen Stand aus Labor 9 und eine Handrechnung aus der Vorbereitung; planen Sie die Zeit dafür ein. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+In Labor 10 beginnen Sie mit einem kleinen Programm zu einem Statusregister. Danach neigt Ihre Steuerung die Sonde zum ersten Mal selbst und fliegt sie gezielt zur Seite. Dafür brauchen Sie Ihren vollständigen Stand aus Labor 9 und eine Handrechnung aus der Vorbereitung; planen Sie die Zeit dafür ein. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
 
 ## Ausblick
 
 - Labor 10 „Projektwerkstatt 1“: Horizontalflug zur Landezone, Abstimmparameter mit `#define`, Warnungen als Bitmaske
 - Labor 11: Ihre Steuerung systematisch mit Randfällen testen
-- Termin 11 „Ausblick OOP (C++)“: Daten und Funktionen zusammenfassen und vor falschem Zugriff schützen
+- Termin 11 „Ausblick OOP (C++)“: Daten und Funktionen zu einer Einheit zusammenfassen
 
 **… → Algorithmen → Qualität und Hardwarenähe → Ausblick C++ → …**
 
 ::: notes
 In dieser Woche fliegt Ihre Sonde in Labor 10 von einer versetzten Startposition zur Landezone. Die Phase `CRUISE`, bisher ein Platzhalter, bekommt Inhalt: neigen, beschleunigen, rechtzeitig bremsen. Die Winkel und Schwellen dafür legen Sie als symbolische Konstanten an, und die Warnungen Ihrer Steuerung teilen sich ein Byte. In Labor 11 wenden Sie dann den dritten Abschnitt von heute an und prüfen Ihre Steuerung mit einem Testprotokoll: leerer Tank, Start am Rand der Welt, große Anfangsgeschwindigkeit.
 
-Termin 11 gibt einen Ausblick auf C++. Heute haben Sie gesehen, wie leicht eine unbedachte Zuweisung fremde Bits verändert. Bei Strukturen ist es ähnlich: Jeder Programmteil kann jede Komponente auf einen unsinnigen Wert setzen, etwa den Treibstoff auf −100\ l. C++ bietet mit Klassen ein Mittel dagegen, die Kapselung. Der Termin zeigt die Idee am Beispiel Ihrer Sonde; danach folgt mit Termin 12 die Wiederholung für die Klausur.
+Termin 11 gibt einen Ausblick auf die objektorientierte Programmierung (OOP) mit C++. Dort lernen Sie, Daten und die zugehörigen Funktionen zu einer Einheit zusammenzufassen, und sehen am Beispiel Ihrer Sonde, was das für die Zuverlässigkeit eines Programms bringt. Danach folgt mit Termin 12 die Wiederholung für die Klausur.
 :::

@@ -9,10 +9,10 @@ subtitle: "Informatik I (T4EIT1002)"
 
 ## Zielsetzung
 
-Dieses Übungsblatt gehört zu Termin 10 „Qualität & Hardwarenähe“. Sie üben, einzelne Bits eines Registers mit Masken zu lesen und zu verändern und die Wirkung eines Makros vorherzusagen (Aufgabe 1), aus einer Spezifikation Testfälle abzuleiten und damit Fehler zu finden (Aufgabe 2), das Messwort eines Sensors zu zerlegen und zusammenzusetzen (Aufgabe 3) sowie Fehler in kurzen Codeausschnitten zu finden und einzuordnen (Aufgabe 4). Die Vertiefung in Aufgabe 5 behandelt das Paritätsbit.
+Dieses Übungsblatt gehört zu Termin 10 „Qualität & Hardwarenähe“. Sie üben, einzelne Bits eines Registers mit Masken zu lesen und zu verändern und die Wirkung eines Makros vorherzusagen (Aufgabe 1), aus einer Spezifikation Testfälle abzuleiten und damit Fehler zu finden (Aufgabe 2), das Messwort eines Sensors zu zerlegen und zusammenzusetzen (Aufgabe 3) sowie Fehler in kurzen Codeausschnitten zu finden, einzuordnen und mit einer Kontrollausgabe einzugrenzen (Aufgabe 4). Die Vertiefung in Aufgabe 5 behandelt das Paritätsbit.
 
 - **Aufgaben 1 und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
-- **Aufgaben 3 und 4** sind für das Selbststudium bis Termin 11 vorgesehen, zusammen etwa 50 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner. Dazu kommt die Vertiefung Aufgabe 5 mit etwa 20 Minuten.
+- **Aufgaben 3 und 4** sind für das Selbststudium bis Termin 11 vorgesehen, zusammen etwa 55 Minuten auf Papier und etwa 15 Minuten zum Prüfen am Rechner. Dazu kommt die Vertiefung Aufgabe 5 mit etwa 20 Minuten.
 
 Alle Aufgaben entsprechen in der Form Klausuraufgaben (60 min, ohne Hilfsmittel). Bearbeiten Sie sie deshalb zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen mit GCC überprüfen (`gcc -std=c17 -Wall -Wextra`).
 
@@ -103,7 +103,7 @@ Eine Steuerung soll vor zu wenig Treibstoff warnen. Die Spezifikation lautet:
 int warnstufe(int fuel, int stufe);
 ```
 
-Bearbeiten Sie Teil a) nur mit dieser Spezifikation. Lesen Sie den Code in Teil b) erst danach; in der Fassung für Studierende steht er auf der nächsten Seite.
+Bearbeiten Sie Teil a) nur mit dieser Spezifikation. Lesen Sie den Code in Teil b) erst danach. [Er steht auf der nächsten Seite.]{.content-hidden when-profile="solution"}
 
 a) Leiten Sie aus der Spezifikation **acht** Testfälle ab, mit Eingaben, erwartetem Ergebnis und einem Stichwort, was der Testfall prüft. Darunter sollen gewöhnliche Fälle, Randwerte beider Zeitgrenzen, der leere Tank und eine verletzte Vorbedingung sein.
 
@@ -111,7 +111,7 @@ a) Leiten Sie aus der Spezifikation **acht** Testfälle ab, mit Eingaben, erwart
 {{< pagebreak >}}
 :::
 
-b) Die folgende Umsetzung enthält zwei Fehler. Werten Sie Ihre Testfälle mit dem Code aus. Welcher findet welchen Fehler? Falls keiner einen Fehler findet: Welchen Testfall müssen Sie ergänzen?
+b) Die folgende Umsetzung enthält zwei verschiedene Fehler; einer davon kommt an zwei Stellen vor. Werten Sie Ihre Testfälle mit dem Code aus. Welcher Testfall findet welchen Fehler? Falls ein Fehler unentdeckt bleibt: Welchen Testfall müssen Sie ergänzen?
 
     ```c
     int warnstufe(int fuel, int stufe) {
@@ -141,7 +141,7 @@ d) Ein Kollege behauptet: „Es gibt noch einen dritten Fehler. `fuel / stufe` i
 a) Eine mögliche Auswahl; die Spalte „Code“ gehört zu b):
 
 | Nr. | `fuel` | `stufe` | erwartet | geprüft wird | Code |
-|--|---:|---:|---:|-----------------------|---:|
+|--|---:|---:|-----:|-----------------------|---:|
 | 1 | 1500 | 5 | 0 | gewöhnlicher Fall, 300 s | 0 |
 | 2 | 60 | 5 | 1 | gewöhnlicher Fall, 12 s | 1 |
 | 3 | 100 | 5 | 0 | Grenze 20 s, genau darauf | **1** |
@@ -153,7 +153,7 @@ a) Eine mögliche Auswahl; die Spalte „Code“ gehört zu b):
 
 Weitere sinnvolle Testfälle: `(0, 3)` → 2 (leerer Tank bei laufendem Triebwerk), `(500, 0)` → 0 (kein Verbrauch), `(-1, 3)` und `(50, -1)` → −1.
 
-b) Fehler 1, falsche Vergleichsoperatoren: „in weniger als 5 s“ verlangt `<`, im Code steht `<=`; ebenso bei 20. Das zeigen nur Werte an der Grenze, hier die Testfälle 3 und 5. Fehler 2, falsche Reihenfolge: Bei abgeschaltetem Triebwerk liefert die Funktion 0, bevor sie den Tank prüft. Das zeigt nur Testfall 7. Der leere Tank mit laufendem Triebwerk, `(0, 3)`, deckt den Fehler nicht auf, denn `0 / 3` ist 0 und damit höchstens 5.
+b) Fehler 1, falsche Vergleichsoperatoren: „in weniger als 5 s“ verlangt `<`, im Code steht `<=`; ebenso bei 20. Das zeigen nur Testfälle, bei denen `fuel / stufe` im Programm genau 5 oder 20 ergibt, hier die Testfälle 3 und 5; auch `(26, 5)` fände den Fehler. Fehler 2, falsche Reihenfolge: Bei abgeschaltetem Triebwerk liefert die Funktion 0, bevor sie den Tank prüft. Das zeigt nur Testfall 7. Der leere Tank mit laufendem Triebwerk, `(0, 3)`, deckt den Fehler nicht auf, denn `0 / 3` ist 0 und damit höchstens 5.
 
 c) Beide sind Logikfehler. Der Code ist gültiges C, und der Compiler kennt die Spezifikation nicht. Korrektur:
 
@@ -178,13 +178,13 @@ d) Nein. Die Ganzzahldivision rundet für nicht negative Zahlen ab, aus 4,8 wird
 
 ## Aufgabe 3: Messwort eines Temperatursensors (Selbststudium)
 
-Ein Temperatursensor mit eingebautem Analog-Digital-Umsetzer liefert jedes Ergebnis als 16-Bit-Wort vom Typ `uint16_t`:
+Ein Temperatursensor mit eingebautem Analog-Digital-Umsetzer liefert jedes Ergebnis als Wort mit 16\ Bit vom Typ `uint16_t`:
 
 | Bits | 15 | 14 | 13 bis 12 | 11 bis 0 |
-|---|:--:|:--:|:--:|:--:|
+|---|:--:|:---:|:----:|:------:|
 | Inhalt | Fehler | neuer Wert | Kanal (0 bis 3) | Rohwert (0 bis 4095) |
 
-a) Zerlegen Sie das Messwort `0x6ABC` von Hand: Schreiben Sie es als Bitmuster und geben Sie Fehlerbit, Neu-Bit, Kanal und Rohwert an, den Rohwert dezimal. Welche Spannung gehört dazu, wenn die Spannung $U = 3{,}3\,\mathrm{V} \cdot \text{Rohwert} / 4096$ ist?
+a) Zerlegen Sie das Messwort `0x6ABC` von Hand: Schreiben Sie es als Bitmuster und geben Sie Fehlerbit, Neu-Bit, Kanal und Rohwert an, den Rohwert dezimal. Überschlagen Sie die zugehörige Spannung auf 0,1\ V genau; es gilt $U = 3{,}3\,\mathrm{V} \cdot \text{Rohwert} / 4096$.
 
 b) Legen Sie mit `#define` die Masken `FEHLER` und `NEU` an. Schreiben Sie eine Bedingung, die genau dann wahr ist, wenn ein neuer Wert vorliegt und kein Fehler gemeldet wird.
 
@@ -197,7 +197,7 @@ e) Geben Sie für `packen` fünf Testfälle mit erwartetem Ergebnis (hexadezimal
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
-a) `0x6ABC` ist $0110\,1010\,1011\,1100_2$. Fehlerbit (Bit 15): 0. Neu-Bit (Bit 14): 1. Kanal (Bits 13 und 12): $10_2 = 2$. Rohwert (Bits 11 bis 0): $\mathrm{ABC}_{16} = 10 \cdot 256 + 11 \cdot 16 + 12 = 2748$. Spannung: $U = 3{,}3\,\mathrm{V} \cdot 2748 / 4096 \approx 2{,}21\,\mathrm{V}$.
+a) `0x6ABC` ist $0110\,1010\,1011\,1100_2$. Fehlerbit (Bit 15): 0. Neu-Bit (Bit 14): 1. Kanal (Bits 13 und 12): $10_2 = 2$. Rohwert (Bits 11 bis 0): $\mathrm{ABC}_{16} = 10 \cdot 256 + 11 \cdot 16 + 12 = 2748$. Spannung: $2748 / 4096$ ist ungefähr zwei Drittel, also $U \approx 2{,}2\,\mathrm{V}$ (genauer $2{,}21\,\mathrm{V}$).
 
 b)
 
@@ -249,7 +249,7 @@ e)
 | 4 | 0 | `0x0000` | Kanal knapp zu groß |
 | 0 | 4096 | `0x0000` | Rohwert knapp zu groß |
 
-Ein weiterer nützlicher Test ist der Rundlauf: Für jeden zulässigen Kanal und Rohwert müssen `kanal(packen(k, r))` wieder `k` und `rohwert(packen(k, r))` wieder `r` liefern. Hier lassen sich alle $4 \cdot 4096 = 16\,384$ Kombinationen ausprobieren (mit GCC 13.3 ohne Abweichung geprüft).
+Für eine vollständige Randwertanalyse kommen `(-1, 0)` und `(0, -1)` hinzu, beide mit `0x0000`. Ohne sie bliebe unbemerkt, wenn die Prüfung auf negative Werte fehlt. Ein weiterer nützlicher Test ist der Rundlauf: Für jeden zulässigen Kanal und Rohwert müssen `kanal(packen(k, r))` wieder `k` und `rohwert(packen(k, r))` wieder `r` liefern. Hier lassen sich alle $4 \cdot 4096 = 16\,384$ Kombinationen ausprobieren (mit GCC 13.3 ohne Abweichung geprüft).
 
 *Typische Fehler:* zuerst mit `0x03` maskieren und dann schieben, dann ist das Ergebnis immer 0; `FEHLER` als `15` statt als `1u << 15` definieren; in d) mit `&` statt mit ODER zusammensetzen; in e) `(3, 4096)` als einzigen Fall für beide Vorbedingungen verwenden, dann bleibt offen, welche Prüfung greift.
 :::
@@ -262,11 +262,14 @@ Ein weiterer nützlicher Test ist der Rundlauf: Für jeden zulässigen Kanal und
 
 Jeder Ausschnitt enthält einen Fehler. Geben Sie jeweils an: Was geschieht beim Übersetzen oder beim Ausführen? Zu welcher Fehlerart gehört der Fehler (Übersetzungs-, Laufzeit- oder Logikfehler)? Wie lautet die Korrektur?
 
-a) Array für acht Spannungswerte:
+a) Zuerst nur die LED, später LED und Motor einschalten:
 
     ```c
-    #define ANZAHL 8;
-    double u[ANZAHL];
+    #define LED   (1u << 3);
+    #define MOTOR (1u << 7)
+
+    reg |= LED;
+    reg |= LED | MOTOR;
     ```
 
 b) Tabelle mit 256 Einträgen löschen:
@@ -293,7 +296,7 @@ d) Strom durch zwei Widerstände in Reihe an 12 V:
     double i = 12.0 / REIHE(100.0, 140.0);
     ```
 
-e) Mittelwert der gültigen Messwerte; `anzahl` zählt die gültigen Werte:
+e) Mittelwert der gültigen Messwerte. `summe` und `anzahl` sind vom Typ `int`; `anzahl` zählt die gültigen Werte. Ein auf ganze Einheiten abgeschnittener Mittelwert genügt:
 
     ```c
     int mittel = summe / anzahl;
@@ -301,10 +304,20 @@ e) Mittelwert der gültigen Messwerte; `anzahl` zählt die gültigen Werte:
 
 f) Eine Testerin prüft c) mit `status = 0x04` und mit `status = 0x05`. Was liefert die Bedingung in den beiden Fällen, und was schließen Sie daraus für die Auswahl von Testfällen? Welchen Testfall braucht sie für e)?
 
+g) Eine Schleife soll die Werte 2.0, 3.0 und 4.0 aufsummieren, das Ergebnis ist aber 4.0. Eine Kontrollausgabe am Ende jedes Durchlaufs zeigt:
+
+    ```text
+    i=0 u=2.0 summe=2.0
+    i=1 u=3.0 summe=3.0
+    i=2 u=4.0 summe=4.0
+    ```
+
+    In welcher Zeile weicht `summe` zum ersten Mal vom erwarteten Wert ab? Welche Vermutung folgt daraus, und welche Stelle im Code prüfen Sie zuerst?
+
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
 
-a) Übersetzungsfehler. Das Semikolon gehört zum Ersatztext, der Compiler sieht `double u[8;];`. GCC 13.3 meldet `expected ']' before ';' token` und mit `in expansion of macro 'ANZAHL'` die Zeile, in der der Name verwendet wird. Korrektur: `#define ANZAHL 8`.
+a) Übersetzungsfehler, aber erst in der zweiten Anweisung. Das Semikolon hinter der Definition von `LED` gehört zum Ersatztext. Aus der ersten Anweisung wird `reg |= (1u << 3);;`; das zweite Semikolon ist eine leere Anweisung und stört nicht. Aus der zweiten wird `reg |= (1u << 3); | (1u << 7);`, und nach dem Semikolon darf keine Anweisung mit dem ODER beginnen. GCC 13.3 meldet `expected expression before '|' token` in der Zeile mit der Anweisung, nicht in der Zeile mit der Ursache. Korrektur: `#define LED (1u << 3)`.
 
 b) Logikfehler, der sich beim Ausführen als Endlosschleife zeigt. `i` ist nie größer als 255: Nach 255 folgt wieder 0, und `i < 256` ist immer wahr. GCC 13.3 warnt mit `-Wextra`: `comparison is always true due to limited range of data type`. Korrektur: `int i`.
 
@@ -312,11 +325,13 @@ c) Logikfehler. Der Vergleich bindet stärker als das UND; ausgewertet wird `sta
 
 d) Logikfehler. Aus dem Ausdruck wird `12.0 / 100.0 + 140.0`, das Ergebnis ist 140,12 statt $12\,\mathrm{V} / 240\ \Omega = 0{,}05\,\mathrm{A}$. Der Compiler warnt nicht. Korrektur: `#define REIHE(r1, r2) ((r1) + (r2))`, besser eine Funktion.
 
-e) Laufzeitfehler, wenn kein Messwert gültig ist: Die ganzzahlige Division durch 0 ist undefiniert; unter Linux auf einem PC bricht das Programm mit `Floating point exception` ab. Korrektur: `anzahl == 0` vorher prüfen und diesen Fall festlegen, zum Beispiel mit einem Fehlerwert oder über einen Ausgabeparameter wie bei `mittelwert` in Termin 7.
+e) Laufzeitfehler, wenn kein Messwert gültig ist: Die ganzzahlige Division durch 0 ist undefiniert; unter Linux auf einem PC bricht das Programm mit `Floating point exception` ab, auf anderen Prozessoren kann es mit einem falschen Wert weiterlaufen. Korrektur: `anzahl == 0` vorher prüfen und diesen Fall festlegen, zum Beispiel mit einem Fehlerwert oder über einen Ausgabeparameter wie bei `mittelwert` in Termin 7.
 
-f) Bei `0x04` ist Bit 2 gesetzt, Bit 0 nicht: Die Bedingung liefert 0, obwohl 1 richtig wäre; der Fehler fällt auf. Bei `0x05` sind beide Bits gesetzt, sie liefert 1, scheinbar richtig. Ein Testfall kann also aus dem falschen Grund bestanden werden. Beim Prüfen eines Bits gehören deshalb mindestens zwei Testfälle dazu: nur dieses Bit gesetzt (`0x04`) und alle anderen gesetzt, dieses nicht (`0xFB`). Für e) braucht sie den Randfall `anzahl = 0`, also eine Messreihe ohne gültigen Wert. (Alle Meldungen und Ergebnisse mit GCC 13.3 nachgeprüft.)
+f) Bei `0x04` ist Bit 2 gesetzt, Bit 0 nicht: Die Bedingung liefert 0, obwohl 1 richtig wäre; der Fehler fällt auf. Bei `0x05` sind beide Bits gesetzt, sie liefert 1, scheinbar richtig. Ein Testfall kann also aus dem falschen Grund bestanden werden. Beim Prüfen eines Bits gehören deshalb mindestens zwei Testfälle dazu: nur dieses Bit gesetzt (`0x04`) und alle anderen gesetzt, dieses nicht (`0xFB`). Für e) braucht sie den Randfall `anzahl = 0`, also eine Messreihe ohne gültigen Wert.
 
-*Typische Fehler:* in b) einen Zugriff außerhalb des Arrays vermuten, `i` wird aber nie 256; in d) die Klammern nur um die Parameter setzen; in e) die Ganzzahldivision als Fehler nennen und den Fall 0 übersehen. Das Abschneiden kann unerwünscht sein, ob es ein Fehler ist, entscheidet die Spezifikation.
+g) In der zweiten Zeile: Nach 2.0 und 3.0 müsste `summe` 5.0 sein. Die erste Zeile stimmt, `summe` und `u` sind dort zufällig gleich. Ab der zweiten Zeile enthält `summe` immer genau den letzten Wert, der alte Inhalt geht also verloren. Vermutung: In der Schleife steht eine einfache Zuweisung, `summe = u[i];` statt `summe += u[i];`. Zu prüfen ist zuerst die Zeile, die `summe` verändert. Der Startwert 0.0 und die Schleifengrenzen sind nicht verdächtig, denn alle drei Werte kommen an die Reihe. (Alle Meldungen und Ergebnisse mit GCC 13.3 nachgeprüft.)
+
+*Typische Fehler:* in a) den Fehler in der gemeldeten Zeile suchen; in b) einen Zugriff außerhalb des Arrays vermuten, `i` wird aber nie 256; in d) die Klammern nur um die Parameter setzen; in e) die Ganzzahldivision als Fehler nennen, obwohl die Aufgabe das Abschneiden zulässt, und den Fall 0 übersehen; in g) den Startwert verdächtigen, obwohl die erste Zeile stimmt.
 :::
 
 ::: {.content-hidden when-profile="solution"}
@@ -383,11 +398,11 @@ d) Kippt ein Bit, ändert sich die Anzahl der Einsen um 1 und wird ungerade; der
 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
 |-------|----------------|--------------------------------------|------------|
-| 1 | Bits mit Masken lesen, setzen, löschen, umschalten; Makro beurteilen | Ein Bitfeld neu beschreiben, ohne die Nachbarn zu verändern (b 4); die Textersetzung zusammen mit dem Vorrang von `~` herleiten (c) | 13 min + 7 min Besprechung |
-| 2 | Testfälle aus der Spezifikation ableiten, Fehler finden und einordnen | Den Fall „leerer Tank bei abgeschaltetem Triebwerk“ finden; prüfen, ob eine plausible Fehlervermutung stimmt (d) | 15 min + 9 min Besprechung |
-| 3 | Bitfelder zerlegen und zusammensetzen, Randwerte testen | Reihenfolge von Schieben und Maskieren; Fehlerwert so wählen, dass er eindeutig ist (d) | 25 min + 10 min am Rechner |
-| 4 | Fehler finden, Fehlerart bestimmen, korrigieren | Erkennen, dass ein Testfall aus dem falschen Grund bestanden werden kann (f) | 25 min + 5 min am Rechner |
+| 1 | Bits mit Masken lesen, setzen, löschen, umschalten; Makro beurteilen | Ein Bitfeld neu beschreiben, ohne die Nachbarn zu verändern (b 4); die Textersetzung zusammen mit dem Vorrang von `~` herleiten (c) | 13\ min + 7\ min Besprechung |
+| 2 | Testfälle aus der Spezifikation ableiten, Fehler finden und einordnen | Den Fall „leerer Tank bei abgeschaltetem Triebwerk“ finden; prüfen, ob eine plausible Fehlervermutung stimmt (d) | 15\ min + 9\ min Besprechung |
+| 3 | Bitfelder zerlegen und zusammensetzen, Randwerte testen | Reihenfolge von Schieben und Maskieren; Fehlerwert so wählen, dass er eindeutig ist (d) | 25\ min + 10\ min am Rechner |
+| 4 | Fehler finden, Fehlerart bestimmen, korrigieren | Erkennen, dass ein Testfall aus dem falschen Grund bestanden werden kann (f); aus einer Kontrollausgabe auf die fehlerhafte Zeile schließen (g) | 30\ min + 5\ min am Rechner |
 | 5 | Vertiefung: Bits zählen, Fehlererkennung beurteilen | Grenzen der Parität begründen (d) | 20 min |
 
-Aufgabe 1 a) ist bewusst Routine mit neuen Zahlen, weil die Klausur das Auswerten von Hand verlangt. Das Schreiben eines Bitfelds in b) (4) zeigen die Folien nur lesend; es ist der Transferschritt. Aufgabe 1 c) setzt den Abschnitt zum Präprozessor voraus und wird nach der Folie „Makros mit Parametern“ besprochen. Aufgabe 2 ersetzt die ursprünglich geplante „Restflugzeit“, die weitgehend mit `brenndauer` aus Übungsblatt 5 übereinstimmt; der leere Tank und der Verbrauch 0 sind erhalten geblieben. Der Code zu b) steht in der Fassung für Studierende auf einer eigenen Seite. Achten Sie darauf, dass alle zuerst a) bearbeiten: Wer den Code zuerst liest, wählt Testfälle, die ihm entsprechen. Aufgabe 4 greift Fehler auf, die im Entwurf häufig vorkommen. Labor 10 beginnt mit einem Statusregister und einer binären Ausgabe; das Übungsblatt nimmt beides nicht vorweg. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+Aufgabe 1 a) ist bewusst Routine mit neuen Zahlen, weil die Klausur das Auswerten von Hand verlangt. Das Schreiben eines Bitfelds in b) (4) zeigen die Folien nur lesend; es ist der Transferschritt. Aufgabe 1 c) setzt den Abschnitt zum Präprozessor voraus und wird nach der Folie „Makro oder Funktion?“ bearbeitet; dafür sind 3\ min Bearbeitung und 2\ min Besprechung der angegebenen Zeit vorgesehen. Aufgabe 2 ersetzt die ursprünglich geplante „Restflugzeit“, die weitgehend mit `brenndauer` aus Übungsblatt 5 übereinstimmt; der leere Tank und der Verbrauch 0 sind erhalten geblieben. Der Code zu b) steht in der Fassung für Studierende auf einer eigenen Seite. Achten Sie darauf, dass alle zuerst a) bearbeiten: Wer den Code zuerst liest, wählt Testfälle, die ihm entsprechen. Aufgabe 4 greift Fehler auf, die im Entwurf häufig vorkommen. Teil c) wiederholt die Vorrangfalle aus dem Termin; der Denkschritt liegt in f). Labor 10 beginnt mit einem Statusregister und einer binären Ausgabe; das Übungsblatt nimmt beides nicht vorweg. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
 :::
