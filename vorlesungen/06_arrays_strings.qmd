@@ -345,7 +345,7 @@ Das vorige Muster hat zwei Arrays verwendet, `weite` und `hoehe`, verbunden übe
 
 Die Verbindung über den Index ist zugleich die Schwäche. Der Compiler weiß nichts von ihr. Wer die Punkte nach der Höhe sortiert, ein Element einfügt oder entfernt, muss dieselbe Operation in allen beteiligten Arrays ausführen. Vergisst man eines, gehören die Werte nicht mehr zusammen, und keine Warnung weist darauf hin. Ebenso müssen alle Arrays dieselbe Anzahl von Elementen haben, und eine Funktion erhält jedes Array als eigenen Parameter.
 
-Die Engine löst das anders, wie die Folie „Das Gelände der Engine“ gleich zeigt: `terrain[i]` ist ein Element vom Strukturtyp `Point`, und `terrain[i].x` und `terrain[i].y` gehören fest zusammen. Strukturen sind Thema von Termin 8; in Labor 9 bauen Sie die parallelen Arrays der Landezonen in ein Array von Strukturen um. Bis dahin sind parallele Arrays das Mittel der Wahl.
+Die Engine löst das anders, wie die Folie „Das Gelände der Engine“ gleich zeigt: `terrain[i]` ist ein Element vom Strukturtyp `Point`, und `terrain[i].x` und `terrain[i].y` gehören fest zusammen. Strukturen sind Thema von Termin 8; in Labor 9 bauen Sie die parallelen Arrays der ebenen Abschnitte in ein Array von Strukturen um. Bis dahin sind parallele Arrays das Mittel der Wahl.
 :::
 
 ## Arrays als Funktionsparameter

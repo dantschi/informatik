@@ -59,7 +59,7 @@ Am Ende dieses Termins können Sie
 ::: notes
 Das erste Lernziel umfasst zwei Suchverfahren. Die lineare Suche kennen Sie im Kern schon aus Termin 6, etwa als `erster_ueber` in Übung A b) mit dem Ergebnis Index oder −1; neu ist, sie als allgemeines Verfahren zu betrachten und die Vergleiche zu zählen. Die binäre Suche ist neu. Sie sollen sie von Hand für eine gegebene Eingabe durchführen können, Schritt für Schritt mit den Grenzen des Suchbereichs, und wissen, unter welcher Bedingung sie funktioniert.
 
-Das zweite Lernziel betrifft Sortieren. Bubble Sort ist nicht das schnellste Verfahren, aber das einfachste, an dem man alle wichtigen Begriffe zeigen kann: Durchläufe, Vergleiche, Vertauschungen und eine Schleifeninvariante, also eine Aussage, die nach jedem Durchlauf gilt und mit der man am Ende begründet, dass das Ergebnis sortiert ist.
+Das zweite Lernziel betrifft Sortieren. Bubble Sort ist nicht das schnellste Verfahren, aber das einfachste, an dem man alle wichtigen Begriffe zeigen kann: Durchläufe, Vergleiche, Vertauschungen und eine Schleifeninvariante, also eine Aussage, die vor dem ersten und nach jedem Durchlauf gilt und mit der man am Ende begründet, dass das Ergebnis sortiert ist.
 
 Das dritte Lernziel ist das allgemeinste. Sie sollen für ein Verfahren angeben können, wie viele Vergleiche es im schlechtesten Fall braucht, und daraus ablesen, wie es sich bei großen Datenmengen verhält. Wichtig ist dabei, immer drei Dinge zu nennen: die Eingabegröße $n$, das Kostenmodell, hier die Anzahl der Vergleiche, und den betrachteten Fall, meist den schlechtesten. Ohne diese Angaben ist eine Aufwandsangabe nicht prüfbar.
 :::
@@ -105,7 +105,7 @@ Termin 1: endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe l
 | Was kostet er? | Vergleiche im schlechtesten Fall (heute neu) |
 
 ::: notes
-Den Begriff Algorithmus kennen Sie aus Termin 1: eine endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst. Zu ihm gehören seine Voraussetzungen, damals das zusammenhängende Labyrinth, heute zum Beispiel sortierte Daten. Seitdem haben Sie viele Algorithmen programmiert, ohne sie so zu nennen. Heute betrachten wir sie genauer: Wir stellen an jedes Verfahren drei Fragen, und für jede gibt es ein Werkzeug.
+Den Begriff Algorithmus kennen Sie aus Termin 1: eine endliche Folge eindeutiger, ausführbarer Schritte, die eine Aufgabe löst. Zu ihm gehören seine Voraussetzungen, damals die zusammenhängenden Wände des Labyrinths, heute zum Beispiel sortierte Daten. Seitdem haben Sie viele Algorithmen programmiert, ohne sie so zu nennen. Heute betrachten wir sie genauer: Wir stellen an jedes Verfahren drei Fragen, und für jede gibt es ein Werkzeug.
 
 Die erste Frage lautet, ob das Verfahren für jede zulässige Eingabe nach endlich vielen Schritten endet. Das ist die Terminierung aus Termin 1. Das Werkzeug dafür kennen Sie aus Termin 4: eine abnehmende Größe, also eine ganze Zahl, die nie negativ wird und in jedem Durchlauf kleiner wird. Die zweite Frage ist, ob das Ergebnis immer stimmt, also die Spezifikation aus Termin 5 erfüllt. Einzelne Testläufe beantworten sie nicht, denn man kann nicht alle Eingaben ausprobieren. Dafür lernen Sie heute die Schleifeninvariante kennen.
 
@@ -441,7 +441,7 @@ Die Funktion ändert das Array des Aufrufers, denn ein Array-Parameter ist ein Z
 - Nach $n - 1$ Durchläufen stehen $n - 1$ Elemente richtig, also auch das erste.
 
 ::: notes
-Dass Bubble Sort für das Beispiel ein sortiertes Array liefert, haben wir gesehen. Aber gilt das für jedes Array? Ausprobieren kann man nicht alle Eingaben. Stattdessen begründet man die Korrektheit mit einer Schleifeninvariante, einer Aussage, die nach jedem Durchlauf der äußeren Schleife gilt.
+Dass Bubble Sort für das Beispiel ein sortiertes Array liefert, haben wir gesehen. Aber gilt das für jedes Array? Ausprobieren kann man nicht alle Eingaben. Stattdessen begründet man die Korrektheit mit einer Schleifeninvariante, einer Aussage, die vor dem ersten und nach jedem Durchlauf der äußeren Schleife gilt. Vor dem ersten Durchlauf, also für $k = 0$, sagt sie hier noch nichts aus und gilt deshalb.
 
 Die Invariante lautet: Nach $k$ Durchläufen stehen die $k$ größten Elemente am Ende des Arrays, in aufsteigender und endgültiger Reihenfolge. Für $k = 1$ stimmt das, wie die Folie „Bubble Sort: die Idee“ gezeigt hat: Der erste Durchlauf trägt das größte Element ans Ende. Gilt sie nach $k$ Durchläufen, dann betrachtet Durchlauf $k + 1$ genau die übrigen Elemente vorne und trägt das größte von ihnen bis an ihr Ende, also direkt vor die $k$ schon sortierten. Es ist kleiner oder gleich jedem von ihnen, denn diese sind die $k$ größten. Also gilt die Invariante auch nach $k + 1$ Durchläufen. Dieses Schlussmuster aus Anfang und Schritt heißt in der Mathematik vollständige Induktion.
 
@@ -606,12 +606,12 @@ Die O-Notation ist eine Grundidee, keine vollständige Theorie; die genaue Defin
 | Code | Vergleiche im schlechtesten Fall | Klasse |
 |----------|-------|----|
 | eine Schleife über alle $n$ Elemente | $n$ | $O(n)$ |
-| zwei verschachtelte Schleifen über alle Paare | $\frac{n(n-1)}{2}$ | $O(n^2)$ |
+| zwei verschachtelte Schleifen, die innere mit $n-1$, $n-2$, …, 1 Durchläufen | $\frac{n(n-1)}{2}$ | $O(n^2)$ |
 | Schleife, die den Bereich jedes Mal halbiert | $\lfloor \log_2 n \rfloor + 1$ | $O(\log n)$ |
 | zwei Schleifen nacheinander | $n + n = 2n$ | $O(n)$ |
 
 ::: notes
-Oft lässt sich der Aufwand direkt am Aufbau des Codes ablesen. Eine Schleife, die jedes Element einmal betrachtet und darin einen Vergleich ausführt, braucht $n$ Vergleiche; das ist die lineare Suche oder die Minimumsuche. Zwei verschachtelte Schleifen, bei denen die innere für jeden Durchlauf der äußeren läuft, multiplizieren ihre Anzahlen. Läuft die innere wie bei Bubble Sort über alle noch nicht betrachteten Paare, ergibt sich die Summe $\frac{n(n-1)}{2}$, also quadratischer Aufwand. Das gilt für jedes Verfahren, das alle Paare von Elementen betrachtet, nicht nur für das Sortieren.
+Oft lässt sich der Aufwand direkt am Aufbau des Codes ablesen. Eine Schleife, die jedes Element einmal betrachtet und darin einen Vergleich ausführt, braucht $n$ Vergleiche; das ist die lineare Suche oder die Minimumsuche. Zwei verschachtelte Schleifen, bei denen die innere für jeden Durchlauf der äußeren läuft, multiplizieren ihre Anzahlen. Läuft die innere wie bei Bubble Sort zuerst $n-1$-mal und dann jedes Mal einmal weniger, ergibt sich die Summe $\frac{n(n-1)}{2}$, also quadratischer Aufwand. Dieselbe Anzahl entsteht, wenn ein Verfahren jedes Paar von Elementen genau einmal vergleicht.
 
 Eine Schleife, die ihren Bereich jedes Mal halbiert, braucht nur logarithmisch viele Durchläufe; das ist die binäre Suche, aber auch jede Schleife wie `while (n > 1) { n = n / 2; }`. Zwei Schleifen nacheinander addieren ihren Aufwand, statt ihn zu multiplizieren: Erst nach einem Wert und danach nach einem zweiten zu suchen, kostet höchstens $2n$ Vergleiche und bleibt linear.
 
@@ -663,12 +663,12 @@ Den Aufwand eines Verfahrens gibt man als Anzahl der Vergleiche im schlechtesten
 - 4 Kennlinie: binär suchen, linear interpolieren
 - 5 Aufwand am Code ablesen
 - 6 (Vertiefung, ca. 20\ min) Stapel und Queue als Array
-- Vor Labor 9: eigene Dateien aus Labor 8 bereithalten, Vorbereitung im Laborblatt
+- Vor Labor 9: Startcode laden, eigene Dateien aus Labor 8 übernehmen, Vorbereitung im Laborblatt (ca. 45\ min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 9 nur wenige Aufgaben in Klausurform. Aufgaben 1 bis 3 haben Sie bis auf 2 d) in der Vorlesung bearbeitet. In Aufgabe 2 d) schreiben Sie selbst eine Sortierfunktion für ein Array von Strukturen und begründen mit einer angepassten Schleifeninvariante, dass sie richtig sortiert. Aufgabe 4 verbindet die binäre Suche mit einer typischen Aufgabe eingebetteter Software: Ein Steuergerät kennt die Kennlinie eines Temperatursensors als Tabelle von Stützstellen und soll zu einem gemessenen Widerstand die Temperatur bestimmen. Dazu sucht es binär das passende Intervall und interpoliert linear. In Aufgabe 5 zählen Sie Vergleiche in kurzen Codeausschnitten und geben die Aufwandsklasse an. Die Vertiefung in Aufgabe 6 stellt zwei verbreitete Datenstrukturen vor, den Stapel und die Queue. Den Stapel hat Termin 5 bei den Stack-Frames angekündigt; die Queue ist mit dem Ringpuffer aus Labor 8 verwandt. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
 
-Mit Labor 9 beginnt die bewertete Projektarbeit, und ab dort arbeiten Sie einzeln. Das Laborpaket enthält keinen Aufholstand mehr; halten Sie Ihre eigenen Dateien aus Labor 8 bereit und prüfen Sie sie mit der Vorbereitung im Laborblatt. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+Mit Labor 9 beginnt die bewertete Projektarbeit, und ab dort arbeiten Sie einzeln. Das Laborpaket enthält keinen Aufholstand mehr; übernehmen Sie Ihre eigenen Dateien aus Labor 8 und prüfen Sie sie mit der Vorbereitung im Laborblatt, für die Sie etwa 45\ min einplanen. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
 
 ## Ausblick

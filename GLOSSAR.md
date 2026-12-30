@@ -203,17 +203,18 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Vertikalgeschwindigkeit | Senkrechte Geschwindigkeitskomponente der Sonde, positiv nach oben; negative Werte bedeuten Sinken | vertical speed; „V-Speed“ in der Engine-Ausgabe | Parameter `vs` | L1, T2 |
 | Sinkgeschwindigkeit | Betrag der Abwärtsbewegung, positiv nach unten: $v = -v_s$. Nur verwenden, wo dieses Vorzeichen ausdrücklich gemeint ist | – | `double v = 0.0 - vs;` | L2 |
 | Schubstufe | Stellwert 0 bis 5 der Steuerung; Stufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse und verbraucht $p$ Liter Treibstoff pro Sekunde | Schub; power | `*out_power` | L1 |
-| Telemetriezeile | Eine Ausgabezeile der Steuerung je Simulationsschritt mit festem Format; die Felder aus Labor 2 (Zeit, Höhe, Abstand, Vertikalgeschwindigkeit) stehen dauerhaft vorn, spätere Labore hängen Felder an | Telemetrie | `printf` in `student_control_logic` | L2 |
-| Landezone | Ebener Abschnitt des Geländes, mindestens `LANDEZONE_MIN_BREITE` (500 m) breit, auf dem die Sonde aufsetzen darf; ab Labor 6 bestimmt die Steuerung sie selbst aus `terrain[]` | landing zone | `zone_links`, `zone_rechts`, `zone_hoehe` | Szenario 0 ab L1; Suche L6 |
-| Ebener Abschnitt | Strecke zwischen zwei benachbarten Geländepunkten gleicher Höhe; Kandidat für eine Landezone | flat segment | `terrain[k].y == terrain[k + 1].y` | L6 |
+| Telemetriezeile | Eine Ausgabezeile der Steuerung je Simulationsschritt mit festem Format; die Felder aus Labor 2 (Zeit, Höhe, Abstand, Vertikalgeschwindigkeit) stehen dauerhaft vorn, spätere Labore hängen Felder an (Schub L3, Reserve L3, Phase L9) | Telemetrie | `printf` in `student_control_logic` (L2 bis L7), `telemetrie_ausgeben` (ab L8) | L2 |
+| Landezone | Ebener Abschnitt des Geländes, mindestens `LANDEZONE_MIN_BREITE` (500 m) breit, auf dem die Sonde aufsetzen darf; ab Labor 6 bestimmt die Steuerung sie selbst aus `terrain[]` | landing zone | `zone_links`, `zone_rechts`, `zone_hoehe` (L6 bis L8); `abschnitte[zone]` (ab L9) | Szenario 0 ab L1; Suche L6; nächstgelegene L9 |
+| Ebener Abschnitt | Strecke zwischen zwei benachbarten Geländepunkten gleicher Höhe; Kandidat für eine Landezone | flat segment | `terrain[k].y == terrain[k + 1].y`; Typ `Abschnitt`, Array `abschnitte` (L9) | L6, L9 |
 | Abstand über Grund | Höhe der Sonde über dem Boden darunter: bis Labor 5 über der festen Höhe der Landezone ($y - 100\,\mathrm{m}$), ab Labor 6 über der Geländehöhe an der Stelle $x$ | altitude above ground | `abstand_ueber_grund(y)` (L5), `y - gelaende_hoehe(terrain, terrain_points, x)` (L6) | L2, L5, L6 |
 | Lineare Interpolation | Wert zwischen zwei Stützstellen auf ihrer Verbindungsgeraden: $y = y_1 + (y_2 - y_1)\,(x - x_1)/(x_2 - x_1)$ | linear interpolation | `gelaende_hoehe` | L6 |
 | Aufholstand | Pflichtstand des vorherigen Labors im Startcode-Paket der Labore 3 bis 8, für den Fall, dass der eigene Stand unvollständig ist; der Normalfall ist die eigene Datei | — | `starter/student_control.c` | L3 |
 | Schubrampe | Begrenzung der Änderung der Schubstufe auf höchstens eine Stufe je Simulationsschritt; Funktion mit Zeigerparameter auf die Stufe | ramp, rate limiter | `void schubrampe(int *stufe, int ziel)` | L7 |
 | Analog-Digital-Umsetzer | Wandelt eine Spannung in einen ganzzahligen Rohwert um; bei $n$ Bit gibt es $2^n$ Stufen | ADU; Analog-Digital-Wandler; ADC | `int roh` von 0 bis 1023 bei 10 Bit | L7 |
-| Ringpuffer | Array fester Größe, in das zyklisch geschrieben wird: Der Schreibindex läuft mit dem Rest-Operator wieder auf 0, die ältesten Einträge werden überschrieben; dazu die Anzahl gültiger Einträge | Ringspeicher; circular buffer, ring buffer | `puffer[schreib] = …; schreib = (schreib + 1) % N;` | L8 |
+| Ringpuffer | Array fester Größe, in das zyklisch geschrieben wird: Der Schreibindex läuft mit dem Restoperator wieder auf 0, die ältesten Einträge werden überschrieben; dazu die Anzahl gültiger Einträge | Ringspeicher; circular buffer, ring buffer | `puffer[schreib] = …; schreib = (schreib + 1) % N;` | L8 |
 | Blackbox | Speicher der letzten 50 s eines Flugs als Ringpuffer aus Strukturen, nach dem Flug als CSV ausgegeben | Flugschreiber; flight recorder | `blackbox[500]` | L8 |
-| Sondenzustand | Struktur mit den Messgrößen der Sonde zu einem Zeitpunkt (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand, Schub); nicht zu verwechseln mit dem Zustand eines Zustandsautomaten | — | `Sondenzustand` in `steuerung.h` | L8 |
+| Sondenzustand | Struktur mit den Messgrößen der Sonde zu einem Zeitpunkt (Zeit, Position, Geschwindigkeiten, Treibstoff, Abstand, Schub), ab Labor 9 mit einer Kopie der Phase für Telemetrie und Blackbox; nicht zu verwechseln mit dem Zustand eines Zustandsautomaten, den die Zustandsvariable `phase` enthält | — | `Sondenzustand` in `steuerung.h` | L8, L9 |
+| Phase | Zustand des Zustandsautomaten der Steuerung: Suche (`SEARCH`), Reiseflug (`CRUISE`) oder Landung (`LAND`); nicht zu verwechseln mit dem Typ `Flugphase` aus Labor 8, Zusatz Level 1. In Termin 8 heißt der Beispieltyp ebenfalls `Phase`, dort mit `FALLING`, `BRAKING`, `LANDING` | phase | Typ `Phase`, Zustandsvariable `phase`, `phase_name` | T8 (Beispiel), L9 |
 
 ## Algorithmen
 
@@ -232,7 +233,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Schlechtester Fall | Eingabe, die für gegebenes $n$ den größten Aufwand verursacht; Gegenstück: bester Fall | worst case; best case | — | T9 |
 | O-Notation | Obere Schranke für das Wachstum des Aufwands ohne konstante Faktoren und langsamer wachsende Terme; angegeben wird die kleinste passende Klasse, im Kurs $O(1)$, $O(\log n)$, $O(n)$, $O(n^2)$ | Landau-Notation; big O | — | T9 |
 | Stapel | Datenstruktur, die den zuletzt abgelegten Wert zuerst wieder herausgibt (LIFO). Als Datenstruktur vom Aufrufstapel mit seinen Stack-Frames zu unterscheiden | stack; Kellerspeicher | Array mit Anzahl belegter Elemente | T9 (Übungsblatt); Aufrufstapel T5 |
-| Queue | Datenstruktur, die den zuerst eingereihten Wert zuerst herausgibt (FIFO); meldet „voll“, statt wie der Ringpuffer der Blackbox zu überschreiben | Warteschlange; queue | Array mit Leseindex, Anzahl und Rest-Operator | T9 (Übungsblatt) |
+| Queue | Datenstruktur, die den zuerst eingereihten Wert zuerst herausgibt (FIFO); meldet „voll“, statt wie der Ringpuffer der Blackbox zu überschreiben | Warteschlange; queue | Array mit Leseindex, Anzahl und Restoperator | T9 (Übungsblatt) |
 
 ## Qualität und Ausblick
 

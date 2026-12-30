@@ -347,11 +347,9 @@ d) Ausschnitt:
     return -1;
     ```
 
-e) Der Ausschnitt aus d) hat eine bessere Aufwandsklasse als die lineare Suche. Eignet er sich als Suchverfahren? Begründen Sie.
+e) Vergleichen Sie die Aufwandsklasse des Ausschnitts aus d) mit der linearen Suche. Eignet er sich als Suchverfahren? Begründen Sie.
 
 ::: {.content-visible when-profile="solution"}
-{{< pagebreak >}}
-
 **Musterlösung Aufgabe 5**
 
 | Ausschnitt | Vergleiche | $n = 1000$ | Klasse |
@@ -369,7 +367,7 @@ c) Zwei Schleifen nacheinander addieren sich: $(n-1) + (n-1)$. Es sind je $n-1$ 
 
 d) `i` durchläuft für $n = 1000$ die Werte 999, 499, 249, 124, 62, 31, 15, 7, 3, 1 und wird dann 0: 10 Vergleiche. Der schlechteste Fall tritt ein, wenn `x` an keiner dieser Stellen steht oder nur an der zuletzt geprüften Stelle `a[1]`. Für $n = 1$ läuft die Schleife gar nicht.
 
-e) Nein. Der Ausschnitt sieht nur etwa $\log_2 n$ Stellen an und meldet −1, wenn `x` an einer anderen steht; `a[0]` betrachtet er nie. Anders als die binäre Suche nutzt er keine Sortierung, um die ausgelassenen Elemente auszuschließen. Ein geringer Aufwand ist nur dann ein Vorteil, wenn das Verfahren auch korrekt ist.
+e) Der Ausschnitt ist $O(\log n)$, die lineare Suche $O(n)$; seine Klasse ist also kleiner. Als Suchverfahren eignet er sich trotzdem nicht: Er sieht nur etwa $\log_2 n$ Stellen an und meldet −1, wenn `x` an einer anderen steht; `a[0]` betrachtet er nie. Anders als die binäre Suche nutzt er keine Sortierung, um die ausgelassenen Elemente auszuschließen. Ein geringer Aufwand ist nur dann ein Vorteil, wenn das Verfahren auch korrekt ist.
 
 *Typische Fehler:* in b) $O(n/2)$ als eigene Klasse angeben; in c) die beiden Schleifen multiplizieren statt addieren; in d) wegen `while` linearen Aufwand annehmen; in e) die Aufwandsklasse mit der Eignung gleichsetzen.
 :::
@@ -431,7 +429,7 @@ int entnehmen(Stapel *s, int *x) {
 
 `anzahl` ist zugleich der nächste freie Index, wie beim Muster „Auswählen in ein zweites Array“ aus Termin 6. Beide Funktionen brauchen einen konstanten Aufwand, $O(1)$, unabhängig davon, wie viele Werte auf dem Stapel liegen.
 
-c) Der Ringpuffer überschreibt den ältesten Datensatz. Bei der Blackbox ist das gewollt: Nach einem Absturz interessieren die letzten 50\ s, ältere Daten dürfen verloren gehen, und die Steuerung darf nie warten. Bei Druckaufträgen ginge ein Auftrag verloren, ohne dass jemand es merkt. Eine Queue meldet deshalb „voll“, damit der Absender warten oder den Fehler behandeln kann. Der zyklische Index mit dem Rest-Operator ist in beiden Fällen derselbe; verschieden ist die Festlegung für den vollen Zustand.
+c) Der Ringpuffer überschreibt den ältesten Datensatz. Bei der Blackbox ist das gewollt: Nach einem Absturz interessieren die letzten 50\ s, ältere Daten dürfen verloren gehen, und die Steuerung darf nie warten. Bei Druckaufträgen ginge ein Auftrag verloren, ohne dass jemand es merkt. Eine Queue meldet deshalb „voll“, damit der Absender warten oder den Fehler behandeln kann. Der zyklische Index mit dem Restoperator ist in beiden Fällen derselbe; verschieden ist die Festlegung für den vollen Zustand.
 
 *Typische Fehler:* in b) beim Entnehmen erst `werte[anzahl]` lesen und dann `anzahl` verringern, sodass ein nicht belegtes Element gelesen wird; das Prüfen auf „voll“ vergessen und hinter das Array schreiben; `s.anzahl` statt `s->anzahl`.
 :::
