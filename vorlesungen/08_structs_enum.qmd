@@ -296,7 +296,7 @@ Strukturen lassen sich wie jeder andere Typ zu Arrays zusammenfassen. `gelaende`
 
 Der Zugriff `gelaende[i].y` liest sich von links nach rechts: zuerst das Element mit dem Index `i`, dann davon die Komponente `y`. Genau so greifen Sie seit Labor 6 auf `terrain[i].y` zu. Gegenüber den parallelen Arrays `weite` und `hoehe` aus Termin 6 gehören die Werte eines Punkts jetzt fest zusammen. Sortiert man das Array oder kopiert man ein Element, wandern Weite und Höhe gemeinsam; ein Vertauschen ist nicht mehr möglich.
 
-Für alles, was Sie über Arrays wissen, ändert sich nichts. Die Indizes laufen von 0 bis $n - 1$, C prüft die Grenzen nicht, und eine Funktion erhält ein Array von Strukturen wie jedes Array als Adresse des ersten Elements, zusammen mit der Anzahl der Elemente. In Labor 8 speichern Sie die letzten 50 Sekunden Ihres Flugs als Array von 500 Strukturen, in Labor 9 machen Sie aus den parallelen Arrays der Landezonen ein Array von Strukturen.
+Für alles, was Sie über Arrays wissen, ändert sich nichts. Die Indizes laufen von 0 bis $n - 1$, C prüft die Grenzen nicht, und eine Funktion erhält ein Array von Strukturen wie jedes Array als Adresse des ersten Elements, zusammen mit der Anzahl der Elemente. In Labor 8 speichern Sie die letzten 50 Sekunden Ihres Flugs als Array von 500 Strukturen, in Labor 9 machen Sie aus den parallelen Arrays der ebenen Abschnitte ein Array von Strukturen.
 :::
 
 ## Strukturen als Parameter: eine Kopie
@@ -748,5 +748,5 @@ Laden Sie vor Labor 8 das Startcode-Paket herunter und übernehmen Sie Ihre Date
 ::: notes
 Im Labor dieser Woche beginnen Sie mit einem kleinen eigenständigen Programm, das eine Stückliste aus Bauteilen als Array von Strukturen verwaltet. Danach fassen Sie den Zustand Ihrer Sonde in einer eigenen Struktur zusammen und bauen eine Blackbox, die wie ein Flugschreiber die letzten 50 Sekunden jedes Flugs speichert und nach dem Flug ausgibt. Damit können Sie in den folgenden Laboren nachvollziehen, was vor einem Absturz geschah.
 
-Termin 9 wendet sich Algorithmen zu: Wie findet man ein Element in einem Array schnell, wie sortiert man es, und wie wächst der Aufwand mit der Anzahl der Elemente? Die Beispiele arbeiten auch mit Arrays von Strukturen, etwa mit einer Liste von Landezonen. In Labor 9 verbinden Sie beides: Ihre Steuerung wird ein Zustandsautomat, der zuerst eine Landezone sucht, dann dorthin fliegt und schließlich landet. Strukturen und Automaten aus diesem Termin sind dafür das Gerüst.
+Termin 9 wendet sich Algorithmen zu: Wie findet man ein Element in einem Array schnell, wie sortiert man es, und wie wächst der Aufwand mit der Anzahl der Elemente? Die Beispiele arbeiten auch mit Arrays von Strukturen, etwa mit einer Liste von Widerständen. In Labor 9 verbinden Sie beides: Ihre Steuerung wird ein Zustandsautomat mit den Phasen Suche, Reiseflug und Landung. Er wählt die nächstgelegene Landezone und landet, wenn die Sonde über ihr ist; den Flug zur Zone arbeiten Sie in Labor 10 aus. Strukturen und Automaten aus diesem Termin sind dafür das Gerüst.
 :::

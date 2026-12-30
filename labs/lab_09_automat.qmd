@@ -1,0 +1,950 @@
+---
+title: "Labor 9: Zustandsautomat, Projektstart"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Ihre Steuerung ist in acht Laboren gewachsen: Telemetrie, Regler mit Bremspunkt, Hysterese und Schubrampe, Vorflugprognose, Geländeanalyse, Sondenzustand und Blackbox. Bisher tut sie aber in jedem Schritt dasselbe: Sie regelt die Sinkgeschwindigkeit, gleich wo die Sonde gerade ist. Eine Landung besteht dagegen aus Phasen: eine Landezone wählen, zu ihr fliegen, landen. Seit Termin 8 können Sie solches Verhalten als Zustandsautomaten beschreiben und mit `enum` und `switch` umsetzen; Termin 9 hat die lineare Suche und das Minimum unter einer Bedingung behandelt. Zum Einstieg schreiben Sie einen kleinen Automaten ohne Mars Lander, eine Fußgängerampel, die Ereignisse von der Tastatur liest (Teil A). Danach wird aus den drei parallelen Arrays der Geländeanalyse aus Labor 6 ein Array von Strukturen, in dem eine Funktion die nächstgelegene Landezone sucht (Teil B). Zum Schluss bauen Sie Ihre Steuerung zu einem Automaten mit den Phasen Suche, Reiseflug und Landung um; die Telemetrie zeigt die aktuelle Phase (Teil C). Mit diesem Labor beginnt die bewertete Projektarbeit.
+
+Nach diesem Labor können Sie
+
+- einen Zustandsautomaten aus einer Beschreibung als Zustandsdiagramm und Übergangstabelle darstellen, mit `enum` und `switch` umsetzen und an einer Ereignisfolge prüfen,
+- parallele Arrays durch ein Array von Strukturen ersetzen und darin mit einer Minimumsuche unter einer Bedingung den Index des besten Elements oder −1 bestimmen,
+- Ihre Steuerung in Übergänge und Aktionen gliedern und mit einem Regressionstest belegen, was sich dabei ändert und was nicht.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand prüfen, Ausgaben sichern, Zustandsdiagramm und Übergangstabelle, Teile A bis C lesen | zu Hause, ca. 45 min |
+| A | Eigenständiges Programm: Fußgängerampel | 19 min |
+| B | Ebene Abschnitte als Array von Strukturen, nächstgelegene Landezone | 21 min |
+| C | Steuerung als Zustandsautomat | 25 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre vier Dateien `student_control.c`, `steuerung.h`, `lander_physik.c` und `lander_physik.h` aus Labor 8, das Startcode-Paket [lab_09_automat-startcode.zip](lab_09_automat-startcode.zip) sowie Termin 8 (Aufzählungstypen, `switch` mit `default`-Zweig, Zustandsautomat mit Zustandsdiagramm, Übergängen und Aktionen in zwei `switch`-Anweisungen, Übergangstabelle, Arrays von Strukturen, Initialisierung mit Komponentennamen) und Termin 9 (lineare Suche mit dem Ergebnis Index oder −1, Minimum unter einer Bedingung). Was das Labor darüber hinaus braucht, das Lesen einzelner Zeichen bis zum Ende der Eingabe und das Übergeben einer Eingabe mit `echo`, erklärt dieses Blatt. Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 8; sie rechnet in Schritten von $\Delta t = 0{,}1\,\mathrm{s}$ und ruft Ihre Steuerung vor jedem Schritt auf. In Szenario 0 startet die Sonde bei $x = 3000\,\mathrm{m}$ in $2700\,\mathrm{m}$ Höhe in Ruhe über der Landezone von $2500$ bis $3500\,\mathrm{m}$ in $100\,\mathrm{m}$ Höhe; Szenario 1 ist gleich, aber mit nur $300\,\mathrm{l}$ Treibstoff. In Szenario 2 startet die Sonde in Ruhe bei $x = 1500\,\mathrm{m}$, links der Landezone, in Szenario 3 bei $x = 5500\,\mathrm{m}$ mit einer Horizontalgeschwindigkeit von $-30\,\mathrm{m/s}$, also nach links. Szenario 4 hat den Startzustand von Szenario 0, aber ein Gelände mit drei ebenen Abschnitten.
+
+## Projektstart: der Entwurf
+
+Mit diesem Labor beginnt die bewertete Projektarbeit, der **Entwurf**. Er zählt 60 % der Modulnote und ist eine Einzelleistung. Bis Labor 12 entwickeln Sie Ihre Steuerung für den Mars Lander weiter; Labor 10 und 11 sind Projektwerkstätten, in Labor 12 ist das Testat, und die ersten Testatgespräche finden bereits in Labor 11 statt. Im Testat werden alle Steuerungen automatisch mit Startzuständen geflogen, die vorher nicht veröffentlicht werden; sie werden über die Optionen der Engine eingestellt, ohne Eingriff in Ihren Code.
+
+Ab heute arbeitet jede Person an ihrem eigenen Entwurf. Austausch über Ideen ist erlaubt, Austausch von Code nicht. Bewertet wird nach diesen Kriterien:
+
+- Funktion unter verschiedenen Startbedingungen,
+- Struktur (Funktionen, Strukturen, Zustandsautomat),
+- Tests und Codequalität,
+- Code-Erklärung und kleine Änderung im Testatgespräch,
+- KI-Nutzung nach den Kursregeln mit Protokoll.
+
+Für KI-Werkzeuge gelten die KI-Regeln aus Termin 1 („Unsere KI-Regeln“). Nach Regel 4 ist KI im Entwurf erlaubt, mit Protokoll: Halten Sie fest, welches Werkzeug Sie wofür eingesetzt haben, mit welchem Prompt, welche Teile Sie übernommen und was Sie daran selbst geändert haben. Nach Regel 5 müssen Sie jede abgegebene Zeile erklären und ändern können. Legen Sie, wie in Termin 1 besprochen, zuerst fest, welches Ergebnis Sie erwarten, bevor Sie eine KI fragen, und prüfen Sie jede Übernahme. Das Testat findet ohne KI statt.
+
+Wie die Kriterien gewichtet werden, in welcher Form Sie das KI-Protokoll führen und abgeben und welche Termine gelten, gibt der Lehrende bekannt. Sichern Sie Ihren Stand nach jedem Labor, etwa als Kopie des Ordners `starter`.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_09_automat-startcode.zip](lab_09_automat-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 8, etwa nach `C:\DHBW\Info1`.
+2. **Ihre eigenen Dateien.** Ab diesem Labor enthält das Paket keinen Aufholstand mehr. Die Dateien `student_control.c` und `lander_physik.c` im Paket sind nur Platzhalter, damit sich das Paket auch ohne Ihre Dateien übersetzen lässt; sie enthalten weder Ihre Steuerung noch Ihre Physikfunktionen. Kopieren Sie Ihre vier Dateien aus Labor 8 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die Platzhalter, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_09_automat/starter
+   cp ../../lab_08_blackbox/starter/student_control.c .
+   cp ../../lab_08_blackbox/starter/steuerung.h .
+   cp ../../lab_08_blackbox/starter/lander_physik.c .
+   cp ../../lab_08_blackbox/starter/lander_physik.h .
+   ```
+
+   Neu im Paket ist die Textdatei `steuerung_labor9.txt`. Sie enthält zwei Deklarationen für Ihre `steuerung.h` und eine kurze fertige Funktion für Ihre `student_control.c`, die Sie in Teil B und C übernehmen.
+3. Übersetzen Sie Ihren Stand mit dem Befehl aus Labor 8 und sichern Sie die Telemetrie von Szenario 0, 1 und 4. Die Blackbox leiten Sie dabei in eigene Dateien um, damit sie nicht das Terminal füllt. Die Dateien `vorher_sz0.txt` und `vorher_sz4.txt` dienen in Teil B und C als Vergleich für die Regressionstests; `vorher_sz1.txt` brauchen Sie nur, um Ihren Stand zu prüfen.
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation > vorher_sz0.txt 2> blackbox_sz0.csv
+   ./lander --ohne-animation --szenario 1 > vorher_sz1.txt 2> blackbox_sz1.csv
+   ./lander --ohne-animation --szenario 4 > vorher_sz4.txt 2> blackbox_sz4.csv
+   wc -l blackbox_sz0.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows lassen Sie jede Umleitung wie in Labor 8, Teil C, von der Eingabeaufforderung `cmd` ausführen, auch im PowerShell-Terminal von VS Code; die Zeilen einer Datei zählt PowerShell:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation > vorher_sz0.txt 2> blackbox_sz0.csv"
+   cmd /c ".\lander.exe --ohne-animation --szenario 1 > vorher_sz1.txt 2> blackbox_sz1.csv"
+   cmd /c ".\lander.exe --ohne-animation --szenario 4 > vorher_sz4.txt 2> blackbox_sz4.csv"
+   (Get-Content blackbox_sz0.csv).Count
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Erzeugen Sie später auch alle Vergleichsdateien `nachher_…` auf diese Weise, damit `fc.exe` gleich kodierte Dateien vergleicht.
+
+   Ihr Stand aus Labor 8 ist vollständig, wenn er ohne Meldung übersetzt und `vorher_sz0.txt` so beginnt und endet (die Zeilen dazwischen sind hier ausgelassen):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   Vorflugprognose: H = 2700.0 m | V = 0.0 m/s | Treibstoff = 1500 l
+     10 s Vollgas: reicht
+     Brenndauer bei Vollgas: 300.0 s
+     Freier Fall bis zum Boden: 37.4 s, Aufprall mit 138.8 m/s
+   Gelaendeanalyse: 9 Punkte, ebene Abschnitte: 1
+     2500 ... 3500 m in  100 m Hoehe, 1000 m breit
+   Landezone 2500-3500 m, Hoehe 100 m
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0
+   ...
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 64.7 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -26.1 | Fuel: 1286
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   `vorher_sz1.txt` endet ebenso, aber mit `Fuel: 86`. `vorher_sz4.txt` endet mit
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   >>> CRASH! <<<
+   Grund: Landezone verfehlt.
+   Endzustand nach 58.4 s: x = 3000 m | H: 533 m | H-Speed: 0.0 | V-Speed: -25.7 | Fuel: 1309
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   `blackbox_sz0.csv` hat 501 Zeilen und beginnt und endet so:
+
+   ```text
+   t,x,y,abstand,hs,vs,fuel,schub
+   -49.9,3000.0,2296.3,2196.3,0.0,-54.6,1500,0
+   ...
+   0.0,3000.0,100.2,0.2,0.0,-26.2,1286,5
+   ```
+
+   Die erwarteten Ausgaben enthalten keine Ausgaben aus Zusatzaufgaben früherer Labore, etwa die Flugphase aus Labor 8, Teil D; entfernen Sie diese vor dem Vergleich oder kommentieren Sie sie aus. Weicht danach eine Zeile ab, fehlt eine, oder lässt sich Ihr Stand nicht übersetzen, ergänzen Sie ihn vor dem Labor mit dem Laborblatt 8 und dessen Musterlösung (Kurswebsite, Labortabelle, Link „Lösung“ bei Labor 8), oder sprechen Sie zu Beginn des Labors die Laborbetreuung an. Erzeugen Sie die Dateien `vorher_…` danach neu.
+4. **Der Automat Ihrer Steuerung auf Papier.** In Teil C wird Ihre Steuerung ein Zustandsautomat. Seine Zustände heißen hier Phasen; die Namen `SEARCH` (Suche), `CRUISE` (Reiseflug) und `LAND` (Landung) stammen aus der Gliederung des Kurses. Die Steuerung soll sich so verhalten:
+
+   - Sie beginnt in der Phase `SEARCH`. In jedem Schritt dieser Phase wählt sie unter den ebenen Abschnitten, die mindestens $500\,\mathrm{m}$ breit sind, die nächstgelegene Landezone; die Schubstufe ist dabei 0.
+   - Ist eine Landezone gewählt und die Sonde über ihr, wechselt sie nach `LAND`; ist eine gewählt, die Sonde aber seitlich davon, nach `CRUISE`. Sonst sucht sie weiter.
+   - In `CRUISE` wechselt sie nach `LAND`, sobald die Sonde über der gewählten Zone ist.
+   - In `LAND` regelt der Regler aus Labor 5 und 7 die Schubstufe bis zum Ende des Flugs.
+   - `CRUISE` ist in diesem Labor ein Platzhalter: Die Sonde fliegt noch nicht zur Zone, sondern regelt wie in `LAND` nur senkrecht. Den Reiseflug baut Labor 10. Auch die Horizontalgeschwindigkeit beachtet der Automat in diesem Labor noch nicht.
+   - Wie in Termin 8 prüft die Steuerung in jedem Schritt zuerst die Übergänge und führt dann die Aktion der jetzt gültigen Phase aus.
+
+   a) Zeichnen Sie das Zustandsdiagramm mit dem Anfangszustand, den drei Phasen samt Aktion und den Übergängen samt Bedingung.
+
+   b) Übertragen Sie die Übergangstabelle in Ihre Notizen und füllen Sie sie aus; „bleibt“ heißt, dass sich die Phase nicht ändert. Wie in Termin 8 stehen die Spalten in der Reihenfolge des Vorrangs. Ist der Automat vollständig? Was geschieht, wenn das Gelände keine Landezone hat?
+
+   | Phase | Zone gewählt und Sonde über ihr | sonst: Zone gewählt | sonst |
+   |-------|:-------------------------------:|:-------------------:|:-----:|
+   | `SEARCH` | | | |
+   | `CRUISE` | | | |
+   | `LAND` | | | |
+
+   c) Für einen unerwarteten Wert der Zustandsvariablen wechselt die Steuerung im `default`-Zweig nach `LAND`. Warum ist das ein sicherer Zustand? Was fehlt der Sonde, wenn sie auf diesem Weg nach `LAND` kommt?
+
+   d) Sagen Sie für Szenario 0, 2 und 4 die Folge der Phasen bis zum Ende des Flugs voraus und ob die Sonde landet. Die ebenen Abschnitte von Szenario 4 stehen in `vorher_sz4.txt`; die Sonde startet dort bei $x = 3000\,\mathrm{m}$.
+5. Lesen Sie die Teile A bis C einmal vollständig, besonders die Spezifikation in Teil B und die Schritte in Teil C. Im Labor reicht die Zeit nur, um nachzuschlagen.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Vorbereitung**
+
+a) Zustandsdiagramm (Anfangszustand rot umrandet, Schleifen für „bleibt“ nicht gezeichnet):
+
+```{mermaid}
+%%| fig-height: 3.3
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph TD
+  S((" ")) --> A["SEARCH<br/>Landezone wählen<br/>Schub 0"]
+  A -->|"Zone gewählt,<br/>über ihr"| L["LAND<br/>Regler aus<br/>Labor 5 und 7"]
+  A -->|"sonst:<br/>Zone gewählt"| C["CRUISE<br/>Platzhalter:<br/>wie LAND"]
+  C -->|"über der Zone"| L
+  style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style S fill:#656D76,stroke:#656D76 !important;
+```
+
+b) Übergangstabelle:
+
+| Phase | Zone gewählt und Sonde über ihr | sonst: Zone gewählt | sonst |
+|-------|:-------------------------------:|:-------------------:|:-----:|
+| `SEARCH` | `LAND` | `CRUISE` | bleibt |
+| `CRUISE` | `LAND` | bleibt | bleibt |
+| `LAND` | bleibt | bleibt | bleibt |
+
+Jede Zelle hat einen Folgezustand, der Anfangszustand ist `SEARCH`, und unerwartete Werte fängt der `default`-Zweig ab; formal ist der Automat damit vollständig. Die Zelle `CRUISE`/sonst tritt nicht auf, weil in `CRUISE` immer eine Zone gewählt ist; „bleibt“ ist dort eine bewusste Festlegung. Die Zelle `SEARCH`/sonst ist dagegen eine Lücke im Verhalten, wie die Zelle Schließt/Hindernis beim Garagentor aus Termin 8: Ohne Landezone bleibt die Steuerung in `SEARCH`, gibt keinen Schub, und die Sonde fällt ungebremst bis zum Boden. Mit den Geländen der Engine tritt der Fall nicht auf, denn das Standardgelände und das Gelände von Szenario 4 haben jeweils mindestens eine Landezone, und die Optionen ändern nur den Startzustand. Zusatz Level 2 schließt die Lücke. Auch die Zelle `LAND`/„sonst: Zone gewählt“ ist eine bewusste Vereinfachung: Treibt die Sonde seitlich aus der Zone, bleibt sie in `LAND` und verfehlt die Zone (geprüft mit `--start-x 3400 --start-hs 15`: Absturz bei $x = 4050\,\mathrm{m}$). Wie Ihre Steuerung damit umgeht, entscheiden Sie im Entwurf.
+
+c) `LAND` bremst die Sonde ab und setzt sie senkrecht auf, gleich wo sie ist, und braucht dafür keine gewählte Zone. `SEARCH` gibt keinen Schub; `CRUISE` regelt in diesem Labor zwar ebenso, braucht aber ab Labor 10 eine gewählte Zone. Was der Sonde fehlt, hängt vom Zeitpunkt ab: Tritt der unerwartete Wert vor der Suche auf, ist keine Landezone gewählt, und der Statustext erscheint nicht; tritt er in `CRUISE` auf, fehlt ab Labor 10 der Rest des Flugs zur Zone. In beiden Fällen setzt die Sonde senkrecht dort auf, wo sie gerade ist. Beim Start ist das in Szenario 0 zufällig die Landezone, in Szenario 4 der Hang (geprüft in Zusatz Level 2). Vertretbar wäre auch ein Neustart in `SEARCH`; dabei setzt die Aktion aber die Zielstufe auf 0 und unterbricht ein laufendes Bremsen.
+
+d) Szenario 0: `SEARCH` für einen Schritt, dann `LAND`; die Sonde landet. Szenario 2: Die einzige Landezone 2500 bis 3500 m liegt rechts der Startposition 1500 m, also `SEARCH`, dann `CRUISE` bis zum Ende; ohne Reiseflug sinkt die Sonde senkrecht auf das Gelände bei 1500 m und stürzt ab („Landezone verfehlt“). Szenario 4: Der Abschnitt 800 bis 1100 m ist zu schmal; von $x = 3000\,\mathrm{m}$ ist 2200 bis 2800 m $200\,\mathrm{m}$ entfernt, 4300 bis 5500 m $1300\,\mathrm{m}$. Gewählt wird 2200 bis 2800 m, die Sonde ist seitlich davon: `SEARCH`, dann `CRUISE` bis zum Ende, Absturz am Hang bei 3000 m wie in Labor 8. Gemessen: Szenario 2 endet nach $41{,}4\,\mathrm{s}$, Szenario 4 nach $58{,}4\,\mathrm{s}$, beide mit demselben Endzustand wie in Labor 8.
+:::
+
+## Arbeitsweise im Labor
+
+Ab diesem Labor arbeiten Sie **einzeln** an Ihren eigenen Dateien; Pair Programming gibt es nicht mehr. Über Ideen dürfen Sie sich austauschen, Code geben Sie nicht weiter. Fragen Sie die Laborbetreuung, wenn Sie nicht weiterkommen. Beantworten Sie die Fragen in eigenen Notizen; sie helfen bei der Ergebnissicherung und vor dem Testat.
+
+Teil A bearbeiten Sie in `ampel.c`, Teil B und C in `steuerung.h` und `student_control.c`. Die Arbeitsschritte in Teil B und C beziehen sich auf den Code, nicht auf TODO-Markierungen; Sie finden die Stellen deshalb in Ihren eigenen Dateien.
+
+## Teil A: Fußgängerampel
+
+An einer Straße sichert eine Fußgängerampel mit Taste den Übergang. Im Grundzustand haben die Autos Grün und die Fußgänger Rot. Drückt jemand die Taste, schaltet die Ampel die Autos auf Gelb. Ist die Gelbzeit abgelaufen, zeigt sie den Autos Rot und den Fußgängern Grün. Nach der Grünzeit der Fußgänger zeigt sie den Fußgängern wieder Rot und den Autos Rot-Gelb, nach der Rot-Gelb-Zeit den Autos Grün. Eine echte Ampel schaltet zwischen dem Fußgänger-Grün und dem Rot-Gelb der Autos noch eine Räumzeit mit Rot für alle; das Programm lässt sie weg.
+
+Das Programm `ampel.c` simuliert die Zeitgeber nicht. Es liest Ereignisse als einzelne Zeichen: `t` bedeutet „Taste gedrückt“, `z` „die Zeit des aktuellen Zustands ist abgelaufen“. Ein Ereignis, für das die Beschreibung keinen Übergang nennt, ändert nichts. Vorgegeben sind der Aufzählungstyp mit den vier Zuständen, die Funktion `lampen_ausgeben`, die zu einem Zustand eine Zeile mit der Anzeige ausgibt, und `main`:
+
+```c
+typedef enum { AUTOS_GRUEN, AUTOS_GELB, FUSSGAENGER_GRUEN, AUTOS_ROTGELB }
+    Ampelzustand;
+```
+
+```c
+    Ampelzustand zustand = AUTOS_GRUEN;  // Anfangszustand
+    ...
+    while (scanf(" %c", &ereignis) == 1) {
+        if (ereignis == 't' || ereignis == 'z') {
+            zustand = schalten(zustand, ereignis);
+            anzahl++;
+            printf("%c  ->   ", ereignis);
+            lampen_ausgeben(zustand);
+        } else {
+            printf("%c  ungueltig, ignoriert\n", ereignis);
+        }
+    }
+```
+
+`scanf(" %c", &ereignis)` liest ein Zeichen. Das Leerzeichen vor `%c` überspringt vorher beliebig viele Leerzeichen und Zeilenenden, sodass Sie die Ereignisse durch Leerzeichen getrennt eingeben können. Am Ende der Eingabe liefert `scanf` den Wert `EOF` (Termin 2), und die Schleife endet. Ihre Aufgabe ist die Funktion `schalten`, die den Folgezustand bestimmt:
+
+```c
+// Folgezustand der Ampel bei einem Ereignis (Zustandsübergang).
+// Eingaben:     zustand   aktueller Zustand
+//               ereignis  't' (Taste) oder 'z' (Zeit abgelaufen)
+// Rückgabe:     Folgezustand laut Zustandsdiagramm. Sieht der Zustand für
+//               das Ereignis keinen Übergang vor, der aktuelle Zustand.
+//               Bei einem Wert von zustand, der keiner Konstanten
+//               entspricht, AUTOS_GELB: Zuerst werden die Autos angehalten.
+// Vorbedingung: ereignis ist 't' oder 'z' (prüft main)
+Ampelzustand schalten(Ampelzustand zustand, char ereignis);
+```
+
+Öffnen Sie in VS Code den Ordner `lab_09_automat/starter`. Eine feste Folge von Ereignissen übergeben Sie mit `echo` und dem senkrechten Strich `|`, der die Ausgabe von `echo` zur Eingabe des Programms macht; das geht in der Bash wie in PowerShell (Windows: `.\ampel.exe` statt `./ampel`):
+
+```bash
+gcc -std=c17 -Wall -Wextra ampel.c -o ampel
+echo "t z z z" | ./ampel
+```
+
+Ohne `echo` wartet das Programm auf Ihre Eingabe: Tippen Sie die Ereignisse, drücken Sie ENTER und beenden Sie die Eingabe mit Strg+D (macOS, Linux) bzw. mit Strg+Z und ENTER (Windows). Das Gerüst bleibt bei jedem Ereignis bei `Autos gruen`.
+
+1. **Zustandsdiagramm.** Skizzieren Sie das Zustandsdiagramm der Ampel nach der Beschreibung: die vier Zustände mit ihrer Anzeige, den Anfangszustand und die Übergänge, beschriftet mit `t` oder `z`.
+2. **Übergänge (TODO A1).** Schreiben Sie den Rumpf von `schalten`: eine `switch`-Anweisung über `zustand` mit einem `case` je Zustand, darin eine Bedingung über `ereignis`, die den Folgezustand in `neu` schreibt, und einen `default`-Zweig laut Spezifikation. Ist die Bedingung nicht erfüllt, bleibt die Vorbelegung `neu = zustand` stehen; das ist der Fall „bleibt“. Löschen Sie die Zeile mit `(void)`.
+3. Übersetzen Sie ohne Warnung und starten Sie mit `t z z z`. Die Ausgabe lautet vollständig
+
+   ```text
+   Start   Autos gruen   | Fussgaenger rot
+   t  ->   Autos gelb    | Fussgaenger rot
+   z  ->   Autos rot     | Fussgaenger gruen
+   z  ->   Autos rotgelb | Fussgaenger rot
+   z  ->   Autos gruen   | Fussgaenger rot
+   Ende der Eingabe, gueltige Ereignisse: 4
+   ```
+
+   Prüfen Sie auch den Randfall, dass vor dem ersten Tastendruck eine Zeit abläuft: Bei `z t z z z` lautet die zweite Zeile `z  ->   Autos gruen   | Fussgaenger rot`, danach folgen dieselben Zeilen wie oben, und am Ende steht `gueltige Ereignisse: 5`.
+
+a) Stellen Sie die Übergangstabelle Ihrer Ampel auf: eine Zeile je Zustand, je eine Spalte für `t` und `z`, in jeder Zelle der Folgezustand oder „bleibt“. Ist der Automat vollständig? Was gibt das Programm bei `x` oder `T` aus, und erreicht das Zeichen den `default`-Zweig in `schalten`? Wann wird dieser Zweig ausgeführt, und warum wäre `AUTOS_GRUEN` dort die schlechtere Wahl?
+
+b) Sagen Sie die Ausgabe für `t t z t z z` voraus, bevor Sie sie prüfen. Welche Tastendrücke bewirken nichts, und ist das jeweils sinnvoll?
+
+c) *Falls Zeit:* Eine Fußgängerin kommt, während die Autos Rot-Gelb haben, und drückt die Taste. Was zeigt die Ampel nach dem nächsten `z`, und was muss die Fußgängerin tun, um über die Straße zu kommen? Was müsste sich der Automat zusätzlich merken, damit ihr Tastendruck nicht verloren geht?
+
+d) *Falls Zeit:* Ändern Sie probeweise `" %c"` in `"%c"` und starten Sie wieder mit `t z z z`. Was ändert sich, und warum? Stellen Sie den Code wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Rumpf von `schalten` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+Ampelzustand schalten(Ampelzustand zustand, char ereignis) {
+    Ampelzustand neu = zustand;          // ohne passenden Übergang: bleibt
+    switch (zustand) {
+    case AUTOS_GRUEN:
+        if (ereignis == 't') {
+            neu = AUTOS_GELB;            // Anforderung: Autos anhalten
+        }                                // z: kein Zeitgeber aktiv
+        break;
+    case AUTOS_GELB:
+        if (ereignis == 'z') {
+            neu = FUSSGAENGER_GRUEN;
+        }                                // t: Anforderung läuft schon
+        break;
+    case FUSSGAENGER_GRUEN:
+        if (ereignis == 'z') {
+            neu = AUTOS_ROTGELB;
+        }
+        break;
+    case AUTOS_ROTGELB:
+        if (ereignis == 'z') {
+            neu = AUTOS_GRUEN;
+        }
+        break;
+    default:                             // unerwarteter Wert: sicherer
+        neu = AUTOS_GELB;                // Zustand, Autos anhalten
+        break;
+    }
+    return neu;
+}
+```
+
+Ebenso richtig ist ein `return` in jedem Zweig statt der Variablen `neu`. Zustandsdiagramm (Anfangszustand rot umrandet):
+
+```{mermaid}
+%%| fig-width: 6.2
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph LR
+  S((" ")) --> G["AUTOS_GRUEN<br/>Autos grün<br/>Fußgänger rot"]
+  G -->|"t"| Y["AUTOS_GELB<br/>Autos gelb<br/>Fußgänger rot"]
+  Y -->|"z"| F["FUSSGAENGER_GRUEN<br/>Autos rot<br/>Fußgänger grün"]
+  F -->|"z"| R["AUTOS_ROTGELB<br/>Autos rot-gelb<br/>Fußgänger rot"]
+  R -->|"z"| G
+  style G fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style S fill:#656D76,stroke:#656D76 !important;
+```
+
+a) Übergangstabelle:
+
+| Zustand | `t` | `z` |
+|---------|:---:|:---:|
+| `AUTOS_GRUEN` | `AUTOS_GELB` | bleibt |
+| `AUTOS_GELB` | bleibt | `FUSSGAENGER_GRUEN` |
+| `FUSSGAENGER_GRUEN` | bleibt | `AUTOS_ROTGELB` |
+| `AUTOS_ROTGELB` | bleibt | `AUTOS_GRUEN` |
+
+Jede Zelle ist gefüllt, der Anfangszustand ist festgelegt, und der `default`-Zweig regelt unerwartete Werte: Der Automat ist vollständig. Ein anderes Zeichen erreicht `schalten` nie, weil `main` es vorher aussortiert: Es meldet etwa `x  ungueltig, ignoriert`, und der Zustand bleibt (bei `t x z T z z` geprüft; Groß- und Kleinschreibung werden unterschieden). Der `default`-Zweig behandelt etwas anderes, nämlich einen Wert der Zustandsvariablen, der keiner Konstanten entspricht, etwa nach einem Programmierfehler; C prüft das nicht (Termin 8). Ein ungültiges Ereignis ist eine falsche Eingabe, ein ungültiger Zustand ein Fehler im Programm. `AUTOS_GELB` ist dafür der sichere Zustand, weil er zuerst die Autos anhält; ein Sprung nach `AUTOS_GRUEN` könnte Fußgänger auf der Straße gefährden.
+
+b) Die Ausgabe lautet
+
+```text
+Start   Autos gruen   | Fussgaenger rot
+t  ->   Autos gelb    | Fussgaenger rot
+t  ->   Autos gelb    | Fussgaenger rot
+z  ->   Autos rot     | Fussgaenger gruen
+t  ->   Autos rot     | Fussgaenger gruen
+z  ->   Autos rotgelb | Fussgaenger rot
+z  ->   Autos gruen   | Fussgaenger rot
+Ende der Eingabe, gueltige Ereignisse: 6
+```
+
+Das zweite `t` (bei Gelb) und das vierte Ereignis `t` (bei Fußgänger-Grün) bewirken nichts. Beides ist sinnvoll: Bei Gelb ist die Anforderung schon unterwegs, bei Grün für die Fußgänger kann man gehen. Ungültige Ereignisse zählt das Programm nicht mit, wohl aber gültige ohne Wirkung.
+
+c) Das `t` bei Rot-Gelb bewirkt nichts; nach dem nächsten `z` zeigt die Ampel `Autos gruen | Fussgaenger rot`. Die Fußgängerin muss die Taste noch einmal drücken, sobald die Autos Grün haben; ihr erster Tastendruck ist verloren. Damit er erhalten bleibt, muss der Automat sich die Anforderung merken: entweder mit zusätzlichen Zuständen, etwa `AUTOS_ROTGELB_ANGEFORDERT`, oder mit einer zweiten Variablen `anforderung`, die ein `t` außerhalb von `AUTOS_GRUEN` setzt und die im Zustand `AUTOS_GRUEN` den nächsten Zyklus auslöst. Beides vergrößert den Zustand des Automaten; das Gedächtnis eines Automaten steckt immer in seinen Zuständen.
+
+d) Ohne das Leerzeichen liest `%c` auch die Leerzeichen und das Zeilenende als Ereignisse. Zwischen den vier gültigen Zeilen erscheint dreimal die Meldung `ungueltig, ignoriert` mit drei führenden Leerzeichen: Das erste ist das ungültige Zeichen selbst, zwei stehen im Formatstring. Am Ende erzeugt das Zeilenende von `echo` eine Leerzeile, gefolgt von derselben Meldung mit zwei führenden Leerzeichen. Die Zahl der gültigen Ereignisse bleibt 4 (geprüft).
+
+*Typische Fehler:* Fehlt ein `break`, warnt GCC mit `-Wextra` `this statement may fall through` (Clang 18, etwa unter macOS, warnt mit `-Wall -Wextra` nicht). Ohne `break` hinter `AUTOS_GRUEN` springt ein `z` bei Autos-Grün sofort nach `FUSSGAENGER_GRUEN`, und ohne die Bedingung `ereignis == 't'` wechselt die Ampel auch bei `z` nach Gelb. Beides deckt `t z z z` nicht auf, wohl aber die zweite Testeingabe `z t z z z` (geprüft). `if (ereignis = 't')` weist zu, statt zu vergleichen; GCC warnt `suggest parentheses around assignment used as truth value`, und jedes Ereignis wirkt wie eine Taste. Mit `"t"` statt `'t'` vergleicht das Programm ein Zeichen mit der Adresse eines Stringliterals; GCC warnt `comparison between pointer and integer`, und die Ampel bleibt grün.
+:::
+
+## Teil B: Ebene Abschnitte als Array von Strukturen
+
+Seit Labor 6 sucht `student_init()` die ebenen Abschnitte des Geländes und legt sie in drei parallelen Arrays ab: `eben_links`, `eben_rechts` und `eben_hoehe`, jeweils mit demselben Index. Was zu einem Abschnitt gehört, steht damit an drei Stellen. Termin 8 hat dafür Arrays von Strukturen eingeführt: Ein Element enthält alle Werte eines Abschnitts. In diesem Teil wird aus den drei Arrays ein Array von Strukturen, und eine Funktion sucht darin die nächstgelegene Landezone. Ein Element ist ein ebener Abschnitt; eine Landezone ist er nur, wenn er mindestens `LANDEZONE_MIN_BREITE`, also $500\,\mathrm{m}$, breit ist. Deshalb heißt der Typ `Abschnitt`.
+
+Bisher waren die Arrays lokal in `student_init()`. In Teil C braucht die Phase `SEARCH` die Abschnitte im Flug, also in `student_control_logic`; das Array steht deshalb wie `flugzeit` außerhalb jeder Funktion.
+
+1. Definieren Sie in `steuerung.h` unter `BLACKBOX_PLAETZE` mit `typedef` den Strukturtyp `Abschnitt` mit diesen Komponenten in dieser Reihenfolge, jede mit Einheit im Kommentar:
+
+   | Komponente | Typ | Bedeutung und Einheit |
+   |------------|-----|-----------------------|
+   | `links` | `double` | linke Grenze in m |
+   | `rechts` | `double` | rechte Grenze in m |
+   | `hoehe` | `double` | Höhe in m |
+
+2. Legen Sie in `student_control.c` unter den Variablen der Landezone das Array und die Anzahl seiner gültigen Elemente an:
+
+   ```c
+   Abschnitt abschnitte[GELAENDE_MAX];   // ebene Abschnitte des Geländes
+   int abschnitt_anzahl = 0;             // Anzahl der gefundenen Abschnitte
+   ```
+
+   Bauen Sie die Geländeanalyse in `student_init()` um: Die drei Arrays `eben_links`, `eben_rechts` und `eben_hoehe` und die lokale Variable `anzahl` entfallen. Setzen Sie `abschnitt_anzahl` vor der Schleife auf 0, den Anfangszustand des Flugs. Speichern Sie jeden gefundenen Abschnitt als ein Element von `abschnitte`, etwa mit einer Variablen vom Typ `Abschnitt`, die Sie mit Komponentennamen initialisieren und dem Element zuweisen. Die Ausgabe der Abschnitte liest danach aus dem Array von Strukturen; ihr Text bleibt Zeichen für Zeichen gleich. Der Aufruf von `finde_landezone` und der Statustext bleiben vorerst, wie sie sind.
+3. **Regressionstest.** Übersetzen Sie ohne Warnung und vergleichen Sie die Ausgabe von Szenario 4, das drei Abschnitte hat, mit der Datei aus der Vorbereitung (Windows: `cmd /c "…"` und `fc.exe`):
+
+   ```bash
+   ./lander --ohne-animation --szenario 4 > nachher_sz4.txt 2> blackbox_sz4.csv
+   diff vorher_sz4.txt nachher_sz4.txt
+   ```
+
+   Der Vergleich meldet keinen Unterschied. *Falls Zeit:* Vergleichen Sie ebenso Szenario 0.
+4. **Nächstgelegene Landezone.** Kopieren Sie die Deklaration von `naechste_landezone` mit ihrer Spezifikation aus `steuerung_labor9.txt` in Ihre `steuerung.h`, unter die Deklaration von `blackbox_speichern`:
+
+   ```c
+   // Labor 9, Teil B: nächstgelegene Landezone suchen (Minimumsuche unter
+   // einer Bedingung).
+   // Eingaben:     abschnitte  Array der ebenen Abschnitte; die Funktion
+   //                           liest es nur
+   //               n           Anzahl der Abschnitte im Array
+   //               x           Position der Sonde in m
+   // Rückgabe:     Index des Abschnitts, der mindestens LANDEZONE_MIN_BREITE
+   //               breit ist und unter diesen den kleinsten Abstand zu x hat.
+   //               Abstand: 0, wenn links <= x <= rechts gilt (die Sonde ist
+   //               über dem Abschnitt), sonst die Entfernung von x zur
+   //               näheren Grenze. Bei gleichem Abstand gilt der kleinere
+   //               Index. -1, wenn kein Abschnitt breit genug ist, auch für
+   //               n == 0.
+   // Vorbedingung: 0 <= n <= Anzahl der Elemente von abschnitte (nicht
+   //               geprüft)
+   int naechste_landezone(const Abschnitt abschnitte[], int n, double x);
+   ```
+
+   Schreiben Sie die Funktion in `student_control.c`. Kandidat ist nur ein Abschnitt, der breit genug ist; unter den Kandidaten suchen Sie wie in Termin 9 beim Minimum unter einer Bedingung den mit dem kleinsten Abstand, beginnend mit −1 für „noch kein Kandidat“. Der Abstand eines Abschnitts von der Position $x$ ist
+   $$
+   \text{Abstand} = \begin{cases} \text{links} - x & \text{für } x < \text{links},\\ x - \text{rechts} & \text{für } x > \text{rechts},\\ 0 & \text{sonst.} \end{cases}
+   $$
+5. **Kontrollausgabe.** Fügen Sie in `student_init()` vorübergehend hinter der Ausgabe der ebenen Abschnitte diese Zeilen ein; sie rufen die Funktion für fünf Positionen und zweimal mit verkleinerter Anzahl auf:
+
+   ```c
+       // Kontrollausgabe (Labor 9, Teil B), danach wieder löschen
+       double test_x[] = {1000.0, 3000.0, 3550.0, 3600.0, 5000.0};
+       for (int i = 0; i < 5; i++) {
+           printf("Test x = %4.0f m: Index %d\n", test_x[i],
+                  naechste_landezone(abschnitte, abschnitt_anzahl, test_x[i]));
+       }
+       printf("Test n = 1: Index %d\n", naechste_landezone(abschnitte, 1, 3000.0));
+       printf("Test n = 0: Index %d\n", naechste_landezone(abschnitte, 0, 3000.0));
+   ```
+
+   Beantworten Sie Frage a), bevor Sie übersetzen und Szenario 4 starten. Leiten Sie die Ausgabe wieder in Dateien um, denn sonst verdrängen die Zeilen der Blackbox den Anfang der Ausgabe aus dem Terminal (Windows: `cmd /c "…"`):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   ./lander --ohne-animation --szenario 4 > kontrolle_sz4.txt 2> blackbox_sz4.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Öffnen Sie `kontrolle_sz4.txt` in VS Code; die Kontrollausgabe steht am Anfang hinter der Geländeanalyse. Vergleichen Sie sie mit Ihrer Vorhersage und danach mit den [Kontrollwerten zu Teil B](#kontrollwerte-zu-teil-b) am Ende des Blatts. Löschen Sie die Kontrollausgabe, sobald alle Zeilen stimmen.
+
+a) Sagen Sie für Szenario 4 voraus, welchen Index die Funktion für jede der fünf Positionen und für die beiden Aufrufe mit `n = 1` und `n = 0` liefert. Verwenden Sie die Geländeanalyse; der erste Abschnitt hat den Index 0. Begründen Sie besonders die Zeile für $x = 3550\,\mathrm{m}$.
+
+b) *Falls Zeit:* Ändern Sie in Ihrer Funktion probeweise den Vergleich der Abstände von `<` auf `<=`. Welche Kontrollzeile ändert sich? Ist das neue Ergebnis falsch? Warum legt die Spezifikation den Gleichstand trotzdem fest? Stellen Sie den Code wieder her.
+
+c) *Falls Zeit:* Wie viele Abschnitte betrachtet Ihre Funktion bei einem Aufruf in Szenario 4, wie viele allgemein bei $n$ Abschnitten? Die Abschnitte stehen nach $x$ geordnet im Array. Warum lässt sich die Suche trotzdem nicht einfach durch eine binäre Suche aus Termin 9 ersetzen?
+
+d) *Falls Zeit:* Nennen Sie zwei Stellen in Ihrem Code, die mit dem Array von Strukturen einfacher sind als mit drei parallelen Arrays.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+In `steuerung.h` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+// Labor 9, Teil B: ebener Abschnitt des Geländes (Labor 6); eine
+// Landezone ist er, wenn er mindestens LANDEZONE_MIN_BREITE breit ist
+typedef struct {
+    double links;     // linke Grenze in m
+    double rechts;    // rechte Grenze in m
+    double hoehe;     // Höhe in m
+} Abschnitt;
+```
+
+Geländeanalyse in `student_init()`:
+
+```c
+    abschnitt_anzahl = 0;
+    for (int k = 0; k < terrain_points - 1; k++) {
+        if (terrain[k].y == terrain[k + 1].y) {
+            Abschnitt a = {.links = terrain[k].x, .rechts = terrain[k + 1].x,
+                           .hoehe = terrain[k].y};
+            abschnitte[abschnitt_anzahl] = a;   // kopiert alle Komponenten
+            abschnitt_anzahl++;
+        }
+    }
+
+    printf("Gelaendeanalyse: %d Punkte, ebene Abschnitte: %d\n",
+           terrain_points, abschnitt_anzahl);
+    for (int k = 0; k < abschnitt_anzahl; k++) {
+        double breite = abschnitte[k].rechts - abschnitte[k].links;  // in m
+        printf("  %4.0f ... %4.0f m in %4.0f m Hoehe, %4.0f m breit",
+               abschnitte[k].links, abschnitte[k].rechts,
+               abschnitte[k].hoehe, breite);
+        if (breite < LANDEZONE_MIN_BREITE) {
+            printf(", zu schmal");
+        }
+        printf("\n");
+    }
+```
+
+Ebenso richtig sind drei Zuweisungen wie `abschnitte[abschnitt_anzahl].links = terrain[k].x;`. Das Array reicht: Es gibt höchstens `terrain_points - 1` und damit höchstens `GELAENDE_MAX - 1` Abschnitte. `diff` meldet für Szenario 4 und 0 keinen Unterschied; im Versuch war der Zwischenstand nach Schritt 3 in Szenario 0 bis 5 auch bei der Blackbox Byte für Byte gleich zum Pflichtstand von Labor 8.
+
+Die Funktion in `student_control.c`:
+
+```c
+int naechste_landezone(const Abschnitt abschnitte[], int n, double x) {
+    int beste = -1;                // Index des besten Kandidaten; -1: noch
+                                   // keiner gefunden
+    double bester_abstand = 0.0;   // sein Abstand zu x in m
+    for (int i = 0; i < n; i++) {
+        double breite = abschnitte[i].rechts - abschnitte[i].links;  // in m
+        if (breite >= LANDEZONE_MIN_BREITE) {
+            double abstand = 0.0;  // in m; 0, wenn x über dem Abschnitt
+            if (x < abschnitte[i].links) {
+                abstand = abschnitte[i].links - x;
+            } else if (x > abschnitte[i].rechts) {
+                abstand = x - abschnitte[i].rechts;
+            }
+            // Kurzschluss: bester_abstand zählt erst, wenn es einen
+            // Kandidaten gibt; < behält bei Gleichstand den kleineren Index
+            if (beste == -1 || abstand < bester_abstand) {
+                beste = i;
+                bester_abstand = abstand;
+            }
+        }
+    }
+    return beste;
+}
+```
+
+`const Abschnitt abschnitte[]` ist wie `const int a[]` in Termin 9 ein Zeiger auf das erste Element; `const` sichert zu, dass die Funktion das Array nur liest. Ebenso richtig ist ein Startwert von `bester_abstand`, der größer als jeder mögliche Abstand ist (die Welt ist $7000\,\mathrm{m}$ breit); das Muster mit −1 braucht keine solche Annahme.
+
+a) Die Geländeanalyse von Szenario 4 liefert Index 0: 800 bis 1100 m (zu schmal), Index 1: 2200 bis 2800 m, Index 2: 4300 bis 5500 m. Kandidaten sind nur 1 und 2.
+
+| $x$ in m | Abstand zu 1 | Abstand zu 2 | Index |
+|---:|---:|---:|---:|
+| 1000 | 1200 | 3300 | 1 |
+| 3000 | 200 | 1300 | 1 |
+| 3550 | 750 | 750 | 1 |
+| 3600 | 800 | 700 | 2 |
+| 5000 | 2200 | 0 | 2 |
+
+Bei $x = 1000\,\mathrm{m}$ ist die Sonde über Abschnitt 0, doch der ist zu schmal und kein Kandidat. Bei $x = 3550\,\mathrm{m}$ liegt die Sonde genau zwischen beiden Zonen; beide Abstände sind $750\,\mathrm{m}$, und nach der Spezifikation gilt der kleinere Index 1. Der Vergleich mit `<` erreicht das, weil Abschnitt 2 den bisherigen Kandidaten nur bei echt kleinerem Abstand ersetzt. Mit `n = 1` sieht die Funktion nur den zu schmalen Abschnitt 0 und liefert −1, mit `n = 0` gar keinen. Die beiden Aufrufe prüfen, dass die Funktion ihren Parameter `n` verwendet und nicht die globale Variable `abschnitt_anzahl`.
+
+b) Mit `<=` liefert die Zeile für $x = 3550\,\mathrm{m}$ den Index 2. Physikalisch ist das nicht falsch, beide Zonen sind gleich weit entfernt. Es widerspricht aber der Spezifikation. Sie legt den Gleichstand fest, damit es für jede Eingabe genau ein richtiges Ergebnis gibt (Spezifikation, Termin 5); nur dann lässt sich eine erwartete Ausgabe angeben und testen. In Termin 9 behält `<` bei Gleichstand ebenfalls den ersten Kandidaten.
+
+c) Die Funktion betrachtet in jedem Aufruf alle Abschnitte, in Szenario 4 also 3, allgemein $n$: Ein Minimum kennt man erst nach dem letzten Element (Termin 9). Die binäre Suche findet einen Wert in einem nach diesem Wert sortierten Array. Gesucht ist hier aber kein Wert, sondern das Minimum eines Abstands unter der Bedingung „breit genug“. Mit der binären Suche fände man zwar den Abschnitt, neben dem $x$ liegt; der nächstgelegene ausreichend breite kann aber beliebig weit davon entfernt sein, wenn dazwischen nur schmale liegen, und im schlechtesten Fall muss man doch alle ansehen. Bei höchstens 31 Abschnitten und einem Aufruf je Suche ist der Aufwand ohnehin unerheblich.
+
+d) Die Funktion erhält das Array als einen Parameter statt dreier, und ein Abschnitt wird mit einer einzigen Zuweisung gespeichert (`abschnitte[abschnitt_anzahl] = a;`) statt mit dreien. Die Werte eines Abschnitts können nicht mehr auseinandergeraten, und eine weitere Komponente ändert nur den Typ.
+
+*Typische Fehler (alle geprüft):* Ohne die Prüfung der Mindestbreite liefert die Kontrollausgabe für $x = 1000\,\mathrm{m}$ den Index 0 und für `n = 1` den Index 0. Wer `bester_abstand` mit 0.0 beginnt und nur bei `abstand < bester_abstand` übernimmt, erhält immer −1. Ein Abstand ohne Betrag wie `x - abschnitte[i].links` liefert für alle Positionen den Index 2, weil negative Abstände „kleiner“ sind. Verwendet die Funktion `abschnitt_anzahl` statt `n`, liefern die beiden letzten Zeilen 1 statt −1, und GCC warnt `unused parameter 'n'`. Der Abstand zur Mitte statt zur näheren Grenze ändert die Zeile für $x = 3600\,\mathrm{m}$ (Index 1). Fehlt `abschnitt_anzahl = 0;` in `student_init()`, ändert sich nichts, weil die Engine je Programmlauf nur einen Flug simuliert; der Anfangszustand gehört trotzdem dorthin.
+:::
+
+## Teil C: Steuerung als Zustandsautomat
+
+Jetzt wird Ihre Steuerung zu dem Automaten aus der Vorbereitung. Wie in Termin 8 steht der aktuelle Zustand in einer Variablen eines Aufzählungstyps, und `student_control_logic` enthält zwei `switch`-Anweisungen: Die erste prüft die Übergänge, die zweite führt die Aktion der jetzt gültigen Phase aus. Der Typ heißt `Phase`, die Zustandsvariable `phase`. Die Struktur `Sondenzustand` behält ihren Namen; sie enthält die Werte eines Schritts. Dazu gehört ab jetzt auch die Phase, als Kopie für Telemetrie und Blackbox. Den Zustand des Automaten merkt sich allein die Zustandsvariable `phase` außerhalb der Funktionen; `sonde` wird in jedem Schritt neu gefüllt.
+
+1. In `steuerung.h`: Definieren Sie über dem Strukturtyp `Sondenzustand` mit `typedef` den Aufzählungstyp `Phase` mit den Konstanten `SEARCH`, `CRUISE` und `LAND` in dieser Reihenfolge. Ergänzen Sie in `Sondenzustand` als letzte Komponente `Phase phase;` mit dem Kommentar, dass sie die Phase in diesem Schritt enthält. Kopieren Sie die Deklaration von `phase_name` aus `steuerung_labor9.txt` unter die von `naechste_landezone`:
+
+   ```c
+   // Labor 9, Teil C: Name einer Phase für die Telemetrie.
+   // Eingabe:      p  Phase
+   // Rückgabe:     "SEARCH", "CRUISE" bzw. "LAND"; "unbekannt" für einen
+   //               Wert, der keiner Konstanten von Phase entspricht
+   const char *phase_name(Phase p);
+   ```
+2. In `student_control.c`: Legen Sie unter `zielstufe` die Zustandsvariable und den Index der gewählten Landezone an. Beide stehen außerhalb jeder Funktion wie `zielstufe`, damit sie ihre Werte zwischen den Aufrufen behalten und `student_init()` den Anfangszustand setzen kann:
+
+   ```c
+   Phase phase = SEARCH;   // Zustandsvariable, Anfangszustand SEARCH
+   int zone = -1;          // Index der gewählten Landezone in abschnitte,
+                           // -1: noch keine gewählt
+   ```
+
+   Setzen Sie in `student_init()` neben `zielstufe = 0;` auch `phase` auf `SEARCH` und `zone` auf −1.
+3. **Übergänge.** Fügen Sie in `student_control_logic` direkt hinter dem Aufruf von `zustand_aktualisieren` diese Zeilen ein. Die Kurzschlussauswertung (Termin 3) liest `abschnitte[zone]` nur, wenn `zone` ein gültiger Index ist:
+
+   ```c
+       int ueber_zone = zone >= 0 && abschnitte[zone].links <= sonde.x
+                        && sonde.x <= abschnitte[zone].rechts;
+   ```
+
+   Schreiben Sie darunter die erste `switch`-Anweisung über `phase`: je Phase ein `case` mit den Übergängen aus Ihrer Übergangstabelle als `if`-Kette in der Reihenfolge des Vorrangs, dazu ein `default`-Zweig, der `phase` auf `LAND` setzt.
+4. **Aktionen.** Schreiben Sie darunter die zweite `switch`-Anweisung über `phase`:
+   - Im Zweig für `SEARCH` ruft die Steuerung `naechste_landezone` mit `abschnitte`, `abschnitt_anzahl` und `sonde.x` auf und speichert das Ergebnis in `zone`. Verschieben Sie den Statustext aus `student_init()` (`Landezone … m, Hoehe … m` bzw. `keine Landezone`, Labor 6) hierher und schreiben Sie ihn auf die gewählte Zone um: `zone >= 0` statt `zone_gefunden`, `abschnitte[zone].links` statt `zone_links` usw. Danach setzt die Steuerung `zielstufe = 0;`, denn während der Suche gibt die Sonde keinen Schub. Der Statustext erscheint damit erst im ersten Flugschritt; im Animationsmodus überschreibt ihn die Grafik sofort, lesen Sie ihn deshalb mit `--ohne-animation`.
+   - Den Regler aus Labor 5 und 7, also die `if`-Kette, die `zielstufe` setzt, verschieben Sie in den Zweig für `LAND`. Weil `CRUISE` in diesem Labor dasselbe tut, stehen `case CRUISE:` und `case LAND:` direkt untereinander vor diesem Code; mehrere Marken ohne Anweisung dazwischen sind erlaubt (Termin 3). Der `default`-Zweig wird nie erreicht, weil die Übergänge einen unerwarteten Wert schon ersetzt haben; er kann als dritte Marke dort stehen.
+   - Die Variablen `sicherheit` und `v`, die der Regler verwendet, bleiben vor der zweiten `switch`-Anweisung stehen, der Aufruf von `schubrampe` und die Zeilen danach dahinter.
+
+   Löschen Sie in `student_init()` den Aufruf von `finde_landezone` und am Anfang der Datei, außerhalb der Funktionen, die vier Variablen `zone_gefunden`, `zone_links`, `zone_rechts` und `zone_hoehe`. Die Funktion `finde_landezone` bleibt unverändert im Modul `lander_physik`.
+5. **Regressionstest.** Übersetzen Sie ohne Warnung, speichern Sie die Ausgaben von Szenario 0 und 4 wie in Teil B in `nachher_sz0.txt` und `nachher_sz4.txt` und vergleichen Sie sie mit den Dateien `vorher_…`. Für Szenario 0 meldet der Vergleich keinen Unterschied, für Szenario 4 genau eine Zeile (`fc.exe` zeigt je Datei auch gleiche Nachbarzeilen; verschieden ist nur eine davon).
+6. **Phase in der Telemetrie.** Kopieren Sie die fertige Definition von `phase_name` aus `steuerung_labor9.txt` in Ihre `student_control.c`, über `student_control_logic`. Sie liefert den Namen einer Phase mit einer `switch`-Anweisung wie in Labor 8, Teil A. Ihr Rückgabewert ist ein Zeiger auf ein Stringliteral; ihn zurückzugeben ist zulässig, weil ein Stringliteral, anders als eine lokale Variable (Termin 7), während des ganzen Programmlaufs existiert. Setzen Sie in `student_control_logic` hinter `sonde.schub = *out_power;` die Komponente `phase` von `sonde` auf die aktuelle Phase. Hängen Sie in `telemetrie_ausgeben` hinter der Abfrage für `RESERVE` und vor dem Zeilenende die Zeichenkette `" | "` und den Namen der Phase an. Das neue Feld steht am Ende der Zeile, damit die Felder aus Labor 2 bis 8 unverändert vorn bleiben. Führen Sie die Spezifikation in `steuerung.h` nach: das neue Feld bei `telemetrie_ausgeben`, und bei `zustand_aktualisieren`, dass `phase` wie `schub` unverändert bleibt.
+7. Übersetzen Sie ohne Warnung und starten Sie Szenario 0, wieder mit Umleitung (Windows: `cmd /c "…"`):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   ./lander --ohne-animation > phase_sz0.txt 2> blackbox_sz0.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Hinter der Geländeanalyse lautet die Ausgabe in `phase_sz0.txt` jetzt
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+   ```
+
+   ```text
+   Landezone 2500-3500 m, Hoehe 100 m
+   t =   0.0 s | H =  2700.0 m | Abstand =  2600.0 m | V =     0.0 m/s | Schub = 0 | SEARCH
+   t =   0.1 s | H =  2700.0 m | Abstand =  2600.0 m | V =    -0.4 m/s | Schub = 0 | LAND
+   ...
+   t =  64.6 s | H =   100.2 m | Abstand =     0.2 m | V =   -26.2 m/s | Schub = 5 | LAND
+
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 64.7 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -26.1 | Fuel: 1286
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Die Sonde landet über die Phasen `SEARCH` und `LAND`. Starten Sie ebenso Szenario 1 bis 4 und sehen Sie sich jeweils das Ende der Datei an. Die letzte Telemetriezeile endet in Szenario 1 mit `| Schub = 5 | RESERVE | LAND`, in Szenario 3 mit `| Schub = 5 | LAND`. Vergleichen Sie die Phasen von Szenario 2 und 4 mit Ihrer Vorhersage aus der Vorbereitung.
+
+a) Die Suche findet in Szenario 0 schon im ersten Schritt eine Landezone. Warum steht trotzdem in der ersten Telemetriezeile `SEARCH`, und warum beginnt `LAND` erst bei $t = 0{,}1\,\mathrm{s}$?
+
+b) Warum ändert der Umbau in Schritt 5 in Szenario 0 kein Zeichen der Ausgabe? Welche Zeile unterscheidet sich in Szenario 4, und warum? *Falls Zeit:* Was bedeutet der Unterschied für den Reiseflug, den Labor 10 baut?
+
+c) *Falls Zeit:* Starten Sie Szenario 3. In welcher Zeile wechselt die Phase von `CRUISE` nach `LAND`? Die Horizontalgeschwindigkeit bleibt bei $-30\,\mathrm{m/s}$, weil die Steuerung die Sonde nicht neigt. Berechnen Sie daraus die Weite $x$ in diesem Schritt und begründen Sie den Wechsel. Warum stürzt die Sonde trotzdem ab?
+
+d) *Falls Zeit:* Vertauschen Sie im Zweig für `SEARCH` der ersten `switch`-Anweisung probeweise die beiden Übergänge, jeweils die Bedingung zusammen mit ihrer Zuweisung, sodass `zone >= 0` zuerst geprüft wird. Was zeigt die Telemetrie von Szenario 0 jetzt, und ändert sich der Flug? Was sagt das über die Grenzen des Regressionstests? Stellen Sie die Reihenfolge wieder her.
+
+e) *Falls Zeit:* In Labor 8 belegte `Sondenzustand` 64 Byte (Frage\ B\ d). Sagen Sie voraus, wie groß die Struktur mit der neuen Komponente `phase` ist, und prüfen Sie es vorübergehend mit `sizeof`. Erklären Sie das Ergebnis.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+In `steuerung.h` (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+// Labor 9, Teil C: Phasen der Steuerung, die Zustände ihres
+// Zustandsautomaten. Anfangszustand ist SEARCH.
+typedef enum { SEARCH, CRUISE, LAND } Phase;
+```
+
+und in `Sondenzustand` als letzte Komponente:
+
+```c
+    Phase phase;      // Labor 9: Phase des Automaten nach den Übergängen
+```
+
+In `student_control.c`, außerhalb der Funktionen und in `student_init()`:
+
+```c
+Phase phase = SEARCH;          // aktuelle Phase, Anfangszustand SEARCH
+int zone = -1;                 // Index der gewählten Landezone in
+                               // abschnitte, -1: noch keine gewählt
+```
+
+```c
+    phase = SEARCH;                    // Labor 9, Teil C: Anfangszustand
+    zone = -1;                         // des Automaten, noch keine Zone
+```
+
+Der Automat in `student_control_logic`, hinter `zustand_aktualisieren`:
+
+```c
+    int ueber_zone = zone >= 0 && abschnitte[zone].links <= sonde.x
+                     && sonde.x <= abschnitte[zone].rechts;
+
+    switch (phase) {                   // 1. Übergänge
+    case SEARCH:
+        if (ueber_zone) {
+            phase = LAND;              // Zone gewählt, Sonde über ihr
+        } else if (zone >= 0) {
+            phase = CRUISE;            // Zone gewählt, aber seitlich
+        }                              // sonst: weiter suchen
+        break;
+    case CRUISE:
+        if (ueber_zone) {
+            phase = LAND;
+        }
+        break;
+    case LAND:                         // bleibt bis zum Ende des Flugs
+        break;
+    default:                           // unerwarteter Wert: sicherer
+        phase = LAND;                  // Zustand, senkrecht bremsen
+        break;
+    }
+
+    double sicherheit = 100.0;    // Sicherheitsabstand in m
+    double v = 0.0 - vs;          // Sinkgeschwindigkeit in m/s
+
+    switch (phase) {                   // 2. Aktionen
+    case SEARCH:
+        // Landezone wählen und den Statustext aus Labor 6 ausgeben; Schub
+        // aus, solange gesucht wird
+        zone = naechste_landezone(abschnitte, abschnitt_anzahl, sonde.x);
+        if (zone >= 0) {
+            printf("Landezone %.0f-%.0f m, Hoehe %.0f m\n",
+                   abschnitte[zone].links, abschnitte[zone].rechts,
+                   abschnitte[zone].hoehe);
+        } else {
+            printf("keine Landezone\n");
+        }
+        zielstufe = 0;
+        break;
+    case CRUISE:                       // Platzhalter bis Labor 10: noch
+    case LAND:                         // kein Reiseflug, senkrecht wie LAND
+    default:                           // nie erreicht (siehe Übergänge)
+        if (v >= 0.0 && sonde.abstand > bremsweg(v, 5) + sicherheit) {
+            zielstufe = 0;
+        } else if (vs < -30.0 && fuel > 0) {
+            zielstufe = 5;
+        } else if (vs > -20.0 || fuel <= 0) {
+            zielstufe = 0;
+        }
+        break;
+    }
+
+    schubrampe(out_power, zielstufe);
+    *out_angle = 0;
+    sonde.schub = *out_power;     // Labor 8: Stufe nach dem Regler
+    sonde.phase = phase;          // Labor 9: Phase dieses Schritts
+```
+
+Die Referenzlösung gibt den Statustext mit zwei `printf` aus. Wer den Block aus Labor 6 mit `char status[36]` und `snprintf` unverändert hinter den Aufruf von `naechste_landezone` verschiebt, erhält dieselbe Ausgabe ohne Meldung (geprüft). Stünde die Definition von `status` direkt hinter `case SEARCH:`, folgte auf die Marke eine Deklaration statt einer Anweisung; das erlaubt erst C23. GCC 13.3 übersetzt es mit `-std=c17 -Wall -Wextra` ohne Meldung, mit `-pedantic` warnt es `a label can only be part of a statement and a declaration is not a statement`; Clang 18 warnt schon ohne `-pedantic`. Geschweifte Klammern um den Zweig lösen das. Phase in der Telemetrie (`phase_name` steht fertig in `steuerung_labor9.txt`):
+
+```c
+    if (z->fuel < reserve) {
+        printf(" | RESERVE");
+    }
+    printf(" | %s", phase_name(z->phase));   // Labor 9
+    printf("\n");
+```
+
+Gemessen (Telemetrie ohne das neue Feld, also im Zustand von Schritt 5): Szenario 0, 1, 2, 3 und 5 sowie `--treibstoff 0`, `--treibstoff 42`, `--start-y 1000`, `--start-y 1000 --start-vs -20` und `--start-x 2600` sind Byte für Byte gleich zum Pflichtstand von Labor 8, die Blackbox in allen Fällen ebenso. Szenario 4 unterscheidet sich nur in der Statuszeile. Mit dem neuen Feld beginnt jede Telemetriezeile mit der Zeile aus Labor 8.
+
+a) Die Steuerung prüft in jedem Schritt zuerst die Übergänge. Im ersten Schritt ist `zone` noch −1; keine Bedingung ist erfüllt, die Phase bleibt `SEARCH`, und ihre Aktion sucht die Landezone, gibt den Statustext aus und setzt die Zielstufe 0. Die Telemetrie dieses Schritts zeigt deshalb `SEARCH`. Erst die Übergänge des zweiten Schritts, bei $t = 0{,}1\,\mathrm{s}$, sehen das Ergebnis der Suche: Die Sonde ist über der Zone, die Phase wird `LAND`. Stünde die Suche schon im ersten `switch`, wechselte die Phase im selben Schritt; `SEARCH` erschiene nie in der Telemetrie, und mit der Suche in den Übergängen erschiene auch der Statustext nicht mehr (geprüft). Beides ist ein gültiger Automat; dieser hält sich an die Festlegung aus Termin 8, erst die Übergänge und dann die Aktion.
+
+b) In Szenario 0 gibt es nur eine Landezone; die nächstgelegene ist dieselbe wie die breiteste, die `finde_landezone` gewählt hat, und der Statustext erscheint an derselben Stelle, vor der ersten Telemetriezeile. Im ersten Schritt gibt `SEARCH` die Zielstufe 0; dieselbe Stufe hätte der Regler gewählt, weil der Abstand von $2600\,\mathrm{m}$ weit über Bremsweg und Sicherheitsabstand liegt. Ab dem zweiten Schritt regelt in `LAND` derselbe Regler wie vorher. In Szenario 4 unterscheidet sich die Statuszeile: Vorher stand dort `Landezone 4300-5500 m, Hoehe 200 m`, die breiteste Zone, jetzt `Landezone 2200-2800 m, Hoehe 300 m`, die nächstgelegene. Der Flug bleibt gleich, weil `CRUISE` wie `LAND` nur senkrecht regelt. Für Labor 10 heißt das: Der Reiseflug muss in Szenario 4 $200\,\mathrm{m}$ nach links zu einer Zone in $300\,\mathrm{m}$ Höhe fliegen, nicht $1300\,\mathrm{m}$ nach rechts.
+
+c) Die Phase wechselt in der Zeile
+
+```{=latex}
+\begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+```
+
+```text
+t =  66.7 s | H =   588.6 m | Abstand =   488.6 m | V =   -31.7 m/s | Schub = 3 | LAND
+```
+
+```{=latex}
+\endgroup
+```
+
+Ohne Neigung und ohne Wind ändert sich die Horizontalgeschwindigkeit nicht, also ist $x = 5500\,\mathrm{m} - 30\,\mathrm{m/s} \cdot 66{,}7\,\mathrm{s} = 3499\,\mathrm{m}$, eine Zeile vorher $3502\,\mathrm{m}$. Erst jetzt gilt $2500 \le x \le 3500$: Die Sonde ist über der gewählten Zone, `ueber_zone` ist wahr, und die Übergänge wechseln nach `LAND`. Auch der Abstand zeigt es: Bei $66{,}6\,\mathrm{s}$ liegt unter der Sonde noch der Hang ($591{,}8 - 489{,}0 = 102{,}8\,\mathrm{m}$ Geländehöhe), bei $66{,}7\,\mathrm{s}$ die Zone in $100\,\mathrm{m}$ Höhe. Die Sonde stürzt nach $85{,}5\,\mathrm{s}$ bei $x = 2935\,\mathrm{m}$ ab, `Grund: Zu schnell (Max horizontal 20).`: Sie setzt zwar auf der Zone auf, aber mit $-30\,\mathrm{m/s}$ seitwärts, weil niemand die Horizontalgeschwindigkeit abbaut. Das ist Aufgabe des Reiseflugs in Labor 10.
+
+d) Mit `zone >= 0` zuerst wechselt die Sonde in Szenario 0 bei $0{,}1\,\mathrm{s}$ nach `CRUISE` und erst bei $0{,}2\,\mathrm{s}$ nach `LAND`; der Flug bleibt gleich (Endzustand unverändert, geprüft), weil `CRUISE` in diesem Labor dasselbe tut wie `LAND`. Die zweite Bedingung schließt die erste ein: Wer über einer gewählten Zone ist, hat auch eine gewählt. Deshalb muss die speziellere Bedingung vorn stehen, wie der Abstand in Termin 8. Ohne das Feld für die Phase hätte der Regressionstest den Fehler nicht gezeigt; er prüft nur, was in der Ausgabe steht. Ab Labor 10 tut `CRUISE` etwas anderes, und derselbe Fehler würde den Flug ändern.
+
+e) Die Struktur bleibt 64 Byte groß (GCC 13.3 und Clang 18 unter Linux, MinGW-GCC 13; geprüft). Die Komponenten brauchten bisher $6 \cdot 8 + 2 \cdot 4 = 56$ Byte; von den 8 Füllbytes lagen 4 hinter `fuel` und 4 hinter `schub`, damit die Gesamtgröße ein Vielfaches von 8 ist und im Array der Blackbox jedes Element ausgerichtet bleibt (Labor 8, Level 3). Die neue Komponente vom Aufzählungstyp belegt hier wie `int` 4 Byte und füllt die Lücke hinter `schub`; sie beginnt bei Byte 60 (mit `offsetof` geprüft). Wer 68 Byte vorhersagt, hat die Füllbytes übersehen; die Größe bestimmt man deshalb mit `sizeof`. Die Blackbox braucht unverändert $500 \cdot 64 = 32\,000$ Byte.
+
+*Typische Fehler (alle geprüft):* Fehlt der Startwert −1 für `zone` (globale Variablen beginnen mit 0) und das Zurücksetzen in `student_init()`, ist Abschnitt 0 schon vor der Suche „gewählt“: In Szenario 0 wechselt die Steuerung im ersten Schritt nach `LAND`, ohne zu suchen, und der Statustext fehlt; in Szenario 4 fliegt sie mit dem zu schmalen Abschnitt 0 als Ziel in `CRUISE`. Fehlt im Zweig für `SEARCH` das `break`, warnt GCC `this statement may fall through`; der Flug ändert sich hier nicht, weil der Regler im ersten Schritt ebenfalls 0 wählt. Tut `CRUISE` gar nichts (nur `break`), bleibt die Zielstufe aus `SEARCH` bei 0, und die Sonde fällt ungebremst: Szenario 4 endet nach $34{,}2\,\mathrm{s}$ mit $-126{,}9\,\mathrm{m/s}$, und der Regressionstest zeigt viele Unterschiede. Wird `sonde.phase` nicht gesetzt, liest die Telemetrie eine nicht initialisierte Komponente; im Versuch zeigte die erste Zeile `unbekannt` und alle weiteren `SEARCH`.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Die Ausgaben und Änderungen dieser Zusatzaufgaben gehören nicht zum Pflichtstand, und die erwarteten Ausgaben dieses und späterer Laborblätter enthalten sie nicht. Entfernen Sie sie wieder oder kommentieren Sie sie aus, bevor Sie Ihre Ausgaben mit erwarteten Ausgaben vergleichen.
+
+**Level 1 – Phase in der Blackbox.** Die Blackbox speichert die Phase schon mit, denn sie ist jetzt eine Komponente von `Sondenzustand`. Ergänzen Sie die Ausgabe in `student_finish()` um eine Spalte `phase` mit dem Namen der Phase: Kopfzeile `t,x,y,abstand,hs,vs,fuel,schub,phase`, in jeder Datenzeile hinten ein Komma und der Name. Leiten Sie die Blackbox von Szenario 3 in eine Datei um. In welcher Zeile wechselt die Phase, bei welcher Rückwärtszeit und bei welchem $x$? Passt das zu Frage\ C\ c)? Warum zeigt die Blackbox von Szenario 0 nur `LAND`?
+
+**Level 2 – Sicher ohne Landezone.** Nehmen Sie die probeweisen Änderungen aus a) und c) danach wieder zurück.
+
+a) Übergeben Sie im Zweig für `SEARCH` vorübergehend 1 statt `abschnitt_anzahl`, sodass die Suche in Szenario 4 nur den zu schmalen ersten Abschnitt sieht. Was zeigt die Ausgabe, und wie endet der Flug? Vergleichen Sie mit der Vorflugprognose.
+
+b) Ergänzen Sie einen Übergang, mit dem die Sonde ohne Landezone wenigstens senkrecht geregelt aufsetzt (Notlandung). Woran erkennt der Automat, dass er schon gesucht hat?
+
+c) Setzen Sie in `student_init()` probeweise `phase = 7;` statt `phase = SEARCH;` und starten Sie Szenario 0. Welche Zeile fehlt in der Ausgabe, welche Phase zeigt die Telemetrie, und warum?
+
+**Level 3 – Ampel mit Störung.** Erweitern Sie `ampel.c` um eine Störung: Das Ereignis `s` führt aus jedem Zustand in einen neuen Zustand `STOERUNG`, in dem die Autos gelbes Blinklicht sehen und die Fußgängerampel dunkel ist (Anzeige `Autos gelb blinkt | Fussgaenger aus`). Nur das Ereignis `r` (Reset) beendet die Störung; die Ampel beginnt dann mit Gelb für die Autos. Ergänzen Sie zuerst nur die Konstante `STOERUNG` am Ende des Aufzählungstyps und übersetzen Sie zusätzlich mit `-Wswitch-enum`. Welche Stellen meldet GCC, und warum meldet es ohne diese Option nichts? Ergänzen Sie dann die Zweige, die Prüfung der gültigen Zeichen in `main` und die Spezifikation von `schalten`. Für `t z s z t r z z z` lautet die Ausgabe
+
+```text
+Start   Autos gruen   | Fussgaenger rot
+t  ->   Autos gelb    | Fussgaenger rot
+z  ->   Autos rot     | Fussgaenger gruen
+s  ->   Autos gelb blinkt | Fussgaenger aus
+z  ->   Autos gelb blinkt | Fussgaenger aus
+t  ->   Autos gelb blinkt | Fussgaenger aus
+r  ->   Autos gelb    | Fussgaenger rot
+z  ->   Autos rot     | Fussgaenger gruen
+z  ->   Autos rotgelb | Fussgaenger rot
+z  ->   Autos gruen   | Fussgaenger rot
+Ende der Eingabe, gueltige Ereignisse: 9
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+*Level 1:* In `student_finish()`:
+
+```c
+    fprintf(stderr, "t,x,y,abstand,hs,vs,fuel,schub,phase\n");
+    for (int k = 0; k < blackbox_anzahl; k++) {
+        const Sondenzustand *d = &blackbox[(start + k) % BLACKBOX_PLAETZE];
+        fprintf(stderr, "%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%s\n",
+                d->t - t_ende, d->x, d->y, d->abstand, d->hs, d->vs,
+                d->fuel, d->schub, phase_name(d->phase));
+    }
+```
+
+Die Blackbox von Szenario 3 hat 501 Zeilen; der Wechsel steht in den Zeilen 313 und 314:
+
+```text
+-18.8,3502.0,591.8,489.0,-30.0,-31.6,1284,2,CRUISE
+-18.7,3499.0,588.6,488.6,-30.0,-31.7,1284,3,LAND
+```
+
+Das ist der Schritt bei $66{,}7\,\mathrm{s}$ aus Frage\ C\ c); der Flug endet $18{,}7\,\mathrm{s}$ später nach $85{,}4\,\mathrm{s}$ beim letzten Aufruf, und $x$ bestätigt die Rechnung. In Szenario 0 dauert `SEARCH` nur den ersten Schritt; die Blackbox behält die letzten $50\,\mathrm{s}$ eines Flugs von $64{,}7\,\mathrm{s}$, der erste Schritt ist längst überschrieben. Die Schubstufe wechselt im Moment des Phasenwechsels nicht sprunghaft, weil `CRUISE` und `LAND` denselben Regler verwenden.
+
+*Level 2:* a) Vor jeder Telemetriezeile steht `keine Landezone`, alle 342 Zeilen zeigen `SEARCH` und `Schub = 0`, und die Sonde fällt ungebremst: `Grund: Zu schnell (Max vertikal 40).` nach $34{,}2\,\mathrm{s}$ mit $-126{,}9\,\mathrm{m/s}$, genau wie die Vorflugprognose „Freier Fall bis zum Boden: 34.2 s, Aufprall mit 126.9 m/s“ vorhersagt. Das ist die Lücke aus Vorbereitung b). b) Findet die Suche einmal keine Zone, findet sie auch später keine, denn ob ein Abschnitt breit genug ist, hängt nicht von der Position ab. Ein Übergang nach `LAND` nach der ersten erfolglosen Suche genügt. Die Suche hat stattgefunden, sobald die Flugzeit größer als 0 ist; `flugzeit` ist im ersten Schritt genau 0.0, weil `student_init()` sie so setzt:
+
+```c
+        } else if (zone >= 0) {
+            phase = CRUISE;            // Zone gewählt, aber seitlich
+        } else if (flugzeit > 0.0) {
+            phase = LAND;              // gesucht, keine Zone: Notlandung
+        }
+```
+
+Mit `n = 1` in Szenario 4 erscheint `keine Landezone` jetzt einmal; die Sonde wechselt bei $0{,}1\,\mathrm{s}$ nach `LAND` und setzt nach $58{,}4\,\mathrm{s}$ mit $-25{,}7\,\mathrm{m/s}$ am Hang auf (`Landezone verfehlt`), wie in Labor 8. Ebenso richtig ist eine eigene Variable, die die Aktion von `SEARCH` setzt. c) Der Statustext fehlt, und schon die erste Telemetriezeile zeigt `LAND`: Der `default`-Zweig der Übergänge ersetzt den unerwarteten Wert 7 durch `LAND`, die Aktion ist der Regler, und die Suche findet nie statt. In Szenario 0 landet die Sonde trotzdem (nach $64{,}7\,\mathrm{s}$, gleicher Endzustand), weil sie zufällig über der Zone startet; in Szenario 4 setzt sie am Hang auf. GCC 13.3 übersetzt `phase = 7;` mit `-Wall -Wextra` ohne Meldung, weil C einen Aufzählungstyp wie eine ganze Zahl behandelt.
+
+*Level 3:* GCC 13.3 meldet mit `-Wswitch-enum` beide `switch`-Anweisungen über den Zustand, in `lampen_ausgeben` und in `schalten`: `enumeration value 'STOERUNG' not handled in switch`. Ohne die Option schweigt es, weil beide einen `default`-Zweig haben, der den neuen Wert stillschweigend übernimmt (Termin 8): Käme die Ampel ohne die neuen Zweige in den Zustand `STOERUNG`, zeigte `lampen_ausgeben` nur `Stoerung`, und `schalten` machte daraus beim nächsten Ereignis `AUTOS_GELB`. Ergänzungen:
+
+```c
+    case STOERUNG:                       // in lampen_ausgeben
+        printf("Autos gelb blinkt | Fussgaenger aus\n");
+        break;
+```
+
+```c
+    Ampelzustand neu = zustand;          // in schalten
+    if (ereignis == 's') {
+        return STOERUNG;                 // Störung: aus jedem Zustand
+    }
+    switch (zustand) {
+    ...
+    case STOERUNG:
+        if (ereignis == 'r') {
+            neu = AUTOS_GELB;            // Neustart: Autos zuerst anhalten
+        }
+        break;
+```
+
+In `main` gelten zusätzlich `s` und `r` als gültig, und die Spezifikation nennt die neuen Ereignisse, die Vorbedingung lautet „ereignis ist `t`, `z`, `s` oder `r`“. Ebenso richtig ist ein `if (ereignis == 's')` in jedem Zweig; die Prüfung vor dem `switch` drückt aus, dass dieser Übergang für alle Zustände gilt. Ein `r` außerhalb der Störung bewirkt nichts. Die Ausgabe stimmt mit dem Blatt überein (geprüft, auch mit `-Wswitch-enum -Werror`).
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihr Programm `ampel` mit den erwarteten Ausgaben für `t z z z` und `z t z z z` und Ihre Übergangstabelle, und erklären Sie, was ein ungültiges Zeichen und was ein ungültiger Zustand bewirkt (Frage\ A\ a) und welche Tastendrücke nichts bewirken (Frage\ A\ b),
+2. Ihren Typ `Abschnitt`, Ihre Funktion `naechste_landezone` und die Kontrollausgabe für Szenario 4, und begründen Sie die Zeile für $x = 3550\,\mathrm{m}$ (Frage\ B\ a),
+3. Ihr Zustandsdiagramm und Ihre Übergangstabelle aus der Vorbereitung, die beiden `switch`-Anweisungen und das Ergebnis des Regressionstests, und erklären Sie, warum `SEARCH` genau in der ersten Telemetriezeile steht (Frage\ C\ a) und welche Zeile sich in Szenario 4 unterscheidet (Frage\ C\ b).
+
+## Kontrollwerte zu Teil B
+
+Lesen Sie diesen Abschnitt erst, wenn Sie Frage B\ a) beantwortet haben. In Szenario 4 erscheinen hinter der Geländeanalyse diese Zeilen:
+
+```text
+Test x = 1000 m: Index 1
+Test x = 3000 m: Index 1
+Test x = 3550 m: Index 1
+Test x = 3600 m: Index 2
+Test x = 5000 m: Index 2
+Test n = 1: Index -1
+Test n = 0: Index -1
+```
+
+In Szenario 0 gibt es nur einen Abschnitt; dort liefern alle Aufrufe den Index 0, nur der mit `n = 0` liefert −1.
+
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `Platzhalter: Ersetzen Sie student_control.c …`, die Sonde fällt ungebremst | eigene `student_control.c` nicht kopiert | Vorbereitung, Schritt 2 |
+| `` undefined reference to `gelaende_hoehe' `` und ähnliche Meldungen des Linkers | Platzhalter `lander_physik.c` nicht durch die eigene Datei ersetzt | Vorbereitung, Schritt 2 |
+| `fatal error: steuerung.h: No such file or directory` | eigene `steuerung.h` aus Labor 8 nicht kopiert | Vorbereitung, Schritt 2 |
+| Anfang der Ausgabe fehlt im Terminal, CSV-Zeilen stehen vor dem Endergebnis | Blackbox nicht umgeleitet | mit `2>` in eine Datei umleiten (Vorbereitung, Schritt 3) |
+| Windows: `fc.exe` meldet jede Zeile als verschieden, obwohl sie gleich aussehen | Vorher- und Nachher-Datei auf verschiedene Weise erzeugt (Kodierung) | beide mit `cmd /c "…"` erzeugen |
+| `ampel` gibt nichts mehr aus und scheint zu hängen | Programm wartet auf Eingabe | Ereignisse tippen, ENTER, dann Strg+D bzw. Strg+Z und ENTER; oder die Ereignisse mit `echo` übergeben (Teil A) |
+| Jede Zeile von `ampel` zeigt `Autos gruen` | TODO A1 noch offen | Teil A, Schritt 2 |
+| `unused parameter 'ereignis'` | Zeile mit `(void)` gelöscht, Ereignis aber nicht ausgewertet | Bedingungen über `ereignis` in jedem `case` |
+| `this statement may fall through` | `break` fehlt | jeden Zweig mit `break` beenden |
+| `unknown type name 'Abschnitt'` | Typ fehlt in `steuerung.h` oder steht hinter seiner ersten Verwendung | Teil B, Schritt 1 |
+| `diff` bzw. `fc.exe` zeigt nach Teil B Unterschiede in der Geländeanalyse | Ausgabe liest andere Werte, oder ihr Format hat sich geändert | Ausgabeschleife mit Teil B, Schritt 2 vergleichen |
+| Kontrollausgabe weicht ab | Mindestbreite, Abstand, Startwert oder Parameter `n` in der Suche | Spezifikation Schritt für Schritt mit dem Code vergleichen |
+| `unknown type name 'Phase'` | Aufzählungstyp fehlt oder steht hinter `Sondenzustand` bzw. hinter der Deklaration von `phase_name` | Teil C, Schritt 1 |
+| `'Sondenzustand' has no member named 'phase'` | Komponente fehlt | Teil C, Schritt 1 |
+| Statuszeile `Landezone …` erscheint zweimal | Statustext noch in `student_init()` und zusätzlich in `SEARCH` | Block aus `student_init()` löschen |
+| `keine Landezone`, obwohl die Geländeanalyse eine ausreichend breite nennt | Suche fehlerhaft oder mit falschen Argumenten aufgerufen, etwa wegen einer gleichnamigen lokalen Variablen `abschnitt_anzahl` in `student_init()` | Kontrollausgabe aus Teil B wiederholen; Aufruf und Definition prüfen |
+| Szenario 0 endet mit `Zu schnell (Max vertikal 40)` | Regler steht nicht im Zweig für `LAND`, oder ein Übergang fehlt | Teil C, Schritt 4; Übergänge mit der Übergangstabelle vergleichen |
+| Telemetrie zeigt `unbekannt` oder wechselnde Phasen | `sonde.phase` nicht gesetzt | Teil C, Schritt 6 |
+| `diff` zeigt in Schritt 5 viele Unterschiede | Umbau ändert den Flug oder die Ausgabe | erste abweichende Zeile suchen und den Wert vergleichen, der sich dort ändert |
+
+::: {.content-visible when-profile="solution"}
+**Fehlerbilder zu den Fragen (nur Musterlösung)**
+
+Diese Zeilen beantworten Fragen des Blatts und stehen deshalb nicht in der Fassung für Studierende:
+
+| Symptom | Ursache | Abhilfe |
+|---------|---------|---------|
+| `x  ungueltig, ignoriert`, Zustand unverändert | ungültiges Zeichen, von `main` aussortiert (Frage\ A\ a) | keine; der `default`-Zweig ist für ungültige Zustandswerte da |
+| Taste bei Gelb oder Fußgänger-Grün ohne Wirkung | kein Übergang für `t` in diesen Zuständen (Frage\ A\ b) | beabsichtigt |
+| Leerzeichen und Zeilenende erscheinen als `ungueltig` | `"%c"` ohne Leerzeichen (Frage\ A\ d) | `" %c"` |
+| Kontrollzeile für $x = 3550\,\mathrm{m}$ zeigt Index 2 | `<=` statt `<` beim Vergleich der Abstände (Frage\ B\ b) | `<`, der kleinere Index gewinnt |
+| Kontrollzeile für $x = 3600\,\mathrm{m}$ zeigt Index 1 | Abstand zur Mitte statt zur näheren Grenze | Spezifikation |
+| `SEARCH` erscheint nie, Statuszeile fehlt | Suche im ersten `switch` (Frage\ C\ a), oder `zone` beginnt nicht mit −1 | Suche als Aktion von `SEARCH`; Startwert −1 und Zurücksetzen in `student_init()` |
+| Szenario 4 nennt weiter `Landezone 4300-5500 m, Hoehe 200 m` | Statustext noch aus `finde_landezone` (Frage\ C\ b) | Statustext in `SEARCH` aus der gewählten Zone |
+| Szenario 0 zeigt bei $0{,}1\,\mathrm{s}$ `CRUISE` | Übergänge im Zweig für `SEARCH` vertauscht (Frage\ C\ d) | „über der Zone“ zuerst |
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm ohne Mars Lander. Es übt einen Zustandsautomaten mit Aufzählungstyp und `switch` mit `default` (Lernziel 2 von Termin 8) an Ereignissen, die das Programm bis zum Ende der Eingabe liest, und die Prüfung auf Vollständigkeit mit einer Übergangstabelle (Lernziel 3). Die Denkschritte sind die Übergangstabelle mit der Unterscheidung zwischen ungültigem Ereignis (`main`) und ungültigem Zustand (`default`) (a) und die Vorhersage einer Zustandsfolge mit wirkungslosen Tastendrücken (b), falls Zeit der verlorene Tastendruck als Grenze eines Automaten ohne Gedächtnis (c) und die Wirkung des Leerzeichens in `" %c"` (d). Die Vorbereitung lässt den Automaten der Steuerung aus einer Beschreibung zeichnen und als Übergangstabelle prüfen (Pflichtkern a des Kursplans, Zeichnen); die Denkschritte sind die Lücke ohne Landezone (b), die Begründung des sicheren Zustands (c) und die Vorhersage der Phasenfolge (d). Teil B (Pflichtkern b) ersetzt die parallelen Arrays durch ein Array von Strukturen und verlangt die Minimumsuche unter einer Bedingung aus Termin 9 mit eigener Abstandsdefinition; der Denkschritt ist die Vorhersage der Kontrollausgabe einschließlich Gleichstand und verkleinertem `n` (a), falls Zeit die Bedeutung der Gleichstandsregel (b), der Aufwand und die Grenze der binären Suche (c) und der Nutzen der Struktur (d). Teil C (Pflichtkern a, Umsetzung, und c) baut die Steuerung zum Automaten um; die Denkschritte sind die Wirkung der Reihenfolge „erst Übergänge, dann Aktion“ auf die Telemetrie (a) und die Deutung des Regressionstests, der zeigt, was gleich bleibt und warum sich genau eine Zeile ändert (b), falls Zeit die Berechnung des Wechsels in Szenario 3 (c), der Vorrang in der `if`-Kette als Grenze des Regressionstests (d) und die Größe der Struktur mit Füllbytes (e). Teil D übt die Blackbox mit Phase (Level 1), den sicheren Automaten (Level 2) und eine Erweiterung des Aufzählungstyps mit `-Wswitch-enum` (Level 3).
+
+*Abgrenzung:* Übungsblatt 8 (Garagentor mit Ereignissen als `enum`, Automat für die Bitfolge 110) und die Folien zu Termin 8 (`FALLING`, `BRAKING`, `LANDING`) kommen im Labor nicht vor; die Ampel liest Ereignisse als Zeichen von der Tastatur, hat eine Moore-Ausgabe über `lampen_ausgeben` und unterscheidet ungültige Eingaben von ungültigen Zuständen. Übungsblatt 9 (binäre Suche von Hand, Bubble Sort, Verfahrensvergleich, Kennlinie eines NTC, Aufwand am Code) wird nicht vorweggenommen; Frage\ B\ c) streift die binäre Suche nur als Abgrenzung. Den Reiseflug (Szenarien 2 und 3) nimmt das Labor nicht vorweg: `CRUISE` ist ein Platzhalter, die Steuerung neigt die Sonde nicht.
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (19 min), B (21 min) und C (25 min), zusammen 65 min, und die Ergebnissicherung (10 min); die Einführung (10 min) ist nicht eingerechnet. Die Schätzung setzt voraus, dass die Studierenden zu Hause ihren Stand geprüft, das Zustandsdiagramm gezeichnet, die Übergangstabelle ausgefüllt und die Teile gelesen haben (Vorbereitung, ca. 45 min). Teil A: Nachschlagen 2 min, Diagramm skizzieren 3 min, `switch` mit vier Zweigen und `default` 6 min, Übersetzen und Läufe mit `t z z z` und `z t z z z` 2 min, Frage a) 3 min, Vorhersage und Lauf zu b) 3 min. Teil B: Nachschlagen 1 min, Typ 2 min, Array und Umbau von Schleife und Ausgabe 6 min, Regressionstest mit Szenario 4 2 min, Deklaration übernehmen 1 min, Suche 6 min, Kontrollausgabe einfügen, Lauf und Vergleich 1,5 min, Vorhersage a) 1,5 min. Teil C: Nachschlagen 1 min, Typ, Komponente und Deklaration 2 min, Variablen und Anfangszustand 1 min, Übergänge 4 min, Aktionen mit Verschieben von Statustext und Regler 5 min, Regressionstest mit zwei Szenarien 2,5 min, `phase_name` übernehmen, Komponente, Telemetrie und Spezifikation 2,5 min, Läufe mit fünf Szenarien 2,5 min, Fragen a) und b) 2,5 min, Übersetzungsfehler beheben 2 min. „Falls Zeit“ sind A c), A d), Szenario 0 im Regressionstest von Teil B, B b) bis d), der letzte Teil von C b) und C c) bis e). Eine unabhängige Prüfung schätzte Teil C zunächst auf 30 min; `phase_name` liegt deshalb fertig bei, und die Folgerung für den Reiseflug in C b) ist „falls Zeit“. Die Erfahrung aus Labor 8 ist eingearbeitet, dessen erste Fassung eine unabhängige Prüfung auf 75 bis 80 statt 64 min schätzte: Die Kontrollausgabe ist vorgegeben, der Regressionstest in B auf ein Szenario beschränkt, von Szenario 3 ist nur die letzte Zeile Pflicht, und der Automat ist auf Papier vorbereitet. Die meisten Fragen erwarten wir beim Verschieben von Statustext und Regler in die Zweige des zweiten `switch` und unter Windows bei den Umleitungen. Prüfen Sie zu Beginn, ob alle ihre eigenen Dateien kopiert haben (Platzhaltermeldung) und ob die Übergangstabelle vorliegt. Reicht die Zeit nicht, können die Schritte 6 und 7 von Teil C ins Selbststudium gehen. Der Regressionstest in Schritt 5 belegt dann nur, dass Suche, Statustext und Regler den Flug nicht verändern; ob die Phasen richtig wechseln, zeigt erst das Telemetriefeld. Frage C\ a) lässt sich in der Ergebnissicherung dann nur am Code klären. Kalibrieren Sie die Schätzung nach dem ersten Durchgang.
+
+*Entscheidungen:* **Kein Aufholstand, Platzhalter im Paket.** Laut Kursplan enthalten die Pakete ab Labor 9 keinen Aufholstand. `lab.json` muss den Startcode trotzdem übersetzen und starten, und der Befehl ist für Startcode und Referenzlösung derselbe. Das Paket enthält deshalb zwei Platzhalter: `student_control.c` mit leeren Funktionen und der Meldung `Platzhalter: …` in `student_init()`, sodass ein vergessenes Kopieren sofort auffällt, und `lander_physik.c`, das nur den vorgegebenen Header einbindet; ein vergessenes Kopieren führt zu einer Meldung des Linkers. Beide enthalten keine Lösung früherer Labore. `steuerung.h` liegt nicht im Paket, weil die Komponenten von `Sondenzustand` die Lösung von Labor 8 sind; die neuen Deklarationen mit Spezifikation und die fertige Definition von `phase_name` stehen in `steuerung_labor9.txt` zum Einfügen, die Typen definieren die Studierenden selbst. `phase_name` ist vorgegeben, weil die Rückgabe eines Zeigers auf ein Stringliteral bisher nur in einer Zusatzaufgabe vorkam. `lander_physik.h` ist die unveränderte vorgegebene Schnittstelle. Die Vorbereitung prüft den Pflichtstand von Labor 8 an Telemetrie und Blackbox; wer abweicht, wird auf Laborblatt und Musterlösung von Labor 8 verwiesen. **`CRUISE` als Platzhalter.** `CRUISE` regelt in Labor 9 wie `LAND` nur senkrecht (gemeinsame Marken). Das nimmt den Reiseflug aus Labor 10 nicht vorweg, verhindert ein ungebremstes Fallen und lässt in den Szenarien 0 bis 5 alle Endzustände gegenüber Labor 8 unverändert; der Regressionstest ist dadurch scharf. **`LAND` ohne Rückweg.** `LAND` hängt nur von der Position ab, beachtet die Horizontalgeschwindigkeit nicht und hat keinen Übergang zurück nach `CRUISE`. Für die Szenarien 2 bis 4 reichen die Übergänge, wenn `CRUISE` in Labor 10 die Horizontalgeschwindigkeit vor der Zone abbaut; der Start über der Zone mit seitlicher Geschwindigkeit ist ein Randfall für das Testprotokoll in Labor 11. In den Szenarien 2, 3, 4 und 5 stürzt die Sonde wie in Labor 8 ab; das Blatt sagt das offen. Verworfen wurden „Höhe halten“ (nimmt einen Teil von Labor 10 vorweg und endet mit leerem Tank) und „`CRUISE` tut nichts“ (ungebremster Fall). **Suche als Aktion von `SEARCH`.** Die Landezone wählt die Phase `SEARCH` im ersten Schritt mit der aktuellen Position, wie der Kursplan verlangt; der Statustext aus Labor 6 wandert mit, `finde_landezone` wird nicht mehr aufgerufen, bleibt aber im Modul (wie `abstand_ueber_grund` seit Labor 6). Weil die Übergänge vor der Aktion stehen, erscheint `SEARCH` genau einmal in der Telemetrie, und die Ausgabe von Szenario 0 bleibt bis auf das neue Feld Byte für Byte gleich. Im Animationsmodus erscheint der Statustext erst nach ENTER und wird von der Grafik überschrieben; die Geländeanalyse bleibt vor ENTER sichtbar. `SEARCH` gibt Schub 0, wie der Regler im ersten Schritt aller öffentlichen Szenarien; die Lücke ohne Landezone ist in der Vorbereitung Thema und in Level 2 geschlossen. **„Nächstgelegen“** ist der Abstand zur näheren Grenze, 0 über der Zone; damit ist „über der Zone“ derselbe Begriff wie in den Übergängen, und eine Sonde über einer Landezone wählt nie eine andere. Bei Gleichstand gilt der kleinere Index, wie in `finde_landezone` (Labor 7) und im Beispiel der Vorlesung. **Typname `Abschnitt`.** Das Array enthält auch zu schmale Abschnitte, weil die Geländeanalyse sie ausgibt; nach dem Glossar ist ein ebener Abschnitt erst ab $500\,\mathrm{m}$ eine Landezone. Der Name `Landezone` wäre deshalb ungenau; `Abschnitt` folgt dem Glossar. **Zustandsvariable global.** `phase` und `zone` stehen wie `zielstufe` außerhalb der Funktionen und werden in `student_init()` zurückgesetzt; die `static`-Variable der Vorlesung wäre dort nicht erreichbar. Weil die Engine je Programmlauf nur einen Flug simuliert, fiele eine `static`-Variable nicht auf, doch der Anfangszustand gehört wie bei `flugzeit` in `student_init()`. Der Name `phase` vermeidet „Zustand“, damit `Sondenzustand` (Labor 8) und der Zustand des Automaten getrennt bleiben; `phase_name` heißt nicht `phase_text`, weil Labor 8, Zusatz Level 1, diesen Namen für `Flugphase` verwendet. **Phase im `Sondenzustand`.** Die Telemetrie liest wie bisher nur über den `const`-Zeiger; die Blackbox speichert die Phase ohne weiteren Code (Level 1). Die Größe bleibt 64 Byte, weil die neue Komponente die Füllbytes hinter `schub` belegt (Frage\ C\ e). **Telemetriefeld am Ende**, hinter `RESERVE`, nach der Leitlinie „Feste Telemetriezeile“: Jede Zeile beginnt mit der Zeile aus Labor 8. Die Namen der Konstanten erscheinen unverändert, um eine Verwechslung mit den deutschen Phasen aus Labor 8, Level 1 zu vermeiden. **Regressionstest in zwei Stufen:** erst der Automat ohne neues Feld (Byte für Byte gleich, Szenario 4 eine Zeile), dann das Feld. **Teil A** folgt dem Vorschlag des Kursplans; Aufzählungstyp, Anzeige und `main` sind vorgegeben, damit die Zeit in die Übergänge und die Tabelle geht. Die Räumzeit ist als Vereinfachung genannt. `AUTOS_GELB` als sicherer Zustand hält zuerst die Autos an. Leere Eingabe endet mit Rückgabewert 0; `lab.json` startet das Programm deshalb mit `sh -c "./ampel < /dev/null"`, damit es unabhängig von der Standardeingabe des Builds sofort das Eingabeende sieht. **Einzelarbeit und Bewertung:** Das Blatt nennt die Bewertungskriterien wörtlich nach dem Kursplan und verweist für Gewichtung, Form und Abgabe des KI-Protokolls und Termine auf den Lehrenden; der Inhalt des Protokolls folgt Termin 1 (Regel 4 und Lernnotizen) und dem Kursplan zu Labor 12 (Prompt, eigene Änderungen).
+
+*Grenzen der Kontrollen:* Beginnt der Flug schon mit einer Sinkgeschwindigkeit über $30\,\mathrm{m/s}$ innerhalb von Bremsweg und Sicherheitsabstand, bremst die Steuerung wegen Schub 0 in `SEARCH` einen Schritt ($0{,}1\,\mathrm{s}$) später als in Labor 8, und Telemetrie und Endzustand weichen ab, etwa bei `--start-y 500 --start-vs -40` (Landung nach $11{,}9\,\mathrm{s}$ statt $12{,}1\,\mathrm{s}$). In Grenzfällen wird aus einer Landung ein Absturz (`--start-y 500 --start-vs -50`). Ob `>=` oder `>` die Mindestbreite prüft, zeigt keine Ausgabe, weil kein Gelände einen Abschnitt von genau $500\,\mathrm{m}$ hat. Der Fall ohne Landezone tritt in keinem Szenario auf; nur Level 2 macht ihn sichtbar. Der `default`-Zweig der Übergänge und der Aktionen wird nur mit einem eingeschleusten Wert erreicht (Level 2 c). Ein fehlendes `break` im Zweig für `SEARCH` ändert den Flug nicht und fällt nur an der Warnung von GCC auf; Clang 18 meldet es erst mit `-Wimplicit-fallthrough`. Eine falsche Reihenfolge der Übergänge in `SEARCH` zeigt nur das Telemetriefeld (Frage\ C\ d). Das Zurücksetzen von `phase`, `zone` und `abschnitt_anzahl` in `student_init()` ist unsichtbar, weil die Engine je Programmlauf nur einen Flug simuliert. Den Übergang von `CRUISE` nach `LAND` prüft nur die letzte Telemetriezeile von Szenario 3, die Stelle des neuen Felds hinter `RESERVE` nur die von Szenario 1; deshalb sind beide Pflicht. Das Blatt enthält erwartete Ausgaben für Szenario 0, 1 und 4, die Kontrollausgabe der Suche, die letzten Zeilen von Szenario 1 und 3 und die Ampel für `t z z z` und `z t z z z`.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, dem Pflichtstand von Labor 8 (Referenzlösung von Labor 8), einem Zwischenstand nach Teil B, Schritt 3 und mit Kontrollausgabe, und den genannten Varianten (Teil A: ohne `break`, Zuweisung statt Vergleich, `"t"` statt `'t'`, `"%c"` ohne Leerzeichen, Eingaben `t z z z`, `t t z t z z`, `t x z T z z`, `z t z z z` und leere Eingabe; Teil B: `<=`, ohne Mindestbreite, Startwert 0.0 ohne −1, Abstand ohne Betrag, `abschnitt_anzahl` statt `n`, Abstand zur Mitte, `>` statt `>=`; Teil C: ohne Startwert −1 für `zone`, ohne `break` in `SEARCH`, `CRUISE` ohne Aktion, ohne `sonde.phase`, Suche im ersten `switch`, vertauschte Übergänge, `CRUISE` ohne Übergang nach `LAND`, Phase vor `RESERVE`, Statustext mit `snprintf` ohne Klammern; Zusatz Level 1 bis 3). Gestartet wurden Szenario 0 bis 5, `--treibstoff 0`, `--treibstoff 42`, `--start-y 1000`, `--start-y 1000 --start-vs -20`, `--start-x 2600` sowie Szenario 4 mit `--start-x` 1000, 2500, 3550, 3600 und 5000. Der Regressionstest wurde für die Referenzlösung ohne Telemetriefeld (Feld per `sed` entfernt) in allen genannten Starts mit `diff` gegen die Referenzlösung von Labor 8 geprüft, die Blackbox mit `cmp`. Die Ampel wurde mit den genannten Eingaben über eine Pipe von Hand geprüft; `lab.json` startet sie nur mit leerer Eingabe. Der Build prüft über `lab.json` Startcode und Referenzlösung: `ampel.c` übersetzt und mit leerer Eingabe gestartet, Lander übersetzt und in Szenario 0 bis 4 und mit `--treibstoff 0` gestartet, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` und Rückgabewert 0. Startcode, Referenzlösung und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 ohne Meldung, die Referenzlösung läuft ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, ausgeführt wurde der Code unter Windows nicht. Die Eingabe mit `echo "…" | .\ampel.exe` in PowerShell und die Umleitungen mit `cmd /c` wurden nicht unter Windows ausgeführt; sie folgen der Dokumentation bzw. Labor 8. Die Meldungen von GCC 13.3 und des Linkers sind wörtlich zitiert. macOS ist nicht geprüft. Die Ausgabe ohne `sonde.phase` ist ein nicht initialisierter Wert und nur für diesen Lauf belegt.
+
+*Begriffe:* Das Blatt verwendet Zustandsautomat, Zustand, Anfangszustand, Übergang, Aktion, Zustandsdiagramm, Übergangstabelle, Aufzählungstyp, Komponente, Initialisierung mit Komponentennamen und Array von Strukturen wie Termin 8 und das Kursglossar, lineare Suche und Minimum unter einer Bedingung wie Termin 9, Kurzschlussauswertung (Termin 3), Regressionstest und Kontrollausgabe (Labor 5), ebener Abschnitt und Landezone (Labor 6), Standardfehlerausgabe und Blackbox (Labor 8). Neu und lokal erklärt sind Phase als Name der Zustände der Steuerung (`SEARCH`, `CRUISE`, `LAND`), Platzhalter (Datei im Paket, die durch die eigene ersetzt wird), Ereignis, Eingabeende, das Leerzeichen in `" %c"`, die Übergabe mit `echo` und `|`, Räumzeit und Notlandung. „Zustand“ bezeichnet in Teil A die Zustände der Ampel, in Teil C die Phasen; `Sondenzustand` bleibt die Struktur der Werte eines Schritts, ab Labor 9 mit einer Kopie der Phase.
+:::

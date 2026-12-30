@@ -1,0 +1,58 @@
+Labor 9: Ergänzungen für Ihre eigenen Dateien aus Labor 8
+=========================================================
+
+Kopieren Sie die beiden Deklarationen mit ihren Spezifikationen in Ihre
+steuerung.h, jeweils unter die Deklaration von blackbox_speichern und vor
+die Zeile #endif. Die Typen Abschnitt (Teil B) und Phase (Teil C)
+definieren Sie nach dem Laborblatt selbst; sie müssen in steuerung.h vor
+den Deklarationen stehen, die sie verwenden. Die Definition von
+phase_name am Ende kopieren Sie in Ihre student_control.c. Diese
+Textdatei wird nicht übersetzt.
+
+
+--- Teil B, Schritt 4: in steuerung.h einfügen ----------------------
+
+// Labor 9, Teil B: nächstgelegene Landezone suchen (Minimumsuche unter
+// einer Bedingung).
+// Eingaben:     abschnitte  Array der ebenen Abschnitte; die Funktion
+//                           liest es nur
+//               n           Anzahl der Abschnitte im Array
+//               x           Position der Sonde in m
+// Rückgabe:     Index des Abschnitts, der mindestens LANDEZONE_MIN_BREITE
+//               breit ist und unter diesen den kleinsten Abstand zu x hat.
+//               Abstand: 0, wenn links <= x <= rechts gilt (die Sonde ist
+//               über dem Abschnitt), sonst die Entfernung von x zur
+//               näheren Grenze. Bei gleichem Abstand gilt der kleinere
+//               Index. -1, wenn kein Abschnitt breit genug ist, auch für
+//               n == 0.
+// Vorbedingung: 0 <= n <= Anzahl der Elemente von abschnitte (nicht
+//               geprüft)
+int naechste_landezone(const Abschnitt abschnitte[], int n, double x);
+
+
+--- Teil C, Schritt 1: in steuerung.h einfügen ----------------------
+
+// Labor 9, Teil C: Name einer Phase für die Telemetrie.
+// Eingabe:      p  Phase
+// Rückgabe:     "SEARCH", "CRUISE" bzw. "LAND"; "unbekannt" für einen
+//               Wert, der keiner Konstanten von Phase entspricht
+const char *phase_name(Phase p);
+
+
+--- Teil C, Schritt 6: in student_control.c einfügen ----------------
+
+// Labor 9, Teil C: Name einer Phase (Spezifikation in steuerung.h).
+// Die Stringliterale bestehen den ganzen Programmlauf; die Funktion darf
+// deshalb Zeiger auf sie zurückgeben.
+const char *phase_name(Phase p) {
+    switch (p) {
+    case SEARCH:
+        return "SEARCH";
+    case CRUISE:
+        return "CRUISE";
+    case LAND:
+        return "LAND";
+    default:                       // Wert ohne Konstante
+        return "unbekannt";
+    }
+}
