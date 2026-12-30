@@ -251,7 +251,7 @@ e)
 
 Für eine vollständige Randwertanalyse kommen `(-1, 0)` und `(0, -1)` hinzu, beide mit `0x0000`. Ohne sie bliebe unbemerkt, wenn die Prüfung auf negative Werte fehlt. Ein weiterer nützlicher Test ist der Rundlauf: Für jeden zulässigen Kanal und Rohwert müssen `kanal(packen(k, r))` wieder `k` und `rohwert(packen(k, r))` wieder `r` liefern. Hier lassen sich alle $4 \cdot 4096 = 16\,384$ Kombinationen ausprobieren (mit GCC 13.3 ohne Abweichung geprüft).
 
-*Typische Fehler:* zuerst mit `0x03` maskieren und dann schieben, dann ist das Ergebnis immer 0; `FEHLER` als `15` statt als `1u << 15` definieren; in d) mit `&` statt mit ODER zusammensetzen; in e) `(3, 4096)` als einzigen Fall für beide Vorbedingungen verwenden, dann bleibt offen, welche Prüfung greift.
+*Typische Fehler:* zuerst mit `0x03` maskieren und dann schieben, dann ist das Ergebnis immer 0; `FEHLER` als `15` statt als `1u << 15` definieren; in d) mit `&` statt mit ODER zusammensetzen; in e) `(4, 4096)` als einzigen Fall für beide Vorbedingungen verwenden, dann bleibt offen, welche Prüfung greift.
 :::
 
 ::: {.content-hidden when-profile="solution"}
@@ -321,7 +321,7 @@ a) Übersetzungsfehler, aber erst in der zweiten Anweisung. Das Semikolon hinter
 
 b) Logikfehler, der sich beim Ausführen als Endlosschleife zeigt. `i` ist nie größer als 255: Nach 255 folgt wieder 0, und `i < 256` ist immer wahr. GCC 13.3 warnt mit `-Wextra`: `comparison is always true due to limited range of data type`. Korrektur: `int i`.
 
-c) Logikfehler. Der Vergleich bindet stärker als das UND; ausgewertet wird `status & (0x04 == 0x04)`, also `status & 1`. Geprüft wird Bit 0 statt Bit 2, und eine Übertemperatur bleibt unbemerkt. GCC 13.3 warnt mit `-Wall`: `suggest parentheses around comparison in operand of '&'`. Korrektur: `(status & UEBERTEMPERATUR) != 0`.
+c) Logikfehler. Der Vergleich bindet stärker als das UND; ausgewertet wird `status & (0x04 == 0x04)`, also `status & 1`. Geprüft wird Bit 0 statt Bit 2; eine Übertemperatur bleibt unbemerkt, wenn Bit 0 nicht gesetzt ist. GCC 13.3 warnt mit `-Wall`: `suggest parentheses around comparison in operand of '&'`. Korrektur: `(status & UEBERTEMPERATUR) != 0`.
 
 d) Logikfehler. Aus dem Ausdruck wird `12.0 / 100.0 + 140.0`, das Ergebnis ist 140,12 statt $12\,\mathrm{V} / 240\ \Omega = 0{,}05\,\mathrm{A}$. Der Compiler warnt nicht. Korrektur: `#define REIHE(r1, r2) ((r1) + (r2))`, besser eine Funktion.
 
@@ -329,9 +329,9 @@ e) Laufzeitfehler, wenn kein Messwert gültig ist: Die ganzzahlige Division durc
 
 f) Bei `0x04` ist Bit 2 gesetzt, Bit 0 nicht: Die Bedingung liefert 0, obwohl 1 richtig wäre; der Fehler fällt auf. Bei `0x05` sind beide Bits gesetzt, sie liefert 1, scheinbar richtig. Ein Testfall kann also aus dem falschen Grund bestanden werden. Beim Prüfen eines Bits gehören deshalb mindestens zwei Testfälle dazu: nur dieses Bit gesetzt (`0x04`) und alle anderen gesetzt, dieses nicht (`0xFB`). Für e) braucht sie den Randfall `anzahl = 0`, also eine Messreihe ohne gültigen Wert.
 
-g) In der zweiten Zeile: Nach 2.0 und 3.0 müsste `summe` 5.0 sein. Die erste Zeile stimmt, `summe` und `u` sind dort zufällig gleich. Ab der zweiten Zeile enthält `summe` immer genau den letzten Wert, der alte Inhalt geht also verloren. Vermutung: In der Schleife steht eine einfache Zuweisung, `summe = u[i];` statt `summe += u[i];`. Zu prüfen ist zuerst die Zeile, die `summe` verändert. Der Startwert 0.0 und die Schleifengrenzen sind nicht verdächtig, denn alle drei Werte kommen an die Reihe. (Alle Meldungen und Ergebnisse mit GCC 13.3 nachgeprüft.)
+g) In der zweiten Zeile: Nach 2.0 und 3.0 müsste `summe` 5.0 sein. Die erste Zeile stimmt; `summe` und `u` sind dort gleich, weil die Summe mit 0 beginnt. Ab der zweiten Zeile enthält `summe` immer genau den letzten Wert, der alte Inhalt geht also verloren. Zwei Vermutungen passen dazu: In der Schleife steht `summe = u[i];` statt `summe += u[i];`, oder `summe = 0.0;` steht im Schleifenrumpf statt davor. Zu prüfen sind zuerst die Zeilen im Schleifenrumpf, die `summe` verändern. Ein falscher Startwert vor der Schleife scheidet aus, sonst wäre schon die erste Zeile falsch, und die Schleifengrenzen stimmen, denn alle drei Werte kommen an die Reihe. (Alle Meldungen und Ergebnisse mit GCC 13.3 nachgeprüft.)
 
-*Typische Fehler:* in a) den Fehler in der gemeldeten Zeile suchen; in b) einen Zugriff außerhalb des Arrays vermuten, `i` wird aber nie 256; in d) die Klammern nur um die Parameter setzen; in e) die Ganzzahldivision als Fehler nennen, obwohl die Aufgabe das Abschneiden zulässt, und den Fall 0 übersehen; in g) den Startwert verdächtigen, obwohl die erste Zeile stimmt.
+*Typische Fehler:* in a) den Fehler in der gemeldeten Zeile suchen; in b) einen Zugriff außerhalb des Arrays vermuten, `i` wird aber nie 256; in d) die Klammern nur um die Parameter setzen; in e) die Ganzzahldivision als Fehler nennen, obwohl die Aufgabe das Abschneiden zulässt, und den Fall 0 übersehen; in g) einen falschen Zahlenwert als Startwert vermuten, obwohl die erste Zeile stimmt.
 :::
 
 ::: {.content-hidden when-profile="solution"}

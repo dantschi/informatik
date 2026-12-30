@@ -46,7 +46,7 @@ Heute kommen zwei Themen zusammen, die in der Entwicklung eingebetteter Software
 
 Der erste Abschnitt behandelt Bitoperatoren und Masken. Damit setzen, löschen und prüfen Sie einzelne Bits in einem Byte, ohne die übrigen zu verändern. Der zweite, kurze Abschnitt erklärt den Präprozessor. Sie haben `#define` schon oft gelesen, etwa bei `LANDEZONE_MIN_BREITE`; heute lernen Sie, was dabei geschieht und warum ein fehlendes Klammerpaar ein falsches Ergebnis liefert. Der dritte Abschnitt ist dem Testen und der Fehlersuche gewidmet: Welche Eingaben prüft man, wenn man nicht alle prüfen kann, und wie grenzt man einen Fehler ein?
 
-*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg, Lernziele und Projektbezug 4, Bits und Register mit Kurzfrage 23, Übung A 20, Präprozessor mit Kurzfrage 11, Testen und Debugging 28, Übung B 24, Abschluss 5\ min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz und verweisen auf das Handout. Übung A enthält die Kurzaufgabe zum Präprozessor; sie wird deshalb nach dem zweiten Abschnitt mitbesprochen. Von Übung B kann Teil d) ins Selbststudium gehen. Haben viele Schwierigkeiten mit der Schleifeninvariante aus Aufgabe 2 d) von Übungsblatt 9, besprechen Sie sie nach dem Quiz und gewinnen die Zeit auf demselben Weg.
+*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg, Lernziele und Projektbezug 4, Bits und Register mit Kurzfrage 23, Übung A a) und b) 15, Präprozessor mit Kurzfrage 11, Übung A c) 5, Testen und Debugging 28, Übung B 24, Abschluss 5\ min. *Zeitreserve:* Wird die Zeit knapp, zeigen Sie „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz und verweisen auf das Handout. Von Übung B kann Teil d) ins Selbststudium gehen. Haben viele Schwierigkeiten mit der Schleifeninvariante aus Aufgabe 2 d) von Übungsblatt 9, besprechen Sie sie nach dem Quiz und gewinnen die Zeit auf demselben Weg.
 :::
 
 ## Termin 10: Lernziele
@@ -113,7 +113,9 @@ Die Tabelle zeigt das Register aus der Einstiegsfrage. Es ist ein erfundenes Leh
 
 Gezählt wird ab 0 beim niederwertigsten Bit, also ganz rechts. Das ist nicht willkürlich: Die Nummer ist zugleich der Exponent des Gewichts, Bit 5 hat das Gewicht $2^5 = 32$. Ein Register mit acht Bits hat deshalb kein Bit 8. In der Klausur ist das eine häufige Fehlerquelle.
 
-Zum Lesen und Schreiben ganzer Muster eignet sich die Hexadezimalschreibweise aus Termin 2, weil jede Ziffer genau vier Bits beschreibt: $1010$ ist A, $0001$ ist 1, zusammen `0xA1`. Als Dezimalzahl wäre das 161, und diese Zahl verrät über die Schalter nichts. Gemeint ist ein Register der Peripherie mit eigener Adresse. Die Register im Prozessor aus Termin 1, etwa Befehlszähler und Akkumulator, tragen nur denselben Namen. In Termin 7 haben Sie gesehen, wie ein Programm über einen Zeiger auf ein solches Peripherieregister zugreift. Auf dem PC gibt es kein solches Register; wir üben deshalb mit einer gewöhnlichen Variablen `reg`. Alle Bitoperationen sind dieselben.
+Zum Lesen und Schreiben ganzer Muster eignet sich die Hexadezimalschreibweise aus Termin 2, weil jede Ziffer genau vier Bits beschreibt: $1010$ ist A, $0001$ ist 1, zusammen `0xA1`. Als Dezimalzahl wäre das 161, und diese Zahl verrät über die Schalter nichts.
+
+Das Register auf dieser Folie gehört zur Peripherie und hat eine eigene Adresse. Die Register im Prozessor aus Termin 1, etwa Befehlszähler und Akkumulator, tragen nur denselben Namen. In Termin 7 haben Sie gesehen, wie ein Programm über einen Zeiger auf ein solches Peripherieregister zugreift. Auf dem PC gibt es kein solches Register; wir üben deshalb mit einer gewöhnlichen Variablen `reg`. Alle Bitoperationen sind dieselben.
 :::
 
 ## Typen fester Breite
@@ -199,7 +201,7 @@ Mehrere Masken verbindet man mit ODER. `(1u << 3) | (1u << 7)` ergibt $1000\,100
 
 Der Zusatz `u` macht die 1 zu einer Zahl ohne Vorzeichen. Das vermeidet Ärger mit dem Vorzeichenbit, etwa bei `1 << 31`. Erlaubt sind nur Schiebeweiten von 0 bis zur Breite des Typs minus 1, bei `unsigned int` also 0 bis 31. Alles andere ist undefiniert, auch ein negativer Betrag. Für Zahlen ohne Vorzeichen bedeutet Schieben um eine Stelle nach links Verdoppeln, solange nichts herausfällt, und nach rechts Halbieren ohne Rest.
 
-Zum Vorrang: Die Tabelle aus Termin 3 enthält das Schieben noch nicht. Das Komplement `~` gehört wie `!` zu den einstelligen Operatoren und bindet am stärksten. `<<` und `>>` stehen unter Plus und Minus, aber über den Vergleichen; `1u << 2 + 1` bedeutet also `1u << (2 + 1)`. Noch schwächer als die Vergleiche binden `&`, `^` und das bitweise ODER. Wer Klammern setzt, muss sich das nicht merken. Zum Lesen fremder Ausdrücke brauchen Sie es.
+Zum Vorrang: Die Tabelle aus Termin 3 enthält das Schieben noch nicht. Das Komplement `~` gehört wie `!` zu den einstelligen Operatoren und bindet stärker als alle zweistelligen. `<<` und `>>` stehen unter Plus und Minus, aber über den Vergleichen; `1u << 2 + 1` bedeutet also `1u << (2 + 1)`. Noch schwächer als die Vergleiche binden `&`, `^` und das bitweise ODER. Wer Klammern setzt, muss sich das nicht merken. Zum Lesen fremder Ausdrücke brauchen Sie es.
 :::
 
 ## Bits setzen, löschen, umschalten
@@ -377,7 +379,7 @@ double i = 5.0 / 220;
 ::: notes
 Der Präprozessor sucht im folgenden Quelltext jedes Vorkommen des Namens und setzt an seine Stelle den Text, der hinter dem Namen steht. Das Ergebnis können Sie sich mit `gcc -E` ansehen (Termin 1). Der untere Block zeigt, was der Compiler zu Gesicht bekommt: Die Namen sind verschwunden, die Kommentare ebenfalls; die Leerzeilen, die `gcc -E` an ihrer Stelle ausgibt, sind weggelassen. Der Präprozessor rechnet nicht und kennt keine Typen. Innerhalb von Zeichenketten in Anführungszeichen ersetzt er nichts.
 
-Ein mit `#define` festgelegter Name heißt Makro (englisch *macro*); ein Makro ohne Parameter, das für einen Wert steht, nennen wir symbolische Konstante. Sie haben zwei Vorteile: Der Name erklärt, was der Wert bedeutet, und eine Änderung ist nur an einer Stelle nötig. Eine nackte 220 mitten im Code sagt dagegen nichts über einen Vorwiderstand.
+Ein mit `#define` festgelegter Name heißt Makro (englisch *macro*); ein Makro ohne Parameter, das für einen Wert steht, nennen wir symbolische Konstante. Symbolische Konstanten haben zwei Vorteile: Der Name erklärt, was der Wert bedeutet, und eine Änderung ist nur an einer Stelle nötig. Eine nackte 220 mitten im Code sagt dagegen nichts über einen Vorwiderstand.
 
 Weil alles hinter dem Namen übernommen wird, darf dort weder ein Gleichheitszeichen noch ein Semikolon stehen. Mit `#define ANZAHL 8;` wird aus `double u[ANZAHL];` die Zeile `double u[8;];`. GCC 13.3 meldet `expected ']' before ';' token` und verweist mit `in expansion of macro 'ANZAHL'` auf die Zeile, die den Namen verwendet. Der Kommentar hinter dem Wert ist erlaubt, denn Kommentare werden vorher entfernt.
 :::
@@ -721,17 +723,17 @@ Fehler gehören zum Programmieren. Übersetzungsfehler meldet der Compiler, Lauf
 - 3 Messwort eines Sensors zerlegen und zusammensetzen
 - 4 Fünf fehlerhafte Codeausschnitte, eine Kontrollausgabe deuten
 - 5 (Vertiefung, ca. 20\ min) Paritätsbit
-- Vor Labor 10: Startcode laden, eigene Dateien aus Labor 9 übernehmen, Vorbereitung im Laborblatt
+- Vor Labor 10: Startcode laden, eigene Dateien aus Labor 9 übernehmen, Vorbereitung im Laborblatt (ca. 60 bis 75\ min)
 
 ::: notes
 Wie die bisherigen Übungsblätter enthält Übungsblatt 10 nur wenige Aufgaben in Klausurform. Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 3 liefert ein Temperatursensor sein Ergebnis als 16-Bit-Wort: ein Fehlerbit, ein Bit für einen neuen Wert, die Kanalnummer und der Rohwert des Analog-Digital-Umsetzers. Sie zerlegen dieses Wort von Hand und mit Funktionen und setzen es für einen Test wieder zusammen. In Aufgabe 4 finden Sie in fünf kurzen Ausschnitten je einen Fehler und bestimmen seine Art. Für zwei davon überlegen Sie, welche Testfälle ihn aufdecken, und am Ende grenzen Sie einen Fehler anhand einer Kontrollausgabe ein. Die Vertiefung in Aufgabe 5 behandelt das Paritätsbit, mit dem serielle Schnittstellen Übertragungsfehler erkennen. Lösen Sie die Aufgaben zuerst auf Papier und prüfen Sie Ihre Lösungen danach mit GCC.
 
-In Labor 10 beginnen Sie mit einem kleinen Programm zu einem Statusregister. Danach neigt Ihre Steuerung die Sonde zum ersten Mal selbst und fliegt sie gezielt zur Seite. Dafür brauchen Sie Ihren vollständigen Stand aus Labor 9 und eine Handrechnung aus der Vorbereitung; planen Sie die Zeit dafür ein. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
+In Labor 10 beginnen Sie mit einem kleinen Programm zu einem Statusregister. Danach neigt Ihre Steuerung die Sonde zum ersten Mal selbst und fliegt sie gezielt zur Seite. Dafür brauchen Sie Ihren vollständigen Stand aus Labor 9, eine Handrechnung und Ihren Entwurf des Reiseflugs aus der Vorbereitung; planen Sie dafür etwa 60 bis 75\ min ein. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.
 :::
 
 ## Ausblick
 
-- Labor 10 „Projektwerkstatt 1“: Horizontalflug zur Landezone, Abstimmparameter mit `#define`, Warnungen als Bitmaske
+- Labor 10 „Projektwerkstatt 1“: Horizontalflug zur Landezone, Abstimmparameter mit `#define`, Warnungen als Bits in einem Byte
 - Labor 11: Ihre Steuerung systematisch mit Randfällen testen
 - Termin 11 „Ausblick OOP (C++)“: Daten und Funktionen zu einer Einheit zusammenfassen
 

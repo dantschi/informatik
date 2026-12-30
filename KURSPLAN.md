@@ -515,7 +515,7 @@ Szenario 1 trennt Regler nach der Flugdauer: Im senkrechten Flug beträgt der Ve
 | 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
 | 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
 | 9 | 9 | T8, T9 | Zustandsautomat; ebene Abschnitte als Array von Strukturen, Auswahl der Landezone durch Suche; Entwurf beginnt | — |
-| 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bitmaske | — |
+| 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bits in einem Byte | — |
 | 11 | 11 | T10 | Testprotokoll mit Randfällen; Feinabstimmung | eigenes Testprotokoll |
 | 12 | 12 | alle | Testat | — |
 
@@ -653,19 +653,24 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 10 – Projektwerkstatt 1: Horizontalflug (Woche 10, 2 UE)
 
+- **Materialien:** [Laborblatt](labs/lab_10_horizontalflug.qmd) mit Musterlösung; Startcode mit Programm `statusregister.c`, Engine, Header und `steuerung_labor10.txt` (Telemetriefelder und drei Deklarationen mit Spezifikation zum Einfügen) unter `code/labs/lab_10_horizontalflug/`. Kein Aufholstand, zwei Platzhalter wie in Labor 9.
 - **Voraussetzung:** Termine 8–10; Automat und gewählte Landezone `abschnitte[zone]` aus Labor 9. In Szenario 4 ist das Ziel damit 2200–2800 m (300 m Höhe), 200 m links der Startposition.
-- **Teil A (Vorschlag, eigenständiges Programm):** `statusregister.c`: ein 8-Bit-Statusregister (`uint8_t`) mit Bitmasken als `#define` setzen, löschen, umschalten und abfragen; den Registerinhalt mit einer eigenen Funktion binär ausgeben
-- **Pflichtkern:** Phase Reiseflug ausarbeiten: aus einer versetzten Startposition (Szenarien 2 und 3) zur gewählten Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“), dabei Höhe halten und vor der Zone die Horizontalgeschwindigkeit abbauen. Abstimmparameter wie Neigungswinkel und Schwellwerte als `#define`-Konstanten; Warnungen (Reserve, zu schnell, zu schräg) als Bitmaske in einem `unsigned char` sammeln und in der Telemetrie anzeigen.
+- **Vorbereitung zu Hause (ca. 60 bis 75 min, zählt zum Selbststudium des Entwurfs):** Telemetrie um Weite, Horizontalgeschwindigkeit und Neigung erweitern; Handrechnung zur geneigten Sonde (bei 22° und Stufe 4 ist $4 \cdot \cos 22° \approx 3{,}71\,\mathrm{m/s^2}$, die Sonde hält die Höhe und beschleunigt seitlich mit $1{,}5\,\mathrm{m/s^2}$); eigenes Verfahren für den Reiseflug auf Papier entwerfen und an fünf Situationen prüfen
+- **Teil A (eigenständiges Programm, 15 min):** `statusregister.c`: 8-Bit-Statusregister eines Akku-Ladegeräts mit Bitmasken als `#define`; Bits setzen, löschen, umschalten und prüfen, Inhalt mit einer eigenen Funktion binär ausgeben
+- **Pflichtkern (Mars Lander):** Teil B (40 min): Funktionen `int reiseflug_stufe(double vs)` und `int reiseflug_neigung(double strecke, double hs)`, eigener Zweig für `CRUISE`, neue Landebedingung in den Übergängen aus `SEARCH` und `CRUISE` (über der Zone, langsam genug, Aufsetzpunkt über der Zone), Abstimmparameter als `#define`. Teil C (15 min): Warnungen `WARN_RESERVE`, `WARN_TEMPO`, `WARN_NEIGUNG` als Bits in einem `uint8_t` in `Sondenzustand` und als letztes Feld `W = 0x…` der Telemetriezeile. Pflicht zusammen 70 min, also die volle betreute Zeit; Teil C darf zu Hause fertig werden (Ausnahme vom Richtwert 60 min, weil die Studierenden ihr Verfahren selbst entwickeln).
+- **Festlegung Verfahren:** Das Blatt gibt kein Flugverfahren vor und nennt Bedingungen, die jedes Verfahren erfüllen muss, statt erwarteter Zahlen. Die Musterlösung (Sollgeschwindigkeit proportional zur Strecke, Neigung proportional zur Abweichung) ist eines von drei geprüften Verfahren.
+- **Kontrolle (GCC 13.3, Referenzlösung):** Szenario 0 und 1 unverändert gegenüber Labor 9 (64,7 s; 1286 bzw. 86 l). Szenario 2 landet nach 139,7 s mit 998 l, Szenario 3 nach 162,9 s mit 917 l, Szenario 4 nach 101,8 s mit 1143 l; der Start `--start-x 3400 --start-hs 15` am Rand der Zone landet bei 3489 m. Raster eigener Startzustände mit 1500 l: 89,6 % Landungen (Labor 9: 8,8 %); mit Starthöhen von 2100 bis 2900 m und höchstens 30 m/s seitwärts 100 %. `lab.json` übersetzt mit `-Werror -pedantic` und startet beide Programme ohne Eingabe.
+- **Zusatz (Teil D):** Level 1 kompakter Datensatz der Blackbox mit `int8_t`, Begrenzung und Warnungen (32 statt 72 Byte); Level 2 Hindernis auf dem Weg überfliegen; Level 3 sparsamer fliegen, Kontrollausgabe mit `-DDEBUG`
+- **Ausbaustufe:** Reiseflug zur gewählten Landezone; Warnungen als Bits in einem Byte
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
-- **Zusatz:** Blackbox speichersparend: Neigungswinkel als `int8_t` mit Begrenzung auf den Wertebereich, Warnungen als Bitmaske im Datensatz (Termin 10, `<stdint.h>`)
-- **Ergebnis:** Landung in den Szenarien 0, 2 und 3
+- **Ergebnis:** Landung in den Szenarien 0, 2 und 3 mit einem selbst entworfenen Verfahren
 
 ### Labor 11 – Projektwerkstatt 2: Testen und Feinabstimmung (Woche 11, 2 UE)
 
 - **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
 - **Teil A:** entfällt; die Projektwerkstatt führt keine neuen Sprachmittel ein (Ausnahme nach [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander))
 - **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
-- **Hinweis für Lehrende:** Ein lohnender Randfall ist der Start über der Zone mit seitlicher Geschwindigkeit, etwa `--start-x 3400 --start-hs 15`: Der Automat aus Labor 9 wechselt sofort nach `LAND` und verfehlt die Zone.
+- **Hinweis für Lehrende:** Lohnende Randfälle, die Labor 10 noch nicht prüft: `--start-x 500 --start-hs -40` (Start nach außen am Rand der Welt), `--szenario 2 --treibstoff 500` (knapper Tank im Reiseflug) und `--start-hs 7 --treibstoff 220` (der Umweg über `CRUISE` kostet den letzten Treibstoff). Der Start am Rand der Zone mit seitlicher Geschwindigkeit ist schon Pflichtkontrolle in Labor 10, der Berg auf dem Weg dort Frage und Zusatz.
 - **Zusatz:** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
 - **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
 - **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
@@ -749,4 +754,5 @@ Am 11.12.2026 entschieden und eingearbeitet: Jedes Labor mit neuen Sprachthemen 
 6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 mit Startmeldung und Animation (bei großem Terminal stabil) läuft. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
 8. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
+9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug. Sie ist auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
 9. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.

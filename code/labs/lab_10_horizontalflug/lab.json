@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "language": "C (C17)",
+  "runtime": {
+    "command": ["gcc", "-dumpfullversion"],
+    "output_pattern": "^1[34]\\.[0-9]+\\.[0-9]+$"
+  },
+  "student_files": [
+    "README.md",
+    "starter/mars_lander.h",
+    "starter/mars_lander_engine.c",
+    "starter/lander_physik.h",
+    "starter/lander_physik.c",
+    "starter/student_control.c",
+    "starter/steuerung_labor10.txt",
+    "starter/statusregister.c"
+  ],
+  "solution_files": [
+    "solution/steuerung.h",
+    "solution/student_control.c",
+    "solution/lander_physik.c",
+    "solution/statusregister.c"
+  ],
+  "checks": [
+    {
+      "name": "statusregister_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "statusregister.c", "-o", "statusregister"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "statusregister_starten",
+      "command": ["./statusregister"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_uebersetzen",
+      "command": ["gcc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-I.", "-I../starter", "../starter/mars_lander_engine.c", "student_control.c", "lander_physik.c", "-o", "lander", "-lm"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_0",
+      "command": ["./lander", "--ohne-animation"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_1",
+      "command": ["./lander", "--ohne-animation", "--szenario", "1"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_2",
+      "command": ["./lander", "--ohne-animation", "--szenario", "2"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_3",
+      "command": ["./lander", "--ohne-animation", "--szenario", "3"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_szenario_4",
+      "command": ["./lander", "--ohne-animation", "--szenario", "4"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_rand_der_zone",
+      "command": ["./lander", "--ohne-animation", "--start-x", "3400", "--start-hs", "15"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_warnungen",
+      "command": ["./lander", "--ohne-animation", "--treibstoff", "90", "--start-hs", "-25"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    },
+    {
+      "name": "lander_ein_schritt",
+      "command": ["./lander", "--ohne-animation", "--treibstoff", "0"],
+      "starter": {"exit_code": 0},
+      "solution": {"exit_code": 0}
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+Labor 10: Ergänzungen für Ihre eigenen Dateien aus Labor 9
+==========================================================
+
+Diese Textdatei enthält Zeilen zum Kopieren in Ihre steuerung.h und Ihre
+student_control.c; das Laborblatt sagt, wann. Sie wird nicht übersetzt.
+Ein Verfahren für den Reiseflug enthält sie nicht, das entwerfen Sie.
+
+
+--- Vorbereitung, Schritt 3: Telemetrie erweitern -------------------
+
+a) In steuerung.h, als letzte Komponente von Sondenzustand:
+
+    int neigung;      // Labor 10: Neigung in Grad, negativ = nach rechts
+
+b) In student_control.c, in student_control_logic direkt hinter
+   sonde.phase = phase;
+
+    sonde.neigung = *out_angle;   // Labor 10: Neigung dieses Schritts
+
+c) In student_control.c, in telemetrie_ausgeben direkt hinter der Ausgabe
+   der Phase und vor printf("\n");
+
+    printf(" | x = %6.1f m | hs = %5.1f m/s | Neigung = %3d",
+           z->x, z->hs, z->neigung);         // Labor 10
+
+
+--- Vorbereitung, Schritt 6: in steuerung.h einfügen ----------------
+    (unter die Deklaration von phase_name, vor #endif)
+
+// Labor 10, Teil B: Neigung der Sonde im Reiseflug bestimmen.
+// Eingaben:     strecke  Strecke zum Ziel in m, positiv, wenn das Ziel
+//                        rechts von der Sonde liegt, sonst negativ
+//               hs       Horizontalgeschwindigkeit in m/s, positiv nach
+//                        rechts
+// Rückgabe:     Neigung in ganzen Grad, negativ = nach rechts, positiv =
+//               nach links, 0 = gerade; Betrag höchstens NEIGUNG_REISE
+// Vorbedingung: keine
+int reiseflug_neigung(double strecke, double hs);
+
+// Labor 10, Teil B: Schubstufe zum Halten der Höhe im Reiseflug bestimmen.
+// Eingabe:      vs  Vertikalgeschwindigkeit in m/s, negativ beim Sinken
+// Rückgabe:     Zielstufe 0 bis 5 für die Schubrampe
+// Vorbedingung: Betrag der Neigung höchstens NEIGUNG_REISE (nicht geprüft)
+int reiseflug_stufe(double vs);
+
+
+--- Teil C, Schritt 1: in steuerung.h einfügen ----------------------
+    (unter die Deklaration von reiseflug_stufe, vor #endif)
+
+// Labor 10, Teil C: Warnungen eines Schritts bestimmen, ein Bit je Warnung.
+// Eingabe:      *z  Zustand der Sonde; die Funktion liest fuel, hs, vs und
+//                   neigung (const-Zeiger)
+// Rückgabe:     ein Byte; gesetzt sind die Bits
+//               WARN_RESERVE, wenn fuel kleiner als RESERVE_GRENZE ist,
+//               WARN_TEMPO, wenn die Sonde zum Aufsetzen zu schnell ist:
+//                 Betrag von vs mindestens LANDUNG_MAX_VS oder Betrag von
+//                 hs mindestens LANDUNG_MAX_HS,
+//               WARN_NEIGUNG, wenn der Betrag von neigung größer als
+//                 NEIGUNG_GRENZE ist;
+//               alle übrigen Bits sind 0.
+// Vorbedingung: z zeigt auf einen Zustand, in dem diese Komponenten
+//               gesetzt sind (nicht geprüft)
+uint8_t warnungen_bestimmen(const Sondenzustand *z);

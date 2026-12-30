@@ -1,0 +1,985 @@
+---
+title: "Labor 10: Projektwerkstatt 1, Horizontalflug"
+subtitle: "Informatik I (T4EIT1002)"
+format:
+  pdf:
+    include-in-header:
+      - text: |
+          \usepackage{tikz}
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Ihre Steuerung landet sicher, solange die Sonde über der Landezone startet. Liegt die Zone seitlich, wechselt sie seit Labor 9 in die Phase `CRUISE`, sinkt dort aber nur senkrecht und stürzt ab. In diesem Labor entwerfen Sie den Reiseflug: Die Sonde neigt sich, fliegt zur gewählten Landezone, hält dabei ungefähr ihre Höhe und wird vor der Landung horizontal langsam genug. Wie sie das tut, gibt dieses Blatt nicht vor. Das Labor ist eine Projektwerkstatt: Sie entwickeln Ihr eigenes Verfahren aus einer Handrechnung, und die Laborbetreuung berät Sie dabei. Zum Einstieg üben Sie in einem kleinen Programm ohne Mars Lander Bitmasken an einem Statusregister (Teil A). Danach setzen Sie Ihren Reiseflug um, passen die Übergänge des Automaten an und stimmen die Parameter ab (Teil B). Zum Schluss sammelt Ihre Steuerung Warnungen als einzelne Bits in einem Byte und zeigt sie in der Telemetrie (Teil C).
+
+Nach diesem Labor können Sie
+
+- einzelne Bits eines 8-Bit-Registers mit benannten Masken setzen, löschen, umschalten und prüfen und seinen Inhalt binär ausgeben,
+- aus einer Kräftezerlegung ein einfaches Regelverfahren mit begründeten Parametern ableiten, umsetzen und an Läufen beurteilen,
+- mehrere Ja/Nein-Aussagen in einem Byte zusammenfassen und mit Randwerten prüfen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand übernehmen, Telemetrie erweitern, Handrechnung, Entwurf des Reiseflugs auf Papier | zu Hause, ca. 60 bis 75 min |
+| A | Eigenständiges Programm: Statusregister eines Ladegeräts | 15 min |
+| B | Reiseflug, Übergänge, Abstimmung | 40 min |
+| C | Warnungen in einem Byte | 15 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Wird die Zeit knapp, hat der Reiseflug mit den Kontrollen aus Teil B, Schritt 6 Vorrang; stellen Sie dann Teil C und, wenn nötig, Schritt 7 von Teil B zu Hause fertig. Mit „falls Zeit“ markierte Fragen und Teil D bearbeiten Sie, wenn Sie früher fertig sind. Teil B setzt voraus, dass Ihr Entwurf aus der Vorbereitung vorliegt; im Labor reicht die Zeit nur, um ihn umzusetzen und zu verbessern. Die Vorbereitung ist länger als sonst, denn sie enthält den Kern Ihres Entwurfs.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre vier Dateien `student_control.c`, `steuerung.h`, `lander_physik.c` und `lander_physik.h` aus Labor 9, das Startcode-Paket [lab_10_horizontalflug-startcode.zip](lab_10_horizontalflug-startcode.zip), ein Taschenrechner sowie Termin 10 (Bitoperatoren und Masken, `uint8_t` aus `<stdint.h>`, `#define` für Konstanten und Masken, Randwerte, Kontrollausgaben mit `#ifdef DEBUG`). Sprache ist C17; übersetzt wird mit GCC und den Optionen `-std=c17 -Wall -Wextra`.
+
+Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 9; sie ruft Ihre Steuerung alle $0{,}1\,\mathrm{s}$ auf. Für den Reiseflug sind diese Szenarien wichtig: In Szenario 2 startet die Sonde in Ruhe bei $x = 1500\,\mathrm{m}$, links der Landezone von $2500$ bis $3500\,\mathrm{m}$, in Szenario 3 bei $x = 5500\,\mathrm{m}$ mit einer Horizontalgeschwindigkeit von $-30\,\mathrm{m/s}$, also schon auf dem Weg nach links. Die Starthöhe ist in beiden $2700\,\mathrm{m}$, der Tank enthält $1500\,\mathrm{l}$. Die Szenarien 0 und 1 starten wie bisher in Ruhe über der Mitte der Zone.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_10_horizontalflug-startcode.zip](lab_10_horizontalflug-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die Pakete aus Labor 2 bis 9, etwa nach `C:\DHBW\Info1`.
+2. **Ihre eigenen Dateien.** Das Paket enthält wie in Labor 9 keinen Aufholstand; `student_control.c` und `lander_physik.c` im Paket sind nur Platzhalter. Kopieren Sie Ihre vier Dateien aus Labor 9 in den Ordner `starter` des neuen Pakets und ersetzen Sie dabei die Platzhalter, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_10_horizontalflug/starter
+   cp ../../lab_09_automat/starter/student_control.c .
+   cp ../../lab_09_automat/starter/steuerung.h .
+   cp ../../lab_09_automat/starter/lander_physik.c .
+   cp ../../lab_09_automat/starter/lander_physik.h .
+   ```
+
+3. **Telemetrie erweitern.** Einen Reiseflug können Sie nur beurteilen, wenn die Telemetrie Weite, Horizontalgeschwindigkeit und Neigung zeigt. Die drei Ergänzungen stehen in der neuen Textdatei `steuerung_labor10.txt` unter „Vorbereitung, Schritt 3“, mit der Stelle, an die sie gehören: die Komponente `int neigung;` am Ende von `Sondenzustand`, die Zuweisung `sonde.neigung = *out_angle;` in `student_control_logic` und eine `printf`-Anweisung in `telemetrie_ausgeben` hinter der Phase. Die bisherigen Felder bleiben unverändert vorn.
+4. **Stand prüfen und sichern.** Übersetzen Sie und sichern Sie die Ausgaben von Szenario 0 und 1. Die Dateien `vorher_…` dienen in Teil B als Vergleich.
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation > vorher_sz0.txt 2> blackbox_sz0.csv
+   ./lander --ohne-animation --szenario 1 > vorher_sz1.txt 2> blackbox_sz1.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows lassen Sie jede Umleitung wie in Labor 9 von der Eingabeaufforderung `cmd` ausführen, auch im PowerShell-Terminal von VS Code:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   cmd /c ".\lander.exe --ohne-animation > vorher_sz0.txt 2> blackbox_sz0.csv"
+   cmd /c ".\lander.exe --ohne-animation --szenario 1 > vorher_sz1.txt 2> blackbox_sz1.csv"
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Ihr Stand ist vollständig, wenn er ohne Meldung übersetzt und `vorher_sz0.txt` hinter der Geländeanalyse so beginnt und so endet (in den Telemetriezeilen sind Höhe, Abstand und Vertikalgeschwindigkeit hier durch `...` ersetzt):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   Landezone 2500-3500 m, Hoehe 100 m
+   t =   0.0 s | ... | Schub = 0 | SEARCH | x = 3000.0 m | hs =   0.0 m/s | Neigung =   0
+   t =   0.1 s | ... | Schub = 0 | LAND | x = 3000.0 m | hs =   0.0 m/s | Neigung =   0
+   ...
+   t =  64.6 s | ... | Schub = 5 | LAND | x = 3000.0 m | hs =   0.0 m/s | Neigung =   0
+
+   >>> ERFOLG! Der Adler ist gelandet! <<<
+   Endzustand nach 64.7 s: x = 3000 m | H: 100 m | H-Speed: 0.0 | V-Speed: -26.1 | Fuel: 1286
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   `vorher_sz1.txt` endet ebenso, aber mit `Fuel: 86`. Die erwarteten Ausgaben enthalten keine Ausgaben aus Zusatzaufgaben früherer Labore; entfernen Sie diese vorher. Weicht danach etwas ab, ergänzen Sie Ihren Stand vor dem Labor mit dem Laborblatt 9 und dessen Musterlösung (Kurswebsite, Labortabelle, Link „Lösung“ bei Labor 9), oder sprechen Sie zu Beginn des Labors die Laborbetreuung an.
+5. **Handrechnung: Was bewirkt eine geneigte Sonde?** Schubstufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$ in Richtung ihrer Längsachse. Bei der Neigung $\alpha$ zerlegen Sie diese Beschleunigung wie eine Kraft in der Physik in einen vertikalen und einen horizontalen Anteil:
+
+   ```{=latex}
+   \begin{center}
+   \begin{tikzpicture}[scale=0.8,>=stealth,line width=0.8pt]
+     \definecolor{dhbwrot}{RGB}{226,0,26}
+     \definecolor{grau}{RGB}{101,109,118}
+     \begin{scope}[rotate=-22]
+       \draw[fill=white,draw=grau,line width=1.2pt] (-0.45,-0.6) -- (0.45,-0.6) -- (0.45,0.35) -- (0,0.8) -- (-0.45,0.35) -- cycle;
+       \draw[->,dhbwrot,line width=1.6pt] (0,0) -- (0,4);
+     \end{scope}
+     \draw[->,line width=1.2pt] (0,0) -- (0,3.709);
+     \draw[->,line width=1.2pt] (0,3.709) -- (1.498,3.709);
+     \draw[->,line width=1.2pt] (0,0) -- (0,-3.0) node[right] {$g = 3{,}711\,\mathrm{m/s^2}$};
+     \draw[grau] (0,2.2) arc (90:68:2.2);
+     \node[grau] at (0.33,1.75) {$|\alpha|$};
+     \node[dhbwrot,right] at (1.15,2.3) {Schub $p$};
+     \node[left] at (0,2.3) {$p \cdot \cos \alpha$};
+     \node[above] at (0.75,3.8) {$p \cdot \sin |\alpha|$};
+     \node[right,align=left] at (4.2,2.4) {Neigung nach rechts: $\alpha < 0$\\[2pt] nach links: $\alpha > 0$\\[2pt] (Vorzeichen laut \texttt{mars\_lander.h})};
+   \end{tikzpicture}
+   \end{center}
+   ```
+
+   Mit dem Vorzeichen der Neigung laut `mars_lander.h` ergeben sich die Beschleunigungen
+   $$
+   a_x = -p \cdot \sin \alpha \quad \text{(positiv nach rechts)}, \qquad a_y = p \cdot \cos \alpha - g \quad \text{(positiv nach oben)}.
+   $$
+
+   a) Berechnen Sie $a_y$ und den Betrag von $a_x$ für die Neigung $22°$ und die Schubstufen 3, 4 und 5. Die Sonde steigt und sinkt zunächst nicht ($v_s = 0$). Mit welcher Stufe hält sie die Höhe, mit welcher beginnt sie zu steigen, mit welcher zu sinken? Was ergibt Stufe 4 ohne Neigung ($\alpha = 0°$)?
+
+   b) Wie weit darf sich die Sonde höchstens neigen, damit sie mit Stufe 5 die Höhe noch halten kann?
+
+   c) Die Sonde fliegt mit $30\,\mathrm{m/s}$ und bremst mit dem Betrag von $a_x$, den Sie in a) für Stufe 4 berechnet haben (auf eine Nachkommastelle gerundet). Wie lange dauert es bis zum Stillstand, und wie weit fliegt sie dabei? Die Formel $s = v^2 / (2a)$ kennen Sie vom Bremsweg aus Labor 5. Ihre Funktion `bremsweg` liefert hier trotzdem einen anderen Wert; warum? Wie lang ist der Bremsweg bei doppelter Geschwindigkeit?
+
+   d) Mit dem Regler aus Labor 9 steht die Sonde in der Phase `LAND` gerade und ändert ihre Horizontalgeschwindigkeit nicht mehr. Das Sinken dauert in Szenario 0 rund $65\,\mathrm{s}$. Wie weit treibt die Sonde in dieser Zeit mit $5\,\mathrm{m/s}$ zur Seite? Sie wechselt bei $x = 3450\,\mathrm{m}$ mit $2\,\mathrm{m/s}$ nach rechts in die Phase `LAND`. Wo setzt sie auf (*Aufsetzpunkt*), und reicht das?
+
+   Vergleichen Sie Ihre Ergebnisse mit den [Kontrollwerten zur Vorbereitung](#kontrollwerte-zur-vorbereitung) am Ende des Blatts, bevor Sie weitermachen.
+6. **Entwurf des Reiseflugs auf Papier.** Beschreiben Sie Ihr Verfahren in wenigen Sätzen oder als Pseudocode. Es besteht aus drei Regeln (a bis c), die in jedem Schritt neu ausgewertet werden, und ihren Parametern (d):
+
+   a) *Höhe halten:* Welche Schubstufe wählt die Sonde, wenn sie sinkt, wenn sie steigt und wenn sich ihre Höhe kaum ändert? Verwenden Sie Teil a) der Handrechnung.
+
+   b) *Zum Ziel fliegen und rechtzeitig bremsen:* Wann neigt sich die Sonde nach rechts, wann nach links, wann steht sie gerade? Eingaben sind die Strecke zum Ziel (positiv, wenn das Ziel rechts liegt) und die Horizontalgeschwindigkeit. Zwei bewährte Ideen: Die Sonde vergleicht ihren *Bremsweg* mit der restlichen Strecke. Oder sie bestimmt zu jeder Strecke eine *Sollgeschwindigkeit*, die zum Ziel hin kleiner wird, und neigt sich je nach Abweichung davon. Die größte Geschwindigkeit, mit der Ihre Sonde zum Ziel fliegen soll, heißt hier *Reisegeschwindigkeit*. Wählen Sie eine dieser Ideen oder eine eigene und begründen Sie die Wahl. Prüfen Sie Ihre Regel an diesen fünf Situationen; notieren Sie jeweils, wohin sich die Sonde neigen soll, und das Vorzeichen der Neigung:
+
+      | Nr. | Strecke zum Ziel in m | Horizontalgeschwindigkeit in m/s | Situation |
+      |:---:|---:|---:|:---------------|
+      | 1 | +1500 | 0 | Start von Szenario 2 |
+      | 2 | +100 | +30 | kurz vor dem Ziel, noch schnell |
+      | 3 | −2500 | −30 | Start von Szenario 3 |
+      | 4 | 0 | −25 | über dem Ziel, aber schnell |
+      | 5 | +1000 | −30 | fliegt vom Ziel weg |
+
+      Vergleichen Sie die Vorzeichen danach mit den [Kontrollwerten zum Entwurf](#kontrollwerte-zum-entwurf) am Ende des Blatts.
+
+   c) *Landen:* Unter welcher Bedingung wechselt die Sonde nach `LAND`? „Über der Zone“ wie in Labor 9 genügt nicht mehr. Verwenden Sie Teil d) der Handrechnung. Tragen Sie Ihre Bedingung in Ihre Übergangstabelle aus Labor 9 ein, anstelle von „Zone gewählt und Sonde über ihr“. Aus welchen Phasen ist der Wechsel möglich, und was tut die Sonde, wenn sie über der Zone startet, aber seitlich zu schnell ist?
+
+   d) *Parameter:* Schreiben Sie die Zahlen Ihres Verfahrens als `#define`-Konstanten in Ihre `steuerung.h`, unter `BLACKBOX_PLAETZE`, jede mit Einheit im Kommentar; die Begründung ergänzen Sie spätestens beim Abstimmen in Teil B. Nennen Sie die größte Neigung `NEIGUNG_REISE`; welche weiteren Parameter Sie brauchen und wie sie heißen, hängt von Ihrem Verfahren ab. Muster:
+
+      ```c
+      // Labor 10, Teil B: Abstimmparameter des Reiseflugs
+      #define NEIGUNG_REISE 22.0      // größte Neigung in Grad: ...
+      ```
+
+      Kopieren Sie danach die beiden Deklarationen aus `steuerung_labor10.txt`, „Vorbereitung, Schritt 6“, in Ihre `steuerung.h`. Diese Deklarationen legen fest, was die Funktionen `reiseflug_neigung` und `reiseflug_stufe` erhalten und liefern; wie sie rechnen, entscheiden Sie. Die Aufteilung ist ein Vorschlag; braucht Ihr Verfahren weitere Eingaben, ergänzen Sie Parameter.
+7. Lesen Sie die Teile A bis C einmal vollständig.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Vorbereitung**
+
+*Handrechnung (Schritt 5):* a) Mit $\cos 22° = 0{,}927$ und $\sin 22° = 0{,}375$:
+
+| Stufe $p$ | $a_y = p \cdot \cos \alpha - g$ | $\lvert a_x \rvert = p \cdot \sin 22°$ | Wirkung |
+|:--:|-------:|----:|:----|
+| 3 | $2{,}78 - 3{,}711 = -0{,}93\,\mathrm{m/s^2}$ | $1{,}12\,\mathrm{m/s^2}$ | sinkt |
+| 4 | $3{,}709 - 3{,}711 \approx 0\,\mathrm{m/s^2}$ | $1{,}50\,\mathrm{m/s^2}$ | hält die Höhe |
+| 5 | $4{,}64 - 3{,}711 = +0{,}92\,\mathrm{m/s^2}$ | $1{,}87\,\mathrm{m/s^2}$ | steigt |
+
+Eine Neigung von $22°$ ist deshalb ein günstiger Wert: Stufe 4 hält die Höhe fast genau ($-0{,}002\,\mathrm{m/s^2}$) und beschleunigt zugleich horizontal mit $1{,}5\,\mathrm{m/s^2}$; die Stufen 3 und 5 korrigieren nach unten und oben. „Hält die Höhe“ heißt genauer: Die Vertikalgeschwindigkeit bleibt, wie sie ist. Ohne Neigung gilt dieselbe Einteilung: Stufe 3 ergibt $-0{,}71$, Stufe 4 $+0{,}29$ und Stufe 5 $+1{,}29\,\mathrm{m/s^2}$; mit Stufe 4 steigt die Sonde dann langsam.
+
+b) $5 \cdot \cos \alpha \ge 3{,}711$, also $\cos \alpha \ge 0{,}742$ und $|\alpha| \le 42{,}1°$. Bei $45°$ sinkt die Sonde selbst mit Vollgas, wenn auch langsam ($-0{,}18\,\mathrm{m/s^2}$).
+
+c) $t = v/a = 30/1{,}5 = 20\,\mathrm{s}$, $s = v^2/(2a) = 900/3 = 300\,\mathrm{m}$. Der Bremsweg wächst quadratisch: Bei $60\,\mathrm{m/s}$ sind es $1200\,\mathrm{m}$, mehr als die $1000\,\mathrm{m}$ von der Startposition in Szenario 2 bis zum Rand der Zone.
+
+d) $5\,\mathrm{m/s} \cdot 65\,\mathrm{s} = 325\,\mathrm{m}$; das ist bei einer $1000\,\mathrm{m}$ breiten Zone von der Mitte aus noch erlaubt. Bei $3450\,\mathrm{m}$ und $2\,\mathrm{m/s}$ setzt sie bei $3450 + 130 = 3580\,\mathrm{m}$ auf, $80\,\mathrm{m}$ neben der Zone. Obwohl $2\,\mathrm{m/s}$ weit unter dem erlaubten Wert von $20\,\mathrm{m/s}$ liegt, verfehlt sie die Zone. „Über der Zone und langsam genug“ reicht am Rand also nicht; es zählt, wo die Sonde *aufsetzt*.
+
+Die Funktion `bremsweg` aus Labor 5 gilt für das senkrechte Bremsen und zieht $g$ ab: `bremsweg(30.0, 4)` liefert $900 / (2 \cdot 0{,}289) = 1557\,\mathrm{m}$ statt $300\,\mathrm{m}$. Waagerecht bremst $a_x$ allein. Eine Steuerung, die trotzdem `bremsweg` verwendet, landet zwar, bremst aber viel zu früh, neigt sich ständig hin und her und verbraucht deutlich mehr.
+
+*Entwurf (Schritt 6):* Es gibt viele richtige Verfahren. Die Referenzlösung verwendet dieses:
+
+a) *Höhe halten* mit drei Stufen nach der Vertikalgeschwindigkeit: unter $-0{,}5\,\mathrm{m/s}$ Stufe 5, über $+0{,}5\,\mathrm{m/s}$ Stufe 3, dazwischen Stufe 4.
+
+b) *Sollgeschwindigkeit proportional zur Strecke:* $h_\text{soll} = 0{,}05\,\mathrm{s^{-1}} \cdot \text{Strecke}$, begrenzt auf $\pm 30\,\mathrm{m/s}$. Bis $600\,\mathrm{m}$ vor dem Ziel fliegt die Sonde also mit Reisegeschwindigkeit, danach wird die Sollgeschwindigkeit mit der Strecke kleiner. Die Neigung ist proportional zur Abweichung, $5°$ je $\mathrm{m/s}$, begrenzt auf $\pm 22°$. Begründung der Wahl: Die Regel braucht keine Fallunterscheidung nach links und rechts, sie bremst von selbst rechtzeitig, und sie behandelt auch einen Start in die falsche Richtung richtig. Die nötige Verzögerung ist höchstens $0{,}05\,\mathrm{s^{-1}} \cdot 30\,\mathrm{m/s} = 1{,}5\,\mathrm{m/s^2}$, genau das, was $22°$ und Stufe 4 liefern. In den fünf Situationen:
+
+| Nr. | Soll in m/s | Neigung der Referenzlösung | Bedeutung |
+|:---:|---:|---:|:---------------|
+| 1 | +30 | −22 | nach rechts beschleunigen |
+| 2 | +5 | +22 | nach links neigen, bremsen |
+| 3 | −30 | 0 | Reisegeschwindigkeit erreicht, gerade |
+| 4 | 0 | −22 | nach rechts neigen, bremsen |
+| 5 | +30 | −22 | nach rechts neigen, umkehren |
+
+Nr. 3 hängt von der gewählten Reisegeschwindigkeit ab: Wer schneller als $30\,\mathrm{m/s}$ reisen will, neigt sich dort nach links ($\alpha > 0$). In allen anderen Zeilen ist das Vorzeichen eindeutig. Wer in Nr. 2 und 4 „zum Ziel hin“ neigt, hat das Bremsen vergessen: Gebremst wird durch Neigen *gegen* die Bewegung.
+
+c) *Landen:* wenn die Sonde über der Zone ist, ihre Horizontalgeschwindigkeit unter $5\,\mathrm{m/s}$ liegt und der vorausberechnete Aufsetzpunkt $x + h_s \cdot 70\,\mathrm{s}$ ebenfalls über der Zone liegt. $70\,\mathrm{s}$ sind etwas mehr als die gemessene Sinkzeit; dauert das Sinken kürzer, liegt der wirkliche Aufsetzpunkt zwischen den beiden geprüften Stellen, also auch über der Zone. Ebenso richtig ist ein fester Abstand zum Rand der Zone, der größer ist als höchste erlaubte Horizontalgeschwindigkeit mal Sinkzeit, etwa $150\,\mathrm{m}$ bei höchstens $2\,\mathrm{m/s}$ (geprüft). Übergangstabelle:
+
+| Phase | Landung möglich | sonst: Zone gewählt | sonst |
+|-------|:---------------:|:-------------------:|:-----:|
+| `SEARCH` | `LAND` | `CRUISE` | bleibt |
+| `CRUISE` | `LAND` | bleibt | bleibt |
+| `LAND` | bleibt | bleibt | bleibt |
+
+Startet die Sonde über der Zone, aber seitlich zu schnell, wechselt sie jetzt von `SEARCH` nach `CRUISE`, bremst dort und landet erst dann. Beide Übergänge nach `LAND` brauchen dieselbe Bedingung. Mit der alten Bedingung in `SEARCH` würde die Sonde sofort senkrecht sinken und aus der Zone treiben.
+
+d) Parameter der Referenzlösung in `steuerung.h`:
+
+```c
+// Labor 10, Teil B: Abstimmparameter des Reiseflugs
+#define NEIGUNG_REISE 22.0      // größte Neigung in Grad: Mit Stufe 4 ist
+                                // 4 * cos(22 Grad) = 3,71 m/s^2, die Sonde
+                                // hält die Höhe
+#define NEIGUNG_JE_HS 5.0       // Neigung in Grad je m/s Abweichung von der
+                                // Sollgeschwindigkeit: ab 4,4 m/s voll
+#define HS_REISE 30.0           // größte Sollgeschwindigkeit in m/s;
+                                // Bremsweg bei 1,5 m/s^2: 300 m
+#define HS_JE_METER 0.05        // Sollgeschwindigkeit in m/s je m Strecke:
+                                // 30 m/s in 600 m Entfernung; Verzögerung
+                                // höchstens 0,05 * 30 = 1,5 m/s^2
+#define VS_TOLERANZ 0.5         // erlaubte Vertikalgeschwindigkeit beim
+                                // Halten der Höhe in m/s
+#define HS_LANDEN 5.0           // Landung erst unter diesem Betrag der
+                                // Horizontalgeschwindigkeit in m/s;
+                                // erlaubt sind beim Aufsetzen 20 m/s
+#define SINKZEIT 70.0           // Dauer des Sinkens in s, nach oben
+                                // abgeschätzt (Szenario 0: 64,7 s)
+```
+:::
+
+## Arbeitsweise im Labor
+
+Sie arbeiten einzeln an Ihrem Entwurf. Über Ideen dürfen Sie sich austauschen, Code geben Sie nicht weiter. Die Bewertungskriterien und die KI-Regeln mit Protokoll stehen in Laborblatt 9, Abschnitt „Projektstart: der Entwurf“. Halten Sie Ihre Entscheidungen in eigenen Notizen fest: welches Verfahren Sie gewählt haben, warum, und wie Sie auf die Parameter kommen. Bleiben Sie beim Reiseflug länger als etwa fünf Minuten an derselben Stelle hängen, holen Sie die Laborbetreuung.
+
+Sichern Sie Ihren Stand vor Teil B und nach jedem Teil, etwa als Kopie des Ordners `starter`.
+
+## Teil A: Statusregister eines Ladegeräts
+
+Viele elektronische Geräte melden ihren Zustand in einem Statusregister: Jedes Bit steht für eine Ja/Nein-Aussage. Das Programm `statusregister.c` stellt das Register eines Akku-Ladegeräts als Variable vom Typ `uint8_t` dar und spielt einen Ladevorgang durch. Vereinfachung: In einem echten Ladegerät setzt die Hardware die Bits; hier tut es das Programm.
+
+| Bit | Maske | Bedeutung |
+|:---:|-------|-----------|
+| 0 | `NETZ` | Netzspannung liegt an |
+| 1 | `LAEDT` | Ladestrom fließt |
+| 2 | `VOLL` | Akku ist voll |
+| 4 | `LEUCHTE` | Kontrollleuchte ist an |
+| 7 | `FEHLER` | Fehler erkannt, etwa Übertemperatur |
+
+Die Bits 3, 5 und 6 sind nicht belegt. Vorgegeben sind zwei Masken, der Ablauf in `main` und die Funktion `status_zeigen`. Sie gibt eine Zeile mit einem Text und dem Registerinhalt aus, binär über Ihre Funktion `binaer_ausgeben` und hexadezimal mit `0x%02X`:
+
+```c
+void status_zeigen(const char *text, uint8_t reg) {
+    printf("%-22s ", text);                // linksbündig, 22 Zeichen breit
+    binaer_ausgeben(reg);
+    printf("  0x%02X\n", reg);             // hexadezimal, zwei Stellen
+}
+```
+
+Öffnen Sie in VS Code den Ordner `lab_10_horizontalflug/starter`. Übersetzen und starten Sie (Windows: `.\statusregister.exe` statt `./statusregister`); solange die TODOs offen sind, zeigt jede Zeile `???? ????  0x00`:
+
+```bash
+gcc -std=c17 -Wall -Wextra statusregister.c -o statusregister
+./statusregister
+```
+
+1. **Masken (TODO A1).** Definieren Sie die Masken `VOLL`, `LEUCHTE` und `FEHLER` nach dem Muster von `NETZ`, mit Klammern.
+2. **Binär ausgeben (TODO A2).** Schreiben Sie den Rumpf von `binaer_ausgeben`: eine Schleife von Bit 7 bis Bit 0, die für jedes Bit `1` oder `0` ausgibt, je nachdem, ob es in `reg` gesetzt ist. Hinter Bit 4 folgt ein Leerzeichen.
+3. **Bit prüfen (TODO A3).** Ergänzen Sie die Funktion `fehler_melden`, die nur das Bit `FEHLER` prüft und einen von zwei Texten ausgibt.
+4. **Bits ändern (TODO A4).** Schreiben Sie in `main` unter jeden Kommentar die Anweisung oder die Anweisungen, die nur die genannten Bits von `status` ändern.
+5. Übersetzen Sie ohne Warnung und vergleichen Sie. Die Ausgabe lautet vollständig
+
+   ```text
+   Start                  0000 0000  0x00
+   Netz eingesteckt       0000 0001  0x01
+   Laden beginnt          0000 0011  0x03
+   Leuchte umgeschaltet   0001 0011  0x13
+   Leuchte umgeschaltet   0000 0011  0x03
+   Akku voll              0000 0101  0x05
+   Akku voll (nochmals)   0000 0101  0x05
+   Kein Fehler
+   Fehler                 1000 0101  0x85
+   Fehlerbit gesetzt: Ladegeraet pruefen
+   ```
+
+   Die Zeile `Akku voll (nochmals)` ist ein Randfall: Dasselbe Bit wird noch einmal gesetzt bzw. gelöscht. Das darf nichts ändern.
+
+a) Jemand löscht `LAEDT` an beiden Stellen mit `status ^= LAEDT;`. Welche Zeile der Ausgabe ist die erste falsche, und was steht dort? Warum fällt der Fehler nicht schon in der Zeile `Akku voll` auf?
+
+b) *Falls Zeit:* Jemand vertut sich in der Bitnummer und definiert `VOLL` als `(1u << 8)`. Was meldet der Compiler, und was zeigt die Zeile `Akku voll`? Prüfen Sie Ihre Vorhersage und stellen Sie den Code wieder her.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil A**
+
+Masken und Funktionen (vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+#define VOLL    (1u << 2)
+#define LEUCHTE (1u << 4)
+#define FEHLER  (1u << 7)
+```
+
+```c
+void binaer_ausgeben(uint8_t reg) {
+    for (int n = 7; n >= 0; n--) {         // Bit 7 steht links
+        if ((reg & (1u << n)) != 0) {
+            printf("1");
+        } else {
+            printf("0");
+        }
+        if (n == 4) {
+            printf(" ");
+        }
+    }
+}
+```
+
+```c
+void fehler_melden(uint8_t reg) {
+    if ((reg & FEHLER) != 0) {             // Bit prüfen
+        printf("Fehlerbit gesetzt: Ladegeraet pruefen\n");
+    } else {
+        printf("Kein Fehler\n");
+    }
+}
+```
+
+Die Anweisungen in `main` der Reihe nach:
+
+```c
+    status |= NETZ;                        // Netz eingesteckt
+    status |= LAEDT;                       // Laden beginnt
+    status ^= LEUCHTE;                     // umschalten: an
+    status ^= LEUCHTE;                     // umschalten: aus
+    status |= VOLL;                        // Akku voll
+    status &= ~LAEDT;
+    status |= VOLL;                        // Akku voll (nochmals)
+    status &= ~LAEDT;
+    status |= FEHLER;                      // Fehler
+```
+
+Ebenso richtig ist eine Schleife, die eine Maske `0x80` mit `>>` nach rechts schiebt, oder `(reg >> n) & 1u` als Ziffer.
+
+a) Die erste falsche Zeile ist `Akku voll (nochmals)`: Dort steht `0000 0111  0x07` statt `0000 0101  0x05`. `^=` schaltet um: Beim ersten Mal ist `LAEDT` gesetzt, das Umschalten löscht es, und die Zeile `Akku voll` stimmt zufällig. Beim zweiten Mal ist das Bit schon 0 und wird wieder gesetzt; das Register meldet, dass der volle Akku lädt. Auch die Zeile `Fehler` ist danach falsch (`1000 0111  0x87`). Das UND mit dem Komplement löscht dagegen unabhängig vom vorherigen Wert.
+
+b) Der Compiler meldet nichts (GCC 13.3 und Clang 18 mit `-Wall -Wextra`). `1u << 8` ist 256 und hat die Eins an Bit 8. `status |= VOLL;` rechnet in einem breiteren Typ und schreibt das Ergebnis in 8 Bit zurück; Bit 8 geht dabei verloren. Die Zeile `Akku voll` zeigt `0000 0001  0x01`: `LAEDT` ist gelöscht, `VOLL` fehlt. Masken für ein `uint8_t` gehen nur bis `1u << 7`.
+
+*Typische Fehler (alle geprüft):* `status = VOLL;` löscht alle anderen Bits (`0x04`). `status &= !LAEDT;` löscht alles, denn `!LAEDT` ist 0. Eine Schleife von 0 bis 7 gibt die Bits spiegelverkehrt aus (`1000 0000` statt `0000 0001`, das Leerzeichen zusätzlich verschoben). `(reg & (1u << n)) == 1` ist nur für Bit 0 wahr. `reg && FEHLER` verknüpft Wahrheitswerte und meldet schon vor dem Fehler `Fehlerbit gesetzt`; GCC warnt nicht, Clang meldet `use of logical '&&' with constant operand`. Ohne die inneren Klammern, `reg & FEHLER != 0`, bindet der Vergleich zuerst; GCC warnt `suggest parentheses around comparison in operand of '&'`. Eine Maske ohne Klammern, `#define LAEDT 1u << 1`, macht aus `~LAEDT` den Ausdruck `~1u << 1` und löscht auch Bit 0 (`0x04` statt `0x05`).
+:::
+
+## Teil B: Reiseflug, Übergänge, Abstimmung
+
+Jetzt setzen Sie Ihren Entwurf um. Die Regeln a) und b) werden zwei Funktionen, die nur rechnen und deshalb einzeln prüfbar sind; die Phase `CRUISE` ruft sie auf. Regel c) wird die Bedingung in den Übergängen. Arbeiten Sie in kleinen Schritten und übersetzen Sie oft.
+
+1. **Höhe halten.** Schreiben Sie in `student_control.c`, über `student_control_logic`, die Funktion `reiseflug_stufe` nach Ihrem Entwurf. Sie liefert zu einer Vertikalgeschwindigkeit die Zielstufe:
+
+   ```c
+   int reiseflug_stufe(double vs);
+   ```
+2. **Neigung bestimmen.** Schreiben Sie darunter die Funktion `reiseflug_neigung` nach Ihrem Entwurf. Verwenden Sie Ihre Parameter aus `steuerung.h`, keine Zahlen im Code. Gehen Sie danach die fünf Situationen aus der Vorbereitung noch einmal mit dem Code durch, nicht mit dem Entwurf: Welchen Zweig nimmt er, welches Vorzeichen liefert er?
+
+   ```c
+   int reiseflug_neigung(double strecke, double hs);
+   ```
+3. **Phase `CRUISE`.** Legen Sie in `student_control_logic` vor der zweiten `switch`-Anweisung die Variablen `int neigung = 0;` und `double strecke = 0.0;` an. Trennen Sie die gemeinsamen Marken: `case CRUISE:` bekommt einen eigenen Zweig mit `break`, `case LAND:` und `default:` behalten den Regler aus Labor 5 und 7. Im Zweig für `CRUISE` berechnen Sie `strecke`, die Strecke zum Ziel, etwa zur Mitte der gewählten Zone $(\text{links} + \text{rechts})/2 - x$, rufen Ihre beiden Funktionen auf und speichern die Ergebnisse in `neigung` und `zielstufe`. Ersetzen Sie hinter der `switch`-Anweisung `*out_angle = 0;` durch `*out_angle = neigung;`. Solange Sie `neigung` nur in `CRUISE` setzen, steht die Sonde in `SEARCH` und `LAND` gerade.
+4. **Übergänge.** Legen Sie unter der Variablen `ueber_zone` eine Variable `landen` an, die genau dann 1 ist, wenn Ihre Bedingung für die Landung erfüllt ist. Beginnen Sie die Bedingung mit `ueber_zone &&`: Im ersten Schritt ist `zone` noch −1, und `abschnitte[zone]` darf dann nicht gelesen werden (Kurzschlussauswertung, Labor 9). Ersetzen Sie in den Übergängen `ueber_zone` durch `landen`, in `SEARCH` und in `CRUISE`. Für den Betrag einer Geschwindigkeit verwenden Sie `fabs` aus `<math.h>` (Termin 3).
+5. **Was gleich bleiben muss.** Übersetzen Sie ohne Warnung und prüfen Sie zuerst Szenario 0. Dort ist kein Reiseflug nötig, also darf sich nichts ändern. *Falls Zeit:* Vergleichen Sie ebenso Szenario 1.
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+   ./lander --ohne-animation > nachher_sz0.txt 2> blackbox_sz0.csv
+   diff vorher_sz0.txt nachher_sz0.txt
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation > nachher_sz0.txt 2> blackbox_sz0.csv"
+   fc.exe vorher_sz0.txt nachher_sz0.txt
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Der Vergleich meldet keinen Unterschied.
+6. **Der Reiseflug.** Starten Sie Szenario 2, Szenario 3 und einen Start am Rand der Zone mit seitlicher Geschwindigkeit:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   ./lander --ohne-animation --szenario 2 > reise_sz2.txt 2> blackbox_sz2.csv
+   ./lander --ohne-animation --szenario 3 > reise_sz3.txt 2> blackbox_sz3.csv
+   ./lander --ohne-animation --start-x 3400 --start-hs 15 > reise_rand.txt 2> bb_rand.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation --szenario 2 > reise_sz2.txt 2> blackbox_sz2.csv"
+   cmd /c ".\lander.exe --ohne-animation --szenario 3 > reise_sz3.txt 2> blackbox_sz3.csv"
+   cmd /c ".\lander.exe --ohne-animation --start-x 3400 --start-hs 15 > reise_rand.txt 2> bb_rand.csv"
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Öffnen Sie die Dateien in VS Code. Die Zahlen hängen von Ihrem Verfahren ab; diese Punkte müssen aber bei jedem Verfahren stimmen:
+
+   | Datei | Kontrolle |
+   |:-----------|:--------------------------------------|
+   | alle drei | `ERFOLG`, Phasen `SEARCH`, `CRUISE`, `LAND` in dieser Reihenfolge; eigene zusätzliche Phasen sind erlaubt |
+   | alle drei | `H` weicht in `CRUISE` höchstens um etwa $100\,\mathrm{m}$ von $2700\,\mathrm{m}$ ab |
+   | alle drei | in den Zeilen mit `LAND` steht `Neigung =   0`, oder der Wert, den Ihr Entwurf dort absichtlich berechnet |
+   | `reise_sz2.txt` | in der ersten Zeile mit `CRUISE` ist die Neigung negativ |
+   | `reise_rand.txt` | die zweite Telemetriezeile zeigt `CRUISE`, nicht `LAND` |
+
+   Zur Einordnung: Mit einem einfachen Verfahren bleiben in Szenario 2 etwa $950$ bis $1050\,\mathrm{l}$ übrig. Stimmt ein Punkt nicht, suchen Sie die erste Zeile, in der sich die Sonde anders verhält als in Ihrem Entwurf, und prüfen Sie dort Strecke, Horizontalgeschwindigkeit und Neigung. Landet die Sonde in Szenario 2 und 3, aber nicht beim Start am Rand, sehen Sie sich Handrechnung d) noch einmal an.
+7. **Abstimmen.** Verändern Sie genau einen Ihrer Parameter deutlich, etwa die Reisegeschwindigkeit oder die größte Neigung auf die Hälfte oder das Doppelte. Notieren Sie zuerst Ihre Vorhersage zu Frage a). Übersetzen Sie dann neu mit dem Befehl aus Schritt 5 und starten Sie Szenario 2 mit neuen Ausgabedateien, damit der erste Lauf zum Vergleich erhalten bleibt:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   ./lander --ohne-animation --szenario 2 > reise_sz2_neu.txt 2> bb_neu.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation --szenario 2 > reise_sz2_neu.txt 2> bb_neu.csv"
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+a) Welchen Parameter ändern Sie wie? Sagen Sie mit Ihrer Handrechnung voraus, wie sich Reisezeit, Beginn des Bremsens und restlicher Treibstoff in Szenario 2 ändern. Vergleichen Sie mit dem Lauf. Welchen Wert behalten Sie, und warum? Tragen Sie die Begründung im Kommentar des Parameters nach.
+
+b) *Falls Zeit:* Starten Sie Szenario 4 mit der Umleitung wie oben. In welche Richtung muss die Sonde fliegen? Landet sie, und bleibt die Neigung in den ersten Zeilen so, wie Sie es erwarten?
+
+c) *Falls Zeit:* Im senkrechten Flug von Szenario 0 verbraucht die Sonde $1500 - 1286 = 214\,\mathrm{l}$. Schätzen Sie aus der Dauer der Phase `CRUISE` in Ihrer Telemetrie ab, wie viel der Reiseflug in Szenario 2 zusätzlich kostet, und vergleichen Sie mit dem Endzustand. Wie senkt man den Verbrauch?
+
+d) *Falls Zeit:* Wie oft ändert sich die Neigung in Ihrer Datei `reise_sz2.txt` zwischen zwei Zeilen? Was in Ihrem Verfahren bestimmt das? Denken Sie an die Hysterese aus Labor 3. In der Engine wirkt eine neue Neigung sofort; warum wäre ein ständiger Wechsel bei einer echten Sonde ein Problem?
+
+e) *Falls Zeit:* Starten Sie mit `--start-x 500 --start-y 1700`. Woran scheitert der Reiseflug, und was müsste die Steuerung vorher wissen?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+*Hinweis:* Das folgende Verfahren ist eines von vielen richtigen. Mit den Kontrollen in Schritt 5 und 6 prüfen Sie Ihr eigenes; wonach der Entwurf bewertet wird, steht in Laborblatt 9.
+
+Funktionen in `student_control.c` (Deklarationen mit Spezifikation in `steuerung.h`, vollständig in der Referenzlösung des Startcode-Projekts):
+
+```c
+double begrenzen(double wert, double grenze) {
+    if (wert > grenze) {
+        return grenze;
+    }
+    if (wert < -grenze) {
+        return -grenze;
+    }
+    return wert;
+}
+
+int reiseflug_neigung(double strecke, double hs) {
+    double hs_soll = begrenzen(HS_JE_METER * strecke, HS_REISE);   // in m/s
+    return (int)begrenzen(NEIGUNG_JE_HS * (hs - hs_soll), NEIGUNG_REISE);
+}
+
+int reiseflug_stufe(double vs) {
+    if (vs < -VS_TOLERANZ) {
+        return 5;                  // sinkt: mehr Schub
+    }
+    if (vs > VS_TOLERANZ) {
+        return 3;                  // steigt: weniger Schub
+    }
+    return 4;
+}
+```
+
+Ist die Sonde zu schnell nach rechts ($h_s > h_\text{soll}$), wird die Neigung positiv, also nach links; der Schub bremst dann. Das Vorzeichen passt ohne Fallunterscheidung auch für den Flug nach links. Die Umwandlung in `int` schneidet auf ganze Grad ab. In `student_control_logic` unter `ueber_zone`:
+
+```c
+    int landen = 0;
+    if (ueber_zone && fabs(sonde.hs) < HS_LANDEN) {
+        double x_aufsetzen = sonde.x + sonde.hs * SINKZEIT;   // in m
+        landen = abschnitte[zone].links <= x_aufsetzen
+                 && x_aufsetzen <= abschnitte[zone].rechts;
+    }
+```
+
+In den Übergängen steht in `SEARCH` und in `CRUISE` `if (landen)` statt `if (ueber_zone)`; alles andere bleibt. Aktionen:
+
+```c
+    int neigung = 0;              // Labor 10: Neigung in Grad; nur CRUISE
+                                  // neigt die Sonde
+    switch (phase) {                   // 2. Aktionen
+    ...
+    case CRUISE:
+        // Labor 10, Teil B: Reiseflug zur Mitte der gewählten Zone. In
+        // CRUISE ist immer eine Zone gewählt (siehe Übergänge).
+        neigung = reiseflug_neigung((abschnitte[zone].links
+                                     + abschnitte[zone].rechts) / 2.0
+                                    - sonde.x, sonde.hs);
+        zielstufe = reiseflug_stufe(sonde.vs);
+        break;
+    case LAND:
+    default:                           // nie erreicht (siehe Übergänge)
+        ...                            // Regler aus Labor 5 und 7
+    }
+
+    schubrampe(out_power, zielstufe);
+    *out_angle = neigung;         // Labor 10: 0 außerhalb von CRUISE
+```
+
+Die Referenzlösung übergibt die Strecke direkt als Argument; mit der Variablen `strecke` aus Schritt 3 ist das Ergebnis dasselbe. Wer die Variable erst im Zweig anlegt, etwa `double strecke = …;` direkt hinter der Marke, braucht geschweifte Klammern um den Zweig; eine Deklaration direkt hinter einer Marke erlaubt erst C23 (Labor 9). GCC 13.3 meldet das ohne `-pedantic` nicht, Clang 18 warnt.
+
+*Ergebnisse der Referenzlösung:* Der Vergleich in Schritt 5 meldet für Szenario 0 und 1 keinen Unterschied. Reiseflüge (GCC 13.3):
+
+| Start | `CRUISE` | `H` in `CRUISE` | Endzustand |
+|:-----------|:---------|:-----------|:---------------------------|
+| Szenario 2 | 0,1–74,0\ s | 2691–2716\ m | gelandet nach 139,7 s, $x = 3248\,\mathrm{m}$, $5{,}0\,\mathrm{m/s}$, 998 l |
+| Szenario 3 | 0,1–96,9\ s | 2699–2744\ m | gelandet nach 162,9 s, $x = 2750\,\mathrm{m}$, $-5{,}0\,\mathrm{m/s}$, 917 l |
+| Szenario 4 | 0,1–39,1\ s | 2694–2706\ m | gelandet nach 101,8 s, $x = 2267\,\mathrm{m}$, $-5{,}0\,\mathrm{m/s}$, 1143 l |
+| Rand der Zone | 0,1–9,9\ s | 2695–2700\ m | gelandet nach 74,7 s, $x = 3489\,\mathrm{m}$, $0{,}2\,\mathrm{m/s}$, 1245 l |
+
+Verlauf von Szenario 2: Mit $-22°$ beschleunigt die Sonde bis etwa $17\,\mathrm{s}$, nähert sich $30\,\mathrm{m/s}$ und richtet sich dabei auf. Bei $x \approx 2400\,\mathrm{m}$, also $600\,\mathrm{m}$ vor der Mitte, wird die Sollgeschwindigkeit kleiner, die Neigung positiv, und die Sonde bremst. Bei $74{,}1\,\mathrm{s}$ und $x = 2921\,\mathrm{m}$ unterschreitet sie $5\,\mathrm{m/s}$; der vorausberechnete Aufsetzpunkt ist $2921 + 5{,}0 \cdot 70 = 3271\,\mathrm{m}$, der wirkliche $3248\,\mathrm{m}$. In den ersten Schritten zeigt die Schubstufe die Schubrampe 1, 2, 3, 4, 5: Die Sonde ist während `SEARCH` und der Rampe auf knapp $-1\,\mathrm{m/s}$ gefallen, Stufe 5 fängt sie ab.
+
+*Zwei andere Verfahren, ebenfalls geprüft:* Der Vergleich von Bremsweg und Strecke:
+
+```c
+int reiseflug_neigung(double strecke, double hs) {
+    int zum_ziel = -22;            // Neigung nach rechts
+    double v = hs;                 // Geschwindigkeit zum Ziel hin in m/s
+    if (strecke < 0.0) {           // Ziel liegt links: spiegeln
+        zum_ziel = 22;
+        v = -hs;
+        strecke = -strecke;
+    }
+    double weg = v * v / (2.0 * 1.5);           // Bremsweg in m
+    if (v > 0.0 && weg >= strecke) {
+        return -zum_ziel;                       // bremsen
+    }
+    if (v < 30.0 && (v < 0.0 || weg < 0.8 * strecke)) {
+        return zum_ziel;                        // beschleunigen
+    }
+    return 0;                                   // gleiten
+}
+```
+
+Hier stehen die Zahlen nur der Kürze halber im Code; in Ihrer Steuerung stehen sie als Parameter in `steuerung.h`. Der Faktor 0,8 lässt zwischen Beschleunigen und Bremsen einen Bereich, in dem die Sonde gleitet, wie eine Hysterese. Szenario 2 endet mit $1024\,\mathrm{l}$, Szenario 3 mit $943\,\mathrm{l}$. Noch einfacher ist eine Zonenregel: neben der Zone zu ihr hin neigen, bis $30\,\mathrm{m/s}$ erreicht sind, und über der Zone gegen die Bewegung neigen. Sie bremst erst über der Zone, nutzt aber aus, dass $300\,\mathrm{m}$ Bremsweg in jede Landezone passen, denn sie ist mindestens $500\,\mathrm{m}$ breit (Szenario 2: $1049\,\mathrm{l}$, Szenario 3: $968\,\mathrm{l}$). Beide bestehen alle Kontrollen und schneiden im Robustheitsraster gleich gut ab. Unabhängig vom Verfahren gilt: Wer nur „über der Zone und langsam genug“ prüft und weder den Aufsetzpunkt noch einen Randabstand beachtet, verfehlt die Zone bei manchen Starts am Rand. Mit einer Schwelle von 1, 2 oder $5\,\mathrm{m/s}$ zeigt das schon `--start-x 3400 --start-hs 15`; mit $0{,}5\,\mathrm{m/s}$ gelingt dieser Start knapp ($3499\,\mathrm{m}$), dann zeigt es `--start-x 3490 --start-hs 1` (Absturz bei $3519\,\mathrm{m}$, Referenzlösung: Landung bei $3495\,\mathrm{m}$).
+
+a) Beispiele mit der Referenzlösung in Szenario 2, jeweils nur ein Parameter geändert:
+
+| Änderung | Ende `CRUISE` | höchste $h_s$ | gelandet nach, bei | Rest |
+|:--------------|---:|---:|:---------|---:|
+| keine | 74,0 s | 29,8 m/s | 139,7 s, 3248 m | 998 l |
+| `HS_REISE` 15 | 108,7 s | 14,8 m/s | 174,6 s, 3250 m | 874 l |
+| `HS_REISE` 60 | 68,3 s | 42,7 m/s | 133,6 s, 3246 m | 1016 l |
+| `NEIGUNG_REISE` 10 | 91,8 s | 29,8 m/s | 157,7 s, 3415 m | 935 l |
+| `NEIGUNG_REISE` 45 | 68,6 s | 29,8 m/s | 134,2 s, 3248 m | 1014 l |
+
+Halbe Reisegeschwindigkeit verlängert den Reiseflug um $35\,\mathrm{s}$ und kostet rund $125\,\mathrm{l}$, weil jede Sekunde in der Luft knapp $4\,\mathrm{l}$ braucht. Die doppelte bringt fast nichts: Der Bremsweg aus $60\,\mathrm{m/s}$ wäre mit $1200\,\mathrm{m}$ zu lang, die Sonde erreicht nur $42{,}7\,\mathrm{m/s}$ und muss schon wieder bremsen. In Szenario 3 mit dem längeren Weg spart sie dagegen $112\,\mathrm{l}$ (1029 statt 917 l). Mit $10°$ Neigung beschleunigt Stufe 4 nur mit $4 \cdot \sin 10° = 0{,}69\,\mathrm{m/s^2}$; der Bremsweg aus $30\,\mathrm{m/s}$ beträgt $648\,\mathrm{m}$ und ist länger als die $600\,\mathrm{m}$, auf denen die Sollgeschwindigkeit abnimmt. Die Sonde kommt deshalb über die Mitte hinaus und setzt erst bei $3415\,\mathrm{m}$ auf, noch in der Zone. Bei $45°$ kann Stufe 5 die Höhe nicht mehr halten (Handrechnung b); weil die Sonde so stark geneigt nur einige Sekunden beschleunigt, sinkt sie nur auf $2686\,\mathrm{m}$, der Fehler fällt also nicht auf. Eine gute Antwort nennt die Vorhersage, den beobachteten Wert und eine Entscheidung mit Grund.
+
+b) Nach links: Die gewählte Zone reicht von 2200 bis 2800 m, die Sonde startet bei $3000\,\mathrm{m}$. Die Neigung ist in der ersten Zeile mit `CRUISE` $+22°$. Die Sonde erreicht höchstens $18{,}0\,\mathrm{m/s}$, weil die Strecke mit $500\,\mathrm{m}$ zu kurz für die Reisegeschwindigkeit ist, und landet nach $101{,}8\,\mathrm{s}$ in $300\,\mathrm{m}$ Höhe.
+
+c) `CRUISE` dauert 740 Schritte, also $74\,\mathrm{s}$. Mit knapp Stufe 4 sind das etwa $74\,\mathrm{s} \cdot 4\,\mathrm{l/s} \approx 296\,\mathrm{l}$; aus den Schubstufen der Telemetrie ergeben sich genau $283{,}7\,\mathrm{l}$. Zusammen mit dem Sinken ($217{,}6\,\mathrm{l}$) sind das $501\,\mathrm{l}$, Endzustand $1500 - 998 = 502\,\mathrm{l}$. Die Engine berechnet den Verbrauch nur aus der Schubstufe. Um die Höhe zu halten, braucht die geneigte Sonde aber mehr Schub, im Mittel $g / \cos \alpha$: bei $22°$ $4{,}0$ statt $3{,}7\,\mathrm{l/s}$. In Szenario 2 sind das insgesamt nur rund $8\,\mathrm{l}$, weil die Sonde die meiste Zeit fast gerade fliegt; viel mehr kostet die Zeit in der Luft. Sparsamer ist also ein schnellerer Reiseflug, auch wenn er mehr Neigung braucht (Zusatz Level 3), oder ein näheres Ziel, etwa der Rand der Zone mit Abstand statt ihrer Mitte.
+
+d) In der Referenzlösung ändert sich die Neigung in Szenario 2 61-mal, meist um $1°$, weil sie der Abweichung stufenlos folgt. Die Lösung mit dem Bremsweg wechselt nur 6-mal. Ein Verfahren mit Sollgeschwindigkeit und nur drei Neigungen ($-22°$, 0, $+22°$; gerade, solange die Abweichung höchstens $1\,\mathrm{m/s}$ beträgt) wechselt dagegen 210-mal, ohne diesen Bereich sogar 391-mal: Beim Bremsen liegt die Geschwindigkeit ständig an einer Schaltschwelle, und die Neigung schaltet alle paar Schritte hin und her. Das ist das Flattern aus Labor 3; eine Hysterese oder eine zur Abweichung proportionale Neigung verhindert es. In der Engine wirkt die Neigung ohne Verzögerung, deshalb landet auch diese Variante. Eine echte Sonde muss sich erst drehen, das dauert und kostet Treibstoff; ihre Lageregelung käme einem Wechsel in jedem Schritt nicht nach.
+
+e) Die Sonde fliegt in $1700\,\mathrm{m}$ Höhe gegen den Berg, der bei $x = 1000\,\mathrm{m}$ bis $2000\,\mathrm{m}$ hoch ist, und stürzt nach $16{,}1\,\mathrm{s}$ bei $x = 692\,\mathrm{m}$ ab. „Höhe halten“ genügt nur, wenn zwischen Start und Zone nichts höher liegt. Die Steuerung müsste vorher den höchsten Geländepunkt auf der Strecke bestimmen und bei Bedarf erst steigen (Zusatz Level 2).
+
+*Typische Fehler (alle geprüft):*
+
+| Fehler | Wirkung |
+|:------------------|:-------------------------------------|
+| Vorzeichen der Neigung vertauscht | Szenario 2 endet nach 44,9 s mit `Signal verloren`, $x = -6\,\mathrm{m}$ |
+| `*out_angle` bleibt 0 | Die Sonde schwebt, bis der Tank leer ist (Szenario 2: 404 s) |
+| Strecke ohne $-\,x$ | Ziel liegt scheinbar immer rechts: `Signal verloren` bei $7000\,\mathrm{m}$ |
+| Strecke mit `fabs`, also immer positiv | Szenario 2 landet, Szenario 3 und der Start am Rand enden mit `Signal verloren` |
+| `break` hinter `CRUISE` fehlt | Der Regler für `LAND` überschreibt die Stufe: Die Sonde sinkt schon im Reiseflug bis zum Boden; `H` fällt in `CRUISE` weit unter $2600\,\mathrm{m}$, und die Phase `LAND` fehlt in den Kontrollläufen. GCC warnt `this statement may fall through` |
+| Übergang in `CRUISE` weiter mit `ueber_zone` | Szenario 2 stürzt bei $3832\,\mathrm{m}$ ab, die Sonde ist noch $28\,\mathrm{m/s}$ schnell |
+| Übergang in `SEARCH` weiter mit `ueber_zone` | Szenario 2 und 3 landen; der Start am Rand stürzt bei $4050\,\mathrm{m}$ ab wie in Labor 9 |
+| nur $\lvert h_s \rvert < 5\,\mathrm{m/s}$ oder $< 2\,\mathrm{m/s}$, ohne Aufsetzpunkt | Szenario 2 und 3 landen; der Start am Rand verfehlt die Zone ($3737$ bzw. $3588\,\mathrm{m}$) |
+| `sonde.hs < 5.0` ohne Betrag und ohne Aufsetzpunkt | Szenario 2 landet, Szenario 3 stürzt ab: Schon mit $-28\,\mathrm{m/s}$ am Rand der Zone ist die Bedingung erfüllt |
+| `*out_angle` nur in `CRUISE` gesetzt | die letzte Neigung bleibt in `LAND` stehen; Szenario 2 und 3 landen zufällig, der Start am Rand stürzt ab |
+| immer Stufe 4 statt `reiseflug_stufe` | Ohne Neigung steigt die Sonde: Szenario 2 und 3 enden über $3000\,\mathrm{m}$ mit `Signal verloren` |
+| Ziel ist der Rand der Zone statt eines Punkts darin | Szenario 3 schwebt neben der Zone, bis der Tank leer ist |
+| `#define HS_JE_METER 30 / 600` | Ganzzahldivision, der Wert ist 0; die Sonde beschleunigt nie, der Tank wird leer |
+:::
+
+## Teil C: Warnungen in einem Byte
+
+Seit Labor 3 meldet die Telemetrie `RESERVE`, wenn weniger als $100\,\mathrm{l}$ im Tank sind. Dazu kommen jetzt zwei Aussagen über das Aufsetzen: Ist die Sonde dafür zu schnell, und ist sie zu stark geneigt? Statt drei einzelner Variablen verwenden Sie ein Byte, in dem jedes Bit eine Warnung ist, wie im Statusregister aus Teil A.
+
+| Bit | Maske | gesetzt, wenn |
+|:---:|:--------|:-------------------------------|
+| 0 | `WARN_RESERVE` | der Tankinhalt kleiner als `RESERVE_GRENZE` ist ($100\,\mathrm{l}$) |
+| 1 | `WARN_TEMPO` | der Betrag der Vertikalgeschwindigkeit mindestens `LANDUNG_MAX_VS` oder der Betrag der Horizontalgeschwindigkeit mindestens `LANDUNG_MAX_HS` ist |
+| 2 | `WARN_NEIGUNG` | der Betrag der Neigung größer als `NEIGUNG_GRENZE` ist ($10°$) |
+
+`LANDUNG_MAX_VS` ($40\,\mathrm{m/s}$) und `LANDUNG_MAX_HS` ($20\,\mathrm{m/s}$) stehen in `mars_lander.h`. `WARN_TEMPO` und `WARN_NEIGUNG` beschreiben, ob die Sonde *in diesem Moment* aufsetzen dürfte; in großer Höhe sind sie normal. `WARN_RESERVE` meldet nur, dass der Treibstoff knapp wird. Eine Grenze für die Neigung prüft die Engine nicht, $10°$ ist eine Festlegung dieses Blatts.
+
+1. **`steuerung.h`.** Binden Sie oben `<stdint.h>` ein. Definieren Sie unter Ihren Parametern die drei Masken und die beiden Grenzwerte `RESERVE_GRENZE` und `NEIGUNG_GRENZE`. Ergänzen Sie in `Sondenzustand` als letzte Komponente `uint8_t warnungen;`. Kopieren Sie die Deklaration von `warnungen_bestimmen` aus `steuerung_labor10.txt` unter die von `reiseflug_stufe`:
+
+   ```c
+   uint8_t warnungen_bestimmen(const Sondenzustand *z);
+   ```
+2. **Funktion.** Schreiben Sie in `student_control.c` die Funktion `warnungen_bestimmen` nach der Tabelle. Beginnen Sie mit 0 und setzen Sie für jede erfüllte Bedingung ein Bit. `fabs` ist für `double`; die Neigung ist ein `int`, prüfen Sie sie mit zwei Vergleichen.
+3. **Einbauen.** In `student_control_logic` rufen Sie die Funktion hinter der Zuweisung an `sonde.neigung` auf und speichern das Ergebnis in `sonde.warnungen`; vorher sind nicht alle Komponenten gesetzt, die sie liest. In `telemetrie_ausgeben` hängen Sie hinter der Neigung ein neues Feld an: die Zeichenkette `" | W = "` und die Warnungen mit `0x%02X`. Das Feld `RESERVE` bleibt an seiner Stelle, richtet sich aber jetzt nach dem Bit `WARN_RESERVE`: Prüfen Sie es dort mit der Maske und löschen Sie die Variable `reserve`. So gibt es die Grenze nur noch einmal im Code. Nach dem Labor führen Sie in `steuerung.h` die Spezifikationen von `telemetrie_ausgeben` und `zustand_aktualisieren` nach.
+4. Beantworten Sie Frage a). Übersetzen Sie danach ohne Warnung und starten Sie Szenario 1 und die beiden Kontrollstarts aus Frage a) mit Umleitung:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   ./lander --ohne-animation --szenario 1 > warn_sz1.txt 2> blackbox_sz1.csv
+   ./lander --ohne-animation --treibstoff 90 --start-hs -25 > warn_a1.txt 2> bb_a1.csv
+   ./lander --ohne-animation --treibstoff 100 --start-hs 20 > warn_a2.txt 2> bb_a2.csv
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation --szenario 1 > warn_sz1.txt 2> blackbox_sz1.csv"
+   cmd /c ".\lander.exe --ohne-animation --treibstoff 90 --start-hs -25 > warn_a1.txt 2> bb_a1.csv"
+   cmd /c ".\lander.exe --ohne-animation --treibstoff 100 --start-hs 20 > warn_a2.txt 2> bb_a2.csv"
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   In Szenario 1 fliegt die Sonde wie bisher. `W` ist am Anfang `0x00` und wechselt genau dreimal; die Zeilen lauten (Höhe, Abstand, Weite und Horizontalgeschwindigkeit sind hier durch `...` ersetzt):
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   t =  10.8 s | ... | V =   -40.1 m/s | Schub = 0 | LAND | ... | Neigung =   0 | W = 0x02
+   t =  42.3 s | ... | V =   -40.0 m/s | Schub = 5 | LAND | ... | Neigung =   0 | W = 0x00
+   t =  62.0 s | ... | V =   -29.6 m/s | Schub = 5 | RESERVE | LAND | ... | Neigung =   0 | W = 0x01
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Vergleichen Sie die jeweils erste Telemetriezeile der beiden Kontrollstarts mit Ihrer Vorhersage und danach die ersten beiden Zeilen mit den [Kontrollwerten zu Teil C](#kontrollwerte-zu-teil-c) am Ende des Blatts.
+
+a) Sagen Sie voraus, welchen Wert `W` in der ersten Telemetriezeile hat ($t = 0$, Neigung 0): (1) bei `--treibstoff 90 --start-hs -25`, (2) bei `--treibstoff 100 --start-hs 20`. Welcher der beiden Starts prüft Randwerte, und welche? Welcher deckt auf, dass jemand in der Funktion `=` statt `|=` geschrieben hat?
+
+b) *Falls Zeit:* In der Zeile bei $42{,}3\,\mathrm{s}$ steht `-40.0`, und trotzdem ist die Warnung schon gelöscht, obwohl die Bedingung „mindestens 40“ heißt. Warum ist das kein Widerspruch?
+
+c) *Falls Zeit:* In Labor 9 belegte `Sondenzustand` 64 Byte (Frage\ C\ e). Seitdem sind `neigung` und `warnungen` dazugekommen. Sagen Sie die Größe voraus und prüfen Sie sie vorübergehend mit `sizeof`.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+In `steuerung.h`:
+
+```c
+// Labor 10, Teil C: Masken und Grenzwerte der Warnungen
+#define WARN_RESERVE (1u << 0)  // 0x01: weniger als RESERVE_GRENZE im Tank
+#define WARN_TEMPO (1u << 1)    // 0x02: zu schnell zum Aufsetzen
+#define WARN_NEIGUNG (1u << 2)  // 0x04: stärker geneigt als NEIGUNG_GRENZE
+#define RESERVE_GRENZE 100      // Reservegrenze in l (seit Labor 3)
+#define NEIGUNG_GRENZE 10       // in Grad; eigene Festlegung, die Engine
+                                // prüft die Neigung beim Aufsetzen nicht
+```
+
+In `student_control.c`:
+
+```c
+uint8_t warnungen_bestimmen(const Sondenzustand *z) {
+    uint8_t w = 0;                 // keine Warnung
+    if (z->fuel < RESERVE_GRENZE) {
+        w |= WARN_RESERVE;
+    }
+    if (fabs(z->vs) >= LANDUNG_MAX_VS || fabs(z->hs) >= LANDUNG_MAX_HS) {
+        w |= WARN_TEMPO;
+    }
+    if (z->neigung > NEIGUNG_GRENZE || z->neigung < -NEIGUNG_GRENZE) {
+        w |= WARN_NEIGUNG;
+    }
+    return w;
+}
+```
+
+In `student_control_logic` und in `telemetrie_ausgeben`:
+
+```c
+    sonde.neigung = *out_angle;   // Labor 10: Neigung dieses Schritts
+    sonde.warnungen = warnungen_bestimmen(&sonde);   // Labor 10, Teil C
+```
+
+```c
+    if ((z->warnungen & WARN_RESERVE) != 0) {   // Labor 10: Bit prüfen
+        printf(" | RESERVE");
+    }
+    printf(" | %s", phase_name(z->phase));   // Labor 9
+    printf(" | x = %6.1f m | hs = %5.1f m/s | Neigung = %3d",
+           z->x, z->hs, z->neigung);         // Labor 10
+    printf(" | W = 0x%02X", z->warnungen);   // Labor 10, Teil C
+    printf("\n");
+```
+
+In den Spezifikationen in `steuerung.h` ändert sich: die neuen Felder bei `telemetrie_ausgeben`, und bei `zustand_aktualisieren`, dass `neigung` und `warnungen` wie `schub` und `phase` unverändert bleiben. Ohne das neue Feld ist die Ausgabe der Referenzlösung in Szenario 0 bis 5 Byte für Byte gleich zum Stand nach Teil B; das Feld `RESERVE` erscheint also in denselben Zeilen wie bisher.
+
+a) Start (1): $90 < 100$ setzt Bit 0, $\lvert {-25} \rvert \ge 20$ setzt Bit 1: `W = 0x03`. Start (2): 100 ist nicht kleiner als 100, Bit 0 bleibt 0; $20 \ge 20$ setzt Bit 1: `W = 0x02`. Start (2) prüft zwei Randwerte auf einmal: die Reservegrenze genau bei $100\,\mathrm{l}$ und die Horizontalgeschwindigkeit genau bei $20\,\mathrm{m/s}$. Wer `<=` statt `<` oder `>` statt `>=` schreibt, erhält `0x03` bzw. `0x00`. Start (1) deckt `=` statt `|=` auf: Es sind zwei Bits gleichzeitig gesetzt, und die spätere Zuweisung überschreibt die frühere (`0x02`). In Szenario 1 fällt dieser Fehler nicht auf, weil dort nie zwei Warnungen zusammentreffen. Start (1) zeigt außerdem einen fehlenden Betrag bei der Horizontalgeschwindigkeit (`0x01`), und `RESERVE` muss in derselben Zeile stehen. Die zweite Zeile zeigt bei der Referenzlösung `0x07` bzw. `0x06`: Die Sonde neigt sich mit $-22°$ bzw. $+22°$, um zu bremsen. Damit prüfen die beiden Starts auch `WARN_NEIGUNG` und den Betrag der Neigung. Beide Flüge enden mit leerem Tank; für den Reiseflug reichen $90$ bzw. $100\,\mathrm{l}$ nicht.
+
+b) Die Telemetrie rundet auf eine Nachkommastelle, die Funktion vergleicht den genauen Wert. Bei $42{,}3\,\mathrm{s}$ ist die Sonde mit $-39{,}98\,\mathrm{m/s}$ knapp unter der Grenze. Ob eine Grenze richtig behandelt wird, zeigt deshalb nur ein Wert, der genau auf ihr liegt, wie die $20\,\mathrm{m/s}$ in Start (2).
+
+c) 72 Byte (GCC 13.3 und Clang 18 unter Linux, MinGW-GCC 13; geprüft). `neigung` beginnt bei Byte 64 und belegt 4 Byte, `warnungen` belegt Byte 68; dahinter stehen 3 Füllbytes, damit die Größe ein Vielfaches von 8 bleibt. Die Blackbox wächst auf $500 \cdot 72 = 36\,000$ Byte (Zusatz Level 1).
+
+*Typische Fehler (alle geprüft):* Steht der Aufruf von `warnungen_bestimmen` vor `sonde.neigung = *out_angle;`, liest die Funktion eine nicht initialisierte Komponente; im Versuch war in Szenario 1 Bit 2 gesetzt, obwohl die Neigung 0 ist. Ohne Betrag oder Vorzeichenwechsel bei der Vertikalgeschwindigkeit bleibt `W` in Szenario 1 bei $10{,}8\,\mathrm{s}$ auf `0x00`. `z->warnungen & WARN_RESERVE != 0` ohne innere Klammern liefert hier zufällig das richtige Ergebnis, weil `WARN_RESERVE != 0` den Wert 1 hat und 1 die Maske für Bit 0 ist; GCC warnt `suggest parentheses around comparison in operand of '&'`. Eine übrig gebliebene Variable meldet GCC mit `unused variable 'reserve'`.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Die Ausgaben und Änderungen dieser Zusatzaufgaben gehören nicht zum Pflichtstand, und die erwarteten Ausgaben späterer Laborblätter enthalten sie nicht. Verbesserungen des Reiseflugs aus Level 2 und 3 dürfen Sie selbstverständlich in Ihren Entwurf übernehmen; prüfen Sie danach die Kontrollen aus Teil B erneut.
+
+**Level 1 – Blackbox mit weniger Speicher.** Die Blackbox speichert 500 vollständige Zustände; auf einem kleinen Mikrocontroller wäre das viel Speicher. Definieren Sie in `steuerung.h` einen zweiten Strukturtyp `Datensatz` nur für die Blackbox: `t`, `x`, `y`, `abstand`, `hs` und `vs` als `float`, `fuel` als `uint16_t`, `neigung` als `int8_t`, `schub` und `warnungen` als `uint8_t`. Sagen Sie die Größe von `Datensatz` und der ganzen Blackbox vor und nach dem Umbau voraus und prüfen Sie beides mit `sizeof`. Stellen Sie das Array `blackbox`, `blackbox_speichern` und `student_finish` auf den neuen Typ um; die Umwandlungen schreiben Sie ausdrücklich, etwa `(float)z->t`. `int8_t` reicht von −128 bis 127. Begrenzen Sie die Neigung deshalb vor der Umwandlung auf −90 bis 90. Warum genügt es nicht, dass die Engine die Neigung begrenzt? Ergänzen Sie in der CSV-Ausgabe hinten die Spalten `neigung` und `warnungen` und vergleichen Sie die ersten acht Spalten von Szenario 0 mit der bisherigen Datei.
+
+**Level 2 – Hindernis auf dem Weg.** Beantworten Sie zuerst Frage\ B\ e) und setzen Sie Ihre Antwort danach um: Schreiben Sie eine Funktion, die den höchsten Geländepunkt zwischen zwei Stellen `von` und `bis` sucht, gleich welche davon weiter links liegt. Ist die Sonde in `CRUISE` tiefer als dieser Punkt plus einen Bergabstand, soll sie zuerst seitlich anhalten und steigen, danach weiterfliegen. Wie erreichen Sie das Anhalten mit Ihrer Funktion `reiseflug_neigung`? Prüfen Sie zusätzlich `--start-x 6500 --start-y 1200` und Szenario 2, das sich nicht ändern darf.
+
+**Level 3 – Sparsamer, mit Kontrollausgabe.** Landen Sie in Szenario 2 und 3 mit möglichst viel Treibstoff. Bauen Sie in `reiseflug_neigung` eine Kontrollausgabe von Strecke, Horizontalgeschwindigkeit und Zwischenwerten Ihres Verfahrens ein, die nur mit der Option `-DDEBUG` übersetzt wird (Termin 10). Verändern Sie dann mehrere Parameter gemeinsam und notieren Sie für Szenario 2 und 3 den restlichen Treibstoff. Rechnen Sie vorher nach: Welche Horizontalbeschleunigung liefert Stufe 5 bei Ihrer neuen Neigung, und hält sie noch die Höhe? Prüfen Sie zum Schluss, ob der Start am Rand der Zone noch gelingt.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil D**
+
+*Level 1:* In `steuerung.h` und in `blackbox_speichern`:
+
+```c
+typedef struct {
+    float t;            // Komponenten wie in Sondenzustand
+    float x;
+    float y;
+    float abstand;
+    float hs;
+    float vs;
+    uint16_t fuel;      // 0 bis 9999 l
+    int8_t neigung;     // -90 bis 90 Grad
+    uint8_t schub;      // 0 bis 5
+    uint8_t warnungen;  // ein Bit je Warnung
+} Datensatz;
+```
+
+```c
+    Datensatz d = {
+        .t = (float)z->t, .x = (float)z->x, .y = (float)z->y,
+        .abstand = (float)z->abstand, .hs = (float)z->hs,
+        .vs = (float)z->vs, .fuel = (uint16_t)z->fuel,
+        .neigung = (int8_t)begrenzen(z->neigung, 90.0),
+        .schub = (uint8_t)z->schub, .warnungen = z->warnungen
+    };
+    blackbox[blackbox_schreib] = d;
+```
+
+Die Komponenten brauchen $6 \cdot 4 + 2 + 3 \cdot 1 = 29$ Byte; mit 3 Füllbytes am Ende sind es 32 Byte, denn die Größe muss ein Vielfaches von 4 sein (Ausrichtung von `float`). Die Blackbox belegt $500 \cdot 32 = 16\,000$ statt $36\,000$ Byte (geprüft); für die Phase wäre in den Füllbytes noch Platz. Die Engine begrenzt nur den Stellwert, den sie selbst verwendet. In `sonde.neigung` steht der Wert, den die Steuerung verlangt hat, und der kann bei einem Fehler außerhalb liegen: Die Umwandlung von 200 in `int8_t` ergibt mit GCC −56, eine scheinbar gültige Neigung in die falsche Richtung. In der CSV-Datei stimmen die ersten acht Spalten von Szenario 0 bis auf eine einzige Stelle überein: In der Zeile für $-2{,}2\,\mathrm{s}$ steht als Abstand `60.8` statt `60.9`, weil `float` nur etwa sieben Dezimalstellen speichert und der Wert genau an einer Rundungsgrenze liegt. In Szenario 2 bis 5 ist kein Unterschied zu sehen.
+
+*Level 2:* Zusätzliche Parameter `BERGABSTAND` ($100\,\mathrm{m}$) und `VS_STEIGEN` ($10\,\mathrm{m/s}$); die Suche ist ein Maximum unter einer Bedingung:
+
+```c
+double hoechster_punkt(double von, double bis) {
+    double hoechster = gelaende_hoehe(terrain, terrain_points, von);
+    for (int i = 0; i < terrain_points; i++) {
+        double p = terrain[i].x;
+        if (((von <= p && p <= bis) || (bis <= p && p <= von))
+            && terrain[i].y > hoechster) {
+            hoechster = terrain[i].y;
+        }
+    }
+    return hoechster;
+}
+```
+
+Im Zweig für `CRUISE` hinter den beiden Aufrufen:
+
+```c
+        if (sonde.y < hoechster_punkt(sonde.x, abschnitte[zone].links)
+                      + BERGABSTAND) {
+            neigung = reiseflug_neigung(0.0, sonde.hs);   // anhalten
+            zielstufe = 4;
+            if (sonde.vs < VS_STEIGEN) {
+                zielstufe = 5;                            // steigen
+            }
+        }
+```
+
+Mit der Strecke 0 ist die Sollgeschwindigkeit 0; die Funktion bremst also, gleich in welche Richtung die Sonde fliegt. `--start-x 500 --start-y 1700` landet jetzt nach $204{,}7\,\mathrm{s}$ mit $758\,\mathrm{l}$, `--start-x 6500 --start-y 1200` nach $230{,}5\,\mathrm{s}$ mit $661\,\mathrm{l}$; Szenario 2, 3 und 4 ändern sich nicht. Ohne das Anhalten fliegt die Sonde mit fast $30\,\mathrm{m/s}$ schräg in den Hang, bevor sie hoch genug ist (geprüft: Absturz bei $x = 829\,\mathrm{m}$).
+
+*Level 3:*
+
+```c
+#ifdef DEBUG
+    printf("DEBUG Strecke = %.1f m, hs = %.1f m/s, soll %.1f m/s\n",
+           strecke, hs, hs_soll);
+#endif
+```
+
+Übersetzt wird mit `gcc -std=c17 -Wall -Wextra -DDEBUG …`; ohne die Option enthält das Programm die Ausgabe nicht. Mit `NEIGUNG_REISE` 40 und `HS_REISE` 60 landet die Referenzlösung in Szenario 2 mit $1032\,\mathrm{l}$ (statt 998) und in Szenario 3 mit $1005\,\mathrm{l}$ (statt 917), am Rand der Zone weiter sicher bei $3494\,\mathrm{m}$. Stufe 5 liefert bei $40°$ horizontal $5 \cdot \sin 40° = 3{,}21\,\mathrm{m/s^2}$ und vertikal $5 \cdot \cos 40° - 3{,}711 = +0{,}12\,\mathrm{m/s^2}$; die Höhe ist gerade noch zu halten. Die nötige Verzögerung $0{,}05\,\mathrm{s^{-1}} \cdot 60\,\mathrm{m/s} = 3{,}0\,\mathrm{m/s^2}$ liegt darunter. Mit `HS_LANDEN` 10 bleiben sogar 1070 und 1041 l übrig, die Sonde setzt dann aber mit $9\,\mathrm{m/s}$ seitwärts nur rund $50\,\mathrm{m}$ vor dem Rand der Zone auf.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Ergebnissicherung
+
+Zeigen Sie der Laborbetreuung:
+
+1. Ihr Programm `statusregister` mit der erwarteten Ausgabe, und erklären Sie, was beim Löschen mit `^=` schiefgeht (Frage\ A\ a),
+2. Ihren Reiseflug in Szenario 2 und 3 und den Start am Rand der Zone: Erklären Sie Ihr Verfahren an einer Stelle der Telemetrie, an der die Sonde bremst, Ihre Bedingung für die Landung und einen Parameter mit Begründung (Frage\ B\ a),
+3. die Warnungen in Szenario 1 und die ersten Zeilen der beiden Kontrollstarts, und begründen Sie, welcher Start welche Fehler aufdeckt (Frage\ C\ a).
+
+Ist Ihr Reiseflug noch nicht fertig, zeigen Sie den Stand und die Stelle, an der er von Ihrem Entwurf abweicht. Sie arbeiten zu Hause und in Labor 11 daran weiter.
+
+## Kontrollwerte zur Vorbereitung
+
+Lesen Sie diesen Abschnitt erst, wenn Sie die Handrechnung (Schritt 5) fertig haben.
+
+a) Bei $22°$: Stufe 3 ergibt $a_y = -0{,}93$ und $|a_x| = 1{,}12\,\mathrm{m/s^2}$, Stufe 4 ergibt $a_y \approx 0$ und $|a_x| = 1{,}50\,\mathrm{m/s^2}$, Stufe 5 ergibt $a_y = +0{,}92$ und $|a_x| = 1{,}87\,\mathrm{m/s^2}$. Ohne Neigung ergibt Stufe 4 $a_y = +0{,}29\,\mathrm{m/s^2}$. $a_y$ ist eine Beschleunigung: Bei $a_y \approx 0$ bleibt die Vertikalgeschwindigkeit, wie sie ist.
+b) höchstens rund $42°$
+c) mit $1{,}5\,\mathrm{m/s^2}$: $20\,\mathrm{s}$ und $300\,\mathrm{m}$; bei doppelter Geschwindigkeit $1200\,\mathrm{m}$. `bremsweg(30.0, 4)` liefert $1557\,\mathrm{m}$, denn die Funktion rechnet mit $4 - g$; waagerecht bremst $a_x$ allein.
+d) $325\,\mathrm{m}$; die Sonde setzt bei etwa $3580\,\mathrm{m}$ auf, neben der Zone.
+
+## Kontrollwerte zu Teil C
+
+Lesen Sie diesen Abschnitt erst, wenn Sie Frage C\ a) beantwortet haben. Die ersten Telemetriezeilen der beiden Kontrollstarts enden so:
+
+```{=latex}
+\begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+```
+
+```text
+... | Schub = 0 | RESERVE | SEARCH | x = 3000.0 m | hs = -25.0 m/s | Neigung =   0 | W = 0x03
+... | Schub = 0 | SEARCH | x = 3000.0 m | hs =  20.0 m/s | Neigung =   0 | W = 0x02
+```
+
+```{=latex}
+\endgroup
+```
+
+In der jeweils zweiten Zeile neigt sich Ihre Sonde zum ersten Mal, im ersten Start mit negativer, im zweiten mit positiver Neigung. Ist der Betrag der Neigung dort größer als 10, muss `W` den Wert `0x07` bzw. `0x06` haben, also genau ein Bit mehr als in der ersten Zeile. Beide Flüge enden ohne Landung, meist mit `Treibstoff leer`; geprüft werden hier nur die Warnungen.
+
+## Kontrollwerte zum Entwurf
+
+Lesen Sie diesen Abschnitt erst, wenn Sie die Tabelle der fünf Situationen (Vorbereitung, Schritt 6\ b) ausgefüllt haben.
+
+In Nr. 1, 4 und 5 ist die Neigung negativ, in Nr. 2 positiv. Nr. 3 hängt davon ab, wie schnell Ihre Sonde reisen soll.
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|:-------------|:-------------|:-------------|
+| `Platzhalter: Ersetzen Sie student_control.c …` | eigene `student_control.c` nicht kopiert | Vorbereitung, Schritt 2 |
+| `fatal error: steuerung.h: No such file or directory` | eigene `steuerung.h` aus Labor 9 nicht kopiert | Vorbereitung, Schritt 2 |
+| `'Sondenzustand' has no member named 'neigung'` bzw. `'warnungen'` | Komponente fehlt | Vorbereitung, Schritt 3; Teil C, Schritt 1 |
+| `` undefined reference to `gelaende_hoehe' `` oder `` `bremsweg' `` | Platzhalter `lander_physik.c` nicht durch die eigene Datei ersetzt | Vorbereitung, Schritt 2 |
+| `` undefined reference to `reiseflug_stufe' ``, `` `reiseflug_neigung' `` oder `` `warnungen_bestimmen' `` | Funktion deklariert, aber nicht oder unter anderem Namen definiert | Namen in `steuerung.h` und `student_control.c` vergleichen |
+| `expected ')' before ';' token`, die Meldung zeigt auf eine `#define`-Zeile | Semikolon am Ende von `#define` | Semikolon löschen; `#define` ersetzt Text |
+| `expected expression before '=' token` | `=` in `#define` | nur Name und Wert schreiben |
+| `implicit declaration of function 'fabs'`, unter macOS `call to undeclared library function 'fabs'` | `<math.h>` nicht eingebunden | `#include <math.h>` am Anfang von `student_control.c` |
+| `using integer absolute value function 'abs' …` | `abs` ist für `int`, die Geschwindigkeit ist `double` | `fabs` verwenden |
+| `using floating-point absolute value function 'fabs' …` | die Neigung ist ein `int` | zwei Vergleiche mit `||` verbinden |
+| `label followed by a declaration is a C23 extension` (Clang, etwa unter macOS) | Variable direkt hinter einer `case`-Marke angelegt | vor der `switch`-Anweisung anlegen |
+| `comparisons like 'X<=Y<=Z' do not have their mathematical meaning` | Bereich wie in der Mathematik geschrieben | zwei Vergleiche mit `&&` verbinden (Termin 3) |
+| `unknown type name 'uint8_t'` | `<stdint.h>` fehlt | in `steuerung.h` einbinden, vor der ersten Verwendung |
+| `unused variable 'reserve'` | alte Variable noch vorhanden | in `telemetrie_ausgeben` löschen |
+| `Signal verloren` im Reiseflug, `x` nahe 0 oder 7000 | Neigung in die falsche Richtung oder Strecke mit falschem Vorzeichen | erste Zeile mit `CRUISE` ansehen; Situation 1 der Vorbereitung mit dem Code nachrechnen |
+| `H` steigt im Reiseflug um mehr als $100\,\mathrm{m}$, im Extremfall `Signal verloren` nahe 3000 | Sonde steigt, solange sie gerade steht | Zeilen ohne Neigung ansehen: Ab welcher Steiggeschwindigkeit wählt `reiseflug_stufe` weniger Schub? Handrechnung a) |
+| Sonde schwebt, `Treibstoff leer` nach rund 400 s | Phase `LAND` wird nie erreicht, oder die Neigung bleibt 0 | letzte Zeile mit `CRUISE`: Welcher Teil Ihrer Landebedingung ist nicht erfüllt? Ein Parameter wie `1/4` hat den Wert 0 (Ganzzahldivision, Termin 2); schreiben Sie `1.0/4` |
+| Szenario 0 unterscheidet sich von `vorher_sz0.txt` | Landebedingung in `SEARCH` ist über der Mitte der Zone nicht erfüllt, oder der Regler für `LAND` wurde verändert | erste abweichende Zeile suchen |
+| Szenario 2 und 3 landen, der Start am Rand nicht | Landebedingung am Rand der Zone oder Übergang aus `SEARCH` | Handrechnung d) und Entwurf c) |
+| Anfang der Ausgabe fehlt im Terminal | Blackbox nicht umgeleitet | mit `2>` in eine Datei umleiten |
+| `fc.exe` meldet jede Zeile als verschieden | Dateien verschieden kodiert | beide mit `cmd /c "…"` erzeugen |
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Fehlerbilder zu den Fragen (nur Musterlösung)**
+
+Diese Zeilen beantworten Fragen des Blatts und stehen deshalb nicht in der Fassung für Studierende:
+
+| Symptom | Ursache | Abhilfe |
+|:-------------|:-------------|:-------------|
+| `Akku voll (nochmals)` zeigt `0x07` | mit `^=` gelöscht (Frage\ A\ a) | `&= ~LAEDT` |
+| `VOLL` erscheint nie im Register, keine Meldung | Maske für Bit 8 in `uint8_t` (Frage\ A\ b) | Bitnummer 0 bis 7 |
+| Szenario 2 und 3 landen, der Start am Rand setzt neben der Zone auf | Landebedingung ohne Aufsetzpunkt (Entwurf c) | $x + h_s \cdot \text{Sinkzeit}$ ebenfalls prüfen oder Randabstand verlangen |
+| Start am Rand zeigt in der zweiten Zeile `LAND` | Übergang aus `SEARCH` nicht angepasst | dieselbe Bedingung in beiden Übergängen |
+| Neigung wechselt beim Bremsen alle paar Schritte | nur eine Schaltschwelle (Frage\ B\ d) | Hysterese oder Neigung proportional zur Abweichung |
+| erster Kontrollstart zeigt `W = 0x02` | `=` statt `|=` (Frage\ C\ a) | `|=` |
+| erster Kontrollstart zeigt `W = 0x01` | Betrag der Horizontalgeschwindigkeit fehlt | `fabs` |
+| Kontrollstarts zeigen in der zweiten Zeile `0x03` oder `0x02` | `WARN_NEIGUNG` fehlt, oder der Betrag der Neigung wird nicht geprüft | zwei Vergleiche, Maske für Bit 2 |
+| zweiter Kontrollstart zeigt `0x03` oder `0x00` | `<=` bzw. `>` an der Grenze | Spezifikation: „kleiner als“, „mindestens“ |
+
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Teil A ist das eigenständige Einstiegsprogramm ohne Mars Lander. Es übt das Setzen, Löschen, Umschalten und Prüfen einzelner Bits mit benannten Masken (Lernziele 1 und 2 von Termin 10) und eine Schleife über die Bits eines Registers; der Denkschritt ist die Vorhersage, wann `^=` statt `&= ~` auffällt (a), falls Zeit die Maske für ein Bit, das es im Typ nicht gibt (b). Die Vorbereitung enthält den didaktischen Kern des Labors: die Zerlegung der Beschleunigung einer geneigten Sonde, aus der sich Neigung, Reisegeschwindigkeit und Bremsbeginn ergeben (a bis c), die Frage, wo die Sonde aufsetzt (d), und den eigenen Entwurf mit fünf Situationen als Testfällen auf Papier. Teil B setzt den Entwurf um (Pflichtkern Reiseflug, Übergänge, Parameter als `#define`); der Denkschritt ist die Vorhersage der Wirkung eines Parameters aus der Handrechnung (a), falls Zeit die Zonenwahl nach links (b), der Verbrauch (c), das Flattern (d) und die Grenze von „Höhe halten“ (e). Teil C (Pflichtkern Warnungen) überträgt die Masken aus Teil A in die Steuerung; der Denkschritt ist die Auswahl von Starts, die bestimmte Fehler aufdecken, darunter Randwerte (a; Lernziel 3 von Termin 10), falls Zeit Rundung und Grenze (b) und die Größe der Struktur (c). Teil D übt `int8_t` mit Begrenzung und einen kompakten Datensatz (Level 1), eine Erweiterung um den höchsten Geländepunkt (Level 2) und Abstimmen mit `-DDEBUG` (Level 3).
+
+*Coaching in der Projektwerkstatt:* Das Blatt gibt kein vollständiges Verfahren vor; die Musterlösung ist eines von mehreren geprüften. Gestufte Hilfen für Studierende, die hängen: (1) „Was tut Ihre Sonde in Situation 1, was in Situation 2? Lesen Sie Ihren Code laut.“ Das klärt fast jeden Vorzeichenfehler. (2) „Bauen Sie zuerst nur das Beschleunigen bis zur Reisegeschwindigkeit, dann das Bremsen.“ (3) Als einfachster vollständiger Einstieg die Zonenregel aus der Musterlösung zu Teil B: neben der Zone hinneigen, bis $30\,\mathrm{m/s}$ erreicht sind, über der Zone gegen die Bewegung neigen. Sie genügt für alle Kontrollen und lässt sich später verbessern. (4) Zur Landebedingung: „Wo ist die Sonde in 65 Sekunden?“ Wer ohne Entwurf kommt, sollte zuerst die Situationstabelle ausfüllen (5 min), nicht programmieren. Verweisen Sie auf andere Verfahren nur als Idee; Code darf nicht weitergegeben werden.
+
+*Abgrenzung:* Die Vorlesung zu Termin 10 verwendet ein Ausgangsregister (Motor, Ventil, Leuchtdiode) und die Lüfterstufe nach Temperatur, Übungsblatt 10 ein Steuerregister `0xA5`, das Makro `BIT(n)`, die Warnstufe nach Restbrenndauer, ein 16-Bit-Messwort und das Paritätsbit. Das Labor verwendet stattdessen das Statusregister eines Ladegeräts, eine binäre Ausgabe und die Warnungen der Steuerung; Makros mit Parametern kommen nicht vor. Die Namen der Warnmasken entsprechen der Folie „Bits im Projekt“. Labor 11 wird nicht vorweggenommen: Es gibt kein Testprotokoll und keinen Windausgleich; der Start am Rand der Zone dient hier nur als Kontrolle der Übergänge.
+
+*Pflichtkern und Zeit (Schätzung):* Pflicht sind A (15 min), B (40 min) und C (15 min), zusammen 70 min, und die Ergebnissicherung (10 min). Das füllt die betreute Zeit vollständig und ist mehr als in den übrigen Laboren; Teil C darf deshalb ausdrücklich zu Hause fertig werden; die Einführung (10 min) ist nicht eingerechnet. Die Schätzung setzt voraus, dass Telemetrie, Handrechnung, Entwurf und Parameter aus der Vorbereitung vorliegen (ca. 60 bis 75 min: Paket und Dateien 3 min, Telemetrie erweitern 5 min, Stand prüfen 5 min, Handrechnung 15 min, Entwurf mit Situationstabelle, Übergangstabelle und Parametern 22 min, Lesen 12 min, dazu Reserve). Sie ist länger als in den übrigen Laboren, weil sie den Entwurf enthält; der Kursplan sieht dafür eigene Selbststudienzeit vor. Teil A: Lesen 1,5 min, Masken 1 min, binäre Ausgabe 4 min, `fehler_melden` 1,5 min, Anweisungen in `main` 3 min, Übersetzen, Fehler beheben und Vergleich 2 min, Frage a) 2 min. Teil B: Nachschlagen 1 min, `reiseflug_stufe` 2 min, `reiseflug_neigung` mit Situationen 8 min, Zweig `CRUISE` 3 min, Landebedingung und Übergänge 4 min, Übersetzungsfehler 3 min, Szenario 0 mit Vergleich 1,5 min, drei Reiseflüge mit fünf Kontrollen 5 min, Fehlersuche und Nachbessern 7,5 min, Parameter mit Vorhersage und Lauf 5 min. Teil C: `steuerung.h` 3 min, Funktion 4 min, Einbauen 2 min, Übersetzungsfehler 1,5 min, Vorhersage a) 2 min, Läufe und Vergleich 2,5 min. „Falls Zeit“ sind A b), Szenario 1 im Vergleich von Teil B, B b) bis e), C b) und c). Eine unabhängige Prüfung schätzte die erste Fassung auf 75 bis 83 min Pflicht (Teil B 42 bis 47 min) und 60 bis 70 min Vorbereitung; die Angaben sind seitdem erhöht. Die Streuung hängt vor allem am Entwurf. Deshalb liegen Telemetriefelder und Deklarationen bereit, die Umgebung der beiden Funktionen ist im Text beschrieben, und Handrechnung, Situationstabelle und Parameter sind in die Vorbereitung verlegt. Reicht die Zeit nicht, hat der Reiseflug Vorrang: Teil C ist unabhängig davon und kann ganz ins Selbststudium, danach Schritt 7 von Teil B. Prüfen Sie in der Einführung, ob alle einen Entwurf auf Papier und ihre eigenen Dateien haben. Die meisten Fragen erwarten wir beim Vorzeichen der Neigung und beim Start am Rand der Zone. Kalibrieren Sie die Schätzung nach dem ersten Durchgang.
+
+*Entscheidungen:* **Verfahren der Referenzlösung.** Sollgeschwindigkeit proportional zur Strecke mit einer Neigung proportional zur Abweichung braucht zwei Rechenzeilen und keine Fallunterscheidung, behandelt Starts in die falsche Richtung und über der Zone mit und flattert nicht. Verworfen wurden drei feste Neigungen ohne Hysterese (flattert, 210 Wechsel in Szenario 2) und der Referenzregler `regler_ausbau.c` (Neigung aus `atan2`, Sicherheitshöhe, Bremsprofil; für die Studierenden zu umfangreich). **Neigung $22°$** ist das Ergebnis der Handrechnung, nicht das Optimum: Mit $40°$ und $60\,\mathrm{m/s}$ ist die Steuerung schneller und etwas robuster (Level 3), die Höhe hält dann aber nur noch Stufe 5. **Höhe halten über die Vertikalgeschwindigkeit** statt über eine Sollhöhe: Die Höhe weicht um einige zehn Meter ab, dafür genügen drei Zeilen. Innerhalb der Toleranz steigt die aufrechte Sonde mit bis zu $0{,}5\,\mathrm{m/s}$ weiter; mit `VS_TOLERANZ` 0.1 bleibt die Höhe in Szenario 2 zwischen 2698 und $2703\,\mathrm{m}$. **`SEARCH` → `LAND` und `CRUISE` → `LAND` mit derselben Bedingung.** Damit entfällt der in Labor 9 benannte Mangel, dass die Horizontalgeschwindigkeit nicht zählt; Szenario 0 und 1 bleiben Zeile für Zeile gleich, weil die Bedingung dort sofort erfüllt ist. `LAND` hat weiterhin keinen Rückweg und regelt nur senkrecht; ohne Wind ist das ausreichend, weil sich die Horizontalgeschwindigkeit in `LAND` nicht ändert. **Aufsetzpunkt statt fester Randabstand:** Die Vorausberechnung mit der abgeschätzten Sinkzeit ist eine Zeile und deckt breite und schmale Zonen ab. **Telemetrie.** Weite, Horizontalgeschwindigkeit und Neigung sind neue Felder hinter der Phase, `W` steht am Ende; alle früheren Felder bleiben an ihrer Stelle (Leitlinie „Feste Telemetriezeile“). `RESERVE` bleibt als Text erhalten, richtet sich aber nach dem Bit `WARN_RESERVE`; so wird nichts zurückgenommen, und Text und Maske können sich nicht widersprechen. Die Felder kommen in der Vorbereitung dazu, damit die Dateien `vorher_…` sie schon enthalten und der Vergleich in Teil B scharf bleibt. **Bedeutung der Warnungen:** `WARN_TEMPO` und `WARN_NEIGUNG` heißen „So dürfte die Sonde jetzt nicht aufsetzen“, mit den Grenzen der Engine und einer eigenen für die Neigung; `WARN_RESERVE` ist die bisherige Reservegrenze; das Blatt nennt die $10°$ als Festlegung. **Signaturen als Vorschlag:** Zwei reine Rechenfunktionen machen das Verfahren einzeln prüfbar (Vorarbeit für Labor 11); Studierende mit einer Hysterese ergänzen einen Parameter. Das Blatt sagt ausdrücklich, dass die Aufteilung frei ist. **Kein Aufholstand:** wie in Labor 9 zwei Platzhalter und eine Textdatei; diese enthält Telemetriezeilen und Deklarationen, aber kein Verfahren. **Bewertung:** Das Blatt verweist auf Labor 9 und nennt keine neuen Kriterien.
+
+*Robustheit der Referenzlösung:* Raster eigener Startzustände mit $x$ von 250 bis $6750\,\mathrm{m}$ (Schritt 250), Höhe 1000, 1500, 2000, 2400, 2700 und $2900\,\mathrm{m}$, Horizontalgeschwindigkeit −60, −40, −20, −10, −5, 0, 5, 10, 20, 40 und $60\,\mathrm{m/s}$, $v_s = 0$, mindestens $50\,\mathrm{m}$ über dem Gelände; Anteil der Landungen:
+
+| Gelände, Tank | Starts | Labor 9 | Labor 10 | mit Level 2 |
+|:----------------|---:|---:|---:|---:|
+| Standard, 1500 l | 1518 | 8,8 % | 89,6 % | 94,9 % |
+| Standard, 800 l | 1518 | 8,8 % | 86,3 % | 90,3 % |
+| Standard, 500 l | 1518 | 8,8 % | 44,7 % | 44,7 % |
+| Szenario 4, 1500 l | 1672 | 14,0 % | 88,9 % | 94,4 % |
+| Szenario 4, 500 l | 1672 | 14,0 % | 67,6 % | 69,3 % |
+
+Die 158 Fehlschläge im ersten Feld der Spalte „Labor 10“ sind 57-mal `Signal verloren` (Start mit 40 oder $60\,\mathrm{m/s}$ nahe am Rand der Welt nach außen; der Bremsweg von 533 bzw. $1200\,\mathrm{m}$ ist länger als der Platz) und 101-mal ein Aufprall am Gelände, weil die Sonde höchstens so hoch startet wie der höchste Punkt auf ihrer Strecke (37-mal tiefer, 64-mal genau gleich hoch; beim Anfahren sinkt sie einige Meter). Mit $800\,\mathrm{l}$ kommen 50 Flüge mit leerem Tank dazu, meist aus großer Entfernung, mit $500\,\mathrm{l}$ wird das zum häufigsten Grund. Unter milderen Bedingungen ($x$ von 500 bis $6500\,\mathrm{m}$, Höhe 2100 bis $2900\,\mathrm{m}$, höchstens $30\,\mathrm{m/s}$ seitwärts, $v_s = 0$) landen mit $1500\,\mathrm{l}$ alle $2 \cdot 7137$ Starts in beiden Geländen, mit $800\,\mathrm{l}$ 98,8 % bzw. 100 %. Eine senkrechte Startgeschwindigkeit von $-50\,\mathrm{m/s}$ senkt die Quote in einem gröberen Raster (Horizontalgeschwindigkeit in Schritten von $20\,\mathrm{m/s}$, 966 Starts) von 86,7 auf 58,4 %: Geneigt um $22°$ braucht die Sonde mit Stufe 5 rund $1350\,\mathrm{m}$, um den Fall abzufangen, aufrecht nur $970\,\mathrm{m}$. Eine naheliegende Verbesserung ist, erst den Fall zu bremsen und sich danach zu neigen. Die beiden anderen Verfahren der Musterlösung liegen im ersten Raster bei 90,0 %. Szenario 5 (Wind) landet mit der Referenzlösung ebenfalls (142,3 s, $x = 2579\,\mathrm{m}$, $-14{,}8\,\mathrm{m/s}$, 989 l), aber nur mit wenig Reserve: In `LAND` treibt der Wind die Sonde ungeregelt; das ist Thema von Labor 11. Für das Testat heißt das: Mit $1500\,\mathrm{l}$, Starthöhen über den Bergen bis etwa $2900\,\mathrm{m}$ und ohne Steiggeschwindigkeit sind Startzustände in fast der ganzen Welt fair. Darüber endet der Reiseflug häufig mit `Signal verloren`, weil die aufrechte Sonde innerhalb der Toleranz weitersteigt; tiefe Starts hinter einem Berg und knapper Treibstoff trennen einfache von ausgearbeiteten Entwürfen.
+
+*Was sich gegenüber Labor 9 ändert:* Szenario 0 und 1: nichts außer den vier neuen Feldern (Landung nach 64,7 s mit 1286 bzw. 86 l). Szenario 2, 3 und 4: bisher Absturz, jetzt Landung. Starts über der Zone mit mindestens $5\,\mathrm{m/s}$ seitwärts oder einem Aufsetzpunkt außerhalb gehen jetzt über `CRUISE`; das kostet Treibstoff. Bei sehr knappem Tank kann deshalb ein Start scheitern, der in Labor 9 gelang, etwa `--start-hs 7 --treibstoff 220` (Labor 9 landet mit 6 l Rest, jetzt `Treibstoff leer` kurz vor dem Boden).
+
+*Grenzen der Kontrollen:* Die Zahlen des Reiseflugs hängen vom Verfahren ab; das Blatt nennt deshalb Bedingungen statt erwarteter Ausgaben. Der Start `--start-x 3400 --start-hs 15` ist die schärfste Kontrolle: Nur er deckt einen unveränderten Übergang aus `SEARCH` und, ab etwa $1\,\mathrm{m/s}$ Schwelle, eine Landebedingung ohne Aufsetzpunkt auf; bei kleineren Schwellen hilft `--start-x 3490 --start-hs 1`; bei einer in `LAND` stehen gebliebenen Neigung stürzt ebenfalls nur er ab, sie fällt aber auch an der Kontrolle der Neigung in `LAND` auf. Diese Kontrolle lässt eine absichtliche Seitenregelung in `LAND` zu; fragen Sie dann nach, was sie tut. Ob ein Verfahren auch bei Starts in die falsche Richtung funktioniert, prüft nur Situation 5 auf Papier. Eine Neigung über $42°$ fällt mit den Verfahren der Musterlösung nicht auf, weil sie nur kurz voll geneigt fliegen (Frage\ B\ a); ohne Begrenzung der Reisegeschwindigkeit sinkt die Sonde deutlich, und die Kontrolle von `H` zeigt es. `WARN_NEIGUNG` prüft die jeweils zweite Zeile der Kontrollstarts, den genauen Grenzwert von $10°$ prüft keine Kontrolle. Startet die Sonde außerhalb der im Raster betrachteten Zustände, etwa mit Wind, sagen die Quoten nichts aus.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, dem Pflichtstand von Labor 9 (Referenzlösung von Labor 9), den Zwischenständen nach der Vorbereitung und nach Teil B, den beiden anderen Verfahren und dem Verfahren mit drei Neigungen sowie den genannten Fehlerfassungen (Teil A: 16 Varianten; Teil B: 18; Teil C: 8). Verglichen wurde Byte für Byte: Labor 9 gegen den Stand nach der Vorbereitung ohne die neuen Felder (Szenario 0 bis 5), Vorbereitung gegen Teil B (Szenario 0 und 1, auch die Blackbox), Teil B gegen Teil C ohne `W` (Szenario 0 bis 5). Die Raster rechnete ein Prüfprogramm außerhalb des Pakets, das die unveränderte Engine einbindet und `run_simulation` direkt aufruft. Der Build prüft über `lab.json` Startcode und Referenzlösung: `statusregister.c` übersetzt und gestartet, Lander übersetzt und in Szenario 0 bis 4, am Rand der Zone, mit `--treibstoff 90 --start-hs -25` und mit `--treibstoff 0` gestartet, jeweils mit `-std=c17 -Wall -Wextra -Werror -pedantic` und Rückgabewert 0. Startcode, Referenzlösung und die Zusatzlösungen übersetzen mit GCC 13.3 und Clang 18 ohne Meldung, die Referenzlösung läuft ohne Befund mit `-fsanitize=address,undefined`; die Windows-Übersetzung wurde mit MinGW-GCC 13 kontrolliert, ausgeführt wurde der Code unter Windows nicht. Die Umleitungen mit `cmd /c` folgen Labor 8 und 9. Die Meldungen von GCC 13.3, Clang 18 und des Linkers sind wörtlich zitiert. macOS ist nicht geprüft.
+
+*Begriffe:* Das Blatt verwendet Bitmaske, Bitoperator, setzen, löschen, umschalten und prüfen, `#define`, Randwert und Kontrollausgabe wie Termin 10 und das Kursglossar, Phase, Übergang, Aktion, Übergangstabelle, ebener Abschnitt und Landezone wie Labor 9, Bremsweg (Labor 5), Hysterese und Flattern (Labor 3), Schubrampe (Labor 7), Sondenzustand und Blackbox (Labor 8). Neu und lokal erklärt sind Statusregister, Neigung mit Vorzeichen, Reiseflug, Strecke zum Ziel (mit Vorzeichen), Reisegeschwindigkeit, Sollgeschwindigkeit, Aufsetzpunkt, Abstimmparameter und Warnung als Bit; „Sinkzeit“ kommt nur in der Musterlösung vor.
+:::
