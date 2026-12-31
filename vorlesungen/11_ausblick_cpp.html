@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 11 · Ausblick OOP (C++)</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 11 · Ausblick OOP (C++)</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="ein-tank-mit-100-litern" class="slide level2">
+<h2>Ein Tank mit −100 Litern</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a>Sondenzustand sonde <span class="op">=</span> <span class="op">{.</span>y <span class="op">=</span> <span class="fl">2700.0</span><span class="op">,</span> <span class="op">.</span>fuel <span class="op">=</span> <span class="dv">1500</span><span class="op">};</span></span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a>sonde<span class="op">.</span>fuel <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Was sagt der Compiler dazu?</li>
+<li>Wie ließe sich verhindern, dass der Treibstoff <strong>jemals</strong> negativ wird, und zwar durch die Sprache statt durch Disziplin?</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 10 in QuizAcademy (10&nbsp;min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Austausch mit der Nachbarin oder dem Nachbarn und Sammeln der Vorschläge an der Tafel. Lösen Sie noch nicht auf; die Auflösung folgt nach Übung A.</p>
+<p>Den Typ <code>Sondenzustand</code> haben Sie in Labor 8 angelegt. Die erste Teilfrage ist schnell beantwortet: Der Compiler sagt nichts. −100 ist ein gültiger Wert für einen <code>int</code>, und dass <code>fuel</code> ein Tankinhalt ist, weiß er nicht. GCC 13.3 übersetzt die Zeile mit <code>-Wall -Wextra</code> ohne Meldung.</p>
+<p>Zur zweiten Teilfrage sind drei Vorschläge erwartbar. Der erste lautet: „Vor jeder Zuweisung mit <code>if</code> prüfen.“ Das hilft, solange es niemand vergisst; es ist genau die Disziplin, auf die wir uns nicht verlassen wollen. Der zweite lautet: „<code>fuel</code> als <code>unsigned int</code> anlegen.“ Damit gibt es keine negativen Werte mehr, das Problem wird aber nur verschoben. Zieht man von 50 Litern 100 ab, entsteht nicht −50, sondern 4&nbsp;294&nbsp;967&nbsp;246 (mit GCC 13.3 bei 32 Bit nachgeprüft), und auch dazu schweigt der Compiler. Der dritte lautet: „Nur eine Funktion darf den Tank ändern, und die prüft.“ Dieser Vorschlag trifft den Kern. In C kann man ihn aber umgehen, denn jede Funktion, die die Struktur kennt, darf ihre Komponenten beschreiben. Was fehlt, ist eine Sperre, die der Compiler überwacht. Dafür brauchen wir ein neues Sprachmittel.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 66%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Leitfrage</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Von der Struktur zur Klasse</td>
+<td>Wie gehören Daten und Funktionen zusammen?</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Kapselung</td>
+<td>Wie schützt ein Objekt seinen Zustand?</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>C++ im Projekt</td>
+<td>Was brächte das für den Mars Lander?</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>Roter Faden: <strong>… → Qualität und Hardwarenähe → Ausblick C++ → Wiederholung</strong></p>
+<aside class="notes">
+<p>Bisher haben Sie in C programmiert, und dabei bleibt es in den Laboren und im Entwurf. Heute geht der Blick über C hinaus. Sie lernen die Grundidee der objektorientierten Programmierung (OOP) an der Sprache C++ kennen, die aus C entstanden ist. Vieles wird Ihnen vertraut vorkommen, denn eine Klasse ist im Kern eine Struktur aus Termin 8, zu der Funktionen gehören.</p>
+<p>Im ersten Abschnitt entsteht aus einer Struktur und den zugehörigen Funktionen eine Klasse. Im zweiten geht es um den eigentlichen Gewinn, die Kapselung: Ein Objekt schützt seine Daten so, dass ein ungültiger Zustand gar nicht erst entstehen kann. Danach übertragen Sie in Übung A einen Tank in eine Klasse, und wir lösen die Einstiegsfrage auf. Der dritte Abschnitt wendet die Idee auf Ihr Projekt an, zeigt, was die Simulation schon heute vor Ihrer Steuerung verbirgt, und wirft einen Blick auf weitere Möglichkeiten von C++. In Übung B entscheiden Sie, welche Teile der Simulation verborgen sein sollten.</p>
+<p><em>Zeitplan (135&nbsp;min):</em> Quiz 10, Einstiegsfrage 10, Lernweg und Lernziele 4, Von der Struktur zur Klasse mit Kurzfrage 20, Kapselung mit Kurzfrage 27, Übung A 20, Auflösung und Kapselung in C 6, C++ im Projekt 18, Übung B 15, Abschluss 5&nbsp;min. <em>Zeitreserve:</em> Wird die Zeit knapp, zeigen Sie „Kapselung in C“ und „Vererbung: ein Ausblick“ nur kurz und verweisen auf das Handout.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-11-lernziele" class="slide level2">
+<h2>Termin 11: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>den Unterschied zwischen einer C-Struktur und einer C++-Klasse mit privaten Daten und öffentlichen Methoden erklären,</li>
+<li>eine kleine Struktur mit ihren Funktionen in eine Klasse übertragen,</li>
+<li>an einem Beispiel begründen, wie Kapselung ungültige Zustände verhindert.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel ist Verstehen: Sie sollen in eigenen Worten sagen können, was eine Klasse gegenüber einer Struktur leistet und was nicht. Das zweite ist eine kleine Fertigkeit, die Sie auf Papier üben. Es genügt eine Skizze in C++; Sie müssen die Sprache nicht beherrschen.</p>
+<p>Das dritte Lernziel ist das wichtigste. Hinter der Kapselung steht eine Begründung, die ohne eine einzige Zeile C++ auskommt: Wenn ein Objekt in einem gültigen Zustand beginnt und jede erlaubte Änderung einen gültigen Zustand hinterlässt, dann ist es immer gültig. Diese Art zu argumentieren kennen Sie von der Schleifeninvariante aus Termin 9. Sie hilft auch dort, wo Sie weiter in C programmieren, denn sie sagt Ihnen, welche Stellen eines Programms Sie prüfen müssen und welche nicht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="von-der-struktur-zur-klasse" class="slide level2">
+<h2>Von der Struktur zur Klasse</h2>
+<p><strong>Bisher:</strong> Eine Struktur bündelt Daten (Termin 8), Funktionen erhalten sie über einen Zeiger.</p>
+<p><strong>Jetzt:</strong> Eine Klasse bündelt Daten und Funktionen. Was ändert sich dadurch?</p>
+<aside class="notes">
+<p>In Termin 8 haben Sie Werte, die zusammengehören, zu einer Struktur zusammengefasst. In Labor 8 wurde daraus der Sondenzustand, und Funktionen wie <code>telemetrie_ausgeben</code> erhalten ihn über einen Zeiger. Daten und Funktionen gehören dort inhaltlich zusammen, aber das steht nirgends im Programm. Es ergibt sich nur aus Namen und Kommentaren.</p>
+<p>Dieser Abschnitt beginnt mit einem Beispiel in C, an dem Sie sehen, wo diese lose Verbindung versagt. Danach folgt der Schritt nach C++: Zuerst ein kurzer Überblick, was gleich bleibt, dann die Begriffe Klasse und Objekt und schließlich die erste eigene Klasse. Als Beispiel dient ein Netzgerät, wie es auf jedem Labortisch steht. Es merkt sich eine eingestellte Spannung und darf seine Höchstspannung nicht überschreiten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-netzgerät-in-c" class="slide level2">
+<h2>Ein Netzgerät in C</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb2-2"><a aria-label="2"></a>    <span class="dt">double</span> u_soll<span class="op">;</span>   <span class="co">// eingestellt, in V</span></span>
+<span id="cb2-3"><a aria-label="3"></a>    <span class="dt">double</span> u_max<span class="op">;</span>    <span class="co">// Höchstwert, in V</span></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="op">}</span> Netzgeraet<span class="op">;</span>        <span class="co">// Regel: 0 &lt;= u_soll &lt;= u_max</span></span>
+<span id="cb2-5"><a aria-label="5"></a></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="dt">void</span> ng_einstellen<span class="op">(</span>Netzgeraet <span class="op">*</span>g<span class="op">,</span> <span class="dt">double</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-7"><a aria-label="7"></a>    <span class="cf">if</span> <span class="op">(</span>u <span class="op">&gt;=</span> <span class="fl">0.0</span> <span class="op">&amp;&amp;</span> u <span class="op">&lt;=</span> g<span class="op">-&gt;</span>u_max<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-8"><a aria-label="8"></a>        g<span class="op">-&gt;</span>u_soll <span class="op">=</span> u<span class="op">;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>ng_einstellen(&amp;g, 500.0);</code> ändert nichts: Die Funktion prüft.</li>
+</ul>
+<aside class="notes">
+<p>Die Struktur beschreibt ein einstellbares Netzgerät mit zwei Werten: der eingestellten Spannung und der Höchstspannung, die das Gerät liefern kann. Es ist ein vereinfachtes Lehrbeispiel; ein echtes Gerät hätte auch eine Strombegrenzung. Zwischen den beiden Werten besteht eine Regel: Die eingestellte Spannung liegt immer zwischen 0 und der Höchstspannung.</p>
+<p>Die Funktion <code>ng_einstellen</code> achtet auf diese Regel. Sie erhält das Gerät über einen Zeiger, weil sie es ändern soll (Termin 8), und übernimmt die neue Spannung nur, wenn sie im erlaubten Bereich liegt. Sonst bleibt der alte Wert stehen. Ist <code>g</code> ein Gerät mit 30&nbsp;V Höchstspannung, hat der Aufruf mit 500&nbsp;V keine Wirkung.</p>
+<p>So weit ist das vorbildliches C. Die Regel steht im Kommentar, und eine Funktion setzt sie durch. Die Frage ist, ob das genügt. Überlegen Sie kurz, bevor Sie weiterblättern: Auf welchen Wegen kann ein Programm ein <code>Netzgeraet</code> in einen verbotenen Zustand bringen, obwohl <code>ng_einstellen</code> richtig ist?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="drei-wege-an-der-regel-vorbei" class="slide level2">
+<h2>Drei Wege an der Regel vorbei</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Folge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.5em"><code>g.u_soll = 500.0;</code></span></td>
+<td>Wert außerhalb des Bereichs</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.5em"><code>g.u_max = 1000.0;</code></span></td>
+<td>Jetzt nimmt auch die Funktion 500&nbsp;V an.</td>
+</tr>
+<tr class="odd">
+<td><span style="font-size:1.5em"><code>Netzgeraet h;</code></span></td>
+<td><span style="font-size:1.5em"><code>ng_einstellen(&amp;h, 5.0)</code></span> rechnet mit unbestimmten Werten.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>GCC 13.3 übersetzt alle drei mit <code>-Wall -Wextra</code> ohne Meldung.</li>
+<li>Die Regel gilt nur, solange sich alle daran halten.</li>
+</ul>
+<aside class="notes">
+<p>Der erste Weg ist der direkte. Wer die Struktur kennt, darf jede Komponente beschreiben, von jeder Stelle des Programms aus. Die prüfende Funktion wird dabei gar nicht gefragt. Der zweite Weg ist hinterhältiger: Verändert wird nicht die Spannung, sondern die Grenze. Danach arbeitet <code>ng_einstellen</code> weiterhin fehlerfrei, vergleicht aber mit dem falschen Höchstwert. Der dritte Weg braucht nicht einmal eine falsche Zuweisung. Eine lokale Strukturvariable ohne Initialisierung enthält unbestimmte Werte (Termin 8). Übergibt man <code>&amp;h</code> danach an <code>ng_einstellen</code>, vergleicht die Funktion mit einem zufälligen Höchstwert, und auch das meldet GCC nicht. Liest man <code>h.u_soll</code> dagegen direkt, warnt GCC wie in Termin 2 mit <code>'h.u_soll' is used uninitialized</code>. Geht nur die Adresse an eine Funktion, bleibt der Fehler unbemerkt.</p>
+<p>In einem Programm mit hundert Zeilen findet man solche Stellen durch Lesen. In einem Steuergerät mit hunderttausend Zeilen und mehreren Teams nicht mehr. Zeigt die Anzeige plötzlich 500&nbsp;V, kommt jede Zeile des ganzen Programms als Ursache infrage, die ein <code>Netzgeraet</code> in die Hand bekommt. Der eigentliche Schaden ist also nicht der eine falsche Wert, sondern die Größe des Bereichs, in dem man suchen muss.</p>
+<p>Wünschenswert wäre, dass allein die Funktionen, die zum Netzgerät gehören, seine Daten ändern dürfen, und dass der Compiler darüber wacht. Dazu muss er wissen, welche Funktionen dazugehören. Genau diese Zuordnung stellt eine Klasse her.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="von-c-zu-c" class="slide level2">
+<h2>Von C zu C++</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 35%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>In C</th>
+<th>In C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Übersetzen</td>
+<td><span style="font-size:1.4em"><code>gcc -std=c17 geraet.c</code></span></td>
+<td><span style="font-size:1.4em"><code>g++ -std=c++17 geraet.cpp</code></span></td>
+</tr>
+<tr class="even">
+<td>Header</td>
+<td><span style="font-size:1.4em"><code>#include &lt;stdio.h&gt;</code></span></td>
+<td><span style="font-size:1.4em"><code>#include &lt;cstdio&gt;</code></span></td>
+</tr>
+<tr class="odd">
+<td>Wahrheitswerte</td>
+<td>mit <span style="font-size:1.4em"><code>&lt;stdbool.h&gt;</code></span></td>
+<td><span style="font-size:1.4em"><code>bool</code></span> eingebaut</td>
+</tr>
+<tr class="even">
+<td>Struktur</td>
+<td>mit <span style="font-size:1.4em"><code>typedef</code></span></td>
+<td>Name genügt</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Unverändert: Operatoren, <code>if</code>, Schleifen, Funktionen, Arrays, Zeiger</li>
+<li>Neu: Klassen</li>
+</ul>
+<aside class="notes">
+<p>C++ entstand ab 1979 bei den Bell Labs, als Bjarne Stroustrup C um Klassen erweiterte; der erste Name lautete „C with Classes“. Deshalb können Sie den größten Teil eines C++-Programms bereits lesen. Ausdrücke, Verzweigungen, Schleifen, Funktionen, Arrays und Zeiger funktionieren so, wie Sie es gelernt haben.</p>
+<p>Die Tabelle nennt die Unterschiede, die Ihnen sofort begegnen. Quelldateien enden üblicherweise auf <code>.cpp</code>, übersetzt wird mit <code>g++</code>. Wir verwenden den Standard C++17 und wie bisher <code>-Wall -Wextra</code>. <code>g++</code> ist in w64devkit unter Windows enthalten; unter macOS gehört es zu den Command Line Tools, ruft dort allerdings Clang auf; unter Linux heißt das Paket meist <code>g++</code>. Die bekannten Header haben in C++ Namen mit einem vorangestellten <code>c</code> und ohne <code>.h</code>, die Funktionen darin bleiben gleich, auch <code>printf</code>. Den Typ <code>bool</code> mit <code>true</code> und <code>false</code> kennen Sie aus Termin 3; in C++ gehört er zur Sprache. Nach <code>struct Punkt { … };</code> kann man sofort <code>Punkt p;</code> schreiben.</p>
+<p>Eine Warnung zum Schluss: C++ ist keine reine Obermenge von C. Manches gültige C-Programm lehnt ein C++-Compiler ab, etwa eine Variable mit dem Namen <code>class</code>, weil das dort ein Schlüsselwort ist. Übersetzen Sie Ihre Laborprogramme deshalb weiterhin mit <code>gcc</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="klasse-und-objekt" class="slide level2">
+<h2>Klasse und Objekt</h2>
+<p><img data-src="../assets/images/klasse_objekte.png" style="width:100.0%" alt="Links, rot umrandet, die Klasse Netzgeraet als Bauplan mit drei Feldern: Name, Attribute u_soll und u_max vom Typ double, Methoden einstellen(u) und spannung(). Zwei Pfeile führen nach rechts zu zwei Objekten. Objekt labor hat u_soll = 12.0 und u_max = 30.0, Objekt usb hat u_soll = 5.0 und u_max = 5.0."></p>
+<ul>
+<li>Attribute: die Daten · Methoden: die Funktionen, die dazugehören</li>
+</ul>
+<aside class="notes">
+<p>Eine Klasse beschreibt, welche Daten ein Ding hat und was man mit ihm tun kann. Sie ist ein Bauplan und belegt selbst noch keinen Speicher. Ein Objekt ist ein konkretes Exemplar nach diesem Bauplan. In Termin 7 stand das Wort allgemeiner für jeden Speicherbereich, der einen Wert aufnehmen kann, etwa eine Variable; heute ist immer das Exemplar einer Klasse gemeint. In der Abbildung gibt es eine Klasse <code>Netzgeraet</code> und zwei Objekte: das Laborgerät mit 30&nbsp;V Höchstspannung und das USB-Netzteil mit 5&nbsp;V. Das Verhältnis kennen Sie schon. <code>struct Sonde</code> war der Typ, <code>a</code> und <code>b</code> waren die Variablen (Termin 8).</p>
+<p>Die Daten eines Objekts heißen Attribute; in C hießen sie Komponenten, in der C++-Literatur auch Datenelemente (englisch <em>data members</em>). Jedes Objekt hat seine eigenen Attributwerte. Die Funktionen, die zur Klasse gehören, heißen Methoden oder Elementfunktionen (englisch <em>member functions</em>). Sie sind im Programm nur einmal vorhanden, arbeiten aber jeweils mit den Attributen des Objekts, für das sie aufgerufen werden.</p>
+<p>Das Kästchen mit den drei Feldern Name, Attribute und Methoden ist die übliche Darstellung einer Klasse in der Modellierungssprache UML (<em>Unified Modeling Language</em>). In dieser Sprache steht der Typ hinter dem Namen, <code>u_soll : double</code>. Ebenso liest man <code>labor : Netzgeraet</code> als „Objekt <code>labor</code> der Klasse <code>Netzgeraet</code>“. Die Pfeile führen von der Klasse zu den Objekten, die nach diesem Bauplan angelegt sind. Zwei Einzelheiten im Bild kommen erst im Abschnitt Kapselung hinzu: die Methode <code>spannung()</code> und ein eigener Höchstwert für jedes Gerät. Man kann eine Klasse damit entwerfen, bevor man sich für eine Programmiersprache entscheidet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eine-klasse-mit-einer-methode" class="slide level2">
+<h2>Eine Klasse mit einer Methode</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a aria-label="1"></a><span class="kw">class</span> Netzgeraet <span class="op">{</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="kw">public</span><span class="op">:</span>                           <span class="co">// von außen erreichbar</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="dt">double</span> u_soll <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span>          <span class="co">// Attribut, in V</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="dt">double</span> u_max <span class="op">=</span> <span class="fl">30.0</span><span class="op">;</span>          <span class="co">// Attribut, in V</span></span>
+<span id="cb3-5"><a aria-label="5"></a></span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="dt">void</span> einstellen<span class="op">(</span><span class="dt">double</span> u<span class="op">)</span> <span class="op">{</span>   <span class="co">// Methode</span></span>
+<span id="cb3-7"><a aria-label="7"></a>        <span class="cf">if</span> <span class="op">(</span>u <span class="op">&gt;=</span> <span class="fl">0.0</span> <span class="op">&amp;&amp;</span> u <span class="op">&lt;=</span> u_max<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-8"><a aria-label="8"></a>            u_soll <span class="op">=</span> u<span class="op">;</span></span>
+<span id="cb3-9"><a aria-label="9"></a>        <span class="op">}</span></span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="op">}</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="op">};</span>                                <span class="co">// Semikolon nötig</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Die Methode steht in der Klasse und braucht keinen Zeiger.</li>
+</ul>
+<aside class="notes">
+<p>Das ist dasselbe Netzgerät wie vorhin, jetzt in C++. Die Definition beginnt mit <code>class</code> und dem Namen und endet wie bei einer Struktur mit einem Semikolon. Darin stehen zwei Attribute und eine Methode. Neu ist, dass man Attributen gleich einen Startwert geben kann; jedes neue Netzgerät beginnt hier mit 0&nbsp;V und einem Höchstwert von 30&nbsp;V.</p>
+<p>Vergleichen Sie die Methode mit der Funktion <code>ng_einstellen</code>. Der erste Parameter, der Zeiger auf das Gerät, ist verschwunden, und aus <code>g-&gt;u_soll</code> wurde schlicht <code>u_soll</code>. In einer Methode sind die Attribute des eigenen Objekts direkt unter ihrem Namen erreichbar. Auch das Präfix <code>ng_</code> ist überflüssig, denn <code>einstellen</code> gehört erkennbar zur Klasse. Eine andere Klasse darf eine Methode mit demselben Namen haben.</p>
+<p>Das Wort <code>public</code> bedeutet: Alles, was darunter steht, ist von außerhalb der Klasse erreichbar. Mit dem Schutz der Daten sind wir also noch nicht weiter als in C, denn <code>u_soll</code> lässt sich nach wie vor überall beschreiben. Das ändern wir im nächsten Abschnitt. Vorher üben wir, mit Objekten umzugehen. Der Code auf dieser und den folgenden Folien ist mit GCC 13.3 (<code>g++ -std=c++17 -Wall -Wextra</code>) und Clang 18 übersetzt und ausgeführt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="objekte-anlegen-methoden-aufrufen" class="slide level2">
+<h2>Objekte anlegen, Methoden aufrufen</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a aria-label="1"></a>Netzgeraet a<span class="op">;</span></span>
+<span id="cb4-2"><a aria-label="2"></a>Netzgeraet b<span class="op">;</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>a<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">12.0</span><span class="op">);</span></span>
+<span id="cb4-5"><a aria-label="5"></a>b<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">5.0</span><span class="op">);</span></span>
+<span id="cb4-6"><a aria-label="6"></a>b<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">40.0</span><span class="op">);</span>      <span class="co">// abgelehnt, bleibt bei 5.0</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>In C</th>
+<th>In C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.5em"><code>ng_einstellen(&amp;a, 12.0);</code></span></td>
+<td><span style="font-size:1.5em"><code>a.einstellen(12.0);</code></span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Vor dem Punkt steht das Objekt, mit dem die Methode arbeitet.</li>
+</ul>
+<aside class="notes">
+<p>Ein Objekt legt man an wie jede andere Variable: Typ, Name, Semikolon. Danach ruft man seine Methoden mit dem Punktoperator auf, den Sie von den Komponenten einer Struktur kennen. <code>a.einstellen(12.0)</code> liest sich wie ein Auftrag: Gerät <code>a</code>, stell 12&nbsp;V ein.</p>
+<p>Woher weiß die Methode, wessen <code>u_soll</code> sie ändern soll? Sie arbeitet immer mit dem Objekt, das vor dem Punkt steht. Beim ersten Aufruf ist das <code>a</code>, beim zweiten <code>b</code>. Der Compiler übergibt dafür unsichtbar die Adresse des Objekts, sodass im Hintergrund dasselbe geschieht wie bei <code>ng_einstellen(&amp;a, 12.0)</code>. In der Methode ist diese Adresse unter dem Namen <code>this</code> verfügbar; <code>u_soll</code> ist eine Kurzform für <code>this-&gt;u_soll</code>. Im Kurs brauchen Sie <code>this</code> nicht, aber es zeigt, dass hinter Klassen keine Magie steckt.</p>
+<p>Nach den fünf Anweisungen ist <code>a.u_soll</code> gleich 12 und <code>b.u_soll</code> gleich 5. Der dritte Aufruf überschreitet den Höchstwert von 30&nbsp;V und wird abgelehnt. Die beiden Objekte sind voneinander unabhängig, so wie zwei Strukturvariablen. Was der Umstieg von der ersten auf die zweite Spalte der Tabelle bringt, ist bisher vor allem eine bessere Lesbarkeit: Daten und Funktionen stehen im Programm dort, wo sie hingehören.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-was-steht-in-den-objekten" class="slide level2">
+<h2>Kurzfrage: Was steht in den Objekten?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a aria-label="1"></a>Netzgeraet a<span class="op">;</span>            <span class="co">// 0 V, höchstens 30 V</span></span>
+<span id="cb5-2"><a aria-label="2"></a>a<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">12.0</span><span class="op">);</span></span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>Netzgeraet b <span class="op">=</span> a<span class="op">;</span></span>
+<span id="cb5-5"><a aria-label="5"></a>b<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">5.0</span><span class="op">);</span></span>
+<span id="cb5-6"><a aria-label="6"></a>a<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">40.0</span><span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>a</code> 40 V, <code>b</code> 5 V · B: <code>a</code> 5 V, <code>b</code> 5 V</li>
+<li>C: <code>a</code> 12 V, <code>b</code> 5 V · D: <code>a</code> 0 V, <code>b</code> 5 V</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung. Richtig ist C.</p>
+<p>Nach der zweiten Zeile hat <code>a</code> 12&nbsp;V. <code>Netzgeraet b = a;</code> kopiert das Objekt mit allen Attributwerten, so wie die Zuweisung einer Struktur in Termin 8. Von da an gibt es zwei getrennte Geräte. <code>b.einstellen(5.0)</code> ändert nur <code>b</code>. Der letzte Aufruf verlangt 40&nbsp;V und liegt über dem Höchstwert; die Methode lässt den alten Wert stehen, also bleibt <code>a</code> bei 12&nbsp;V (mit GCC 13.3 nachgeprüft).</p>
+<p>Antwort A übersieht die Prüfung in der Methode. Antwort B entsteht, wenn man <code>b</code> für einen zweiten Namen von <code>a</code> hält. In Java oder Python wäre diese Vermutung richtig, denn dort enthält eine solche Variable einen Verweis auf das Objekt. In C++ ist <code>b</code> wie in C ein eigener Speicherbereich. Wer Antwort D wählt, nimmt an, dass ein abgelehnter Wert das Gerät auf 0 zurücksetzt; dafür müsste es im <code>if</code> einen <code>else</code>-Zweig geben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kapselung" class="slide level2">
+<h2>Kapselung</h2>
+<p><strong>Bisher:</strong> Daten und Funktionen stehen in einer Klasse, aber <code>a.u_soll = 500.0;</code> ist weiter erlaubt.</p>
+<p><strong>Jetzt:</strong> Das Objekt schließt seine Daten ein. Wer passt auf, und was ist damit garantiert?</p>
+<aside class="notes">
+<p>Der erste Abschnitt hat Ordnung geschaffen. Der Compiler weiß jetzt, welche Funktionen zum Netzgerät gehören. Genutzt hat er dieses Wissen noch nicht: Die ersten beiden Wege an der Regel vorbei stehen weiterhin offen. Den dritten haben die Startwerte hinter den Attributen vorerst geschlossen, allerdings mit 30&nbsp;V für jedes Gerät und nur, solange niemand sie vergisst.</p>
+<p>In diesem Abschnitt schließen wir sie der Reihe nach. Mit <code>private</code> sperren wir den direkten Zugriff auf die Attribute, damit sind die ersten beiden Wege zu. Weil man eingesperrte Daten auch noch lesen möchte, brauchen wir Methoden, die Werte herausgeben. Den dritten Weg, den vergessenen Startwert, versperrt der Konstruktor endgültig: Ohne Höchstwert lässt sich dann kein Gerät mehr anlegen. Danach können wir begründen, warum die Regel <span class="math inline">\(0 \le u_\text{soll} \le u_\text{max}\)</span> für jedes Netzgerät zu jeder Zeit gilt, ohne den Rest des Programms zu kennen. Dieser Schutz der Daten durch die eigenen Methoden heißt Kapselung (englisch <em>encapsulation</em>).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="private-nur-für-eigene-methoden" class="slide level2">
+<h2><code>private</code>: nur für eigene Methoden</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a aria-label="1"></a><span class="kw">class</span> Netzgeraet <span class="op">{</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb6-3"><a aria-label="3"></a>    <span class="dt">void</span> einstellen<span class="op">(</span><span class="dt">double</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a aria-label="4"></a>        <span class="cf">if</span> <span class="op">(</span>u <span class="op">&gt;=</span> <span class="fl">0.0</span> <span class="op">&amp;&amp;</span> u <span class="op">&lt;=</span> u_max<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a aria-label="5"></a>            u_soll <span class="op">=</span> u<span class="op">;</span></span>
+<span id="cb6-6"><a aria-label="6"></a>        <span class="op">}</span></span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="op">}</span></span>
+<span id="cb6-8"><a aria-label="8"></a><span class="kw">private</span><span class="op">:</span>                    <span class="co">// nur für eigene Methoden</span></span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="dt">double</span> u_soll <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="dt">double</span> u_max <span class="op">=</span> <span class="fl">30.0</span><span class="op">;</span></span>
+<span id="cb6-11"><a aria-label="11"></a><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>public</code>: die Schnittstelle · <code>private</code>: das Innere</li>
+</ul>
+<aside class="notes">
+<p>Geändert hat sich nur ein Wort und die Reihenfolge. Die Attribute stehen jetzt unter <code>private</code>. Ein Zugriff auf sie ist nur noch in Methoden der Klasse erlaubt; <code>einstellen</code> darf <code>u_soll</code> weiterhin lesen und schreiben. Code außerhalb der Klasse darf es nicht.</p>
+<p>Eine Klasse zerfällt damit in zwei Teile. Der öffentliche Teil ist die Schnittstelle: Er sagt, was man mit einem Netzgerät tun kann. Der private Teil ist das Innere und geht niemanden sonst etwas an. Diese Zweiteilung kennen Sie von den Modulen aus Termin 5, dort mit Header und Quelldatei. Es ist üblich, den öffentlichen Teil zuerst zu schreiben, weil ihn alle lesen, die die Klasse benutzen.</p>
+<p>Die Schlüsselwörter <code>public</code> und <code>private</code> gelten jeweils für alles, was danach kommt, bis zum nächsten solchen Wort. Dass die Methode in der Klasse vor den Attributen steht, die sie verwendet, stört den Compiler nicht; er liest die ganze Klasse, bevor er die Rümpfe der Methoden übersetzt.</p>
+<p>Der Vergleich mit einem echten Netzgerät liegt nahe. Außen gibt es einen Drehknopf und eine Anzeige, innen eine Schaltung. Niemand schraubt das Gehäuse auf, um die Spannung einzustellen, und wer es doch tut, darf sich über die Folgen nicht wundern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-compiler-passt-auf" class="slide level2">
+<h2>Der Compiler passt auf</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a aria-label="1"></a>Netzgeraet labor<span class="op">;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>labor<span class="op">.</span>einstellen<span class="op">(</span><span class="fl">500.0</span><span class="op">);</span>     <span class="co">// zur Laufzeit abgelehnt</span></span>
+<span id="cb7-3"><a aria-label="3"></a>labor<span class="op">.</span>u_soll <span class="op">=</span> <span class="fl">500.0</span><span class="op">;</span>        <span class="co">// Fehler beim Übersetzen</span></span>
+<span id="cb7-4"><a aria-label="4"></a>labor<span class="op">.</span>u_max <span class="op">=</span> <span class="fl">1000.0</span><span class="op">;</span>        <span class="co">// Fehler beim Übersetzen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>GCC 13.3 meldet für die dritte Zeile:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>error: 'double Netzgeraet::u_soll' is private</span>
+<span id="cb8-2"><a aria-label="2"></a>       within this context</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Aus einem Logikfehler wird ein Übersetzungsfehler.</li>
+</ul>
+<aside class="notes">
+<p>Die ersten beiden Wege an der Regel vorbei sind geschlossen. Wer von außen auf <code>u_soll</code> oder <code>u_max</code> zugreift, bekommt kein Programm. Die Meldung ist hier umbrochen, im Terminal steht sie in einer Zeile. <code>Netzgeraet::u_soll</code> liest man als „<code>u_soll</code> aus der Klasse <code>Netzgeraet</code>“; der doppelte Doppelpunkt trennt Klasse und Name.</p>
+<p>Vergleichen Sie das mit den drei Fehlerarten aus Termin 10. In C war <code>g.u_soll = 500.0;</code> ein Logikfehler: übersetzbar, ohne Absturz, falsch. Er fiel nur auf, wenn jemand den passenden Test hatte. In C++ ist dieselbe Zeile ein Übersetzungsfehler, und der Compiler nennt die Stelle. Fehler früher zu bemerken, ist fast immer billiger.</p>
+<p>Beachten Sie den Unterschied zwischen der zweiten und den folgenden Zeilen. <code>einstellen(500.0)</code> ist erlaubt und wird übersetzt, denn der Compiler kennt die Regel über die Spannung nach wie vor nicht. Die Prüfung findet zur Laufzeit in der Methode statt. Der Compiler sorgt nur dafür, dass niemand an der Methode vorbeikommt. Das ist die Arbeitsteilung der Kapselung: Die Regel schreiben Sie, den Zugang überwacht die Sprache. Und noch etwas: <code>private</code> ist kein Schutz gegen Angreifer und keine Verschlüsselung. Es schützt vor Versehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lesen-erlauben" class="slide level2">
+<h2>Lesen erlauben</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a aria-label="1"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="dt">double</span> spannung<span class="op">()</span> <span class="at">const</span> <span class="op">{</span>   <span class="co">// ändert nichts</span></span>
+<span id="cb9-3"><a aria-label="3"></a>        <span class="cf">return</span> u_soll<span class="op">;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a aria-label="1"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> V</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> labor<span class="op">.</span>spannung<span class="op">());</span>  <span class="co">// erlaubt</span></span>
+<span id="cb10-2"><a aria-label="2"></a>labor<span class="op">.</span>spannung<span class="op">()</span> <span class="op">=</span> <span class="fl">7.0</span><span class="op">;</span>                <span class="co">// Fehler</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Herausgegeben wird eine Kopie des Werts.</li>
+<li><code>const</code> hinter der Klammer: Diese Methode liest nur.</li>
+</ul>
+<aside class="notes">
+<p>Private Attribute kann man von außen auch nicht lesen. Eine Anzeige muss die Spannung aber kennen. Dafür schreibt man eine kleine Methode, die den Wert zurückgibt. Weil <code>return</code> in C++ wie in C eine Kopie liefert, kann der Aufrufer damit machen, was er will; das Objekt ändert sich nicht. Der Versuch, dem Ergebnis etwas zuzuweisen, scheitert beim Übersetzen.</p>
+<p>Neu ist das Wort <code>const</code> hinter der Parameterliste. Es ist die Zusage, dass die Methode kein Attribut verändert, und der Compiler überwacht sie. Stünde in <code>spannung</code> versehentlich <code>u_soll = 0.0;</code>, meldete GCC 13.3 <code>assignment of member 'Netzgeraet::u_soll' in read-only object</code>. Den Gedanken kennen Sie vom <code>const</code>-Zeiger in Termin 8: Dort versprach eine Funktion, über einen Zeiger nur zu lesen, hier verspricht es eine Methode für ihr eigenes Objekt.</p>
+<p>Solche Lesemethoden nennt man oft Getter, Methoden zum Setzen entsprechend Setter. Schreiben Sie sie nicht gedankenlos für jedes Attribut. Fragen Sie zuerst, was jemand mit dem Gerät tun möchte. Die Höchstspannung herauszugeben, kann sinnvoll sein. Eine Methode, die sie beliebig ändert, wäre es nicht: Damit stünde der zweite Weg an der Regel vorbei wieder offen, nur mit einem anderen Namen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-konstruktor" class="slide level2">
+<h2>Der Konstruktor</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a aria-label="1"></a><span class="kw">class</span> Netzgeraet <span class="op">{</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="co">// Name der Klasse, kein Rückgabetyp</span></span>
+<span id="cb11-4"><a aria-label="4"></a>    Netzgeraet<span class="op">(</span><span class="dt">double</span> hoechstwert<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-5"><a aria-label="5"></a>        u_soll <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb11-6"><a aria-label="6"></a>        u_max <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb11-7"><a aria-label="7"></a>        <span class="cf">if</span> <span class="op">(</span>hoechstwert <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-8"><a aria-label="8"></a>            u_max <span class="op">=</span> hoechstwert<span class="op">;</span></span>
+<span id="cb11-9"><a aria-label="9"></a>        <span class="op">}</span></span>
+<span id="cb11-10"><a aria-label="10"></a>    <span class="op">}</span></span>
+<span id="cb11-11"><a aria-label="11"></a>    …</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Läuft bei jedem neuen Objekt genau einmal</li>
+<li>Aufgabe: ein gültiger Anfangszustand</li>
+</ul>
+<aside class="notes">
+<p>Der dritte Weg an der Regel vorbei war die vergessene Initialisierung. C++ hat dafür eine besondere Methode, den Konstruktor. Er heißt wie die Klasse und hat keinen Rückgabetyp, auch nicht <code>void</code>. Man ruft ihn nicht selbst auf; der Compiler sorgt dafür, dass er für jedes neue Objekt genau einmal läuft, bevor irgendjemand das Objekt benutzen kann.</p>
+<p>Seine Aufgabe ist, einen gültigen Anfangszustand herzustellen. Unser Konstruktor erhält den Höchstwert als Parameter, denn der ist bei jedem Gerät anders. Der Parameter heißt absichtlich anders als das Attribut. Bei gleichem Namen verdeckt er es (Termin 5): <code>u_max = u_max;</code> weist dann den Parameter sich selbst zu, das Attribut bleibt unbestimmt, und GCC 13.3 meldet mit <code>-Wall -Wextra</code> nichts. Die eingestellte Spannung beginnt bei 0. Auch hier kann etwas Falsches ankommen: Bei einem negativen Höchstwert gäbe es überhaupt keine erlaubte Spannung mehr. Der Konstruktor lässt <code>u_max</code> dann bei 0; ein solches Gerät ist nutzlos, aber in einem gültigen Zustand. Ob das die beste Reaktion ist, besprechen wir gleich.</p>
+<p>In Lehrbüchern finden Sie häufig eine andere Schreibweise, die Initialisierungsliste: <code>Netzgeraet(double h) : u_soll(0.0), u_max(0.0) { … }</code>. Sie gibt den Attributen ihren Wert, bevor der Rumpf beginnt, und ist in C++ die bevorzugte Form; die Prüfung des Höchstwerts bleibt im Rumpf. Für unsere Zwecke genügen Zuweisungen im Rumpf, weil Sie diese schon lesen können. Die drei Punkte auf der Folie stehen für die bereits bekannten Teile der Klasse; die vollständige Fassung folgt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="objekte-brauchen-jetzt-einen-höchstwert" class="slide level2">
+<h2>Objekte brauchen jetzt einen Höchstwert</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a aria-label="1"></a>Netzgeraet labor<span class="op">(</span><span class="fl">30.0</span><span class="op">);</span>      <span class="co">// Höchstwert 30 V</span></span>
+<span id="cb12-2"><a aria-label="2"></a>Netzgeraet usb<span class="op">(</span><span class="fl">5.0</span><span class="op">);</span>         <span class="co">// Höchstwert 5 V</span></span>
+<span id="cb12-3"><a aria-label="3"></a></span>
+<span id="cb12-4"><a aria-label="4"></a>Netzgeraet h<span class="op">;</span>                <span class="co">// Fehler beim Übersetzen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a aria-label="1"></a>error: no matching function for call to</span>
+<span id="cb13-2"><a aria-label="2"></a>       'Netzgeraet::Netzgeraet()'</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Die vergessene Initialisierung gibt es nicht mehr.</li>
+</ul>
+<aside class="notes">
+<p>Die Argumente für den Konstruktor stehen beim Anlegen in Klammern hinter dem Namen des Objekts. <code>Netzgeraet labor(30.0);</code> legt ein Objekt an und führt dafür den Konstruktor mit 30.0 aus. Nach dieser Zeile hat <code>labor</code> eine eingestellte Spannung von 0&nbsp;V und einen Höchstwert von 30&nbsp;V.</p>
+<p>Die letzte Zeile zeigt den Gewinn. Weil unser einziger Konstruktor einen Höchstwert verlangt, lässt sich ein Netzgerät ohne Höchstwert gar nicht anlegen. Der Compiler sucht einen Konstruktor ohne Parameter und findet keinen; genau das sagt die Meldung, hier wieder umbrochen. Damit ist auch der dritte Weg geschlossen.</p>
+<p>Eine Klasse kann mehrere Konstruktoren mit unterschiedlichen Parametern haben, und wenn man gar keinen schreibt, ergänzt der Compiler einen ohne Parameter. So war es im ersten Abschnitt: Dort gab es keinen Konstruktor, <code>Netzgeraet a;</code> war erlaubt, und die Startwerte hinter den Attributen sorgten für einen gültigen Anfang. Ohne diese Startwerte wären die Attribute unbestimmt gewesen, wie in C. Verlassen Sie sich also nicht darauf, dass eine Klasse von allein für gültige Anfangswerte sorgt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-invariante" class="slide level2">
+<h2>Die Invariante</h2>
+<p>Für jedes <code>Netzgeraet</code> gilt immer: <span class="math inline">\(\;0 \le u_\text{soll} \le u_\text{max}\)</span></p>
+<ol type="1">
+<li>Der Konstruktor stellt die Bedingung her.</li>
+<li>Jede öffentliche Methode erhält sie.</li>
+<li>Anderer Code kann die Attribute nicht ändern.</li>
+</ol>
+<p>Also gilt sie nach jedem Aufruf, im ganzen Programm.</p>
+<aside class="notes">
+<p>Jetzt können wir begründen, was wir gewonnen haben. Eine Bedingung, die für ein Objekt vom Anlegen an und nach jedem Methodenaufruf gilt, heißt Invariante. Das Wort kennen Sie aus Termin 9. Die Schleifeninvariante galt vor der Schleife und nach jedem Durchlauf; hier tritt der Konstruktor an die Stelle des Anfangs und der Methodenaufruf an die Stelle des Durchlaufs.</p>
+<p>Die Begründung hat drei Schritte. Erstens: Nach dem Konstruktor ist <span class="math inline">\(u_\text{soll} = 0\)</span> und <span class="math inline">\(u_\text{max} \ge 0\)</span>, die Bedingung stimmt. Zweitens: <code>einstellen</code> ändert <span class="math inline">\(u_\text{soll}\)</span> nur, wenn der neue Wert zwischen 0 und <span class="math inline">\(u_\text{max}\)</span> liegt, und <code>spannung</code> ändert nichts. Hat die Bedingung vor dem Aufruf gestimmt, stimmt sie auch danach. Drittens: Wegen <code>private</code> gibt es keine weiteren Stellen, die die Attribute verändern. Der dritte Schritt fehlt bei unserer C-Struktur, deren Komponenten jeder beschreiben darf, und ohne ihn sind die beiden anderen wertlos. Auch Kopien sind unbedenklich: <code>Netzgeraet b = a;</code> und <code>a = b;</code> übernehmen alle Attributwerte eines gültigen Objekts auf einmal, das Ergebnis ist also wieder gültig.</p>
+<p>Bemerkenswert ist, was Sie dafür <em>nicht</em> wissen müssen: wie das übrige Programm aussieht, wer das Netzgerät benutzt und in welcher Reihenfolge. Geprüft werden nur der Konstruktor und die Methoden der Klasse. Ist <span class="math inline">\(u_\text{soll}\)</span> trotzdem einmal falsch, suchen Sie in diesen wenigen Zeilen und nicht in hunderttausend. Während eine Methode läuft, darf die Bedingung kurz verletzt sein, etwa wenn zwei Attribute nacheinander angepasst werden; am Ende muss sie wieder stimmen. Eine Einschränkung bleibt: Undefiniertes Verhalten, etwa ein Schreibzugriff neben ein Array (Termin 6), kann auch private Daten zerstören.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kapselung-im-bild" class="slide level2">
+<h2>Kapselung im Bild</h2>
+<p><img data-src="../assets/images/kapselung.png" class="fig-tall" style="width:100.0%" alt="Links drei Zugriffe von Code außerhalb: labor.einstellen(12.0), labor.spannung() und labor.u_soll = 500.0. Rechts das Objekt labor als große Box. An seinem linken Rand liegen die Methoden einstellen(u) und spannung(), innen rot umrandet der private Bereich mit u_soll und u_max. Pfeile führen von den beiden Methodenaufrufen über die Methoden zu den privaten Daten bzw. zurück. Der direkte Zugriff endet mit einem roten Kreuz am Rand des Objekts, beschriftet mit Fehler beim Übersetzen."></p>
+<aside class="notes">
+<p>Das Bild fasst die letzten Folien zusammen. Links steht Code außerhalb der Klasse, rechts das Objekt. Seine Attribute liegen innen, die öffentlichen Methoden sitzen am Rand. Wer etwas vom Objekt will, muss durch eine der Methoden. <code>einstellen</code> prüft und schreibt, <code>spannung</code> liest und gibt eine Kopie heraus. Der direkte Zugriff in der unteren Zeile kommt nicht hinein; schon das Übersetzen scheitert.</p>
+<p>Neben dem Schutz hat die Kapselung einen zweiten Vorteil, der in großen Projekten oft wichtiger ist. Weil niemand außerhalb die Attribute kennt, dürfen Sie sie ändern. Nehmen Sie an, die Spannung soll künftig als ganze Zahl in Millivolt gespeichert werden, weil der Digital-Analog-Umsetzer des Geräts so arbeitet. In C müssten Sie jede Stelle suchen, die <code>g.u_soll</code> verwendet. Mit der Klasse passen Sie nur die Methoden an: <code>einstellen</code> rechnet von Volt in Millivolt um, <code>spannung</code> zurück. Alle anderen Programmteile bleiben, wie sie sind, denn die Schnittstelle hat sich nicht geändert. Denselben Gedanken kennen Sie von Ihrem Modul <code>lander_physik</code> aus Labor 5: Wer den Header benutzt, merkt nicht, wenn sich die Implementierung ändert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-tun-mit-ungültigen-werten" class="slide level2">
+<h2>Was tun mit ungültigen Werten?</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reaktion</th>
+<th>Erfährt der Aufrufer davon?</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nicht übernehmen</td>
+<td>nein</td>
+<td>bisheriges <span style="font-size:1.5em"><code>einstellen</code></span></td>
+</tr>
+<tr class="even">
+<td>auf den Grenzwert begrenzen</td>
+<td>nein</td>
+<td>Schubstufe 7 wird 5 (Engine)</td>
+</tr>
+<tr class="odd">
+<td>ablehnen und melden</td>
+<td>ja, wenn er hinsieht</td>
+<td>Rückgabewert <span style="font-size:1.5em"><code>bool</code></span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Die Entscheidung gehört in die Spezifikation der Methode.</li>
+</ul>
+<aside class="notes">
+<p>Kapselung zwingt zu einer Entscheidung, die man in C gern verdrängt: Was soll geschehen, wenn jemand etwas Verbotenes verlangt? Die Invariante bleibt in allen drei Fällen gewahrt; der Unterschied liegt darin, was der Aufrufer erfährt.</p>
+<p>Nichts zu tun, ist die einfachste Lösung, aber auch die unfreundlichste. Der Aufrufer glaubt, 40&nbsp;V eingestellt zu haben, und bekommt weiter 12&nbsp;V. Begrenzen passt gut zu Stellwerten in einer Regelung: Verlangt der Regler mehr als Vollgas, ist Vollgas die beste Annäherung. So geht auch die Mars-Lander-Engine mit Ihrer Schubstufe um. Für das Netzgerät wäre es gefährlich; wer sich vertippt und 120 statt 12 eingibt, will nicht 30&nbsp;V am Ausgang.</p>
+<p>Ablehnen und melden ist hier die beste Wahl. Die Methode gibt <code>true</code> zurück, wenn der Wert übernommen wurde, sonst <code>false</code>. Das kennen Sie von Suchfunktionen, die −1 liefern, wenn sie nichts finden. Der Schwachpunkt bleibt derselbe: Der Aufrufer kann die Rückgabe ignorieren. Ein Konstruktor hat gar keinen Rückgabewert. Unserer begrenzt einen negativen Höchstwert deshalb auf 0; das Gerät ist gültig, aber der Aufrufer erfährt davon nichts. C++ bietet für beide Fälle zusätzlich Ausnahmen (englisch <em>exceptions</em>), die sich nicht übersehen lassen; sie gehören nicht mehr zu diesem Ausblick. Wichtig ist, dass die gewählte Reaktion im Kommentar über der Methode steht, so wie Sie es seit Termin 5 bei Funktionen tun.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-ganze-klasse" class="slide level2">
+<h2>Die ganze Klasse</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a aria-label="1"></a><span class="co">// Invariante: 0 &lt;= u_soll &lt;= u_max</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="kw">class</span> Netzgeraet <span class="op">{</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb14-4"><a aria-label="4"></a>    Netzgeraet<span class="op">(</span><span class="dt">double</span> hoechstwert<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-5"><a aria-label="5"></a>        u_soll <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb14-6"><a aria-label="6"></a>        u_max <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb14-7"><a aria-label="7"></a>        <span class="cf">if</span> <span class="op">(</span>hoechstwert <span class="op">&gt;</span> <span class="fl">0.0</span><span class="op">)</span> <span class="op">{</span> u_max <span class="op">=</span> hoechstwert<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb14-9"><a aria-label="9"></a>    <span class="dt">bool</span> einstellen<span class="op">(</span><span class="dt">double</span> u<span class="op">)</span> <span class="op">{</span>    <span class="co">// true: übernommen</span></span>
+<span id="cb14-10"><a aria-label="10"></a>        <span class="dt">bool</span> ok <span class="op">=</span> u <span class="op">&gt;=</span> <span class="fl">0.0</span> <span class="op">&amp;&amp;</span> u <span class="op">&lt;=</span> u_max<span class="op">;</span></span>
+<span id="cb14-11"><a aria-label="11"></a>        <span class="cf">if</span> <span class="op">(</span>ok<span class="op">)</span> <span class="op">{</span> u_soll <span class="op">=</span> u<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-12"><a aria-label="12"></a>        <span class="cf">return</span> ok<span class="op">;</span></span>
+<span id="cb14-13"><a aria-label="13"></a>    <span class="op">}</span></span>
+<span id="cb14-14"><a aria-label="14"></a>    <span class="dt">double</span> spannung<span class="op">()</span> <span class="at">const</span> <span class="op">{</span> <span class="cf">return</span> u_soll<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb14-15"><a aria-label="15"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb14-16"><a aria-label="16"></a>    <span class="dt">double</span> u_soll<span class="op">;</span>            <span class="co">// in V</span></span>
+<span id="cb14-17"><a aria-label="17"></a>    <span class="dt">double</span> u_max<span class="op">;</span>             <span class="co">// in V</span></span>
+<span id="cb14-18"><a aria-label="18"></a><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Hier steht die vollständige Klasse mit allen Bausteinen dieses Abschnitts. Lesen Sie sie von oben nach unten: Der Kommentar nennt die Invariante, der Konstruktor stellt sie her, <code>einstellen</code> erhält sie und meldet, ob der Wert übernommen wurde, <code>spannung</code> liest nur, und die Attribute sind privat. Diese Reihenfolge eignet sich auch als Bauanleitung für Übung A.</p>
+<p>Ein kurzes Hauptprogramm zeigt das Verhalten. Mit <code>Netzgeraet usb(5.0);</code> liefert <code>usb.einstellen(12.0)</code> den Wert <code>false</code>, und <code>usb.spannung()</code> bleibt 0. Mit <code>Netzgeraet labor(30.0);</code> liefert <code>labor.einstellen(12.0)</code> den Wert <code>true</code>, und <code>labor.spannung()</code> ist 12 (mit GCC 13.3 und Clang 18 nachgeprüft).</p>
+<p>Kostet das etwas? Ein Objekt dieser Klasse belegt 16&nbsp;Byte, genauso viel wie die C-Struktur mit zwei <code>double</code>-Werten. Methoden werden nicht im Objekt gespeichert, und die Prüfung von <code>private</code> findet nur beim Übersetzen statt. Was übrig bleibt, ist der Vergleich in <code>einstellen</code>, und den hatte auch die C-Fassung. Kapselung ist deshalb auch für kleine Mikrocontroller geeignet.</p>
+<p>Beachten Sie außerdem, wie die Bedingung geschrieben ist. Die Variable <code>ok</code> vom Typ <code>bool</code> nimmt das Ergebnis des Vergleichs auf, und dieser zählt auf, was erlaubt ist; alles andere wird abgelehnt. Damit wird auch der Sonderwert NaN („keine Zahl“, Termin 2) abgewiesen, denn jeder Größenvergleich mit NaN ist falsch. Mit <code>if (u &lt; 0.0 || u &gt; u_max) { return false; }</code> käme er durch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-welche-methode-bricht-die-invariante" class="slide level2">
+<h2>Kurzfrage: Welche Methode bricht die Invariante?</h2>
+<p>Jemand ergänzt vier öffentliche Methoden in <code>Netzgeraet</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a aria-label="1"></a><span class="dt">void</span> ausschalten<span class="op">()</span>  <span class="op">{</span> u_soll <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span> <span class="op">}</span>              <span class="co">// A</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="dt">void</span> halbieren<span class="op">()</span>    <span class="op">{</span> u_soll <span class="op">=</span> u_soll <span class="op">/</span> <span class="fl">2.0</span><span class="op">;</span> <span class="op">}</span>     <span class="co">// B</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="dt">void</span> erhoehen<span class="op">(</span><span class="dt">double</span> du<span class="op">)</span> <span class="op">{</span> u_soll <span class="op">=</span> u_soll <span class="op">+</span> du<span class="op">;</span> <span class="op">}</span> <span class="co">// C</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="dt">double</span> reserve<span class="op">()</span> <span class="at">const</span> <span class="op">{</span> <span class="cf">return</span> u_max <span class="op">-</span> u_soll<span class="op">;</span> <span class="op">}</span>  <span class="co">// D</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Mit welcher kann <span class="math inline">\(u_\text{soll}\)</span> den erlaubten Bereich verlassen?</p>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung. Richtig ist C. Gehen Sie bei jeder Methode so vor: Angenommen, vorher gilt <span class="math inline">\(0 \le u_\text{soll} \le u_\text{max}\)</span>. Gilt es danach noch, gleich welche Argumente kommen?</p>
+<p>A setzt die Spannung auf 0. Das ist immer erlaubt, weil <span class="math inline">\(u_\text{max}\)</span> nicht negativ ist. B halbiert einen Wert zwischen 0 und <span class="math inline">\(u_\text{max}\)</span>; das Ergebnis liegt wieder dazwischen. D ändert nichts, sie liest nur. C dagegen addiert eine beliebige Zahl. Bei 25&nbsp;V und <code>erhoehen(10.0)</code> stehen 35&nbsp;V in einem Gerät mit 30&nbsp;V Höchstwert, und mit einem negativen <code>du</code> lässt sich die Spannung unter 0 drücken. Eine einzige unvorsichtige Methode genügt, und die Garantie für das ganze Programm ist hin.</p>
+<p>Die Reparatur ist kurz: <code>bool erhoehen(double du) { return einstellen(u_soll + du); }</code>. Die neue Methode überlässt die Prüfung der vorhandenen. So steht die Regel nur an einer Stelle, und die Methoden können sich nicht widersprechen. Das ist dieselbe Überlegung wie bei der Auslagerung wiederholter Rechnungen in eine Funktion in Termin 5.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="class-oder-struct" class="slide level2">
+<h2><code>class</code> oder <code>struct</code>?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb16-1"><a aria-label="1"></a><span class="kw">struct</span> Punkt <span class="op">{</span> <span class="dt">double</span> x<span class="op">;</span> <span class="dt">double</span> y<span class="op">;</span> <span class="op">};</span>     <span class="co">// public</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="kw">class</span>  Kreis <span class="op">{</span> <span class="dt">double</span> r<span class="op">;</span> <span class="op">};</span>               <span class="co">// private</span></span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a>Punkt p<span class="op">;</span>  p<span class="op">.</span>x <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>       <span class="co">// erlaubt</span></span>
+<span id="cb16-5"><a aria-label="5"></a>Kreis k<span class="op">;</span>  k<span class="op">.</span>r <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>       <span class="co">// Fehler beim Übersetzen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>In C++ unterscheiden sich beide nur im voreingestellten Zugriff.</li>
+<li>Üblich: <code>struct</code> für reine Daten ohne Regel, <code>class</code> bei einer Invariante</li>
+</ul>
+<aside class="notes">
+<p>Ein verbreitetes Missverständnis lautet, <code>struct</code> und <code>class</code> seien in C++ zwei grundverschiedene Dinge. Tatsächlich unterscheiden sie sich nur darin, was gilt, wenn man nichts hinschreibt: Bei <code>struct</code> sind die Attribute zunächst öffentlich, bei <code>class</code> privat. (Bei der Vererbung, die wir am Ende streifen, gilt dieselbe Voreinstellung.) Auch eine Struktur darf in C++ Methoden, Konstruktoren und private Attribute haben. In C geht das alles nicht; dort ist eine Struktur ein reiner Datenbehälter.</p>
+<p>Wann nimmt man was? Eine bewährte Regel, die auch die <em>C++ Core Guidelines</em> empfehlen (Regel C.2), orientiert sich an der Invariante. Bei einem Punkt mit den Koordinaten <code>x</code> und <code>y</code> ist jede Kombination erlaubt. Es gibt nichts zu schützen, und eine Struktur mit öffentlichen Daten ist die ehrlichere Lösung. Beim Netzgerät hängen die beiden Werte voneinander ab; hier gehört eine Klasse mit privaten Attributen hin.</p>
+<p>Übertragen Sie das auf Ihr Projekt. <code>Point</code> aus <code>mars_lander.h</code> ist ein typischer Fall für <code>struct</code>. Der Sondenzustand mit Treibstoff, Phase und Warnungen enthält dagegen Regeln, auf die sich viele Funktionen verlassen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-ein-tank-als-klasse" class="slide level2">
+<h2>Übung A: Ein Tank als Klasse</h2>
+<p><strong>Übungsblatt 11, Aufgabe 1</strong> · Bearbeitung 13&nbsp;min · Besprechung 7&nbsp;min</p>
+<p>Gegeben: eine C-Struktur <code>Tank</code> mit <code>inhalt</code> und <code>kapazitaet</code> und zwei Funktionen</p>
+<ol type="a">
+<li>Die Invariante formulieren; drei Anweisungen darauf prüfen</li>
+<li>Den Tank als C++-Klasse skizzieren</li>
+<li>Der Aufruf <code>entnehmen(-50)</code>: Was geschieht, und was sollte geschehen?</li>
+<li>Mit drei Sätzen begründen, dass der Inhalt nie negativ wird</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln und auf Papier. Orientieren Sie sich am Aufbau der Klasse <code>Netzgeraet</code>, aber schreiben Sie sie nicht ab: Der Tank hat andere Regeln. Es kommt auf die Einteilung in öffentlich und privat und auf die Prüfungen an, nicht auf jedes Semikolon. Wer mit b) fertig ist, vergleicht zuerst mit der Nachbarin oder dem Nachbarn, bevor es mit c) weitergeht.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Die Invariante lautet <code>0 &lt;= inhalt &amp;&amp; inhalt &lt;= kapazitaet</code>. Die Klasse hat einen Konstruktor mit der Kapazität, die Methoden <code>entnehmen</code> und <code>stand</code> sowie zwei private Attribute. In c) steigt der Inhalt in der einfachen Übertragung um 50&nbsp;l, bei vollem Tank über die Kapazität hinaus; negative Mengen muss die Methode abweisen. In d) wird die Begründung von der Folie „Die Invariante“ auf den Tank übertragen: Konstruktor, Methoden, kein anderer Zugriff.</p>
+<p><em>Typische Fehler:</em> in a) nur an die untere Grenze denken; in b) die Attribute öffentlich lassen oder eine Methode <code>setze_inhalt(int)</code> ohne Prüfung anbieten, damit ist die Kapselung wieder aufgehoben; in c) annehmen, eine negative Entnahme ändere nichts; in d) den dritten Schritt weglassen, dass niemand sonst die Attribute ändern kann.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a aria-label="1"></a>Tank tank<span class="op">(</span><span class="dv">1500</span><span class="op">);</span>         <span class="co">// Klasse aus Übung A</span></span>
+<span id="cb17-2"><a aria-label="2"></a></span>
+<span id="cb17-3"><a aria-label="3"></a>tank<span class="op">.</span>entnehmen<span class="op">(</span><span class="dv">2000</span><span class="op">);</span>    <span class="co">// liefert 1500, jetzt leer</span></span>
+<span id="cb17-4"><a aria-label="4"></a>tank<span class="op">.</span>inhalt <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span>      <span class="co">// Fehler beim Übersetzen</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Private Daten, geprüfte Methoden: Der Inhalt wird nie negativ.</li>
+<li>Die Regel schreiben Sie, den Zugang überwacht der Compiler.</li>
+</ul>
+<aside class="notes">
+<p>Vergleichen Sie mit den Vorschlägen vom Anfang. „Nur eine Funktion darf den Tank ändern, und die prüft“ war der richtige Gedanke. In C blieb er ein guter Vorsatz, weil die Sprache den direkten Zugriff erlaubt. Mit einer Klasse wird er durchsetzbar: Die Attribute sind privat, geändert wird der Inhalt nur in Methoden, und jede davon hält die Regel ein. Die Zeile aus der Einstiegsfrage lässt sich nicht mehr übersetzen; GCC 13.3 meldet <code>'int Tank::inhalt' is private within this context</code>.</p>
+<p>Verlangt jemand mehr Treibstoff, als da ist, liefert der Tank, was er hat, und ist danach leer. Der Rückgabewert sagt dem Aufrufer, wie viel er wirklich bekommen hat. Das ist eine Entscheidung in der Spezifikation, wie wir sie vorhin besprochen haben.</p>
+<p>Der Vorschlag mit <code>unsigned int</code> löst das Problem dagegen nicht. Der Typ verbietet negative Werte, aber er kennt keine Regel: Aus „50 minus 100“ macht er stillschweigend eine Zahl über vier Milliarden. Ein Typ, der die Regel wirklich kennt, ist die Klasse <code>Tank</code>. So kann man Klassen auch verstehen: Sie sind eine Möglichkeit, eigene Datentypen zu bauen, die ihre Regeln mitbringen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kapselung-in-c" class="slide level2">
+<h2>Kapselung in C</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb18-1"><a aria-label="1"></a><span class="co">// netzgeraet.h: Der Aufbau bleibt verborgen</span></span>
+<span id="cb18-2"><a aria-label="2"></a><span class="kw">typedef</span> <span class="kw">struct</span> Netzgeraet Netzgeraet<span class="op">;</span></span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a><span class="co">// Rückgabe: 1 übernommen, 0 abgelehnt</span></span>
+<span id="cb18-5"><a aria-label="5"></a><span class="dt">int</span> ng_einstellen<span class="op">(</span>Netzgeraet <span class="op">*</span>g<span class="op">,</span> <span class="dt">double</span> u<span class="op">);</span></span>
+<span id="cb18-6"><a aria-label="6"></a><span class="dt">double</span> ng_spannung<span class="op">(</span><span class="dt">const</span> Netzgeraet <span class="op">*</span>g<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb19-1"><a aria-label="1"></a>g<span class="op">-&gt;</span>u_soll <span class="op">=</span> <span class="fl">500.0</span><span class="op">;</span>        <span class="co">// in main.c, g ist ein Zeiger</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>error: invalid use of incomplete typedef 'Netzgeraet'</code></p>
+<ul>
+<li>Kapselung in C: möglich, aber Handarbeit</li>
+</ul>
+<aside class="notes">
+<p>Heißt das, dass man in C auf Kapselung verzichten muss? Nein. C kennt keine Klassen, aber man kann den Aufbau einer Struktur verbergen. Im Header steht nur, dass es einen Typ <code>Netzgeraet</code> gibt; die Komponenten stehen allein in der Quelldatei <code>netzgeraet.c</code>. Ein solcher Typ heißt unvollständig. Andere Dateien dürfen Zeiger darauf weiterreichen, aber nicht hineinschauen. Der Versuch endet mit der Fehlermeldung auf der Folie (GCC 13.3).</p>
+<p>Sie haben das übrigens schon benutzt: Bei Dateien arbeitet man in C mit einem Zeiger vom Typ <code>FILE *</code>, etwa <code>stderr</code> in Labor 8, ohne je dessen Komponenten anzurühren.</p>
+<p>Der Preis ist Handarbeit. Weil andere Dateien die Größe der Struktur nicht kennen, können sie keine Variable vom Typ <code>Netzgeraet</code> anlegen. Das Modul muss eine Funktion anbieten, die ein Gerät bereitstellt und einen Zeiger darauf liefert, und alle müssen daran denken, sie zuerst aufzurufen. Einen Konstruktor, der von selbst läuft, gibt es nicht. Die einfachere Variante kennen Sie aus Termin 5: globale Variablen mit <code>static</code> vor anderen Dateien verbergen. Damit hat das Modul aber nur einen einzigen Zustand und nicht einen je Gerät. Eine Klasse kommt ohne diese Umwege aus: Jedes Objekt hat seinen eigenen Zustand, und der Konstruktor läuft von selbst. Für Ihren Entwurf gilt: Auch eine Konvention hilft, wenn sie im Kommentar steht und alle Änderungen durch wenige Funktionen laufen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="c-im-projekt" class="slide level2">
+<h2>C++ im Projekt</h2>
+<p><strong>Bisher:</strong> Eine Klasse schützt ihre Invariante durch private Daten und geprüfte Methoden.</p>
+<p><strong>Jetzt:</strong> Was brächte das für die Blackbox, für die Simulation und für Ihren weiteren Weg?</p>
+<aside class="notes">
+<p>Das Netzgerät war ein überschaubares Beispiel. In diesem Abschnitt wenden wir die Idee auf Code an, den Sie gut kennen. Zuerst wird die Blackbox aus Labor 8 zur Klasse; dort hängen gleich drei Variablen voneinander ab. In Übung B entscheiden Sie dann, was in einer C++-Fassung der Engine privat sein sollte, und untersuchen eine Lücke im heutigen Schutz. Anschließend vergleichen wir Ihr Ergebnis mit dem, was die Engine schon heute schützt, obwohl sie in C geschrieben ist.</p>
+<p>Zum Schluss geht der Blick nach vorn. C++ bringt fertige Klassen mit, die einige Schwierigkeiten dieses Semesters beseitigen, und mit der Vererbung gibt es eine zweite Grundidee der objektorientierten Programmierung. Beides sollen Sie heute nur einordnen können. Ihr Labor und Ihr Entwurf bleiben in C.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-blackbox-als-klasse" class="slide level2">
+<h2>Die Blackbox als Klasse</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a aria-label="1"></a><span class="at">const</span> <span class="dt">int</span> PLAETZE <span class="op">=</span> <span class="dv">500</span><span class="op">;</span></span>
+<span id="cb20-2"><a aria-label="2"></a></span>
+<span id="cb20-3"><a aria-label="3"></a><span class="kw">class</span> Blackbox <span class="op">{</span></span>
+<span id="cb20-4"><a aria-label="4"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb20-5"><a aria-label="5"></a>    <span class="dt">void</span> speichern<span class="op">(</span><span class="at">const</span> Sondenzustand <span class="op">*</span>z<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb20-6"><a aria-label="6"></a>        werte<span class="op">[</span>schreib<span class="op">]</span> <span class="op">=</span> <span class="op">*</span>z<span class="op">;</span></span>
+<span id="cb20-7"><a aria-label="7"></a>        schreib <span class="op">=</span> <span class="op">(</span>schreib <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> PLAETZE<span class="op">;</span></span>
+<span id="cb20-8"><a aria-label="8"></a>        <span class="cf">if</span> <span class="op">(</span>anzahl <span class="op">&lt;</span> PLAETZE<span class="op">)</span> <span class="op">{</span> anzahl<span class="op">++;</span> <span class="op">}</span></span>
+<span id="cb20-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb20-10"><a aria-label="10"></a>    <span class="dt">int</span> eintraege<span class="op">()</span> <span class="at">const</span> <span class="op">{</span> <span class="cf">return</span> anzahl<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb20-11"><a aria-label="11"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb20-12"><a aria-label="12"></a>    Sondenzustand werte<span class="op">[</span>PLAETZE<span class="op">];</span></span>
+<span id="cb20-13"><a aria-label="13"></a>    <span class="dt">int</span> schreib <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>    <span class="co">// 0 &lt;= schreib &lt; PLAETZE</span></span>
+<span id="cb20-14"><a aria-label="14"></a>    <span class="dt">int</span> anzahl <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>     <span class="co">// 0 &lt;= anzahl &lt;= PLAETZE</span></span>
+<span id="cb20-15"><a aria-label="15"></a><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Den Rumpf von <code>speichern</code> kennen Sie: Es ist der Ringpuffer aus Labor 8, Zeile für Zeile. In Ihrem Programm besteht die Blackbox aus drei globalen Variablen, dem Array, dem Schreibindex und der Anzahl. Hier sind sie Attribute einer Klasse. Dass eine <code>const</code>-Variable die Größe eines Arrays festlegen darf, ist eine Annehmlichkeit von C++; in C verwenden Sie dafür <code>#define</code>.</p>
+<p>An diesem Beispiel sieht man den Wert der Kapselung besser als am Netzgerät, denn hier drohen handfeste Folgen. Setzt irgendeine Funktion <code>blackbox_schreib</code> auf 500, schreibt der nächste Aufruf hinter das Array. Das ist undefiniertes Verhalten (Termin 6) und zeigt sich vielleicht erst viel später an einer ganz anderen Stelle. In der Klasse ist das ausgeschlossen. <code>schreib</code> beginnt bei 0, und die einzige Zeile, die es ändert, liefert wegen des Rests bei der Division durch 500 immer einen Wert von 0 bis 499. Damit ist jeder Zugriff auf <code>werte[schreib]</code> in Ordnung, ohne dass Sie den Rest des Programms ansehen müssen.</p>
+<p>Zum Auslesen fehlt auf der Folie noch eine Methode, etwa <code>bool lesen(int alter, Sondenzustand *ziel) const</code>, die den gewünschten Eintrag prüft und kopiert. Sie würde das Array nicht als Zeiger herausgeben. Sonst könnte der Aufrufer darüber doch wieder in die privaten Daten schreiben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-objekt-je-flug" class="slide level2">
+<h2>Ein Objekt je Flug</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb21-1"><a aria-label="1"></a>Blackbox flug_1<span class="op">;</span></span>
+<span id="cb21-2"><a aria-label="2"></a>Blackbox flug_2<span class="op">;</span></span>
+<span id="cb21-3"><a aria-label="3"></a></span>
+<span id="cb21-4"><a aria-label="4"></a>flug_1<span class="op">.</span>speichern<span class="op">(&amp;</span>sonde_1<span class="op">);</span></span>
+<span id="cb21-5"><a aria-label="5"></a>flug_2<span class="op">.</span>speichern<span class="op">(&amp;</span>sonde_2<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>Globale Variablen in C</th>
+<th>Klasse in C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anzahl</td>
+<td>eine Blackbox je Programm</td>
+<td>beliebig viele Objekte</td>
+</tr>
+<tr class="even">
+<td>Zugriff</td>
+<td>jede Funktion</td>
+<td>nur eigene Methoden</td>
+</tr>
+<tr class="odd">
+<td>Startwerte</td>
+<td>selbst setzen</td>
+<td>mit dem Objekt festgelegt</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die globalen Variablen Ihrer Steuerung haben noch eine Schwäche: Es gibt sie nur einmal. Solange eine Sonde fliegt, fällt das nicht auf. Sobald zwei Sonden gleichzeitig simuliert werden, bräuchte man ein zweites Array, einen zweiten Schreibindex, eine zweite Anzahl und Funktionen, die wissen, welche davon gemeint sind. Mit der Klasse schreibt man eine Zeile mehr. Jedes Objekt bringt seinen eigenen Zustand mit, und die Methode arbeitet mit dem Objekt vor dem Punkt.</p>
+<p>In C wäre eine Struktur <code>Blackbox</code> mit Array, Schreibindex und Anzahl der entsprechende Schritt, dazu eine Funktion <code>blackbox_speichern(Blackbox *b, const Sondenzustand *z)</code>. Auch so bekommt man beliebig viele. Dieser Umbau wäre für Ihren Entwurf eine gute Übung, und er ist in C vollständig machbar; es fehlt nur der Zugriffsschutz.</p>
+<p>Die dritte Zeile der Tabelle betrifft die Startwerte. In Ihrer Steuerung setzt <code>student_init</code> die Indizes auf 0. In der Klasse stehen die Startwerte bei den Attributen und gelten für jedes neue Objekt, ohne dass jemand daran denken muss. Das Array <code>werte</code> bleibt anfangs unbestimmt. Das ist unbedenklich, weil <code>anzahl</code> sagt, welche Plätze schon gültig sind.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-was-gehört-ins-innere" class="slide level2">
+<h2>Übung B: Was gehört ins Innere?</h2>
+<p><strong>Übungsblatt 11, Aufgabe 2</strong> · Bearbeitung zu zweit 9&nbsp;min · Besprechung 6&nbsp;min</p>
+<p>Die Engine soll eine C++-Klasse <code>Simulation</code> werden.</p>
+<ol type="a">
+<li>Für sechs Teile entscheiden: lesen, über eine Methode ändern oder gar nicht darauf zugreifen?</li>
+<li>Vor der Geländeanalyse steht <code>terrain[4].y = 900.0;</code>. Wen trifft der Fehler?</li>
+<li>Wie verhindern Sie b) in C++, wie in C?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Arbeiten Sie zu zweit und einigen Sie sich bei jedem Teil auf eine Begründung. Es gibt nicht immer genau eine richtige Einteilung. Entscheidend ist, dass Sie sagen können, welche Regel geschützt wird oder wer den Wert braucht. In der Besprechung vergleichen wir vor allem die Teile, bei denen Sie sich nicht einig waren.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. In a) sind Position, Geschwindigkeit und Treibstoff privat und lesbar, Schub und Neigung über prüfende Methoden änderbar, das Gelände lesbar und der Zustand des Zufallsgenerators vollständig privat. Die Hilfsfunktion für die Geländehöhe darf privat oder als lesende Methode öffentlich sein. In b) trifft der Fehler die Steuerung selbst: Die Physik rechnet mit einer eigenen Kopie des Geländes, aber die Geländeanalyse der Steuerung findet keine Landezone mehr. In einem Versuch mit der Musterlösung aus Labor 10 (Zeile am Anfang von <code>student_init</code>) bremste die Sonde in Szenario 0 nicht und schlug nach 37,4&nbsp;s mit 138,8&nbsp;m/s auf. In c) genügt in C++ eine Methode, die einen Geländepunkt als Kopie liefert; in C kann eine Funktion im Modul dasselbe leisten.</p>
+<p><em>Typische Fehler:</em> in a) alles privat machen und keine Methode zum Lesen vorsehen, dann ist die Klasse unbenutzbar, oder für jedes Attribut eine Methode zum Setzen vorsehen, dann ist sie wertlos; in b) annehmen, der Boden selbst habe sich verschoben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-die-engine-schon-heute-schützt" class="slide level2">
+<h2>Was die Engine schon heute schützt</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Daten der Simulation</th>
+<th>Ihre Steuerung kann</th>
+<th>Mittel in C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Position, Geschwindigkeit, Tank</td>
+<td>nur lesen</td>
+<td>Übergabe als Kopie</td>
+</tr>
+<tr class="even">
+<td>Schub und Neigung</td>
+<td>Werte vorschlagen</td>
+<td>Zeiger, danach Begrenzung</td>
+</tr>
+<tr class="odd">
+<td>Hilfsfunktionen, Zufallsgenerator des Winds</td>
+<td>nicht darauf zugreifen</td>
+<td><span style="font-size:1.5em"><code>static</code></span> im Modul</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Die Engine ist in C geschrieben und trotzdem weitgehend gekapselt.</li>
+</ul>
+<aside class="notes">
+<p>Vergleichen Sie Ihre Einteilung aus Übung B mit dem, was die Engine heute in C durchsetzt. Warum können Sie zum Beispiel den Tank der Sonde nicht einfach nachfüllen? Eine Zuweisung <code>fuel = 9999;</code> in <code>student_control_logic</code> wird übersetzt, füllt aber keinen Tropfen nach. Der Parameter <code>fuel</code> ist eine Kopie (Termin 5), getäuscht würde nur Ihre eigene Steuerung; den echten Tankinhalt führt die Engine in einer lokalen Variablen, die Ihre Steuerung nicht erreicht. Dasselbe gilt für Position und Geschwindigkeit.</p>
+<p>Bei Schub und Neigung muss die Engine Werte von Ihnen annehmen, deshalb erhalten Sie Zeiger (Termin 7). Auch diese Zeiger führen nicht zum Zustand der Sonde, sondern zu zwei Hilfsvariablen. Nach dem Aufruf begrenzt die Engine die Werte auf 0 bis 5 und −90 bis 90&nbsp;Grad und übernimmt sie erst dann. Das entspricht einer Methode <code>schub_setzen</code>, die prüft. Alle Funktionen und Variablen, die Sie nichts angehen, sind mit <code>static</code> auf die Datei der Engine beschränkt (Termin 5). Dazu gehört auch der Zufallsgenerator für den Wind, der Ihnen in Labor 11 (Szenario 5) begegnet.</p>
+<p>Kapselung ist also zuerst eine Frage des Entwurfs und erst danach eine der Programmiersprache. Die Engine zeigt, wie weit man in C kommt, wenn man die Schnittstelle sorgfältig wählt. C++ macht dieselbe Absicht sichtbar und überlässt die Kontrolle dem Compiler. In der Tabelle fehlt das Gelände. Dort hat der Schutz die Lücke, die Sie in Übung B b) untersucht haben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="skizze-die-simulation-als-klasse" class="slide level2">
+<h2>Skizze: die Simulation als Klasse</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb22-1"><a aria-label="1"></a><span class="kw">class</span> Simulation <span class="op">{</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb22-3"><a aria-label="3"></a>    Simulation<span class="op">(</span><span class="dt">int</span> szenario<span class="op">);</span></span>
+<span id="cb22-4"><a aria-label="4"></a>    <span class="dt">void</span> schub_setzen<span class="op">(</span><span class="dt">int</span> stufe<span class="op">);</span>     <span class="co">// 0 bis 5</span></span>
+<span id="cb22-5"><a aria-label="5"></a>    <span class="dt">void</span> neigung_setzen<span class="op">(</span><span class="dt">int</span> grad<span class="op">);</span>    <span class="co">// -90 bis 90</span></span>
+<span id="cb22-6"><a aria-label="6"></a>    <span class="dt">double</span> hoehe<span class="op">()</span> <span class="at">const</span><span class="op">;</span></span>
+<span id="cb22-7"><a aria-label="7"></a>    <span class="dt">int</span> treibstoff<span class="op">()</span> <span class="at">const</span><span class="op">;</span></span>
+<span id="cb22-8"><a aria-label="8"></a>    Point gelaendepunkt<span class="op">(</span><span class="dt">int</span> i<span class="op">)</span> <span class="at">const</span><span class="op">;</span> <span class="co">// Kopie</span></span>
+<span id="cb22-9"><a aria-label="9"></a>    <span class="dt">void</span> schritt<span class="op">();</span>                   <span class="co">// rechnet 0,1 s</span></span>
+<span id="cb22-10"><a aria-label="10"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb22-11"><a aria-label="11"></a>    <span class="dt">double</span> x<span class="op">,</span> y<span class="op">,</span> hs<span class="op">,</span> vs<span class="op">;</span></span>
+<span id="cb22-12"><a aria-label="12"></a>    <span class="dt">int</span> fuel_zehntel<span class="op">,</span> schub<span class="op">,</span> neigung<span class="op">;</span></span>
+<span id="cb22-13"><a aria-label="13"></a>    Point gelaende<span class="op">[</span>GELAENDE_MAX<span class="op">];</span></span>
+<span id="cb22-14"><a aria-label="14"></a><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>So könnte das Ergebnis von Übung B aussehen. Die Folie zeigt eine Entwurfsskizze, keine fertige Engine: Es fehlen unter anderem die Lesemethoden für Weite und Geschwindigkeit, der Wind und die Methodenrümpfe. Die Bereiche hinter <code>schub_setzen</code> und <code>neigung_setzen</code> sind die Grenzen, auf die diese Methoden einen falschen Wert begrenzen. Die Klasse in dieser Form lässt sich übersetzen (mit GCC 13.3 geprüft), für ein lauffähiges Programm müsste man die Methoden noch schreiben.</p>
+<p>Neu ist, dass in der Klasse nur die Köpfe der Methoden stehen. Das ist bei größeren Klassen üblich und entspricht den Modulen aus Termin 5. Die Klasse kommt in einen Header, etwa <code>simulation.h</code>, die Rümpfe in <code>simulation.cpp</code>. Damit der Compiler dort weiß, zu welcher Klasse eine Methode gehört, steht der Klassenname davor: <code>double Simulation::hoehe() const { return y; }</code>.</p>
+<p>Prüfen Sie die Skizze mit den Fragen dieses Termins. Welche Invariante gibt es? Zum Beispiel: Die Schubstufe liegt zwischen 0 und 5, der Tankinhalt ist nie negativ. Wer stellt sie her? Der Konstruktor aus der Nummer des Szenarios. Welche Methoden ändern etwas? Nur <code>schub_setzen</code>, <code>neigung_setzen</code> und <code>schritt</code>. Den Treibstoff kann niemand setzen; er ändert sich allein durch das Weiterrechnen. Der Name <code>fuel_zehntel</code> verrät eine Einzelheit im Inneren: Die Engine zählt in Zehntellitern, weil Stufe 3 in 0,1&nbsp;s genau 0,3&nbsp;l verbraucht. <code>treibstoff()</code> rechnet in ganze Liter um, und niemand außerhalb muss das wissen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fertige-klassen-aus-der-bibliothek" class="slide level2">
+<h2>Fertige Klassen aus der Bibliothek</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb23-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb23-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb23-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;vector&gt;</span></span>
+<span id="cb23-4"><a aria-label="4"></a></span>
+<span id="cb23-5"><a aria-label="5"></a><span class="bu">std::</span>string text <span class="op">=</span> <span class="st">"Phase "</span><span class="op">;</span></span>
+<span id="cb23-6"><a aria-label="6"></a>text <span class="op">+=</span> <span class="st">"LAND"</span><span class="op">;</span>                    <span class="co">// wächst mit</span></span>
+<span id="cb23-7"><a aria-label="7"></a><span class="cf">if</span> <span class="op">(</span>text <span class="op">==</span> <span class="st">"Phase LAND"</span><span class="op">)</span> <span class="op">{</span> … <span class="op">}</span>    <span class="co">// Inhalt gleich?</span></span>
+<span id="cb23-8"><a aria-label="8"></a></span>
+<span id="cb23-9"><a aria-label="9"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> u <span class="op">=</span> <span class="op">{</span><span class="fl">4.9</span><span class="op">,</span> <span class="fl">5.1</span><span class="op">};</span></span>
+<span id="cb23-10"><a aria-label="10"></a>u<span class="op">.</span>push_back<span class="op">(</span><span class="fl">5.0</span><span class="op">);</span>                  <span class="co">// jetzt 3 Elemente</span></span>
+<span id="cb23-11"><a aria-label="11"></a><span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> u<span class="op">.</span>size<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span>     <span class="co">// gibt 3 aus</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Dieselbe Idee: Länge und Speicher sind privat.</li>
+</ul>
+<aside class="notes">
+<p>Sie werden in C++ selten bei null anfangen. Die Standardbibliothek bringt viele Klassen mit, und zwei davon lösen Probleme, die Sie aus Termin 6 kennen. Die Namen dieser Klassen beginnen mit <code>std::</code>.</p>
+<p>Ein <code>std::string</code> ist ein Text, der seine Länge selbst verwaltet. In C mussten Sie ein ausreichend großes <code>char</code>-Array anlegen, an das Nullzeichen denken und Texte Zeichen für Zeichen vergleichen, weil <code>==</code> nur Adressen vergleicht (Termin 6 und 7). Hier verlängert <code>+=</code> den Text, und <code>==</code> vergleicht den Inhalt. Ein <code>std::vector&lt;double&gt;</code> ist ein Array, das wachsen kann und seine Anzahl kennt; der Typ der Elemente steht in spitzen Klammern. Eine Funktion braucht dann keinen zusätzlichen Parameter <code>n</code> mehr. Beide Klassen sind Beispiele für Kapselung: Zeiger, Länge und Größe des Speichers sind privat und passen immer zueinander.</p>
+<p>Perfekten Schutz gibt es auch hier nicht. <code>u[3]</code> greift bei drei Elementen genauso ungeprüft daneben wie in C und ist undefiniert; die Methode <code>u.at(3)</code> prüft den Index und meldet den Fehler. Die Ausgabe mit <code>std::cout</code> und <code>&lt;&lt;</code> ist die in C++ übliche Alternative zu <code>printf</code>. Der Operator <code>&lt;&lt;</code>, den Sie aus Termin 10 als Schieben kennen, hat für <code>std::cout</code> eine andere Bedeutung bekommen: Er schickt einen Wert zur Ausgabe. Das Beispiel ist mit GCC 13.3 und Clang 18 übersetzt und ausgeführt; auf der Folie fehlt nur das umgebende <code>main</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vererbung-ein-ausblick" class="slide level2">
+<h2>Vererbung: ein Ausblick</h2>
+<p><img data-src="../assets/images/vererbung.png" style="width:85.0%" alt="Oben, rot umrandet, die Klasse Sensor mit der Methode messen(). Darunter die Klassen Temperatursensor und Drucksensor, ebenfalls mit der Methode messen(). Von beiden führt ein Pfeil mit einem hohlen Dreieck als Spitze nach oben zu Sensor, beschriftet mit: ist ein."></p>
+<ul>
+<li>Vererbung: Ein Temperatursensor <strong>ist ein</strong> Sensor.</li>
+<li>Polymorphie: derselbe Aufruf <code>s-&gt;messen()</code>, verschiedenes Verhalten</li>
+</ul>
+<aside class="notes">
+<p>Neben der Kapselung gibt es zwei weitere Grundideen der objektorientierten Programmierung. Sie sollen heute nur einmal gehört haben, was die Begriffe bedeuten.</p>
+<p>Vererbung drückt eine Beziehung zwischen Klassen aus. Ein Temperatursensor ist ein Sensor, ein Drucksensor auch. Was allen gemeinsam ist, steht in der Klasse <code>Sensor</code>; die besonderen Klassen übernehmen es und ergänzen oder ändern, was bei ihnen anders ist. Der Pfeil mit dem hohlen Dreieck als Spitze zeigt in UML immer von der besonderen zur allgemeinen Klasse.</p>
+<p>Polymorphie heißt „Vielgestaltigkeit“. Ein Programm kann mit einem Zeiger <code>s</code> auf einen <code>Sensor</code> arbeiten, ohne zu wissen, welche Art dahintersteckt. Ruft es <code>s-&gt;messen()</code> auf, läuft bei einem Temperatursensor dessen Methode, bei einem Drucksensor die andere. In C++ gilt das nur, wenn <code>messen</code> in der Klasse <code>Sensor</code> mit dem Schlüsselwort <code>virtual</code> gekennzeichnet ist; sonst liefe immer die Methode von <code>Sensor</code>. Kommt später ein Feuchtesensor hinzu, bleibt das Programm unverändert. In C baut man so etwas mit <code>switch</code> über einen Aufzählungstyp nach und muss dann bei jeder neuen Art alle diese Stellen anpassen.</p>
+<p>Vererbung wird gern überschätzt. Viele gute Programme kommen mit wenigen, gut gekapselten Klassen aus, die andere Objekte als Attribute enthalten: Eine Sonde <em>hat einen</em> Tank, sie <em>ist</em> keiner. Wie tief Informatik II darauf eingeht, steht im Modulhandbuch zu diesem Modul.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-kapselung-nicht-leistet" class="slide level2">
+<h2>Was Kapselung nicht leistet</h2>
+<ul>
+<li>Eine falsch gewählte Invariante schützt das Falsche.</li>
+<li>Ein Rechenfehler in einer Methode bleibt ein Rechenfehler.</li>
+<li>Ein gültiger Zustand ist noch kein guter: Auch eine gekapselte Sonde kann abstürzen.</li>
+</ul>
+<p>Kapselung verkleinert den Bereich, in dem man suchen muss. Testen ersetzt sie nicht.</p>
+<aside class="notes">
+<p>Nach so viel Lob ist eine Einordnung nötig. Kapselung garantiert genau das, was die Invariante sagt, und nur, wenn alle Methoden sie einhalten. Wer beim Tank nur an die untere Grenze denkt, bekommt einen Tank, der nie negativ, aber vielleicht zu voll ist. Die Invariante zu finden, ist die eigentliche Denkarbeit, und dabei hilft Ihnen kein Compiler.</p>
+<p>Auch die Methoden selbst können Fehler enthalten. Verbraucht <code>schritt()</code> bei Stufe 3 versehentlich den Treibstoff von Stufe 4, bleiben alle Invarianten gewahrt, und trotzdem ist das Ergebnis falsch. Solche Logikfehler finden Sie nur mit Testfällen aus Termin 10. Kapselung macht das Testen allerdings leichter: Zu prüfen sind der Konstruktor und wenige öffentliche Methoden, und deren Randwerte liest man oft direkt an der Invariante ab. Beim Netzgerät sind das 0&nbsp;V und die Höchstspannung, jeweils mit einem Wert knapp daneben.</p>
+<p>Der letzte Punkt führt zurück ins Labor. Dass Tank, Schubstufe und Phase in Ordnung sind, heißt noch nicht, dass die Sonde weich landet. Ob Ihre Steuerung unter verschiedenen Startbedingungen das Richtige tut, zeigt nur ein systematischer Test. Damit beschäftigen Sie sich in Labor 11.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<ul>
+<li>Klasse: Bauplan aus Attributen und Methoden · Objekt: ein Exemplar davon</li>
+<li><code>private</code> sperrt den Zugriff von außen, <code>public</code> ist die Schnittstelle.</li>
+<li>Der Konstruktor sorgt für einen gültigen Anfangszustand.</li>
+<li>Invariante: vom Konstruktor hergestellt, von jeder Methode erhalten</li>
+<li><code>struct</code> und <code>class</code> unterscheiden sich in C++ nur in der Voreinstellung.</li>
+<li>In C ist Kapselung möglich, aber Handarbeit.</li>
+</ul>
+<aside class="notes">
+<p>Am Anfang stand ein Tank mit −100 Litern, gegen den der Compiler nichts einzuwenden hatte. In C lag es an allen Beteiligten, die Regeln einzuhalten. Eine Klasse fasst die Daten mit den Funktionen zusammen, die sie verändern dürfen, und sperrt alle anderen aus. Damit lässt sich eine Eigenschaft wie „nie negativ“ für das ganze Programm begründen, indem man nur die Klasse ansieht: Der Konstruktor stellt sie her, jede Methode erhält sie, und niemand sonst kommt an die Daten heran.</p>
+<p>Behalten Sie vor allem diese Denkweise. Fragen Sie bei jeder Struktur, die Sie anlegen: Gibt es eine Regel, die immer gelten soll? Wo wird sie hergestellt, und welche Funktionen könnten sie verletzen? Diese Fragen helfen auch in einem C-Programm, etwa beim Schreibindex Ihrer Blackbox. C++ nimmt Ihnen die Überwachung ab, das Nachdenken nicht.</p>
+<p>Für die Klausur sollten Sie den Unterschied zwischen einer C-Struktur und einer Klasse erklären und an einem Beispiel begründen können, wie Kapselung ungültige Zustände verhindert. Übungsblatt 11 enthält dazu passende Aufgaben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-12" class="slide level2">
+<h2>Selbststudium bis Termin 12</h2>
+<p>Übungsblatt 11, Aufgaben 3 und 4 (ca. 40&nbsp;min auf Papier, 10&nbsp;min am Rechner):</p>
+<ul>
+<li>3 Eine Klasse für Winkel: Ablauf verfolgen, Fehler finden, reparieren</li>
+<li>4 Fünf Aussagen zu Klassen beurteilen und begründen</li>
+<li>5 (Vertiefung, ca. 20&nbsp;min) Einen Zähler in C und in C++ kapseln</li>
+<li>Probeklausur bearbeiten; wir besprechen sie in Termin 12</li>
+<li>Vor Labor 11: Startcode laden, eigene Dateien aus Labor 10 übernehmen, Vorbereitung im Laborblatt (ca. 60&nbsp;min)</li>
+</ul>
+<aside class="notes">
+<p>Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 3 verfolgen Sie, wie sich ein Objekt über mehrere Methodenaufrufe verändert, und stellen fest, dass seine Invariante in einem Fall verletzt wird. Der Grund liegt in einem Operator, den Sie seit Termin 2 kennen. Aufgabe 4 übt das kurze, genaue Begründen, das eine Verständnisfrage in der Klausur verlangt. Die Vertiefung in Aufgabe 5 vergleicht ein C-Modul mit einer Klasse. Wer am Rechner prüfen möchte, übersetzt mit <code>g++ -std=c++17 -Wall -Wextra</code>.</p>
+<p>Den größeren Teil des Selbststudiums sollten Sie in dieser Woche in die Klausurvorbereitung und in Ihren Entwurf stecken. Die Probeklausur erhalten Sie rechtzeitig vor Termin 12. Bearbeiten Sie sie unter Klausurbedingungen: 60&nbsp;min, ohne Hilfsmittel, ohne Rechner. Notieren Sie, an welchen Stellen Sie gezögert haben; damit beginnen wir die Besprechung. Die Zeitangaben sind Schätzungen; notieren Sie Ihre tatsächliche Bearbeitungszeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 11 „Projektwerkstatt 2“: Testprotokoll mit Randfällen, Fehler eingrenzen, gegenseitiges Code-Review; erste Testatgespräche</li>
+<li>Termin 12: Wiederholung und Besprechung der Probeklausur</li>
+<li>Labor 12: Testat</li>
+</ul>
+<p><strong>… → Qualität und Hardwarenähe → Ausblick C++ → Wiederholung</strong></p>
+<aside class="notes">
+<p>In Labor 11 prüfen Sie Ihre Steuerung systematisch. Sie legen ein Testprotokoll an, in dem zu jedem Start das erwartete Ergebnis steht, bevor Sie ihn ausführen, und gehen den Fehlschlägen mit Telemetrie und Blackbox nach. Im Code-Review erklären Sie jemand anderem Ihren Code. Dabei begegnen Ihnen die Fragen von heute wieder: Welche Regeln müssen in Ihrem Sondenzustand immer gelten, und an welchen Stellen könnten sie verletzt werden? Die ersten Testatgespräche finden ebenfalls in diesem Labor statt.</p>
+<p>Termin 12 bringt keinen neuen Stoff mehr. Wir wiederholen die typischen Aufgaben der Termine 2 bis 11 und besprechen die Probeklausur. Kommen Sie mit Ihren Lösungen und mit Ihren Fragen. In Labor 12 fliegen dann alle Steuerungen im Testat.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
