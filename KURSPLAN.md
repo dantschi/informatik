@@ -73,10 +73,10 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 7 | Zeiger (Pointers) Teil I | 10 | 10 | 60 | 50 | 5 | 135 |
 | 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
 | 9 | Algorithmen | 10 | 10 | 61 | 49 | 5 | 135 |
-| 10 | Qualität & Hardwarenähe | 10 | 10 | 60 | 45 | 10 | 135 |
+| 10 | Qualität & Hardwarenähe | 10 | 10 | 66 | 44 | 5 | 135 |
 | 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **688** | **587** | **100** | **1620** |
+| | **Gesamt** | **125** | **120** | **694** | **586** | **95** | **1620** |
 
 1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
@@ -119,7 +119,7 @@ Drei Inhalte des Modulhandbuchs kommen in der Gliederung nicht oder nur teilweis
 
 ### Werkzeuge
 
-- GCC als Compiler und Linker mit `-std=c17 -Wall -Wextra`, Visual Studio Code mit der Erweiterung „C/C++“ als Editor; Installation vor Labor 1 nach der Anleitung im Laborblatt 1 (Windows: w64devkit, macOS: Command Line Tools, Linux: Paket `gcc`). Die Programmierprojekte werden beim Build mit GCC 13 unter Ubuntu 24.04 geprüft (`scripts/setup.sh --system-deps` installiert `gcc`); ein Debugger wird in Termin 10 festgelegt.
+- GCC als Compiler und Linker mit `-std=c17 -Wall -Wextra`, Visual Studio Code mit der Erweiterung „C/C++“ als Editor; Installation vor Labor 1 nach der Anleitung im Laborblatt 1 (Windows: w64devkit, macOS: Command Line Tools, Linux: Paket `gcc`). Die Programmierprojekte werden beim Build mit GCC 13 unter Ubuntu 24.04 geprüft (`scripts/setup.sh --system-deps` installiert `gcc`); Debugger ab Termin 10: VS Code mit der Erweiterung „C/C++“ oder im Terminal `gdb` (Windows: in w64devkit enthalten, Linux: Paket `gdb`), unter macOS `lldb`; übersetzt wird dafür mit `-g`.
 - Starter-Kit „Mars Lander“ unter `code/labs/lab_01_hello_mars/`: `mars_lander_engine.c` (Simulation v2.0), `mars_lander.h` (Schnittstelle), `student_control.c` (Steuerung der Studierenden) und `hello.c`. Kanonische Quelle von Engine und Header ist `code/engine/`; jedes Laborpaket enthält eine unveränderte Kopie, was ein Test des Repositorys prüft. Übersetzen mit `gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c -o lander -lm`. Die Engine korrigiert gegenüber dem Vorjahr (v1.1) die Anzahl der Geländepunkte (Zugriff hinter das Array-Ende), den Bodenkontakt (Geländehöhe statt $y = 0$), den Treibstoffverbrauch (Schubstufe $p$ entspricht $p$ Liter pro Sekunde statt pro 0,1-s-Schritt) und die Übersetzbarkeit mit `-std=c17`; die Änderungen stehen im Dateikopf.
 - Schubstufen laut Schnittstelle 0 bis 5 (5 = Vollgas), Winkel $-90^\circ$ bis $+90^\circ$. Die Gliederung nennt in Labor 3 noch Vollgas als Stufe 4; maßgeblich ist die Schnittstelle.
 - Wiederholungsquiz zu Beginn jedes Vorlesungstermins ab Termin 2 mit QuizAcademy (`quizacademy/termin_NN.csv`).
@@ -366,9 +366,10 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 10 – Qualität & Hardwarenähe
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 60 · Übungen 45 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/10_qualitaet_hardware.qmd) (37 Folien), [Übungsblatt 10](labs/uebungen/lab_10_qualitaet_hardware.qmd), [Quiz zu Termin 10](quizacademy/termin_10.csv) (Einsatz zu Beginn von Termin 11)
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 66 · Übungen 44 · Abschluss 5 min
 - **Inhalte (rekonstruiert):** Bit-Manipulation (`|`, `&`, `<<`); Testen und Debugging; Präprozessor (`#define`)
-- **Projektbezug (rekonstruiert):** Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank?
+- **Projektbezug (rekonstruiert):** Hardware-Register: Bits setzen wie auf einem Mikrocontroller. Randwertanalyse: Was passiert bei leerem Tank? Warnungen der Steuerung als Bits in einem Byte und Abstimmparameter mit `#define` (Labor 10)
 - **Lernziele:** Die Studierenden können
   - einzelne Bits mit Masken setzen, löschen, umschalten und prüfen und dabei Bitoperatoren von logischen Operatoren unterscheiden;
   - für eine Funktion Testfälle mit Normal- und Randwerten samt erwarteten Ergebnissen ableiten und Fehler mit Ausgaben und schrittweiser Ausführung eingrenzen;
@@ -377,10 +378,14 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - Auflösung: $8 = 2^3$ setzt Bit 3 (Zählung ab Bit 0 rechts), schreibt aber in alle anderen Bits eine 0 und schaltet damit Motor und Ventil ab. Richtig ist das Setzen mit Maske, `REG |= (1u << 3);`: Lesen, ODER-Verknüpfen, Zurückschreiben. Modellannahme: Das Register verhält sich wie eine gewöhnliche Speicherstelle; Nebenwirkungen realer Peripherieregister sind Thema der Mikrocomputertechnik.
   - Typische Fehlvorstellung: Eine Zuweisung verändere nur die Bits, die im Wert gesetzt sind.
 - **Theorie mit eingestreuten Übungen:**
-  1. Bitoperatoren, Masken, Setzen, Löschen, Umschalten, Prüfen; `uint8_t`; Auflösung der Einstiegsfrage (20 min) → Übung A: Ausdrücke mit Masken an einem 8-Bit-Wert auswerten und schreiben (20 min)
-  2. Präprozessor: `#define` für Konstanten und Bitmasken, Makros mit Parametern und Klammerung (10 min) → Kurzübung: Ergebnis eines unzureichend geklammerten Makros bestimmen (in Übung A enthalten)
-  3. Testen und Debugging: Testfall mit erwartetem Ergebnis, Normal- und Randfälle (Randwertanalyse), Fehlerarten (Übersetzungs-, Laufzeit-, Logikfehler), Eingrenzen mit Ausgaben und Debugger (30 min) → Übung B: Testfälle für eine Funktion zur Restflugzeit bei gegebenem Treibstoff ableiten (leerer Tank, Verbrauch 0, Grenzwerte) und einen eingebauten Fehler finden (25 min)
-- **Fachliche Festlegungen:** Bitmanipulation mit vorzeichenlosen Typen fester Breite; Bitnummerierung ab 0 beim niederwertigsten Bit. Operanden vom Typ `uint8_t` werden vor dem Schieben zu `int` heraufgestuft; ein Schieben um mindestens die Breite des heraufgestuften Typs oder um einen negativen Betrag ist undefiniert.
+  1. Einstieg mit Lernweg, Lernzielen und Projektbezug (4 min). Register als acht Schalter, Typen fester Breite, Bitoperatoren und Abgrenzung zu logischen Operatoren, Schieben und Masken, Setzen, Löschen, Umschalten, Prüfen mit Vorrangfalle, Kurzfrage, Bitfelder lesen, Heraufstufung zu `int` bei `~`; Auflösung der Einstiegsfrage (23 min) → Übung A: Ausdrücke mit Masken an einem Steuerregister auswerten, Anweisungen zum Setzen, Löschen und Umschalten schreiben, ein Bitfeld neu beschreiben (20 min einschließlich der Kurzaufgabe zum Makro)
+  2. Präprozessor: `#define` als Textersetzung, Masken und Parameter benennen, Makros mit Parametern und Klammerung, Kurzfrage, Makro oder Funktion (11 min) → Kurzaufgabe: Wirkung des Makros `BIT(n)` ohne Klammern bestimmen (Aufgabe 1 c, 5 min, in der Zeit von Übung A enthalten)
+  3. Testen und Debugging: Fehlerarten, Testfall mit erwartetem Ergebnis, Randwertanalyse, Testfalltabelle als Array von Strukturen, Grenzen des Testens, Fehler eingrenzen, Kontrollausgaben mit `#ifdef DEBUG`, Debugger (28 min) → Übung B: Testfälle für eine Warnstufe nach Restbrenndauer ableiten (leerer Tank, Verbrauch 0, Grenzwerte), zwei Fehler im Code finden, Fehlerart bestimmen und eine falsche Fehlervermutung widerlegen (24 min)
+- **Bezug zu den Vorjahresfolien:** Bits (vier Folien beim Thema Operatoren) und Präprozessor (beim Thema Header) kamen dort an anderer Stelle vor; übernommen sind die Ideen, `&` und `&&` an zwei wahren Operanden zu vergleichen und einzelne Bits mit Masken zu ändern. Auch zum Testen und Debugging sind nur Ideen übernommen, nicht Texte oder Bilder: Unterscheidung der Fehlerarten, Haltepunkt und Einzelschritt, automatisierte Wiederholung von Tests. Statistiken ohne Quelle, die Geschichte des Worts „Bug“, Test-Frameworks, testgetriebene Entwicklung und Continuous Integration entfallen.
+- **Zeitreserve:** Bei Zeitmangel werden „Vorsicht: `~` rechnet mit `int`“ und „Der Debugger“ nur kurz gezeigt; von Übung B kann Teil d) ins Selbststudium gehen.
+- **Selbststudium:** Übungsblatt 10, Aufgabe 3 (16-Bit-Messwort eines Temperatursensors zerlegen und zusammensetzen, Randwerte testen) und 4 (fünf fehlerhafte Codeausschnitte mit Fehlerart und Korrektur, eine Kontrollausgabe deuten), zusammen etwa 55 min auf Papier und 15 min am Rechner; Vertiefung Aufgabe 5 (Paritätsbit) etwa 20 min; vor Labor 10 Startcode laden, eigene Dateien aus Labor 9 übernehmen, Vorbereitung im Laborblatt
+- **Fachliche Festlegungen:** Bitmanipulation mit vorzeichenlosen Typen fester Breite; Bitnummerierung ab 0 beim niederwertigsten Bit; Masken als `1u << n`. Operanden vom Typ `uint8_t` werden vor dem Schieben und vor dem Komplement zu `int` heraufgestuft; ein Schieben um mindestens die Breite des heraufgestuften Typs oder um einen negativen Betrag ist undefiniert. Berechnungen als Funktion, `#define` für Konstanten und Masken. Testfälle leiten sich aus der Spezifikation ab, nicht aus dem Code.
+- **Abstimmung:** Die ursprünglich geplante Übung „Restflugzeit“ stimmte weitgehend mit `brenndauer` aus Übungsblatt 5 überein und ist durch die Warnstufe ersetzt.
 - **Literatur (Gliederung):** keine Angabe (Spalte im Blatt „Vorlesung“ verschoben)
 - **Prüfungsbezug:** Bitmasken auswerten und schreiben; Testfälle mit erwarteten Ergebnissen angeben; Fehlerart bestimmen.
 
@@ -510,7 +515,7 @@ Szenario 1 trennt Regler nach der Flugdauer: Im senkrechten Flug beträgt der Ve
 | 7 | 7 | T7 | Ausgabeparameter; Schubrampe „Sanftes Aufsetzen“ | — |
 | 8 | 8 | T8 | Sondenzustand als Struktur, Übergabe per Zeiger; Blackbox als Ringpuffer | `steuerung.h` |
 | 9 | 9 | T8, T9 | Zustandsautomat; ebene Abschnitte als Array von Strukturen, Auswahl der Landezone durch Suche; Entwurf beginnt | — |
-| 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bitmaske | — |
+| 10 | 10 | T9, T10 | Horizontalflug zur Landezone; Parameter als `#define`; Warnungen als Bits in einem Byte | — |
 | 11 | 11 | T10 | Testprotokoll mit Randfällen; Feinabstimmung | eigenes Testprotokoll |
 | 12 | 12 | alle | Testat | — |
 
@@ -648,19 +653,24 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 10 – Projektwerkstatt 1: Horizontalflug (Woche 10, 2 UE)
 
+- **Materialien:** [Laborblatt](labs/lab_10_horizontalflug.qmd) mit Musterlösung; Startcode mit Programm `statusregister.c`, Engine, Header und `steuerung_labor10.txt` (Telemetriefelder und drei Deklarationen mit Spezifikation zum Einfügen) unter `code/labs/lab_10_horizontalflug/`. Kein Aufholstand, zwei Platzhalter wie in Labor 9.
 - **Voraussetzung:** Termine 8–10; Automat und gewählte Landezone `abschnitte[zone]` aus Labor 9. In Szenario 4 ist das Ziel damit 2200–2800 m (300 m Höhe), 200 m links der Startposition.
-- **Teil A (Vorschlag, eigenständiges Programm):** `statusregister.c`: ein 8-Bit-Statusregister (`uint8_t`) mit Bitmasken als `#define` setzen, löschen, umschalten und abfragen; den Registerinhalt mit einer eigenen Funktion binär ausgeben
-- **Pflichtkern:** Phase Reiseflug ausarbeiten: aus einer versetzten Startposition (Szenarien 2 und 3) zur gewählten Landezone fliegen („Bin ich links davon? Dann nach rechts neigen.“), dabei Höhe halten und vor der Zone die Horizontalgeschwindigkeit abbauen. Abstimmparameter wie Neigungswinkel und Schwellwerte als `#define`-Konstanten; Warnungen (Reserve, zu schnell, zu schräg) als Bitmaske in einem `unsigned char` sammeln und in der Telemetrie anzeigen.
+- **Vorbereitung zu Hause (ca. 60 bis 75 min, zählt zum Selbststudium des Entwurfs):** Telemetrie um Weite, Horizontalgeschwindigkeit und Neigung erweitern; Handrechnung zur geneigten Sonde (bei 22° und Stufe 4 ist $4 \cdot \cos 22° \approx 3{,}71\,\mathrm{m/s^2}$, die Sonde hält die Höhe und beschleunigt seitlich mit $1{,}5\,\mathrm{m/s^2}$); eigenes Verfahren für den Reiseflug auf Papier entwerfen und an fünf Situationen prüfen
+- **Teil A (eigenständiges Programm, 15 min):** `statusregister.c`: 8-Bit-Statusregister eines Akku-Ladegeräts mit Bitmasken als `#define`; Bits setzen, löschen, umschalten und prüfen, Inhalt mit einer eigenen Funktion binär ausgeben
+- **Pflichtkern (Mars Lander):** Teil B (40 min): Funktionen `int reiseflug_stufe(double vs)` und `int reiseflug_neigung(double strecke, double hs)`, eigener Zweig für `CRUISE`, neue Landebedingung in den Übergängen aus `SEARCH` und `CRUISE` (über der Zone, langsam genug, Aufsetzpunkt über der Zone), Abstimmparameter als `#define`. Teil C (15 min): Warnungen `WARN_RESERVE`, `WARN_TEMPO`, `WARN_NEIGUNG` als Bits in einem `uint8_t` in `Sondenzustand` und als letztes Feld `W = 0x…` der Telemetriezeile. Pflicht zusammen 70 min, also die volle betreute Zeit; Teil C darf zu Hause fertig werden (Ausnahme vom Richtwert 60 min, weil die Studierenden ihr Verfahren selbst entwickeln).
+- **Festlegung Verfahren:** Das Blatt gibt kein Flugverfahren vor und nennt Bedingungen, die jedes Verfahren erfüllen muss, statt erwarteter Zahlen. Die Musterlösung (Sollgeschwindigkeit proportional zur Strecke, Neigung proportional zur Abweichung) ist eines von drei geprüften Verfahren.
+- **Kontrolle (GCC 13.3, Referenzlösung):** Szenario 0 und 1 unverändert gegenüber Labor 9 (64,7 s; 1286 bzw. 86 l). Szenario 2 landet nach 139,7 s mit 998 l, Szenario 3 nach 162,9 s mit 917 l, Szenario 4 nach 101,8 s mit 1143 l; der Start `--start-x 3400 --start-hs 15` am Rand der Zone landet bei 3489 m. Raster eigener Startzustände mit 1500 l: 89,6 % Landungen (Labor 9: 8,8 %); mit $x$ von 500 bis 6500 m, Starthöhen von 2100 bis 2900 m, höchstens 30 m/s seitwärts und $v_s = 0$ 100 %. `lab.json` übersetzt mit `-Werror -pedantic` und startet beide Programme ohne Eingabe.
+- **Zusatz (Teil D):** Level 1 kompakter Datensatz der Blackbox mit `int8_t`, Begrenzung und Warnungen (32 statt 72 Byte); Level 2 Hindernis auf dem Weg überfliegen; Level 3 sparsamer fliegen, Kontrollausgabe mit `-DDEBUG`
+- **Ausbaustufe:** Reiseflug zur gewählten Landezone; Warnungen als Bits in einem Byte
 - **Didaktisches Ziel:** Problemlösung; Kombination aus Höhen- und Lageregelung (laut Gliederung anspruchsvoll); Lehrender als Coach
-- **Zusatz:** Blackbox speichersparend: Neigungswinkel als `int8_t` mit Begrenzung auf den Wertebereich, Warnungen als Bitmaske im Datensatz (Termin 10, `<stdint.h>`)
-- **Ergebnis:** Landung in den Szenarien 0, 2 und 3
+- **Ergebnis:** Landung in den Szenarien 0, 2 und 3 mit einem selbst entworfenen Verfahren
 
 ### Labor 11 – Projektwerkstatt 2: Testen und Feinabstimmung (Woche 11, 2 UE)
 
 - **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
 - **Teil A:** entfällt; die Projektwerkstatt führt keine neuen Sprachmittel ein (Ausnahme nach [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander))
 - **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
-- **Hinweis für Lehrende:** Ein lohnender Randfall ist der Start über der Zone mit seitlicher Geschwindigkeit, etwa `--start-x 3400 --start-hs 15`: Der Automat aus Labor 9 wechselt sofort nach `LAND` und verfehlt die Zone.
+- **Hinweis für Lehrende:** Lohnende Randfälle, die Labor 10 noch nicht prüft: `--start-x 500 --start-hs -40` (Start nach außen am Rand der Welt), `--szenario 2 --treibstoff 500` (knapper Tank im Reiseflug) und `--start-hs 7 --treibstoff 220` (der Umweg über `CRUISE` kostet den letzten Treibstoff). Der Start am Rand der Zone mit seitlicher Geschwindigkeit ist schon Pflichtkontrolle in Labor 10, der Berg auf dem Weg dort Frage und Zusatz.
 - **Zusatz:** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
 - **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
 - **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
@@ -744,4 +754,5 @@ Am 11.12.2026 entschieden und eingearbeitet: Jedes Labor mit neuen Sprachthemen 
 6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 mit Startmeldung und Animation (bei großem Terminal stabil) läuft. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
 8. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
-9. **Veröffentlichung:** Das Repository ist privat. GitHub Pages setzt ein öffentliches Repository oder einen GitHub-Plan voraus, der Pages für private Repositories umfasst; bis dahin ist der Link zur Kurswebsite in der README nicht erreichbar. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
+9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug. Sie ist auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
+10. **Veröffentlichung:** Das Repository ist öffentlich und GitHub Pages eingerichtet. Vor Kursbeginn prüfen, ob der Link zur Kurswebsite in der README funktioniert. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.

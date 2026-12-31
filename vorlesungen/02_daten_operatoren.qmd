@@ -815,7 +815,7 @@ Die Tabelle enthält die Umwandlungsangaben, die Sie in diesem Semester brauchen
 
 Zwei Feinheiten sind wichtig. Erstens erhält `printf` Argumente vom Typ `float` automatisch als `double`, deshalb gibt es für beide nur `%f`. Ebenso werden `char` und `short` als `int` übergeben, weshalb `%c` ein `int`-Argument erwartet und `%d` auch für einen `char` funktioniert. Bei `scanf` gilt das nicht, wie wir gleich sehen. Zweitens beginnt jede Umwandlungsangabe mit `%`. Soll ein Prozentzeichen als Text erscheinen, schreibt man `%%`.
 
-Die Angabe `%s` für Zeichenketten folgt in Termin 6. Typen fester Breite wie `uint8_t` haben eigene Angaben, die Termin 10 behandelt. Eine vollständige Liste finden Sie in jeder C-Referenz unter dem Stichwort `printf`; lernen Sie die Tabelle oben für die Klausur. Die Regeln stehen im C-Standard in Abschnitt 7.21.6.1 (`printf`) und 7.21.6.2 (`scanf`).
+Die Angabe `%s` für Zeichenketten folgt in Termin 6. Welche Angaben zu Typen fester Breite wie `uint8_t` passen, zeigt Termin 10. Eine vollständige Liste finden Sie in jeder C-Referenz unter dem Stichwort `printf`; lernen Sie die Tabelle oben für die Klausur. Die Regeln stehen im C-Standard in Abschnitt 7.21.6.1 (`printf`) und 7.21.6.2 (`scanf`).
 :::
 
 ## Feldbreite und Genauigkeit
