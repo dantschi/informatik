@@ -28,7 +28,7 @@ sonde.fuel = -100;
 
 Den Typ `Sondenzustand` haben Sie in Labor 8 angelegt. Die erste Teilfrage ist schnell beantwortet: Der Compiler sagt nichts. −100 ist ein gültiger Wert für einen `int`, und dass `fuel` ein Tankinhalt ist, weiß er nicht. GCC 13.3 übersetzt die Zeile mit `-Wall -Wextra` ohne Meldung.
 
-Zur zweiten Teilfrage kommen meist drei Vorschläge. Der erste lautet: „Vor jeder Zuweisung mit `if` prüfen.“ Das hilft, solange es niemand vergisst; es ist genau die Disziplin, auf die wir uns nicht verlassen wollen. Der zweite lautet: „`fuel` als `unsigned int` anlegen.“ Damit gibt es keine negativen Werte mehr, das Problem wird aber nur verschoben. Zieht man von 50 Litern 100 ab, entsteht nicht −50, sondern 4\ 294\ 967\ 246 (mit GCC 13.3 bei 32 Bit nachgeprüft), und auch dazu schweigt der Compiler. Der dritte lautet: „Nur eine Funktion darf den Tank ändern, und die prüft.“ Dieser Vorschlag trifft den Kern. In C kann man ihn aber umgehen, denn jede Funktion, die die Struktur kennt, darf ihre Komponenten beschreiben. Was fehlt, ist jemand, der die Tür abschließt. Dafür brauchen wir ein neues Sprachmittel.
+Zur zweiten Teilfrage sind drei Vorschläge erwartbar. Der erste lautet: „Vor jeder Zuweisung mit `if` prüfen.“ Das hilft, solange es niemand vergisst; es ist genau die Disziplin, auf die wir uns nicht verlassen wollen. Der zweite lautet: „`fuel` als `unsigned int` anlegen.“ Damit gibt es keine negativen Werte mehr, das Problem wird aber nur verschoben. Zieht man von 50 Litern 100 ab, entsteht nicht −50, sondern 4\ 294\ 967\ 246 (mit GCC 13.3 bei 32 Bit nachgeprüft), und auch dazu schweigt der Compiler. Der dritte lautet: „Nur eine Funktion darf den Tank ändern, und die prüft.“ Dieser Vorschlag trifft den Kern. In C kann man ihn aber umgehen, denn jede Funktion, die die Struktur kennt, darf ihre Komponenten beschreiben. Was fehlt, ist eine Sperre, die der Compiler überwacht. Dafür brauchen wir ein neues Sprachmittel.
 :::
 
 ## Lernweg heute
@@ -42,7 +42,7 @@ Zur zweiten Teilfrage kommen meist drei Vorschläge. Der erste lautet: „Vor je
 Roter Faden: **… → Qualität und Hardwarenähe → Ausblick C++ → Wiederholung**
 
 ::: notes
-Bisher haben Sie in C programmiert, und dabei bleibt es in den Laboren, im Entwurf und in den Programmieraufgaben der Klausur. Heute geht der Blick über C hinaus. Sie lernen die Grundidee der objektorientierten Programmierung (OOP) an der Sprache C++ kennen, die aus C entstanden ist. Vieles wird Ihnen vertraut vorkommen, denn eine Klasse ist im Kern eine Struktur aus Termin 8, zu der Funktionen gehören.
+Bisher haben Sie in C programmiert, und dabei bleibt es in den Laboren und im Entwurf. Heute geht der Blick über C hinaus. Sie lernen die Grundidee der objektorientierten Programmierung (OOP) an der Sprache C++ kennen, die aus C entstanden ist. Vieles wird Ihnen vertraut vorkommen, denn eine Klasse ist im Kern eine Struktur aus Termin 8, zu der Funktionen gehören.
 
 Im ersten Abschnitt entsteht aus einer Struktur und den zugehörigen Funktionen eine Klasse. Im zweiten geht es um den eigentlichen Gewinn, die Kapselung: Ein Objekt schützt seine Daten so, dass ein ungültiger Zustand gar nicht erst entstehen kann. Danach übertragen Sie in Übung A einen Tank in eine Klasse, und wir lösen die Einstiegsfrage auf. Der dritte Abschnitt wendet die Idee auf Ihr Projekt an, zeigt, was die Simulation schon heute vor Ihrer Steuerung verbirgt, und wirft einen Blick auf weitere Möglichkeiten von C++. In Übung B entscheiden Sie, welche Teile der Simulation verborgen sein sollten.
 
@@ -112,7 +112,7 @@ So weit ist das vorbildliches C. Die Regel steht im Kommentar, und eine Funktion
 - Die Regel gilt nur, solange sich alle daran halten.
 
 ::: notes
-Der erste Weg ist der direkte. Wer die Struktur kennt, darf jede Komponente beschreiben, von jeder Stelle des Programms aus. Die prüfende Funktion wird dabei gar nicht gefragt. Der zweite Weg ist hinterhältiger: Verändert wird nicht die Spannung, sondern die Grenze. Danach arbeitet `ng_einstellen` weiterhin fehlerfrei, vergleicht aber mit dem falschen Höchstwert. Der dritte Weg braucht nicht einmal eine falsche Zuweisung. Eine lokale Strukturvariable ohne Initialisierung enthält unbestimmte Werte (Termin 8). Übergibt man `&h` danach an `ng_einstellen`, vergleicht die Funktion mit einem zufälligen Höchstwert, und auch das meldet GCC nicht.
+Der erste Weg ist der direkte. Wer die Struktur kennt, darf jede Komponente beschreiben, von jeder Stelle des Programms aus. Die prüfende Funktion wird dabei gar nicht gefragt. Der zweite Weg ist hinterhältiger: Verändert wird nicht die Spannung, sondern die Grenze. Danach arbeitet `ng_einstellen` weiterhin fehlerfrei, vergleicht aber mit dem falschen Höchstwert. Der dritte Weg braucht nicht einmal eine falsche Zuweisung. Eine lokale Strukturvariable ohne Initialisierung enthält unbestimmte Werte (Termin 8). Übergibt man `&h` danach an `ng_einstellen`, vergleicht die Funktion mit einem zufälligen Höchstwert, und auch das meldet GCC nicht. Eine Warnung gibt es nur, wenn `h` danach gar nicht verwendet wird (`unused variable`); auf den fehlenden Startwert weist sie nicht hin.
 
 In einem Programm mit hundert Zeilen findet man solche Stellen durch Lesen. In einem Steuergerät mit hunderttausend Zeilen und mehreren Teams nicht mehr. Zeigt die Anzeige plötzlich 500\ V, kommt jede Zeile des ganzen Programms als Ursache infrage, die ein `Netzgeraet` in die Hand bekommt. Der eigentliche Schaden ist also nicht der eine falsche Wert, sondern die Größe des Bereichs, in dem man suchen muss.
 
@@ -146,11 +146,11 @@ Eine Warnung zum Schluss: C++ ist keine reine Obermenge von C. Manches gültige 
 - Attribute: die Daten · Methoden: die Funktionen, die dazugehören
 
 ::: notes
-Eine Klasse beschreibt, welche Daten ein Ding hat und was man mit ihm tun kann. Sie ist ein Bauplan und belegt selbst noch keinen Speicher. Ein Objekt ist ein konkretes Exemplar nach diesem Bauplan. In der Abbildung gibt es eine Klasse `Netzgeraet` und zwei Objekte: das Laborgerät mit 30\ V Höchstspannung und das USB-Netzteil mit 5\ V. Das Verhältnis kennen Sie schon. `struct Sonde` war der Typ, `a` und `b` waren die Variablen (Termin 8).
+Eine Klasse beschreibt, welche Daten ein Ding hat und was man mit ihm tun kann. Sie ist ein Bauplan und belegt selbst noch keinen Speicher. Ein Objekt ist ein konkretes Exemplar nach diesem Bauplan. In Termin 7 stand das Wort allgemeiner für jeden Speicherbereich, der einen Wert aufnehmen kann, etwa eine Variable; heute ist immer das Exemplar einer Klasse gemeint. In der Abbildung gibt es eine Klasse `Netzgeraet` und zwei Objekte: das Laborgerät mit 30\ V Höchstspannung und das USB-Netzteil mit 5\ V. Das Verhältnis kennen Sie schon. `struct Sonde` war der Typ, `a` und `b` waren die Variablen (Termin 8).
 
 Die Daten eines Objekts heißen Attribute; in C hießen sie Komponenten, in der C++-Literatur auch Datenelemente (englisch *data members*). Jedes Objekt hat seine eigenen Attributwerte. Die Funktionen, die zur Klasse gehören, heißen Methoden oder Elementfunktionen (englisch *member functions*). Sie sind im Programm nur einmal vorhanden, arbeiten aber jeweils mit den Attributen des Objekts, für das sie aufgerufen werden.
 
-Das Kästchen mit den drei Feldern Name, Attribute und Methoden ist die übliche Darstellung einer Klasse in der Modellierungssprache UML (*Unified Modeling Language*). In dieser Sprache steht der Typ hinter dem Namen, `u_soll : double`. Man kann eine Klasse damit entwerfen, bevor man sich für eine Programmiersprache entscheidet.
+Das Kästchen mit den drei Feldern Name, Attribute und Methoden ist die übliche Darstellung einer Klasse in der Modellierungssprache UML (*Unified Modeling Language*). In dieser Sprache steht der Typ hinter dem Namen, `u_soll : double`. Ebenso liest man `labor : Netzgeraet` als „Objekt `labor` der Klasse `Netzgeraet`“. Die Pfeile führen von der Klasse zu den Objekten, die nach diesem Bauplan angelegt sind. Zwei Einzelheiten im Bild kommen erst im Abschnitt Kapselung hinzu: die Methode `spannung()` und ein eigener Höchstwert für jedes Gerät. Man kann eine Klasse damit entwerfen, bevor man sich für eine Programmiersprache entscheidet.
 :::
 
 ## Eine Klasse mit einer Methode
@@ -233,9 +233,9 @@ Antwort A übersieht die Prüfung in der Methode. Antwort B entsteht, wenn man `
 **Jetzt:** Das Objekt schließt seine Daten ein. Wer passt auf, und was ist damit garantiert?
 
 ::: notes
-Der erste Abschnitt hat Ordnung geschaffen. Der Compiler weiß jetzt, welche Funktionen zum Netzgerät gehören. Genutzt hat er dieses Wissen noch nicht; alle drei Wege an der Regel vorbei stehen weiterhin offen.
+Der erste Abschnitt hat Ordnung geschaffen. Der Compiler weiß jetzt, welche Funktionen zum Netzgerät gehören. Genutzt hat er dieses Wissen noch nicht: Die ersten beiden Wege an der Regel vorbei stehen weiterhin offen. Den dritten haben die Startwerte hinter den Attributen vorerst geschlossen, allerdings mit 30\ V für jedes Gerät und nur, solange niemand sie vergisst.
 
-In diesem Abschnitt schließen wir sie der Reihe nach. Mit `private` sperren wir den direkten Zugriff auf die Attribute, damit sind die ersten beiden Wege zu. Weil man eingesperrte Daten auch noch lesen möchte, brauchen wir Methoden, die Werte herausgeben. Der dritte Weg, der vergessene Startwert, verschwindet mit dem Konstruktor. Danach können wir begründen, warum die Regel $0 \le u_\text{soll} \le u_\text{max}$ für jedes Netzgerät zu jeder Zeit gilt, ohne den Rest des Programms zu kennen. Dieser Schutz der Daten durch die eigenen Methoden heißt Kapselung (englisch *encapsulation*).
+In diesem Abschnitt schließen wir sie der Reihe nach. Mit `private` sperren wir den direkten Zugriff auf die Attribute, damit sind die ersten beiden Wege zu. Weil man eingesperrte Daten auch noch lesen möchte, brauchen wir Methoden, die Werte herausgeben. Den dritten Weg, den vergessenen Startwert, versperrt der Konstruktor endgültig: Ohne Höchstwert lässt sich dann kein Gerät mehr anlegen. Danach können wir begründen, warum die Regel $0 \le u_\text{soll} \le u_\text{max}$ für jedes Netzgerät zu jeder Zeit gilt, ohne den Rest des Programms zu kennen. Dieser Schutz der Daten durch die eigenen Methoden heißt Kapselung (englisch *encapsulation*).
 :::
 
 ## `private`: nur für eigene Methoden
@@ -334,14 +334,14 @@ public:
 ```
 
 - Läuft bei jedem neuen Objekt genau einmal
-- Aufgabe: ein gültiger Startzustand
+- Aufgabe: ein gültiger Anfangszustand
 
 ::: notes
 Der dritte Weg an der Regel vorbei war die vergessene Initialisierung. C++ hat dafür eine besondere Methode, den Konstruktor. Er heißt wie die Klasse und hat keinen Rückgabetyp, auch nicht `void`. Man ruft ihn nicht selbst auf; der Compiler sorgt dafür, dass er für jedes neue Objekt genau einmal läuft, bevor irgendjemand das Objekt benutzen kann.
 
-Seine Aufgabe ist, einen gültigen Anfangszustand herzustellen. Unser Konstruktor erhält den Höchstwert als Parameter, denn der ist bei jedem Gerät anders. Die eingestellte Spannung beginnt bei 0. Auch hier kann etwas Falsches ankommen: Bei einem negativen Höchstwert gäbe es überhaupt keine erlaubte Spannung mehr. Der Konstruktor lässt `u_max` dann bei 0; ein solches Gerät ist nutzlos, aber in einem gültigen Zustand. Ob das die beste Reaktion ist, besprechen wir gleich.
+Seine Aufgabe ist, einen gültigen Anfangszustand herzustellen. Unser Konstruktor erhält den Höchstwert als Parameter, denn der ist bei jedem Gerät anders. Der Parameter heißt absichtlich anders als das Attribut. Bei gleichem Namen verdeckt er es (Termin 5): `u_max = u_max;` weist dann den Parameter sich selbst zu, das Attribut bleibt unbestimmt, und GCC 13.3 meldet mit `-Wall -Wextra` nichts. Die eingestellte Spannung beginnt bei 0. Auch hier kann etwas Falsches ankommen: Bei einem negativen Höchstwert gäbe es überhaupt keine erlaubte Spannung mehr. Der Konstruktor lässt `u_max` dann bei 0; ein solches Gerät ist nutzlos, aber in einem gültigen Zustand. Ob das die beste Reaktion ist, besprechen wir gleich.
 
-In Lehrbüchern finden Sie häufig eine andere Schreibweise, die Initialisierungsliste: `Netzgeraet(double h) : u_soll(0.0), u_max(h) {}`. Sie gibt den Attributen ihren Wert, bevor der Rumpf beginnt, und ist in C++ die bevorzugte Form. Für unsere Zwecke genügen Zuweisungen im Rumpf, weil Sie diese schon lesen können. Die drei Punkte auf der Folie stehen für die bereits bekannten Teile der Klasse; die vollständige Fassung folgt.
+In Lehrbüchern finden Sie häufig eine andere Schreibweise, die Initialisierungsliste: `Netzgeraet(double h) : u_soll(0.0), u_max(0.0) { … }`. Sie gibt den Attributen ihren Wert, bevor der Rumpf beginnt, und ist in C++ die bevorzugte Form; die Prüfung des Höchstwerts bleibt im Rumpf. Für unsere Zwecke genügen Zuweisungen im Rumpf, weil Sie diese schon lesen können. Die drei Punkte auf der Folie stehen für die bereits bekannten Teile der Klasse; die vollständige Fassung folgt.
 :::
 
 ## Objekte brauchen jetzt einen Höchstwert
@@ -381,7 +381,7 @@ Also gilt sie nach jedem Aufruf, im ganzen Programm.
 ::: notes
 Jetzt können wir begründen, was wir gewonnen haben. Eine Bedingung, die für ein Objekt vom Anlegen an und nach jedem Methodenaufruf gilt, heißt Invariante. Das Wort kennen Sie aus Termin 9. Die Schleifeninvariante galt vor der Schleife und nach jedem Durchlauf; hier tritt der Konstruktor an die Stelle des Anfangs und der Methodenaufruf an die Stelle des Durchlaufs.
 
-Die Begründung hat drei Schritte. Erstens: Nach dem Konstruktor ist $u_\text{soll} = 0$ und $u_\text{max} \ge 0$, die Bedingung stimmt. Zweitens: `einstellen` ändert $u_\text{soll}$ nur, wenn der neue Wert zwischen 0 und $u_\text{max}$ liegt, und `spannung` ändert nichts. Hat die Bedingung vor dem Aufruf gestimmt, stimmt sie auch danach. Drittens: Wegen `private` gibt es keine weiteren Stellen, die die Attribute verändern. Der dritte Schritt fehlt in C, und ohne ihn sind die beiden anderen wertlos.
+Die Begründung hat drei Schritte. Erstens: Nach dem Konstruktor ist $u_\text{soll} = 0$ und $u_\text{max} \ge 0$, die Bedingung stimmt. Zweitens: `einstellen` ändert $u_\text{soll}$ nur, wenn der neue Wert zwischen 0 und $u_\text{max}$ liegt, und `spannung` ändert nichts. Hat die Bedingung vor dem Aufruf gestimmt, stimmt sie auch danach. Drittens: Wegen `private` gibt es keine weiteren Stellen, die die Attribute verändern. Der dritte Schritt fehlt bei unserer C-Struktur, deren Komponenten jeder beschreiben darf, und ohne ihn sind die beiden anderen wertlos. Auch Kopien sind unbedenklich: `Netzgeraet b = a;` und `a = b;` übernehmen alle Attributwerte eines gültigen Objekts auf einmal, das Ergebnis ist also wieder gültig.
 
 Bemerkenswert ist, was Sie dafür *nicht* wissen müssen: wie das übrige Programm aussieht, wer das Netzgerät benutzt und in welcher Reihenfolge. Geprüft werden nur der Konstruktor und die Methoden der Klasse. Ist $u_\text{soll}$ trotzdem einmal falsch, suchen Sie in diesen wenigen Zeilen und nicht in hunderttausend. Während eine Methode läuft, darf die Bedingung kurz verletzt sein, etwa wenn zwei Attribute nacheinander angepasst werden; am Ende muss sie wieder stimmen. Eine Einschränkung bleibt: Undefiniertes Verhalten, etwa ein Schreibzugriff neben ein Array (Termin 6), kann auch private Daten zerstören.
 :::
@@ -411,7 +411,7 @@ Kapselung zwingt zu einer Entscheidung, die man in C gern verdrängt: Was soll g
 
 Nichts zu tun, ist die einfachste Lösung, aber auch die unfreundlichste. Der Aufrufer glaubt, 40\ V eingestellt zu haben, und bekommt weiter 12\ V. Begrenzen passt gut zu Stellwerten in einer Regelung: Verlangt der Regler mehr als Vollgas, ist Vollgas die beste Annäherung. So geht auch die Mars-Lander-Engine mit Ihrer Schubstufe um. Für das Netzgerät wäre es gefährlich; wer sich vertippt und 120 statt 12 eingibt, will nicht 30\ V am Ausgang.
 
-Ablehnen und melden ist hier die beste Wahl. Die Methode gibt `true` zurück, wenn der Wert übernommen wurde, sonst `false`. Das kennen Sie von Suchfunktionen, die −1 liefern, wenn sie nichts finden. Der Schwachpunkt bleibt derselbe: Der Aufrufer kann die Rückgabe ignorieren. C++ bietet dafür zusätzlich Ausnahmen (englisch *exceptions*), die sich nicht übersehen lassen; sie gehören nicht mehr zu diesem Ausblick. Wichtig ist, dass die gewählte Reaktion im Kommentar über der Methode steht, so wie Sie es seit Termin 5 bei Funktionen tun.
+Ablehnen und melden ist hier die beste Wahl. Die Methode gibt `true` zurück, wenn der Wert übernommen wurde, sonst `false`. Das kennen Sie von Suchfunktionen, die −1 liefern, wenn sie nichts finden. Der Schwachpunkt bleibt derselbe: Der Aufrufer kann die Rückgabe ignorieren. Ein Konstruktor hat gar keinen Rückgabewert. Unserer begrenzt einen negativen Höchstwert deshalb auf 0; das Gerät ist gültig, aber der Aufrufer erfährt davon nichts. C++ bietet für beide Fälle zusätzlich Ausnahmen (englisch *exceptions*), die sich nicht übersehen lassen; sie gehören nicht mehr zu diesem Ausblick. Wichtig ist, dass die gewählte Reaktion im Kommentar über der Methode steht, so wie Sie es seit Termin 5 bei Funktionen tun.
 :::
 
 ## Die ganze Klasse
@@ -444,7 +444,7 @@ Ein kurzes Hauptprogramm zeigt das Verhalten. Mit `Netzgeraet usb(5.0);` liefert
 
 Kostet das etwas? Ein Objekt dieser Klasse belegt 16\ Byte, genauso viel wie die C-Struktur mit zwei `double`-Werten. Methoden werden nicht im Objekt gespeichert, und die Prüfung von `private` findet nur beim Übersetzen statt. Was übrig bleibt, ist der Vergleich in `einstellen`, und den hatte auch die C-Fassung. Kapselung ist deshalb auch für kleine Mikrocontroller geeignet.
 
-Beachten Sie außerdem, wie die Bedingung geschrieben ist. Die Variable `ok` vom Typ `bool` nimmt das Ergebnis des Vergleichs auf, und dieser zählt auf, was erlaubt ist; alles andere wird abgelehnt. Damit wird auch der Sonderwert NaN („keine Zahl“, Termin 2) abgewiesen, denn jeder Vergleich mit NaN ist falsch. Mit `if (u < 0.0 || u > u_max) { return false; }` käme er durch.
+Beachten Sie außerdem, wie die Bedingung geschrieben ist. Die Variable `ok` vom Typ `bool` nimmt das Ergebnis des Vergleichs auf, und dieser zählt auf, was erlaubt ist; alles andere wird abgelehnt. Damit wird auch der Sonderwert NaN („keine Zahl“, Termin 2) abgewiesen, denn jeder Größenvergleich mit NaN ist falsch. Mit `if (u < 0.0 || u > u_max) { return false; }` käme er durch.
 :::
 
 ## Kurzfrage: Welche Methode bricht die Invariante?
@@ -534,6 +534,7 @@ Der Vorschlag mit `unsigned int` löst das Problem dagegen nicht. Der Typ verbie
 // netzgeraet.h: Der Aufbau bleibt verborgen
 typedef struct Netzgeraet Netzgeraet;
 
+// Rückgabe: 1 übernommen, 0 abgelehnt
 int ng_einstellen(Netzgeraet *g, double u);
 double ng_spannung(const Netzgeraet *g);
 ```
@@ -551,7 +552,7 @@ Heißt das, dass man in C auf Kapselung verzichten muss? Nein. C kennt keine Kla
 
 Sie haben das übrigens schon benutzt: Bei Dateien arbeitet man in C mit einem Zeiger vom Typ `FILE *`, etwa `stderr` in Labor 8, ohne je dessen Komponenten anzurühren.
 
-Der Preis ist Handarbeit. Weil andere Dateien die Größe der Struktur nicht kennen, können sie keine Variable vom Typ `Netzgeraet` anlegen. Das Modul muss eine Funktion anbieten, die ein Gerät bereitstellt und einen Zeiger darauf liefert, und alle müssen daran denken, sie zuerst aufzurufen. Einen Konstruktor, der von selbst läuft, gibt es nicht. Die einfachere Variante kennen Sie aus Termin 5: globale Variablen mit `static` vor anderen Dateien verbergen. Damit hat das Modul aber nur einen einzigen Zustand und nicht einen je Gerät. In C++ ist Kapselung ein Teil der Sprache, in C ein Muster, das man selbst aufbaut. Für Ihren Entwurf gilt: Auch eine Konvention hilft, wenn sie im Kommentar steht und alle Änderungen durch wenige Funktionen laufen.
+Der Preis ist Handarbeit. Weil andere Dateien die Größe der Struktur nicht kennen, können sie keine Variable vom Typ `Netzgeraet` anlegen. Das Modul muss eine Funktion anbieten, die ein Gerät bereitstellt und einen Zeiger darauf liefert, und alle müssen daran denken, sie zuerst aufzurufen. Einen Konstruktor, der von selbst läuft, gibt es nicht. Die einfachere Variante kennen Sie aus Termin 5: globale Variablen mit `static` vor anderen Dateien verbergen. Damit hat das Modul aber nur einen einzigen Zustand und nicht einen je Gerät. Eine Klasse kommt ohne diese Umwege aus: Jedes Objekt hat seinen eigenen Zustand, und der Konstruktor läuft von selbst. Für Ihren Entwurf gilt: Auch eine Konvention hilft, wenn sie im Kommentar steht und alle Änderungen durch wenige Funktionen laufen.
 :::
 
 ## C++ im Projekt
@@ -561,7 +562,7 @@ Der Preis ist Handarbeit. Weil andere Dateien die Größe der Struktur nicht ken
 **Jetzt:** Was brächte das für die Blackbox, für die Simulation und für Ihren weiteren Weg?
 
 ::: notes
-Das Netzgerät war ein überschaubares Beispiel. In diesem Abschnitt wenden wir die Idee auf Code an, den Sie gut kennen. Zuerst wird die Blackbox aus Labor 8 zur Klasse; dort hängen gleich drei Variablen voneinander ab. Danach schauen wir uns an, wie die Mars-Lander-Engine ihre Daten schon heute schützt, obwohl sie in C geschrieben ist. In Übung B finden Sie die Stelle, an der dieser Schutz eine Lücke hat, und entscheiden, was in einer C++-Fassung privat sein sollte.
+Das Netzgerät war ein überschaubares Beispiel. In diesem Abschnitt wenden wir die Idee auf Code an, den Sie gut kennen. Zuerst wird die Blackbox aus Labor 8 zur Klasse; dort hängen gleich drei Variablen voneinander ab. In Übung B entscheiden Sie dann, was in einer C++-Fassung der Engine privat sein sollte, und untersuchen eine Lücke im heutigen Schutz. Anschließend vergleichen wir Ihr Ergebnis mit dem, was die Engine schon heute schützt, obwohl sie in C geschrieben ist.
 
 Zum Schluss geht der Blick nach vorn. C++ bringt fertige Klassen mit, die einige Schwierigkeiten dieses Semesters beseitigen, und mit der Vererbung gibt es eine zweite Grundidee der objektorientierten Programmierung. Beides sollen Sie heute nur einordnen können. Ihr Labor und Ihr Entwurf bleiben in C.
 :::
@@ -618,6 +619,24 @@ In C wäre eine Struktur `Blackbox` mit Array, Schreibindex und Anzahl der entsp
 Die dritte Zeile der Tabelle betrifft die Startwerte. In Ihrer Steuerung setzt `student_init` die Indizes auf 0. In der Klasse stehen die Startwerte bei den Attributen und gelten für jedes neue Objekt, ohne dass jemand daran denken muss. Das Array `werte` bleibt anfangs unbestimmt. Das ist unbedenklich, weil `anzahl` sagt, welche Plätze schon gültig sind.
 :::
 
+## Übung B: Was gehört ins Innere?
+
+**Übungsblatt 11, Aufgabe 2** · Bearbeitung zu zweit 9\ min · Besprechung 6\ min
+
+Die Engine soll eine C++-Klasse `Simulation` werden.
+
+a) Für sechs Teile entscheiden: lesen, über eine Methode ändern oder gar nicht darauf zugreifen?
+b) Vor der Geländeanalyse steht `terrain[4].y = 900.0;`. Wen trifft der Fehler?
+c) Wie verhindern Sie b) in C++, wie in C?
+
+::: notes
+*Ablauf:* Arbeiten Sie zu zweit und einigen Sie sich bei jedem Teil auf eine Begründung. Es gibt nicht immer genau eine richtige Einteilung. Entscheidend ist, dass Sie sagen können, welche Regel geschützt wird oder wer den Wert braucht. In der Besprechung vergleichen wir vor allem die Teile, bei denen Sie sich nicht einig waren.
+
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. In a) sind Position, Geschwindigkeit und Treibstoff privat und lesbar, Schub und Neigung über prüfende Methoden änderbar, das Gelände lesbar und der Zustand des Zufallsgenerators vollständig privat. Die Hilfsfunktion für die Geländehöhe darf privat oder als lesende Methode öffentlich sein. In b) trifft der Fehler die Steuerung selbst: Die Physik rechnet mit einer eigenen Kopie des Geländes, aber die Geländeanalyse der Steuerung findet keine Landezone mehr. In einem Versuch mit der Musterlösung aus Labor 10 (Zeile am Anfang von `student_init`) bremste die Sonde in Szenario 0 nicht und schlug nach 37,4\ s mit 138,8\ m/s auf. In c) genügt in C++ eine Methode, die einen Geländepunkt als Kopie liefert; in C kann eine Funktion im Modul dasselbe leisten.
+
+*Typische Fehler:* in a) alles privat machen und keine Methode zum Lesen vorsehen, dann ist die Klasse unbenutzbar, oder für jedes Attribut eine Methode zum Setzen vorsehen, dann ist sie wertlos; in b) annehmen, der Boden selbst habe sich verschoben.
+:::
+
 ## Was die Engine schon heute schützt
 
 | Daten der Simulation | Ihre Steuerung kann | Mittel in C |
@@ -629,29 +648,11 @@ Die dritte Zeile der Tabelle betrifft die Startwerte. In Ihrer Steuerung setzt `
 - Die Engine ist in C geschrieben und trotzdem weitgehend gekapselt.
 
 ::: notes
-Haben Sie sich je gefragt, warum Sie den Tank der Sonde nicht einfach nachfüllen können? Eine Zuweisung `fuel = 9999;` in `student_control_logic` wird übersetzt, füllt aber keinen Tropfen nach. Der Parameter `fuel` ist eine Kopie (Termin 5), getäuscht würde nur Ihre eigene Steuerung; den echten Tankinhalt führt die Engine in einer lokalen Variablen, die Ihre Steuerung nicht erreicht. Dasselbe gilt für Position und Geschwindigkeit.
+Vergleichen Sie Ihre Einteilung aus Übung B mit dem, was die Engine heute in C durchsetzt. Warum können Sie zum Beispiel den Tank der Sonde nicht einfach nachfüllen? Eine Zuweisung `fuel = 9999;` in `student_control_logic` wird übersetzt, füllt aber keinen Tropfen nach. Der Parameter `fuel` ist eine Kopie (Termin 5), getäuscht würde nur Ihre eigene Steuerung; den echten Tankinhalt führt die Engine in einer lokalen Variablen, die Ihre Steuerung nicht erreicht. Dasselbe gilt für Position und Geschwindigkeit.
 
-Bei Schub und Neigung muss die Engine Werte von Ihnen annehmen, deshalb erhalten Sie Zeiger (Termin 7). Auch diese Zeiger führen nicht zum Zustand der Sonde, sondern zu zwei Hilfsvariablen. Nach dem Aufruf begrenzt die Engine die Werte auf 0 bis 5 und −90 bis 90\ Grad und übernimmt sie erst dann. Das entspricht einer Methode `schub_setzen`, die prüft. Alle Funktionen und Variablen, die Sie nichts angehen, sind mit `static` auf die Datei der Engine beschränkt (Termin 5).
+Bei Schub und Neigung muss die Engine Werte von Ihnen annehmen, deshalb erhalten Sie Zeiger (Termin 7). Auch diese Zeiger führen nicht zum Zustand der Sonde, sondern zu zwei Hilfsvariablen. Nach dem Aufruf begrenzt die Engine die Werte auf 0 bis 5 und −90 bis 90\ Grad und übernimmt sie erst dann. Das entspricht einer Methode `schub_setzen`, die prüft. Alle Funktionen und Variablen, die Sie nichts angehen, sind mit `static` auf die Datei der Engine beschränkt (Termin 5). Dazu gehört auch der Zufallsgenerator für den Wind, der Ihnen in Labor 11 (Szenario 5) begegnet.
 
-Kapselung ist also zuerst eine Frage des Entwurfs und erst danach eine der Programmiersprache. Die Engine zeigt, wie weit man in C kommt, wenn man die Schnittstelle sorgfältig wählt. C++ macht dieselbe Absicht sichtbar und überlässt die Kontrolle dem Compiler. In der Tabelle fehlt allerdings ein Teil der Schnittstelle, den Sie seit Labor 6 benutzen. Um ihn geht es in Übung B.
-:::
-
-## Übung B: Was gehört ins Innere?
-
-**Übungsblatt 11, Aufgabe 2** · Bearbeitung zu zweit 9\ min · Besprechung 6\ min
-
-Die Engine soll eine C++-Klasse `Simulation` werden.
-
-a) Für sechs Teile entscheiden: privat, lesbar oder über eine Methode änderbar?
-b) Eine Steuerung enthält `terrain[4].y = 900.0;`. Wen trifft der Fehler?
-c) Wie verhindern Sie b) in C++, wie in C?
-
-::: notes
-*Ablauf:* Arbeiten Sie zu zweit und einigen Sie sich bei jedem Teil auf eine Begründung. Es gibt nicht immer genau eine richtige Einteilung. Entscheidend ist, dass Sie sagen können, welche Regel geschützt wird oder wer den Wert braucht. In der Besprechung vergleichen wir vor allem die Teile, bei denen Sie sich nicht einig waren.
-
-*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. In a) sind Position, Geschwindigkeit und Treibstoff privat und lesbar, Schub und Neigung über prüfende Methoden änderbar, das Gelände lesbar, der Zustand des Zufallsgenerators und die Hilfsfunktionen vollständig privat. In b) trifft der Fehler die Steuerung selbst: Die Physik rechnet mit einer eigenen Kopie des Geländes, aber die Geländeanalyse der Steuerung findet keine Landezone mehr. In einem Versuch mit der Musterlösung aus Labor 10 bremste die Sonde in Szenario 0 nicht und schlug nach 37,4\ s mit 138,8\ m/s auf. In c) genügt in C++ eine Methode, die einen Geländepunkt als Kopie liefert; in C kann eine Funktion im Modul dasselbe leisten.
-
-*Typische Fehler:* in a) alles privat machen und keine Methode zum Lesen vorsehen, dann ist die Klasse unbenutzbar, oder für jedes Attribut eine Methode zum Setzen vorsehen, dann ist sie wertlos; in b) annehmen, der Boden selbst habe sich verschoben.
+Kapselung ist also zuerst eine Frage des Entwurfs und erst danach eine der Programmiersprache. Die Engine zeigt, wie weit man in C kommt, wenn man die Schnittstelle sorgfältig wählt. C++ macht dieselbe Absicht sichtbar und überlässt die Kontrolle dem Compiler. In der Tabelle fehlt das Gelände. Dort hat der Schutz die Lücke, die Sie in Übung B b) untersucht haben.
 :::
 
 ## Skizze: die Simulation als Klasse
@@ -700,16 +701,16 @@ std::cout << u.size() << "\n";     // gibt 3 aus
 - Dieselbe Idee: Länge und Speicher sind privat.
 
 ::: notes
-Sie werden in C++ selten bei null anfangen. Die Standardbibliothek bringt viele Klassen mit, und zwei davon lösen Probleme, mit denen Sie sich in Termin 6 herumgeschlagen haben. Alle Namen der Bibliothek beginnen mit `std::`.
+Sie werden in C++ selten bei null anfangen. Die Standardbibliothek bringt viele Klassen mit, und zwei davon lösen Probleme, die Sie aus Termin 6 kennen. Die Namen dieser Klassen beginnen mit `std::`.
 
-Ein `std::string` ist ein Text, der seine Länge selbst verwaltet. In C mussten Sie ein ausreichend großes `char`-Array anlegen, an das Nullzeichen denken und mit `strcmp` vergleichen, weil `==` nur Adressen vergleicht. Hier verlängert `+=` den Text, und `==` vergleicht den Inhalt. Ein `std::vector<double>` ist ein Array, das wachsen kann und seine Anzahl kennt; der Typ der Elemente steht in spitzen Klammern. Eine Funktion braucht dann keinen zusätzlichen Parameter `n` mehr. Beide Klassen sind Beispiele für Kapselung: Zeiger, Länge und Größe des Speichers sind privat und passen immer zueinander.
+Ein `std::string` ist ein Text, der seine Länge selbst verwaltet. In C mussten Sie ein ausreichend großes `char`-Array anlegen, an das Nullzeichen denken und Texte Zeichen für Zeichen vergleichen, weil `==` nur Adressen vergleicht (Termin 6 und 7). Hier verlängert `+=` den Text, und `==` vergleicht den Inhalt. Ein `std::vector<double>` ist ein Array, das wachsen kann und seine Anzahl kennt; der Typ der Elemente steht in spitzen Klammern. Eine Funktion braucht dann keinen zusätzlichen Parameter `n` mehr. Beide Klassen sind Beispiele für Kapselung: Zeiger, Länge und Größe des Speichers sind privat und passen immer zueinander.
 
 Perfekten Schutz gibt es auch hier nicht. `u[3]` greift bei drei Elementen genauso ungeprüft daneben wie in C und ist undefiniert; die Methode `u.at(3)` prüft den Index und meldet den Fehler. Die Ausgabe mit `std::cout` und `<<` ist die in C++ übliche Alternative zu `printf`. Der Operator `<<`, den Sie aus Termin 10 als Schieben kennen, hat für `std::cout` eine andere Bedeutung bekommen: Er schickt einen Wert zur Ausgabe. Das Beispiel ist mit GCC 13.3 und Clang 18 übersetzt und ausgeführt; auf der Folie fehlt nur das umgebende `main`.
 :::
 
 ## Vererbung: ein Ausblick
 
-![](../assets/images/vererbung.png){fig-alt="Oben, rot umrandet, die Klasse Sensor mit der Methode messen(). Darunter die Klassen Temperatursensor und Drucksensor, ebenfalls mit der Methode messen(). Von beiden führt ein Pfeil mit offener Spitze nach oben zu Sensor, beschriftet mit: ist ein." width=85%}
+![](../assets/images/vererbung.png){fig-alt="Oben, rot umrandet, die Klasse Sensor mit der Methode messen(). Darunter die Klassen Temperatursensor und Drucksensor, ebenfalls mit der Methode messen(). Von beiden führt ein Pfeil mit einem hohlen Dreieck als Spitze nach oben zu Sensor, beschriftet mit: ist ein." width=85%}
 
 - Vererbung: Ein Temperatursensor **ist ein** Sensor.
 - Polymorphie: derselbe Aufruf `s->messen()`, verschiedenes Verhalten
@@ -717,9 +718,9 @@ Perfekten Schutz gibt es auch hier nicht. `u[3]` greift bei drei Elementen genau
 ::: notes
 Neben der Kapselung gibt es zwei weitere Grundideen der objektorientierten Programmierung. Sie sollen heute nur einmal gehört haben, was die Begriffe bedeuten.
 
-Vererbung drückt eine Beziehung zwischen Klassen aus. Ein Temperatursensor ist ein Sensor, ein Drucksensor auch. Was allen gemeinsam ist, steht in der Klasse `Sensor`; die besonderen Klassen übernehmen es und ergänzen oder ändern, was bei ihnen anders ist. Der Pfeil mit der offenen Spitze zeigt in UML immer von der besonderen zur allgemeinen Klasse.
+Vererbung drückt eine Beziehung zwischen Klassen aus. Ein Temperatursensor ist ein Sensor, ein Drucksensor auch. Was allen gemeinsam ist, steht in der Klasse `Sensor`; die besonderen Klassen übernehmen es und ergänzen oder ändern, was bei ihnen anders ist. Der Pfeil mit dem hohlen Dreieck als Spitze zeigt in UML immer von der besonderen zur allgemeinen Klasse.
 
-Polymorphie heißt „Vielgestaltigkeit“. Ein Programm kann mit einem Zeiger `s` auf einen `Sensor` arbeiten, ohne zu wissen, welche Art dahintersteckt. Ruft es `s->messen()` auf, läuft bei einem Temperatursensor dessen Methode, bei einem Drucksensor die andere. Kommt später ein Feuchtesensor hinzu, bleibt das Programm unverändert. In C baut man so etwas mit `switch` über einen Aufzählungstyp nach und muss dann bei jeder neuen Art alle diese Stellen anpassen.
+Polymorphie heißt „Vielgestaltigkeit“. Ein Programm kann mit einem Zeiger `s` auf einen `Sensor` arbeiten, ohne zu wissen, welche Art dahintersteckt. Ruft es `s->messen()` auf, läuft bei einem Temperatursensor dessen Methode, bei einem Drucksensor die andere. In C++ gilt das nur, wenn `messen` in der Klasse `Sensor` mit dem Schlüsselwort `virtual` gekennzeichnet ist; sonst liefe immer die Methode von `Sensor`. Kommt später ein Feuchtesensor hinzu, bleibt das Programm unverändert. In C baut man so etwas mit `switch` über einen Aufzählungstyp nach und muss dann bei jeder neuen Art alle diese Stellen anpassen.
 
 Vererbung wird gern überschätzt. Viele gute Programme kommen mit wenigen, gut gekapselten Klassen aus, die andere Objekte als Attribute enthalten: Eine Sonde *hat einen* Tank, sie *ist* keiner. Wie tief Informatik II darauf eingeht, steht im Modulhandbuch zu diesem Modul.
 :::

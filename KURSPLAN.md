@@ -391,7 +391,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 11 – Ausblick OOP (C++)
 
-- **Materialien:** [Folien](vorlesungen/11_ausblick_cpp.qmd), [Übungsblatt](labs/uebungen/lab_11_ausblick_cpp.qmd), [Quiz](quizacademy/termin_11.csv)
+- **Materialien:** [Folien](vorlesungen/11_ausblick_cpp.qmd) (38 Folien), [Übungsblatt 11](labs/uebungen/lab_11_ausblick_cpp.qmd), [Quiz zu Termin 11](quizacademy/termin_11.csv) (Einsatz zu Beginn von Termin 12)
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 75 · Übungen 35 · Abschluss 5 min
 - **Inhalte:** Klassen und Structs; Kapselung; Ausblick auf Informatik II
 - **Projektbezug:** „Next Level“: Diskussion, wie man die Engine in C++ sicherer kapseln würde. Ausgangspunkt ist die Engine 2.0 selbst: Zustand als Kopie, begrenzte Stellwerte, `static`; die Lücke ist das beschreibbare Array `terrain[]`. Die Blackbox aus Labor 8 dient als Beispiel für eine Klasse mit Invariante.
@@ -399,17 +399,19 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   - den Unterschied zwischen einer C-Struktur und einer C++-Klasse mit privaten Daten und öffentlichen Methoden erklären;
   - eine kleine Struktur mit ihren Funktionen in eine Klasse übertragen;
   - an einem Beispiel begründen, wie Kapselung ungültige Zustände verhindert.
-- **Einstiegsfrage:** In Ihrem Lander-Programm kann jede Funktion `sonde.fuel = -100;` schreiben. Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
-  - Auflösung: Durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention, `static` im Modul oder unvollständige Typen erreichbar.
+- **Einstiegsfrage:** In Ihrer Steuerung steht versehentlich `sonde.fuel = -100;`. Was sagt der Compiler dazu? Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
+  - Auflösung: Der Compiler meldet nichts, −100 ist ein gültiger `int`-Wert. Verhindern lässt es sich durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention, `static` im Modul oder unvollständige Typen erreichbar.
   - Typische Fehlvorstellungen: `class` und `struct` seien in C++ grundsätzlich verschieden; tatsächlich unterscheiden sie sich nur im voreingestellten Zugriffsrecht. Und: `unsigned int` löse das Problem; aus 50 minus 100 wird dann eine Zahl über vier Milliarden.
 - **Theorie mit eingestreuten Übungen:**
   1. Von der Struktur zur Klasse: Klasse und Objekt, Attribute, Methoden (mit Lernweg 24 min)
   2. Kapselung: `private` und `public`, `const`-Methoden, Konstruktor, Begründung der Invariante in drei Schritten (27 min) → Übung A: Struktur und Funktionen eines Tanks in eine C++-Klasse übertragen (Skizze auf Papier) und die Invariante begründen (20 min); danach Auflösung der Einstiegsfrage und Kapselung in C (6 min)
-  3. C++ im Projekt: Blackbox als Klasse, Kapselung in der Engine, `std::string` und `std::vector`, Vererbung als Begriff, Grenzen der Kapselung (18 min) → Übung B: Welche Teile der Engine sollten privat sein? (15 min)
-- **Fachliche Festlegungen:** C++17, übersetzt mit `g++ -std=c++17 -Wall -Wextra`; alle Beispiele sind mit GCC 13.3 und Clang 18 geprüft, die Klasse `Simulation` ist als Entwurfsskizze gekennzeichnet. Labore, Entwurf und die Programmieraufgaben der Klausur bleiben in C. Bevorzugte Begriffe: Attribut (C: Komponente), Methode, Konstruktor, Invariante ([Kursglossar](GLOSSAR.md)). Die Folien nennen keine Inhalte von Informatik II, weil dessen Modulbeschreibung hier nicht vorliegt; sie verweisen auf das Modulhandbuch.
+  3. C++ im Projekt: Blackbox als Klasse → Übung B: Welche Teile der Engine sollten privat sein? (15 min); danach Vergleich mit dem Schutz in der heutigen Engine, `std::string` und `std::vector`, Vererbung als Begriff, Grenzen der Kapselung (Theorie zusammen 18 min)
+- **Bezug zu den Vorjahresfolien:** Übernommen sind Ideen, nicht Texte oder Bilder: der negative Tankinhalt als Einstieg, der Weg von Struktur und Funktionen zur Klasse, Kapselung in C mit unvollständigem Typ, Vererbung und Polymorphie als Begriffe. Neu sind die Beispiele (Netzgerät, Tank, Drehtisch, Impulszähler), die Begründung der Invariante in drei Schritten und die Betrachtung der Engine 2.0.
+- **Zeitreserve:** Bei Zeitmangel werden „Kapselung in C“ und „Vererbung: ein Ausblick“ nur kurz gezeigt.
+- **Fachliche Festlegungen:** C++17, übersetzt mit `g++ -std=c++17 -Wall -Wextra`; alle Beispiele sind mit GCC 13.3 und Clang 18 geprüft, die Klasse `Simulation` ist als Entwurfsskizze gekennzeichnet. Labore und Entwurf bleiben in C. Bevorzugte Begriffe: Attribut (C: Komponente), Methode, Konstruktor, Invariante ([Kursglossar](GLOSSAR.md)). Die Folien nennen keine Inhalte von Informatik II, weil dessen Modulbeschreibung hier nicht vorliegt; sie verweisen auf das Modulhandbuch.
 - **Übungsblatt:** Selbststudium mit Aufgabe 3 (Klasse für Winkel, Vorzeichen von `%`) und 4 (Aussagen begründen), etwa 40 min auf Papier und 10 min am Rechner; Vertiefung 5 (Kapselung in C und C++). Kürzer als sonst, weil die Probeklausur und der Entwurf dazukommen.
 - **Literatur (Gliederung):** Kap. 14 Grundlagen der OOP, Kap. 15 OOP mit C++ (Klassen & Objekte); ergänzend Stroustrup
-- **Prüfungsbezug:** Verständnisfrage zu Kapselung; geringes Gewicht in der Klausur (Annahme).
+- **Prüfungsbezug:** Verständnisfrage zu Kapselung mit geringem Gewicht; Programmieraufgaben der Klausur nur in C (Annahmen).
 
 ### Termin 12 – Wiederholung & Klausurvorbereitung (Ergänzung zur Gliederung)
 

@@ -18,9 +18,7 @@ Bearbeiten Sie alle Aufgaben zuerst auf Papier ohne Rechner. Erst danach dürfen
 
 **Annahmen für alle Aufgaben:** C++17 bzw. C17; `int` hat 32 Bit. Die nötigen Header sind eingebunden. Bei C++-Code kommt es auf den Aufbau an: Was ist öffentlich, was privat, was prüft welche Methode?
 
-::: {.content-hidden when-profile="solution"}
 {{< pagebreak >}}
-:::
 
 ## Aufgabe 1: Ein Tank als Klasse (Übung A)
 
@@ -107,14 +105,12 @@ private:
 
 Ohne die Prüfung in c) ist die Bedingung `menge > inhalt` für −50 falsch, und es wird `inhalt = 1500 - (-50)` gerechnet. Der Tank enthält danach 1550\ l bei einer Kapazität von 1500\ l, die Invariante ist verletzt; der Rückgabewert ist −50. Mit der Prüfung bleibt der Inhalt unverändert, und die Methode meldet 0 entnommene Liter. Ob eine negative Menge abgewiesen oder anders behandelt wird, ist eine Entscheidung der Spezifikation; sie muss dort stehen.
 
-d) Nach dem Konstruktor ist `inhalt` gleich `kapazitaet`, und die ist nicht negativ. `entnehmen` zieht nur Mengen ab, die nicht negativ und höchstens so groß wie der Inhalt sind, deshalb bleibt der Inhalt mindestens 0; `stand` ändert nichts. Weil `inhalt` privat ist, gibt es außerhalb der Klasse keine Anweisung, die ihn verändern könnte.
+d) Nach dem Konstruktor ist `inhalt` gleich `kapazitaet`, und die ist nicht negativ. `entnehmen` zieht nur Mengen ab, die nicht negativ und höchstens so groß wie der Inhalt sind, deshalb bleibt der Inhalt mindestens 0; `stand` ändert nichts. Weil `inhalt` privat ist, kann Code außerhalb der Klasse ihn nicht direkt verändern; kopiert wird höchstens ein ganzer, gültiger Tank.
 
-*Typische Fehler:* in a) nur die untere Grenze nennen, dann fällt (2) nicht auf; in b) die Attribute vor `private:` stehen lassen, das Semikolon hinter der Klasse vergessen oder `stand` ohne `const` schreiben (kein Fehler, aber eine verschenkte Zusage); eine Methode `setze_inhalt(int)` ohne Prüfung ergänzen; in d) nur „weil `inhalt` privat ist“ schreiben. Das genügt nicht, wie Teil c) zeigt: Auch eine eigene Methode kann die Invariante verletzen. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
+*Typische Fehler:* in a) nur die untere Grenze nennen, dann fällt (2) nicht auf; in b) die Attribute vor `private:` stehen lassen, das Semikolon hinter der Klasse vergessen oder `stand` ohne `const` schreiben (kein Fehler, aber eine verschenkte Zusage); eine Methode `setze_inhalt(int)` ohne Prüfung ergänzen; den Parameter des Konstruktors ebenfalls `kapazitaet` nennen und `kapazitaet = kapazitaet;` schreiben, denn der Parameter verdeckt das Attribut, und dieses bleibt unbestimmt; in d) nur „weil `inhalt` privat ist“ schreiben. Das genügt nicht, wie Teil c) zeigt: Auch eine eigene Methode kann die Invariante verletzen. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
 :::
 
-::: {.content-hidden when-profile="solution"}
 {{< pagebreak >}}
-:::
 
 ## Aufgabe 2: Was gehört ins Innere? (Übung B)
 
@@ -128,10 +124,10 @@ a) Entscheiden Sie für jeden Teil: Darf Code außerhalb der Klasse ihn *lesen*,
 | (2) | Treibstoff, intern in Zehntellitern gezählt |
 | (3) | Schubstufe und Neigung |
 | (4) | Geländepunkte |
-| (5) | Zustand des Zufallsgenerators für den Wind |
+| (5) | Zustand des Zufallsgenerators, der den Wind schwanken lässt (Wind: ab Labor 11) |
 | (6) | Hilfsfunktion, die die Geländehöhe an einer beliebigen Stelle berechnet |
 
-b) In der heutigen Engine rechnet die Physik mit einer eigenen, durch `static` verborgenen Kopie des Geländes. Das Array `terrain` ist eine zweite Kopie für Ihre Steuerung, und Ihre Steuerung darf es beschreiben. In einer Steuerung steht versehentlich die folgende Zeile:
+b) In der heutigen Engine rechnet die Physik mit einer eigenen, durch `static` verborgenen Kopie des Geländes. Das Array `terrain` ist eine zweite Kopie für Ihre Steuerung, und Ihre Steuerung darf es beschreiben. In einer Steuerung steht versehentlich am Anfang von `student_init`, also vor der Geländeanalyse, die folgende Zeile:
 
     ```c
     terrain[4].y = 900.0;      // gemeint war: h = terrain[4].y;
@@ -155,12 +151,14 @@ a) Eine mögliche Einteilung; andere sind richtig, wenn die Begründung stimmt.
 | (5) | gar nicht | Interne Einzelheit. Von außen ist nur der gemessene Wind interessant. |
 | (6) | gar nicht oder lesen | Als Hilfsfunktion privat. Weil auch die Steuerung Geländehöhen braucht, ist eine öffentliche Methode ebenfalls sinnvoll; sie ändert nichts und kann keine Invariante verletzen. |
 
-b) Für die Physik ändert sich nichts, sie rechnet mit ihrer eigenen Kopie; der Boden der Landezone liegt weiter bei 100\ m. Die Geländeanalyse liest dagegen `terrain`. Dort haben die Punkte 4 und 5 jetzt die Höhen 900\ m und 100\ m, der Abschnitt ist nicht mehr eben. In Szenario 0 gibt es keinen anderen ebenen Abschnitt, die Steuerung findet also keine Landezone. Wahrscheinlich bremst sie nie und stürzt ab. Mit der Musterlösung aus Labor 10 meldete ein Versuch `keine Landezone`; die Sonde schlug nach 37,4\ s mit 138,8\ m/s auf (die Zeile stand am Anfang von `student_init`, GCC 13.3). Den Schaden hat die Steuerung selbst, nicht die Simulation: Die Kopie schützt die Engine, aber nicht die Steuerung vor sich selbst.
+b) Für die Physik ändert sich nichts, sie rechnet mit ihrer eigenen Kopie; der Boden der Landezone liegt weiter bei 100\ m. Die Geländeanalyse liest dagegen `terrain`. Dort haben die Punkte 4 und 5 jetzt die Höhen 900\ m und 100\ m, der Abschnitt ist nicht mehr eben. In Szenario 0 gibt es keinen anderen ebenen Abschnitt, die Steuerung findet also keine Landezone. Wahrscheinlich bremst sie nie und stürzt ab. Mit der Musterlösung aus Labor 10 meldete ein Versuch `keine Landezone`; die Sonde schlug nach 37,4\ s mit 138,8\ m/s auf (GCC 13.3). Den Schaden hat die Steuerung selbst, nicht die Simulation: Die Kopie schützt die Engine, aber nicht die Steuerung vor sich selbst.
 
-c) In der Klasse ist das Gelände privat, und eine Methode liefert einzelne Punkte als Kopie, etwa `Point gelaendepunkt(int i) const;`. Eine Zuweisung an diese Kopie lehnt der Compiler ab oder sie bleibt ohne Wirkung auf das Original. In C leistet eine Funktion `Point gelaende_punkt(int i)` in der Engine dasselbe, wenn das Array selbst mit `static` verborgen ist. Eine zweite Möglichkeit ist, der Steuerung nur einen Zeiger auf konstante Punkte zu geben, `extern const Point *terrain;`. Lesen geht dann wie bisher, für die Zeile aus b) meldet GCC 13.3 `assignment of member 'y' in read-only object`.
+c) In der Klasse ist das Gelände privat, und eine Methode liefert einzelne Punkte als Kopie, etwa `Point gelaendepunkt(int i) const;`. Eine Zuweisung an diese Kopie lehnt der Compiler ab oder sie bleibt ohne Wirkung auf das Original. In C leistet eine Funktion `Point gelaende_punkt(int i)` in der Engine dasselbe, wenn das Array selbst mit `static` verborgen ist. Eine zweite Möglichkeit ist, der Steuerung nur einen Zeiger auf konstante Punkte zu geben, `extern const Point *terrain;`. Direktes Lesen wie `terrain[4].y` geht dann wie bisher; `gelaende_hoehe` braucht dafür den Parameter `const Point gelaende[]`, sonst warnt GCC (Termin 8). Für die Zeile aus b) meldet GCC 13.3 `assignment of member 'y' in read-only object`.
 
 *Typische Fehler:* in a) für jeden Teil eine Methode zum Setzen vorsehen, dann schützt die Klasse nichts mehr, oder gar keine Methoden zum Lesen, dann ist sie nicht zu gebrauchen; bei (3) die Begrenzung der Steuerung überlassen; in b) annehmen, der wirkliche Boden habe sich verschoben; in c) `private` schreiben und dann einen gewöhnlichen Zeiger auf das Array zurückgeben, denn über ihn ließe sich das Gelände wieder verändern.
 :::
+
+{{< pagebreak >}}
 
 ## Aufgabe 3: Eine Klasse für Winkel
 
@@ -255,13 +253,17 @@ e)
 *Typische Fehler:* in a) bei −30 mit 340 weiterrechnen, weil man das gewünschte statt des tatsächlichen Verhaltens verfolgt; in b) `private` für wirkungslos halten; in c) nur den Konstruktor reparieren oder den Startwert dort getrennt prüfen; in d) nur positive Winkel testen; in e) bei (3) mit „privat“ begründen, obwohl `wert` öffentlich ist. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
 :::
 
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
 ## Aufgabe 4: Fünf Aussagen zu Klassen
 
 Beurteilen Sie jede Aussage: richtig oder falsch? Begründen Sie in ein bis zwei Sätzen. Ein Beispiel genügt als Begründung, wenn es den Punkt trifft. `Netzgeraet` ist die Klasse aus der Vorlesung mit den privaten Attributen `u_soll` und `u_max`.
 
 a) „In C++ kann eine Struktur (`struct`) keine Methoden und keine privaten Attribute haben.“
 b) „Zwei Objekte derselben Klasse haben dieselben Methoden, aber eigene Attributwerte.“
-c) „Weil `u_soll` privat ist, kann ein Netzgerät niemals einen ungültigen Wert enthalten.“
+c) „Wenn alle Attribute einer Klasse privat sind, kann kein Objekt dieser Klasse einen ungültigen Wert enthalten.“
 d) „Den Fehler `labor.u_soll = 500.0;` bemerkt man in C++ früher als den entsprechenden Fehler in C.“
 e) „Eine Klasse, die für jedes private Attribut eine öffentliche Methode zum Setzen ohne Prüfung anbietet, ist gut gekapselt.“
 
@@ -272,13 +274,17 @@ a) Falsch. In C++ unterscheiden sich `struct` und `class` nur in der Voreinstell
 
 b) Richtig. Der Code einer Methode ist nur einmal vorhanden und arbeitet mit dem Objekt, für das er aufgerufen wird. Die Attribute hat jedes Objekt für sich: `labor.einstellen(12.0);` ändert an `usb` nichts.
 
-c) Falsch. `private` verhindert nur, dass Code außerhalb der Klasse den Wert ändert. Auch der Konstruktor und alle Methoden müssen die Invariante einhalten; eine Methode, die ungeprüft einen Betrag addiert, kann sie verletzen.
+c) Falsch. `private` verhindert nur, dass Code außerhalb der Klasse die Attribute ändert. Auch der Konstruktor und alle Methoden müssen die Invariante einhalten; eine Methode, die ungeprüft einen Betrag addiert, kann sie verletzen. Beim `Netzgeraet` gilt die Invariante, weil Konstruktor und Methoden sie einhalten.
 
 d) Richtig. In C++ ist der Zugriff ein Übersetzungsfehler, der Compiler nennt die Zeile, und es entsteht kein Programm. In C ist dieselbe Zeile gültig; der Logikfehler zeigt sich erst zur Laufzeit und nur, wenn ein Test oder eine Beobachtung ihn aufdeckt.
 
 e) Falsch. Über solche Methoden kann jeder beliebige Werte setzen, nur mit anderer Schreibweise. Kapselung schützt erst, wenn jede ändernde Methode die Invariante erhält; oft braucht es gar keine Methode zum Setzen.
 
 *Typische Fehler:* nur „richtig“ oder „falsch“ ohne Begründung angeben, die Aussage in anderen Worten wiederholen; in a) C und C++ verwechseln; in c) und e) das Schlüsselwort `private` mit der Kapselung gleichsetzen.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
 :::
 
 ## Aufgabe 5: Einen Zähler in C und C++ kapseln (Vertiefung)
@@ -303,7 +309,7 @@ int impulse_lesen(void) {
 a) Ist `anzahl` gekapselt? Prüfen Sie die drei Schritte der Begründung aus der Vorlesung.
 b) Eine Maschine hat drei Drehgeber und braucht drei Zähler. Warum genügt das Modul dafür nicht?
 c) Schreiben Sie eine C++-Klasse `Impulszaehler`, die dasselbe leistet, und legen Sie drei Zähler `x`, `y` und `z` an. Zählen Sie einen Impuls bei `y`.
-d) Wie würden Sie drei Zähler in C ohne Klasse lösen, und welcher der drei Schritte aus a) geht dabei verloren?
+d) Wie würden Sie drei Zähler in C ohne Klasse lösen, und welche der drei Schritte aus a) sind dabei nicht mehr gesichert?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
@@ -355,7 +361,7 @@ d) Mit einer Struktur `typedef struct { int anzahl; } Impulszaehler;` und Funkti
 | 4 | Unterschied Struktur und Klasse erklären | Kurze, vollständige Begründung statt Schlagwort | 15 min |
 | 5 | Vertiefung: Kapselung ohne Klassen | Die drei Schritte der Begründung auf C übertragen | 20 min |
 
-Laut Kursplan hat dieser Termin in der Klausur geringes Gewicht; vorgesehen ist eine Verständnisfrage zur Kapselung. Aufgabe 4 übt diese Form, Aufgabe 1 d) die zugehörige Begründung. C++-Code von Hand zu schreiben, verlangt nur Aufgabe 1 b), 3 c) und die Vertiefung. Bewerten Sie dort den Aufbau, nicht die Zeichensetzung.
+Der Kursplan nimmt an, dass dieser Termin in der Klausur geringes Gewicht hat; vorgesehen ist eine Verständnisfrage zur Kapselung. Aufgabe 4 übt diese Form, Aufgabe 1 d) die zugehörige Begründung. C++-Code von Hand zu schreiben, verlangt nur Aufgabe 1 b), 3 c) und die Vertiefung. Bewerten Sie dort den Aufbau, nicht die Zeichensetzung.
 
 Aufgabe 1 verwendet bewusst ein anderes Beispiel als die Folien: Der Tank meldet die entnommene Menge und begrenzt sie, das Netzgerät lehnt ab. Wer die Klasse der Folie nur umbenennt, übersieht Teil c). In Aufgabe 2 a) kommt es auf die Begründung an; besonders ergiebig sind vermutlich die Teile, über die sich zwei Personen nicht einig sind. Aufgabe 3 greift das Vorzeichen von `%` aus Termin 2 und die Randwerte aus Termin 10 auf und dient damit zugleich der Klausurwiederholung. Das Selbststudium ist kürzer als bei den übrigen Terminen, weil in dieser Woche die Probeklausur und der Entwurf dazukommen. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
 :::
