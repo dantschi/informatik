@@ -45,9 +45,10 @@ Fall 05   Seitenwind
 Start:    --szenario 5
 Rechnung: Wind: 0,05*(-6) = -0,3 m/s^2, in 65 s rund -20 m/s. Schub gleicht
           das aus: 5*sin(3,4 Grad) = 0,3. Meine Steuerung tut das nicht,
-          kommt aber mit +5 m/s an: knapp
-Erwartet: gelandet, hs etwa 5 - 20 = -15 m/s
-Urteil:   stimmt, hs = -14,8
+          kommt aber mit +5 m/s an: hs etwa 5 - 20 = -15 m/s; Drift
+          5*65 - 0,3*65^2/2 = 325 - 634 = rund -310 m: knapp
+Erwartet: gelandet, hs etwa -15 m/s, x zwischen 2500 und 3500
+Urteil:   stimmt, hs = -14,8, x = 2579 (nur 79 m bis zum Rand)
 
 ===== 2. Randfälle =======================================================
 
@@ -83,20 +84,20 @@ Urteil:   stimmt
 Fall 10   aus der Fehlersuche (Teil B): neue Grenze am Rand der Welt
 Start:    --start-x 500 --start-hs -46
 Rechnung: neue Grenze bei 30 Grad: Wurzel(2*2,14*500) = 46,3 m/s
-Erwartet: gelandet
-Urteil:   stimmt
+Erwartet: gelandet, x zwischen 2500 und 3500
+Urteil:   stimmt, x = 3393
 
 Fall 11   aus dem Code-Review (Teil C), Grenze nach unten
 Start:    --start-vs -82
 Rechnung: von 82 auf 40 m/s: (82^2 - 40^2)/2,578 = 1988 m < 2600 m
-Erwartet: gelandet
-Urteil:   stimmt
+Erwartet: gelandet, x = 3000
+Urteil:   stimmt, x = 3000
 
 Fall 12   andere Seite der Grenze aus Fall 10 (Level 1)
 Start:    --start-x 500 --start-hs -47
 Rechnung: kürzester Bremsweg 47^2/10 = 221 m < 500 m: nicht ausgeschlossen.
           Meine Steuerung: 47 > 46,3 m/s: reicht nicht
-Erwartet: gelandet
+Erwartet: gelandet, x zwischen 2500 und 3500
 Urteil:   Abweichung, signal_verloren nach 17,8 s: Grenze, bleibt stehen
 
 ===== 3. Übersicht vor der Fehlersuche (vorher.txt) ======================

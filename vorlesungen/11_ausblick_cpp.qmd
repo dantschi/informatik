@@ -106,13 +106,13 @@ So weit ist das vorbildliches C. Die Regel steht im Kommentar, und eine Funktion
 |------|--------|
 | [`g.u_soll = 500.0;`]{style="font-size:1.5em"} | Wert außerhalb des Bereichs |
 | [`g.u_max = 1000.0;`]{style="font-size:1.5em"} | Jetzt nimmt auch die Funktion 500\ V an. |
-| [`Netzgeraet h;`]{style="font-size:1.5em"} | Beide Werte sind unbestimmt. |
+| [`Netzgeraet h;`]{style="font-size:1.5em"} | [`ng_einstellen(&h, 5.0)`]{style="font-size:1.5em"} rechnet mit unbestimmten Werten. |
 
 - GCC 13.3 übersetzt alle drei mit `-Wall -Wextra` ohne Meldung.
 - Die Regel gilt nur, solange sich alle daran halten.
 
 ::: notes
-Der erste Weg ist der direkte. Wer die Struktur kennt, darf jede Komponente beschreiben, von jeder Stelle des Programms aus. Die prüfende Funktion wird dabei gar nicht gefragt. Der zweite Weg ist hinterhältiger: Verändert wird nicht die Spannung, sondern die Grenze. Danach arbeitet `ng_einstellen` weiterhin fehlerfrei, vergleicht aber mit dem falschen Höchstwert. Der dritte Weg braucht nicht einmal eine falsche Zuweisung. Eine lokale Strukturvariable ohne Initialisierung enthält unbestimmte Werte (Termin 8). Übergibt man `&h` danach an `ng_einstellen`, vergleicht die Funktion mit einem zufälligen Höchstwert, und auch das meldet GCC nicht. Eine Warnung gibt es nur, wenn `h` danach gar nicht verwendet wird (`unused variable`); auf den fehlenden Startwert weist sie nicht hin.
+Der erste Weg ist der direkte. Wer die Struktur kennt, darf jede Komponente beschreiben, von jeder Stelle des Programms aus. Die prüfende Funktion wird dabei gar nicht gefragt. Der zweite Weg ist hinterhältiger: Verändert wird nicht die Spannung, sondern die Grenze. Danach arbeitet `ng_einstellen` weiterhin fehlerfrei, vergleicht aber mit dem falschen Höchstwert. Der dritte Weg braucht nicht einmal eine falsche Zuweisung. Eine lokale Strukturvariable ohne Initialisierung enthält unbestimmte Werte (Termin 8). Übergibt man `&h` danach an `ng_einstellen`, vergleicht die Funktion mit einem zufälligen Höchstwert, und auch das meldet GCC nicht. Liest man `h.u_soll` dagegen direkt, warnt GCC wie in Termin 2 mit `'h.u_soll' is used uninitialized`. Geht nur die Adresse an eine Funktion, bleibt der Fehler unbemerkt.
 
 In einem Programm mit hundert Zeilen findet man solche Stellen durch Lesen. In einem Steuergerät mit hunderttausend Zeilen und mehreren Teams nicht mehr. Zeigt die Anzeige plötzlich 500\ V, kommt jede Zeile des ganzen Programms als Ursache infrage, die ein `Netzgeraet` in die Hand bekommt. Der eigentliche Schaden ist also nicht der eine falsche Wert, sondern die Größe des Bereichs, in dem man suchen muss.
 
