@@ -1,0 +1,459 @@
+---
+title: "Probeklausur Informatik I"
+subtitle: "T4EIT1002 · DHBW Stuttgart"
+format: pdf
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Hinweise
+
+- Bearbeitungszeit: 60 Minuten. Hilfsmittel: keine, also kein Rechner, kein Taschenrechner, kein Skript, keine Formelsammlung.
+- Es gibt 55 Punkte. Planen Sie etwa eine Minute je Punkt; dann bleiben 5 Minuten zum Lesen und Prüfen.
+- Beginnen Sie mit der Aufgabe, die Ihnen am leichtesten fällt. Die Aufgaben sind unabhängig voneinander.
+- Schreiben Sie auf eigenes Papier. Begründungen dürfen Stichworte sein, wenn der Gedanke erkennbar ist und die Aufgabe keine Sätze verlangt. Auch ein richtiger Ansatz bringt Punkte.
+- Kleine Schreibfehler im Code, etwa ein vergessenes Semikolon, sind nicht entscheidend, solange die Bedeutung klar ist.
+
+| Aufgabe | Thema | Punkte |
+|:--:|:-------------------------------|---:|
+| 1 | Vom Quelltext zum Programm | 4 |
+| 2 | Ausdrücke und Zahlen | 9 |
+| 3 | Einen Ablauf verfolgen | 6 |
+| 4 | Funktionen und Zeiger | 8 |
+| 5 | Eine Funktion schreiben und testen | 10 |
+| 6 | Suchen und Sortieren | 5 |
+| 7 | Fehler finden | 8 |
+| 8 | Strukturen und Klassen | 5 |
+| | **Summe** | **55** |
+
+**Annahmen für alle Aufgaben:** C17, übersetzt mit GCC und `-std=c17 -Wall -Wextra`. `int` hat 32 Bit, `double` ist eine Gleitkommazahl mit 64 Bit, `float` eine mit 32 Bit nach IEEE 754. Nötige Header wie `<stdio.h>` und `<stdint.h>` sind eingebunden, auch wenn sie nicht abgedruckt sind.
+
+*Zur Einordnung:* Die Probeklausur ist ein Beispiel. Fest stehen für die Klausur die Dauer von 60 Minuten und der Verzicht auf Hilfsmittel. Aufgabentypen, Themen, Anspruch und Punkteverteilung sind hier eine Annahme; die Klausur kann davon abweichen. Arbeiten Sie die Probeklausur einmal unter Klausurbedingungen durch, am Stück und mit Uhr. Notieren Sie dabei, an welchen Stellen Sie gezögert haben. Mit diesen Notizen beginnt die Besprechung in Termin 12. Die Selbstauswertung am Ende brauchen Sie erst nach der Bearbeitung.
+
+{{< pagebreak >}}
+
+## Aufgabe 1: Vom Quelltext zum Programm (4\ Punkte)
+
+Ein Projekt besteht aus `main.c`, `filter.c` und dem Header `filter.h`, den beide Quelldateien einbinden. Beim Übersetzen oder Ausführen beobachten Sie nacheinander Folgendes. Nennen Sie jeweils das Werkzeug, das den Fehler meldet (Präprozessor, Compiler, Linker oder keines), und eine mögliche Ursache in einem Stichwort.
+
+(1) `fatal error: filtre.h: No such file or directory`
+(2) `error: expected ',' or ';' before 'return'`
+(3) ``undefined reference to `filtern'``
+(4) Es erscheint keine Meldung, aber der Mittelwert von 2 und 3 wird als `2.0` ausgegeben.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+Je Zeile ½ Punkt für das Werkzeug und ½ Punkt für die Ursache.
+
+| Nr. | Werkzeug | Mögliche Ursache |
+|:--:|:---------|:------------------------------------------------|
+| (1) | Präprozessor | Name der Header-Datei falsch geschrieben: `filtre.h` statt `filter.h` |
+| (2) | Compiler | Semikolon *davor* vergessen, etwa nach der Deklaration `int x = 3` |
+| (3) | Linker | `filter.c` fehlt im Befehl, die Funktion ist nirgends definiert, oder ihr Name ist dort anders geschrieben |
+| (4) | keines | Logikfehler: Ganzzahldivision, `(2 + 3) / 2` statt `(2 + 3) / 2.0`; ebenso ein Rückgabetyp oder Zwischenergebnis `int` |
+
+Als Stichwort zu (2) genügt „Semikolon davor vergessen“. Das Komma nennt GCC, weil nach einer Deklaration mit Startwert noch eine weitere Variable folgen könnte.
+
+*Typische Fehler:* bei (2) die Zeile mit `return` für falsch halten; bei einer Deklaration bemerkt der Compiler das fehlende Zeichen erst dort. Bei (3) den Compiler nennen: Er ist zufrieden, sobald er den Prototyp kennt. Bei (4) nach einer Meldung suchen, obwohl der Ausdruck gültiges C ist.
+
+*Nacharbeiten:* Termin 1 (Vom Quelltext zum Programm), Termin 5 (Programme in Module aufteilen). Alle Meldungen mit GCC 13.3 erzeugt.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 2: Ausdrücke und Zahlen (9\ Punkte)
+
+a) Gegeben sind `int a = 14, b = 4;` und `double x = 2.5;`. Geben Sie für jeden Ausdruck Typ und Wert an. (4\ Punkte)
+
+    (1) `(double)(a / b)`
+    (2) `a % b * x`
+    (3) `a / b + a / x`
+    (4) `b != 0 && a / b == 3`
+
+b) Stellen Sie $-20{,}25$ im 32-Bit-Format nach IEEE 754 dar. Geben Sie Vorzeichenbit, Exponentenfeld und Mantissenfeld an und fassen Sie das Bitmuster hexadezimal zusammen. Der Rechenweg muss erkennbar sein. (4\ Punkte)
+
+c) Was gibt die folgende Anweisung mit den Variablen `a`, `b` und `x` aus a) aus? Kennzeichnen Sie Leerzeichen mit ␣. (1\ Punkt)
+
+    ```c
+    printf("|%6.1f|%03d|\n", x * a, b);
+    ```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Je Zeile ½ Punkt für den Typ und ½ Punkt für den Wert.
+
+| Nr. | Rechnung | Typ | Wert |
+|:--:|:--------------------------------------------|:------|---:|
+| (1) | `14 / 4` ist ganzzahlig 3, erst danach wird umgewandelt | `double` | 3.0 |
+| (2) | von links: `14 % 4` = 2, dann `2 * 2.5` | `double` | 5.0 |
+| (3) | `14 / 4` = 3 (`int`), `14 / 2.5` = 5.6 (`double`), Summe | `double` | 8.6 |
+| (4) | `4 != 0` ist wahr, `14 / 4 == 3` ist wahr | `int` | 1 |
+
+b) Schritt 1 bringt 1 Punkt, die Schritte 2 bis 4 je ½ Punkt für jede der beiden Angaben.
+
+1. Dualzahl: $20 = 16 + 4 = 10100_2$, $0{,}25 = 0{,}01_2$, zusammen $10100{,}01_2$.
+2. Normalisieren: $1{,}010001_2 \cdot 2^4$; das Vorzeichenbit ist 1, weil die Zahl negativ ist.
+3. Exponentenfeld: $4 + 127 = 131 = 1000\,0011_2$. Mantissenfeld: `010001`, dahinter 17 Nullen.
+4. Bitmuster: `1 10000011 01000100000000000000000`, in Vierergruppen `1100 0001 1010 0010 0000 …`, also `0xC1A20000`.
+
+Ein anderer nachvollziehbarer Rechenweg mit richtigem Ergebnis erhält ebenfalls 4 Punkte.
+
+c) `x * a` ist 35.0, `%6.1f` füllt auf 6 Zeichen auf; `%03d` füllt mit Nullen auf 3 Stellen auf: `|␣␣35.0|004|` (½ Punkt je Feld).
+
+*Typische Fehler:* in (1) 3.5 angeben, weil der Cast auf den ersten Blick die ganze Rechnung betrifft; in (2) zuerst `b * x` rechnen, obwohl `%` und `*` denselben Vorrang haben und von links ausgewertet werden; in (3) beide Divisionen gleich behandeln; in (4) `double` als Typ angeben, weil verglichen und gerechnet wird. In b) die Verschiebung 127 vergessen oder die führende 1 ins Mantissenfeld schreiben. Folgefehler kosten nur einmal Punkte.
+
+*Nacharbeiten:* Termin 2 (Ausdrücke, IEEE 754, Umwandlungsangaben), Termin 3 zu (4). Alle Werte mit GCC 13.3 nachgeprüft.
+:::
+
+{{< pagebreak >}}
+
+## Aufgabe 3: Einen Ablauf verfolgen (6\ Punkte)
+
+Gegeben ist der folgende Ausschnitt; die Startwerte von `a` und `b` sind nicht negativ.
+
+```c
+int a = 84, b = 30;
+while (b != 0) {
+    int r = a % b;
+    a = b;
+    b = r;
+}
+printf("%d\n", a);
+```
+
+a) Verfolgen Sie den Ausschnitt in einer Wertetabelle mit den Werten von `r`, `a` und `b` nach jedem Durchlauf. Was wird ausgegeben? (4\ Punkte)
+
+b) Begründen Sie mit einer abnehmenden Größe, dass die Schleife für alle nicht negativen Startwerte endet. (2\ Punkte)
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Je Durchlauf 1 Punkt, für die Ausgabe 1 Punkt. Startzeile und letzte Prüfung gehören zu einer vollständigen Tabelle, zählen hier aber nicht eigens.
+
+| Durchlauf | `r` | `a` | `b` |
+|:--|---:|---:|---:|
+| Start | – | 84 | 30 |
+| 1 | 24 | 30 | 24 |
+| 2 | 6 | 24 | 6 |
+| 3 | 0 | 6 | 0 |
+| `0 != 0` falsch | | | |
+
+Ausgegeben wird `6`. Der Ausschnitt berechnet den größten gemeinsamen Teiler (Verfahren von Euklid); das müssen Sie für die Aufgabe nicht wissen.
+
+b) Die abnehmende Größe ist `b`. Der Rest `a % b` ist bei nicht negativen Zahlen mindestens 0 und immer kleiner als `b` (1\ Punkt). `b` ist also eine ganze Zahl, die nie negativ wird und in jedem Durchlauf um mindestens 1 sinkt; nach endlich vielen Durchläufen ist sie 0 (1\ Punkt).
+
+*Typische Fehler:* in a) `b = a % b` mit dem schon geänderten `a` rechnen, statt den in `r` gespeicherten Rest zu verwenden; den Zustand vor statt nach dem Durchlauf eintragen; in b) nur „irgendwann wird `b` 0“ schreiben. Das ist die Behauptung, nicht die Begründung.
+
+*Nacharbeiten:* Termin 4 (Wertetabelle, abnehmende Größe).
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 4: Funktionen und Zeiger (8\ Punkte)
+
+```c
+int aufrufe = 0;
+
+int mische(int a, int *b) {
+    aufrufe++;
+    a = a + *b;
+    *b = a - 1;
+    return a;                          // (*)
+}
+
+int main(void) {
+    int x = 3, y = 5;
+    int s = mische(x, &y);
+    printf("%d %d %d\n", x, y, s);
+    s = mische(y, &x);
+    printf("%d %d %d %d\n", x, y, s, aufrufe);
+    return 0;
+}
+```
+
+a) Welche beiden Zeilen gibt das Programm aus? (3\ Punkte)
+
+b) Zeichnen Sie das Speicherbild in dem Moment, in dem das Programm zum **zweiten** Mal die mit `(*)` markierte Zeile erreicht und noch nicht ausgeführt hat: die Stack-Frames von `main` und `mische` mit allen Parametern und lokalen Variablen und ihren Werten, für den Zeiger einen Pfeil. (3\ Punkte)
+
+c) Welche der Variablen `x` und `y` in `main` verändert der erste Aufruf, welche nicht? Begründen Sie in ein bis zwei Sätzen. (2\ Punkte)
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 4**
+
+a) Erste Zeile `3 7 8` (½ Punkt je Wert), zweite Zeile `9 7 10 2` (½ Punkt für `x` und `y` zusammen, ½ für `s`, ½ für `aufrufe`).
+
+Erster Aufruf: `a` ist eine Kopie von 3, `b` zeigt auf `y`. `a` wird $3 + 5 = 8$, `y` wird 7, zurückgegeben wird 8. Zweiter Aufruf: `a` ist eine Kopie von `y`, also 7, `b` zeigt auf `x`. `a` wird $7 + 3 = 10$, `x` wird 9, zurückgegeben wird 10.
+
+b)
+
+![](../assets/images/speicherbild_mische.png){fig-alt="Speicherbild beim zweiten Aufruf vor der Rückkehr. Frame von mische: a enthält 10, b enthält einen Zeiger, dessen Pfeil auf x im Frame von main zeigt. Frame von main: x enthält 9, y enthält 7, s enthält 8. Die globale Variable aufrufe mit dem Wert 2 liegt außerhalb beider Frames." width=72%}
+
+Punkte: 1 für den Frame von `mische` mit `a` = 10, 1 für den Pfeil von `b` auf `x`, 1 für die drei Werte in `main` (½ bei genau einem falschen Wert). `s` ist noch 8, denn die 10 wird erst nach der Rückkehr zugewiesen. Die globale Variable `aufrufe` (Wert 2) liegt in keinem der beiden Frames und ist nicht verlangt; in einem Frame eingezeichnet, kostet sie ½ Punkt.
+
+c) Nur `y`. C übergibt Argumente immer als Wert. `x` wird kopiert, und die Funktion verändert nur ihre Kopie `a` (1\ Punkt). Für `y` wird die Adresse übergeben; mit `*b` greift die Funktion über diese Adresse auf die Variable `y` des Aufrufers zu (1\ Punkt). Die Entscheidung allein, ohne Begründung, bringt keinen Punkt.
+
+*Typische Fehler:* im zweiten Aufruf mit dem alten `y` = 5 rechnen; den Pfeil auf `y` zeichnen, weil der Parameter `b` beim ersten Aufruf dorthin zeigte; in b) `s` = 10 eintragen; in c) schreiben, `y` werde „by reference“ übergeben, ohne die Adresse zu erwähnen.
+
+*Nacharbeiten:* Termin 5 (Aufrufstapel), Termin 7 (Zeiger als Parameter). Ausgabe mit GCC 13.3, Speicherbild mit `gdb` nachgeprüft.
+:::
+
+{{< pagebreak >}}
+
+## Aufgabe 5: Eine Funktion schreiben und testen (10\ Punkte)
+
+Ein Datenlogger hat Spannungen in gleichen Zeitabständen gemessen. Gesucht ist, wie lange die Spannung am längsten ohne Unterbrechung über einem Grenzwert lag. Die Funktion ist so spezifiziert:
+
+```c
+// Länge der längsten zusammenhängenden Folge von Messwerten über einer Grenze
+// Eingaben:     u       Messwerte in V
+//               n       Anzahl der Messwerte
+//               grenze  Grenzwert in V
+// Rückgabe:     größte Anzahl direkt aufeinanderfolgender Messwerte, die
+//               größer als grenze sind; 0, wenn kein Messwert größer ist
+// Vorbedingung: n >= 0 (wird nicht geprüft)
+int laengste_folge(const double u[], int n, double grenze);
+```
+
+Beispiel: Für die Messwerte 4,9 · 5,2 · 5,3 · 5,0 · 5,1 · 5,4 · 5,6 · 4,8 und die Grenze 5,0 ist das Ergebnis 3.
+
+a) Schreiben Sie die Funktion. (7\ Punkte)
+
+b) Geben Sie drei Testfälle mit erwartetem Ergebnis an, jeweils mit der Grenze 5,0 und höchstens vier Messwerten. Jeder Testfall soll einen anderen möglichen Fehler aufdecken; nennen Sie diesen Fehler in einem Stichwort. (3\ Punkte)
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 5**
+
+a)
+
+```c
+int laengste_folge(const double u[], int n, double grenze) {
+    int laengste = 0;
+    int aktuell = 0;                   // Länge der laufenden Folge
+    for (int i = 0; i < n; i++) {
+        if (u[i] > grenze) {
+            aktuell++;
+            if (aktuell > laengste) {
+                laengste = aktuell;
+            }
+        } else {
+            aktuell = 0;               // Folge unterbrochen
+        }
+    }
+    return laengste;
+}
+```
+
+| Punkte | wofür |
+|:------:|:-----------------------------------------------------------|
+| 1 | Funktionskopf wie angegeben, Ergebnis mit `return` statt mit `printf` |
+| 1 | Schleife über alle Elemente, Indizes 0 bis `n - 1` |
+| 1 | alle Hilfsvariablen haben passende Startwerte, hier beide 0 |
+| 1 | Vergleich mit `>`, nicht `>=` |
+| 1 | Länge der laufenden Folge wird richtig bestimmt |
+| 1 | nach einer Unterbrechung beginnt die Zählung neu |
+| 1 | Maximum wird so nachgeführt, dass auch eine Folge am Ende zählt |
+
+Jede andere Lösung, die die Spezifikation erfüllt, erhält alle 7 Punkte, zum Beispiel: das Maximum im `else`-Zweig nachführen und nach der Schleife noch einmal; zwei verschachtelte Schleifen, die ab jedem Index neu zählen; den Index der letzten Unterbrechung merken und die Länge als Differenz berechnen.
+
+b) Je Testfall ½ Punkt für Messwerte mit richtigem Ergebnis und ½ Punkt für einen Fehler, den dieser Testfall tatsächlich aufdeckt. Jeder Fehler zählt nur einmal. Zum Beispiel:
+
+| Messwerte | erwartet | deckt auf |
+|:---------------------|:--------:|:----------------------------------------------|
+| 5,1 · 4,0 · 5,2 · 5,3 | 2 | Folge am Ende vergessen (liefert 1) oder alle Werte über der Grenze gezählt (liefert 3) |
+| 5,0 · 4,9 | 0 | `>=` statt `>` (liefert 1) |
+| 5,1 · 5,2 · 4,0 · 5,3 | 2 | nur die letzte Folge zurückgegeben (liefert 1) oder `aktuell` beginnt mit 1 (liefert 3) |
+| keine, `n = 0` | 0 | Zugriff auf `u[0]` ohne Prüfung oder `laengste` beginnt mit 1 (liefert 1) |
+
+*Typische Fehler:* das Maximum nur bei einer Unterbrechung nachführen; `aktuell` nicht zurücksetzen; `i <= n`; das Ergebnis ausgeben statt zurückgeben. In b) mehrere Testfälle derselben Art angeben oder das erwartete Ergebnis weglassen.
+
+*Nacharbeiten:* Termin 6 (Arrays als Funktionsparameter), Termin 10 (Randwertanalyse). Funktion, Testfälle und Fehlerfassungen mit GCC 13.3 nachgeprüft.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 6: Suchen und Sortieren (5\ Punkte)
+
+a) Suchen Sie mit der binären Suche aus der Vorlesung den Wert 33 im folgenden sortierten Array. `l` und `r` gehören beide zum Suchbereich, die Mitte `m` wird abgerundet. Tragen Sie für jeden Schritt `l`, `r`, `m` und `a[m]` in eine Tabelle ein und geben Sie das Ergebnis an. (3\ Punkte)
+
+    | Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+    |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+    | `a` | 5 | 8 | 12 | 17 | 21 | 29 | 33 | 40 | 46 | 52 | 61 |
+
+b) Bubble Sort sortiert das Array `8 3 5 9 4` aufsteigend; jeder Durchlauf geht wie in der Vorlesung von vorne nach hinten. Wie sieht das Array nach dem ersten Durchlauf aus, und wie viele Vertauschungen gab es darin? (2\ Punkte)
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Ein Punkt je Zeile, das Ergebnis gehört zur letzten.
+
+| Schritt | `l` | `r` | `m` | `a[m]` | Folgerung |
+|:--:|--:|--:|--:|--:|:------------------------|
+| 1 | 0 | 10 | 5 | 29 | $29 < 33$: rechts weiter, `l = 6` |
+| 2 | 6 | 10 | 8 | 46 | $46 > 33$: links weiter, `r = 7` |
+| 3 | 6 | 7 | 6 | 33 | gefunden, Index 6 |
+
+b) `3 5 8 4 9` nach 3 Vertauschungen (je 1\ Punkt): 8 und 3 werden getauscht, 8 und 5 ebenso, 8 und 9 nicht, 9 und 4 werden getauscht. Das größte Element steht jetzt am Ende.
+
+*Typische Fehler:* in a) `l = m` statt `l = m + 1` setzen; die Mitte aufrunden (`m` = 7 im dritten Schritt); in b) die Nachbarn im Ausgangsarray statt im aktuellen Array vergleichen (liefert nur 2 Vertauschungen); das Array vollständig sortieren oder das kleinste Element nach vorne holen.
+
+*Nacharbeiten:* Termin 9. Alle Werte mit GCC 13.3 nachgeprüft.
+:::
+
+{{< pagebreak >}}
+
+## Aufgabe 7: Fehler finden (8\ Punkte)
+
+Ein Messgerät speichert zu jeder Spannung ein Statusbyte. Ist darin Bit 3 gesetzt, ist der Messwert ungültig. Die Funktion soll den Mittelwert der gültigen Messwerte liefern und $-1{,}0$, wenn es keinen gültigen gibt.
+
+```{.c .numberLines}
+typedef struct {
+    double wert;                       // in V, 0 bis 5
+    uint8_t status;                    // Bit 3 gesetzt: Messwert ungültig
+} Messung;
+
+double mittelwert(const Messung m[], int n) {
+    double summe;
+    int anzahl = 0;
+    for (int i = 0; i <= n; i++) {
+        if (m[i].status & 0x08 == 0) {
+            summe = summe + m[i].wert;
+            anzahl++;
+        }
+    }
+    return summe / anzahl;
+}
+```
+
+Die Funktion enthält vier Fehler. Geben Sie zu jedem die Zeile, die Folge und die Korrektur an. Betrachten Sie jeden Fehler für sich, als wären die anderen behoben.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 7**
+
+Je Fehler 2 Punkte: ½ für die Zeile, ½ für die Folge, 1 für die Korrektur.
+
+| Zeile | Fehler und Folge | Korrektur |
+|:----:|:------------------------------------|:-----------------------|
+| 7 | `summe` hat keinen Startwert; das Ergebnis ist unbestimmt. | `double summe = 0.0;` |
+| 9 | `i <= n` liest `m[n]`, ein Element hinter dem Array; das ist undefiniert. | `i < n` |
+| 10 | `==` bindet stärker als `&`: Zuerst wird `0x08 == 0` ausgewertet, das ist 0, und `status & 0` ist immer 0. Es wird nie ein Messwert gezählt. | `(m[i].status & 0x08) == 0` |
+| 15 | Ohne gültigen Messwert ist `anzahl` 0. Es wird durch 0 geteilt und nicht $-1{,}0$ geliefert, wie die Spezifikation verlangt. | davor: `if (anzahl == 0) { return -1.0; }` |
+
+Gleichwertige Korrekturen zählen ebenso, etwa `i <= n - 1` oder `!(m[i].status & 0x08)`. Beim vierten Fehler gelten Zeile 14, Zeile 15 und „vor dem `return`“.
+
+GCC 13.3 warnt mit `-Wall` vor zwei der vier Fehler: in Zeile 10 mit `suggest parentheses around comparison in operand of '&'` und wegen des fehlenden Startwerts mit `'summe' is used uninitialized`. Diese Warnung nennt Zeile 15; erst der Hinweis darunter verweist auf Zeile 7. Die Grenze in Zeile 9 und den fehlenden Sonderfall meldet niemand.
+
+*Typische Fehler:* `m[i].status` für falsch halten und `->` verlangen, `m[i]` ist aber ein Element und kein Zeiger; in Zeile 15 eine Ganzzahldivision vermuten, `summe` ist aber ein `double`; in Zeile 10 nur „falsche Bedingung“ schreiben, ohne die Folge zu nennen.
+
+*Nacharbeiten:* Termin 10 (Ein Bit prüfen, Drei Arten von Fehlern), Termin 6 (Außerhalb der Grenzen).
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 8: Strukturen und Klassen (5\ Punkte)
+
+Ein Akku hat eine Kapazität und eine Ladung, beide in ganzen mAh. Die Ladung darf nie negativ und nie größer als die Kapazität sein.
+
+a) Definieren Sie in C mit `typedef` einen Strukturtyp `Akku`, und legen Sie eine Variable `a` mit 2000\ mAh Kapazität und 500\ mAh Ladung an. (2\ Punkte)
+
+b) In C lässt sich die Regel für die Ladung nur als Kommentar festhalten. In C++ soll aus der Struktur eine Klasse mit privaten Attributen werden. Erklären Sie in zwei bis drei Sätzen, wie die Klasse die Regel durchsetzt. Gehen Sie auch darauf ein, warum es nicht genügt, die Attribute `private` zu machen. (3\ Punkte)
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 8**
+
+a) Strukturtyp 1 Punkt, Variable mit Startwerten 1 Punkt:
+
+```c
+typedef struct {
+    int kapazitaet;                    // in mAh
+    int ladung;                        // in mAh, 0 <= ladung <= kapazitaet
+} Akku;
+
+Akku a = {.kapazitaet = 2000, .ladung = 500};
+```
+
+Richtig sind auch `Akku a = {2000, 500};` in der Reihenfolge der Definition, zwei einzelne Zuweisungen mit dem Punktoperator und jeder andere passende Ganzzahltyp. Kommentare werden nicht bewertet.
+
+b) Ein Punkt für jeden der drei Gedanken:
+
+- `private` verhindert, dass Code außerhalb der Klasse die Ladung direkt ändert; ein solcher Zugriff ist ein Übersetzungsfehler.
+- Geändert wird sie nur über Methoden, die vorher prüfen, ob die Regel danach noch gilt (½\ Punkt); der Konstruktor stellt den gültigen Anfangszustand her (½\ Punkt).
+- `private` allein genügt nicht, weil auch eine eigene Methode einen falschen Wert eintragen kann, etwa `laden(int menge)` ohne Prüfung. Ebenso richtig: Ohne Konstruktor können die Startwerte unbestimmt sein und die Regel von Anfang an verletzen. Der Konstruktor zählt nur einmal, hier oder beim zweiten Gedanken.
+
+*Typische Fehler:* in a) den Typnamen vor die geschweifte Klammer setzen und das `typedef` damit wirkungslos machen; in b) nur „die Daten sind geschützt“ schreiben, ohne zu sagen, wovor und wodurch; `class` und `struct` für grundsätzlich verschieden halten.
+
+*Nacharbeiten:* Termin 8 (Strukturen), Termin 11 (Die Invariante).
+:::
+
+{{< pagebreak >}}
+
+## Selbstauswertung
+
+Diese Seite brauchen Sie erst nach der Bearbeitung. Vergeben Sie die Punkte streng nach der Musterlösung und tragen Sie sie hier ein; gleichwertige richtige Lösungen zählen voll. Notieren Sie bei fehlenden Punkten die Ursache: **K** Regel nicht gekannt (nachlesen), **A** gekannt, aber nicht angewendet (üben), **L** Aufgabe falsch gelesen (langsamer lesen), **Z** Zeit reichte nicht.
+
+Fehlt in einer Zeile mehr als ein Drittel der Punkte, bearbeiten Sie die Aufgaben in der letzten Spalte neu. „Blatt 2: 1, 4“ heißt Übungsblatt 2, Aufgaben 1 und 4.
+
+| Aufgabe | Punkte | Ursache | Neu bearbeiten |
+|:-----------------------------|:------:|:-------:|:--------------------------------------------|
+| 1 Werkzeuge und Meldungen | … / 4 | | Blatt 1: 2 |
+| 2 a), c) Ausdrücke, Ausgabe | … / 5 | | Blatt 2: 2, 3, 4 · Blatt 3: 1 d) · Blatt 12: 3 |
+| 2 b) Zahl nach IEEE 754 | … / 4 | | Blatt 2: 1 a) · Blatt 12: 3 d) |
+| 3 Einen Ablauf verfolgen | … / 6 | | Blatt 4: 1, 4 · Blatt 3: 4 · Blatt 12: 4 |
+| 4 Funktionen und Zeiger | … / 8 | | Blatt 5: 2 · Blatt 7: 1, 2 |
+| 5 a) Funktion schreiben | … / 7 | | Blatt 6: 1, 4 · Blatt 12: 1 a)\* |
+| 5 b) Testfälle wählen | … / 3 | | Blatt 10: 2 · Blatt 12: 1 b)\* |
+| 6 a) Binäre Suche | … / 3 | | Blatt 9: 1 |
+| 6 b) Bubble Sort | … / 2 | | Blatt 9: 2 |
+| 7 Fehler finden | … / 8 | | Blatt 10: 4 · Blatt 12: 2\* |
+| 8 Strukturen und Klassen | … / 5 | | Blatt 8: 1 · Blatt 11: 1, 4 |
+| **Summe** | … / 55 | | |
+
+\* Diese Aufgaben bearbeiten wir in Termin 12 gemeinsam; heben Sie sie bis dahin auf.
+
+Eine Note lässt sich daraus nicht ablesen; Punkteverteilung und Bewertungsmaßstab der Klausur stehen damit nicht fest. Die Auswertung zeigt, wo sich Üben am meisten lohnt. „Neu bearbeiten“ heißt: die Aufgabe ohne Blick in die Lösung noch einmal auf leeres Papier schreiben. Eine Lösung nur durchzulesen, fühlt sich nach Verstehen an, ist aber noch keine Übung.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel (Kursplan) | Eigenständiger Denkschritt | geschätzt |
+|:------:|:-----------:|:-------------------------------------------|:-------:|
+| 1 | 1 | Beobachtung dem Werkzeug zuordnen, das sie erzeugen kann | 4 min |
+| 2 | 2, 3 | Typ jedes Teilausdrucks bestimmen, bevor gerechnet wird | 9 min |
+| 3 | 3 | Terminierung mit einer selbst gefundenen Größe begründen (b) | 5 min |
+| 4 | 4 | Zustand zu einem festen Zeitpunkt statt nur die Ausgabe (b) | 8 min |
+| 5 | 5, 7 | zwei Zustandsgrößen in einer Schleife führen; Testfälle nach möglichen Fehlern wählen | 11 min |
+| 6 | 6 | Verfahren von Hand ausführen | 5 min |
+| 7 | 5, 7 | Code gegen eine Spezifikation lesen; Folge statt nur Fundstelle | 8 min |
+| 8 | 5, 9 | Kapselung in eigenen Worten begründen | 5 min |
+
+Die Nummern der Lernziele stehen im Kursplan, Abschnitt „Prüfungsbezug“. Die geschätzten Zeiten ergeben 55 min; 5 min bleiben zum Lesen und Prüfen.
+
+*Zweck und Status:* Aufgabenauswahl, Punkte und Zeiten sind ein Vorschlag für die Vorbereitung. Sie folgen der Zuordnung von Lernzielen und Aufgabentypen im Kursplan und legen die Klausur nicht fest. Lernziel 8 (Zustandsautomat) gehört dort zum Entwurf und fehlt deshalb. Strings, `switch`, Struktogramme und das Setzen von Bits stehen auf Übungsblatt 12. Weder hier noch dort vertreten sind zum Beispiel der Befehlszyklus, `enum` und Zustandsfolgen, ein Sortierverfahren als Code und Makros.
+
+*Auswahl der Beispiele:* Das Verfahren von Euklid in Aufgabe 3 und die längste Folge in Aufgabe 5 kommen in Vorlesung, Laboren und Übungsblättern nicht vor. Die Funktion in Aufgabe 7 ist als Ganzes neu; die Vorrangfalle und die Division durch 0 sind aus Übungsblatt 10, Aufgabe 4 bekannt. Bewusst nah an früheren Übungen und damit Routine sind Aufgabe 1 (Übungsblatt 1, Aufgabe 2), Aufgabe 6 (Übungsblatt 9, Aufgaben 1 und 2) und Aufgabe 8 (Übungsblatt 11, Aufgaben 1 und 4).
+
+*Bewertung:* Folgefehler kosten nur einmal Punkte. Halbe Punkte sind für getrennt prüfbare Teilantworten vorgesehen. Bei Code zählt die Bedeutung, nicht die Zeichensetzung; ein fehlendes Semikolon kostet nichts, ein fehlendes `return` schon.
+
+*Einsatz:* Ausgabe spätestens eine Woche vor Termin 12. Termin 12 bespricht die Aufgaben mit den Schwerpunkten 2, 3, 4, 5 und 7. Folien und Handout zu Termin 12 enthalten ebenfalls alle Ergebnisse. Soll die Musterlösung erst nach der Bearbeitung erscheinen, müssen auch sie bis dahin zurückgehalten werden.
+
+*Prüfstand:* Alle Programme sind mit GCC 13.3 (`-std=c17 -Wall -Wextra`) übersetzt und ausgeführt. Eine etwas längere Fassung wurde in einer KI-gestützten Prüfung zweimal ohne Kenntnis der Musterlösung gelöst: gleiche Ergebnisse, geschätzte Bearbeitungszeit für Studierende 55 und 64 min; daraufhin wurde sie um fünf kurze Teilaufgaben gekürzt. Eine Erprobung mit Studierenden steht aus. Punkte und Zeiten nach dem ersten Durchgang anpassen.
+:::

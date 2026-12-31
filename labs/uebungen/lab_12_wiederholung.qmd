@@ -1,0 +1,314 @@
+---
+title: "Übungsblatt 12: Gemischte Klausuraufgaben"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 12 „Wiederholung & Klausurvorbereitung“. Es ergänzt die Probeklausur um Aufgaben, die mehrere Termine verbinden, und um Themen, die dort nicht vorkommen: Strings, `switch`, Struktogramm, das Setzen, Löschen und Umschalten von Bits und das Schreiben von Funktionen mit Strukturen.
+
+- **Aufgaben 1 und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
+- **Aufgaben 3 bis 5** sind für das Selbststudium vorgesehen, zusammen etwa 45 Minuten auf Papier.
+
+Bearbeiten Sie die Aufgaben wie in der Klausur: ohne Rechner, ohne Unterlagen, mit Uhr. Hinter jeder Aufgabe steht eine Richtzeit. Prüfen Sie Ihre Lösungen erst danach mit `gcc -std=c17 -Wall -Wextra`.
+
+**Annahmen für alle Aufgaben:** C17, GCC. `int` hat 32 Bit, `float` 32 Bit nach IEEE 754. Nötige Header sind eingebunden, auch wenn sie nicht abgedruckt sind. `fabs(x)` aus `<math.h>` liefert den Betrag einer Gleitkommazahl.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 1: Ein Sprung in der Messreihe (Übung A, 9 Minuten)
+
+Ein Wackelkontakt zeigt sich in einer Messreihe als Sprung: Zwei direkt aufeinanderfolgende Messwerte unterscheiden sich stark. Die Funktion ist so spezifiziert:
+
+```c
+// Sucht den ersten Sprung in einer Messreihe.
+// Eingaben:     u      Messwerte in V
+//               n      Anzahl der Messwerte
+//               delta  größter Unterschied in V, der noch kein Sprung ist
+// Rückgabe:     Index des ersten Messwerts, der sich von seinem Vorgänger
+//               um mehr als delta unterscheidet (nach oben oder unten);
+//               -1, wenn es keinen gibt
+// Vorbedingung: n >= 0, delta >= 0 (wird nicht geprüft)
+int erster_sprung(const double u[], int n, double delta);
+```
+
+Beispiel: Für die Messwerte 3,0 · 3,25 · 3,5 · 5,0 · 5,25 · 3,0 und `delta = 1.0` ist das Ergebnis 3.
+
+a) Schreiben Sie die Funktion.
+
+b) Geben Sie drei Testfälle mit höchstens drei Messwerten und `delta = 1.0` an. Jeder soll einen anderen möglichen Fehler aufdecken. Nennen Sie das erwartete Ergebnis und den Fehler.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 1**
+
+a)
+
+```c
+int erster_sprung(const double u[], int n, double delta) {
+    for (int i = 1; i < n; i++) {
+        if (fabs(u[i] - u[i - 1]) > delta) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
+Die Schleife beginnt bei 1, weil der erste Messwert keinen Vorgänger hat. Für `n = 0` und `n = 1` läuft sie nicht, und die Funktion liefert richtig −1. Ohne `fabs` geht es mit zwei Vergleichen: `d > delta || d < -delta` mit `double d = u[i] - u[i - 1];`.
+
+Ebenso richtig ist das Muster aus Termin 6: eine Schleife ab 0 bis `i < n - 1` mit dem Vergleich `fabs(u[i + 1] - u[i]) > delta`, dann aber mit `return i + 1;`, denn gefragt ist der hintere der beiden Messwerte.
+
+b) Zum Beispiel:
+
+| Messwerte | erwartet | deckt auf |
+|:----------------|:--------:|:--------------------------------------------------|
+| 5,0 · 3,0 | 1 | Betrag vergessen, nur Sprünge nach oben erkannt (liefert −1) |
+| 2,0 · 3,0 | −1 | `>=` statt `>` (liefert 1) |
+| 1,0 · 3,0 · 1,0 | 1 | letzter statt erster Sprung (liefert 2) |
+| 2,0 · 2,5 · 4,0 | 2 | `i < n - 1` statt `i < n` (liefert −1) oder `return -1` im `else`-Zweig |
+
+*Typische Fehler:* bei `i = 0` beginnen und `u[-1]` lesen; bis `i < n` laufen und dabei `u[i + 1]` lesen; mit `u[i + 1]` arbeiten und `i` statt `i + 1` zurückgeben (liefert für das Beispiel 2 statt 3); `return -1` in die Schleife schreiben, sodass nur das erste Paar geprüft wird. Alle Testfälle und Fehlerfassungen mit GCC 13.3 nachgeprüft.
+:::
+
+{{< pagebreak >}}
+
+## Aufgabe 2: Komma wird Punkt (Übung B, 6 Minuten)
+
+Eine Messdatei enthält Zahlen mit Dezimalkomma. Die Funktion soll in einem String jedes Komma durch einen Punkt ersetzen und zurückgeben, wie viele Zeichen sie ersetzt hat. Aus `"3,14 und 2,7"` wird `"3.14 und 2.7"`, der Rückgabewert ist 2.
+
+```{.c .numberLines}
+int komma_zu_punkt(char s[]) {
+    int anzahl;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] = ',') {
+            s[i] == '.';
+            anzahl++;
+        }
+    }
+}
+```
+
+a) Die Funktion enthält vier Fehler. Geben Sie zu jedem die Zeile, die Folge und die Korrektur an.
+
+b) Wie sieht der String `"3,14"` nach dem Aufruf der **fehlerhaften** Funktion aus?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+| Zeile | Fehler und Folge | Korrektur |
+|:----:|:-------------------------------------------|:-----------------------|
+| 2 | `anzahl` hat keinen Startwert; die Zählung ist unbestimmt. | `int anzahl = 0;` |
+| 4 | `=` weist zu, statt zu vergleichen. Jedes Zeichen wird ein Komma, und die Bedingung ist immer wahr. | `if (s[i] == ',')` |
+| 5 | `==` vergleicht, statt zuzuweisen; die Anweisung hat keine Wirkung. | `s[i] = '.';` |
+| 9 | Es fehlt die Rückgabe. Verwendet der Aufrufer das Ergebnis, ist das Verhalten undefiniert. | davor: `return anzahl;` |
+
+GCC 13.3 warnt mit `-Wall` vor den Fehlern in den Zeilen 4, 5 und 9. Der fehlende Startwert in Zeile 2 bleibt ohne Warnung, auch dann noch, wenn Sie die drei anderen Fehler behoben haben: Ohne Optimierung erkennt GCC ihn hier nicht. Erst mit der zusätzlichen Option `-O2` meldet es für die so korrigierte Fassung `'anzahl' may be used uninitialized`.
+
+b) `",,,,"`: Zeile 4 überschreibt jedes der vier Zeichen mit einem Komma, Zeile 5 ändert nichts. Das Nullzeichen bleibt erhalten, weil die Schleife vorher endet.
+
+*Typische Fehler:* die Schleifenbedingung für falsch halten, weil keine Länge übergeben wird; das Nullzeichen beendet den String. In Zeile 4 schreiben, die Bedingung sei immer falsch, wie bei `if (x = 0)`; hier wird aber ein Wert ungleich 0 zugewiesen. Mit GCC 13.3 nachgeprüft.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 3: Ausdrücke, Zahlen und Bits (Selbststudium, 14 Minuten)
+
+a) Gegeben sind `int a = 17, b = 5;` und `double x = 0.5;`. Geben Sie Typ und Wert an.
+
+    (1) `a / b * x`
+    (2) `x * a / b`
+    (3) `-a % b`
+    (4) `!(a < b) + 1`
+
+b) Gegeben ist `uint8_t s = 0x3C;`. Schreiben Sie `s` als Bitmuster und geben Sie den Wert der Ausdrücke an: (1) `s & 0x0F`, (2) `s && 0x02`, (3) `s >> 2 == 15`.
+
+c) Schreiben Sie je eine Anweisung, die in `s` (Ausgangswert jeweils `0x3C`) nur Bit 0 setzt, nur Bit 5 löscht und die unteren vier Bits umschaltet. Geben Sie jeweils den neuen Wert hexadezimal an.
+
+d) Stellen Sie $0{,}15625$ im 32-Bit-Format nach IEEE 754 dar und geben Sie das Bitmuster hexadezimal an.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a)
+
+| Nr. | Rechnung | Typ | Wert |
+|:--:|:-----------------------------------------------|:------|---:|
+| (1) | `17 / 5` = 3 (`int`), dann `3 * 0.5` | `double` | 1.5 |
+| (2) | `0.5 * 17` = 8.5, dann `8.5 / 5` | `double` | 1.7 |
+| (3) | `-17 / 5` = −3, Rest −17 − (−3) · 5 | `int` | −2 |
+| (4) | `17 < 5` ist 0, `!0` ist 1, dann `1 + 1` | `int` | 2 |
+
+b) `0x3C` = `0011 1100`. (1) `0x0C`, also 12. (2) 1, denn `&&` fragt nur, ob beide Seiten ungleich 0 sind. (3) 1: `>>` bindet stärker als `==`, und `0x3C >> 2` ist `0000 1111`, also 15.
+
+c)
+
+| Aufgabe | Anweisung | neuer Wert |
+|:------------------------|:-------------------|:------:|
+| Bit 0 setzen | `s |= (1u << 0);` | `0x3D` |
+| Bit 5 löschen | `s &= ~(1u << 5);` | `0x1C` |
+| Bits 3 bis 0 umschalten | `s ^= 0x0F;` | `0x33` |
+
+d) $0{,}15625 \cdot 2 = 0{,}3125$, $0{,}625$, $1{,}25$, dann $0{,}25 \cdot 2 = 0{,}5$ und $1{,}0$, also $0{,}00101_2 = 1{,}01_2 \cdot 2^{-3}$. Vorzeichenbit 0, Exponentenfeld $-3 + 127 = 124 = 0111\,1100_2$, Mantissenfeld `01` und 21 Nullen. Zusammengesetzt `0011 1110 0010 0000 …`, also `0x3E200000`.
+
+*Typische Fehler:* in a) (1) und (2) für gleich halten und bei (3) +2 angeben oder, wie es der Modulo-Begriff der Mathematik erwarten lässt, +3; in b) `&&` und `&` verwechseln; in d) das Komma zählen, ohne die Richtung zu beachten: Wandert es nach rechts, ist der Exponent negativ. Alle Werte mit GCC 13.3 nachgeprüft.
+:::
+
+{{< pagebreak >}}
+
+## Aufgabe 4: Fahrbefehle verfolgen (Selbststudium, 13 Minuten)
+
+Ein kleiner Transportwagen führt eine Folge von Befehlen aus. `x` ist seine Position.
+
+```c
+char befehle[] = "VVRVLX";
+int x = 0, schritte = 0;
+
+for (int i = 0; befehle[i] != '\0'; i++) {
+    switch (befehle[i]) {
+    case 'V':
+        x = x + 2;
+        break;
+    case 'R':
+        x = x - 1;
+    case 'L':
+        schritte = 0;
+        break;
+    default:
+        printf("? ");
+    }
+    schritte++;
+}
+printf("%d %d\n", x, schritte);
+```
+
+a) Verfolgen Sie den Ausschnitt in einer Tabelle mit `befehle[i]`, `x` und `schritte` nach jedem Durchlauf. Was wird insgesamt ausgegeben?
+
+b) An einer Stelle fehlt vermutlich ein `break`. Wo, und welche Ausgabe entsteht, wenn Sie es ergänzen?
+
+c) Ein einfacherer Wagen kennt nur `V` (`x` steigt um 2) und `R` (`x` sinkt um 1) und zählt jeden Befehl in `schritte`. Zeichnen Sie das Struktogramm seiner Schleife mit einer Verzweigung statt `switch`.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 4**
+
+a)
+
+| `befehle[i]` | `x` | `schritte` | Bemerkung |
+|:--:|---:|---:|:---------------------------------------------|
+| `V` | 2 | 1 | |
+| `V` | 4 | 2 | |
+| `R` | 3 | 1 | läuft in `case 'L'` weiter: `schritte` wird 0, dann 1 |
+| `V` | 5 | 2 | |
+| `L` | 5 | 1 | `schritte` wird 0, dann 1 |
+| `X` | 5 | 2 | `default`: Ausgabe `? ` |
+
+Insgesamt erscheint `? 5 2`. `schritte++` steht hinter dem `switch` und wird bei jedem Befehl ausgeführt.
+
+b) Hinter `x = x - 1;`. Mit dem ergänzten `break` setzt nur noch `L` den Zähler zurück. Die Ausgabe bleibt `? 5 2`, denn das spätere `L` löscht den Unterschied: `schritte` ist nach `R` dann 3, nach dem dritten `V` 4, nach `L` wieder 1 und nach `X` 2. Ein Testfall ohne `L` am Ende, etwa `"VVR"`, deckt den Fehler dagegen auf (3 statt 1).
+
+c) Struktogramm in der Schreibweise der Vorlesung; `schritte = schritte + 1` steht unter der Verzweigung, weil es für beide Befehle gilt:
+
+![](../../assets/images/struktogramm_fahrbefehle.png){fig-alt="Struktogramm: Zählschleife über alle Zeichen von befehle bis zum Nullzeichen. Im Rumpf eine Verzweigung mit der Bedingung befehle[i] == 'V': im Ja-Zweig x = x + 2, im Nein-Zweig x = x - 1. Darunter der Block schritte = schritte + 1." width=62%}
+
+*Typische Fehler:* in a) den `case`-Marken wie einem `if` folgen und nach `R` anhalten; `schritte++` nur im letzten Zweig ausführen; in b) aus der gleichen Ausgabe schließen, das `break` fehle nicht; in c) `schritte = schritte + 1` nur in einen Zweig zeichnen oder unter die Schleife setzen. Mit GCC 13.3 nachgeprüft; der Compiler warnt mit `-Wextra` vor dem Durchfallen.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 5: Bauteillager (Selbststudium, 18 Minuten)
+
+Ein Labor verwaltet seine Bauteile mit einem Programm. Zu jedem Bauteil gehören eine Bezeichnung mit höchstens 11 Zeichen, der Bestand und der Mindestbestand, beide in Stück.
+
+a) Definieren Sie mit `typedef` einen passenden Strukturtyp `Bauteil`.
+
+b) Schreiben Sie die Funktion `int groesste_fehlmenge(const Bauteil lager[], int n)`. Sie liefert den Index des Bauteils, dem am meisten Stück bis zum Mindestbestand fehlen, und −1, wenn keinem etwas fehlt. Bei Gleichstand zählt das erste.
+
+c) Schreiben Sie die Funktion `int buchen(Bauteil *b, int menge)`. Eine positive Menge erhöht den Bestand, eine negative verringert ihn. Würde der Bestand negativ, ändert die Funktion nichts und liefert 0, sonst liefert sie 1.
+
+d) Warum hat der Parameter in c) kein `const`, der in b) aber schon? Schreiben Sie einen Aufruf, der vom dritten Bauteil des Arrays `lager` 10 Stück entnimmt und bei Misserfolg eine Meldung ausgibt.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 5**
+
+a) bis c)
+
+```c
+typedef struct {
+    char name[12];                     // 11 Zeichen und Nullzeichen
+    int bestand;                       // in Stück
+    int mindest;                       // Mindestbestand in Stück
+} Bauteil;
+
+int groesste_fehlmenge(const Bauteil lager[], int n) {
+    int i_max = -1;                    // noch kein Kandidat
+    int fehl_max = 0;
+    for (int i = 0; i < n; i++) {
+        int fehlt = lager[i].mindest - lager[i].bestand;
+        if (fehlt > fehl_max) {
+            fehl_max = fehlt;
+            i_max = i;
+        }
+    }
+    return i_max;
+}
+
+int buchen(Bauteil *b, int menge) {
+    if (b->bestand + menge < 0) {
+        return 0;
+    }
+    b->bestand = b->bestand + menge;
+    return 1;
+}
+```
+
+Weil `fehl_max` mit 0 beginnt, kommen nur Bauteile infrage, denen wirklich etwas fehlt. Der Vergleich mit `>` behält bei Gleichstand das erste.
+
+Probe mit vier Bauteilen (Bestand/Mindestbestand): R220 40/50, C100n 120/100, LED rot 5/30, BC547 8/20. Es fehlen 10, nichts, 25 und 12 Stück, das Ergebnis ist 2.
+
+d) `buchen` soll das Bauteil des Aufrufers ändern, `groesste_fehlmenge` nur lesen. `const` sagt das dem Aufrufer zu, und der Compiler überwacht es.
+
+```c
+if (!buchen(&lager[2], -10)) {
+    printf("Bestand reicht nicht\n");
+}
+```
+
+*Typische Fehler:* in a) nur 11 Elemente für die Bezeichnung vorsehen; in b) mit `i_max = 0` beginnen, dann ist „keinem fehlt etwas“ nicht zu erkennen; in c) `b.bestand` statt `b->bestand` schreiben oder erst buchen und danach prüfen; in d) `lager[3]` für das dritte Bauteil verwenden oder das `&` vergessen. Mit GCC 13.3 nachgeprüft.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel (Kursplan) | Eigenständiger Denkschritt | Geschätzte Zeit |
+|:------:|:-----------:|:----------------------------------------|:---------------|
+| 1 | 5, 7 | Vergleich mit dem Vorgänger, Startindex begründen; Testfälle nach Fehlern wählen | 9 min + 5 min Besprechung |
+| 2 | 5, 7 | Wirkung von `=` und `==` an beiden Stellen durchdenken (b) | 6 min + 4 min Besprechung |
+| 3 | 2, 3, 7 | Auswertungsreihenfolge und Vorrang; Masken selbst bilden; negativer Exponent | 14 min |
+| 4 | 3, 7 | erkennen, dass ein Testfall einen Fehler verdecken kann (b) | 13 min |
+| 5 | 5, 4 | Datenstruktur aus einer Beschreibung ableiten; „kein Treffer“ darstellen | 18 min |
+
+Die Nummern der Lernziele stehen im Kursplan, Abschnitt „Prüfungsbezug“.
+
+Das Blatt füllt Lücken der Probeklausur und ist kein Ersatz für die Übungsblätter 1 bis 11. Aufgabe 1 hat denselben Aufbau wie Aufgabe 5 der Probeklausur (Spezifikation, Funktion, Testfälle), braucht aber ein anderes Muster. Beim Versuch, das Maximum einer laufenden Folge hierher zu übertragen, zeigt sich, dass es auf das Vorgehen ankommt und nicht auf die gelernte Lösung. Aufgabe 2 lässt sich auf Aufgabe 7 der Probeklausur beziehen: Hier meldet der Compiler drei von vier Fehlern, dort zwei. Die richtige Schleife kennen die Studierenden aus Termin 6 (Folie „Zeichen für Zeichen bis zum Nullzeichen“). Neu sind Zähler und Rückgabe und vor allem die Diagnose; der Denkschritt liegt in b).
+
+In Aufgabe 4 b) liefern beide Fassungen dieselbe Ausgabe. Das ist beabsichtigt und greift die Testfälle aus Termin 10 auf. Anspruch und Zeiten sind Schätzungen und nach dem ersten Einsatz anzupassen.
+:::

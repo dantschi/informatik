@@ -33,7 +33,7 @@ Die Präsenzzeit verteilt sich auf **36 UE Vorlesung mit Übungen** und **24 UE 
 | 9 | Algorithmen | Suchen (linear, binär), einfaches Sortieren (Bubble Sort), Komplexität (Grundidee) | 3 | [Folien](vorlesungen/09_algorithmen.html) · [Handout](vorlesungen/09_algorithmen-handout.pdf) | [Blatt](labs/uebungen/lab_09_algorithmen.pdf) · [Lösung](labs/uebungen/lab_09_algorithmen-musterloesung.pdf) |
 | 10 | Qualität & Hardwarenähe | Bitmanipulation (bitweises ODER und UND, Schieben), Testen und Debugging, Präprozessor (`#define`) | 3 | [Folien](vorlesungen/10_qualitaet_hardware.html) · [Handout](vorlesungen/10_qualitaet_hardware-handout.pdf) | [Blatt](labs/uebungen/lab_10_qualitaet_hardware.pdf) · [Lösung](labs/uebungen/lab_10_qualitaet_hardware-musterloesung.pdf) |
 | 11 | Ausblick OOP (C++) | Klassen und Structs, Kapselung, Ausblick auf Informatik II | 3 | [Folien](vorlesungen/11_ausblick_cpp.html) · [Handout](vorlesungen/11_ausblick_cpp-handout.pdf) | [Blatt](labs/uebungen/lab_11_ausblick_cpp.pdf) · [Lösung](labs/uebungen/lab_11_ausblick_cpp-musterloesung.pdf) |
-| 12 | Wiederholung & Klausurvorbereitung | Zentrale Aufgabentypen, Besprechung der Probeklausur | 3 | — | — |
+| 12 | Wiederholung & Klausurvorbereitung | Zentrale Aufgabentypen, Besprechung der Probeklausur | 3 | [Folien](vorlesungen/12_wiederholung_klausurvorbereitung.html) · [Handout](vorlesungen/12_wiederholung_klausurvorbereitung-handout.pdf) | [Blatt](labs/uebungen/lab_12_wiederholung.pdf) · [Lösung](labs/uebungen/lab_12_wiederholung-musterloesung.pdf) |
 | | **Summe** | | **36** | | |
 
 ### Labor (24 UE)
@@ -53,7 +53,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | [Anleitung](labs/lab_09_automat.pdf) · [Lösung](labs/lab_09_automat-musterloesung.pdf) | [ZIP](labs/lab_09_automat-startcode.zip) |
 | 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | [Anleitung](labs/lab_10_horizontalflug.pdf) | [ZIP](labs/lab_10_horizontalflug-startcode.zip) |
 | 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | [Anleitung](labs/lab_11_testen_feinabstimmung.pdf) | [ZIP](labs/lab_11_testen_feinabstimmung-startcode.zip) |
-| 12 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | — | — |
+| 12 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | [Anleitung](labs/lab_12_testat.pdf) | — |
 | | | **Summe** | | **24** | | |
 
 **Hinweise:** Folien im Browser öffnen (Speaker View: Taste **S**). Handout-PDF = Folieninhalt mit Skriptnotizen. Quelltexte unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
@@ -62,7 +62,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 
 | Dokument | Studierende | Musterlösung |
 |----------|:-----------:|:------------:|
-| Probeklausur (Besprechung in Termin 12) | — | — |
+| Probeklausur (Besprechung in Termin 12) | [Aufgaben](labs/probeklausur.pdf) | [Lösung](labs/probeklausur-musterloesung.pdf) |
 
 ## Literatur
 

@@ -4,7 +4,7 @@ Dieses Glossar hält die in Informatik I (T4EIT1002) verwendeten Begriffe und ih
 Bedeutung fest. Es ergänzt die [Terminologieregeln](AGENTS.md#präzise-terminologie)
 und gilt für Folien, Lernnotizen, Übungen, Laboranleitungen, Musterlösungen,
 Quizfragen und Codeerläuterungen. Kurskontext, Sprache und Plattform stehen in
-[README.md](README.md#kursrahmen-und-lernziele), die Terminplanung im
+[README.md](README.md), Lernziele und Terminplanung im
 [Kursplan](KURSPLAN.md).
 
 ## Pflege im konkreten Kurs
@@ -144,7 +144,7 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Fußgesteuerte Schleife | Prüft die Bedingung nach jedem Durchlauf und läuft mindestens einmal | Wiederholung mit nachfolgender Prüfung (DIN 66261); post-test loop | `do { … } while (…);` | T4 |
 | Zählschleife | Kopfgesteuerte Schleife mit Startwert, Bedingung und Schritt eines Zählers im Schleifenkopf; in C meist mit `for` geschrieben, doch nicht jede `for`-Schleife zählt | – | `for (int i = 0; i < n; i++)` | T4 |
 | Schleifenbedingung | Bedingung, unter der eine Schleife einen weiteren Durchlauf ausführt (Fortsetzungsbedingung); ihre Verneinung ist das Abbruchkriterium. Nicht „Abbruchbedingung“ nennen | Fortsetzungsbedingung | `while (fuel >= 4)` | T4 |
-| Wertetabelle | Tabelle mit einer Zeile je Prüfung der Schleifenbedingung: Werte vor der Prüfung, Ergebnis, Werte nach dem Durchlauf; Werkzeug zum Verfolgen von Schleifen | Ablauftabelle; trace table | — | T4 |
+| Wertetabelle | Tabelle mit einer Zeile je Prüfung der Schleifenbedingung: Werte vor der Prüfung, Ergebnis, Werte nach dem Durchlauf; Werkzeug zum Verfolgen von Schleifen. Kurzform (T12): eine Zeile je Durchlauf mit den Werten danach, dazu Startzeile und letzte Prüfung | Ablauftabelle; trace table | — | T4 |
 | Off-by-one-Fehler | Grenzfehler um eins: Eine Schleife läuft genau einmal zu oft oder zu selten, meist durch Verwechseln von `<` und `<=` oder des Startwerts; bei Arrays etwa `i <= n` über $n$ Elemente oder ein Nachbarvergleich bis `i < n` statt `i < n - 1` | Zaunpfahlfehler; off-by-one error | `for (i = 0; i <= n; i++)` | T4; Arrays T6, L6 |
 | Abnehmende Größe | Ganzzahliger Ausdruck, der nicht negativ ist, solange die Schleife läuft, und in jedem Durchlauf um mindestens 1 sinkt; begründet die Terminierung | Variante; loop variant | — | T4 |
 | Inkrement, Dekrement | Erhöhen bzw. Verringern um 1. Postfix (`i++`) liefert den alten, Präfix (`++i`) den neuen Wert. Im Kurs nur als eigene Anweisung oder im `for`-Kopf; `i = i++` ist undefiniert | increment, decrement | `++`, `--` | T4 |
@@ -261,6 +261,10 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Testprotokoll | Liste von Testfällen mit Start, Rechnung und erwartetem Ergebnis (vor dem Lauf) sowie Urteil (nach dem Lauf); in Labor 11 kurz „Protokoll“. Nicht zu verwechseln mit dem KI-Protokoll des Entwurfs und mit gespeicherten Programmausgaben (Protokolldateien) | test log | `testprotokoll.txt` | L11 |
 | Grenze (des Entwurfs) | Einordnung einer Abweichung im Testprotokoll: Der Code setzt den Entwurf richtig um, der Entwurf reicht für diesen Start nicht. Gegenstück zum Fehler, bei dem der Code vom Entwurf abweicht | — | Einträge `Grenze` und `Fehler` im Testprotokoll | L11 |
 | Code-Review | Gegenseitiges Durchgehen von Quelltext: Eine Person erklärt ihren Code, die andere stellt Fragen dazu. Im Entwurf wird Code dabei nur gezeigt, nicht weitergegeben | code review | — | L11 |
+| Testatgespräch | Gespräch von rund 5 min zum Entwurf: einen Flug erklären, die Stelle im Code zeigen, die Wirkung einer kleinen Änderung vorhersagen | — | — | L11, L12 |
+| Testlauf | Integrationstest zu Beginn von Labor 12: automatisches Übersetzen und Fliegen aller abgegebenen Steuerungen mit derselben Startliste; stellt Ergebnisse fest und bewertet nicht | — | `tools/testat/testlauf.py` | L12 |
+| Startliste | Liste der Startzustände für den Testlauf; bis dahin nicht veröffentlicht | — | JSON-Datei außerhalb des Repositorys | L12 |
+| Highscore | Rangfolge der Steuerungen nach der Summe des Resttreibstoffs aller Landungen; gezeigt werden nur die ersten fünf Plätze; keine Bewertung | — | — | L12 |
 | Unit-Test | Prüfung einer einzelnen Funktion durch Aufrufe mit festen Eingaben und Vergleich mit erwarteten Ergebnissen, bei Gleitkommawerten mit Toleranz | Modultest; unit test | Funktionen mit festen Werten aufrufen und mit Handrechnung vergleichen, ab L5 | T5, L5 |
 | Kontrollausgabe | Vorübergehende Ausgabe von Zwischen- oder Funktionswerten mit `printf`, um ein Ergebnis mit einer Handrechnung oder erwarteten Ausgabe zu vergleichen; wird danach wieder entfernt oder mit `#ifdef DEBUG` abgeschaltet | Debug-Ausgabe; debug print | `printf` in `student_init()` | L5; `#ifdef DEBUG` T10 |
 | Refactoring | Umbau der Struktur eines Programms, etwa durch Auslagern wiederholter Rechnungen in Funktionen oder Module, ohne sein Verhalten zu ändern; abgesichert durch Regressionstests | Umstrukturierung | — | T5, L5 |

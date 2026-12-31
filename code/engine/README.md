@@ -80,14 +80,13 @@ Mit g > 0 endet jeder Flug, weil Schub Treibstoff verbraucht.
 kann die eingestellte Schwerkraft nicht abfragen; Testprotokoll und Testat
 verwenden deshalb die Marsschwerkraft (entschieden am 04.12.2026).
 
-Beispiel für das Testat mit einem nicht veröffentlichten Startzustand:
+Beispiel für einen automatischen Lauf:
 
 ```bash
-./lander --ohne-animation --ergebnis-json --szenario 4 --start-x 6000 --treibstoff 800
+./lander --ohne-animation --ergebnis-json --szenario 4
 ```
 
-Mit dem Referenzregler `regler_ausbau.c` lautet die letzte Zeile der Ausgabe
-für `--szenario 4` ohne weitere Optionen:
+Mit dem Referenzregler `regler_ausbau.c` lautet die letzte Zeile der Ausgabe:
 
 ```json
 {"ergebnis": "gelandet", "code": 0, "szenario": 4, "zeit": 74.2, "x": 2577.32, "y": 300.00, "hs": -0.12, "vs": -26.18, "treibstoff": 1243}

@@ -1,0 +1,526 @@
+---
+title: "Labor 12: Review & Testat"
+subtitle: "Informatik I (T4EIT1002)"
+format: pdf
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+In elf Laboren ist aus einer einzigen Zuweisung an den Schub eine Steuerung geworden, die ihr Ziel selbst wählt, dorthin fliegt und landet. Heute zeigt sie, was sie kann: Alle Steuerungen fliegen mit denselben, vorher nicht veröffentlichten Startzuständen (Teil A). Im Testatgespräch erklären Sie Ihren Entwurf (Teil B). Zum Schluss vergleichen wir, wer mit dem meisten Resttreibstoff gelandet ist und warum (Teil C).
+
+Nach diesem Labor können Sie
+
+- an einer Zeile der Telemetrie zeigen, welche Stellen Ihres Codes Phase, Schub und Neigung dieses Schritts bestimmt haben, und die Werte nachrechnen,
+- für eine kleine Änderung die Stelle im Code, die erwartete Wirkung und die neu zu startenden Testfälle nennen, bevor Sie sie ausführen,
+- einen Fehlversuch (in Labor 11: Fehlschlag) mit der Blackbox auf seine Ursache zurückführen und als Fehler oder Grenze einordnen.
+
+| Teil | Inhalt | Zeit |
+|:-------------|:------------------------------------------------|-------------------:|
+| Vorbereitung | Prüfliste vor der Abgabe, zwei Übungen für das Gespräch | zu Hause, ca. 2\ h |
+| A | Testlauf aller Steuerungen | 15\ min |
+| B | Testatgespräche, rund 5\ min je Person; alle anderen arbeiten still auf Papier | 65\ min |
+| C | Highscore und Abschluss | 10\ min |
+
+Das Testat gehört zum Entwurf und ist eine Einzelleistung. Bewertungskriterien und KI-Regeln stehen in Laborblatt\ 9, Abschnitt „Projektstart: der Entwurf“. Das Testat findet ohne KI statt. Gewichtung, Form und Termin der Abgabe, die Reihenfolge der Gespräche und den Umgang mit Übersetzungsfehlern gibt der Lehrende vorher bekannt.
+
+*Liegt Ihr Gespräch schon in Labor 11,* gelten Vorbereitung und Ablauf aus Teil B genauso. Erledigen Sie dafür Teil\ A aus Laborblatt\ 11 schon zu Hause: Starten Sie die Fälle 00 bis 09 und tragen Sie Übersicht und Urteile ein. An die Stelle des Testlaufs tritt Ihr Testprotokoll. Bringen Sie Ihre Dateien und das Protokoll zusätzlich auf einem anderen Datenträger mit. Welcher Stand Ihrer Steuerung für Sie zählt und wie Sie die Ergebnisse Ihres Testlaufs erfahren, gibt der Lehrende bekannt.
+
+Bringen Sie mit: Ihren Laptop mit genau dem abgegebenen Stand, übersetzt und startbereit; Ihr Testprotokoll aus Labor 11; Ihr KI-Protokoll, falls Sie KI eingesetzt haben; die Probeklausur mit Ihrer korrigierten Lösung; Papier und Stift. Schalten Sie KI-Erweiterungen in VS Code vorher aus. Einen Startcode gibt es diesmal nicht.
+
+## Vorbereitung zu Hause
+
+Rechnen Sie mit etwa 45\ min für die Prüfliste und 60 bis 75\ min für die Übungen. Was an der Steuerung vorher noch zu tun ist, zeigt Ihr Testprotokoll. Beenden Sie diese Arbeit einen Tag vor der Abgabe: Eine Änderung am letzten Abend ohne neuen Durchgang aller Fälle ist riskanter als eine bekannte Grenze.
+
+### Prüfliste vor der Abgabe
+
+1. *Keine Eingabe, kein vorzeitiges Ende.* Suchen Sie in Ihren Dateien nach `scanf`, `getchar`, `fgets` und `exit`. Die Steuerung darf keine Eingabe erwarten und das Programm nicht selbst beenden. Nennen Sie außerdem zu jeder `while`-Schleife den Grund, warum sie bei jedem Startzustand endet.
+2. *Code und Text passen zusammen.* Lesen Sie Kommentare und Spezifikationen neben dem Code: Beschreiben sie, was heute dort steht? Haben die Zahlen Namen und Einheiten? Entfernen Sie auskommentierten Code und Kontrollausgaben aus der Fehlersuche.
+3. *KI-Protokoll.* Zu jedem Einsatz stehen Werkzeug, Zweck, Prompt, übernommene Teile und Ihre eigenen Änderungen darin. Suchen Sie jede übernommene Stelle auf und erklären Sie sie laut. Was Sie nicht erklären können, schreiben Sie neu oder nehmen es heraus.
+4. *Frischer Ordner.* Prüfen Sie ab jetzt nicht mehr in Ihrem Arbeitsordner, dort liegen alte Dateien. Entpacken Sie das Paket von Labor 11 noch einmal in einen neuen, leeren Ordner `abgabe`. Kopieren Sie Ihre vier Programmdateien und Ihr ausgefülltes Testprotokoll darüber und beantworten Sie die Frage nach dem Überschreiben mit Ja. Liegt `abgabe` neben Ihren anderen Laborordnern, geht das im Terminal so:
+
+   ```bash
+   cd lab_11_testen_feinabstimmung/starter
+   cp student_control.c ../../abgabe/lab_11_testen_feinabstimmung/starter
+   cp steuerung.h ../../abgabe/lab_11_testen_feinabstimmung/starter
+   cp lander_physik.c ../../abgabe/lab_11_testen_feinabstimmung/starter
+   cp lander_physik.h ../../abgabe/lab_11_testen_feinabstimmung/starter
+   cp testprotokoll.txt ../../abgabe/lab_11_testen_feinabstimmung/starter
+   cd ../../abgabe/lab_11_testen_feinabstimmung/starter
+   ```
+
+   Damit ist die Engine sicher unverändert. Der Testlauf verwendet nur die vier Programmdateien und sonst nichts von Ihnen; das Protokoll brauchen Sie im Gespräch. Schreiben Sie die Dateinamen auch in den `#include`-Zeilen genau so, in Kleinbuchstaben: Windows und macOS unterscheiden `Steuerung.h` und `steuerung.h` meist nicht, der Rechner des Testlaufs vielleicht schon. Haben Sie weitere eigene Dateien angelegt, fragen Sie vor der Abgabe nach.
+5. *Alle Fälle neu.* Fügen Sie dort den Block aus Abschnitt 7 Ihres Testprotokolls ein, von `gcc` bis zum letzten Fall. `gcc` darf nichts melden, auch keine Warnung. Geben Sie die Übersicht aus (`grep ergebnis fall*.txt`, unter Windows `findstr ergebnis fall*.txt`). Sie muss mit der letzten Übersicht in Ihrem Protokoll übereinstimmen.
+6. *Keine offene Abweichung.* Jedes `Urteil` lautet `stimmt` oder hat eine Einordnung. Zu jeder `Grenze`, die stehen bleibt, gehört eine Rechnung.
+7. *Stand sichern.* Ändern Sie Code und Protokoll weiter nur in Ihrem Arbeitsordner, sonst überschreibt Nr. 4 Ihre Änderung. Nach einer Änderung am Code löschen Sie `abgabe` und beginnen wieder bei Nr. 4. Lassen Sie den Ordner nach der Abgabe unverändert; für Übung 2 arbeiten Sie in einer Kopie.
+
+### Übung 1: Den eigenen Code an einer Telemetriezeile erklären (ca. 25\ min)
+
+Öffnen Sie `fall02.txt` und suchen Sie drei Zeilen: die erste Zeile einer neuen Phase, eine Zeile mitten im Reiseflug und die Zeile, in der das Triebwerk in `LAND` zum ersten Mal wieder läuft. Fehlt Ihr Reiseflug noch, nehmen Sie drei Zeilen aus Fall 00. Erklären Sie jede Zeile laut in höchstens einer Minute, den Code daneben:
+
+a) Welche Bedingung in den Übergängen hat zu dieser Phase geführt? Setzen Sie die Werte der Zeile und der Zeile davor ein.
+
+b) Welche Anweisung hat die Zielstufe gesetzt, und warum zeigt die Telemetrie vielleicht eine andere Stufe? Welche hat die Neigung gesetzt? Rechnen Sie beide Werte von Hand nach.
+
+c) Warum steht in `W` genau dieser Wert?
+
+Weicht Ihre Rechnung von der Zeile ab, haben Sie eine Stelle gefunden, die Sie noch nicht verstehen. Das ist der Zweck der Übung.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Übung 1**
+
+Mit der Referenzlösung von Labor 11, Fall 02. Abgedruckt sind die ausgewerteten Felder.
+
+*Erste Zeile von `LAND`:* `t = 63.5 s | V = 0.5 m/s | Schub = 3 | LAND | x = 2872.5 m | hs = 8.0 m/s | Neigung = 0`.
+
+a) Die Landebedingung `landen` ist zum ersten Mal erfüllt. Die Sonde ist über der Zone ($2500 \le 2872{,}5 \le 3500$), und der Aufsetzpunkt $2872{,}5 + 8{,}0 \cdot 70 = 3432\,\mathrm{m}$ liegt darin. In der Zeile davor war beides auch schon so; gefehlt hat `fabs(sonde.hs) < HS_LANDEN` mit der Grenze $8{,}0$. Beide Zeilen zeigen gerundet `8.0`, die Horizontalgeschwindigkeit unterschreitet $8\,\mathrm{m/s}$ erst hier. Die Bedingung vergleicht den genauen Wert, nicht den angezeigten.
+
+b) In `LAND` ist der Abstand mit $2616\,\mathrm{m}$ größer als Bremsweg und Sicherheitsabstand, aber dieser Zweig verlangt `v >= 0.0`, und die Sonde steigt gerade noch mit $0{,}5\,\mathrm{m/s}$. Zielstufe 0 setzt deshalb der letzte Zweig, `vs > -20.0`. Angezeigt wird 3, weil die Schubrampe je Schritt nur eine Stufe ändert, von 4 auf 3. Die Neigung ist 0, weil nur `CRUISE` sie setzt.
+
+c) `0x00`: Der Tank ist weit über $100\,\mathrm{l}$, $0{,}5 < 40\,\mathrm{m/s}$, $8{,}0 < 20\,\mathrm{m/s}$, Neigung 0. Kein Bit ist gesetzt.
+
+*Mitten im Reiseflug:* `t = 45.0 s | V = 0.4 m/s | Schub = 4 | CRUISE | x = 2604.9 m | hs = 23.4 m/s | Neigung = 18 | W = 0x06`.
+
+a) Kein Übergang: Mit $23{,}4\,\mathrm{m/s}$ ist die Sonde zum Landen zu schnell.
+
+b) $|0{,}4| \le 0{,}5$, also Stufe 4. Strecke $3000 - 2604{,}9 = 395{,}1\,\mathrm{m}$, Sollgeschwindigkeit $0{,}05 \cdot 395{,}1 = 19{,}76\,\mathrm{m/s}$, Abweichung $23{,}4 - 19{,}76 = 3{,}64\,\mathrm{m/s}$, Neigung $5 \cdot 3{,}64 = 18{,}2$, abgeschnitten $18°$ nach links: Die Sonde bremst.
+
+c) $23{,}4 \ge 20\,\mathrm{m/s}$ setzt `WARN_TEMPO` (`0x02`), $18° > 10°$ setzt `WARN_NEIGUNG` (`0x04`), zusammen `0x06`.
+
+*Triebwerk läuft wieder:* `t = 82.5 s | Abstand = 1962.2 m | V = -69.5 m/s | Schub = 1 | LAND`. Der Bremsweg ist $69{,}5^2/(2 \cdot 1{,}289) = 1874\,\mathrm{m}$, mit $100\,\mathrm{m}$ Sicherheit $1974\,\mathrm{m}$. Das ist mehr als der Abstand, und $-69{,}5 < -30$: Zielstufe 5, durch die Rampe zuerst 1. Eine Zeile vorher, bei $-69{,}1\,\mathrm{m/s}$, galt noch $1969 > 1952\,\mathrm{m}$. `W = 0x02`, weil $69{,}5 \ge 40$.
+
+*Typische Fehler:* die Phase aus der Zeile ablesen, statt die Bedingung zu nennen; die Schubrampe vergessen und die angezeigte Stufe für die Zielstufe halten; die Neigung mit falschem Vorzeichen deuten (positiv = nach links).
+:::
+
+### Übung 2: Kleine Änderungen (ca. 40\ min)
+
+Eine kleine Änderung im Gespräch prüft, ob Sie sich in Ihrem Code zurechtfinden. Die folgenden Beispiele sind Übungen, keine Vorschau auf das Gespräch. Wählen Sie drei, darunter mindestens eine aus Nr. 1 bis 3 und eine aus Nr. 4 bis 6; fehlt Ihr Reiseflug noch, ist das Nr. 6.
+
+| Nr. | Änderung |
+|:-:|:-----------------------------------------------------------------------|
+| 1 | Die Blackbox speichert nur noch die letzten $20\,\mathrm{s}$. |
+| 2 | Die Telemetriezeile erscheint nur noch einmal je Sekunde. Die Blackbox zeichnet weiter jeden Schritt auf. |
+| 3 | Ein neues Bit in `W` zeigt an, dass die Sonde weniger als $50\,\mathrm{m}$ über dem Gelände ist. |
+| 4 | Die Steuerung wählt die breiteste statt der nächstgelegenen Landezone. |
+| 5 | Im Reiseflug beschleunigt die Sonde höchstens bis $20\,\mathrm{m/s}$. |
+| 6 | Die Sonde setzt immer mit weniger als $20\,\mathrm{m/s}$ Sinkgeschwindigkeit auf. |
+
+Beantworten Sie für jede *zuerst schriftlich:*
+
+a) *Wo* ändern Sie etwas? Nennen Sie Datei, Funktion und jede betroffene Stelle, auch Kommentare und Spezifikationen.
+
+b) *Was erwarten Sie?* Nennen Sie eine Zahl, die Sie prüfen können: Zeilen, ein Bitmuster, Sekunden oder Liter. Bei Nr. 5 und 6 hilft die Bilanz aus Labor 3, $V = g\,T - |v_\text{Aufsetzen}|$.
+
+c) *Welche Fälle* starten Sie danach neu, und welche dürfen sich nicht ändern?
+
+Führen Sie danach mindestens eine Änderung in einer Kopie aus, mit der Uhr daneben: Nach 10\ min sollte sie laufen. Vergleichen Sie mit b) und c).
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Übung 2**
+
+Alle Werte sind mit der Referenzlösung von Labor 11 und den dreizehn Fällen ihres Protokolls gemessen. Bei Nr. 1 bis 3 darf sich die Übersicht nicht ändern; `diff vorher.txt nachher.txt` gibt nichts aus.
+
+*Nr. 1, Blackbox mit $20\,\mathrm{s}$.* In `steuerung.h` wird `BLACKBOX_PLAETZE` 200 statt 500, dazu der Kommentar darüber. Mehr ist nicht nötig, wenn überall die Konstante steht; wer irgendwo `500` geschrieben hat, schreibt jetzt hinter das Array. Erwartet: 201 Zeilen in der CSV-Datei (Kopfzeile und 200 Datensätze), gemessen in Fall 02. Neu zu starten sind ein Flug über und einer unter $20\,\mathrm{s}$: Fall 09 mit $8{,}2\,\mathrm{s}$ behält seine 83 Zeilen.
+
+*Nr. 2, Telemetrie einmal je Sekunde.* Ein Zähler `int schritt = 0;` neben `flugzeit`, in `student_init` auf 0 gesetzt, und in `student_control_logic`:
+
+```c
+    if (schritt % 10 == 0) {      // jeder zehnte Schritt, einmal je Sekunde
+        telemetrie_ausgeben(&sonde);
+    }
+    schritt++;
+    blackbox_speichern(&sonde);   // bleibt außerhalb des if
+```
+
+Erwartet in Fall 02 ($129{,}0\,\mathrm{s}$, 1290 Schritte): 129 statt 1290 Telemetriezeilen, Blackbox unverändert. Beides ist so gemessen. Die Falle ist die Bedingung `fmod(flugzeit, 1.0) == 0.0`: `flugzeit` ist eine Summe aus gerundeten Zehnteln, und es erscheinen nur zwei Zeilen, bei $0$ und $19\,\mathrm{s}$.
+
+*Nr. 3, Warnbit.* In `steuerung.h` eine Maske und eine Grenze, in `warnungen_bestimmen` eine Abfrage, dazu die Spezifikation der Funktion:
+
+```c
+#define WARN_BODEN (1u << 3)    // 0x08: weniger als BODEN_GRENZE über Grund
+#define BODEN_GRENZE 50.0       // in m
+```
+
+```c
+    if (z->abstand < BODEN_GRENZE) {
+        w |= WARN_BODEN;
+    }
+```
+
+Erwartet: In Fall 00 wechselt `W` kurz vor dem Aufsetzen auf `0x08`; mit rund $27\,\mathrm{m/s}$ dauert das knapp $2\,\mathrm{s}$. Gemessen sind es die letzten 19 Zeilen ab $62{,}8\,\mathrm{s}$. In Fall 01 und 07 mit fast leerem Tank steht dort `0x09`, denn auch das Reservebit ist gesetzt. Wer `=` statt `|=` schreibt, sieht den Fehler nur in diesen beiden Fällen. Der Abstand muss vor dem Aufruf in der Struktur stehen; in der Referenzlösung setzt ihn `zustand_aktualisieren`.
+
+*Nr. 4, breiteste Landezone.* In `naechste_landezone` entscheidet die Breite statt des Abstands. `double beste_breite = 0.0;` ersetzt `bester_abstand`, die Berechnung von `abstand` entfällt:
+
+```c
+            if (beste == -1 || breite > beste_breite) {
+                beste = i;
+                beste_breite = breite;
+            }
+```
+
+GCC meldet danach den Parameter `x` als unbenutzt, und Name und Spezifikation stimmen nicht mehr; besser ist eine neue Funktion `breiteste_landezone`. Wer `finde_landezone` aus Labor 7 noch im Physikmodul hat, kann sie verwenden, muss ihre drei Ausgabeparameter aber in die Struktur übernehmen. Erwartet: Nur Fall 04 ändert sich, denn das Standardgelände hat eine einzige Zone. In Fall 04 ist die Strecke zur Mitte $1900$ statt $500\,\mathrm{m}$; $1400\,\mathrm{m}$ mehr bei $30\,\mathrm{m/s}$ sind rund $47\,\mathrm{s}$ und $170\,\mathrm{l}$. Gemessen: Landung bei $5282\,\mathrm{m}$ nach $140{,}9$ statt $98{,}0\,\mathrm{s}$ mit $993$ statt $1155\,\mathrm{l}$. Ohne Reiseflug ändert sich auch in Fall 04 nur die Statuszeile ($4300$ bis $5500$ statt $2200$ bis $2800\,\mathrm{m}$), der Flug bleibt gleich.
+
+*Nr. 5, höchstens $20\,\mathrm{m/s}$.* `HS_REISE` 20 statt 30, dazu die Kommentare: Der Bremsweg ist nur noch $20^2/(2 \cdot 2{,}1) = 95\,\mathrm{m}$. Erwartet für Szenario 2: $1000\,\mathrm{m}$ dauern $1000/20 - 1000/30 = 16{,}7\,\mathrm{s}$ länger und kosten $3{,}7\,\mathrm{l/s} \cdot 16{,}7\,\mathrm{s} = 62\,\mathrm{l}$. Gemessen $16{,}3\,\mathrm{s}$ und $55\,\mathrm{l}$. Für Szenario 3 mit $2000\,\mathrm{m}$ das Doppelte, gemessen $32{,}3\,\mathrm{s}$ und $120\,\mathrm{l}$. Fall 04 ändert sich kaum ($1\,\mathrm{l}$), weil die Sonde auf $500\,\mathrm{m}$ ohnehin nur $18{,}9\,\mathrm{m/s}$ erreicht. Fall 00, 01, 07 und 11 sind nie im Reiseflug und dürfen sich nicht ändern.
+
+Beim Bremsweg-Verfahren (Musterlösung zu Labor 10) bleibt Szenario 3 gleich: Die Sonde startet mit $30\,\mathrm{m/s}$, beschleunigt also nicht und bremst auch nicht vorzeitig. Das passt zum Wortlaut „beschleunigt höchstens bis“. Wer eine Höchstgeschwindigkeit will, braucht einen weiteren Zweig.
+
+*Nr. 6, sanfter aufsetzen.* Beide Schwellen des Reglers in `LAND` um $11\,\mathrm{m/s}$ verschieben, auf die Bedingungen `vs < -19.0` und `vs > -9.0`, dazu den Kommentar darüber. Mit $-20$ statt $-19$ bleiben zwar alle Landungen der dreizehn Fälle unter $20\,\mathrm{m/s}$, `--start-y 2970` setzt aber mit $-20{,}15\,\mathrm{m/s}$ auf: Stufe 1 bis 3 der Schubrampe bremsen noch nicht, und die Sonde wird bis zu $0{,}9\,\mathrm{m/s}$ schneller als die Schwelle.
+
+Betroffen ist auch `SINKZEIT` in `steuerung.h`, eine Abschätzung nach oben: Fall 08 sinkt jetzt $73{,}6\,\mathrm{s}$, also 75 statt 70, samt Kommentar. Mit 70 setzt zum Beispiel dieser Start neben der Zone auf: `--start-x 3008 --start-hs 7 --start-vs 5`. Ohne Reiseflug entfällt dieser Schritt; Fall 00 verhält sich gleich, und Fall 07 geht ebenso verloren.
+
+Erwartet: Auf den letzten rund $200\,\mathrm{m}$ sinkt die Sonde langsamer, der Flug dauert einige Sekunden länger. Gemessen in Fall 00: $70{,}4$ statt $64{,}7\,\mathrm{s}$, Aufsetzen mit $-18{,}8\,\mathrm{m/s}$; die Bilanz ergibt $3{,}711 \cdot 70{,}4 - 18{,}8 = 242{,}5\,\mathrm{l}$, es bleiben $1257\,\mathrm{l}$, wie gemessen. Damit steht das Ergebnis von Fall 07 schon vor dem Lauf fest: Er hat nur $220\,\mathrm{l}$. Gemessen ist der Tank $99\,\mathrm{m}$ über dem Boden leer.
+
+Neu zu starten sind alle Fälle, zuerst 01 und 07. Alle anderen Landungen bleiben, die schnellste mit $-19{,}0\,\mathrm{m/s}$ in Fall 08. Wer nur die erste Schwelle auf $-20$ verschiebt, setzt in Fall 00 mit $-20{,}1\,\mathrm{m/s}$ auf und verfehlt das Ziel knapp. Wo der Bremsweg nicht reicht, etwa bei `--start-vs -86`, hilft keine Schwelle.
+
+*Typische Fehler:* ändern, bevor eine Erwartung feststeht; in Nr. 1 bis 3 nur das neue Feld ansehen und die Übersicht nicht vergleichen; in Nr. 4 und 5 Kommentare und Namen stehen lassen, die nicht mehr stimmen; in Nr. 6 `SINKZEIT` übersehen oder den Verlust von Fall 07 für einen Programmierfehler halten.
+:::
+
+*Für den Highscore:* Schreiben Sie auf einen Zettel, wie lange Ihre Steuerung in Fall 00 und Fall 02 fliegt und wie viel Treibstoff übrig bleibt.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Teil A: Testlauf
+
+Alle abgegebenen Steuerungen werden automatisch übersetzt und mit derselben Liste von Startzuständen geflogen. Die Liste bleibt bis dahin geheim. Übersetzt wird mit denselben Optionen wie in allen Laboren und mit der unveränderten Engine. Der Testlauf ist ein Integrationstest: Er prüft das Zusammenspiel aller Teile Ihrer Steuerung mit der Engine. Jeder Start ist ein eigener Programmlauf. Er entspricht diesem Befehl, dahinter folgen die Optionen des Starts:
+
+```bash
+./lander --ohne-animation --ergebnis-json
+```
+
+Gespeichert werden die Meldungen des Compilers und je Start Telemetrie, Blackbox und Ergebniszeile.
+
+| Was passiert | Folge im Testlauf |
+|:---------------------------------------|:---------------------------------------|
+| Die Sonde stürzt ab, verlässt die Welt, oder der Tank ist leer. | gültiges Ergebnis mit Telemetrie und Blackbox |
+| Der Compiler meldet eine Warnung. | Die Steuerung fliegt, die Warnung wird festgehalten. |
+| Der Quelltext lässt sich nicht übersetzen, oder eine der vier Dateien fehlt. | kein Flug, bei keinem Start ein Ergebnis |
+| Das Programm bricht ab oder endet mit `exit`. Ein Zugriff hinter das Array kann zum Abbruch führen, aber auch unbemerkt bleiben. | dieser Start ohne Ergebnis und ohne Blackbox; die anderen Starts laufen normal |
+| Eine Schleife endet nicht. | Abbruch nach höchstens $5\,\mathrm{s}$, bei Ausgaben in der Schleife schon nach 5\ MB; dieser Start ohne Ergebnis. Ein normaler Flug braucht Millisekunden. |
+| Die Steuerung erwartet eine Eingabe. | Es gibt keine: `scanf` kehrt sofort ohne Wert zurück. |
+
+Drei Dinge geschehen *nicht:* Niemand ändert etwas an Ihrem Code. Die Schwerkraft ist immer die des Mars. Und der Testlauf vergibt weder Note noch Punkte, er stellt nur fest, was geschehen ist. Ihr Testatgespräch findet in jedem Fall statt, auch wenn Ihre Steuerung nicht geflogen ist oder der Reiseflug noch fehlt.
+
+Bis die Ergebnisse durchgesehen sind, beginnen Sie mit den Aufgaben unter [Während der anderen Gespräche](#während-der-anderen-gespräche).
+
+{{< pagebreak >}}
+
+## Teil B: Testatgespräche
+
+### Ablauf
+
+Die Kriterien sind die aus Laborblatt\ 9, Zeiten und Reihenfolge Richtwerte. Zusammen sind es $4{,}5\,\mathrm{min}$, mit dem Wechsel 5\ min je Person. Über die Gewichtung sagen die Zeiten nichts.
+
+| Zeit | Was geschieht | Kriterium |
+|:----------|:------------------------------------------------------|:------------------|
+| 0,5\ min | Sie sehen die Ergebnisse Ihrer Flüge. Einer ist ausgewählt, ein Fehlversuch oder eine knappe Landung. | Funktion |
+| 1\ min | Sie erklären diesen Flug mit Telemetrie und Blackbox und sagen, ob Ihr Testprotokoll ihn erwarten ließ. | Tests und Codequalität |
+| 1\ min | Sie zeigen die Stelle im Code, die den Flug bestimmt hat: Was leistet sie, warum steht sie in dieser Funktion? | Struktur, Code-Erklärung |
+| 1,5\ min | Sie zeigen die Stelle für eine kleine Änderung, sagen die Wirkung voraus und nennen die Fälle für danach. Ob Sie sie auch eintippen, gibt der Lehrende vorher für alle gleich bekannt. | kleine Änderung |
+| 0,5\ min | Sie erläutern einen Eintrag aus Ihrem KI-Protokoll oder sagen, dass Sie keine KI eingesetzt haben. | KI-Nutzung |
+
+Öffnen Sie VS Code und ein Terminal im richtigen Ordner, sobald das Gespräch vor Ihnen beginnt, und kommen Sie nach vorn, wenn es zu Ende ist. Antworten Sie zuerst in einem Satz, dann zeigen Sie die Stelle.
+
+### Einen Fehlversuch auswerten
+
+1. *Woran ist der Flug gescheitert?* Prüfen Sie im Endzustand $|v_s| < 40$ und $|h_s| < 20\,\mathrm{m/s}$, die Landezone, den Rand der Welt ($0 \le x \le 7000\,\mathrm{m}$, $y \le 3000\,\mathrm{m}$) und den Tank.
+2. *Seit wann?* Lesen Sie die Blackbox vom Ende her: Ab welcher Zeile läuft diese Größe anders, als Ihr Entwurf verlangt? Ist sie schon in der ersten Zeile auffällig, suchen Sie weiter vorn in der Telemetrie.
+3. *Welche Stelle im Code?* Welche Phase war aktiv, welcher Zweig hat Schub und Neigung gesetzt?
+4. *Fehler oder Grenze?* Vergleichen Sie den nötigen mit dem vorhandenen Wert. Weicht der Code vom Entwurf ab, ist es ein Fehler; reicht der Entwurf nicht, eine Grenze. Fehlt der Teil noch, sagen Sie, was er als Erstes leisten muss und an welchem Fall Sie das prüfen.
+5. *Was würden Sie ändern?* Nennen Sie die Änderung, die erwartete Wirkung und die Fälle danach.
+
+### Wenn Sie etwas nicht wissen
+
+Sagen Sie es, und sagen Sie dann, wie Sie es herausfinden würden: mit welcher Zeile der Telemetrie, welcher Kontrollausgabe, welchem Testfall. Trennen Sie, was Sie wissen, von dem, was Sie vermuten. Lesen Sie die Stelle Zeile für Zeile laut; oft kommt die Antwort dabei. Haben Sie eine Frage nicht verstanden, bitten Sie darum, sie anders zu stellen.
+
+{{< pagebreak >}}
+
+### Während der anderen Gespräche
+
+Arbeiten Sie still und allein, auf Papier, ohne Rechner und ohne KI, wie in der Klausur. Betreuung gibt es in dieser Zeit nicht. Halten Sie die Reihenfolge ein. [Kontrollwerte zu Aufgabe 1](#kontrollwerte-zu-aufgabe-1) stehen am Ende des Blatts.
+
+**Aufgabe 1: Blackbox eines fremden Flugs (25\ min).** Eine andere Steuerung startet in Szenario 0 über der Mitte der Landezone. Sie fällt frei bis zum Bremspunkt und bremst dann mit Stufe 5. Der Flug endet mit `CRASH!`. Das sind sechs der 399 Datensätze aus ihrer Blackbox; $x$ bleibt $3000\,\mathrm{m}$ und $h_s$ bleibt 0:
+
+| `t` in s | `abstand` in m | `vs` in m/s | `fuel` in l | `schub` |
+|----:|------:|------:|-----:|:-:|
+| −39,8 | 2600,0 | 0,0 | 1500 | 0 |
+| −20,0 | 1868,9 | −73,5 | 1500 | 0 |
+| −12,1 | 1171,2 | −102,8 | 1500 | 0 |
+| −12,0 | 1160,8 | −103,2 | 1500 | 1 |
+| −11,6 | 1119,4 | −103,7 | 1499 | 5 |
+| 0,0 | 4,5 | −88,7 | 1441 | 5 |
+
+a) Welcher Grenzwert ist beim Aufsetzen verletzt? Bremst das Triebwerk so stark, wie Stufe 5 es soll? Prüfen Sie das mit den letzten beiden Zeilen.
+
+b) Das Triebwerk zündet, sobald der Abstand höchstens $v^2/(2a) + 100\,\mathrm{m}$ beträgt. Mit welchem Wert $a$ hat diese Steuerung gerechnet? Runden Sie $v$ auf ganze m/s. Welcher Fehler steckt vermutlich in ihrer Funktion `bremsweg`? Ist der Absturz ein Fehler oder eine Grenze?
+
+c) Schreiben Sie die Funktion nach dieser Spezifikation:
+
+   ```c
+   // Beginn der Brennphase, die bis zum Ende des Flugs dauert
+   // Eingaben:     d  Datensätze der Blackbox, der älteste zuerst
+   //               n  Anzahl der Datensätze
+   // Rückgabe:     Index des Datensatzes, ab dem schub bis zum letzten
+   //               Datensatz ohne Unterbrechung größer als 0 ist; -1, wenn
+   //               schub im letzten Datensatz 0 ist oder n gleich 0 ist
+   // Vorbedingung: n >= 0 (wird nicht geprüft)
+   int brennbeginn(const Sondenzustand d[], int n);
+   ```
+
+d) Geben Sie drei Testfälle für `brennbeginn` an, als Folge der Schubstufen mit erwartetem Ergebnis. Jeder soll einen anderen möglichen Fehler aufdecken.
+
+e) Welcher Testfall für `bremsweg(v, 5)` hätte den Fehler aus b) vor dem ersten Flug gezeigt? Für welchen Wert von $v$ bleibt er unentdeckt?
+
+**Aufgabe 2: Ihr eigener Fall (15\ min).** Nehmen Sie eine Abweichung, die in Ihrem Testprotokoll stehen geblieben ist, oder den Fehlversuch aus Ihrem Gespräch, sonst Ihren knappsten Flug. Beantworten Sie die fünf Fragen aus „Einen Fehlversuch auswerten“. Ist der Flug gelandet, lauten Frage 1 und 4: Welcher Grenze kommt er am nächsten, und ab welchem Startwert würde er sie verletzen (Rechnung)? Nur dafür dürfen Sie Protokoll und Blackbox am Laptop öffnen.
+
+**Aufgabe 3: Klausur (20\ min).** Nehmen Sie aus der Probeklausur die Aufgabe, bei der Ihnen die meisten Punkte gefehlt haben. Lösen Sie sie noch einmal auf leerem Papier, ohne in die alte Lösung zu sehen. Vergleichen Sie erst danach. Bleibt Zeit, folgt die nächste Aufgabe. Haben Sie keine korrigierte Lösung dabei, nehmen Sie Aufgabe 5.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 1**
+
+a) $88{,}7\,\mathrm{m/s}$ statt weniger als $40\,\mathrm{m/s}$. Von $-11{,}6\,\mathrm{s}$ bis zum Ende sinkt der Betrag um $103{,}7 - 88{,}7 = 15{,}0\,\mathrm{m/s}$, das sind $15{,}0/11{,}6 = 1{,}3\,\mathrm{m/s^2}$. Stufe 5 bremst mit $5 - 3{,}711 = 1{,}289\,\mathrm{m/s^2}$: Das Triebwerk arbeitet richtig, es zündet nur viel zu spät.
+
+b) In der Zeile bei $-12{,}0\,\mathrm{s}$ zündet das Triebwerk. $1161 - 100 = 1061 = 103^2/(2a) = 10609/(2a)$, also $2a = 10$ und $a = 5\,\mathrm{m/s^2}$. Die Steuerung hat mit der vollen Beschleunigung von Stufe 5 gerechnet und die Schwerkraft nicht abgezogen, etwa mit `v * v / (2.0 * stufe)`. Die Probe mit der Zeile davor: $102{,}8^2/10 + 100 = 1157 < 1171$, noch kein Schub. Es ist ein Fehler, denn der Entwurf verlangt den richtigen Bremsweg, und der Start ist zu landen; die Referenzlösung setzt hier mit $1286\,\mathrm{l}$ Rest auf. Richtig gerechnet bräuchte die Sonde aus $103\,\mathrm{m/s}$ über $4000\,\mathrm{m}$; sie hätte also viel früher zünden müssen, bevor sie so schnell wird.
+
+c) Rückwärts vom letzten Datensatz, solange das Triebwerk läuft:
+
+```c
+int brennbeginn(const Sondenzustand d[], int n) {
+    int i = n - 1;
+    while (i >= 0 && d[i].schub > 0) {
+        i--;
+    }
+    // d[i] ist jetzt der letzte Datensatz ohne Schub; -1, wenn es keinen gibt
+    if (i == n - 1) {
+        return -1;                     // Triebwerk am Ende aus oder n == 0
+    }
+    return i + 1;
+}
+```
+
+`i >= 0` muss links stehen, sonst liest die Schleife `d[-1]`, wenn das Triebwerk immer läuft. Ebenso richtig ist ein Durchlauf von vorn, der den Beginn bei Schub 0 verwirft:
+
+```c
+    int beginn = -1;
+    for (int i = 0; i < n; i++) {
+        if (d[i].schub == 0) {
+            beginn = -1;               // Brennphase zu Ende
+        } else if (beginn == -1) {
+            beginn = i;                // neue Brennphase
+        }
+    }
+    return beginn;
+```
+
+Für den Flug oben liefern beide 278, das ist der Datensatz bei $-12{,}0\,\mathrm{s}$.
+
+d) Zum Beispiel:
+
+| Schubstufen | erwartet | deckt auf |
+|:-------------|:--------:|:--------------------------------------------------|
+| 0 3 0 5 5 | 3 | erster Schub überhaupt statt der letzten Brennphase (liefert 1) |
+| 5 5 5 | 0 | Schleife mit `i > 0` (liefert 1) oder Zugriff auf `d[-1]` |
+| 5 5 0 | −1 | Sonderfall „Triebwerk am Ende aus“ vergessen (liefert 3) |
+| 0 0 4 5 | 2 | nur Stufe 5 gezählt (liefert 3) |
+
+e) Jeder mit $v > 0$, etwa $v = 10\,\mathrm{m/s}$: erwartet $100/2{,}578 = 38{,}8\,\mathrm{m}$, die fehlerhafte Fassung liefert $10{,}0\,\mathrm{m}$. Unentdeckt bleibt der Fehler bei $v = 0$, dort liefern beide 0. Ein Testfall mit 0 ist als Randfall sinnvoll, genügt aber nie allein.
+
+*Typische Fehler:* in a) den Unterschied der Geschwindigkeiten durch die ganze Flugzeit teilen; in b) „bremst zu schwach“ antworten, obwohl a) das Gegenteil zeigt; mit $a = 1{,}289$ in die Zündbedingung gehen und den Widerspruch nicht bemerken; in c) vorwärts suchen und beim ersten Schub anhalten; in d) Testfälle ohne erwartetes Ergebnis.
+
+**Musterlösung Aufgabe 2**
+
+Beispiel mit der Referenzlösung, Fall 12 (`--start-x 500 --start-hs -47`): Verletzt ist der Rand der Welt bei $x = 0$. Auffällig ist keine Zeile, die Sonde bremst vom ersten Schritt von `CRUISE` an mit $30°$. Die Stelle ist die Begrenzung auf `NEIGUNG_REISE` in `reiseflug_neigung`. Nötig sind $47^2/(2 \cdot 500) = 2{,}21\,\mathrm{m/s^2}$, vorhanden $3{,}711 \cdot \tan 30° = 2{,}14\,\mathrm{m/s^2}$: eine Grenze. Mit mehr als $31°$ Neigung reichte es; danach alle Fälle, besonders solche mit großer Sinkgeschwindigkeit.
+
+Welcher gelandete Flug der knappste ist, hängt von der Grenze ab: seitwärts Fall 05 mit $-11{,}7$ von $20\,\mathrm{m/s}$, beim Treibstoff Fall 07 mit $6\,\mathrm{l}$, beim Rand der Zone Fall 04 mit $41\,\mathrm{m}$.
+
+Beispiel für einen gelandeten Flug, Fall 05 (Seitenwind): Zwei Grenzen kommen infrage, der linke Rand der Zone ($x = 2732$, Rand bei $2500\,\mathrm{m}$) und $h_s$. Der Wechsel nach `LAND` liegt bei $64{,}7\,\mathrm{s}$, $x = 2854\,\mathrm{m}$ und $h_s = 8\,\mathrm{m/s}$; seitdem bleibt die Neigung 0, und nichts gleicht den Wind aus. In den restlichen $65{,}5\,\mathrm{s}$ treibt die Sonde bei Gegenwind der Stärke $w$ (Zahlenwert in m/s) bis $x = 2854 + 8 \cdot 65{,}5 - \frac{1}{2} \cdot 0{,}05\,w \cdot 65{,}5^2 = 3378 - 107\,w$, in m. Den Rand erreicht sie bei $w = 8{,}2$, die Grenze für $h_s$ bei $8 - 0{,}05\,w \cdot 65{,}5 = -20$, also $w = 8{,}5$: Der Rand kommt zuerst. Gemessen: Mit `--szenario 5 --wind -8` landet sie bei $2513\,\mathrm{m}$, mit `--wind -9` stürzt sie bei $2459\,\mathrm{m}$ ab. Abhilfe ist der Windausgleich aus Labor 11, Level 2, danach alle Fälle, zuerst 05. Beim Treibstoff ist die Rechnung kurz: Fall 07 verbraucht $214\,\mathrm{l}$; mit $213\,\mathrm{l}$ ist der Tank kurz vor dem Boden leer.
+:::
+
+## Teil C: Highscore und Abschluss
+
+Wer landet mit dem meisten Resttreibstoff? Der Highscore zeigt die ersten fünf Plätze nach der Summe des Resttreibstoffs aller Landungen. Er gehört nicht zu den Bewertungskriterien. Interessant ist, *warum* eine Steuerung spart:
+
+1. Zwei Steuerungen landen vom selben Start senkrecht und gleich sanft, die eine nach $90\,\mathrm{s}$, die andere nach $130\,\mathrm{s}$. Um wie viele Liter unterscheiden sie sich? (Bilanz aus Labor 3)
+2. Vergleichen Sie Ihren Zettel mit dem der Person neben Ihnen: Wer hat in Fall 02 mehr übrig, und in welcher Phase entsteht der Unterschied? Landet dort nur eine der beiden Steuerungen, vergleichen Sie deren Fall 00 und Fall 02: Was kostet der Reiseflug?
+3. Was kostet in Ihrem Entwurf am meisten Flugzeit, und welche Sicherheit bringt es?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+1. $V = g\,T - |v_\text{Aufsetzen}|$: Der Unterschied ist $3{,}711 \cdot 40 = 148\,\mathrm{l}$. Bei gleichem Aufsetzen zählt im senkrechten Flug nur die Flugzeit, nicht, wie oft oder wie stark der Regler schaltet.
+2. Gemessene Beispiele:
+
+   | Steuerung | Szenario 0 | Szenario 2 |
+   |:----------------------------------------|:---------------|:---------------|
+   | Regler aus Labor 3 | 106,6\ s, 1133\ l | stürzt ab |
+   | Labor 10, Sollgeschwindigkeit, $22°$ | 64,7\ s, 1286\ l | 139,7\ s, 998\ l |
+   | Labor 11, $30°$, Landung ab $8\,\mathrm{m/s}$ | 64,7\ s, 1286\ l | 129,0\ s, 1036\ l |
+   | Zonenregel, $30°$, Landung ab $5\,\mathrm{m/s}$ | 64,7\ s, 1286\ l | 117,6\ s, 1074\ l |
+   | `regler_ausbau.c`, sinkt im Reiseflug | 60,0\ s, 1303\ l | 91,8\ s, 1167\ l |
+
+   Der Unterschied entsteht fast ganz im Reiseflug. Wer die Höhe hält, bezahlt jede Sekunde mit mindestens $3{,}7\,\mathrm{l}$. Die Bilanz gibt für Szenario 2 eine untere Schranke, denn geneigter Schub wirkt nur teilweise nach oben: Labor 11 rechnerisch $453\,\mathrm{l}$, gemessen $464\,\mathrm{l}$; `regler_ausbau.c` (Referenzregler der Engine) $314$ und $333\,\mathrm{l}$. Am meisten spart also, wer seitlich fliegt, *während* er sinkt.
+3. In den meisten Entwürfen ist es das Halten der Höhe bis über die Zone, danach das langsame Heranführen an die Mitte. Die Höhe schützt vor den Bergen auf dem Weg, das langsame Heranführen vor dem Verfehlen der Zone, besonders bei Wind. Im Sinkflug ist dagegen wenig zu holen: Ohne den Sicherheitsabstand von $100\,\mathrm{m}$ bleiben in Szenario 0 nur $10\,\mathrm{l}$ mehr übrig (1296 statt 1286\ l), und die Sonde setzt mit $29{,}9$ statt $26{,}1\,\mathrm{m/s}$ auf. Das rechnerische Optimum, freier Fall und dann Stufe 5 bis genau an die erlaubten $40\,\mathrm{m/s}$, liegt bei $1351\,\mathrm{l}$; ein eigens geschriebener Regler erreicht $1349\,\mathrm{l}$, setzt aber mit $-39{,}5\,\mathrm{m/s}$ auf. Mit einem Zielwert, der nur $0{,}8\,\mathrm{m/s}$ höher liegt, zerschellt er. Der Rest von $65\,\mathrm{l}$ ist der Preis für die Reserve der Referenzlösung.
+:::
+
+### Rückblick
+
+In so vielen der sechs öffentlichen Szenarien landet der Pflichtstand der Labore:
+
+| Labor | neu in Ihrer Steuerung | gelandet |
+|:-----------|:------------------------------------------------------------|---------:|
+| 1 und 2 | Schub setzen, Telemetriezeile | 0 |
+| 3 und 4 | Regler mit Reserve-Warnung, Vorflugprognose | 1 |
+| 5 bis 8 | Bremsweg, eigenes Modul, Geländeanalyse, Schubrampe, Blackbox | 2 |
+| 9 | Zustandsautomat, Wahl der Landezone | 2 |
+| 10 und 11 | Reiseflug, Warnbits, Testprotokoll und Feinabstimmung | 6 |
+
+Zwischen Labor 5 und Labor 9 kam keine Landung hinzu. Trotzdem wäre der Reiseflug ohne diese Wochen kaum gelungen: Er brauchte Geländeanalyse, Automat und eine Telemetrie, an der man Fehler findet. *Zum Schluss:* Was würden Sie heute anders bauen als in Labor 5?
+
+## Kontrollwerte zu Aufgabe 1
+
+Lesen Sie diesen Abschnitt erst, wenn Sie Aufgabe 1 fertig haben.
+
+*Zu a):* Die Sonde setzt mit $88{,}7$ statt weniger als $40\,\mathrm{m/s}$ auf. Gebremst hat sie mit rund $1{,}3\,\mathrm{m/s^2}$, wie Stufe 5 es soll. *Zu b):* $a = 5\,\mathrm{m/s^2}$; die Schwerkraft ist nicht abgezogen, ein Fehler. *Zu c):* `brennbeginn` liefert für den abgedruckten Flug 278, für die Schubstufen 0 3 3 0 4 5 den Wert 4. *Zu e):* Unentdeckt bleibt der Fehler nur bei $v = 0$.
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+## Hinweise für Lehrende {.unnumbered}
+
+Auch diese Fassung ist öffentlich lesbar. Sie enthält deshalb keine Startzustände des Testats und keine Wertebereiche dafür. Die Startliste liegt außerhalb des Repositorys und wird nicht veröffentlicht.
+
+### Testlauf vorbereiten und bedienen {.unnumbered}
+
+Bedienung, Dateiformat, Ergebnisarten und Sicherheit beschreibt `tools/testat/README.md`; lesen Sie vor dem ersten Einsatz den Abschnitt „Sicherheit und Datenschutz“, denn das Werkzeug führt fremden Code aus. Aufruf aus dem Repository, mit der öffentlichen Beispielliste und danach mit der eigenen Liste:
+
+```bash
+python3 tools/testat/testlauf.py ~/testat/abgaben \
+        tools/testat/startzustaende_beispiel.json \
+        --ausgabe ~/testat/testat_ergebnis_probe
+python3 tools/testat/testlauf.py ~/testat/abgaben \
+        ~/testat/startzustaende_testat.json \
+        --ausgabe ~/testat/testat_ergebnis_1
+```
+
+Bleiben Sie bei diesen Namen: `startzustaende*.json`, `testat_ergebnis*/` und `abgaben/` schließt `.gitignore` aus, falls ein Ordner versehentlich im Repository landet. Unter Windows beginnt der Befehl mit `py tools\testat\testlauf.py` und steht in einer Zeile, ohne `\` am Ende. Mit `--nur KENNUNG` läuft eine einzelne Person, etwa für ein Gespräch in Labor 11 oder einen Ersatztermin.
+
+| Wann | Was |
+|:------------------------|:-----------------------------------------------------|
+| etwa zwei Wochen vorher | Startliste festlegen, bevor Sie Abgaben kennen. Abgabeform, Termin und offene Entscheidungen (unten) bekannt geben. |
+| etwa eine Woche vorher | Generalprobe auf dem vorgesehenen Rechner mit der Beispielliste und der Referenzlösung |
+| nach der Abgabe | je Person ein Ordner mit vier Dateien; Probelauf mit der *öffentlichen* Beispielliste. Fehlende Dateien und Übersetzungsfehler fallen so auf, bevor das Testat beginnt. |
+| am Vortag | Testlauf mit der echten Liste, zugleich Rückfall, falls im Raum etwas ausfällt. Zeigte der Probelauf Endlosschleifen, hilft `--zeitgrenze 1`; erproben Sie den Wert hier, auf dem Rechner, den Sie im Raum verwenden. Protokollbogen drucken und für jede Person mit Gespräch in Labor 12 Kennung, Flug und Warnungen eintragen (rund 20\ s je Person). |
+| Labor 12, Minute 0–3 | Ablauf, Reihenfolge der Gespräche an die Tafel (Namen, keine Kennungen), Beginn der stillen Arbeit |
+| Minute 3–13 | Testlauf mit denselben Optionen in einen neuen Ergebnisordner starten; er dauert Sekunden, mit Endlosschleifen einige Minuten. Danach `uebersicht.csv` mit der Datei vom Vortag vergleichen (`diff`, unter Windows `fc.exe`) und nur bei einem Unterschied nachsehen. Der Rest ist Reserve für die Gespräche. |
+| Minute 13–15 | Rückfragen, erste Person nach vorn |
+| Minute 80–90 | `highscore.html` zeigen, Fragen aus Teil C, Rückblick |
+
+Zeigen Sie weder das Terminal noch `uebersicht.html` am Beamer: Dort stehen Startzustände und Fehlversuche mit Kennung. `highscore.html` nennt nur Rang, Kennung und Summe der ersten fünf Plätze; auch diese Seite zeigen Sie nur mit Pseudonymen. Sind weniger als fünf Personen gelandet, verrät das Fehlen einer Kennung, dass sie nie gelandet ist.
+
+*Vertraulich sprechen:* Im Gespräch öffnen Sie nur Dateien aus `personen/<Kennung>/`. Die Ergebniszeilen einer Person zeigt dort `grep ergebnis start_*.txt`, unter Windows `findstr ergebnis start_*.txt`; Starts ohne Ergebnis fehlen in dieser Ausgabe. Legen Sie den Gesprächsplatz möglichst weit weg von den anderen.
+
+*Wahl der Startzustände, allgemein:* Jeder Start stellt eine Frage an die Steuerung, die Sie in einem Satz aufschreiben können. Prüfen Sie jeden Start mit mindestens einer eigenen Steuerung auf Landbarkeit, damit ein Fehlversuch auf die Steuerung zurückgeht und nicht auf die Physik. Mischen Sie leichte und trennscharfe Starts, damit auch einfache Entwürfe etwas zeigen können. Alle Personen fliegen dieselbe Liste. Nennen Sie die Liste nicht in E-Mails, auf der Lernplattform oder gegenüber KI-Diensten. Nach dem Testlauf ist sie als bekannt anzusehen, denn die Telemetrie zeigt jeden Start; für Ersatztermine und das nächste Jahr brauchen Sie eine neue.
+
+*Gespräche in Labor 11:* Verwenden Sie dort nicht die geheime Liste, sonst sind die Starts eine Woche vor dem Testlauf bekannt. Grundlage sind das Testprotokoll und die öffentlichen Szenarien; Teil\ A aus Laborblatt\ 11 haben diese Personen schon zu Hause erledigt.
+
+### Ein Gespräch in 5 Minuten (Vorschlag) {.unnumbered}
+
+Wählen Sie vorher einen Flug und beginnen Sie mit ihm. Stellen Sie je Kriterium *eine* offene Frage, eine Nachfrage nur bei der Code-Erklärung und der kleinen Änderung. Lassen Sie die Person ausreden und die Stelle zeigen. Bei allen Personen gleich bleiben Ablauf und Dauer, nicht die Stelle im Code.
+
+| Kriterium | Offene Fragen zur Auswahl | Worauf achten |
+|:-----------------|:----------------------------------|:--------------------------|
+| Funktion unter verschiedenen Startbedingungen | Wie knapp war dieser Flug, und woran sehen Sie das? Welchen Start schafft Ihre Steuerung nicht, eine andere aber schon? | nennt Größe und Grenze, unterscheidet Fehler und Grenze |
+| Tests und Codequalität | Welcher Testfall hat bei Ihnen eine Änderung am Code ausgelöst? Welcher fehlte für diesen Flug? | Erwartung vor dem Lauf, Regressionstest |
+| Struktur | Warum ist das eine eigene Funktion? Was müssten Sie anfassen, wenn eine vierte Phase dazukäme? | Aufgabe und Schnittstelle, alle betroffenen Stellen |
+| Code-Erklärung | Welche Zielstufe setzt Ihr Code in dieser Zeile, welche Stufe zeigt die Telemetrie, und warum? (Schub vorher abdecken) | setzt Werte ein, statt nachzuerzählen |
+| Kleine Änderung | Wo ändern Sie, was erwarten Sie, welche Fälle danach? | Vorhersage mit einer Zahl, vor jedem Eintippen |
+| KI-Nutzung nach den Kursregeln | Zeigen Sie einen Eintrag: Was haben Sie am Vorschlag geändert, und warum? Ohne KI: Wie sind Sie auf diese Lösung gekommen, und womit haben Sie sie geprüft? | Entscheidung mit Grund, Test der Übernahme |
+
+*Verstanden oder auswendig gelernt?* Eine vorbereitete Erklärung klingt flüssig, solange man der Reihenfolge des Codes folgt. Verständnis zeigt sich, sobald man sie verlässt:
+
+- *Rückwärts fragen:* „Bei welchen Werten würde dieser Zweig genommen?“ statt „Was macht dieser Zweig?“
+- *Streichen:* „Was passiert, wenn diese Zeile fehlt? In welchem Fall würden Sie es merken?“
+- *Spiegeln:* „Was geschieht an dieser Stelle, wenn die Sonde nach links fliegt?“
+- *Vorhersagen:* den nächsten Schritt nennen lassen und dann in der Telemetrie nachsehen.
+- *Begründen:* „Warum dieser Wert und nicht der doppelte?“ Eine Rechnung oder ein Testfall ist eine gute Antwort, „das hat funktioniert“ der Anlass für die nächste Frage.
+
+Die Fragen sind öffentlich. Das schadet nicht: Wer sie an jeder Stelle seines Codes beantworten kann, beherrscht ihn.
+
+*Kleine Änderung:* Die Beispiele aus Übung 2 kennen alle. Stellen Sie eine kleinere Aufgabe, die zur besprochenen Stelle passt: eine Konstante, eine Bedingung oder eine Ausgabe, deren Wirkung sich mit einer Zahl vorhersagen lässt. In $1{,}5\,\mathrm{min}$ reicht die Zeit für Ort, Erwartung und Fälle, zum Eintippen meist nicht. Entscheiden Sie vorher für alle gleich, ob eingetippt wird, und geben Sie es bekannt.
+
+### Zeitrechnung für 25 Personen {.unnumbered}
+
+In Labor 11 stehen 70\ min Bearbeitungszeit zur Verfügung, hier mit einem Rundgang von 3\ min nach je vier Gesprächen; in Labor 12 sind es 65\ min.
+
+| Takt einschließlich Wechsel | Labor 11 | Labor 12 | zusammen | es fehlen |
+|:---------|:-:|:-:|:-:|:-:|
+| 5\ min | 12 | 13 | 25 | 0 |
+| 6\ min | 10 | 10 | 20 | 5 |
+| 6,5\ min | 9 | 10 | 19 | 6 |
+| 8\ min | 8 | 8 | 16 | 9 |
+
+Der Plan geht nur mit einem Takt von 5\ min einschließlich Wechsel auf, ohne jede Reserve. Das eigentliche Gespräch dauert dann rund $4{,}5\,\mathrm{min}$. Drei Dinge halten den Takt: eine sichtbare Uhr, die nächste Person sitzt startbereit an ihrem Platz, und Sie notieren während des Gesprächs, nicht danach. Realistischer sind 6\ min; planen Sie dann rund 30\ min zusätzliche Prüfungszeit für fünf Personen ein.
+
+{{< pagebreak >}}
+
+### Protokollbogen {.unnumbered}
+
+Kopiervorlage, ein Bogen je Person. Er hält Beobachtungen fest, keine Bewertung; Gewichtung und Maßstab legen Sie getrennt fest. Notieren Sie Stichworte mit Fundstelle, nur die entscheidende Antwort wörtlich; dann bleibt die Bewertung nachvollziehbar. Kennung, Flug und Technisches tragen Sie vorher ein.
+
+```{=latex}
+\medskip
+\noindent
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|p{6.6cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+\hline
+Kennung: & Datum, Uhrzeit, Stand der Dateien vom: & Flug: \\[0.6cm] \hline
+\textbf{Kriterium} & \textbf{Beobachtung in Stichworten} & \textbf{Beleg} (Start, Datei, Zeile, Protokolleintrag) \\ \hline
+Funktion unter verschiedenen Startbedingungen & & \\[1.6cm] \hline
+Struktur (Funktionen, Strukturen, Zustandsautomat) & & \\[1.6cm] \hline
+Tests und Codequalität & & \\[1.6cm] \hline
+Code-Erklärung: besprochene Stelle, Antwort & & \\[2.0cm] \hline
+Kleine Änderung: Aufgabe & & \\[1.1cm] \hline
+Kleine Änderung: Ort, Erwartung, Fälle danach & & \\[2.0cm] \hline
+KI-Nutzung nach den Kursregeln mit Protokoll & & \\[1.4cm] \hline
+Technisches: Warnungen, Abbruch & & \\[1.0cm] \hline
+Offen, vereinbart & & \\[1.0cm] \hline
+\end{tabular}
+```
+
+{{< pagebreak >}}
+
+### Sonderfälle {.unnumbered}
+
+| Fall | Vorgehen (Vorschlag) |
+|:----------------|:--------------------------------------------------------------|
+| Übersetzungsfehler, Datei fehlt | Ursache in `personen/<Kennung>/compiler.txt`; häufig ein Fehler aus der letzten Änderung oder eine weitere eigene Quelldatei. Das Gespräch findet trotzdem statt, am Code und am Testprotokoll. Ob und bis wann nachgebessert werden darf, vorher für alle gleich festlegen; Wiederholung mit `--nur`. |
+| Programmabbruch, `kein_ergebnis` | Unter Linux und macOS reicht die Telemetrie bis zum letzten Schritt vor dem Abbruch. Läuft das Programm auf dem Laptop der Person durch, ist das ein Hinweis auf undefiniertes Verhalten; unter Linux oder macOS mit `-g -fsanitize=address,undefined` übersetzen, dann nennt das Programm die Zeile. |
+| Zeit- oder Ausgabegrenze | `zeitueberschreitung` oder `ausgabe_zu_gross`: meist eine Endlosschleife, im zweiten Fall mit `printf` darin. Eine endlose Rekursion endet dagegen meist als `programmabbruch`, weil der Stack voll ist. Bei Zeitüberschreitung auf stark belastetem Rechner mit `--nur` und größerer `--zeitgrenze` wiederholen |
+| `nicht_geprueft` | Störung des Werkzeugs, nicht der Steuerung; wiederholen |
+| Steuerung gibt selbst eine Ergebniszeile aus | wird nicht gewertet, steht in den Hinweisen; im Gespräch nach dem Zweck fragen |
+| Krankheit | Ersatztermin nach den Regeln des Studiengangs. Testlauf mit `--nur` und einer anderen Liste vergleichbarer Schwierigkeit, weil die erste bekannt ist |
+| Laptop fällt aus | Gespräch am Rechner des Lehrenden mit den abgegebenen Dateien; in Labor 11 mit einer Sicherung, die die Person mitbringt |
+| Nachteilsausgleich | nach den Regeln der Hochschule; vor der Terminplanung klären, denn ein Takt von 5\ min hat keine Reserve |
+| Verdacht auf fremden Code | Im Gespräch nichts unterstellen, sondern an der auffälligen Stelle erklären und ändern lassen und die Antworten festhalten. Zum Vergleich eignen sich die öffentlichen Musterlösungen; das Werkzeug prüft keine Ähnlichkeit. Austausch über Ideen und protokollierte KI-Nutzung sind erlaubt. Über Folgen entscheidet nicht das Gespräch, sondern das Verfahren der Hochschule. |
+| Reiseflug fehlt | normaler Fall, kein Sonderfall: Szenario 0 und 1 landen auch ohne ihn. Das Gespräch behandelt Automat, Regler und die Einordnung `fehlt noch`. |
+| Person redet nicht | zuerst eine Zeile vorlesen lassen, dann fragen, welche Variable sich gerade ändert |
+
+### Lernziele, Entscheidungen, Prüfstand {.unnumbered}
+
+*Lernziele und Denkschritte:* Übung 1 verlangt, eine Ausgabe auf Bedingung und Anweisung zurückzuführen und dabei Zielstufe und Schubrampe zu trennen (Lernziel 1). Übung 2 verlangt die Vorhersage mit einer Zahl und die Auswahl der Regressionsfälle (Lernziel 2); Nr. 6 zeigt, dass eine Verbesserung einen anderen Fall kosten kann, und die Bilanz sagt das voraus. Aufgabe 1 a) und b) führen Lernziel 3 an einem fremden Flug vor: Der Denkschritt ist, aus der Zündbedingung rückwärts auf den falschen Parameter zu schließen. c) bis e) sind Klausuraufgaben zu den Lernzielen 5 und 7 des Kurses (Array verarbeiten, Testfälle). Aufgabe 2 überträgt das Vorgehen auf den eigenen Entwurf, Teil C die Bilanz aus Labor 3 auf den Vergleich ganzer Entwürfe.
+
+*Zeit (Schätzung, nicht mit Studierenden erprobt):* Prüfliste 45\ min (Suche und Schleifen 5, Lesen von Code und Kommentaren 15, KI-Protokoll 10, Ordner und Übersetzen 8, Fälle vergleichen und Urteile 7), Übung 1 25\ min, Übung 2 40\ min (dreimal 8\ min schriftlich, eine Änderung 10\ min, Vergleich 5\ min). Die Arbeit an der Steuerung kommt hinzu; sie gehört zu den 24\ h Selbststudium des Entwurfs. Stille Arbeit: 25, 15 und 20\ min, zusammen 60\ min. Ohne das eigene Gespräch sind gut 70\ min zu füllen; wer fertig ist, löst die nächste Aufgabe der Probeklausur. Aufgabe 1: a) 5, b) 6, c) 8, d) 4, e) 2\ min.
+
+*Entscheidungen:* **Kein eigenständiges Einstiegsprogramm und kein Startcode**, weil das Testat keine neuen Sprachmittel einführt (Ausnahme im Kursplan); die Studierenden arbeiten im Paket von Labor 11. **Übung 2 für jeden Entwurf:** Nr. 1 bis 3 und 6 hängen nur an Teilen, die jede Steuerung seit Labor 3, 8 und 10 hat, Nr. 4 am Automaten aus Labor 9 (ohne Reiseflug ändert sich nur die Statuszeile); Nr. 5 setzt einen Reiseflug voraus. Nr. 5 und 6 sind auch mit den beiden anderen Verfahren aus Labor 10 geprüft, mit $30°$, Landung ab $5\,\mathrm{m/s}$ und $2{,}0\,\mathrm{m/s^2}$ im Bremsweg: Szenario 2 dauert mit $20\,\mathrm{m/s}$ beim Bremsweg-Verfahren rund $20\,\mathrm{s}$ länger, bei der Zonenregel $9{,}2\,\mathrm{s}$; Nr. 6 verliert bei beiden ebenfalls nur Fall 07. Mit Landung ab $8\,\mathrm{m/s}$ setzen beim Bremsweg-Verfahren auch Fall 02, 03 und 08 neben der Zone auf, wenn `SINKZEIT` nicht angepasst ist; bei der Zonenregel verfehlt Fall 05 sie auch mit 75, weil der Wind länger wirkt. **Stille Aufgaben auf Papier:** Betreuung ist nicht möglich, und die Form entspricht der Klausur. **Fremder Fehlversuch statt eigener:** So haben alle eine Aufgabe mit Kontrollwerten, auch wer noch auf sein Gespräch wartet. **Highscore ohne Bewertung:** Der Kursplan nennt ihn nicht unter den Kriterien.
+
+*Vor der Ausgabe festzulegen:* (1) Gewichtung der Kriterien und Maßstab. (2) Form und Termin der Abgabe, und ob das Testprotokoll dazugehört. (3) Form des KI-Protokolls, und wie das Kriterium bei Personen ohne KI-Einsatz bewertet wird. (4) Welcher Stand bei Gesprächen in Labor 11 zählt, mit welchem Stand diese Steuerungen am Testlauf teilnehmen und wie diese Personen ihre Ergebnisse erhalten und zu einem Fehlversuch Stellung nehmen können. (5) Ob nach einem Übersetzungsfehler nachgebessert werden darf. (6) Zählweise des Highscores: Das Werkzeug addiert den Resttreibstoff aller gelandeten Starts und zählt jeden anderen Start mit 0\ l; das ist ein Vorschlag. (7) Umgang mit weiteren eigenen Quelldateien, die das Werkzeug nicht übersetzt. (8) Wann diese Musterlösung veröffentlicht wird. Liegt sie vorher vor, verlieren Übung 2 und die stillen Aufgaben ihren Wert. (9) Ob die kleine Änderung im Gespräch eingetippt oder nur vorhergesagt wird.
+
+*Prüfstand:* Alle Zahlen stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`). Jede Änderung aus Übung 2 ist einzeln in die Referenzlösung von Labor 11 eingebaut, ohne Warnung mit `-Wall -Wextra` übersetzt (Nr. 4 mit `(void)x;`) und mit den dreizehn Fällen des Protokolls geflogen, Nr. 6 zusätzlich mit 500 Starthöhen von 1500 bis $2997\,\mathrm{m}$ und 101 Startgeschwindigkeiten von 0 bis $-80\,\mathrm{m/s}$ (schnellste Landung $-19{,}6\,\mathrm{m/s}$). Die Blackbox in Aufgabe 1 stammt aus einem Flug der Referenzlösung, deren `bremsweg` durch `2.0 * stufe` teilt. `brennbeginn` ist in beiden Fassungen und mit den Fehlerfassungen aus d) ausgeführt, zusätzlich mit `n = 0`, mit `-fsanitize=address,undefined` ohne Befund. Die Tabelle im Rückblick zählt die Landungen der Musterlösungen. Das Verhalten in Teil A ist mit dem Testlauf-Werkzeug und absichtlich fehlerhaften Fassungen der Referenzlösung geprüft: Endlosschleife mit und ohne `printf`, Zugriff über einen Nullzeiger, `exit(0)`, `scanf`, fehlendes Semikolon und fehlende Datei. Alle Befehle sind unter Linux ausgeführt, die Prüfliste mit dem Paket von Labor 11. Nicht geprüft sind Windows und macOS, auch nicht für den Testlauf; dafür ist die Generalprobe nötig.
+
+*Begriffe:* wie Labor 11, dazu Testatgespräch, Testlauf, Startliste und Highscore (Glossar); „Brennphase“ kommt nur in Aufgabe 1 vor und ist dort definiert.
+:::
