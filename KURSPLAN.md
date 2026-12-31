@@ -74,9 +74,9 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
 | 9 | Algorithmen | 10 | 10 | 61 | 49 | 5 | 135 |
 | 10 | Qualität & Hardwarenähe | 10 | 10 | 66 | 44 | 5 | 135 |
-| 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
+| 11 | Ausblick OOP (C++) | 10 | 10 | 75 | 35 | 5 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **694** | **586** | **95** | **1620** |
+| | **Gesamt** | **125** | **120** | **699** | **586** | **90** | **1620** |
 
 1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
@@ -391,26 +391,32 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 11 – Ausblick OOP (C++)
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 70 · Übungen 35 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/11_ausblick_cpp.qmd) (38 Folien), [Übungsblatt 11](labs/uebungen/lab_11_ausblick_cpp.qmd), [Quiz zu Termin 11](quizacademy/termin_11.csv) (Einsatz zu Beginn von Termin 12)
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 75 · Übungen 35 · Abschluss 5 min
 - **Inhalte:** Klassen und Structs; Kapselung; Ausblick auf Informatik II
-- **Projektbezug:** „Next Level“: Diskussion, wie man die Engine in C++ sicherer kapseln würde
+- **Projektbezug:** „Next Level“: Diskussion, wie man die Engine in C++ sicherer kapseln würde. Ausgangspunkt ist die Engine 2.0 selbst: Zustand als Kopie, begrenzte Stellwerte, `static`; die Lücke ist das beschreibbare Array `terrain[]`. Die Blackbox aus Labor 8 dient als Beispiel für eine Klasse mit Invariante.
 - **Lernziele:** Die Studierenden können
   - den Unterschied zwischen einer C-Struktur und einer C++-Klasse mit privaten Daten und öffentlichen Methoden erklären;
+  - eine kleine Struktur mit ihren Funktionen in eine Klasse übertragen;
   - an einem Beispiel begründen, wie Kapselung ungültige Zustände verhindert.
-- **Einstiegsfrage:** In Ihrem Lander-Programm kann jede Funktion `lander.fuel = -100;` schreiben. Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
-  - Auflösung: Durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention oder unvollständige Typen erreichbar.
-  - Typische Fehlvorstellung: `class` und `struct` seien in C++ grundsätzlich verschieden; tatsächlich unterscheiden sie sich nur im voreingestellten Zugriffsrecht.
+- **Einstiegsfrage:** In Ihrer Steuerung steht versehentlich `sonde.fuel = -100;`. Was sagt der Compiler dazu? Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
+  - Auflösung: Der Compiler meldet nichts, −100 ist ein gültiger `int`-Wert. Verhindern lässt es sich durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention, `static` im Modul oder unvollständige Typen erreichbar.
+  - Typische Fehlvorstellungen: `class` und `struct` seien in C++ grundsätzlich verschieden; tatsächlich unterscheiden sie sich nur im voreingestellten Zugriffsrecht. Und: `unsigned int` löse das Problem; aus 50 minus 100 wird dann eine Zahl über vier Milliarden.
 - **Theorie mit eingestreuten Übungen:**
-  1. Grundidee der Objektorientierung, Klasse und Objekt, Methoden, `private` und `public`, Konstruktor; Auflösung der Einstiegsfrage (45 min) → Übung A: Struktur und Funktionen eines Tanks in eine C++-Klasse übertragen (Skizze auf Papier) und die Invariante festlegen (20 min)
-  2. Kapselung im Projekt, Ausblick auf Informatik II (25 min) → Übung B: Diskussion: Welche Teile der Engine sollten privat sein? (15 min)
-- **Fachliche Festlegungen:** C++-Standard für Beispiele angeben; Code als Skizze kennzeichnen, sofern er nicht übersetzt wird. Die Inhalte von Informatik II sind anhand des zugehörigen Modulhandbuchs zu ergänzen, das hier nicht vorliegt.
+  1. Von der Struktur zur Klasse: Klasse und Objekt, Attribute, Methoden (mit Lernweg 24 min)
+  2. Kapselung: `private` und `public`, `const`-Methoden, Konstruktor, Begründung der Invariante in drei Schritten (27 min) → Übung A: Struktur und Funktionen eines Tanks in eine C++-Klasse übertragen (Skizze auf Papier) und die Invariante begründen (20 min); danach Auflösung der Einstiegsfrage und Kapselung in C (6 min)
+  3. C++ im Projekt: Blackbox als Klasse → Übung B: Welche Teile der Engine sollten privat sein? (15 min); danach Vergleich mit dem Schutz in der heutigen Engine, `std::string` und `std::vector`, Vererbung als Begriff, Grenzen der Kapselung (Theorie zusammen 18 min)
+- **Bezug zu den Vorjahresfolien:** Übernommen sind Ideen, nicht Texte oder Bilder: der negative Tankinhalt als Einstieg, der Weg von Struktur und Funktionen zur Klasse, Kapselung in C mit unvollständigem Typ, Vererbung und Polymorphie als Begriffe. Neu sind die Beispiele (Netzgerät, Tank, Drehtisch, Impulszähler), die Begründung der Invariante in drei Schritten und die Betrachtung der Engine 2.0.
+- **Zeitreserve:** Bei Zeitmangel werden „Kapselung in C“ und „Vererbung: ein Ausblick“ nur kurz gezeigt.
+- **Fachliche Festlegungen:** C++17, übersetzt mit `g++ -std=c++17 -Wall -Wextra`; alle Beispiele sind mit GCC 13.3 und Clang 18 geprüft, die Klasse `Simulation` ist als Entwurfsskizze gekennzeichnet. Labore und Entwurf bleiben in C. Bevorzugte Begriffe: Attribut (C: Komponente), Methode, Konstruktor, Invariante ([Kursglossar](GLOSSAR.md)). Die Folien nennen keine Inhalte von Informatik II, weil dessen Modulbeschreibung hier nicht vorliegt; sie verweisen auf das Modulhandbuch.
+- **Übungsblatt:** Selbststudium mit Aufgabe 3 (Klasse für Winkel, Vorzeichen von `%`) und 4 (Aussagen begründen), etwa 40 min auf Papier und 10 min am Rechner; Vertiefung 5 (Kapselung in C und C++). Kürzer als sonst, weil die Probeklausur und der Entwurf dazukommen.
 - **Literatur (Gliederung):** Kap. 14 Grundlagen der OOP, Kap. 15 OOP mit C++ (Klassen & Objekte); ergänzend Stroustrup
-- **Prüfungsbezug:** Verständnisfrage zu Kapselung; geringes Gewicht in der Klausur (Annahme).
+- **Prüfungsbezug:** Verständnisfrage zu Kapselung mit geringem Gewicht; Programmieraufgaben der Klausur nur in C (Annahmen).
 
 ### Termin 12 – Wiederholung & Klausurvorbereitung (Ergänzung zur Gliederung)
 
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Wiederholung 25 · Besprechung der Probeklausur und Übungsaufgaben 80 · Abschluss 10 min
-- **Inhalte:** Zentrale Aufgabentypen der Termine 2–10; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
+- **Inhalte:** Zentrale Aufgabentypen der Termine 2–11; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
 - **Lernziele:** Die Studierenden können die Aufgabentypen der Klausur ohne Hilfestellung bearbeiten und ihre Lösungen anhand der Musterlösung selbst beurteilen.
 - **Einstiegsfrage:** Drei kurze Fehlerbilder: ein fehlendes Semikolon, ein Zugriff auf `a[10]` bei einem Array mit 10 Elementen, `if (x = 0)` statt `if (x == 0)`. Welcher Fehler wird beim Übersetzen gemeldet, welcher zeigt sich vielleicht erst zur Laufzeit, welcher womöglich gar nicht als Fehlermeldung?
   - Auflösung: Das fehlende Semikolon ist ein Syntaxfehler und verhindert das Übersetzen. Der Zugriff auf `a[10]` ist undefiniert und kann unbemerkt bleiben oder abstürzen. `if (x = 0)` übersetzt fehlerfrei (GCC warnt mit `-Wall`), die Bedingung ist stets falsch: ein Logikfehler. Nur Tests mit erwarteten Ergebnissen decken solche Fehler zuverlässig auf.
@@ -667,21 +673,24 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 11 – Projektwerkstatt 2: Testen und Feinabstimmung (Woche 11, 2 UE)
 
-- **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten); Termin 11 in derselben Woche
-- **Teil A:** entfällt; die Projektwerkstatt führt keine neuen Sprachmittel ein (Ausnahme nach [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander))
-- **Pflichtkern:** Testprotokoll anlegen: alle öffentlichen Szenarien und eigene Randfälle über die Kommandozeilenoptionen (Start am Rand der Welt, knapper Treibstoff, große Anfangsgeschwindigkeit) mit erwartetem und beobachtetem Ergebnis. Gefundene Fehler mithilfe der Blackbox eingrenzen und beheben; gegenseitiges Code-Review in Paaren ohne Austausch von Code.
-- **Hinweis für Lehrende:** Lohnende Randfälle, die Labor 10 noch nicht prüft: `--start-x 500 --start-hs -40` (Start nach außen am Rand der Welt), `--szenario 2 --treibstoff 500` (knapper Tank im Reiseflug) und `--start-hs 7 --treibstoff 220` (der Umweg über `CRUISE` kostet den letzten Treibstoff). Der Start am Rand der Zone mit seitlicher Geschwindigkeit ist schon Pflichtkontrolle in Labor 10, der Berg auf dem Weg dort Frage und Zusatz.
-- **Zusatz:** Windausgleich in der Landephase; Messwerte mit gleitendem Mittelwert über einen Ringpuffer der Größe 5 glätten (Szenario 5)
-- **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt).
+- **Materialien:** [Laborblatt](labs/lab_11_testen_feinabstimmung.qmd) mit Musterlösung; Startcode mit Engine, Header, zwei Platzhaltern und der Vorlage `testprotokoll.txt` unter `code/labs/lab_11_testen_feinabstimmung/`. Kein Aufholstand. Die Referenzlösung enthält ein ausgefülltes Protokoll.
+- **Voraussetzung:** Termin 10 (Testfälle, Randwertanalyse, Fehlerarten) und der eigene Stand aus Labor 10; Termin 11 in derselben Woche. Das Blatt ist auch ohne fertigen Reiseflug vollständig bearbeitbar.
+- **Vorbereitung zu Hause (ca. 60 min, zählt zum Selbststudium des Entwurfs):** vier Handrechnungen (Rand der Welt, Treibstoff, Geschwindigkeitsgrenze, Wind), danach Erwartungen und zwei eigene Randfälle ins Protokoll
+- **Kein eigenständiges Einstiegsprogramm:** Die Projektwerkstatt führt keine neuen Sprachmittel ein (Ausnahme nach [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander)). Die Teile sind deshalb anders belegt als in den übrigen Laboren.
+- **Pflichtkern (60 min):** Teil A (18 min): zehn Fälle starten, Übersicht aus `--ergebnis-json` sammeln, jede Abweichung als „Fehler“, „Grenze“, „fehlt noch“ oder „Rechnung falsch“ einordnen. Teil B (30 min, feste Grenze): einen Fehlschlag mit Telemetrie und Blackbox eingrenzen, eine Sache ändern, Regressionstest über alle Fälle. Die Befehle stehen im Protokoll; es gibt weder Skript noch Testprogramm. Teil C (12 min): Code-Review in Paaren; Code wird nur am eigenen Bildschirm gezeigt, nicht weitergegeben.
+- **Festlegung Erwartung:** Vor jedem Lauf steht fest, was geschehen soll. Eine Handrechnung trennt „keine Steuerung kann das landen“ von „meine reicht nicht“. Fälle 00 bis 05 sind die Szenarien, 06 (`--start-x 500 --start-hs -40`) und 07 (`--start-hs 7 --treibstoff 220`) sind vorgegeben, 08 und 09 liegen knapp unter und über einer selbst berechneten Grenze, 10 und 11 entstehen in Teil B und C.
+- **Kontrolle (GCC 13.3):** Mit der Lösung aus Labor 10 scheitern 06, 07 und 08. Die Referenzlösung ändert je Fehlschlag eine Sache: `NEIGUNG_REISE` 30, `HS_LANDEN` 8 und eine Begrenzung der Gipfelhöhe. Danach landen Szenario 2 nach 129,0 s mit 1036 l, Szenario 3 nach 155,1 s mit 947 l, Szenario 4 nach 98,0 s mit 1155 l und Szenario 5 nach 130,2 s mit 1032 l; 06 bis 08 landen, 09 verliert wie erwartet das Signal. Szenario 0 und 1 bleiben unverändert. Raster aus Labor 10 mit 1500 l: 92,0 % statt 89,6 % Landungen.
+- **Zusatz (Teil D):** Level 1 Grenze der eigenen Steuerung mit binärer Suche; Level 2 Windausgleich in der Landephase mit `wind_messen()`; Level 3 gleitender Mittelwert über einen Ringpuffer der Größe 5
+- **Testat:** Die ersten Testatgespräche finden bereits in diesem Termin statt (bestätigt). Das Blatt ist unterbrechbar; die Ergebnissicherung findet im Plenum statt, weil die Betreuung durch die Gespräche gebunden ist.
 - **Didaktisches Ziel:** Systematisch testen statt ausprobieren; Robustheit unter Randbedingungen
-- **Ergebnis:** Testprotokoll und eine Steuerung, die alle öffentlichen Szenarien besteht
+- **Ergebnis:** Testprotokoll, in dem jede Abweichung eingeordnet ist. Ziel bis zum Testat ist eine Steuerung, die alle öffentlichen Szenarien besteht; Szenario 5 braucht dafür je nach Verfahren den Windausgleich aus Level 2.
 
 ### Labor 12 – Review & Testat (Woche 12, 2 UE)
 
 - **Voraussetzung:** alle vorherigen Labortermine
 - **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander mit nicht veröffentlichten Startzuständen automatisch getestet (über die Optionen der Engine, ohne Eingriff in den Code); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff? Die Blackbox liefert zu jedem Testflug die letzten 50 s; im Gespräch dient sie zur Analyse eines Fehlversuchs. Zum Entwurf gehört das KI-Protokoll nach den Kursregeln (Prompt, eigene Änderungen am KI-Code).
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
-- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 stehen insgesamt etwa 165 min zur Verfügung, bei 25 Studierenden rund 6,5 min je Person. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
+- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 (70 min Bearbeitung abzüglich kurzer Rundgänge) stehen insgesamt rund 130 min zur Verfügung, bei 25 Studierenden rund 5 min je Person. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
 ## Selbststudium (90 h)
 
@@ -747,12 +756,12 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 Am 11.12.2026 entschieden und eingearbeitet: Jedes Labor mit neuen Sprachthemen beginnt mit einem neuen, einfachen, eigenständigen Programm (Teil A); erst die folgenden Teile wenden die Themen im Mars Lander an. Die Prüfprogramme (Selbsttests `pruefe_laborNN.c`) sind aus Laborblättern und Paketen der Labore 1–5 entfernt, weil sie die Studierenden eher verwirrten; erwartete Ausgaben im Blatt ersetzen sie. Die Regeln stehen in [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander).
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
-2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 etwa 6,5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen.
+2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 rund 5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen. Zu klären ist außerdem, welcher Stand der Steuerung für Personen gilt, deren Gespräch schon in Labor 11 liegt, denn der automatische Testlauf findet erst in Labor 12 statt, und ob das Testprotokoll abgegeben wird.
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
 4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
 5. **Engine 2.0:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17), das Windmodell und die Szenarienwerte durch den Lehrenden prüfen; die Korrekturen verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 mit Startmeldung und Animation (bei großem Terminal stabil) läuft. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
 8. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
-9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug. Sie ist auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
+9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug, die zu Labor 11 dessen Verbesserungen und den Windausgleich. Beide sind auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
 10. **Veröffentlichung:** Das Repository ist öffentlich und GitHub Pages eingerichtet. Vor Kursbeginn prüfen, ob der Link zur Kurswebsite in der README funktioniert. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.

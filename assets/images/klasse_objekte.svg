@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="252" viewBox="0 0 710 252" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 15px; } .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; } .klein { font-size: 13px; fill: #656D76; } .titel { font-size: 16px; font-weight: 600; } .rot { fill: #E2001A; font-weight: 600; }</style>
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#E2001A"/></marker><marker id="grau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#656D76"/></marker><marker id="erbt" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1 1 L 13 7 L 1 13 z" fill="#FFFFFF" stroke="#656D76" stroke-width="1.4"/></marker></defs>
+<rect width="710" height="252" fill="#FFFFFF"/>
+<rect x="20" y="40" width="270" height="196" rx="6" fill="#FFFFFF" stroke="#E2001A" stroke-width="2" />
+<text x="155" y="64" text-anchor="middle" class="titel">Netzgeraet</text>
+<path d="M 20 76 L 290 76" fill="none" stroke="#E2001A" stroke-width="1.5"  />
+<text x="34" y="100" text-anchor="start" class="code">u_soll : double</text>
+<text x="34" y="124" text-anchor="start" class="code">u_max : double</text>
+<path d="M 20 140 L 290 140" fill="none" stroke="#E2001A" stroke-width="1.5"  />
+<text x="34" y="164" text-anchor="start" class="code">einstellen(u)</text>
+<text x="34" y="188" text-anchor="start" class="code">spannung()</text>
+<text x="34" y="222" text-anchor="start" class="klein">Attribute oben, Methoden unten</text>
+<text x="155" y="26" text-anchor="middle" class="titel">Klasse: der Bauplan</text>
+<text x="560" y="26" text-anchor="middle" class="titel">Objekte: zwei Geräte</text>
+<rect x="430" y="40" width="260" height="90" rx="6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5" />
+<text x="560" y="64" text-anchor="middle" class="titel">labor : Netzgeraet</text>
+<path d="M 430 74 L 690 74" fill="none" stroke="#656D76" stroke-width="1.5"  />
+<text x="444" y="96" text-anchor="start" class="code">u_soll = 12.0</text>
+<text x="444" y="118" text-anchor="start" class="code">u_max = 30.0</text>
+<rect x="430" y="146" width="260" height="90" rx="6" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5" />
+<text x="560" y="170" text-anchor="middle" class="titel">usb : Netzgeraet</text>
+<path d="M 430 180 L 690 180" fill="none" stroke="#656D76" stroke-width="1.5"  />
+<text x="444" y="202" text-anchor="start" class="code">u_soll = 5.0</text>
+<text x="444" y="224" text-anchor="start" class="code">u_max = 5.0</text>
+<path d="M 296 120 L 424 86" fill="none" stroke="#656D76" stroke-width="1.5" marker-end="url(#grau)" />
+<path d="M 296 150 L 424 190" fill="none" stroke="#656D76" stroke-width="1.5" marker-end="url(#grau)" />
+</svg>

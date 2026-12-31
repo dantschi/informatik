@@ -1,0 +1,585 @@
+---
+title: "Labor 11: Projektwerkstatt 2, Testen und Feinabstimmung"
+subtitle: "Informatik I (T4EIT1002)"
+format: pdf
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Ihre Steuerung fliegt seit Labor 10 zur Landezone. Wie zuverlässig sie das tut, wissen Sie bisher nur von wenigen Starts. In diesem Labor prüfen Sie sie systematisch: Sie legen für jeden Start vorher fest, was geschehen soll, lassen alle Fälle laufen und beurteilen jede Abweichung (Teil A). Einen Fehlschlag grenzen Sie ein, beheben ihn und sichern die Änderung mit einem Regressionstest ab (Teil B). Im Code-Review erklären Sie einer anderen Person eine Stelle Ihres Codes und stellen Fragen zu deren Code (Teil C). Nicht jeder Fehlschlag ist ein Fehler Ihrer Steuerung: Aus manchen Startzuständen kann keine Steuerung landen; ein solcher Start ist „nicht zu landen“. Das finden Sie vor dem Lauf mit einer Handrechnung heraus.
+
+Nach diesem Labor können Sie
+
+- mit einer Handrechnung entscheiden, ob ein Start überhaupt zu landen ist, und daraus vor dem Lauf ein erwartetes Ergebnis festlegen,
+- einen Fehlschlag mit Telemetrie und Blackbox auf eine Stelle eingrenzen, ihn als Fehler oder als Grenze Ihres Entwurfs einordnen und die Änderung mit einem Regressionstest absichern,
+- eine Stelle Ihres Codes an einem Testfall erklären und zu fremdem Code eine prüfbare Frage stellen.
+
+| Teil | Inhalt | Zeit |
+|------|--------|-----:|
+| Vorbereitung | eigenen Stand übernehmen, vier Handrechnungen, Erwartungen und eigene Randfälle ins Testprotokoll | zu Hause, ca. 60 min |
+| A | Alle Fälle starten und beurteilen | 18 min |
+| B | Einen Fehlschlag eingrenzen, beheben und absichern | 30 min |
+| C | Code-Review zu zweit | 12 min |
+| D | Zusatzaufgaben für Schnelle | Rest |
+| | Ergebnissicherung | 10 min |
+
+Pflicht sind die Teile A bis C. Sie führen keine neuen Sprachmittel ein, deshalb gibt es diesmal kein eigenständiges Programm am Anfang. Teil B endet nach 30 Minuten, auch wenn der Fehlschlag noch nicht behoben ist; zu Hause machen Sie dort weiter. Teil A setzt voraus, dass die Erwartungen aus der Vorbereitung im Protokoll stehen.
+
+*Ist Ihr Reiseflug noch nicht fertig,* bearbeiten Sie dieses Blatt trotzdem vollständig. Ihr Protokoll enthält dann Fehlschläge mit der Einordnung `fehlt noch`, und in Teil B arbeiten Sie am Reiseflug weiter. Ein Protokoll mit Fehlschlägen ist ein richtiges Ergebnis, denn es zeigt, was Ihre Steuerung kann und was noch fehlt. Unbrauchbar ist nur ein Protokoll, dessen Erwartungen erst nach dem Lauf entstanden sind.
+
+Benötigt werden Ihr Laptop mit der Installation aus Labor 1, Ihre vier Dateien `student_control.c`, `steuerung.h`, `lander_physik.c` und `lander_physik.h` aus Labor 10, das Startcode-Paket [lab_11_testen_feinabstimmung-startcode.zip](lab_11_testen_feinabstimmung-startcode.zip), ein Taschenrechner sowie Termin 10 (Testfall mit erwartetem Ergebnis, Randwertanalyse, Fehler eingrenzen). Die Simulation ist dieselbe Engine 2.0 wie in den Laboren 1 bis 10. Alle Läufe verwenden die Marsschwerkraft; die Option `--schwerkraft` kommt im Testprotokoll nicht vor.
+
+## Vorbereitung zu Hause
+
+1. Laden Sie [lab_11_testen_feinabstimmung-startcode.zip](lab_11_testen_feinabstimmung-startcode.zip) herunter und entpacken Sie es in denselben Ordner wie die bisherigen Pakete.
+2. **Ihre eigenen Dateien.** Das Paket enthält wie in Labor 10 keinen Aufholstand; `student_control.c` und `lander_physik.c` sind nur Platzhalter. Kopieren Sie Ihre vier Dateien aus Labor 10 in den Ordner `starter` des neuen Pakets, im Explorer bzw. Finder oder im Terminal:
+
+   ```bash
+   cd lab_11_testen_feinabstimmung/starter
+   cp ../../lab_10_horizontalflug/starter/student_control.c .
+   cp ../../lab_10_horizontalflug/starter/steuerung.h .
+   cp ../../lab_10_horizontalflug/starter/lander_physik.c .
+   cp ../../lab_10_horizontalflug/starter/lander_physik.h .
+   ```
+
+   Übersetzen Sie wie bisher und starten Sie Szenario 0:
+
+   ```bash
+   ./lander --ohne-animation 2> stand.csv
+   ```
+
+   Unter Windows:
+
+   ```text
+   cmd /c ".\lander.exe --ohne-animation 2> stand.csv"
+   ```
+
+   Der Flug muss wie in Labor 10 nach $64{,}7\,\mathrm{s}$ mit `ERFOLG` und `Fuel: 1286` enden. Endet er anders, klären Sie das vor dem Labor (Laborblatt\ 10, „Häufige Fehlerquellen“, Zeile zu Szenario 0); während der Testatgespräche ist dafür kaum Zeit. Haben Sie die Landung absichtlich geändert, rechnen Sie in Handrechnung b) und bei den Fällen 00, 01 und 07 mit Ihren eigenen Werten.
+3. **Das Testprotokoll.** Öffnen Sie `testprotokoll.txt` aus dem Paket in VS Code. Das ist Ihr Protokoll; Sie füllen es heute zur Hälfte und im Labor zu Ende aus. Jeder Fall hat vier Einträge: `Start` (die Optionen der Engine), `Rechnung` und `Erwartet` (beides *vor* dem Lauf) und `Urteil` (nach dem Lauf). Die Fälle 00 bis 05 sind die Szenarien 0 bis 5, die Fälle 06 bis 09 sind Randfälle, 10 und 11 entstehen im Labor.
+4. **Die Ergebniszeile.** Im Labor starten Sie jeden Fall mit der Option `--ergebnis-json`. Damit gibt die Engine das Endergebnis zusätzlich als letzte Zeile aus, im Format JSON: Name und Wert, durch einen Doppelpunkt getrennt, alles in geschweiften Klammern. Die Zeile ist hier nur umbrochen, damit sie auf das Blatt passt; `...` steht für einen Wert:
+
+   ```text
+   {"ergebnis": "gelandet", "code": 0, "szenario": 2, "zeit": ...,
+    "x": ..., "y": 100.00, "hs": ..., "vs": ..., "treibstoff": ...}
+   ```
+
+   `ergebnis` ist `gelandet`, `absturz`, `signal_verloren` oder `treibstoff_leer`, `code` die zugehörige Konstante `ERGEBNIS_...` aus `mars_lander.h`. `zeit` steht in s, `x` und `y` in m, `hs` und `vs` in m/s, `treibstoff` in l. Den Grund eines Absturzes nennt weiterhin nur die Zeile `Grund:` in der Telemetrie.
+5. **Handrechnung: Ist der Start überhaupt zu landen?** Vor jedem Start stellen Sie zwei Fragen: Kann *irgendeine* Steuerung diesen Start landen? Das beantwortet die Physik. Und reicht *Ihre*? Das beantwortet Ihr Entwurf. Schubstufe $p$ beschleunigt die Sonde mit $p\,\mathrm{m/s^2}$, mehr als $5\,\mathrm{m/s^2}$ hat keine Steuerung zur Verfügung.
+
+   a) *Rand der Welt (Fall 06).* Die Sonde startet bei $x = 500\,\mathrm{m}$ und fliegt mit $40\,\mathrm{m/s}$ nach links, auf den Rand bei $x = 0$ zu. Seitlich bremst sie am stärksten mit Stufe 5 und $90°$ Neigung; dabei fällt sie frei. Wie lang ist dieser kürzeste Bremsweg, wie lange dauert das Bremsen, und wie tief fällt sie dabei? Wie lang ist er bei $80\,\mathrm{m/s}$? Welcher der beiden Starts ist mit Sicherheit nicht zu landen? Danach zu Ihrer Steuerung: Mit welcher Beschleunigung bremst sie im Reiseflug seitlich, wenn sie die Höhe hält (Labor 10, Handrechnung a)? Welchen Bremsweg braucht sie damit aus $40\,\mathrm{m/s}$, und reicht der Platz bis zum Rand? Fehlt Ihr Reiseflug noch, rechnen Sie mit $22°$ und Stufe 4.
+
+   b) *Knapper Treibstoff (Fall 07).* Die Sonde startet mit $220\,\mathrm{l}$ über der Mitte der Zone und treibt mit $7\,\mathrm{m/s}$ nach rechts. In Szenario 0 sinkt Ihre Steuerung in $64{,}7\,\mathrm{s}$ zum Boden und verbraucht dabei $214\,\mathrm{l}$. Angenommen, sie sinkt hier genauso und lässt die Horizontalgeschwindigkeit, wie sie ist: Wo setzt sie auf, ist $h_s$ dabei erlaubt, und wie viel Treibstoff bleibt?
+
+   c) *Große Geschwindigkeit (Fall 08 und 09).* Wählen Sie eine der beiden Grenzen und berechnen Sie, ab welcher Startgeschwindigkeit $v$ keine Steuerung mehr landen kann. Fehlt Ihr Reiseflug noch, nehmen Sie die Grenze nach unten.
+
+      | Grenze | Start | Rechnung |
+      |:-------|:-------------|:---------------------------|
+      | nach oben | `--szenario 2` `--start-vs` $v$, $v > 0$ | Ohne Schub steigt die Sonde noch um $v^2/(2g)$. Sie startet in $2700\,\mathrm{m}$ Höhe, über $3000\,\mathrm{m}$ geht das Signal verloren. Nach unten schieben kann das Triebwerk nicht. |
+      | nach unten | `--start-vs` $-v$, $v > 0$ | Aufrecht bremst Stufe 5 mit $5 - 3{,}711 = 1{,}289\,\mathrm{m/s^2}$. Von $v$ auf die erlaubten $40\,\mathrm{m/s}$ braucht die Sonde den Weg $(v^2 - 40^2)/(2 \cdot 1{,}289)$ mit $v$ in m/s. Bis zum Boden sind es $2600\,\mathrm{m}$. |
+
+      Legen Sie Fall 08 etwa 10 % unter und Fall 09 etwa 10 % über die Grenze. Damit prüfen Sie beide Seiten der Grenze (Randwertanalyse, Termin 10). Den Abstand brauchen Sie, weil die Rechnung vereinfacht: Ihr Schub läuft in Stufen an, und die Engine rechnet in Schritten von $0{,}1\,\mathrm{s}$.
+
+   d) *Wind (Fall 05).* In Szenario 5 weht der Wind im Mittel mit $w = -6\,\mathrm{m/s}$, also von rechts. Er beschleunigt die Sonde seitlich mit $0{,}05\,\mathrm{s^{-1}} \cdot w$. Um wie viel ändert sich $h_s$ während $65\,\mathrm{s}$ Sinken, wenn die Steuerung nichts dagegen tut, und wie weit treibt die Sonde dabei zur Seite ($s = a t^2/2$)? Vergleichen Sie mit der Grenze beim Aufsetzen und mit der halben Breite der Zone. Bei welcher Neigung hebt Stufe 5 den Wind gerade auf?
+
+   Vergleichen Sie mit den [Kontrollwerten zur Vorbereitung](#kontrollwerte-zur-vorbereitung) am Ende des Blatts. Schließt Ihre Rechnung eine Landung aus, ist der Start nicht zu landen. Lässt sie die Landung zu, ist das noch kein Beweis, denn jede Rechnung betrachtet nur *eine* Grenze.
+6. **Erwartungen eintragen.** Füllen Sie für die Fälle 00 bis 09 `Rechnung` und `Erwartet` aus, für Fall 08 und 09 auch `Start`. Bei den Szenarien 0 bis 4 genügt als Rechnung ein Stichwort aus Labor 10. Erwartet wird, was die Sonde tun *soll*: Schließt Ihre Rechnung eine Landung nicht aus, lautet die Erwartung `gelandet`, auch wenn Sie schon wissen, dass Ihre Steuerung es noch nicht schafft. Nur wenn eine Landung unmöglich ist, tragen Sie ein, wie der Flug enden muss. Schreiben Sie dazu einen Wert, den Sie prüfen können, etwa den Rest im Tank oder den Bereich von $x$. In Szenario 4 etwa gibt es zwei Landezonen; `gelandet` allein zeigt dort nicht, ob Ihre Steuerung die richtige gewählt hat. Ein Beispiel:
+
+   ```text
+   Beispiel  große seitliche Geschwindigkeit
+   Start:    --start-hs 100
+   Rechnung: Platz bis zum Rand der Welt: 4000 m. Kürzester Bremsweg
+             100*100/10 = 1000 m: nicht ausgeschlossen. Meine Steuerung
+             bremst mit 1,5 m/s^2: 10000/3 = 3333 m < 4000 m: reicht
+   Erwartet: gelandet, größte Weite etwa 3000 + 3333 = 6333 m
+   Urteil:   stimmt, größte Weite 6342 m
+   ```
+
+   Die letzte Zeile ist erst nach dem Lauf entstanden. Ändern Sie eine Erwartung nach dem Lauf nicht mehr. War die Rechnung falsch, lassen Sie sie stehen und schreiben die Korrektur darunter.
+7. **Befehle ergänzen.** Abschnitt 7 des Protokolls enthält für jeden Fall einen Befehl, einmal für macOS und Linux, einmal für Windows. Ersetzen Sie in den Zeilen für Fall 08 und 09 das Wort `OPTIONEN` durch Ihre Werte, mit Dezimalpunkt. Starten Sie die Fälle noch nicht.
+8. Lesen Sie den Abschnitt „Arbeitsweise im Labor“ und die Teile A bis C mit dem Beispiel in Teil B einmal vollständig.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Vorbereitung**
+
+a) Kürzester Bremsweg $s = v^2/(2 \cdot 5) = 1600/10 = 160\,\mathrm{m}$, Dauer $40/5 = 8\,\mathrm{s}$, Fall dabei $\frac{1}{2} \cdot 3{,}711 \cdot 8^2 = 119\,\mathrm{m}$. Bei $80\,\mathrm{m/s}$ sind es $6400/10 = 640\,\mathrm{m}$, mehr als die vorhandenen $500\,\mathrm{m}$: Diesen Start landet keine Steuerung. Bei $40\,\mathrm{m/s}$ ist die Landung nicht ausgeschlossen. Die eigene Steuerung bremst mit $22°$ und Stufe 4 mit $1{,}5\,\mathrm{m/s^2}$, der Bremsweg ist $1600/3 = 533\,\mathrm{m} > 500\,\mathrm{m}$: Sie wird den Rand erreichen. Allgemein gilt beim Halten der Höhe $p \cos\alpha = g$, also $|a_x| = g \tan|\alpha|$; nötig sind $1600/(2 \cdot 500) = 1{,}6\,\mathrm{m/s^2}$, das sind $23{,}3°$.
+
+b) $x = 3000 + 7 \cdot 64{,}7 = 3453\,\mathrm{m}$, $47\,\mathrm{m}$ vor dem Rand der Zone; $7 < 20\,\mathrm{m/s}$ ist erlaubt; es bleiben $220 - 214 = 6\,\mathrm{l}$. Der Start ist also zu landen, wenn die Sonde sofort sinkt. Ob die eigene Steuerung das tut, steht in ihrer Landebedingung.
+
+c) Nach oben: $v^2/(2 \cdot 3{,}711) = 300\,\mathrm{m}$ ergibt $v = 47{,}2\,\mathrm{m/s}$, Fall 08 etwa mit 42, Fall 09 mit $52\,\mathrm{m/s}$. Nach unten: $v^2 = 1600 + 2 \cdot 1{,}289 \cdot 2600 = 8303$, $v = 91{,}1\,\mathrm{m/s}$, Fall 08 etwa mit −82, Fall 09 mit $-100\,\mathrm{m/s}$. Gemessen liegen die Grenzen fast genau dort: Ohne Schub bleibt die Sonde mit $47\,\mathrm{m/s}$ unter $3000\,\mathrm{m}$ und verliert mit $48\,\mathrm{m/s}$ das Signal; mit dauernd Stufe 5 landet sie bei −91 und zerschellt bei $-92\,\mathrm{m/s}$. Die Steuerung aus Labor 10 landet bei −89 und stürzt bei $-90\,\mathrm{m/s}$ ab ($-40{,}7\,\mathrm{m/s}$ beim Aufprall), weil Suche und Schubrampe den Schub um einige Schritte verzögern.
+
+d) $0{,}05 \cdot (-6) = -0{,}3\,\mathrm{m/s^2}$, in $65\,\mathrm{s}$ also $-19{,}5\,\mathrm{m/s}$: fast genau die Grenze von $20\,\mathrm{m/s}$. Dabei treibt die Sonde um $\frac{1}{2} \cdot 0{,}3 \cdot 65^2 = 634\,\mathrm{m}$ nach links, mehr als die halbe Zone. Ausgleich mit Stufe 5: $\sin|\alpha| = 0{,}3/5 = 0{,}06$, $|\alpha| = 3{,}4°$, nach rechts geneigt, also $\alpha < 0$. Der Start ist damit zu landen; ob ohne Ausgleich, hängt davon ab, wo und wie schnell die Steuerung nach `LAND` wechselt.
+
+*Typische Fehler:* in a) mit `bremsweg` aus Labor 5 rechnen, das $g$ abzieht; in b) den Tank mit dem Verbrauch von Szenario 2 vergleichen; in c) nach unten $v^2/(2a)$ ohne die erlaubten $40\,\mathrm{m/s}$ ansetzen ($v = 81{,}9\,\mathrm{m/s}$, zu vorsichtig); als Erwartung eintragen, was die eigene Steuerung vermutlich tut.
+:::
+
+## Arbeitsweise im Labor
+
+Sie arbeiten einzeln an Ihrem Entwurf. Bewertungskriterien und KI-Regeln stehen in Laborblatt\ 9, Abschnitt „Projektstart: der Entwurf“. Über Ideen, Rechnungen und Startzustände dürfen Sie sich austauschen, Code geben Sie nicht weiter.
+
+**Testatgespräche.** Während dieses Labors finden die ersten Testatgespräche statt; die Reihenfolge steht an der Tafel. Die Laborbetreuung ist deshalb nur zwischen den Gesprächen ansprechbar. Schreiben Sie Fragen mit Ihrem Namen an die Tafel und machen Sie so lange mit dem nächsten Fall weiter. Halten Sie immer einen lauffähigen Stand bereit: Kopieren Sie den Ordner `starter` vor jeder Änderung am Code. Werden Sie aufgerufen, speichern Sie und schreiben oben im Protokoll hinter `Nächster Schritt:`, was Sie gerade tun wollten. Trifft der Aufruf Ihr Code-Review, geht das Gespräch vor; Ihr Gegenüber notiert inzwischen seine Fragen.
+
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Teil A: Alle Fälle starten und beurteilen
+
+Jeder Fall schreibt seine Telemetrie nach `fallNN.txt` und seine Blackbox nach `fallNN.csv`, für Fall 02 unter macOS und Linux so:
+
+```{=latex}
+\begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+```
+
+```bash
+./lander --ohne-animation --ergebnis-json --szenario 2 > fall02.txt 2> fall02.csv
+```
+
+```{=latex}
+\endgroup
+```
+
+und unter Windows so:
+
+```{=latex}
+\begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+```
+
+```text
+cmd /c ".\lander.exe --ohne-animation --ergebnis-json --szenario 2 > fall02.txt 2> fall02.csv"
+```
+
+```{=latex}
+\endgroup
+```
+
+1. **Starten.** Öffnen Sie in VS Code den Ordner `lab_11_testen_feinabstimmung/starter` und das Terminal. Kopieren Sie aus Abschnitt 7 Ihres Protokolls den ganzen Block für Ihr Betriebssystem, von `gcc` bis Fall 09, fügen Sie ihn in das Terminal ein und schließen Sie mit ENTER ab. Fragt VS Code beim Einfügen mehrerer Zeilen nach, bestätigen Sie. Die Fälle laufen nacheinander und geben nichts aus; erscheint eine Meldung von `gcc`, beheben Sie sie zuerst und fügen den Block noch einmal ein.
+2. **Übersicht.** Die Befehle `grep` (macOS, Linux) und `findstr` (Windows) geben aus mehreren Dateien alle Zeilen aus, die ein Wort enthalten, und schreiben den Dateinamen davor. Damit steht das Ergebnis jedes Falls in einer Zeile. Der zweite Befehl speichert die Übersicht für den Vergleich in Teil B:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```bash
+   grep ergebnis fall*.txt
+   grep ergebnis fall*.txt > vorher.txt
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Unter Windows:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   findstr ergebnis fall*.txt
+   cmd /c "findstr ergebnis fall*.txt > vorher.txt"
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+
+   Zählen Sie: Es müssen zehn Zeilen sein. Fehlt ein Fall, öffnen Sie seine CSV-Datei; dort steht die Meldung der Engine, etwa wegen einer falsch geschriebenen Option. Kopieren Sie den Inhalt von `vorher.txt` in Abschnitt 3 des Protokolls.
+3. **Urteilen.** Vergleichen Sie für jeden Fall `Erwartet` mit der Übersicht und tragen Sie das `Urteil` ein: `stimmt` oder `Abweichung`. Eine größte Weite oder Höhe steht nur in der Telemetrie, dort, wo `hs` bzw. `V` zum ersten Mal das Vorzeichen wechselt. Beachten Sie auch den Wert, nicht nur das Ergebnis. Unterschiede von wenigen Prozent sind keine Abweichung, denn die Rechnung vereinfacht. Ein `absturz`, den Ihre Rechnung vorhergesagt hat, ist ein bestandener Fall.
+4. **Einordnen.** Öffnen Sie bei jeder Abweichung die Telemetriedatei und sehen Sie sich das Ende und die Phasen an. Schreiben Sie eine der vier Einordnungen hinter das Urteil. Die genaue Ursache suchen Sie erst in Teil B, und nur für einen Fall; bleiben Sie hier höchstens eine Minute bei einer Abweichung. Scheitern mehrere Fälle, weil der Reiseflug fehlt, genügt es, eine Datei zu öffnen.
+
+   | Einordnung | Bedeutung | nächster Schritt |
+   |:---------------|:------------------------------------|:-------------------|
+   | `Fehler` | Der Code tut etwas anderes, als Ihr Entwurf verlangt; meist ein Logikfehler (Termin 10). | Code berichtigen |
+   | `Grenze` | Der Code folgt dem Entwurf, der Entwurf reicht für diesen Start nicht. | Entwurf ändern oder Grenze begründen |
+   | `fehlt noch` | Der Teil ist entworfen, aber nicht fertig. | weiterbauen |
+   | `Rechnung falsch` | Die Erwartung war falsch gerechnet. | Korrektur darunter |
+
+   Fliegt nur Ihre Steuerung anders als in der Rechnung angenommen, ist nicht die Rechnung falsch; dann gilt eine der drei anderen Einordnungen.
+
+a) Welche Ihrer Abweichungen hatten Sie mit der Handrechnung vorhergesehen, welche nicht? Welche Einordnung gehört in der Regel zu den vorhergesehenen?
+
+b) *Falls Zeit:* Welcher *bestandene* Fall hat die kleinste Reserve? Vergleichen Sie $h_s$, $v_s$, die Lage von $x$ in der Zone und den Tank mit den Grenzen. Was sagt das über Ihre Steuerung, obwohl der Fall bestanden ist?
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Teil A**
+
+Die Übersicht hängt vom eigenen Verfahren ab. Mit der Referenzlösung aus Labor 10 (Fall 08 und 09 an der Grenze nach oben):
+
+| Fall | Start | Ergebnis | Endzustand | Urteil |
+|:-:|:-------------|:-----------|:-----------------|:---------|
+| 00 | `--szenario 0` | gelandet | 64,7 s, 3000 m, 1286 l | stimmt |
+| 01 | `--szenario 1` | gelandet | 64,7 s, 3000 m, 86 l | stimmt |
+| 02 | `--szenario 2` | gelandet | 139,7 s, 3248 m, 998 l | stimmt |
+| 03 | `--szenario 3` | gelandet | 162,9 s, 2750 m, 917 l | stimmt |
+| 04 | `--szenario 4` | gelandet | 101,8 s, 2267 m, 1143 l | stimmt |
+| 05 | `--szenario 5` | gelandet | 142,3 s, 2579 m, $-14{,}8\,\mathrm{m/s}$, 989 l | stimmt |
+| 06 | `--start-x 500` `--start-hs -40` | signal_verloren | 19,8 s, $-10{,}5\,\mathrm{m/s}$, 1421 l | Grenze |
+| 07 | `--start-hs 7` `--treibstoff 220` | treibstoff_leer | 66,3 s, 1 m über dem Boden | Grenze |
+| 08 | `--szenario 2` `--start-vs 42` | signal_verloren | 8,0 s, $+34{,}0\,\mathrm{m/s}$ | Grenze |
+| 09 | `--szenario 2` `--start-vs 52` | signal_verloren | 6,2 s, $+45{,}7\,\mathrm{m/s}$ | stimmt |
+
+An der Grenze nach unten landet Fall 08 mit −82 (51,6 s, 1254 l), Fall 09 mit −100 stürzt mit $-59{,}9\,\mathrm{m/s}$ ab; beide stimmen mit der Erwartung überein, unabhängig vom Reiseflug. Die beiden anderen Verfahren aus der Musterlösung von Labor 10 (Bremsweg, Zonenregel) scheitern bei 06, 07 und 08 genauso. Die Zonenregel stürzt außerdem in Szenario 5 ab: Sie wechselt schon bei $x = 2745\,\mathrm{m}$ nach `LAND`, und der Wind treibt sie bis $2464\,\mathrm{m}$, neben die Zone. Auch das ist eine Grenze, die die Handrechnung d) ankündigt. Den Stand ohne Reiseflug zeigt die [Tabelle in den Hinweisen für Lehrende](#hinweise-für-lehrende).
+
+a) Fall 06 ist mit $533 > 500\,\mathrm{m}$ vorhergesagt. Fall 07 und 08 hat die Rechnung nur als „nicht ausgeschlossen“ eingestuft; dass die eigene Steuerung scheitert, ist neu. Eine vorhergesehene Abweichung ist in der Regel eine `Grenze`: Der Entwurf reicht rechnerisch nicht, der Code setzt ihn richtig um. Ein `Fehler` zeigt sich dagegen meist unerwartet, weil man beim Rechnen vom Entwurf ausgeht und nicht vom Code.
+
+b) Fall 05: $h_s = -14{,}8\,\mathrm{m/s}$ von erlaubten 20, und $x = 2579\,\mathrm{m}$ liegt nur $79\,\mathrm{m}$ vor dem Rand der Zone. Schon bei $-7\,\mathrm{m/s}$ Wind verfehlt die Sonde die Zone. Die Reserve ist also klein. Dass sie reicht, liegt an den $+5\,\mathrm{m/s}$, mit denen die Sonde in die Phase `LAND` eintritt: Der Wind muss diese Geschwindigkeit zuerst abbauen. In Fall 01 sind $86\,\mathrm{l}$ übrig, in Fall 02 fehlen $252\,\mathrm{m}$ bis zum Rand.
+:::
+
+## Teil B: Einen Fehlschlag eingrenzen, beheben und absichern
+
+Untersuchen Sie jetzt *einen* Fehlschlag gründlich, in dieser Reihenfolge der Auswahl:
+
+- Weicht Fall 02, 03 oder 04 ab, nehmen Sie diesen. Fehlt Ihr Reiseflug noch, ist Fall\ 02 Ihr Ziel: Bauen Sie zuerst das Beschleunigen nach rechts, dann das Bremsen, dann die Landebedingung (Laborblatt 10, Teil B), und gehen Sie bei jeder Abweichung nach den Schritten unten vor.
+- Sonst nehmen Sie Fall 06. Ist er bestanden, nehmen Sie Fall 07 oder 08.
+- Weicht nur Fall 05 ab, ordnen Sie ihn ein und nehmen Level 2 aus Teil D als Ihren Teil B. Stimmen alle Fälle, nehmen Sie Level 1.
+
+**Beispiel aus einer anderen Steuerung.** In Fall 03 und 04 stürzt sie ab, in Fall 02 landet sie.
+
+1. *Einfachster Start.* Fall 03 und 04 fliegen nach links, Fall 02 nach rechts. Der einfachste Start dazu beginnt schon über der Mitte der Zone: `--start-hs -15` stürzt ab, das Spiegelbild `--start-hs 15` landet.
+2. *Blackbox.* In `fall03.csv` steht `hs` in allen 500 Zeilen auf `-30.0`. Die Sonde bremst also auch über der Zone nicht.
+3. *Telemetrie.* Im einfachsten Start ist schon die zweite Zeile auffällig; im Spiegelbild steht dort `CRUISE`:
+
+   ```{=latex}
+   \begingroup\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\scriptsize}
+   ```
+
+   ```text
+   t =   0.0 s | ... | Schub = 0 | SEARCH | x = 3000.0 m | hs = -15.0 m/s | Neigung =   0 | ...
+   t =   0.1 s | ... | Schub = 0 | LAND | x = 2998.5 m | hs = -15.0 m/s | Neigung =   0 | ...
+   ```
+
+   ```{=latex}
+   \endgroup
+   ```
+4. *Vermutung und Prüfung.* Vermutung: Die Landebedingung ist erfüllt, obwohl die Sonde zu schnell ist. Im Code steht `ueber_zone && sonde.hs < HS_GRENZE` mit der Grenze $4{,}0\,\mathrm{m/s}$. Eingesetzt: $-15{,}0 < 4{,}0$ ist wahr. Der Entwurf sagt „langsam genug“, meint also den Betrag: ein `Fehler`.
+5. *Eine Änderung.* `fabs(sonde.hs) < HS_GRENZE`. Vorhersage: Nur Flüge nach links ändern sich; Fall 00, 01 und 02 müssen Zeichen für Zeichen gleich bleiben.
+6. *Regressionstest.* Der Vergleich zeigt genau zwei geänderte Zeilen, Fall 03 und 04, beide jetzt `gelandet`.
+7. *Fall behalten.* `--start-hs -15` kommt als Fall 10 ins Protokoll.
+
+**Ihr Fall.** Gehen Sie genauso vor und füllen Sie dabei Abschnitt 4 des Protokolls aus:
+
+1. Suchen Sie den einfachsten Start, der die Abweichung noch zeigt: ohne Wind, näher an der Zone, kürzerer Flug. Vergleichen Sie mit einem ähnlichen Fall, der besteht. Steht dieser Start noch nicht im Protokoll, speichern Sie seine Ausgaben wie in Teil A, aber als `probe.txt` und `probe.csv`; so geraten sie nicht in die Übersicht.
+2. Lesen Sie die Blackbox: Welche Größe verläuft in den letzten $50\,\mathrm{s}$ anders, als Ihr Entwurf verlangt, und seit wann? Ist sie schon in der ersten Zeile auffällig und dauerte der Flug länger als $50\,\mathrm{s}$, liegt die Ursache weiter vorn im Flug.
+3. Suchen Sie in der Telemetrie die *erste* auffällige Zeile; dort stehen auch Phase und Neigung. Gibt es keine, spricht das für eine Grenze.
+4. Schreiben Sie eine Vermutung auf. Prüfen Sie sie an dieser Stelle: Setzen Sie die Werte der Zeile von Hand in Ihren Code ein, oder rechnen Sie nach, ob die Verzögerung aus Ihrem Entwurf stimmt. Ist die Vermutung widerlegt, tragen Sie das hinter `Ergebnis der Prüfung:` ein und stellen darunter die nächste auf.
+5. Kopieren Sie den Ordner `starter`. Ändern Sie *eine* Sache. Rechnen Sie bei einem Parameter vorher aus, welchen Wert Sie brauchen und was er sonst noch bewirkt (Labor 10, Handrechnung a und b). Notieren Sie, welche Fälle sich nicht ändern dürfen und warum.
+6. Übersetzen Sie und starten Sie zuerst nur diesen Fall. Besteht er, starten Sie den ganzen Block neu, speichern die Übersicht wie in Teil A, aber als `nachher.txt`, und vergleichen Sie mit `diff vorher.txt nachher.txt`, unter Windows mit `fc.exe vorher.txt nachher.txt`. Kopieren Sie `nachher.txt` in Abschnitt 5.
+7. Verschlechtert sich ein anderer Fall, nehmen Sie die Änderung zurück und beginnen wieder bei Schritt 4.
+8. Ergänzen Sie bei Ihrem Fall unter dem alten `Urteil` das neue, etwa `nach der Fehlersuche: stimmt`. Nehmen Sie den einfachsten Start als Fall 10 auf, falls er noch nicht im Protokoll steht, mit einem Befehl in Abschnitt 7.
+
+Hören Sie nach 30 Minuten auf. Notieren Sie dann, was Sie ausgeschlossen haben und was Sie als Nächstes prüfen wollen.
+
+a) Ist Ihr Fehlschlag ein Fehler oder eine Grenze? Belegen Sie Ihre Antwort mit einer Zeile der Telemetrie oder mit einer Rechnung.
+
+b) Welche Fälle haben sich im Vergleich geändert, und haben Sie das so vorhergesagt? Ein Fall, der sich unerwartet *verbessert*, verdient dieselbe Aufmerksamkeit wie einer, der sich verschlechtert. Warum?
+
+c) *Falls Zeit:* Alle Ihre Fälle sind bestanden. Warum folgt daraus nicht, dass Ihre Steuerung jeden Start landet, der physikalisch möglich ist? Nennen Sie einen Bereich von Starts, den Ihr Protokoll gar nicht berührt.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil B**
+
+Welcher Fall untersucht wird, ist verschieden. Hier stehen drei Durchgänge mit der Referenzlösung aus Labor 10; der erste entspricht dem Pflichtteil, die anderen gehören zum Selbststudium. Das vollständig ausgefüllte Protokoll liegt als `testprotokoll.txt` bei der Referenzlösung. Andere Verfahren brauchen andere Änderungen.
+
+**Fall 06, Rand der Welt.**
+
+- *Einfachster Start:* Fall 06 dauert nur $19{,}8\,\mathrm{s}$ und hat keinen Wind; einfacher geht es kaum. Der ähnliche Start mit `--start-hs -30` landet.
+- *Blackbox:* 198 Datensätze. `hs` geht gleichmäßig von $-40{,}0$ auf $-10{,}6\,\mathrm{m/s}$. Die Sonde bremst also bis zum Schluss.
+- *Telemetrie:* Es gibt keine auffällige Zeile. Von $0{,}1\,\mathrm{s}$ bis zum Ende stehen die Neigung auf $-22°$ und der Schub fast immer auf 4, wie im Entwurf.
+- *Vermutung und Prüfung:* Der Code ist richtig, die Verzögerung reicht nicht. Zwischen $5{,}0$ und $15{,}0\,\mathrm{s}$ geht `hs` von $-32{,}7$ auf $-17{,}7\,\mathrm{m/s}$, das sind $1{,}5\,\mathrm{m/s^2}$ wie gerechnet. Nötig sind $1{,}6\,\mathrm{m/s^2}$: eine `Grenze`.
+- *Änderung:* `NEIGUNG_REISE` 30 statt 22. Beim Halten der Höhe bremst die Sonde dann mit $g \tan 30° = 2{,}1\,\mathrm{m/s^2}$, der Bremsweg ist $373\,\mathrm{m}$. Stufe 5 hält die Höhe weiter: $5 \cos 30° = 4{,}3 > 3{,}7\,\mathrm{m/s^2}$.
+- *Vorhersage:* Fall 00 und 01 dürfen sich nicht ändern, denn sie sind nie in `CRUISE`; alle anderen können sich ändern.
+- *Regressionstest:* Fall 06 landet nach $201{,}6\,\mathrm{s}$ bei $3247\,\mathrm{m}$ mit $757\,\mathrm{l}$. 00 und 01 sind gleich, überraschend auch 03: Dort fliegt die Sonde schon mit Reisegeschwindigkeit los und braucht zum Bremsen höchstens $18°$. Fall 02 hat 1007 statt 998 l, Fall 04 1149 statt 1143 l, Fall 05 1003 statt 989 l. Fall 07 landet jetzt mit weniger als $1\,\mathrm{l}$; das war nicht vorhergesagt.
+
+Gemessen genügt die Rechnung sehr genau: Mit $23°$ geht das Signal verloren, mit $24°$ landet die Sonde (gerechnet $23{,}3°$). Auch bei den beiden anderen Verfahren aus Labor 10 landet Fall 06 mit $30°$, und die Szenarien 0 bis 4 bleiben gelandet.
+
+**Fall 07, knapper Treibstoff.** Der Tank ist erst am Ende leer, die Blackbox reicht aber nur bis $16{,}3\,\mathrm{s}$ nach dem Start zurück und zeigt dort schon `hs` = $4{,}9$ statt $7{,}0\,\mathrm{m/s}$: Die Ursache liegt davor. In der Telemetrie zeigt die zweite Zeile `CRUISE` statt `LAND`, denn $7{,}0$ ist nicht kleiner als `HS_LANDEN` = 5. Die Sonde bremst bis $1{,}4\,\mathrm{s}$ seitlich ab, und dieser Umweg kostet mehr als die $6\,\mathrm{l}$ Reserve. Die Steuerung aus Labor 9 landete diesen Start noch; Labor 10 hat hier also etwas verschlechtert, ohne dass eine Kontrolle es bemerkte. Änderung: `HS_LANDEN` 8 statt 5. Der Aufsetzpunkt wird weiter geprüft, deshalb bleibt die Sonde in der Zone. Ergebnis: gelandet bei $3453\,\mathrm{m}$ mit $6\,\mathrm{l}$, genau wie gerechnet. Mit dem Wert 7 zeigt sich ein Randwertfehler: $7{,}0 < 7{,}0$ ist falsch, die Sonde fliegt einen Schritt länger in `CRUISE` und landet mit $4\,\mathrm{l}$.
+
+**Fall 08, nach oben.** Schub steht von $0{,}3\,\mathrm{s}$ bis zum Ende auf 3, die Sonde steigt mit $34\,\mathrm{m/s}$ aus der Welt. `reiseflug_stufe` nimmt beim Steigen Stufe 3; geneigt um $22°$ bremst sie das Steigen nur mit $3{,}711 - 3 \cos 22° = 0{,}9\,\mathrm{m/s^2}$, die Schwerkraft allein mit $3{,}7\,\mathrm{m/s^2}$. Der Entwurf aus Labor 10 kannte nur kleine Geschwindigkeiten, also eine `Grenze`. Änderung: kein Schub, solange die Sonde sonst zu hoch steigt; die Formel ist die der Handrechnung.
+
+```c
+double gipfelhoehe(double y, double vs) {
+    if (vs <= 0.0) {
+        return y;                  // steigt nicht
+    }
+    return y + vs * vs / (2.0 * SCHWERKRAFT_MARS);
+}
+```
+
+Im Zweig für `CRUISE`, hinter dem Aufruf von `reiseflug_stufe`, mit `HOEHE_MAX` 2900.0 in `steuerung.h`:
+
+```c
+        if (sonde.vs > 0.0 && gipfelhoehe(sonde.y, sonde.vs) > HOEHE_MAX) {
+            zielstufe = 0;
+        }
+```
+
+Die Sonde erreicht damit höchstens $2936\,\mathrm{m}$ (gerechnet $2938\,\mathrm{m}$) und landet.
+
+*Alle Fälle nach den drei Änderungen* (letzte Spalte: Referenzlösung von Labor 11). Fall 10 und 12 sind die beiden Seiten der neuen Grenze aus Level 1, `--start-x 500` mit `--start-hs -46` und `-47`; Fall 11 ist `--start-vs -82` aus dem Review:
+
+| Fall | Labor 10 | nur `NEIGUNG_REISE` 30 | alle drei Änderungen |
+|:-:|:----------------|:----------------|:----------------|
+| 02 | 3248 m, 998 l | 3248 m, 1007 l | 3394 m, 1036 l |
+| 03 | 2750 m, 917 l | 2750 m, 917 l | 2604 m, 947 l |
+| 04 | 2267 m, 1143 l | 2267 m, 1149 l | 2241 m, 1155 l |
+| 05 | 2579 m, $-14{,}8\,\mathrm{m/s}$, 989 l | 2584 m, $-14{,}7\,\mathrm{m/s}$, 1003 l | 2732 m, $-11{,}7\,\mathrm{m/s}$, 1032 l |
+| 06 | signal_verloren | 3247 m, 757 l | 3393 m, 787 l |
+| 07 | treibstoff_leer | 3321 m, 0 l | 3453 m, 6 l |
+| 08 | signal_verloren | signal_verloren | 3413 m, 1028 l |
+| 09 | signal_verloren | signal_verloren | signal_verloren |
+| 10 | signal_verloren | 3248 m, 729 l | 3393 m, 759 l |
+| 11 | 3000 m, 1254 l | 3000 m, 1254 l | 3000 m, 1254 l |
+| 12 | signal_verloren | signal_verloren | signal_verloren |
+
+Fall 00 und 01 bleiben in allen Spalten gleich, auch Zeile für Zeile in Telemetrie und Blackbox.
+
+a) Eine gute Antwort nennt für einen `Fehler` die Zeile, in der der Code vom Entwurf abweicht, und die eingesetzte Bedingung; für eine `Grenze` die Rechnung mit nötigem und vorhandenem Wert. „Ich habe den Parameter geändert, jetzt geht es“ ist keine Antwort: Sie sagt nicht, warum es vorher nicht ging.
+
+b) Bei Fall 06 ändern sich die Flüge mit `CRUISE`, wie vorhergesagt mit Ausnahme von 03. Fall 07 landet plötzlich, mit weniger als $1\,\mathrm{l}$. Das ist keine Behebung: Die Sonde bremst mit $30°$ nur schneller auf $5\,\mathrm{m/s}$, der Umweg besteht weiter, und mit $219\,\mathrm{l}$ scheitert der Start wieder. Eine unerwartete Verbesserung zeigt, dass man die Wirkung seiner Änderung noch nicht verstanden hat; sie kann beim nächsten Umbau genauso unbemerkt wieder verschwinden.
+
+c) Tests zeigen Fehler, beweisen aber keine Fehlerfreiheit (Termin 10). Nicht berührt sind etwa Starts in geringer Höhe hinter einem Berg (`--start-x 500` `--start-y 1700`, Labor 10, Frage\ B\ e), Starts dicht unter $3000\,\mathrm{m}$, Wind von links oder das Gelände von Szenario 4 mit einem Start weit rechts.
+
+*Einen Fall behoben, einen anderen verschlechtert* (jeweils eine Änderung an der Lösung aus Labor 10, alle geprüft):
+
+| Änderung | behebt | verschlechtert |
+|:----------------|:--------|:--------------------------------------------|
+| `NEIGUNG_REISE` 40 | Fall 06 | `--szenario 2` `--start-y 2980`: vorher gelandet, jetzt `signal_verloren`. Die Reisegeschwindigkeit ist früher erreicht, die Sonde steht länger aufrecht und steigt innerhalb der Toleranz langsam aus der Welt. |
+| Stufe 0, sobald $v_s > 5\,\mathrm{m/s}$ | Fall 08 | `--start-x 250` `--start-y 1500` `--start-vs 40`: Absturz am Berg bei $734\,\mathrm{m}$. Dort war das Steigen nützlich; die Gipfelhöhe schaltet nur ab, wenn die obere Grenze in Gefahr ist. |
+| `HS_LANDEN` 8 | Fall 07 | `--szenario 2` `--wind 1`: Die Sonde verfehlt die Zone um $3\,\mathrm{m}$. Mehr Restgeschwindigkeit in `LAND`, die niemand regelt; Level 2 behebt das. |
+| `NEIGUNG_REISE` 30 | Fall 06 | `--start-x 5750` `--start-hs 20` `--start-vs -50`: Aufprall am Hang bei $5212\,\mathrm{m}$. Stärker geneigt fängt Stufe 5 den Fall langsamer ab. |
+
+Keiner dieser Verluste fällt im Protokoll mit zehn Fällen auf. Deshalb gehört zu jeder Änderung die Überlegung, welche Starts sie *verschlechtern* könnte.
+
+*Typische Fehler (alle geprüft):*
+
+| Änderung für Fall 06 | Wirkung |
+|:----------------------|:------------------------------------|
+| `NEIGUNG_JE_HS` 10 statt 5 | keine: Die Neigung steht schon an ihrer Grenze; dasselbe Ergebnis nach $19{,}8\,\mathrm{s}$ |
+| `HS_REISE` 60 statt 30 | keine; der Parameter begrenzt das Beschleunigen zur Zone, nicht das Bremsen nach außen |
+| `NEIGUNG_REISE` 90 | Die Sonde fällt beim Bremsen und zerschellt am Berg bei $843\,\mathrm{m}$ |
+| `NEIGUNG_REISE` 45 oder 60 | Fall 06 landet; über $42°$ hält auch Stufe 5 die Höhe nicht mehr, das zeigt sich hier nur an `H` |
+| Erwartung von Fall 06 nachträglich auf `signal_verloren` gesetzt | Das Protokoll sieht fehlerfrei aus, der Mangel ist versteckt |
+| nicht neu übersetzt | `vorher.txt` und `nachher.txt` sind gleich |
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Teil C: Code-Review zu zweit
+
+Im Code-Review liest jemand anderes Ihren Code und stellt Fragen dazu. Beginnen Sie, sobald Sie beide mit Teil B fertig sind, spätestens 50 Minuten nach Beginn der Bearbeitung. Bei ungerader Zahl bilden Sie eine Dreiergruppe: Reihum zeigt eine Person ihren Code und die nächste fragt, je Person 3\ min (1\ min Erklären, 2\ min Fragen).
+
+**Zeigen ja, weitergeben nein.** Sie zeigen Ihren Code am eigenen Bildschirm und bedienen ihn selbst. Niemand fotografiert, kopiert, diktiert oder schreibt Code ab. Wer etwas entdeckt, sagt, *was* auffällt, nicht, welche Zeile dort stehen soll: „Was passiert hier, wenn die Sonde nach links fliegt?“
+
+1. *Erklären (je Person 2 min).* Ihr Gegenüber wählt eine Stelle, etwa die Landebedingung, die Neigung im Reiseflug oder die Änderung aus Teil B. Sagen Sie in einem Satz, was sie leisten soll. Gehen Sie sie dann mit den Zahlen *eines Falls* aus Ihrem Protokoll durch.
+2. *Fragen (je Person 3 min).* Ihr Gegenüber stellt zwei oder drei dieser Fragen. Danach tauschen Sie.
+
+   | Frage | Kriterium in Laborblatt 9 |
+   |:-------------------------------------|:------------------|
+   | Welcher Fall in Ihrem Protokoll schlägt fehl, wenn hier `<` durch `>` ersetzt wird? Gibt es keinen: Welcher Fall fehlt? | Tests |
+   | Welche Aufgabe hat diese Funktion, und welche hat sie ausdrücklich nicht? | Struktur |
+   | Welche Regel gilt hier immer, etwa für den Schreibindex der Blackbox, und welche Stelle könnte sie verletzen? (Termin 11) | Struktur |
+   | Welche Zahl hat hier keinen Namen oder keine Einheit? Stimmt der Kommentar noch mit dem Code überein? | Codequalität |
+   | Angenommen, die Sonde soll 200 m links der Mitte landen: Wo ändern Sie etwas, und welche Fälle starten Sie danach neu? (nur sagen, nicht ändern) | kleine Änderung |
+   | Bei welchem Start sind Sie unsicher, was Ihre Steuerung tut? | Funktion |
+
+3. *Mitnehmen (2 min).* Jede Person nimmt zwei Dinge mit: einen Hinweis zu ihrem Code und einen Start, der noch nicht in ihrem Protokoll steht. Haben Sie in der Vorbereitung verschiedene Grenzen gewählt, eignet sich Fall 08 Ihres Gegenübers. Tragen Sie den Start als Fall 11 ein. Rechnung und Erwartung schreiben Sie selbst, bevor Sie ihn starten; das darf zu Hause sein. Notieren Sie in Abschnitt 6, was Sie auf den Hinweis hin tun oder warum Sie nichts ändern.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Teil C**
+
+Eine feste Lösung gibt es nicht. Beispiele mit der Referenzlösung:
+
+- *Vergleichszeichen:* Wird in der Landebedingung `fabs(sonde.hs) < HS_LANDEN` das `<` zu `>`, geht die Sonde in Szenario 0 nie nach `LAND` ($0 > 8$ ist falsch) und schwebt über der Zone, bis der Tank leer ist. Fall 00 deckt das sofort auf. Wird dagegen in `reiseflug_stufe` aus `vs > VS_TOLERANZ` ein `>=`, schlägt kein Fall fehl: Dieser Unterschied zählt nur, wenn die Geschwindigkeit genau $0{,}5\,\mathrm{m/s}$ ist, und ändert auch dann wenig. Nicht jede Grenze braucht einen eigenen Testfall.
+- *Aufgabe:* `reiseflug_neigung` berechnet nur einen Winkel aus Strecke und Geschwindigkeit. Sie kennt weder die Zone noch die Höhe und setzt keinen Stellwert.
+- *Regel:* `blackbox_schreib` liegt immer zwischen 0 und 499. `student_init` stellt das her, `% BLACKBOX_PLAETZE` in `blackbox_speichern` erhält es; eine Stelle, die den Index ohne `%` erhöht, würde es verletzen.
+- *Zahl ohne Namen:* der Sicherheitsabstand `100.0` und die Schwellen `-30.0` und `-20.0` im Regler für `LAND` stehen seit Labor 3 bis 5 als Zahlen im Code; benannte Konstanten in `steuerung.h` wären besser.
+- *Kleine Änderung:* In der Referenzlösung genügt es, im Zweig für `CRUISE` das Ziel um $200\,\mathrm{m}$ nach links zu legen. Fall 00 und 01 bleiben gleich, denn dort wechselt die Sonde sofort nach `LAND` und setzt weiter in der Mitte auf; wer das auch dort will, muss die Landebedingung ändern. Neu zu starten sind alle Fälle; knapp wird es in 03 und 04, die Sonde landet dann bei 2522 und $2214\,\mathrm{m}$, nur 22 und $14\,\mathrm{m}$ vom linken Rand der Zone.
+
+Schwache Reviews enden mit „sieht gut aus“. Ein brauchbares nennt eine Stelle, eine Beobachtung und einen Start, an dem man sie prüfen kann.
+:::
+
+## Teil D: Zusatzaufgaben für Schnelle
+
+Alles, was Sie hier bauen, dürfen Sie in Ihren Entwurf übernehmen. Starten Sie danach immer den ganzen Block und vergleichen Sie.
+
+**Level 1 – Die Grenze Ihrer Steuerung.** Halten Sie `--start-x 500` fest und vergrößern Sie den Betrag von `--start-hs`. Berechnen Sie zuerst, bei welchem Wert Ihre Steuerung scheitern muss. Suchen Sie die Grenze dann wie bei der binären Suche (Termin 9): Zwischen einem gelandeten und einem verlorenen Start prüfen Sie immer die Mitte, bis die beiden $1\,\mathrm{m/s}$ auseinanderliegen. Wie viele Läufe brauchen Sie? Nehmen Sie beide Seiten der Grenze als Fälle auf. Entscheiden Sie mit einer Rechnung, ob Sie die Grenze verschieben wollen, und sichern Sie die Änderung wie in Teil B ab. Welchen anderen Start könnte Ihre Änderung verschlechtern?
+
+**Level 2 – Windausgleich in der Landephase.** In `LAND` steht Ihre Sonde bisher gerade und überlässt sich dem Wind. Die Funktion `double wind_messen(void)` aus `mars_lander.h` liefert die Windgeschwindigkeit in m/s, positiv nach rechts, ohne Wind 0. Entwerfen Sie zuerst auf Papier eine Regel für die Neigung in `LAND`, ausgehend von Handrechnung d). Bedenken Sie: Der Schub wirkt nur, während das Triebwerk läuft, und eine geneigte Sonde bremst senkrecht schwächer. Begrenzen Sie die Neigung in `LAND` deshalb auf einen Wert, den Sie mit $5 \cos\alpha - g$ begründen. Schreiben Sie die Regel als eigene Funktion. Prüfen Sie Szenario 5 und zusätzlich `--szenario 5 --wind 6`, also Wind von links. Ziel ist, dass die Sonde in *beiden* Fällen mit weniger als $2\,\mathrm{m/s}$ seitwärts landet; Fall 00 und 01 dürfen sich nicht ändern. Genügt es, nur den Wind auszugleichen? Woher kommt die Geschwindigkeit, die sonst übrig bleibt?
+
+**Level 3 – Messwerte glätten.** Der Wind schwankt von Schritt zu Schritt, und Ihre Neigung schwankt mit. Schreiben Sie eine Funktion `double wind_glaetten(double messwert)`, die den neuen Messwert in einen Ringpuffer mit fünf Plätzen schreibt und den Mittelwert der gespeicherten Werte liefert (*gleitender Mittelwert*). Der Aufbau ist derselbe wie bei Ihrer Blackbox: Array, Schreibindex mit `%`, Anzahl gültiger Werte. Rufen Sie sie in jedem Schritt genau einmal auf, auch schon im Reiseflug, und leeren Sie den Puffer in `student_init`. Prüfen Sie die Funktion vor dem Einbau mit einer vorübergehenden Kontrollausgabe: Für die Messwerte −6, −5, −7, −6, −6, −1 liefert sie nacheinander −6,0, −5,5, −6,0, −6,0, −6,0 und −5,0. Zählen Sie dann in `LAND`, wie oft sich die Neigung mit und ohne Glättung ändert, und vergleichen Sie den Endzustand von Szenario 5. Was verbessert die Glättung, was nicht, und was kostet sie?
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Teil D**
+
+*Level 1:* Mit der Lösung aus Labor 10 rechnet man $v = \sqrt{2 \cdot 1{,}5 \cdot 500} = 38{,}7\,\mathrm{m/s}$; gemessen landet −38, −39 nicht mehr. Mit $30°$ sind es $\sqrt{2 \cdot 2{,}14 \cdot 500} = 46{,}3\,\mathrm{m/s}$, gemessen −46 und −47. Zwischen −20 (gelandet) und −60 (verloren) braucht die Suche fünf bis sechs Läufe, denn $40 / 2^5 = 1{,}25$ und $40 / 2^6 < 1$. Physikalisch möglich ist mehr: Mit `NEIGUNG_REISE` 60 bremst Stufe 5 seitlich mit $5 \sin 60° = 4{,}33\,\mathrm{m/s^2}$, gerechnet reicht das bis $65{,}8\,\mathrm{m/s}$; gemessen landet −64, −65 nicht mehr. Die Sonde sinkt dabei auf $2175\,\mathrm{m}$. Eine eigens geschriebene Steuerung, die zuerst mit $90°$ bremst, dann aufrecht den Fall abfängt und über den Berg steigt, landet noch mit −70; mit −71 geht das Signal verloren (Schranke $70{,}7\,\mathrm{m/s}$). Mit größerer Neigung hält die Sonde die Höhe schlechter; gefährdet sind Starts mit großer Sinkgeschwindigkeit und, weil die Sonde früher aufrecht steht, Starts dicht unter $3000\,\mathrm{m}$ (Tabelle in Teil B).
+
+*Level 2:* In `steuerung.h` und in `student_control.c`:
+
+```c
+#define NEIGUNG_LANDEN 10.0     // größte Neigung in LAND in Grad: Vollgas
+                                // bremst dann noch mit 5 * cos(10 Grad) - g
+                                // = 1,21 statt 1,29 m/s^2
+#define NEIGUNG_JE_WIND 0.57    // Neigung in Grad je m/s Wind: Mit Stufe 5
+                                // ist 5 * sin(0,57 Grad) = 0,05 m/s^2, so
+                                // stark beschleunigt 1 m/s Wind
+```
+
+```c
+int landung_neigung(double hs, double wind) {
+    return (int)begrenzen(NEIGUNG_JE_HS * hs + NEIGUNG_JE_WIND * wind,
+                          NEIGUNG_LANDEN);
+}
+```
+
+Im Zweig für `LAND` hinter dem Regler:
+
+```c
+        neigung = landung_neigung(sonde.hs, wind_messen());
+```
+
+Der zweite Summand hebt den Wind auf, während das Triebwerk läuft (*Vorsteuerung*). Der erste bremst die Geschwindigkeit, die trotzdem da ist, wie im Reiseflug mit Sollgeschwindigkeit 0 (*Rückführung*). Ergebnisse mit der Referenzlösung von Labor 11 als Grundlage:
+
+| Regel in `LAND` | Szenario 5 | dazu `--wind 6` | dazu `--wind -9` |
+|:-------------|:---------------|:---------------|:---------------|
+| keine | gelandet, 2732 m, $-11{,}7\,\mathrm{m/s}$ | Absturz, 3732 m, $+24{,}0\,\mathrm{m/s}$ | Absturz, 2459 m, $-20{,}3\,\mathrm{m/s}$ |
+| nur Wind | gelandet, 3007 m, $-0{,}4\,\mathrm{m/s}$ | Absturz, 3654 m, $+15{,}5\,\mathrm{m/s}$ | gelandet, 2841 m, $-3{,}8\,\mathrm{m/s}$ |
+| nur $h_s$ | gelandet, 2918 m, $-1{,}0\,\mathrm{m/s}$ | gelandet, 3282 m, $+1{,}2\,\mathrm{m/s}$ | gelandet, 2859 m, $-1{,}5\,\mathrm{m/s}$ |
+| beides | gelandet, 2948 m, $-0{,}3\,\mathrm{m/s}$ | gelandet, 3267 m, $+0{,}5\,\mathrm{m/s}$ | gelandet, 2904 m, $-0{,}5\,\mathrm{m/s}$ |
+
+Nur den Wind auszugleichen genügt nicht, obwohl Szenario 5 damit sehr gut aussieht: Dort kommt die Sonde mit $+8\,\mathrm{m/s}$ an, und der Wind bremst sie. Mit Wind von links zeigen beide in dieselbe Richtung. Dazu kommt der freie Fall am Anfang von `LAND`: Rund $19\,\mathrm{s}$ lang läuft das Triebwerk nicht, die Neigung bewirkt nichts, und der Wind beschleunigt die Sonde um knapp $6\,\mathrm{m/s}$. Diesen Rest baut nur eine Regel ab, die $h_s$ verwendet. Sie genügt sogar allein; `wind_messen` verkleinert nur den Rest. Fall 00 und 01 bleiben gleich, weil $h_s$ und Wind dort 0 sind. Auf der Grundlage der Lösung aus Labor 10 und bei den beiden anderen Verfahren wirken die Regeln genauso; mit der Rückführung landet auch die Zonenregel in Szenario 5.
+
+*Level 3:*
+
+```c
+double wind_puffer[WIND_PLAETZE];   // WIND_PLAETZE 5; Werte in m/s
+int wind_schreib = 0;               // Index des nächsten Messwerts
+int wind_anzahl = 0;                // gültige Werte, höchstens WIND_PLAETZE
+
+double wind_glaetten(double messwert) {
+    wind_puffer[wind_schreib] = messwert;
+    wind_schreib = (wind_schreib + 1) % WIND_PLAETZE;
+    if (wind_anzahl < WIND_PLAETZE) {
+        wind_anzahl++;
+    }
+    double summe = 0.0;
+    for (int i = 0; i < wind_anzahl; i++) {
+        summe = summe + wind_puffer[i];
+    }
+    return summe / wind_anzahl;    // wind_anzahl ist hier mindestens 1
+}
+```
+
+In `student_init` werden beide Zähler auf 0 gesetzt, und in `student_control_logic` steht vor den Übergängen:
+
+```c
+    double wind = wind_glaetten(wind_messen());   // in m/s
+```
+
+Mit Vorsteuerung und Rückführung ändert sich die Neigung in Szenario 5 während `LAND` 179-mal ohne und 66-mal mit Glättung; der Endzustand ist praktisch gleich (2948 m, $-0{,}3\,\mathrm{m/s}$). Die Glättung schont also das Stellglied, sie verbessert die Landung nicht. Sie kostet eine Verzögerung von zwei Schritten, $0{,}2\,\mathrm{s}$, denn der Mittelwert über fünf Werte entspricht dem mittleren Wert; gegen die Schwankung des Winds mit $7\,\mathrm{s}$ Periode fällt das nicht ins Gewicht. Eine Einschränkung: In der Engine ist die schnelle Störung wirklicher Wind, sie beschleunigt die Sonde. Bei einem echten Sensor wäre ein großer Teil davon Messrauschen, und dann ist das Glätten der eigentliche Zweck.
+:::
+
+## Ergebnissicherung
+
+Am Ende besprechen wir gemeinsam:
+
+1. Zwei oder drei Personen stellen je einen Fehlschlag in zwei Minuten vor: Handrechnung, auffällige Zeile (gibt es keine: warum nicht), Änderung und Ergebnis des Vergleichs (Frage\ B\ a und b). Halten Sie Ihr Protokoll dafür offen. Auch ein nicht behobener Fehlschlag eignet sich.
+2. Welche Starts stehen bisher nur in einem einzigen Protokoll? Übernehmen Sie einen davon.
+3. Was steht bei Ihnen hinter `Nächster Schritt:`? Das ist Ihre Aufgabe bis Labor 12.
+
+Bis zum Testat entwickeln Sie Steuerung und Protokoll weiter. Ordnen Sie jede verbleibende Abweichung ein und begründen Sie, warum Sie sie beheben oder stehen lassen. Stürzt Ihre Steuerung in Szenario 5 ab, ist Level 2 der nächste Schritt.
+
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Kontrollwerte zur Vorbereitung
+
+Lesen Sie diesen Abschnitt erst, wenn Sie die Handrechnung (Schritt 5) fertig haben.
+
+a) $160\,\mathrm{m}$ in $8\,\mathrm{s}$, dabei fällt die Sonde $119\,\mathrm{m}$. Bei $80\,\mathrm{m/s}$ sind es $640\,\mathrm{m}$, der Start ist also nicht zu landen. Hält Ihre Steuerung mit $22°$ und Stufe 4 die Höhe, bremst sie mit $1{,}5\,\mathrm{m/s^2}$ und braucht $533\,\mathrm{m}$, mehr als vorhanden.
+b) $x = 3453\,\mathrm{m}$, noch in der Zone; $7\,\mathrm{m/s}$ sind erlaubt, $6\,\mathrm{l}$ bleiben übrig.
+c) nach oben $47{,}2\,\mathrm{m/s}$, nach unten $91{,}1\,\mathrm{m/s}$
+d) $-0{,}3\,\mathrm{m/s^2}$, also $-19{,}5\,\mathrm{m/s}$ in $65\,\mathrm{s}$, fast genau die Grenze von $20\,\mathrm{m/s}$. Dabei treibt die Sonde $634\,\mathrm{m}$ nach links, mehr als die halbe Zone ($500\,\mathrm{m}$). Mit Stufe 5 genügen $3{,}4°$ zum Ausgleich. In Szenario 5 verfehlen deshalb manche richtigen Steuerungen aus Labor 10 die Zone; das ist kein Grund zur Sorge.
+
+## Häufige Fehlerquellen
+
+| Symptom | Ursache | Abhilfe |
+|:-------------|:-------------|:-------------|
+| Fall fehlt in der Übersicht, `fallNN.txt` ist leer | Option falsch geschrieben, Dezimalkomma statt Punkt oder Start im Gelände | Meldung in `fallNN.csv` lesen, etwa `Fehlender oder ungueltiger Wert fuer --start-hs: -12,5` oder `Unbekannte Option: OPTIONEN` |
+| `Startpunkt x = … liegt nicht ueber dem Gelaende.` | Start in einem Berg | größere Höhe mit `--start-y` |
+| Fall fehlt, die Telemetrie ist aber da | `--ergebnis-json` vergessen | Option ergänzen |
+| Programm scheint zu hängen | `--ohne-animation` vergessen, das Programm wartet auf ENTER | Strg+C, Option ergänzen |
+| `vorher.txt` und `nachher.txt` sind gleich, obwohl Sie etwas geändert haben | nicht neu übersetzt, Übersetzung mit Fehler abgebrochen (dann läuft das alte Programm) oder nur die Übersicht neu erzeugt | ganzen Block mit `gcc` neu einfügen |
+| zwei Fälle mit genau demselben Ergebnis | dieselbe Nummer in zwei Befehlen | Nummer an beiden Stellen prüfen |
+| `fall10` steht in der Übersicht vor `fall2` | Nummer einstellig | zweistellig, `fall02` |
+| Windows: CSV-Datei wird nicht neu geschrieben | noch in der Tabellenkalkulation geöffnet | dort schließen |
+| Windows: `fc.exe` meldet jede Zeile als verschieden | Dateien verschieden kodiert | beide mit `cmd /c "…"` erzeugen |
+| viele Zeilen haben sich geändert, aber alle Fälle landen | Änderung wirkt auf jeden Reiseflug | erlaubt; prüfen Sie zuerst `ergebnis`, dann die Werte gegen Ihre Erwartung |
+| `Platzhalter: Ersetzen Sie student_control.c …` oder `undefined reference to …` | eigene Dateien nicht kopiert | Vorbereitung, Schritt 2 |
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+## Hinweise für Lehrende {.unnumbered}
+
+*Lernziele und Denkschritte:* Das Labor wendet den dritten Abschnitt von Termin 10 (Testfall, Randwertanalyse, Eingrenzen) auf die eigene Steuerung an und führt keine Sprachmittel ein. In der Vorbereitung ist der Denkschritt die Trennung von „keine Steuerung“ und „meine nicht“ (a bis d) und die Erwartung aus der Aufgabe statt aus dem Programm (Lernziel 1). Teil A verlangt, jede Abweichung als `Fehler`, `Grenze`, `fehlt noch` oder `Rechnung falsch` einzuordnen (a), falls Zeit die Reserve eines bestandenen Falls (b). Teil B übt das Eingrenzen in den Schritten von Termin 10 (Lernziel 2); die Denkschritte sind der Beleg für die Einordnung (a) und die Deutung des Vergleichs einschließlich unerwarteter Verbesserungen (b), falls Zeit die Aussagekraft bestandener Tests (c). Teil C übt die Code-Erklärung für das Testat und lässt aus fremdem Code einen Testfall ableiten (Lernziel 3). Teil D enthält die binäre Suche nach der eigenen Grenze (Level 1), den Windausgleich mit dem Unterschied von Vorsteuerung und Rückführung (Level 2) und den gleitenden Mittelwert im Ringpuffer (Level 3).
+
+*Ablauf mit Testatgesprächen:* Einführung (10 min): Testatreihenfolge und Paare für das Review an die Tafel (2 min); einen Fall vorführen, Übersicht zeigen, ein Urteil eintragen (4 min); Fall 09 besprechen, „abgestürzt oder Signal verloren und trotzdem bestanden“ (3 min); Fragen (1 min). Bilden Sie Paare mit verschiedenen Grenzen in Fall 08 und 09 und stellen Sie Personen mit spätem Testatgespräch zusammen. Während der 70 min finden die Gespräche statt; gehen Sie nach je zwei Gesprächen etwa 3 min durch den Raum und beantworten die Fragen an der Tafel. Mit rund 6,5 min je Gespräch und Wechsel sind so etwa acht bis neun Gespräche möglich. Labor 12 fasst nach dem Testlauf etwa elf weitere, für 25 Personen fehlen also fünf bis sechs. Planen Sie dafür zusätzliche Zeit ein, oder begrenzen Sie die Gespräche auf etwa 5\ min einschließlich Wechsel (Kursplan, „Offene Punkte“, Nr. 2). Kündigen Sie die ersten beiden Aufrufe vor Beginn an, damit niemand mitten in der ersten Aufgabe aufgerufen wird. Die Ergebnissicherung findet im Plenum statt, weil für Einzelvorführungen die Zeit fehlt; ein nicht behobener Fehlschlag mit guter Eingrenzung ist dafür ebenso geeignet wie ein behobener.
+
+*Stand ohne Reiseflug (Lösung von Labor 9):* Das Protokoll ist auch damit sinnvoll auszufüllen, Teil B ist dann die Arbeit am Reiseflug mit Fall 02 als Ziel. Mit der Grenze nach unten in Fall 08 und 09:
+
+| Fall | Ergebnis | Urteil |
+|:-------------|:-----------------------------------|:-----------|
+| 00, 01 | gelandet, 1286 bzw. 86 l | stimmt |
+| 02 | Absturz senkrecht unter dem Start bei 1500 m | fehlt noch |
+| 03 | Absturz bei 2935 m mit $-30\,\mathrm{m/s}$ | fehlt noch |
+| 04 | Absturz am Hang unter dem Start | fehlt noch |
+| 05 | Absturz bei 1313 m | fehlt noch |
+| 06 | signal_verloren nach 12,6 s | fehlt noch |
+| 07 | gelandet bei 3453 m mit 6 l | stimmt |
+| 08 (−82), 09 (−100) | gelandet, 1254 l; Absturz mit $-59{,}9\,\mathrm{m/s}$ | stimmt |
+
+*Pflichtkern und Zeit (Schätzung, nicht mit Studierenden erprobt):* Pflicht sind A (18\ min), B (30\ min) und C (12\ min), zusammen 60\ min. Teil A: Öffnen und Lesen 1,5\ min, Block einfügen und übersetzen 2\ min, Übersicht mit Tippfehlern 2,5\ min, `vorher.txt` 1,5\ min, zehn Urteile 5\ min, Abweichungen einordnen 4\ min, Frage a) 1,5\ min. Teil B: Fall wählen 1\ min, einfachster Start 3\ min, Blackbox 3\ min, Telemetrie 4\ min, Vermutung und Prüfung 5\ min, Ordner kopieren 1\ min, Ändern und Übersetzen 4\ min, Fall erneut mit einem zweiten Versuch 4\ min, Vorhersage, alle Fälle und Vergleich 3\ min, Protokoll und Fragen 2\ min. Teil C: Erklären und Fragen je Person 5\ min, Mitnehmen 2\ min. Wer in diesem Termin sein Testatgespräch hat, verliert mit Weg etwa 8\ min und kommt auf 68 von 70\ min; Reserve gibt es dann kaum. Deshalb hat Teil B eine feste Grenze, und der Rest gehört ins Selbststudium. Der reine Rechenaufwand ist unbedeutend (zehn Läufe unter 1 s); die Zeit steckt im Lesen und Entscheiden. Die Vorbereitung (ca. 60\ min): Paket, Dateien und Stand 6\ min, Protokoll und Ergebniszeile 3\ min, Handrechnung 22\ min, Erwartungen und eigene Fälle 10\ min, Befehle 3\ min, Lesen 12\ min, dazu Reserve. Fehlt sie, dauert Teil A etwa 20\ min länger; lassen Sie dann nur die Rechnungen zu Fall 06 und 07 nachholen. „Falls Zeit“ sind A b) und B c). Frühere Labore wurden zunächst etwa 10\ min zu kurz geschätzt; reicht die Zeit auch hier nicht, kürzen Sie Teil B, nicht das Review, denn das braucht zwei Personen. Kalibrieren Sie die Schätzung nach dem ersten Durchgang.
+
+*Coaching (kurz, zwischen den Gesprächen):* (1) „Zeigen Sie mir die Zeile, ab der es falsch läuft.“ Gibt es keine, geht es um eine Grenze. (2) „Welchen Wert brauchen Sie, welchen haben Sie?“ (3) „Was darf sich durch Ihre Änderung nicht ändern?“ Wer einen Parameter nach dem anderen probiert, soll zuerst die Vermutung in das Protokoll schreiben. Verraten Sie keine Parameterwerte; die Handrechnung a) führt zu ihnen.
+
+*Erwartbare Fragen:* „Fall 09 ist abgestürzt, ist das schlimm?“ Nein, genau das hat die Rechnung vorhergesagt. „Warum erwarte ich `gelandet`, wenn ich weiß, dass es nicht klappt?“ Die Erwartung kommt aus der Aufgabe, nicht aus dem Programm (Termin 10). „Muss ich alle Fehlschläge beheben?“ Heute einen; die anderen sind eingeordnet. „Darf ich eine Grenze stehen lassen?“ Ja, benannt und mit Rechnung begründet. „Kommen diese Starts im Testat vor?“ Die Startzustände des Testats werden nicht veröffentlicht; das Protokoll sagt darüber nichts aus.
+
+*Woran man gründliche Arbeit erkennt* (Beobachtungshilfe für das Gespräch, keine Bewertungskriterien; die stehen in Laborblatt 9): Erwartungen mit Rechnung und prüfbarem Wert statt überall „landet“; Randfälle nahe an einer berechneten Grenze statt beliebiger Zahlen; Ursache mit einer Zeile oder Rechnung belegt; genau eine Änderung mit Vorhersage; Fehler und Grenze unterschieden; im Review eine Stelle und ein neuer Fall.
+
+*Entscheidungen:* **Fall 06 und 07 vorgegeben, 08 und 09 selbst gewählt.** 06 scheitert mit $22°$ bei allen drei Verfahren von Labor 10 auf dieselbe Weise, ist auf Papier vorhersagbar und mit einer Änderung zu beheben; so gibt es im Plenum einen gemeinsamen Fall. 07 trennt Rechnung und Beobachtung: Die Ursache liegt am Anfang des Flugs, außerhalb der Blackbox. 08 und 09 sind die beiden Seiten einer selbst berechneten Grenze (Randwertanalyse). Eine Grenze nach außen bei $x = 500\,\mathrm{m}$ ($70{,}7\,\mathrm{m/s}$) steht nicht zur Wahl: Fall 06 prüft diesen Rand schon, und 10 % unter der Grenze (−64) reichen auch die $30°$ der Referenzlösung nicht. Zu landen ist der Start (geprüft mit `NEIGUNG_REISE` 60), aber dann hält die Sonde beim Bremsen die Höhe nicht mehr, und Starts mit großer Sinkgeschwindigkeit gehen verloren. **Vier Einordnungen:** Sie bestimmen, was als Nächstes zu tun ist; „Grenze“ macht sichtbar, dass ein richtiger Code einen unzureichenden Entwurf umsetzen kann. **Eine Textdatei als Protokoll:** Eine CSV-Datei ist in VS Code schlecht lesbar und in deutschen Tabellenkalkulationen fehleranfällig, eine Tabelle würde mit Rechnung und Begründung zu breit. Die Übersicht aus `--ergebnis-json` ersetzt das Abschreiben und ist zugleich der Regressionstest. **Befehle im Protokoll statt Skript:** Das Paket enthält keine Testskripte; die Befehlszeilen gehören zum Protokoll, weil die Ergebniszeile die Startwerte nicht nennt. **Szenario 5** ist bewusst kein Pflichtziel von Teil B: Ob es ohne Windausgleich gelingt, hängt am Verfahren (Referenz und Bremsweg landen, Zonenregel nicht), und vorsichtige Landebedingungen verlieren (Referenz mit `HS_LANDEN` 3 oder 2: Absturz bei 2489 bzw. 2466 m). Der Ausgleich steht in Level 2. **Referenzlösung:** Drei Änderungen, je Fehlschlag eine; der Zusatz ist nicht enthalten. Das Beispiel in Teil B ist das Bremsweg-Verfahren aus der Musterlösung von Labor 10 mit der Landebedingung `ueber_zone && sonde.hs < 4.0`, ohne Aufsetzpunkt. **Bewertung:** Das Blatt verweist auf Labor 9 und nennt keine neuen Kriterien.
+
+*Weitere Fälle in Reserve (geprüft; Ergebnis mit Labor 10 / Labor 11):* `--treibstoff 500` in Szenario\ 2 (Treibstoff leer 3 m über dem Boden / gelandet mit 36 l; die beiden anderen Verfahren landen schon vorher), `--szenario 2 --start-y 2990` (die aufrechte Sonde steigt mit $0{,}5\,\mathrm{m/s}$ aus der Welt, auch in der Blackbox gut zu sehen / gelandet mit 1022 l), `--start-x 500 --start-hs -80` und `--treibstoff 90` (nicht zu landen: Beim zweiten Start nehmen 90 l von den $138{,}8\,\mathrm{m/s}$ der Vorflugprognose höchstens $90\,\mathrm{m/s}$ weg, denn 1 l ändert die Geschwindigkeit um höchstens $1\,\mathrm{m/s}$; es bleiben mehr als 40).
+
+*Robustheit der Referenzlösung:* Dasselbe Raster wie in Labor 10 (1518 bzw. 1672 Starts), dazu senkrechte Startgeschwindigkeiten (je 966 Starts), Starthöhen von 2920 bis $2990\,\mathrm{m}$ (1400 Starts) und Wind (je 700 Starts); Anteil der Landungen:
+
+| Raster | Labor 10 | Labor 11 | mit Level 2, 3 |
+|:-----------------------|---------------:|---------------:|---------------:|
+| Standard, 1500 l / 800 l / 500 l | 89,6 / 86,3 / 44,7 % | 92,0 / 90,8 / 54,3 % | 92,0 / 91,0 / 55,1 % |
+| Szenario 4, 1500 l / 500 l | 88,9 / 67,6 % | 90,6 / 77,5 % | 90,6 / 77,9 % |
+| Start mit $v_s = +20$ / $+40\,\mathrm{m/s}$ | 73,0 / 36,4 % | 91,9 / 74,1 % | 91,9 / 74,5 % |
+| Start mit $v_s = -50\,\mathrm{m/s}$ | 58,4 % | 58,6 % | 58,6 % |
+| Starthöhe 2920 bis 2990 m | 79,7 % | 100 % | 100 % |
+| Wind $-3$ / $+3\,\mathrm{m/s}$ | 52,6 / 66,9 % | 42,3 / 58,3 % | 98,9 / 98,9 % |
+| Wind $-6$ / $+6\,\mathrm{m/s}$ | 41,6 / 57,7 % | 41,4 / 57,4 % | 98,6 / 98,6 % |
+
+In den Rastern ohne Wind und mit $v_s = 0$ geht kein Start verloren, der in Labor 10 gelang. Bei schwachem Wind ist die Pflichtlösung schlechter als Labor 10, weil sie mit bis zu $8\,\mathrm{m/s}$ in `LAND` eintritt; Level 2 behebt das. Bei $v_s = -50\,\mathrm{m/s}$ stehen 17 gewonnenen Starts 15 verlorene gegenüber (Abfangen des Falls mit $30°$ dauert länger). Die naheliegende Gegenmaßnahme, erst aufrecht den Fall zu bremsen und sich danach zu neigen, verschlechtert dieses Raster von 58,4 auf 42,2 %: Viele Starts liegen über einem Berg, und seitlich wegzufliegen bringt dort mehr Höhe als aufrechtes Bremsen.
+
+*Was sich gegenüber Labor 10 ändert:* `steuerung.h` mit zwei geänderten Parametern und dem neuen `HOEHE_MAX`, `student_control.c` mit der Funktion `gipfelhoehe` und ihrer Abfrage in `CRUISE`. Szenario 0 und 1 sind Zeile für Zeile gleich, auch in der Blackbox. Das Format der Telemetrie ist unverändert.
+
+*Grenzen der Kontrollen:* Das Protokoll prüft zehn bis dreizehn Starts; die Tabelle „einen Fall behoben, einen anderen verschlechtert“ zeigt vier Verluste, die es nicht bemerkt. Ob eine Erwartung wirklich vor dem Lauf entstand, lässt sich an der Datei nicht ablesen; fragen Sie nach der Rechnung. Der Zielwert von Level 2 (unter $2\,\mathrm{m/s}$ in beiden Windrichtungen) ist mit den drei Verfahren und beiden Regeln mit Rückführung erreicht; Regeln, die nur den Wind ausgleichen, stürzen bei `--wind 6` in allen drei Verfahren ab. Dass ein Start „nicht zu landen“ ist, folgt aus den Schranken der Handrechnung; „zu landen“ ist für die Fälle 06 bis 08 durch eine Landung belegt.
+
+*Prüfstand:* Alle Zahlenwerte und Ausgaben stammen aus Läufen mit GCC 13.3 unter Linux (Engine 2.0, `--ohne-animation`) mit der Referenzlösung, den Lösungen von Labor 9 und 10, den beiden anderen Verfahren von Labor 10, der Beispielsteuerung mit und ohne `fabs` und den genannten Varianten. Die Raster und den Nachweis der Landung mit −70 rechneten Prüfprogramme außerhalb des Pakets, die die unveränderte Engine einbinden. Der Build prüft über `lab.json` Startcode und Referenzlösung: übersetzt mit `-std=c17 -Wall -Wextra -Werror -pedantic`, gestartet mit den dreizehn Fällen des ausgefüllten Protokolls und mit `--treibstoff 0`, jeweils mit Rückgabewert 0. Startcode, Referenzlösung und Zusatzlösung übersetzen mit GCC 13.3 und Clang 18 ohne Meldung und laufen ohne Befund mit `-fsanitize=address,undefined`; die Übersetzung für Windows ist mit MinGW-GCC 13 kontrolliert. Die Befehle für macOS und Linux sind unter Linux ausgeführt. Nicht ausgeführt sind die Befehle für Windows; vor der Ausgabe dort bitte prüfen: das Einfügen mehrerer Zeilen `cmd /c` auf einmal, `findstr` mit `fall*.txt` (Dateiname vor jeder Zeile) und `fc.exe` mit den so erzeugten Dateien. macOS ist nicht geprüft. Die Meldungen der Engine sind wörtlich zitiert.
+
+*Begriffe:* Das Blatt verwendet Testfall, erwartetes Ergebnis, Randwert, Logikfehler und das Vorgehen beim Eingrenzen wie Termin 10, Regressionstest (Labor 5), Telemetrie, Blackbox und Ringpuffer (Labor 8), Phase und Landebedingung (Labor 9 und 10), Bremsweg und Aufsetzpunkt (Labor 10), gleitender Mittelwert (Labor 6, Zusatz). „Fall“ steht kurz für Testfall. Neu und lokal erklärt sind Testprotokoll, Ergebniszeile (JSON), Übersicht, die vier Einordnungen, Code-Review und Rand der Welt; „Gipfelhöhe“, „Vorsteuerung“ und „Rückführung“ kommen nur in der Musterlösung vor.
+:::

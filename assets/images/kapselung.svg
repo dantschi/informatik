@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278" viewBox="0 0 720 278" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 15px; } .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; } .klein { font-size: 13px; fill: #656D76; } .titel { font-size: 16px; font-weight: 600; } .rot { fill: #E2001A; font-weight: 600; }</style>
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#E2001A"/></marker><marker id="grau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#656D76"/></marker><marker id="erbt" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1 1 L 13 7 L 1 13 z" fill="#FFFFFF" stroke="#656D76" stroke-width="1.4"/></marker></defs>
+<rect width="720" height="278" fill="#FFFFFF"/>
+<text x="130" y="26" text-anchor="middle" class="titel">Code außerhalb</text>
+<text x="525" y="26" text-anchor="middle" class="titel">Objekt labor</text>
+<rect x="20" y="52" width="220" height="44" rx="6" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5" />
+<text x="34" y="79" text-anchor="start" class="code">labor.einstellen(12.0)</text>
+<rect x="20" y="124" width="220" height="44" rx="6" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5" />
+<text x="34" y="151" text-anchor="start" class="code">labor.spannung()</text>
+<rect x="20" y="196" width="220" height="44" rx="6" fill="#F5F5F7" stroke="#E2001A" stroke-width="1.5" />
+<text x="34" y="223" text-anchor="start" class="code">labor.u_soll = 500.0</text>
+<rect x="350" y="40" width="350" height="212" rx="10" fill="#FFFFFF" stroke="#656D76" stroke-width="2" />
+<rect x="350" y="56" width="150" height="36" rx="4" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5" />
+<text x="425" y="79" text-anchor="middle" class="code">einstellen(u)</text>
+<rect x="350" y="128" width="150" height="36" rx="4" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5" />
+<text x="425" y="151" text-anchor="middle" class="code">spannung()</text>
+<rect x="550" y="84" width="130" height="84" rx="4" fill="#F5F5F7" stroke="#E2001A" stroke-width="2" />
+<text x="615" y="108" text-anchor="middle" class="rot">private</text>
+<text x="615" y="132" text-anchor="middle" class="code">u_soll</text>
+<text x="615" y="154" text-anchor="middle" class="code">u_max</text>
+<text x="525" y="232" text-anchor="middle" class="klein">öffentliche Methoden: der einzige Weg hinein</text>
+<path d="M 242 74 L 348 74" fill="none" stroke="#656D76" stroke-width="2" marker-end="url(#grau)" />
+<path d="M 242 146 L 348 146" fill="none" stroke="#656D76" stroke-width="2" marker-end="url(#grau)" />
+<path d="M 502 74 L 548 104" fill="none" stroke="#656D76" stroke-width="2" marker-end="url(#grau)" />
+<path d="M 548 136 L 504 146" fill="none" stroke="#656D76" stroke-width="2" marker-end="url(#grau)" />
+<path d="M 242 218 L 330 218" fill="none" stroke="#E2001A" stroke-width="2" marker-end="url(#spitze)" stroke-dasharray="6 4"/>
+<path d="M 334 206 L 346 230" fill="none" stroke="#E2001A" stroke-width="3"  />
+<path d="M 346 206 L 334 230" fill="none" stroke="#E2001A" stroke-width="3"  />
+<text x="130" y="264" text-anchor="middle" class="rot">Fehler beim Übersetzen</text>
+</svg>
