@@ -766,7 +766,7 @@ Für die Klausur sollten Sie den Unterschied zwischen einer C-Struktur und einer
 - 4 Fünf Aussagen zu Klassen beurteilen und begründen
 - 5 (Vertiefung, ca. 20\ min) Einen Zähler in C und in C++ kapseln
 - Probeklausur bearbeiten; wir besprechen sie in Termin 12
-- Vor Labor 11: Vorbereitung im Laborblatt
+- Vor Labor 11: Startcode laden, eigene Dateien aus Labor 10 übernehmen, Vorbereitung im Laborblatt (ca. 60\ min)
 
 ::: notes
 Aufgaben 1 und 2 haben Sie in der Vorlesung bearbeitet. In Aufgabe 3 verfolgen Sie, wie sich ein Objekt über mehrere Methodenaufrufe verändert, und stellen fest, dass seine Invariante in einem Fall verletzt wird. Der Grund liegt in einem Operator, den Sie seit Termin 2 kennen. Aufgabe 4 übt das kurze, genaue Begründen, das eine Verständnisfrage in der Klausur verlangt. Die Vertiefung in Aufgabe 5 vergleicht ein C-Modul mit einer Klasse. Wer am Rechner prüfen möchte, übersetzt mit `g++ -std=c++17 -Wall -Wextra`.

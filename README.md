@@ -52,7 +52,7 @@ Im Labor entwickeln Sie mit Visual Studio Code und GCC die Steuerung für eine l
 | 8 | 8 | Telemetrie-Paket und Blackbox: Daten in einem `struct` bündeln, letzte 50 s im Ringpuffer speichern | Zeiger (Teil 2) & Structs | 2 | [Anleitung](labs/lab_08_blackbox.pdf) · [Lösung](labs/lab_08_blackbox-musterloesung.pdf) | [ZIP](labs/lab_08_blackbox-startcode.zip) |
 | 9 | 9 | Projektstart: Zustandsautomat mit `enum`, Landezone durch Suche wählen | Zustandsautomaten (State Machine) | 2 | [Anleitung](labs/lab_09_automat.pdf) · [Lösung](labs/lab_09_automat-musterloesung.pdf) | [ZIP](labs/lab_09_automat-startcode.zip) |
 | 10 | 10 | Projektwerkstatt 1: Horizontalflug zur Landezone | Algorithmen & Workshop | 2 | [Anleitung](labs/lab_10_horizontalflug.pdf) | [ZIP](labs/lab_10_horizontalflug-startcode.zip) |
-| 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | — | — |
+| 11 | 11 | Projektwerkstatt 2: Testen mit Randfällen und Feinabstimmung | Testen & Workshop | 2 | [Anleitung](labs/lab_11_testen_feinabstimmung.pdf) | [ZIP](labs/lab_11_testen_feinabstimmung-startcode.zip) |
 | 12 | 12 | The Final Countdown: Vorführung, Code-Erklärung und Highscore-Jagd | Review & Testat | 2 | — | — |
 | | | **Summe** | | **24** | | |
 

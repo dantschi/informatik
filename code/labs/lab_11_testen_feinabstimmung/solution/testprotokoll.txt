@@ -1,0 +1,211 @@
+TESTPROTOKOLL MARS LANDER (Labor 11)
+
+Name: (Beispiel)
+Nächster Schritt: Level 2 (Windausgleich in LAND)
+
+Rechnung  vor dem Start: Kann irgendeine Steuerung diesen Start landen?
+          Reicht Ihre eigene?
+Erwartet  vor dem Start: das Ergebnis und ein Wert, den Sie prüfen können
+Urteil    nach dem Start: "stimmt" oder "Abweichung" mit der Einordnung
+          "Fehler", "Grenze", "fehlt noch" oder "Rechnung falsch"
+
+===== 1. Öffentliche Szenarien ===========================================
+
+Fall 00   Normalfall
+Start:    --szenario 0
+Rechnung: in jedem Labor gelandet; Verbrauch 214 l
+Erwartet: gelandet, Rest 1286 l
+Urteil:   stimmt
+
+Fall 01   wenig Treibstoff
+Start:    --szenario 1
+Rechnung: Verbrauch wie Fall 00: 214 l < 300 l
+Erwartet: gelandet, Rest 86 l
+Urteil:   stimmt
+
+Fall 02   Reiseflug nach rechts
+Start:    --szenario 2
+Rechnung: Verbrauch in Labor 10: 502 l
+Erwartet: gelandet, x zwischen 2500 und 3500
+Urteil:   stimmt, x = 3248
+
+Fall 03   Reiseflug nach links
+Start:    --szenario 3
+Rechnung: Bremsweg aus 30 m/s: 300 m, Platz bis zur Zone 2000 m
+Erwartet: gelandet, x zwischen 2500 und 3500
+Urteil:   stimmt, x = 2750
+
+Fall 04   Wahl der Landezone
+Start:    --szenario 4
+Rechnung: nächste Zone 2200 bis 2800 m, 200 m links vom Start
+Erwartet: gelandet, x zwischen 2200 und 2800
+Urteil:   stimmt, x = 2267
+
+Fall 05   Seitenwind
+Start:    --szenario 5
+Rechnung: Wind: 0,05*(-6) = -0,3 m/s^2, in 65 s rund -20 m/s. Schub gleicht
+          das aus: 5*sin(3,4 Grad) = 0,3. Meine Steuerung tut das nicht,
+          kommt aber mit +5 m/s an: knapp
+Erwartet: gelandet, hs etwa 5 - 20 = -15 m/s
+Urteil:   stimmt, hs = -14,8
+
+===== 2. Randfälle =======================================================
+
+Fall 06   Rand der Welt: 40 m/s nach außen
+Start:    --start-x 500 --start-hs -40
+Rechnung: kürzester Bremsweg 1600/10 = 160 m < 500 m: nicht ausgeschlossen.
+          Meine Steuerung: 1600/3 = 533 m > 500 m: reicht nicht
+Erwartet: gelandet, x zwischen 2500 und 3500
+Urteil:   Abweichung, signal_verloren nach 19,8 s, hs = -10,5: Grenze.
+          Nach der Fehlersuche: stimmt, x = 3247
+
+Fall 07   knapper Treibstoff
+Start:    --start-hs 7 --treibstoff 220
+Rechnung: Sinken wie in Fall 00: 214 l < 220 l; x = 3000 + 7*64,7 = 3453 m,
+          noch in der Zone; 7 < 20 m/s
+Erwartet: gelandet, Rest 6 l
+Urteil:   Abweichung, treibstoff_leer 1 m über dem Boden: Grenze.
+          Nach Abschnitt 8: stimmt, Rest 6 l
+
+Fall 08   große Geschwindigkeit, knapp unter der berechneten Grenze
+Start:    --szenario 2 --start-vs 42
+Rechnung: Gipfel 2700 + 42^2/7,422 = 2938 m < 3000 m; Grenze 47,2 m/s
+Erwartet: gelandet, größte Höhe etwa 2938 m
+Urteil:   Abweichung, signal_verloren nach 8,0 s: Grenze.
+          Nach Abschnitt 8: stimmt, größte Höhe 2936 m
+
+Fall 09   große Geschwindigkeit, knapp über derselben Grenze
+Start:    --szenario 2 --start-vs 52
+Rechnung: Gipfel 2700 + 52^2/7,422 = 3064 m > 3000 m: keine Steuerung
+Erwartet: signal_verloren bei y = 3000
+Urteil:   stimmt
+
+Fall 10   aus der Fehlersuche (Teil B): neue Grenze am Rand der Welt
+Start:    --start-x 500 --start-hs -46
+Rechnung: neue Grenze bei 30 Grad: Wurzel(2*2,14*500) = 46,3 m/s
+Erwartet: gelandet
+Urteil:   stimmt
+
+Fall 11   aus dem Code-Review (Teil C), Grenze nach unten
+Start:    --start-vs -82
+Rechnung: von 82 auf 40 m/s: (82^2 - 40^2)/2,578 = 1988 m < 2600 m
+Erwartet: gelandet
+Urteil:   stimmt
+
+Fall 12   andere Seite der Grenze aus Fall 10 (Level 1)
+Start:    --start-x 500 --start-hs -47
+Rechnung: kürzester Bremsweg 47^2/10 = 221 m < 500 m: nicht ausgeschlossen.
+          Meine Steuerung: 47 > 46,3 m/s: reicht nicht
+Erwartet: gelandet
+Urteil:   Abweichung, signal_verloren nach 17,8 s: Grenze, bleibt stehen
+
+===== 3. Übersicht vor der Fehlersuche (vorher.txt) ======================
+
+fall00.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 1286}
+fall01.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 1, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 86}
+fall02.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 2, "zeit": 139.7, "x": 3247.85, "y": 100.00, "hs": 4.98, "vs": -25.36, "treibstoff": 998}
+fall03.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 3, "zeit": 162.9, "x": 2749.99, "y": 100.00, "hs": -4.99, "vs": -25.30, "treibstoff": 917}
+fall04.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 4, "zeit": 101.8, "x": 2266.67, "y": 300.00, "hs": -4.99, "vs": -25.23, "treibstoff": 1143}
+fall05.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 5, "zeit": 142.3, "x": 2579.00, "y": 100.00, "hs": -14.79, "vs": -25.48, "treibstoff": 989}
+fall06.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 0, "zeit": 19.8, "x": -0.46, "y": 2690.49, "hs": -10.48, "vs": -0.42, "treibstoff": 1421}
+fall07.txt:{"ergebnis": "treibstoff_leer", "code": 3, "szenario": 0, "zeit": 66.3, "x": 3329.17, "y": 101.01, "hs": 4.94, "vs": -26.44, "treibstoff": 0}
+fall08.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 2, "zeit": 8.0, "x": 1534.63, "y": 3001.47, "hs": 8.77, "vs": 34.01, "treibstoff": 1476}
+fall09.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 2, "zeit": 6.2, "x": 1520.57, "y": 3000.84, "hs": 6.74, "vs": 45.68, "treibstoff": 1482}
+
+===== 4. Fehlersuche =====================================================
+
+Untersuchter Fall: 06
+Einfachster Start, der die Abweichung zeigt: Fall 06 selbst (19,8 s, kein
+   Wind); mit --start-hs -30 landet die Sonde
+Blackbox: hs wird bis zum Ende kleiner, von -40,0 auf -10,6 m/s; die Sonde
+   bremst also den ganzen Flug, aber zu schwach
+Telemetrie, erste auffällige Zeile: keine; Neigung -22 und Schub meist 4
+   von 0,1 s bis zum Ende, wie im Entwurf
+Vermutung: Der Code ist richtig, die Verzögerung reicht nicht
+Geprüft mit: hs bei t = 5,0 s und 15,0 s: -32,7 und -17,7 m/s
+Ergebnis der Prüfung: 15,0/10 = 1,5 m/s^2 wie gerechnet; nötig sind
+   1600/(2*500) = 1,6 m/s^2. Also Grenze, kein Fehler
+Geändert (genau eine Sache): NEIGUNG_REISE 22 -> 30. Höhe halten heißt
+   g*tan(30 Grad) = 2,1 m/s^2, Bremsweg 373 m; 5*cos(30 Grad) = 4,3 > 3,7
+Diese Fälle dürfen sich nicht ändern: 00 und 01 (nie in CRUISE)
+
+===== 5. Übersicht nach der Änderung (nachher.txt) =======================
+
+fall00.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 1286}
+fall01.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 1, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 86}
+fall02.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 2, "zeit": 136.9, "x": 3248.37, "y": 100.00, "hs": 4.98, "vs": -25.19, "treibstoff": 1007}
+fall03.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 3, "zeit": 162.9, "x": 2749.99, "y": 100.00, "hs": -4.99, "vs": -25.30, "treibstoff": 917}
+fall04.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 4, "zeit": 99.7, "x": 2266.84, "y": 300.00, "hs": -4.98, "vs": -25.23, "treibstoff": 1149}
+fall05.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 5, "zeit": 137.9, "x": 2583.54, "y": 100.00, "hs": -14.70, "vs": -25.38, "treibstoff": 1003}
+fall06.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 201.6, "x": 3247.24, "y": 100.00, "hs": 4.97, "vs": -26.01, "treibstoff": 757}
+fall07.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 66.2, "x": 3320.50, "y": 100.00, "hs": 4.82, "vs": -26.23, "treibstoff": 0}
+fall08.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 2, "zeit": 8.2, "x": 1548.61, "y": 3002.30, "hs": 12.00, "vs": 32.35, "treibstoff": 1476}
+fall09.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 2, "zeit": 6.3, "x": 1528.37, "y": 3001.92, "hs": 9.15, "vs": 44.47, "treibstoff": 1481}
+fall10.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 208.5, "x": 3247.97, "y": 100.00, "hs": 4.98, "vs": -25.83, "treibstoff": 729}
+
+00 und 01 unverändert wie vorhergesagt; 03 auch, weil die Sonde dort schon
+mit Reisegeschwindigkeit startet und zum Bremsen höchstens 18 Grad braucht.
+07 landet jetzt mit weniger als 1 l: Der Umweg über CRUISE ist nur kürzer,
+die Ursache besteht weiter.
+
+===== 6. Code-Review =====================================================
+
+Hinweis oder Frage zu meinem Code (mit Stelle): Landebedingung: Warum 70 s,
+   in Fall 11 sinkt die Sonde nur 52 s?
+Was ich daraufhin tue: nichts am Code; bei kürzerem Sinken liegt der
+   Aufsetzpunkt zwischen den beiden geprüften Stellen. Kommentar ergänzt
+
+===== 7. Befehle =========================================================
+
+--- macOS und Linux ---
+gcc -std=c17 -Wall -Wextra mars_lander_engine.c student_control.c lander_physik.c -o lander -lm
+./lander --ohne-animation --ergebnis-json --szenario 0 > fall00.txt 2> fall00.csv
+./lander --ohne-animation --ergebnis-json --szenario 1 > fall01.txt 2> fall01.csv
+./lander --ohne-animation --ergebnis-json --szenario 2 > fall02.txt 2> fall02.csv
+./lander --ohne-animation --ergebnis-json --szenario 3 > fall03.txt 2> fall03.csv
+./lander --ohne-animation --ergebnis-json --szenario 4 > fall04.txt 2> fall04.csv
+./lander --ohne-animation --ergebnis-json --szenario 5 > fall05.txt 2> fall05.csv
+./lander --ohne-animation --ergebnis-json --start-x 500 --start-hs -40 > fall06.txt 2> fall06.csv
+./lander --ohne-animation --ergebnis-json --start-hs 7 --treibstoff 220 > fall07.txt 2> fall07.csv
+./lander --ohne-animation --ergebnis-json --szenario 2 --start-vs 42 > fall08.txt 2> fall08.csv
+./lander --ohne-animation --ergebnis-json --szenario 2 --start-vs 52 > fall09.txt 2> fall09.csv
+./lander --ohne-animation --ergebnis-json --start-x 500 --start-hs -46 > fall10.txt 2> fall10.csv
+./lander --ohne-animation --ergebnis-json --start-vs -82 > fall11.txt 2> fall11.csv
+./lander --ohne-animation --ergebnis-json --start-x 500 --start-hs -47 > fall12.txt 2> fall12.csv
+
+Übersicht:            grep ergebnis fall*.txt
+vor der Änderung:     grep ergebnis fall*.txt > vorher.txt
+nach der Änderung:    grep ergebnis fall*.txt > nachher.txt
+Vergleich:            diff vorher.txt nachher.txt
+
+===== 8. Weitere Fehlersuche (zu Hause) ==================================
+
+Fall 07: Die zweite Telemetriezeile zeigt CRUISE statt LAND, weil 7 m/s nicht
+unter HS_LANDEN = 5 liegt. Die Sonde bremst zuerst bis 1,4 s seitlich, das
+kostet den letzten Treibstoff. Geändert: HS_LANDEN 5 -> 8; der Aufsetzpunkt
+wird weiter geprüft.
+
+Fall 08: Schub steht von 0,3 s bis zum Ende auf 3, die Sonde steigt mit 34 m/s
+aus der Welt. Stufe 3 bremst das Steigen nur mit rund 1 m/s^2, die Schwerkraft
+allein mit 3,7 m/s^2. Geändert: Schub 0, solange die Gipfelhöhe über
+HOEHE_MAX liegt.
+
+Nach jeder Änderung alle Fälle neu gestartet. Übersicht am Ende:
+
+fall00.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 1286}
+fall01.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 1, "zeit": 64.7, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -26.10, "treibstoff": 86}
+fall02.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 2, "zeit": 129.0, "x": 3394.01, "y": 100.00, "hs": 7.96, "vs": -25.52, "treibstoff": 1036}
+fall03.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 3, "zeit": 155.1, "x": 2604.02, "y": 100.00, "hs": -7.96, "vs": -25.60, "treibstoff": 947}
+fall04.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 4, "zeit": 98.0, "x": 2241.38, "y": 300.00, "hs": -5.53, "vs": -25.20, "treibstoff": 1155}
+fall05.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 5, "zeit": 130.2, "x": 2731.68, "y": 100.00, "hs": -11.73, "vs": -25.49, "treibstoff": 1032}
+fall06.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 193.6, "x": 3393.33, "y": 100.00, "hs": 7.98, "vs": -26.27, "treibstoff": 787}
+fall07.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 64.7, "x": 3452.90, "y": 100.00, "hs": 7.00, "vs": -26.10, "treibstoff": 6}
+fall08.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 2, "zeit": 142.7, "x": 3412.86, "y": 100.00, "hs": 7.96, "vs": -26.36, "treibstoff": 1028}
+fall09.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 2, "zeit": 8.2, "x": 1500.00, "y": 3000.11, "hs": 0.00, "vs": 21.57, "treibstoff": 1500}
+fall10.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 200.5, "x": 3392.92, "y": 100.00, "hs": 7.97, "vs": -26.08, "treibstoff": 759}
+fall11.txt:{"ergebnis": "gelandet", "code": 0, "szenario": 0, "zeit": 51.6, "x": 3000.00, "y": 100.00, "hs": 0.00, "vs": -27.49, "treibstoff": 1254}
+fall12.txt:{"ergebnis": "signal_verloren", "code": 2, "szenario": 0, "zeit": 17.8, "x": -0.40, "y": 2691.12, "hs": -9.15, "vs": -0.50, "treibstoff": 1424}
+
+Fall 00 bis 11 stimmen mit der Erwartung überein, Fall 12 ist eine benannte
+Grenze. In Szenario 5 ist die Reserve klein geblieben (-11,7 von 20 m/s):
+weiter mit Level 2.
