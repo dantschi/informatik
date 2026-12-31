@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Informatik I – Termin 12 · Wiederholung und Klausurvorbereitung</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 12 · Wiederholung und Klausurvorbereitung</h1>
+  <p class="subtitle">Informatik I · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="drei-fehler-wer-bemerkt-sie" class="slide level2">
+<h2>Drei Fehler: Wer bemerkt sie?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="co">// A</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="dt">int</span> h <span class="op">=</span> <span class="dv">2700</span></span>
+<span id="cb1-3"><a aria-label="3"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> h<span class="op">);</span></span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">// B</span></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="dt">int</span> a<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb1-7"><a aria-label="7"></a>a<span class="op">[</span><span class="dv">10</span><span class="op">]</span> <span class="op">=</span> <span class="dv">7</span><span class="op">;</span></span>
+<span id="cb1-8"><a aria-label="8"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb1-9"><a aria-label="9"></a></span>
+<span id="cb1-10"><a aria-label="10"></a><span class="co">// C</span></span>
+<span id="cb1-11"><a aria-label="11"></a><span class="dt">int</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-12"><a aria-label="12"></a><span class="cf">if</span> <span class="op">(</span>x <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> printf<span class="op">(</span><span class="st">"leer</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span> <span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Welcher wird beim Übersetzen gemeldet? Welcher zeigt sich vielleicht erst beim Ausführen? Welcher womöglich gar nicht?</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 11 in QuizAcademy (10&nbsp;min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Austausch mit der Nachbarin oder dem Nachbarn und eine Abstimmung je Fehler. Die Zahl der Stimmen je Antwort an der Tafel festhalten. Noch nicht auflösen; die Auflösung folgt im Abschnitt „Fehler finden“.</p>
+<p>Alle drei Ausschnitte stehen in einem sonst richtigen Programm. In A fehlt ein Semikolon. In B hat das Array zehn Elemente, beschrieben wird das Element mit dem Index 10. In C soll geprüft werden, ob <code>x</code> null ist. Fragen Sie nicht nur, <em>ob</em> ein Fehler auffällt, sondern <em>wem</em>: dem Compiler, dem Betriebssystem, einer Testperson oder niemandem.</p>
+<p>Erwartbar ist die Fehlvorstellung, dass richtig sei, was der Compiler ohne Meldung übersetzt. Der Vergleich der Stimmen nach der Auflösung zeigt, wie sicher die Gruppe Fehlerarten unterscheidet, und das ist eine der Fähigkeiten, die heute geübt werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lernweg-heute" class="slide level2">
+<h2>Lernweg heute</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Abschnitt</th>
+<th>Aufgabe der Probeklausur</th>
+<th>Übung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ausdrücke und Zahlen</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Abläufe verfolgen</td>
+<td>3, 4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Funktionen schreiben und testen</td>
+<td>5</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>Fehler finden</td>
+<td>7</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>Kurz geprüft</td>
+<td>1, 6, 8</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Abschnitt: erst das Vorgehen, dann die Aufgabe, dann die typischen Fehler</p>
+<aside class="notes">
+<p>Heute gibt es keinen neuen Stoff. Sie haben die Probeklausur im Selbststudium bearbeitet, und wir gehen sie nach Aufgabentypen durch. In jedem Abschnitt wiederholen wir zuerst ein Vorgehen, das Sie auf jede Aufgabe dieses Typs anwenden können. Danach besprechen wir die Aufgabe und die Fehler, die dabei naheliegen. In den beiden größten Abschnitten folgt eine neue Aufgabe vom selben Typ, damit Sie sehen, ob das Vorgehen trägt.</p>
+<p>Nehmen Sie Ihre eigene Lösung zur Hand und korrigieren Sie mit. Tragen Sie die Punkte in die Tabelle zur Selbstauswertung auf der letzten Seite der Probeklausur ein. Wichtiger als die Summe ist, bei welchem Aufgabentyp Punkte fehlen.</p>
+<p><em>Zeitplan (135&nbsp;min):</em> Quiz 10, Einstiegsfrage 10, Lernweg mit Lernzielen und Umfrage 5, Ausdrücke und Zahlen 19, Abläufe verfolgen 19, Funktionen schreiben und testen 33 (davon Übung A 14), Fehler finden 22 (davon Übung B 10), Kurz geprüft 7, Abschluss 10&nbsp;min. Von den 100&nbsp;min der fünf Abschnitte entfallen etwa 20&nbsp;min auf das Vorgehen (mit Lernweg und Umfrage 25&nbsp;min) und 80&nbsp;min auf Besprechung und Übungen. <em>Zeitreserve:</em> Die drei Folien „Kurz geprüft“ können entfallen, dann genügt der Verweis auf die Musterlösung; von den Kurzfragen genügt eine. Kürzen Sie nicht die Übungen A und B.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-12-lernziele" class="slide level2">
+<h2>Termin 12: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>typische Aufgabentypen mit einem festen Vorgehen und ohne Hilfsmittel bearbeiten,</li>
+<li>Ihre eigene Lösung mit einer Musterlösung vergleichen und Fehler ihrer Ursache zuordnen,</li>
+<li>aus Ihren Ergebnissen ableiten, was Sie bis zur Klausur noch üben.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel ist das naheliegende: Ein festes Vorgehen hilft, wenn die Zeit knapp ist. Wer bei einem Ausdruck immer zuerst die Typen notiert, übersieht die Ganzzahldivision auch unter Druck seltener.</p>
+<p>Das zweite Lernziel ist schwieriger, als es klingt. Beim Vergleich mit einer Musterlösung ist die Versuchung groß, einen Fehler als Flüchtigkeit abzuhaken. Fragen Sie bei jedem Fehler nach der Ursache: Habe ich eine Regel nicht gekannt, sie gekannt und nicht angewendet, oder habe ich die Aufgabe falsch gelesen? Nur die erste Ursache behebt man durch Nachlesen, die zweite durch Üben, die dritte durch langsameres Lesen.</p>
+<p>Das dritte Lernziel führt über den heutigen Tag hinaus. Für die Klausurvorbereitung sind im Kursplan etwa 20 Stunden vorgesehen, die Probeklausur eingeschlossen. Am Ende dieses Termins sollen Sie wissen, wofür Sie die verbleibende Zeit verwenden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wo-haben-sie-gezögert" class="slide level2">
+<h2>Wo haben Sie gezögert?</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Nr.</th>
+<th>Aufgabe</th>
+<th style="text-align: right;">Punkte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td>Vom Quelltext zum Programm</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td>Ausdrücke und Zahlen</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td>Einen Ablauf verfolgen</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td>Funktionen und Zeiger</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td>Eine Funktion schreiben und testen</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td>Suchen und Sortieren</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td>Fehler finden</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td>Strukturen und Klassen</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p><em>Umfrage (etwa 2&nbsp;min):</em> Lassen Sie je Aufgabe die Hände heben: „Bei welchen Aufgaben haben Sie gezögert oder nicht weitergewusst?“ Notieren Sie die Zahlen. Fragen Sie außerdem, bei wem die Zeit nicht gereicht hat und welche Aufgabe dann fehlte. Gewichten Sie die Besprechung danach. Wer die Probeklausur nicht bearbeitet hat, arbeitet heute mit der Studierendenfassung mit und holt sie im Selbststudium nach.</p>
+<p>Zur Einordnung: Die Klausur dauert 60&nbsp;min und wird ohne Hilfsmittel geschrieben; das steht fest. Aufgaben, Punkte und Themen der Probeklausur sind dagegen ein Beispiel. In der Klausur können andere Themen vorkommen und die Punkte anders verteilt sein. Aus der Probeklausur lässt sich nicht schließen, dass Strings, <code>switch</code> oder das Setzen von Bits nicht gefragt werden, nur weil sie dort fehlen. Übungsblatt 12 ergänzt diese drei Themen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausdrücke-und-zahlen" class="slide level2">
+<h2>Ausdrücke und Zahlen</h2>
+<p><strong>Bisher:</strong> Regeln für Typen (Termin 2), Vergleiche (Termin 3) und Bits (Termin 10), jede für sich</p>
+<p><strong>Jetzt:</strong> ein Vorgehen für jeden Ausdruck: klammern, Typ bestimmen, rechnen</p>
+<aside class="notes">
+<p>Die Regeln für Ausdrücke haben Sie in drei verschiedenen Terminen gelernt: Arithmetik und Umwandlungen in Termin 2, Vergleiche und logische Operatoren in Termin 3, Bitoperatoren in Termin 10. In einem einzigen Ausdruck können sie nebeneinander vorkommen, wie in Zeile 10 von Aufgabe 7 der Probeklausur. Dieser Abschnitt fasst sie zu einem einzigen Vorgehen zusammen und wiederholt danach die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="erst-der-typ-dann-der-wert" class="slide level2">
+<h2>Erst der Typ, dann der Wert</h2>
+<p><code>c / d * x + c % d</code> mit <code>int c = 7, d = 2;</code> und <code>double x = 1.5;</code></p>
+<ol type="1">
+<li>Klammern setzen: <code>((c / d) * x) + (c % d)</code></li>
+<li>Von innen nach außen zu jedem Teil <strong>Typ und Wert</strong> notieren:</li>
+</ol>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 40%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Teil</th>
+<th>Typ</th>
+<th style="text-align: right;">Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.5em"><code>c / d</code></span></td>
+<td><span style="font-size:1.5em"><code>int</code></span></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.5em"><code>(c / d) * x</code></span></td>
+<td><span style="font-size:1.5em"><code>double</code></span></td>
+<td style="text-align: right;">4.5</td>
+</tr>
+<tr class="odd">
+<td><span style="font-size:1.5em"><code>c % d</code></span></td>
+<td><span style="font-size:1.5em"><code>int</code></span></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Summe</td>
+<td><span style="font-size:1.5em"><code>double</code></span></td>
+<td style="text-align: right;">5.5</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Das Vorgehen kennen Sie aus Termin 2, hier noch einmal in zwei Schritten. Zuerst setzen Sie gedanklich alle Klammern. Punkt vor Strich ergibt zwei Teile, die addiert werden; innerhalb des ersten Teils haben <code>/</code> und <code>*</code> denselben Vorrang und werden von links zusammengefasst.</p>
+<p>Danach gehen Sie von innen nach außen und schreiben zu jedem Teil den Typ <em>vor</em> den Wert. Der Typ entscheidet, wie gerechnet wird: <code>c / d</code> hat zwei <code>int</code>-Operanden, also ist es eine Ganzzahldivision mit dem Ergebnis 3. Dass danach mit einem <code>double</code> multipliziert wird, ändert daran nichts mehr. Erst im zweiten Schritt wird die 3 zu 3.0, das Ergebnis ist 4.5. Die Summe aus <code>double</code> und <code>int</code> ist wieder ein <code>double</code>.</p>
+<p>Diese kleine Tabelle kostet eine halbe Minute. Sie macht Ihren Weg sichtbar, auch wenn am Ende ein Rechenfehler passiert, und sie verhindert den häufigen Fehler, den Typ des ganzen Ausdrucks auf jeden Teil zu übertragen. Der Wert 5.5 ist mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wer-bindet-stärker" class="slide level2">
+<h2>Wer bindet stärker?</h2>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 52%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Rang</th>
+<th>Operatoren</th>
+<th>Merkhilfe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td><span style="font-size:1.4em"><code>!</code> <code>~</code> <code>-x</code> <code>*p</code> <code>&amp;x</code> <code>(double)</code></span></td>
+<td>einstellig zuerst</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td><span style="font-size:1.4em"><code>*</code> <code>/</code> <code>%</code></span> dann <span style="font-size:1.4em"><code>+</code> <code>-</code></span></td>
+<td>Punkt vor Strich</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td><span style="font-size:1.4em"><code>&lt;&lt;</code> <code>&gt;&gt;</code></span></td>
+<td>schieben</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td><span style="font-size:1.4em"><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></span> dann <span style="font-size:1.4em"><code>==</code> <code>!=</code></span></td>
+<td>vergleichen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td><span style="font-size:1.4em"><code>&amp;</code></span> dann <span style="font-size:1.4em"><code>^</code></span> dann <span style="font-size:1.4em"><code>|</code></span></td>
+<td><strong>schwächer</strong> als <span style="font-size:1.4em"><code>==</code></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td><span style="font-size:1.4em"><code>&amp;&amp;</code></span> dann <span style="font-size:1.4em"><code>||</code></span></td>
+<td>verknüpfen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td><span style="font-size:1.4em"><code>=</code> <code>+=</code> <code>|=</code> <code>&amp;=</code></span></td>
+<td>zuweisen zuletzt</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die Tabelle fasst die Vorrangregeln aus den Terminen 2, 3 und 10 zusammen, vom stärksten zum schwächsten Rang. Noch vor Rang 1 stehen der Zugriff mit eckigen Klammern, der Punkt und der Pfeil sowie das nachgestellte <code>++</code>; <code>*p.wert</code> bedeutet deshalb nicht dasselbe wie <code>(*p).wert</code>. Steht in einer Zeile „dann“, binden die Operatoren davor stärker als die dahinter: <code>4 | 1 &amp; 2</code> bedeutet <code>4 | (1 &amp; 2)</code>. Gleich starke Operatoren werden von links nach rechts zusammengefasst; Ausnahmen sind Zeile 1 und Zeile 7, dort geht es von rechts nach links.</p>
+<p>Prägen Sie sich besonders Rang 5 ein. Dass <code>&amp;</code> schwächer bindet als <code>==</code>, widerspricht der Erwartung, und eine Aufgabe der Probeklausur hängt genau daran. Die Stellung von <code>&amp;</code> hat historische Gründe: In den ersten Versionen von C übernahm <code>&amp;</code> auch die Rolle von <code>&amp;&amp;</code>.</p>
+<p>Hilfsmittel sind in der Klausur nicht erlaubt. Sie müssen die Tabelle aber nicht Zeile für Zeile auswendig lernen; es genügt die Reihenfolge „einstellig, rechnen, schieben, vergleichen, Bits, verknüpfen, zuweisen“. In eigenem Code setzen Sie im Zweifel Klammern; beim Lesen fremder Ausdrücke brauchen Sie die Reihenfolge.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-2-a-vier-ausdrücke" class="slide level2">
+<h2>Probeklausur 2 a: vier Ausdrücke</h2>
+<p><code>int a = 14, b = 4;</code> und <code>double x = 2.5;</code></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 30%">
+<col style="width: 10%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ausdruck</th>
+<th>Zwischenschritt</th>
+<th>Typ</th>
+<th style="text-align: right;">Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>(double)(a / b)</code></span></td>
+<td>Klammer zuerst: 3</td>
+<td><span style="font-size:1.4em"><code>double</code></span></td>
+<td style="text-align: right;">3.0</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.4em"><code>a % b * x</code></span></td>
+<td>2, dann 2 · 2.5</td>
+<td><span style="font-size:1.4em"><code>double</code></span></td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>a / b + a / x</code></span></td>
+<td>3 + 5.6</td>
+<td><span style="font-size:1.4em"><code>double</code></span></td>
+<td style="text-align: right;">8.6</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.4em"><code>b != 0 &amp;&amp; a / b == 3</code></span></td>
+<td>1 und 1</td>
+<td><span style="font-size:1.4em"><code>int</code></span></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Weitergedacht: Welchen Wert hat <code>a &gt; b &gt; 1</code>?</li>
+</ul>
+<aside class="notes">
+<p>Vergleichen Sie zuerst Ihre Typen, dann die Werte. Für jede Zeile gibt es einen halben Punkt für den Typ und einen halben für den Wert.</p>
+<p>Zeile 1: Der Cast steht vor einer Klammer, also wird zuerst in der Klammer gerechnet. Die Nachkommastellen sind weg, bevor die Umwandlung sie retten könnte. Soll 3.5 herauskommen, muss ein Operand umgewandelt werden: <code>(double)a / b</code>. Zeile 2: <code>%</code> und <code>*</code> stehen auf demselben Rang; von links ergibt sich 2, dann 5.0. Wer zuerst <code>b * x</code> rechnet, erhält einen <code>double</code> als rechten Operanden von <code>%</code>, und das ist in C gar nicht erlaubt. Zeile 3 enthält zwei Divisionen, die verschieden ausgeführt werden: links ganzzahlig, rechts als Gleitkommadivision, weil <code>x</code> ein <code>double</code> ist.</p>
+<p>Zeile 4: Beide Seiten sind wahr. Die Reihenfolge ist Absicht, denn wäre <code>b</code> null, verhindert die Kurzschlussauswertung die Division.</p>
+<p>Die Zusatzfrage steht nicht in der Probeklausur. <code>a &gt; b &gt; 1</code> liest sich wie Mathematik, ist es aber nicht: <code>14 &gt; 4</code> ergibt den <code>int</code>-Wert 1, danach steht dort <code>1 &gt; 1</code>, und das ist falsch, also 0. GCC warnt davor mit <code>-Wall</code>. Gemeint war <code>a &gt; b &amp;&amp; b &gt; 1</code>. Alle Werte sind mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-was-ergibt-der-vergleich" class="slide level2">
+<h2>Kurzfrage: Was ergibt der Vergleich?</h2>
+<p><code>5 / 2 * 2.0 == 5.0</code></p>
+<ul>
+<li>A: <code>1</code>, denn 2.5 · 2.0 ist 5.0</li>
+<li>B: <code>0</code>, denn 2 · 2.0 ist 4.0</li>
+<li>C: <code>0</code>, denn <code>double</code>-Werte darf man nicht mit <code>==</code> vergleichen</li>
+<li>D: Fehler beim Übersetzen, denn die Typen sind gemischt</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 3&nbsp;min).</p>
+<p><em>Auflösung:</em> B. Vollständig geklammert lautet der Ausdruck <code>((5 / 2) * 2.0) == 5.0</code>. Die Division <code>5 / 2</code> ist ganzzahlig und ergibt 2, <code>2 * 2.0</code> ist 4.0, und 4.0 ist nicht 5.0. Das Ergebnis des Vergleichs ist der <code>int</code>-Wert 0.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort A überträgt den Typ des ganzen Ausdrucks auf die Division; die 2.0 kommt aber zu spät. Antwort C verwechselt eine Empfehlung mit einer Regel der Sprache. Der Vergleich ist erlaubt und hier sogar verlässlich, weil 4.0 und 5.0 exakt darstellbar sind; vermeiden soll man ihn bei gerundeten Ergebnissen. Antwort D übersieht, dass C gemischte Ausdrücke automatisch umwandelt. Stellt man um, <code>5 * 2.0 / 2 == 5.0</code>, wird von links zuerst 10.0 gerechnet, und der Vergleich ergibt 1. Beide Fassungen sind mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eine-dezimalzahl-als-float" class="slide level2">
+<h2>Eine Dezimalzahl als <code>float</code></h2>
+<p>Beispiel: <span class="math inline">\(-0{,}375\)</span> im 32-Bit-Format</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schritt</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Betrag dual</td>
+<td><span class="math inline">\(0{,}375 = 0{,}25 + 0{,}125 = 0{,}011_2\)</span></td>
+</tr>
+<tr class="even">
+<td>2. Normalisieren</td>
+<td><span class="math inline">\(1{,}1_2 \cdot 2^{-2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>3. Felder</td>
+<td>Vorzeichenbit <span style="font-size:1.4em"><code>1</code></span></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Exponentenfeld <span class="math inline">\(-2 + 127 = 125 = 0111\,1101_2\)</span></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Mantissenfeld <span style="font-size:1.4em"><code>1000…</code></span></td>
+</tr>
+<tr class="even">
+<td>4. Hexadezimal</td>
+<td><span style="font-size:1.4em"><code>1011 1110 1100 0000 …</code></span> = <strong>BEC0 0000</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Komma nach rechts verschoben: Exponent negativ</li>
+</ul>
+<aside class="notes">
+<p>Die Umrechnung verläuft immer in denselben vier Schritten. Die Probeklausur fragt nach einer Zahl mit positivem Exponenten; dieses Beispiel zeigt den anderen Fall, den Sie auf Übungsblatt 12 selbst üben.</p>
+<p>Schritt 1: Den Betrag zerlegen Sie in Zweierpotenzen. Bei kleinen Nachkommateilen geht das schneller als das Multiplikationsverfahren aus Termin 2: 0,375 ist 0,25 plus 0,125, also stehen Einsen an der zweiten und dritten Stelle hinter dem Komma. Schritt 2: Verschieben Sie das Komma, bis genau eine 1 davorsteht. Hier wandert es zwei Stellen nach rechts, der Exponent ist −2.</p>
+<p>Schritt 3: Das Vorzeichenbit ist 1, weil die Zahl negativ ist. Zum Exponenten addieren Sie 127; 125 ist 127 minus 2, im Dualsystem also <code>0111 1111</code> ohne die Zwei: <code>0111 1101</code>. Ins Mantissenfeld kommen nur die Stellen hinter dem Komma, die führende 1 wird nicht gespeichert. Schritt 4: Schreiben Sie die Bits hintereinander und teilen Sie sie von links in Vierergruppen. Das Vorzeichenbit und die ersten drei Bits des Exponentenfelds bilden die erste Gruppe. Seien Sie bei diesem Schritt besonders sorgfältig, denn die Feldgrenzen liegen nicht auf Gruppengrenzen. Das Bitmuster <code>0xBEC00000</code> ist mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-2-b-und-c" class="slide level2">
+<h2>Probeklausur 2 b und c</h2>
+<p><span class="math inline">\(-20{,}25\)</span> im 32-Bit-Format:</p>
+<ul>
+<li><span class="math inline">\(10100{,}01_2 = 1{,}010001_2 \cdot 2^4\)</span></li>
+<li>Vorzeichenbit 1 · Exponentenfeld <span class="math inline">\(4 + 127 = 131 = 1000\,0011_2\)</span> · Mantissenfeld <code>010001000…</code></li>
+<li><code>1100 0001 1010 0010 0000 …</code> = <strong>C1A2 0000</strong></li>
+</ul>
+<p><code>printf("|%6.1f|%03d|\n", x * a, b);</code> ergibt <code>|␣␣35.0|004|</code></p>
+<aside class="notes">
+<p>In b) gibt es einen Punkt je Schritt: Dualzahl, Normalform mit Vorzeichenbit, die beiden Felder, Bitmuster mit Hexadezimalzahl. Prüfen Sie Ihre Lösung Zeile für Zeile. Wer sich in Schritt 1 verrechnet und danach richtig weiterarbeitet, verliert nur diesen einen Punkt. Schreiben Sie deshalb in der Klausur jeden Zwischenschritt auf, auch wenn Sie das Ergebnis im Kopf sehen.</p>
+<p>Typische Fehler sind: die Verschiebung 127 vergessen und <code>0000 0100</code> ins Exponentenfeld schreiben; die führende 1 ins Mantissenfeld übernehmen; von rechts in Vierergruppen teilen, obwohl die hinteren Nullen nicht ausgeschrieben sind; das Vorzeichenbit erst am Ende ergänzen und dadurch alle Gruppen verschieben.</p>
+<p>Teil c) prüft die Umwandlungsangaben. <code>x * a</code> ist 35.0. <code>%6.1f</code> verlangt eine Nachkommastelle und mindestens 6 Zeichen; „35.0“ hat vier, also kommen links zwei Leerzeichen dazu. <code>%03d</code> füllt auf drei Stellen mit Nullen auf. Kennzeichnen Sie Leerzeichen so, wie es die Aufgabe verlangt; sonst ist nicht zu erkennen, ob Sie sie gesehen haben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abläufe-verfolgen" class="slide level2">
+<h2>Abläufe verfolgen</h2>
+<p><strong>Bisher:</strong> Wertetabelle für Schleifen (Termin 4), Stack-Frames (Termin 5), Speicherbilder mit Zeigern (Termin 7)</p>
+<p><strong>Jetzt:</strong> alles von Hand, vollständig und so, dass andere es lesen können</p>
+<aside class="notes">
+<p>Ein Programm zu verfolgen, heißt, die Arbeit des Prozessors von Hand auszuführen. Wer das sicher kann, findet auch Fehler schneller, denn die Abweichung zwischen dem erwarteten und dem tatsächlichen Wert wird in der Tabelle sichtbar. Eine solche Aufgabe ist gut planbar: Sie verlangt keine Idee, sondern Sorgfalt. Wir wiederholen zuerst die Wertetabelle mit der Frage, warum eine Schleife endet, und danach das Speicherbild.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eine-wertetabelle-führen" class="slide level2">
+<h2>Eine Wertetabelle führen</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">20</span><span class="op">,</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="cf">while</span> <span class="op">(</span>n <span class="op">&gt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-3"><a aria-label="3"></a>    n <span class="op">=</span> n <span class="op">/</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    k<span class="op">++;</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Eine Spalte je Variable</li>
+<li>Eine Zeile je Durchlauf, Werte <strong>danach</strong></li>
+<li>Startzeile und letzte Prüfung nicht vergessen</li>
+</ul>
+</div><div class="column" style="width:45%; padding-left:1.2em">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Durchlauf</th>
+<th style="text-align: right;"><code>n</code></th>
+<th style="text-align: right;"><code>k</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.4em"><code>2 &gt; 2</code></span> falsch</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<aside class="notes">
+<p>Drei Regeln machen aus einer Notiz eine nachvollziehbare Lösung. Erstens bekommt jede Variable eine eigene Spalte, auch Hilfsvariablen. Zweitens steht in jeder Zeile der Zustand <em>nach</em> einem Durchlauf. Das ist die Kurzform der Tabelle aus Termin 4: Die Werte vor der Prüfung stehen jeweils in der Zeile darüber, das Ergebnis der Prüfung notieren wir nur beim letzten Mal. Beide Formen sind richtig. Wichtig ist, dass jede Spalte immer denselben Zeitpunkt meint. Drittens beginnt die Tabelle mit den Startwerten und endet mit der Prüfung, die falsch ergibt. An dieser letzten Prüfung entscheidet sich, ob ein Durchlauf zu viel oder zu wenig gezählt wurde.</p>
+<p>Im Beispiel wird <code>n</code> ganzzahlig durch 3 geteilt: 20, 6, 2. Bei <code>n</code> gleich 2 ist <code>n &gt; 2</code> falsch, und die Schleife endet nach zwei Durchläufen. Wer die Grenze als <code>n &gt;= 2</code> liest, zählt drei. Führen Sie die Anweisungen eines Durchlaufs streng in der Reihenfolge des Programms aus; jede Anweisung sieht die Werte, die die vorige hinterlassen hat. Die Werte sind mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-3-die-wertetabelle" class="slide level2">
+<h2>Probeklausur 3: die Wertetabelle</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">84</span><span class="op">,</span> b <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="cf">while</span> <span class="op">(</span>b <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="dt">int</span> r <span class="op">=</span> a <span class="op">%</span> b<span class="op">;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    a <span class="op">=</span> b<span class="op">;</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    b <span class="op">=</span> r<span class="op">;</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="op">}</span></span>
+<span id="cb3-7"><a aria-label="7"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:47%; padding-left:1.2em">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Durchlauf</th>
+<th style="text-align: right;"><code>r</code></th>
+<th style="text-align: right;"><code>a</code></th>
+<th style="text-align: right;"><code>b</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>0 != 0</code></span> falsch</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Ausgabe: <code>6</code></p>
+</div></div>
+<ul>
+<li>Weitergedacht: Was erscheint für <code>a = 17</code> und <code>b = 0</code>?</li>
+</ul>
+<aside class="notes">
+<p>Je richtigem Durchlauf gibt es einen Punkt, für die Ausgabe einen weiteren. Entscheidend ist die Hilfsvariable <code>r</code>. Sie merkt sich den Rest, bevor <code>a</code> überschrieben wird. Wer in der dritten Anweisung noch einmal <code>a % b</code> rechnet, verwendet das schon geänderte <code>a</code> und erhält 0; die Tabelle endet dann nach einem Durchlauf mit der Ausgabe 30. Kommt Ihnen das Muster bekannt vor? Es ist dasselbe wie beim Vertauschen zweier Variablen.</p>
+<p>Die Zusatzfrage prüft, ob Sie die Schleife als kopfgesteuert erkennen. Mit <code>b</code> gleich 0 ist die Bedingung sofort falsch, der Rumpf wird nie ausgeführt, und ausgegeben wird 17. Eine Division durch 0 findet nicht statt, weil <code>a % b</code> im Rumpf steht.</p>
+<p>Der Ausschnitt berechnet den größten gemeinsamen Teiler nach dem Verfahren von Euklid, einem der ältesten bekannten Algorithmen: 84 und 30 haben den größten gemeinsamen Teiler 6. Für die Aufgabe müssen Sie das nicht wissen. Das ist typisch für Aufgaben zum Verfolgen: Es zählt, was dasteht, nicht, was Sie vermuten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-3-b-warum-endet-die-schleife" class="slide level2">
+<h2>Probeklausur 3 b: Warum endet die Schleife?</h2>
+<p>Drei Sätze genügen:</p>
+<ol type="1">
+<li>Die abnehmende Größe ist <code>b</code>, eine ganze Zahl.</li>
+<li>Sie wird nie negativ, denn <code>a % b</code> ist hier mindestens 0.</li>
+<li>Sie sinkt in jedem Durchlauf, denn <code>a % b</code> ist kleiner als <code>b</code>.</li>
+</ol>
+<p>Also ist <code>b</code> nach endlich vielen Durchläufen 0.</p>
+<aside class="notes">
+<p>Die Begründung hat immer denselben Bau, den Sie aus Termin 4 kennen: eine ganzzahlige Größe nennen, zeigen, dass sie nach unten beschränkt ist, und zeigen, dass sie in jedem Durchlauf um mindestens 1 sinkt. Eine solche Größe kann nicht endlos sinken.</p>
+<p>Hier ist die Größe <code>b</code>. Das neue <code>b</code> ist der Rest der Division von <code>a</code> durch das alte <code>b</code>. Bei nicht negativen Zahlen ist ein Rest mindestens 0 und immer kleiner als der Teiler. Damit sind Satz 2 und Satz 3 gezeigt. Die Voraussetzung „nicht negativ“ steht in der Aufgabe und gehört in die Begründung, denn bei negativen Zahlen kann <code>%</code> ein negatives Ergebnis liefern (Termin 2).</p>
+<p><em>Typische Fehler:</em> „Irgendwann wird <code>b</code> null“ wiederholt nur die Behauptung. „In der Tabelle ist es nach drei Durchläufen vorbei“ zeigt es für ein Beispiel, verlangt ist aber jeder Startwert. Und <code>a</code> als abnehmende Größe passt nicht: Für <code>a = 30</code> und <code>b = 84</code> <em>steigt</em> <code>a</code> im ersten Durchlauf auf 84.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-speicherbild-zeichnen" class="slide level2">
+<h2>Ein Speicherbild zeichnen</h2>
+<ol type="1">
+<li>Je aktivem Aufruf ein Kasten mit dem Namen der Funktion</li>
+<li>Parameter und lokale Variablen mit ihren Werten <strong>in diesem Moment</strong> eintragen; <code>?</code> für einen unbestimmten Wert</li>
+<li>Zeiger als Pfeil auf die Variable zeichnen, deren Adresse sie enthalten</li>
+<li>Globale und <code>static</code>-Variablen außerhalb der Funktionskästen</li>
+</ol>
+<p>Arbeiten Sie jede Anweisung am Bild ab: ändern, streichen, neu eintragen.</p>
+<aside class="notes">
+<p>Ein Speicherbild ist eine Momentaufnahme. Lesen Sie deshalb zuerst, welcher Moment verlangt ist: vor oder nach einer bestimmten Zeile, beim ersten oder beim zweiten Aufruf. Zeichnen Sie erst dann.</p>
+<p>Die Regeln fassen die Termine 5 und 7 zusammen. Jeder Aufruf hat einen eigenen Stack-Frame mit eigenen Variablen, auch wenn sie gleich heißen wie die des Aufrufers. Ist der Aufruf beendet, verschwindet sein Kasten. Eine lokale Variable ohne Startwert enthält einen unbestimmten Wert, den wir mit einem Fragezeichen kennzeichnen. Ein Zeiger enthält eine Adresse; weil die Zahl keine Rolle spielt, zeichnen wir einen Pfeil. Er endet an der Variablen, nicht an ihrem Wert und nicht am Kasten der Funktion.</p>
+<p>Praktisch bewährt sich ein Bild mit etwas Platz, an dem Sie jede Anweisung ausführen: Bei <code>*b = a - 1;</code> folgen Sie dem Pfeil, streichen den alten Wert der Zielvariablen und schreiben den neuen daneben. Für die Abgabe muss der letzte Wert eindeutig zu erkennen sein.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-4-a-die-ausgabe" class="slide level2">
+<h2>Probeklausur 4 a: die Ausgabe</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="dt">int</span> mische<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span>b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a aria-label="2"></a>    aufrufe<span class="op">++;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>    a <span class="op">=</span> a <span class="op">+</span> <span class="op">*</span>b<span class="op">;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="op">*</span>b <span class="op">=</span> a <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="cf">return</span> a<span class="op">;</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 12%">
+<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aufruf</th>
+<th style="text-align: center;"><code>a</code></th>
+<th style="text-align: center;"><code>b</code> zeigt auf</th>
+<th>danach</th>
+<th style="text-align: center;">Rückgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>mische(x, &amp;y)</code></span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>y</code> (5)</td>
+<td><code>y</code> = 7</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.4em"><code>mische(y, &amp;x)</code></span></td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>x</code> (3)</td>
+<td><code>x</code> = 9</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ausgabe: <code>3 7 8</code> und <code>9 7 10 2</code></li>
+</ul>
+<aside class="notes">
+<p>In <code>main</code> stehen zu Beginn <code>x = 3</code> und <code>y = 5</code>. Beim ersten Aufruf erhält <code>a</code> eine Kopie von <code>x</code> und <code>b</code> die Adresse von <code>y</code>. <code>a</code> wird 3 + 5 = 8, danach wird über den Zeiger <code>y</code> auf 7 gesetzt, zurückgegeben wird 8. <code>x</code> ist unverändert 3. Die erste Zeile lautet <code>3 7 8</code>.</p>
+<p>Beim zweiten Aufruf sind die Rollen vertauscht: <code>a</code> ist eine Kopie von <code>y</code>, und <code>b</code> zeigt auf <code>x</code>. Hier liegt die Falle der Aufgabe. <code>y</code> ist nicht mehr 5, sondern 7, denn der erste Aufruf hat es verändert. <code>a</code> wird 7 + 3 = 10, <code>x</code> wird 9, zurückgegeben wird 10. Die globale Variable <code>aufrufe</code> hat zwei Aufrufe gezählt. Die zweite Zeile lautet <code>9 7 10 2</code>, mit GCC 13.3 nachgeprüft.</p>
+<p><em>Typische Fehler:</em> im zweiten Aufruf mit dem alten Wert von <code>y</code> rechnen; annehmen, <code>a = a + *b</code> ändere auch <code>x</code>; die Anweisungen vertauschen und <code>*b</code> aus dem alten <code>a</code> berechnen. Eine kleine Tabelle wie auf der Folie schützt vor allen dreien.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-4-b-das-speicherbild" class="slide level2">
+<h2>Probeklausur 4 b: das Speicherbild</h2>
+<p><img data-src="../assets/images/speicherbild_mische.png" style="width:95.0%" alt="Speicherbild beim zweiten Aufruf vor der Rückkehr. Frame von mische: a enthält 10, b enthält einen Zeiger, dessen Pfeil auf x im Frame von main zeigt. Frame von main: x enthält 9, y enthält 7, s enthält 8. Die globale Variable aufrufe mit dem Wert 2 liegt außerhalb beider Frames."></p>
+<p>Zweiter Aufruf, <code>return a;</code> erreicht, aber noch nicht ausgeführt</p>
+<aside class="notes">
+<p>Verlangt ist der Moment, in dem das Programm zum zweiten Mal die markierte Zeile erreicht. Die beiden Anweisungen davor sind ausgeführt: <code>a</code> ist 10, und <code>x</code> ist über den Zeiger schon auf 9 geändert. Die Rückgabe steht noch aus.</p>
+<p>Deshalb ist <code>s</code> in <code>main</code> noch 8, der Rückgabewert des ersten Aufrufs. Die 10 wird erst zugewiesen, wenn die Funktion zurückgekehrt ist. Hier ist Vorsicht nötig. Ebenso wichtig ist der Pfeil: Beim ersten Aufruf zeigte <code>b</code> auf <code>y</code>, beim zweiten auf <code>x</code>. Jeder Aufruf hat seinen eigenen Frame und damit seinen eigenen Zeiger.</p>
+<p>Die Punkte: einer für den Frame von <code>mische</code> mit <code>a</code> = 10, einer für den Pfeil auf <code>x</code>, einer für die drei Werte in <code>main</code>. Die globale Variable <code>aufrufe</code> ist nicht verlangt; in einem der Frames wäre sie falsch. Ob Sie die Frames neben- oder übereinander zeichnen, ist gleichgültig. Das Bild wurde mit dem Debugger <code>gdb</code> nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzfrage-wert-oder-adresse" class="slide level2">
+<h2>Kurzfrage: Wert oder Adresse?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">void</span> f<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>p<span class="op">,</span> <span class="dt">int</span> q<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a aria-label="2"></a>    <span class="op">*</span>p <span class="op">=</span> <span class="op">*</span>p <span class="op">+</span> q<span class="op">;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>    q <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>       <span class="co">// in main</span></span>
+<span id="cb5-7"><a aria-label="7"></a>f<span class="op">(&amp;</span>a<span class="op">,</span> b<span class="op">);</span></span>
+<span id="cb5-8"><a aria-label="8"></a>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">,</span> b<span class="op">);</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>A: <code>2 3</code> · B: <code>5 0</code> · C: <code>5 3</code> · D: <code>2 0</code></li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 2&nbsp;min). Die Frage überträgt Teil 4 c) der Probeklausur auf eine neue Funktion.</p>
+<p><em>Auflösung:</em> C, <code>5 3</code> (mit GCC 13.3 nachgeprüft). Für <code>a</code> wird die Adresse übergeben; <code>*p</code> ist die Variable <code>a</code> selbst, und sie wird 2 + 3 = 5. Für <code>b</code> wird der Wert übergeben; <code>q</code> ist eine Kopie, und <code>q = 0</code> ändert nur diese Kopie.</p>
+<p><em>Typische Fehlvorstellungen:</em> Antwort B nimmt an, dass Änderungen an einem Parameter immer beim Aufrufer ankommen. Antwort A nimmt an, dass sie nie ankommen. Antwort D vertauscht die Rollen. So begründen Sie es in der Klausur in zwei Sätzen: C übergibt Argumente immer als Wert, <code>q</code> ist also eine Kopie von <code>b</code>. Der Wert von <code>p</code> ist die Adresse von <code>a</code>, und über diese Adresse ändert die Funktion das Original.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="funktionen-schreiben-und-testen" class="slide level2">
+<h2>Funktionen schreiben und testen</h2>
+<p><strong>Bisher:</strong> Schleifen, Arrays und Funktionen (Termine 4 bis 6), Suche mit Bedingung (Termin 9), Testfälle (Termin 10)</p>
+<p><strong>Jetzt:</strong> aus einer Spezifikation Schritt für Schritt eine Funktion, ohne Compiler</p>
+<aside class="notes">
+<p>Eine Funktion auf Papier zu schreiben, ist ungewohnt: Kein Compiler findet das fehlende Zeichen, und kein Testlauf zeigt den Fehler. Dafür zählt in der Probeklausur der Aufbau und nicht jedes Semikolon. Dieser Abschnitt zeigt, wie Sie von einer Spezifikation zum Code kommen, ohne auf eine Eingebung zu warten. Danach besprechen wir Aufgabe 5, und Sie wenden das Vorgehen in Übung A auf eine neue Funktion an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="von-der-spezifikation-zum-code" class="slide level2">
+<h2>Von der Spezifikation zum Code</h2>
+<ol type="1">
+<li>Kopf abschreiben, Rückgabewert klären: Was, wenn nichts passt?</li>
+<li>Beispiel von Hand lösen: Was merke ich mir dabei?</li>
+<li>Muster wählen und Startwerte festlegen</li>
+<li>Schleife mit Grenzen schreiben, dann den Rumpf</li>
+<li>Prüfen: das Beispiel und einen Randfall durchspielen</li>
+</ol>
+<aside class="notes">
+<p>Der wichtigste Schritt ist der zweite; überspringen Sie ihn nicht. Lösen Sie das Beispiel aus der Aufgabe von Hand, und beobachten Sie sich dabei. Was müssen Sie sich merken, während Ihr Finger über die Werte wandert? Eine Summe? Den bisher größten Wert? Den Index des Vorgängers? Jede Größe, die Sie sich merken, wird eine Variable. Damit steht der halbe Code.</p>
+<p>Schritt 1 sichert die einfachen Punkte: Der Kopf steht meist in der Aufgabe, und die Spezifikation sagt, was die Funktion liefert, wenn nichts passt, etwa −1 oder 0. Mit diesem Wert beginnt oft schon die Variable für das Ergebnis. Schritt 3 greift auf Muster zurück, die Sie kennen; die nächste Folie stellt sie zusammen.</p>
+<p>Bei Schritt 4 schreiben Sie zuerst die Schleife mit ihren Grenzen und erst dann den Rumpf. Schritt 5 ersetzt den Testlauf: Führen Sie für das Beispiel eine kleine Wertetabelle und prüfen Sie einen Randfall, etwa das leere Array oder den Treffer im letzten Element. Das kostet eine Minute und deckt Grenzfehler auf. Bleiben Sie nicht stecken: In der Probeklausur bringt auch ein richtiger Kopf mit einer richtigen Schleife Punkte.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fünf-muster-für-arrays" class="slide level2">
+<h2>Fünf Muster für Arrays</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gesucht</th>
+<th>Startwert</th>
+<th>Im Rumpf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anzahl, Summe</td>
+<td><span style="font-size:1.4em"><code>k = 0</code></span></td>
+<td><span style="font-size:1.4em"><code>if (Bedingung) { k++; }</code></span></td>
+</tr>
+<tr class="even">
+<td>größte Anzahl</td>
+<td><span style="font-size:1.4em"><code>max = 0</code></span></td>
+<td><span style="font-size:1.4em"><code>if (k &gt; max) { max = k; }</code></span></td>
+</tr>
+<tr class="odd">
+<td>bester Index</td>
+<td><span style="font-size:1.4em"><code>i_best = -1</code></span></td>
+<td><span style="font-size:1.4em"><code>if (i_best == -1 || besser)</code></span></td>
+</tr>
+<tr class="even">
+<td>erster Treffer</td>
+<td>–</td>
+<td><span style="font-size:1.4em"><code>if (Bedingung) { return i; }</code></span></td>
+</tr>
+<tr class="odd">
+<td>Nachbarn</td>
+<td>–</td>
+<td><span style="font-size:1.4em"><code>a[i + 1]</code></span> mit <span style="font-size:1.4em"><code>a[i]</code></span> vergleichen</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Kein Treffer: <code>return -1;</code> steht <em>hinter</em> der Schleife.</li>
+<li>Nachbarn: Schleife nur bis <code>i &lt; n - 1</code></li>
+</ul>
+<aside class="notes">
+<p>Fast jede Funktion über ein Array, die Sie in diesem Kurs geschrieben haben, folgt einem dieser fünf Muster. Schwierigere Aufgaben verbinden zwei davon.</p>
+<p>Das erste stammt aus Termin 6: ein Zähler oder eine Summe, die mit 0 beginnt. Das zweite merkt sich eine größte Anzahl. Sie darf mit 0 beginnen, weil eine Anzahl nie negativ ist; bei Messwerten wäre 0 als Startwert falsch (Termin 6). Das dritte ist die Suche nach dem besten Element, mit −1 für „noch kein Kandidat“ (Termin 9). „Besser“ steht für den Vergleich mit dem bisherigen Kandidaten, etwa <code>a[i] &gt; a[i_best]</code>. Dürfen nur manche Elemente gewinnen, kommt deren Bedingung mit <code>&amp;&amp;</code> davor, und der Teil mit <code>||</code> steht in Klammern: <code>if (gueltig &amp;&amp; (i_best == -1 || besser))</code>. Ohne diese Klammern fasst C <code>gueltig &amp;&amp; i_best == -1</code> zusammen, weil <code>&amp;&amp;</code> stärker bindet als <code>||</code>. Dann kann ein ungültiges Element gewinnen, oder das Programm liest <code>a[-1]</code>.</p>
+<p>Das vierte Muster ist die lineare Suche aus Termin 9: Beim ersten Treffer kehrt die Funktion zurück. Das <code>return -1;</code> steht hinter der Schleife; im <code>else</code>-Zweig beendet es die Suche nach dem ersten Element. Das fünfte vergleicht benachbarte Elemente wie beim steilsten Abschnitt in Termin 6. Weil <code>a[i + 1]</code> gelesen wird, endet die Schleife bei <code>i &lt; n - 1</code>.</p>
+<p>Wer eines dieser Muster erkennt, muss nur noch die Bedingung einsetzen. Aufgabe 5 der Probeklausur verbindet die ersten beiden: Sie zählt die laufende Folge und merkt sich die größte Anzahl. Übung A verbindet zwei andere.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-5-was-merke-ich-mir" class="slide level2">
+<h2>Probeklausur 5: Was merke ich mir?</h2>
+<p><img data-src="../assets/images/laengste_folge.png" style="width:95.0%" alt="Balkendiagramm der acht Messwerte 4,9, 5,2, 5,3, 5,0, 5,1, 5,4, 5,6 und 4,8 V mit einer gestrichelten Grenze bei 5,0 V. Die Werte über der Grenze sind rot. Darunter je Index der Wert von aktuell: 0, 1, 2, 0, 1, 2, 3, 0 und von laengste: 0, 1, 2, 2, 2, 2, 3, 3."></p>
+<ul>
+<li><code>aktuell</code>: Länge der laufenden Folge · <code>laengste</code>: bisher längste</li>
+</ul>
+<aside class="notes">
+<p>Bevor wir Code schreiben, lösen wir das Beispiel von Hand. Gehen Sie die Messwerte von links nach rechts durch und zählen Sie laut mit. Sie merken sich zwei Dinge: wie lang die Folge ist, in der Sie sich gerade befinden, und wie lang die längste war, die Sie bisher gesehen haben. Daraus werden die Variablen <code>aktuell</code> und <code>laengste</code>.</p>
+<p>Die Zeile <code>aktuell</code> steigt bei jedem Wert über der Grenze um 1 und fällt bei jedem anderen auf 0. Der Wert 5,0 bei Index 3 liegt nicht über der Grenze, denn die Spezifikation verlangt „größer als“. Deshalb unterbricht er die Folge. Die Zeile <code>laengste</code> steigt nur, wenn <code>aktuell</code> einen neuen Höchststand erreicht, rot markiert bei den Indizes 1, 2 und 6. Sie sinkt nie.</p>
+<p>Beide Regeln lassen sich jetzt unmittelbar in C schreiben. Wer dieses Bild auch nur als zwei Zahlenreihen auf das Papier bringt, hat die schwierigste Stelle der Aufgabe gelöst und zeigt zugleich seinen Ansatz.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-5-a-der-code" class="slide level2">
+<h2>Probeklausur 5 a: der Code</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">int</span> laengste_folge<span class="op">(</span><span class="dt">const</span> <span class="dt">double</span> u<span class="op">[],</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">double</span> grenze<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a aria-label="2"></a>    <span class="dt">int</span> laengste <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>    <span class="dt">int</span> aktuell <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>             <span class="co">// laufende Folge</span></span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a aria-label="5"></a>        <span class="cf">if</span> <span class="op">(</span>u<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> grenze<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-6"><a aria-label="6"></a>            aktuell<span class="op">++;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>            <span class="cf">if</span> <span class="op">(</span>aktuell <span class="op">&gt;</span> laengste<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-8"><a aria-label="8"></a>                laengste <span class="op">=</span> aktuell<span class="op">;</span></span>
+<span id="cb6-9"><a aria-label="9"></a>            <span class="op">}</span></span>
+<span id="cb6-10"><a aria-label="10"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb6-11"><a aria-label="11"></a>            aktuell <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>         <span class="co">// unterbrochen</span></span>
+<span id="cb6-12"><a aria-label="12"></a>        <span class="op">}</span></span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="op">}</span></span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="cf">return</span> laengste<span class="op">;</span></span>
+<span id="cb6-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>Der Code folgt dem Bild der vorigen Folie Zeile für Zeile. Die sieben Punkte verteilen sich so: Kopf und Rückgabe mit <code>return</code>, Schleife mit richtigen Grenzen, passende Startwerte, der Vergleich mit <code>&gt;</code>, das Verlängern der Folge, das Zurücksetzen auf 0 und das Nachführen des Maximums. Jeder Punkt lässt sich einzeln erreichen.</p>
+<p>Vergleichen Sie Ihre Fassung nicht Zeichen für Zeichen, sondern Punkt für Punkt. Eine <code>while</code>-Schleife ist ebenso richtig. Auch wer das Maximum erst am Ende einer Folge nachführt, kann die volle Punktzahl erreichen, muss es dann aber nach der Schleife noch einmal tun. Warum, zeigt die nächste Folie.</p>
+<p>Prüfen Sie zum Schluss den Randfall <code>n</code> gleich 0: Die Schleife läuft nicht, die Funktion liefert 0. Genau das verlangt die Spezifikation. Wer mit <code>laengste</code> gleich 1 beginnt oder vor der Schleife <code>u[0]</code> liest, scheitert hier. Ein falscher Startwert <code>aktuell = 1</code> fällt dagegen erst auf, wenn die längste Folge am Anfang steht: Für 5,1 · 5,2 · 4,0 · 5,3 ergibt sich dann 3 statt 2. Der Code ist mit GCC 13.3 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fast-richtig-welcher-testfall-findet-den-fehler" class="slide level2">
+<h2>Fast richtig: Welcher Testfall findet den Fehler?</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a aria-label="2"></a>    <span class="cf">if</span> <span class="op">(</span>u<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> grenze<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a aria-label="3"></a>        aktuell<span class="op">++;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb7-5"><a aria-label="5"></a>        <span class="cf">if</span> <span class="op">(</span>aktuell <span class="op">&gt;</span> laengste<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a aria-label="6"></a>            laengste <span class="op">=</span> aktuell<span class="op">;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>        <span class="op">}</span></span>
+<span id="cb7-8"><a aria-label="8"></a>        aktuell <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb7-10"><a aria-label="10"></a><span class="op">}</span></span>
+<span id="cb7-11"><a aria-label="11"></a><span class="cf">return</span> laengste<span class="op">;</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Für das Beispiel der Aufgabe liefert die Schleife 3, also das richtige Ergebnis.</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> zwei Minuten zu zweit: Finden Sie Messwerte, für die diese Fassung ein falsches Ergebnis liefert. Danach Sammeln der Vorschläge.</p>
+<p><em>Auflösung:</em> Das Maximum wird nur im <code>else</code>-Zweig nachgeführt, also nur, wenn eine Folge unterbrochen wird. Endet die längste Folge mit dem letzten Messwert, wird sie nie berücksichtigt. Für 5,1 · 4,0 · 5,2 · 5,3 liefert die Fassung 1 statt 2, für lauter Werte über der Grenze sogar 0. Mit GCC 13.3 nachgeprüft.</p>
+<p>Das Beispiel aus der Aufgabe findet den Fehler nicht, weil es mit 4,8 endet und die Folge davor unterbrochen wird. Ein Beispiel ist eben kein vollständiger Test. Zwei Korrekturen sind möglich: das Nachführen in den <code>if</code>-Zweig verschieben, wie auf der vorigen Folie, oder nach der Schleife noch einmal vergleichen. Merken Sie sich die Frage, die den Fehler aufdeckt: „Was geschieht, wenn das Gesuchte ganz am Ende liegt?“ Sie passt auf fast jede Schleife über ein Array.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-5-b-testfälle-nach-fehlern-wählen" class="slide level2">
+<h2>Probeklausur 5 b: Testfälle nach Fehlern wählen</h2>
+<p>Grenze 5,0 V</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 20%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Messwerte in V</th>
+<th style="text-align: center;">erwartet</th>
+<th>deckt auf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5,1 · 4,0 · 5,2 · 5,3</td>
+<td style="text-align: center;">2</td>
+<td>Folge am Ende vergessen</td>
+</tr>
+<tr class="even">
+<td>5,0 · 4,9</td>
+<td style="text-align: center;">0</td>
+<td><span style="font-size:1.4em"><code>&gt;=</code></span> statt <span style="font-size:1.4em"><code>&gt;</code></span></td>
+</tr>
+<tr class="odd">
+<td>5,1 · 5,2 · 4,0 · 5,3</td>
+<td style="text-align: center;">2</td>
+<td>nur die letzte Folge gezählt</td>
+</tr>
+<tr class="even">
+<td>keine, <span style="font-size:1.4em"><code>n = 0</code></span></td>
+<td style="text-align: center;">0</td>
+<td>Zugriff auf <span style="font-size:1.4em"><code>u[0]</code></span>, <span style="font-size:1.4em"><code>laengste</code></span> beginnt mit 1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Verlangt sind drei: je Testfall Eingabe, erwartetes Ergebnis und Fehler</li>
+</ul>
+<aside class="notes">
+<p>Die Aufgabe verlangt drei Testfälle, von denen jeder einen anderen Fehler aufdeckt; die Folie zeigt vier zur Auswahl. Der bequeme Weg, drei zufällige Messreihen aufzuschreiben, bringt höchstens einen Teil der Punkte. Beginnen Sie bei den Fehlern: Was kann beim Schreiben dieser Funktion schiefgehen? Dann suchen Sie die kleinste Eingabe, bei der dieser Fehler ein anderes Ergebnis liefert als die richtige Fassung.</p>
+<p>Die vier Zeilen entsprechen vier Fragen, die auf fast jede Funktion über ein Array passen: Liegt das Gesuchte am Ende? Liegt ein Wert genau auf der Grenze? Kommt nach dem Gesuchten noch etwas, das es überschreibt? Was geschieht bei einem leeren Array? Die zweite Frage ist die Randwertanalyse aus Termin 10.</p>
+<p>Der erste Testfall deckt nebenbei noch einen weiteren Fehler auf: Wer alle Werte über der Grenze zählt, statt zusammenhängende, erhält 3. <em>Typische Fehler:</em> das erwartete Ergebnis weglassen; mehrere Fälle derselben Art angeben; Messreihen mit zehn Werten wählen, bei denen man das erwartete Ergebnis selbst nicht mehr sicher bestimmt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-ein-sprung-in-der-messreihe" class="slide level2">
+<h2>Übung A: Ein Sprung in der Messreihe</h2>
+<p><strong>Übungsblatt 12, Aufgabe 1</strong> · Bearbeitung 9&nbsp;min · Besprechung 5&nbsp;min</p>
+<p>Gesucht: der erste Messwert, der sich von seinem Vorgänger um mehr als <code>delta</code> unterscheidet, nach oben oder unten</p>
+<ol type="a">
+<li>Die Funktion <code>erster_sprung</code> nach Spezifikation schreiben</li>
+<li>Drei Testfälle angeben, jeder für einen anderen möglichen Fehler</li>
+</ol>
+<p>Ohne Unterlagen, wie in der Klausur. Beginnen Sie mit dem Beispiel.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> 9&nbsp;min Einzelarbeit auf Papier, mit Blick auf die Uhr. Wer nach zwei Minuten keinen Anfang hat, löst das Beispiel von Hand und notiert, was dabei zu merken ist. Die Besprechung (5&nbsp;min) beginnt mit dem Tausch der Blätter: Spielen Sie an der fremden Lösung den Testfall 5,0 · 3,0 mit <code>delta = 1.0</code> durch, erwartet wird 1 (2&nbsp;min). So prüfen Sie fremden Code, wie es Aufgabe 7 verlangt. Danach folgt die gemeinsame Auflösung (3&nbsp;min). Wird die Zeit knapp, entfällt der Tausch.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Die Aufgabe verbindet die Muster „Nachbarn“ und „erster Treffer“. Die Schleife beginnt bei <code>i = 1</code>, vergleicht <code>fabs(u[i] - u[i - 1]) &gt; delta</code> und kehrt beim ersten Treffer mit <code>i</code> zurück. Hinter der Schleife steht <code>return -1;</code>. Für 0 und 1 Messwerte läuft die Schleife nicht, und das Ergebnis −1 ist richtig. Ebenso richtig ist die Schleife der Folie „Fünf Muster für Arrays“: ab 0 bis <code>i &lt; n - 1</code> mit <code>u[i + 1]</code> und <code>u[i]</code>, dann aber mit <code>return i + 1;</code>, denn gefragt ist der hintere der beiden Messwerte.</p>
+<p><em>Typische Fehler:</em> bei <code>i = 0</code> beginnen und <code>u[-1]</code> lesen; den Betrag vergessen und nur Sprünge nach oben finden; <code>return -1;</code> in die Schleife schreiben; das Muster der längsten Folge übertragen, obwohl hier nichts gezählt wird. Der letzte Fehler zeigt den Unterschied zwischen einer gelernten Lösung und einem gelernten Vorgehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fehler-finden" class="slide level2">
+<h2>Fehler finden</h2>
+<p><strong>Bisher:</strong> Fehlerarten und Eingrenzen am laufenden Programm (Termin 10)</p>
+<p><strong>Jetzt:</strong> Fehler in fremdem Code allein durch Lesen finden</p>
+<aside class="notes">
+<p>Beim Debuggen in Termin 10 hatten Sie das Programm vor sich und konnten es ausführen. Auf Papier sehen Sie nur den Quelltext. Umso wichtiger ist eine feste Reihenfolge beim Lesen, denn wer den Code nur überfliegt, sieht, was dort stehen sollte, und nicht, was dasteht. Zuerst lösen wir die Einstiegsfrage auf und ordnen die Fehlerarten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="auflösung-der-einstiegsfrage" class="slide level2">
+<h2>Auflösung der Einstiegsfrage</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th>Fehler</th>
+<th>Beim Übersetzen</th>
+<th>Beim Ausführen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td>Semikolon fehlt</td>
+<td>Fehler, kein Programm</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td><span style="font-size:1.4em"><code>a[10]</code></span> bei 10 Elementen</td>
+<td>GCC: keine Meldung</td>
+<td>undefiniert: unbemerkt, falsch oder Absturz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td><span style="font-size:1.4em"><code>=</code></span> statt <span style="font-size:1.4em"><code>==</code></span></td>
+<td>Warnung mit <span style="font-size:1.4em"><code>-Wall</code></span></td>
+<td>Bedingung <strong>immer falsch</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Ein Programm, das sich übersetzen lässt, ist deshalb noch nicht richtig.</p>
+<aside class="notes">
+<p>Fehler A ist ein Übersetzungsfehler. GCC 13.3 meldet <code>expected ',' or ';' before 'printf'</code>, und zwar für die <em>nächste</em> Zeile, denn erst dort bemerkt der Compiler, dass etwas fehlt. Es entsteht kein ausführbares Programm. Dieser Fehler ist der harmloseste, weil er sich nicht übersehen lässt.</p>
+<p>Fehler B greift hinter das Ende des Arrays. Das ist undefiniertes Verhalten: Der Standard macht keine Aussage darüber, was geschieht. Der Zugriff kann unbemerkt bleiben, eine andere Variable verändern oder das Programm abstürzen lassen. GCC 13.3 übersetzt den Ausschnitt mit <code>-Wall -Wextra</code> ohne Meldung; Clang 18 warnt, weil der Index hier als Zahl im Quelltext steht. Bei einem berechneten Index kann sich niemand darauf verlassen. Übersetzen Sie nur die ersten beiden Zeilen, meldet GCC zwar, dass <code>a</code> nie gelesen wird; mit dem falschen Index hat diese Warnung nichts zu tun.</p>
+<p>Fehler C ist gültiges C. Der Wert einer Zuweisung ist der zugewiesene Wert, hier 0, also falsch. Der Text „leer“ erscheint nie, auch dann nicht, wenn <code>x</code> vorher 0 war wie in unserem Ausschnitt. Mit <code>-Wall</code> weist GCC darauf hin: <code>suggest parentheses around assignment used as truth value</code>; ohne diese Option bleibt der Compiler stumm. Es ist ein Logikfehler, und einen Logikfehler deckt zuverlässig nur ein Testfall mit erwartetem Ergebnis auf.</p>
+<p>Vergleichen Sie mit den Stimmen vom Anfang. Wer dachte, ein übersetztes Programm sei richtig, hat jetzt zwei Gegenbeispiele. Alle Aussagen sind mit GCC 13.3 und Clang 18 nachgeprüft.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fünf-fragen-an-fremden-code" class="slide level2">
+<h2>Fünf Fragen an fremden Code</h2>
+<ol type="1">
+<li>Startwerte: Wert vorhanden, bevor gelesen wird?</li>
+<li>Grenzen: Erster Index, letzter Index, einer zu viel?</li>
+<li>Bedingungen: <code>=</code> oder <code>==</code>, <code>&amp;</code> oder <code>&amp;&amp;</code>, <code>&lt;</code> oder <code>&lt;=</code>, Klammern?</li>
+<li>Typen: Ganzzahldivision? <code>.</code> oder <code>-&gt;</code>? Umwandlungsangabe?</li>
+<li>Rückgabe: <code>return</code> vorhanden? Sonderfälle der Spezifikation?</li>
+</ol>
+<p>Vollständige Antwort: Zeile · Folge · Korrektur</p>
+<aside class="notes">
+<p>Die fünf Fragen richten sich auf Fehler, die Sie aus den Terminen 2 bis 10 kennen. Gehen Sie den Code fünfmal durch, jedes Mal mit einer einzigen Frage. Das klingt langsam, ist bei 15 Zeilen aber in zwei bis drei Minuten erledigt und zuverlässiger, als alles auf einmal zu prüfen.</p>
+<p>Die ersten vier Fragen beantworten Sie am Code. Die fünfte verlangt zusätzlich die Spezifikation: Was soll die Funktion liefern, wenn das Array leer ist oder nichts passt? Ein fehlender Sonderfall steht in keiner Zeile; Sie finden ihn nur, wenn Sie lesen, was die Funktion leisten soll, und dann vergeblich nach der passenden Stelle suchen.</p>
+<p>Eine Antwort hat drei Teile: wo der Fehler steht, was er bewirkt, wie die Zeile richtig lautet. „Zeile 10 ist falsch“ genügt nicht. Bei der Folge genügt ein Satz: „Es wird nie ein Messwert gezählt.“ Nennt die Aufgabe eine Anzahl von Fehlern, hören Sie danach auf zu suchen; wer zusätzlich richtige Stellen für falsch erklärt, verliert Zeit und womöglich Punkte.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-7-vier-fehler" class="slide level2">
+<h2>Probeklausur 7: vier Fehler</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c numberLines number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb8-2"><a aria-label="2"></a>    <span class="dt">double</span> wert<span class="op">;</span>            <span class="co">// in V, 0 bis 5</span></span>
+<span id="cb8-3"><a aria-label="3"></a>    <span class="dt">uint8_t</span> status<span class="op">;</span>         <span class="co">// Bit 3 gesetzt: ungültig</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="op">}</span> Messung<span class="op">;</span></span>
+<span id="cb8-5"><a aria-label="5"></a></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="dt">double</span> mittelwert<span class="op">(</span><span class="dt">const</span> Messung m<span class="op">[],</span> <span class="dt">int</span> n<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="dt">double</span> summe<span class="op">;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="dt">int</span> anzahl <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-10"><a aria-label="10"></a>        <span class="cf">if</span> <span class="op">(</span>m<span class="op">[</span>i<span class="op">].</span>status <span class="op">&amp;</span> <span class="bn">0x08</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-11"><a aria-label="11"></a>            summe <span class="op">=</span> summe <span class="op">+</span> m<span class="op">[</span>i<span class="op">].</span>wert<span class="op">;</span></span>
+<span id="cb8-12"><a aria-label="12"></a>            anzahl<span class="op">++;</span></span>
+<span id="cb8-13"><a aria-label="13"></a>        <span class="op">}</span></span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="op">}</span></span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="cf">return</span> summe <span class="op">/</span> anzahl<span class="op">;</span></span>
+<span id="cb8-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p><em>Ablauf:</em> Fundstellen im Plenum sammeln, zuerst nur die Zeilennummern; bei strittigen Zeilen abstimmen.</p>
+<p>Die Funktion soll den Mittelwert der gültigen Messwerte liefern und −1,0, wenn es keinen gibt. Gehen Sie mit Ihrer Lösung die fünf Fragen durch, bevor Sie weiterblättern.</p>
+<p>Zwei Stellen sehen verdächtig aus, sind aber richtig. Die erste betrifft Zeile 10 und 11: Müsste es nicht <code>-&gt;</code> heißen, weil <code>m</code> ein Array-Parameter und damit ein Zeiger ist? Nein, denn <code>m[i]</code> ist ein Element, also eine Struktur, und dafür gilt der Punkt. Die zweite betrifft Zeile 15: Ist <code>summe / anzahl</code> eine Ganzzahldivision? Nein, <code>summe</code> ist ein <code>double</code>, <code>anzahl</code> wird umgewandelt. Beide Fragen sind berechtigt; die Antwort lautet hier nur anders.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="probeklausur-7-folge-und-korrektur" class="slide level2">
+<h2>Probeklausur 7: Folge und Korrektur</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 33%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Zeile</th>
+<th>Folge</th>
+<th>Korrektur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td>Summe beginnt mit unbestimmtem Wert</td>
+<td><span style="font-size:1.4em"><code>double summe = 0.0;</code></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td>liest <span style="font-size:1.4em"><code>m[n]</code></span> hinter dem Array</td>
+<td><span style="font-size:1.4em"><code>i &lt; n</code></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td><span style="font-size:1.4em"><code>0x08 == 0</code></span> zuerst: Es zählt nie ein Wert</td>
+<td><span style="font-size:1.4em"><code>(m[i].status &amp; 0x08) == 0</code></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">15</td>
+<td>Division durch 0 statt −1,0</td>
+<td>davor den Fall <span style="font-size:1.4em"><code>anzahl == 0</code></span> behandeln</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>GCC warnt vor zwei der vier Fehler. Vor welchen?</li>
+</ul>
+<aside class="notes">
+<p>Zeile 7 beantwortet Frage 1: <code>summe</code> wird in Zeile 11 gelesen, bevor sie einen Wert hat. Zeile 9 beantwortet Frage 2: Bei <code>n</code> Elementen ist <code>n - 1</code> der letzte Index. Zeile 10 ist die Vorrangfalle aus Termin 10. <code>==</code> bindet stärker als <code>&amp;</code>, der Ausdruck bedeutet <code>status &amp; (0x08 == 0)</code>, also <code>status &amp; 0</code>, und das ist immer 0. Die Bedingung ist nie erfüllt, kein Messwert wird gezählt. Zeile 15 beantwortet Frage 5: Die Spezifikation verlangt −1,0, wenn es keinen gültigen Messwert gibt, und dafür fehlt der Code: <code>if (anzahl == 0) { return -1.0; }</code> vor der Division.</p>
+<p>Beachten Sie, wie die Fehler zusammenwirken: Weil Zeile 10 nie zählt, bleibt <code>anzahl</code> immer 0, und in Zeile 15 wird jedes Mal durch 0 geteilt. Beheben Sie nur Zeile 15, liefert die Funktion immer −1,0. Ein Fehler kann einen anderen verdecken.</p>
+<p>GCC 13.3 warnt mit <code>-Wall</code> in Zeile 10 mit <code>suggest parentheses around comparison in operand of '&amp;'</code> und wegen des fehlenden Startwerts mit <code>'summe' is used uninitialized</code>, gemeldet für Zeile 15. Beheben Sie nur Zeile 10, verschwindet auch die zweite Warnung, obwohl der Startwert weiter fehlt. Keine Warnung heißt also nicht, dass kein Fehler da ist. Die Grenze in Zeile 9 und der fehlende Sonderfall bleiben ohnehin ohne Meldung. Je Fehler gibt es einen halben Punkt für die Zeile, einen halben für die Folge und einen für die Korrektur.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-komma-wird-punkt" class="slide level2">
+<h2>Übung B: Komma wird Punkt</h2>
+<p><strong>Übungsblatt 12, Aufgabe 2</strong> · Bearbeitung 6&nbsp;min · Besprechung 4&nbsp;min</p>
+<p>Eine Funktion soll in einem String jedes Komma durch einen Punkt ersetzen und die Ersetzungen zählen. Sie enthält vier Fehler.</p>
+<ol type="a">
+<li>Zeile, Folge und Korrektur zu jedem Fehler</li>
+<li>Wie sieht <code>"3,14"</code> nach dem Aufruf der <strong>fehlerhaften</strong> Funktion aus?</li>
+</ol>
+<p>Gehen Sie nach den fünf Fragen vor.</p>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzelarbeit auf Papier. Notieren Sie neben jedem Fund die Nummer der Frage, mit der Sie ihn entdeckt haben. In der Besprechung nennen Sie zuerst die Frage, dann den Fehler; so wird sichtbar, welche Frage welchen Fehler findet.</p>
+<p><em>Musterlösung:</em> Die vollständige Lösung steht in der Musterlösung des Übungsblatts. <code>anzahl</code> hat keinen Startwert; in der Bedingung steht <code>=</code> statt <code>==</code>; in der Zuweisung steht <code>==</code> statt <code>=</code>; am Ende fehlt <code>return anzahl;</code>. In b) entsteht <code>",,,,"</code>: Die Bedingung weist jedem Zeichen ein Komma zu und ist immer wahr, die Zeile darunter hat keine Wirkung.</p>
+<p><em>Typische Fehler:</em> die Schleifenbedingung <code>s[i] != '\0'</code> für einen Fehler halten, weil keine Länge übergeben wird; sie ist das übliche Muster für Strings aus Termin 6. Bei b) von der Einstiegsfrage auf „immer falsch“ schließen: Dort wurde 0 zugewiesen, hier das Zeichen <code>','</code>, dessen Code nicht 0 ist. Drei der vier Fehler meldet GCC mit <code>-Wall</code>. In der Klausur hilft das nicht, aber es ist ein guter Grund, im Labor jede Warnung zu lesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurz-geprüft-welches-werkzeug-meldet-sich" class="slide level2">
+<h2>Kurz geprüft: Welches Werkzeug meldet sich?</h2>
+<p>Probeklausur, Aufgabe 1</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 18%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Beobachtung</th>
+<th>Werkzeug</th>
+<th>Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>filtre.h: No such file</code></span></td>
+<td>Präprozessor</td>
+<td>Dateiname falsch geschrieben</td>
+</tr>
+<tr class="even">
+<td><span style="font-size:1.4em"><code>expected ',' or ';'</code></span></td>
+<td>Compiler</td>
+<td>Semikolon <em>davor</em> vergessen</td>
+</tr>
+<tr class="odd">
+<td><span style="font-size:1.4em"><code>undefined reference</code></span></td>
+<td>Linker</td>
+<td>Datei oder Definition fehlt</td>
+</tr>
+<tr class="even">
+<td>Mittelwert <span style="font-size:1.4em"><code>2.0</code></span></td>
+<td>keines</td>
+<td>Ganzzahldivision</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Weitergedacht: Was ist neu zu übersetzen, wenn sich nur <code>filter.c</code> ändert?</li>
+</ul>
+<aside class="notes">
+<p><em>Ablauf:</em> Besprochen wird nur, was in der Umfrage am Anfang genannt wurde.</p>
+<p>Diese und die beiden folgenden Folien fassen die übrigen Aufgaben kurz zusammen; ausführlich stehen sie in der Musterlösung.</p>
+<p>Die Zuordnung gelingt, wenn man weiß, was jedes Werkzeug sieht. Der Präprozessor fügt Dateien ein und scheitert, wenn er eine nicht findet. Der Compiler prüft eine einzelne Quelldatei auf gültiges C. Dass <code>filtern</code> irgendwo definiert ist, glaubt er dem Prototyp. Erst der Linker sucht die Definition in allen Objektdateien. Ein falsches Ergebnis meldet niemand, denn kein Werkzeug kennt das richtige.</p>
+<p>Zur Zusatzfrage: Ändert sich nur der Rumpf in <code>filter.c</code>, wird diese Datei neu übersetzt und danach neu gebunden. <code>main.c</code> muss nicht neu übersetzt werden: Es sieht nur <code>filter.h</code>, und die Schnittstelle ist gleich geblieben. Hätten Sie dagegen <code>filter.h</code> geändert, müssten beide Quelldateien neu übersetzt werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurz-geprüft-suchen-und-sortieren" class="slide level2">
+<h2>Kurz geprüft: Suchen und Sortieren</h2>
+<p>Probeklausur, Aufgabe 6: Gesucht ist 33.</p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Schritt</th>
+<th style="text-align: right;"><code>l</code></th>
+<th style="text-align: right;"><code>r</code></th>
+<th style="text-align: right;"><code>m</code></th>
+<th style="text-align: right;"><code>a[m]</code></th>
+<th>Folgerung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">29</td>
+<td>rechts weiter, <span style="font-size:1.4em"><code>l = 6</code></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">46</td>
+<td>links weiter, <span style="font-size:1.4em"><code>r = 7</code></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">33</td>
+<td>gefunden, Index 6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Bubble Sort, 1. Durchlauf: <code>8 3 5 9 4</code> → <code>3 5 8 4 9</code>, drei Vertauschungen</li>
+<li>Weitergedacht, 500 Werte: <span class="math inline">\(2^8 \le 500 &lt; 2^9\)</span>, höchstens <span class="math inline">\(8 + 1 = 9\)</span> Schritte</li>
+</ul>
+<aside class="notes">
+<p>Bei der binären Suche entscheiden zwei Kleinigkeiten. Die Mitte wird abgerundet, im dritten Schritt ist <span class="math inline">\((6 + 7) / 2\)</span> also 6. Und die neue Grenze liegt <em>neben</em> der Mitte, denn <code>a[m]</code> ist schon geprüft. Wer mit <code>l = m</code> weiterrechnet, dreht sich bei zwei verbleibenden Elementen im Kreis.</p>
+<p>Wie viele Schritte höchstens nötig sind, lässt sich ohne Taschenrechner bestimmen, etwa für 500 Werte: Suchen Sie die größte Zweierpotenz, die nicht größer ist als die Anzahl der Elemente, hier <span class="math inline">\(256 = 2^8\)</span>, und addieren Sie 1 zu ihrem Exponenten: <span class="math inline">\(8 + 1 = 9\)</span>. Oder halbieren Sie von Hand und zählen Sie: 500, 250, 125, 62, 31, 15, 7, 3, 1 sind neun Zahlen.</p>
+<p>Bei Bubble Sort wird in jedem Schritt mit dem <em>aktuellen</em> Array weitergearbeitet. Die 8 wandert über 3 und 5, bleibt vor der 9 stehen, und die 9 tauscht mit der 4. Wer nur die Nachbarn im Ausgangsarray vergleicht, kommt auf zwei Vertauschungen. Nach dem ersten Durchlauf steht das größte Element an seinem Platz, der Rest ist noch unsortiert. Wer das fertig sortierte Array angibt, hat die Frage nach dem ersten Durchlauf überlesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurz-geprüft-struktur-und-klasse" class="slide level2">
+<h2>Kurz geprüft: Struktur und Klasse</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="dt">int</span> kapazitaet<span class="op">;</span>         <span class="co">// in mAh</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="dt">int</span> ladung<span class="op">;</span>             <span class="co">// in mAh</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="op">}</span> Akku<span class="op">;</span></span>
+<span id="cb9-5"><a aria-label="5"></a>Akku a <span class="op">=</span> <span class="op">{.</span>kapazitaet <span class="op">=</span> <span class="dv">2000</span><span class="op">,</span> <span class="op">.</span>ladung <span class="op">=</span> <span class="dv">500</span><span class="op">};</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Wie setzt eine Klasse die Regel durch? (Aufgabe 8 b)</p>
+<ul>
+<li><code>private</code>: Niemand außerhalb ändert die Ladung direkt.</li>
+<li>Konstruktor und Methoden prüfen jede Änderung.</li>
+<li>Ohne diese Prüfung genügt <code>private</code> nicht.</li>
+</ul>
+<aside class="notes">
+<p>Teil a) ist eine Schreibübung. Achten Sie auf die Stellung des Namens: Bei <code>typedef struct { … } Akku;</code> steht er <em>hinter</em> der geschweiften Klammer. Einheiten gehören als Kommentar an die Komponenten.</p>
+<p>Teil b) ist die Verständnisfrage aus Termin 11. Eine gute Antwort besteht aus drei Gedanken, und jeder bringt einen Punkt. Der dritte wird leicht vergessen, obwohl die Aufgabe ausdrücklich danach fragt: Eine öffentliche Methode <code>laden(int menge)</code>, die ohne Prüfung addiert, verletzt die Regel genauso wie ein direkter Zugriff. <code>private</code> sorgt nur dafür, dass man nicht das ganze Programm absuchen muss, sondern allein die Klasse.</p>
+<p>Ein Satz mit „weil“ hilft, den Gedanken vollständig aufzuschreiben. „Die Daten sind gekapselt“ benennt den Begriff, erklärt aber nichts.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="minuten-einteilen" class="slide level2">
+<h2>60 Minuten einteilen</h2>
+<ul>
+<li>Zuerst 2&nbsp;min lesen: alle Aufgaben überfliegen, Reihenfolge festlegen</li>
+<li>Mit einer Aufgabe beginnen, die Sie sicher können</li>
+<li>Zeit nach Punkten einteilen; hängen Sie fest: Ansatz notieren, weitergehen</li>
+<li>Zuletzt 3&nbsp;min prüfen: Grenzen, Startwerte, <code>return</code>, Einheiten</li>
+</ul>
+<p>Schreiben Sie auf, was Sie denken: Nur was auf dem Papier steht, kann Punkte bringen.</p>
+<aside class="notes">
+<p>Diese Hinweise sind Empfehlungen, keine Regeln. Probieren Sie sie an der Probeklausur oder an Übungsblatt 12 aus, nicht zum ersten Mal in der Klausur.</p>
+<p>Das Überfliegen am Anfang kostet zwei Minuten und verhindert, dass Sie die leichteste Aufgabe erst am Ende entdecken. Teilen Sie die Zeit nach Punkten ein. In der Probeklausur bleiben nach Lesen und Prüfen 55&nbsp;min für 55 Punkte, also eine Minute je Punkt; in der Klausur rechnen Sie es aus der angegebenen Gesamtpunktzahl aus. Wer an einer Teilaufgabe doppelt so lange sitzt wie geplant, notiert den Ansatz und geht weiter. So bleibt am Ende keine Aufgabe ohne einen ersten Ansatz.</p>
+<p>Beim Prüfen am Ende lohnt es sich, gezielt zu suchen, statt alles noch einmal zu lesen: Schleifengrenzen, Startwerte, ein fehlendes <code>return</code>, <code>=</code> und <code>==</code>, Typen und Einheiten. Es sind die fünf Fragen an fremden Code, diesmal an Ihren eigenen. Und schreiben Sie Zwischenschritte auf. Ein falsches Ergebnis ohne Rechenweg lässt nicht erkennen, was Sie richtig gemacht haben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Aufgabentyp</th>
+<th>Ihr Vorgehen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ausdruck auswerten</td>
+<td>klammern, Typ, Wert</td>
+</tr>
+<tr class="even">
+<td>Dezimalzahl als <code>float</code></td>
+<td>dual, normalisieren, Felder, hexadezimal</td>
+</tr>
+<tr class="odd">
+<td>Ablauf verfolgen</td>
+<td>eine Zeile je Durchlauf, letzte Prüfung</td>
+</tr>
+<tr class="even">
+<td>Speicherbild</td>
+<td>Kasten je Aufruf, Pfeil je Zeiger</td>
+</tr>
+<tr class="odd">
+<td>Funktion schreiben</td>
+<td>Beispiel von Hand: Was merke ich mir?</td>
+</tr>
+<tr class="even">
+<td>Testfälle</td>
+<td>vom Fehler zur kleinsten Eingabe</td>
+</tr>
+<tr class="odd">
+<td>Fehler finden</td>
+<td>fünf Fragen · Zeile, Folge, Korrektur</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Diese Folie ist die Zusammenfassung des Termins und zugleich eine Checkliste für die Vorbereitung. Decken Sie die rechte Spalte ab und schreiben Sie das Vorgehen aus dem Gedächtnis auf. Wo Sie zögern, lohnt sich die nächste Übung.</p>
+<p>Das Vorgehen ersetzt das Wissen nicht. Wer nicht weiß, dass <code>7 / 2</code> in C den Wert 3 hat, dem hilft auch die sauberste Tabelle nicht. Es sorgt aber dafür, dass vorhandenes Wissen unter Zeitdruck abrufbar bleibt und auf dem Papier sichtbar wird.</p>
+<p>Am Anfang des Termins standen drei Fehler. Der erste fiel dem Compiler auf, der zweite vielleicht niemandem, der dritte nur, wer Warnungen liest oder testet. Diese Unterscheidung nehmen Sie über die Klausur hinaus mit: Ein Programm ist nicht richtig, weil es sich übersetzen lässt, sondern weil Sie begründen und prüfen können, dass es tut, was es soll.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-zur-klausur" class="slide level2">
+<h2>Selbststudium bis zur Klausur</h2>
+<ol type="1">
+<li>Selbstauswertung der Probeklausur abschließen: Welcher Aufgabentyp kostet Punkte?</li>
+<li>Die dort genannten Übungsaufgaben <strong>neu bearbeiten</strong>, ohne in die Lösung zu sehen</li>
+<li>Übungsblatt 12, Aufgaben 3 bis 5 (ca. 45&nbsp;min auf Papier)</li>
+<li>Quiz zu Termin 12 in QuizAcademy: sieben gemischte Fragen</li>
+<li>Probeklausur nach einigen Tagen noch einmal, mit Uhr</li>
+</ol>
+<p>Für Labor 12: Vorbereitung im Laborblatt</p>
+<aside class="notes">
+<p>Für die Klausurvorbereitung sind im Kursplan insgesamt etwa 20 Stunden vorgesehen; Probeklausur und Termin 12 sind der Anfang. Verteilen Sie die übrige Zeit auf mehrere Tage und auf die Aufgabentypen, bei denen Ihnen Punkte fehlen. Die Tabelle zur Selbstauswertung nennt zu jeder Aufgabe passende Übungsaufgaben.</p>
+<p>„Neu bearbeiten“ heißt: auf leerem Papier, ohne Blick in die Lösung. Eine Lösung zu lesen und zu nicken, fühlt sich nach Lernen an, prüft aber nichts. Roediger und Karpicke ließen Studierende Sachtexte entweder mehrfach lesen oder nach dem Lesen aus dem Gedächtnis wiedergeben. Fünf Minuten später schnitten die Lesenden besser ab. Nach zwei Tagen und nach einer Woche behielten diejenigen deutlich mehr, die sich selbst geprüft hatten (<em>Psychological Science</em> 17(3), 2006, S. 249–255). Untersucht wurden Texte, keine Programme. Der Gedanke, dass Abrufen mehr bringt als Wiederlesen, passt aber gut zu einer Klausur ohne Hilfsmittel.</p>
+<p>Übungsblatt 12 ergänzt Themen, die in der Probeklausur fehlen: <code>switch</code> und Struktogramm, Strings, das Setzen und Löschen von Bits und Funktionen mit Strukturen. Auch beide zusammen decken nicht den ganzen Stoff ab. Nicht vertreten sind zum Beispiel der Befehlszyklus (Termin 1), <code>scanf</code> (Termin 2), <code>enum</code> und Zustandsfolgen (Termin 8), ein Sortierverfahren als Code (Termin 9) und Makros (Termin 10). Dafür nehmen Sie die Übungsblätter dieser Termine. Das gemischte Quiz ersetzt keine offene Aufgabe, zeigt aber schnell, welche Begriffe noch wackeln. Nutzen Sie KI-Werkzeuge in dieser Phase nach den Kursregeln: erst selbst lösen, dann vergleichen. In der Klausur sind sie nicht erlaubt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick" class="slide level2">
+<h2>Ausblick</h2>
+<ul>
+<li>Labor 12 „The Final Countdown“: Ihre Steuerung fliegt, Sie erklären Ihren Code</li>
+<li>Klausur: 60&nbsp;min, ohne Hilfsmittel</li>
+<li>Informatik II: baut auf diesen Grundlagen auf</li>
+</ul>
+<p><strong>Architektur → Daten → Logik → Schleifen → Funktionen → Arrays → Zeiger → Strukturen → Algorithmen → Qualität → C++ → Wiederholung</strong></p>
+<aside class="notes">
+<p>In Labor 12 werden alle Steuerungen mit Startzuständen getestet, die Sie vorher nicht kennen, und Sie führen das Testatgespräch über Ihren Entwurf. Die Fähigkeiten von heute helfen auch dort: Eine Zeile Ihres Codes an einer Telemetriezeile zu erklären, ist nichts anderes als einen Ablauf zu verfolgen.</p>
+<p>Der rote Faden unten zeigt den ganzen Weg des Kurses. In Termin 1 haben Sie einen Modellrechner mit vier Befehlen von Hand ausgeführt. Heute lesen Sie fremden Code, finden darin Fehler und begründen, warum eine Schleife endet. Dazwischen liegt eine Sonde, die anfangs ungebremst abstürzte und jetzt selbst eine Landezone sucht.</p>
+<p>Offene Fragen, die heute keinen Platz hatten, sammeln wir jetzt. Fragen, die erst bei der Vorbereitung auftauchen, stellen Sie über den Weg, der zu Beginn der Lehrveranstaltung vereinbart wurde. Viel Erfolg in Testat und Klausur.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/informatik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
