@@ -265,7 +265,16 @@ der zentralen Literatur werden ergänzt, sobald deren Auflage festgelegt ist.
 | Debugging | Eingrenzen und Beheben der Ursache eines gefundenen Fehlers, etwa mit Ausgaben („Logging“) oder schrittweiser Ausführung | Fehlersuche | `printf`-Ausgaben, Debugger | L2 (Logging), T10 |
 | Debugger | Werkzeug, das ein Programm an Haltepunkten anhält, schrittweise ausführt und Variablen anzeigt | debugger; Haltepunkt: breakpoint | Übersetzen mit `-g`; `gdb`, `lldb`, VS Code | T10 |
 | Paritätsbit | Zusätzliches Bit, das die Anzahl der Einsen gerade (gerade Parität) oder ungerade macht; erkennt eine ungerade Anzahl gekippter Bits | parity bit | — | T10 (Übungsblatt) |
-| Kapselung | Daten sind nur über definierte Methoden zugänglich, die gültige Zustände (Invarianten) sichern | encapsulation | C++: `class` mit `private` und `public` | T11 |
+| Klasse | Typ, der Daten (Attribute) und die zugehörigen Funktionen (Methoden) zusammenfasst; Bauplan für Objekte. In C++ unterscheiden sich `class` und `struct` nur im voreingestellten Zugriffsrecht | class | C++: `class Netzgeraet { … };` | T11 |
+| Objekt (OOP) | Exemplar einer Klasse mit eigenen Attributwerten; entspricht einer Strukturvariablen in C | Instanz; object, instance | `Netzgeraet labor(30.0);` | T11 |
+| Attribut | Wert, der zu einem Objekt gehört; in C heißt er Komponente einer Struktur | Datenelement; data member | `double u_soll;` in einer Klasse | T11 |
+| Methode | Funktion, die zu einer Klasse gehört und mit den Attributen des Objekts arbeitet, für das sie aufgerufen wird; mit `const` hinter der Parameterliste ändert sie das Objekt nicht | Elementfunktion; member function; Getter und Setter: Methoden zum Lesen bzw. Setzen | `labor.einstellen(12.0)` | T11 |
+| Konstruktor | Besondere Methode mit dem Namen der Klasse und ohne Rückgabetyp; läuft beim Anlegen jedes Objekts und stellt einen gültigen Anfangszustand her | constructor | `Netzgeraet(double hoechstwert)` | T11 |
+| Invariante (Klasse) | Bedingung, die für ein Objekt nach dem Konstruktor und nach jedem Aufruf einer öffentlichen Methode gilt; verwandt mit der Schleifeninvariante (T9) | Klasseninvariante; class invariant | $0 \le u_\text{soll} \le u_\text{max}$ | T11 |
+| Kapselung | Daten sind nur über definierte Methoden zugänglich, die gültige Zustände (Invarianten) sichern. In C durch Konvention, `static` im Modul oder einen unvollständigen Typ nachgebildet | encapsulation | C++: `class` mit `private` und `public` | T11 |
+| Unvollständiger Typ | Strukturtyp, dessen Name im Header steht, dessen Komponenten aber nur die Quelldatei kennt; andere Dateien können nur Zeiger darauf verwenden | incomplete type; opaque type | `typedef struct Netzgeraet Netzgeraet;` | T11 |
+| Vererbung | Beziehung „ist ein“ zwischen Klassen: Eine besondere Klasse übernimmt Attribute und Methoden einer allgemeinen | inheritance | — | T11 (nur Begriff) |
+| Polymorphie | Derselbe Methodenaufruf führt je nach Klasse des Objekts verschiedenen Code aus | polymorphism | — | T11 (nur Begriff) |
 
 In den Tabellen sind die Operatorzeichen für bitweises und logisches ODER nicht
 als Code gesetzt, weil der senkrechte Strich in Markdown-Tabellen als

@@ -1,0 +1,361 @@
+---
+title: "Übungsblatt 11: Klassen und Kapselung"
+subtitle: "Informatik I (T4EIT1002)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 11 „Ausblick OOP (C++)“. Sie üben, eine C-Struktur mit ihren Funktionen in eine C++-Klasse zu übertragen und zu begründen, warum ihre Invariante immer gilt (Aufgabe 1), zu entscheiden, welche Teile einer Simulation verborgen sein sollten (Aufgabe 2), einen Fehler in einer Klasse zu finden und zu beheben (Aufgabe 3) sowie Aussagen über Klassen kurz und genau zu begründen (Aufgabe 4). Die Vertiefung in Aufgabe 5 vergleicht Kapselung in C und in C++.
+
+- **Aufgaben 1 und 2** werden im Termin als Übung A und B bearbeitet und besprochen.
+- **Aufgaben 3 und 4** sind für das Selbststudium bis Termin 12 vorgesehen, zusammen etwa 40 Minuten auf Papier und etwa 10 Minuten zum Prüfen am Rechner. Dazu kommt die Vertiefung Aufgabe 5 mit etwa 20 Minuten.
+
+Bearbeiten Sie alle Aufgaben zuerst auf Papier ohne Rechner. Erst danach dürfen Sie Ihre Lösungen überprüfen, C++-Code mit `g++ -std=c++17 -Wall -Wextra`, C-Code wie bisher mit `gcc -std=c17 -Wall -Wextra`.
+
+**Annahmen für alle Aufgaben:** C++17 bzw. C17; `int` hat 32 Bit. Die nötigen Header sind eingebunden. Bei C++-Code kommt es auf den Aufbau an: Was ist öffentlich, was privat, was prüft welche Methode?
+
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 1: Ein Tank als Klasse (Übung A)
+
+Ein Tank wird in C durch eine Struktur und zwei Funktionen dargestellt:
+
+```c
+typedef struct {
+    int inhalt;       // in l
+    int kapazitaet;   // in l
+} Tank;
+
+// Legt einen vollen Tank an.
+void tank_init(Tank *t, int kapazitaet) {
+    t->kapazitaet = kapazitaet;
+    t->inhalt = kapazitaet;
+}
+
+// Entnimmt menge Liter, höchstens aber den ganzen Inhalt.
+// Rückgabe: die tatsächlich entnommene Menge in l
+int tank_entnehmen(Tank *t, int menge) {
+    if (menge > t->inhalt) {
+        menge = t->inhalt;
+    }
+    t->inhalt = t->inhalt - menge;
+    return menge;
+}
+```
+
+a) Welche Bedingung soll für `inhalt` und `kapazitaet` immer gelten? Der Tank `t` wurde mit `tank_init(&t, 1500);` angelegt. Welche der folgenden Anweisungen verletzt die Bedingung? Jede beginnt mit dem vollen Tank.
+
+    (1) `t.inhalt = t.inhalt - 200;`
+    (2) `t.kapazitaet = 1000;`
+    (3) `tank_entnehmen(&t, 2000);`
+
+b) Schreiben Sie eine C++-Klasse `Tank` mit einem Konstruktor, der einen vollen Tank anlegt, und den Methoden `entnehmen` und `stand`; `stand` liefert den Inhalt. Ist die gewünschte Kapazität negativ, soll der Tank die Kapazität 0 haben.
+
+c) Jemand ruft bei vollem Tank `entnehmen(-50)` auf. Was geschieht, wenn Sie den Rumpf von `tank_entnehmen` unverändert übernehmen? Ergänzen Sie Ihre Methode so, dass die Bedingung aus a) auch dann gilt.
+
+d) Begründen Sie in drei Sätzen, dass der Inhalt Ihres Tanks in keinem Programm negativ werden kann.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Es soll immer $0 \le \text{inhalt} \le \text{kapazitaet}$ gelten; das ist die Invariante.
+
+| Nr. | danach | Bedingung |
+|--|-------------------|---------------|
+| (1) | `inhalt` 1300, `kapazitaet` 1500 | erfüllt |
+| (2) | `inhalt` 1500, `kapazitaet` 1000 | verletzt: mehr Inhalt als Platz |
+| (3) | `inhalt` 0, Rückgabe 1500 | erfüllt |
+
+Anweisung (1) richtet hier keinen Schaden an, umgeht aber die Prüfung. Bei einem Inhalt von 100\ l wäre das Ergebnis negativ.
+
+b) und c)
+
+```cpp
+class Tank {                  // Invariante: 0 <= inhalt <= kapazitaet
+public:
+    Tank(int volumen) {
+        kapazitaet = 0;
+        if (volumen > 0) {
+            kapazitaet = volumen;
+        }
+        inhalt = kapazitaet;
+    }
+    int entnehmen(int menge) {
+        if (menge < 0) {      // Teil c)
+            return 0;
+        }
+        if (menge > inhalt) {
+            menge = inhalt;
+        }
+        inhalt = inhalt - menge;
+        return menge;
+    }
+    int stand() const {
+        return inhalt;
+    }
+private:
+    int inhalt;               // in l
+    int kapazitaet;           // in l
+};
+```
+
+Ohne die Prüfung in c) ist die Bedingung `menge > inhalt` für −50 falsch, und es wird `inhalt = 1500 - (-50)` gerechnet. Der Tank enthält danach 1550\ l bei einer Kapazität von 1500\ l, die Invariante ist verletzt; der Rückgabewert ist −50. Mit der Prüfung bleibt der Inhalt unverändert, und die Methode meldet 0 entnommene Liter. Ob eine negative Menge abgewiesen oder anders behandelt wird, ist eine Entscheidung der Spezifikation; sie muss dort stehen.
+
+d) Nach dem Konstruktor ist `inhalt` gleich `kapazitaet`, und die ist nicht negativ. `entnehmen` zieht nur Mengen ab, die nicht negativ und höchstens so groß wie der Inhalt sind, deshalb bleibt der Inhalt mindestens 0; `stand` ändert nichts. Weil `inhalt` privat ist, gibt es außerhalb der Klasse keine Anweisung, die ihn verändern könnte.
+
+*Typische Fehler:* in a) nur die untere Grenze nennen, dann fällt (2) nicht auf; in b) die Attribute vor `private:` stehen lassen, das Semikolon hinter der Klasse vergessen oder `stand` ohne `const` schreiben (kein Fehler, aber eine verschenkte Zusage); eine Methode `setze_inhalt(int)` ohne Prüfung ergänzen; in d) nur „weil `inhalt` privat ist“ schreiben. Das genügt nicht, wie Teil c) zeigt: Auch eine eigene Methode kann die Invariante verletzen. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
+:::
+
+::: {.content-hidden when-profile="solution"}
+{{< pagebreak >}}
+:::
+
+## Aufgabe 2: Was gehört ins Innere? (Übung B)
+
+Die Simulation des Mars Landers soll eine C++-Klasse `Simulation` werden. Ihre Steuerung und die Anzeige benutzen diese Klasse.
+
+a) Entscheiden Sie für jeden Teil: Darf Code außerhalb der Klasse ihn *lesen*, über eine Methode *ändern* oder *gar nicht* darauf zugreifen? Begründen Sie jede Entscheidung mit einem Stichwort.
+
+| Nr. | Teil der Simulation |
+|--|------------------------------------------------------|
+| (1) | Position und Geschwindigkeit der Sonde |
+| (2) | Treibstoff, intern in Zehntellitern gezählt |
+| (3) | Schubstufe und Neigung |
+| (4) | Geländepunkte |
+| (5) | Zustand des Zufallsgenerators für den Wind |
+| (6) | Hilfsfunktion, die die Geländehöhe an einer beliebigen Stelle berechnet |
+
+b) In der heutigen Engine rechnet die Physik mit einer eigenen, durch `static` verborgenen Kopie des Geländes. Das Array `terrain` ist eine zweite Kopie für Ihre Steuerung, und Ihre Steuerung darf es beschreiben. In einer Steuerung steht versehentlich die folgende Zeile:
+
+    ```c
+    terrain[4].y = 900.0;      // gemeint war: h = terrain[4].y;
+    ```
+
+    In Szenario 0 reicht die Landezone vom Punkt mit Index 4 bis zum Punkt mit Index 5, beide in 100\ m Höhe. Wo liegt der Boden danach für die Physik? Was findet die Geländeanalyse der Steuerung (Labor 6 und 9)? Wie endet der Flug wahrscheinlich?
+
+c) Wie verhindern Sie einen solchen Schreibzugriff in der Klasse `Simulation`? Wie könnte man ihn auch in C verhindern?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Eine mögliche Einteilung; andere sind richtig, wenn die Begründung stimmt.
+
+| Nr. | Zugriff von außen | Begründung |
+|--|--------------|----------------------------------|
+| (1) | lesen | Die Steuerung braucht die Werte. Ändern darf sie nur die Physik, sonst könnte man die Sonde versetzen. |
+| (2) | lesen, in ganzen Litern | Der Tank leert sich nur durch Schub. Dass intern Zehntelliter gezählt werden, geht niemanden etwas an. |
+| (3) | über Methoden ändern, die begrenzen | Das ist die Aufgabe der Steuerung. Invariante: Schubstufe 0 bis 5, Neigung −90 bis 90 Grad. |
+| (4) | lesen | Die Steuerung sucht eine Landezone; verändern darf sie das Gelände nicht. |
+| (5) | gar nicht | Interne Einzelheit. Von außen ist nur der gemessene Wind interessant. |
+| (6) | gar nicht oder lesen | Als Hilfsfunktion privat. Weil auch die Steuerung Geländehöhen braucht, ist eine öffentliche Methode ebenfalls sinnvoll; sie ändert nichts und kann keine Invariante verletzen. |
+
+b) Für die Physik ändert sich nichts, sie rechnet mit ihrer eigenen Kopie; der Boden der Landezone liegt weiter bei 100\ m. Die Geländeanalyse liest dagegen `terrain`. Dort haben die Punkte 4 und 5 jetzt die Höhen 900\ m und 100\ m, der Abschnitt ist nicht mehr eben. In Szenario 0 gibt es keinen anderen ebenen Abschnitt, die Steuerung findet also keine Landezone. Wahrscheinlich bremst sie nie und stürzt ab. Mit der Musterlösung aus Labor 10 meldete ein Versuch `keine Landezone`; die Sonde schlug nach 37,4\ s mit 138,8\ m/s auf (die Zeile stand am Anfang von `student_init`, GCC 13.3). Den Schaden hat die Steuerung selbst, nicht die Simulation: Die Kopie schützt die Engine, aber nicht die Steuerung vor sich selbst.
+
+c) In der Klasse ist das Gelände privat, und eine Methode liefert einzelne Punkte als Kopie, etwa `Point gelaendepunkt(int i) const;`. Eine Zuweisung an diese Kopie lehnt der Compiler ab oder sie bleibt ohne Wirkung auf das Original. In C leistet eine Funktion `Point gelaende_punkt(int i)` in der Engine dasselbe, wenn das Array selbst mit `static` verborgen ist. Eine zweite Möglichkeit ist, der Steuerung nur einen Zeiger auf konstante Punkte zu geben, `extern const Point *terrain;`. Lesen geht dann wie bisher, für die Zeile aus b) meldet GCC 13.3 `assignment of member 'y' in read-only object`.
+
+*Typische Fehler:* in a) für jeden Teil eine Methode zum Setzen vorsehen, dann schützt die Klasse nichts mehr, oder gar keine Methoden zum Lesen, dann ist sie nicht zu gebrauchen; bei (3) die Begrenzung der Steuerung überlassen; in b) annehmen, der wirkliche Boden habe sich verschoben; in c) `private` schreiben und dann einen gewöhnlichen Zeiger auf das Array zurückgeben, denn über ihn ließe sich das Gelände wieder verändern.
+:::
+
+## Aufgabe 3: Eine Klasse für Winkel
+
+Ein Drehtisch meldet seine Stellung in ganzen Grad von 0 bis 359. Nach einer vollen Umdrehung beginnt die Zählung wieder bei 0. Eine Klasse soll das nachbilden:
+
+```cpp
+class Winkel {
+public:
+    Winkel(int start) {
+        grad = 0;
+        drehen(start);
+    }
+    void drehen(int delta) {           // delta in Grad, darf negativ sein
+        grad = (grad + delta) % 360;
+    }
+    int wert() const {
+        return grad;
+    }
+private:
+    int grad;                          // Invariante: 0 <= grad < 360
+};
+```
+
+a) Verfolgen Sie das Programmstück. Welchen Wert liefert `w.wert()` nach jeder der vier Anweisungen?
+
+    ```cpp
+    Winkel w(350);
+    w.drehen(20);
+    w.drehen(-30);
+    w.drehen(720);
+    ```
+
+b) Nach welcher Anweisung ist die Invariante verletzt? Nennen Sie die Ursache. Warum hat `private` das nicht verhindert?
+
+c) Reparieren Sie die Klasse mit einer einzigen Ergänzung. Welchen Wert hat danach ein Objekt, das mit `Winkel v(-90);` angelegt wird, und warum müssen Sie am Konstruktor nichts ändern?
+
+d) Geben Sie vier Testfälle für `drehen` an, die die Grenzen des Bereichs prüfen. Jeder beginnt mit `Winkel t(0);`. Notieren Sie Argument und erwarteten Wert.
+
+e) Welche der folgenden Zeilen lehnt der Compiler ab? Begründen Sie jeweils mit einem Stichwort. `w` ist das Objekt aus Teil a).
+
+    (1) `w.grad = 90;`
+    (2) `int g = w.wert() + 10;`
+    (3) `w.wert() = 90;`
+    (4) `Winkel u;`
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+**Musterlösung Aufgabe 3**
+
+a)
+
+| Anweisung | Rechnung | `w.wert()` |
+|------------|------------------|--:|
+| `Winkel w(350);` | $(0 + 350) \bmod 360$ | 350 |
+| `w.drehen(20);` | $370$, Rest bei Division durch 360 | 10 |
+| `w.drehen(-30);` | $10 - 30 = -20$, Rest $-20$ | −20 |
+| `w.drehen(720);` | $-20 + 720 = 700$, Rest $340$ | 340 |
+
+b) Nach `w.drehen(-30);`: −20 liegt nicht zwischen 0 und 359. Ursache ist der Operator `%`. Bei negativem linkem Operanden ist das Ergebnis in C und C++ nicht positiv, denn die Division schneidet zur Null hin ab: $-20 / 360 = 0$, Rest $-20$ (Termin 2). `private` sperrt nur den Zugriff von außen. Hier verletzt eine eigene Methode die Invariante, und davor schützt die Sprache nicht. Die vierte Anweisung verdeckt den Fehler wieder; wer nur am Ende nachsieht, bemerkt ihn nicht.
+
+c) In `drehen` wird hinter der Zuweisung ergänzt:
+
+```cpp
+        if (grad < 0) {
+            grad = grad + 360;
+        }
+```
+
+Der Rest liegt immer zwischen −359 und 359. Nach der Ergänzung liegt `grad` also zwischen 0 und 359. `Winkel v(-90);` hat den Wert 270. Der Konstruktor ist mit repariert, weil er `drehen` aufruft, statt die Rechnung zu wiederholen. Ebenso richtig ist die eine Zeile `grad = ((grad + delta) % 360 + 360) % 360;`.
+
+d) Zum Beispiel:
+
+| Argument | erwartet | prüft |
+|--:|--:|----------------------|
+| 359 | 359 | letzter Wert vor dem Überlauf |
+| 360 | 0 | volle Umdrehung vorwärts |
+| −1 | 359 | erster Wert unter 0 |
+| −360 | 0 | volle Umdrehung rückwärts, Rest genau 0 |
+
+Der letzte Fall deckt einen naheliegenden Fehler auf: Mit `if (grad <= 0)` statt `if (grad < 0)` ergäbe sich 360. Der zweite Fall leistet das ebenfalls.
+
+e)
+
+| Nr. | Ergebnis | Begründung |
+|--|-------|------------------------------|
+| (1) | abgelehnt | `grad` ist privat |
+| (2) | erlaubt | lesen über eine öffentliche Methode; `g` ist 350 |
+| (3) | abgelehnt | Rückgabewert ist eine Kopie, keine Variable, der man etwas zuweisen kann |
+| (4) | abgelehnt | der einzige Konstruktor verlangt einen Startwert |
+
+*Typische Fehler:* in a) bei −30 mit 340 weiterrechnen, weil man das gewünschte statt des tatsächlichen Verhaltens verfolgt; in b) `private` für wirkungslos halten; in c) nur den Konstruktor reparieren oder den Startwert dort getrennt prüfen; in d) nur positive Winkel testen; in e) bei (3) mit „privat“ begründen, obwohl `wert` öffentlich ist. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
+:::
+
+## Aufgabe 4: Fünf Aussagen zu Klassen
+
+Beurteilen Sie jede Aussage: richtig oder falsch? Begründen Sie in ein bis zwei Sätzen. Ein Beispiel genügt als Begründung, wenn es den Punkt trifft. `Netzgeraet` ist die Klasse aus der Vorlesung mit den privaten Attributen `u_soll` und `u_max`.
+
+a) „In C++ kann eine Struktur (`struct`) keine Methoden und keine privaten Attribute haben.“
+b) „Zwei Objekte derselben Klasse haben dieselben Methoden, aber eigene Attributwerte.“
+c) „Weil `u_soll` privat ist, kann ein Netzgerät niemals einen ungültigen Wert enthalten.“
+d) „Den Fehler `labor.u_soll = 500.0;` bemerkt man in C++ früher als den entsprechenden Fehler in C.“
+e) „Eine Klasse, die für jedes private Attribut eine öffentliche Methode zum Setzen ohne Prüfung anbietet, ist gut gekapselt.“
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Falsch. In C++ unterscheiden sich `struct` und `class` nur in der Voreinstellung: Ohne Angabe sind die Attribute einer `struct` öffentlich, die einer `class` privat. Methoden, Konstruktoren und `private` sind bei beiden erlaubt. In C trifft die Aussage zu.
+
+b) Richtig. Der Code einer Methode ist nur einmal vorhanden und arbeitet mit dem Objekt, für das er aufgerufen wird. Die Attribute hat jedes Objekt für sich: `labor.einstellen(12.0);` ändert an `usb` nichts.
+
+c) Falsch. `private` verhindert nur, dass Code außerhalb der Klasse den Wert ändert. Auch der Konstruktor und alle Methoden müssen die Invariante einhalten; eine Methode, die ungeprüft einen Betrag addiert, kann sie verletzen.
+
+d) Richtig. In C++ ist der Zugriff ein Übersetzungsfehler, der Compiler nennt die Zeile, und es entsteht kein Programm. In C ist dieselbe Zeile gültig; der Logikfehler zeigt sich erst zur Laufzeit und nur, wenn ein Test oder eine Beobachtung ihn aufdeckt.
+
+e) Falsch. Über solche Methoden kann jeder beliebige Werte setzen, nur mit anderer Schreibweise. Kapselung schützt erst, wenn jede ändernde Methode die Invariante erhält; oft braucht es gar keine Methode zum Setzen.
+
+*Typische Fehler:* nur „richtig“ oder „falsch“ ohne Begründung angeben, die Aussage in anderen Worten wiederholen; in a) C und C++ verwechseln; in c) und e) das Schlüsselwort `private` mit der Kapselung gleichsetzen.
+:::
+
+## Aufgabe 5: Einen Zähler in C und C++ kapseln (Vertiefung)
+
+Ein Impulszähler zählt höchstens bis 9999 und bleibt dann stehen. In C ist er als Modul geschrieben:
+
+```c
+// impulse.c
+static int anzahl = 0;
+
+void impuls_zaehlen(void) {
+    if (anzahl < 9999) {
+        anzahl++;
+    }
+}
+
+int impulse_lesen(void) {
+    return anzahl;
+}
+```
+
+a) Ist `anzahl` gekapselt? Prüfen Sie die drei Schritte der Begründung aus der Vorlesung.
+b) Eine Maschine hat drei Drehgeber und braucht drei Zähler. Warum genügt das Modul dafür nicht?
+c) Schreiben Sie eine C++-Klasse `Impulszaehler`, die dasselbe leistet, und legen Sie drei Zähler `x`, `y` und `z` an. Zählen Sie einen Impuls bei `y`.
+d) Wie würden Sie drei Zähler in C ohne Klasse lösen, und welcher der drei Schritte aus a) geht dabei verloren?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Ja. Die Invariante ist $0 \le \text{anzahl} \le 9999$. Erstens beginnt `anzahl` mit 0. Zweitens erhöht `impuls_zaehlen` nur, solange der Wert unter 9999 liegt, und `impulse_lesen` ändert nichts. Drittens ist `anzahl` wegen `static` außerhalb von `impulse.c` nicht erreichbar (Termin 5). Kapselung ist also auch in C möglich.
+
+b) Das Modul hat genau eine Variable `anzahl` und damit einen Zustand für das ganze Programm. Alle drei Drehgeber würden denselben Zähler erhöhen.
+
+c)
+
+```cpp
+class Impulszaehler {         // Invariante: 0 <= anzahl <= 9999
+public:
+    void zaehlen() {
+        if (anzahl < 9999) {
+            anzahl++;
+        }
+    }
+    int lesen() const {
+        return anzahl;
+    }
+private:
+    int anzahl = 0;
+};
+
+Impulszaehler x;
+Impulszaehler y;
+Impulszaehler z;
+y.zaehlen();                  // y steht auf 1, x und z auf 0
+```
+
+Statt des Startwerts beim Attribut ist auch ein Konstruktor `Impulszaehler() { anzahl = 0; }` richtig.
+
+d) Mit einer Struktur `typedef struct { int anzahl; } Impulszaehler;` und Funktionen, die einen Zeiger erhalten, etwa `void impuls_zaehlen(Impulszaehler *z)`. Damit gibt es beliebig viele Zähler. Verloren geht der dritte Schritt: Wer die Struktur kennt, darf `x.anzahl = -5;` schreiben. Auch der erste Schritt ist nicht mehr gesichert, weil jemand die Initialisierung vergessen kann. Verbirgt man den Aufbau der Struktur in der Quelldatei (unvollständiger Typ), ist der dritte Schritt wiederhergestellt, dafür muss das Modul die Zähler selbst bereitstellen.
+
+*Typische Fehler:* in a) `static` mit der gleichnamigen Angabe innerhalb einer Funktion verwechseln; in b) das Modul dreimal einbinden wollen; in c) die Grenze 9999 vergessen. Alle Werte mit GCC 13.3 und Clang 18 nachgeprüft.
+:::
+
+::: {.content-visible when-profile="solution"}
+{{< pagebreak >}}
+
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Geschätzte Zeit |
+|--|-----------|------------------|-------|
+| 1 | Struktur in eine Klasse übertragen; Kapselung begründen | Eine zweite Grenze der Invariante erkennen (a); Lücke durch negative Menge finden (c); vollständige Begründung (d) | 13 min + 7 min Besprechung |
+| 2 | Kapselung auf ein bekanntes Programm anwenden | Zugriff nach Bedarf und Regel festlegen (a); Folgen zweier Kopien durchdenken (b) | 9 min + 6 min Besprechung |
+| 3 | Verhalten eines Objekts verfolgen, Invariante prüfen | Verletzung durch eine eigene Methode mit `%` finden (b); warum eine Reparatur genügt (c) | 25 min + 10 min am Rechner |
+| 4 | Unterschied Struktur und Klasse erklären | Kurze, vollständige Begründung statt Schlagwort | 15 min |
+| 5 | Vertiefung: Kapselung ohne Klassen | Die drei Schritte der Begründung auf C übertragen | 20 min |
+
+Laut Kursplan hat dieser Termin in der Klausur geringes Gewicht; vorgesehen ist eine Verständnisfrage zur Kapselung. Aufgabe 4 übt diese Form, Aufgabe 1 d) die zugehörige Begründung. C++-Code von Hand zu schreiben, verlangt nur Aufgabe 1 b), 3 c) und die Vertiefung. Bewerten Sie dort den Aufbau, nicht die Zeichensetzung.
+
+Aufgabe 1 verwendet bewusst ein anderes Beispiel als die Folien: Der Tank meldet die entnommene Menge und begrenzt sie, das Netzgerät lehnt ab. Wer die Klasse der Folie nur umbenennt, übersieht Teil c). In Aufgabe 2 a) kommt es auf die Begründung an; besonders ergiebig sind vermutlich die Teile, über die sich zwei Personen nicht einig sind. Aufgabe 3 greift das Vorzeichen von `%` aus Termin 2 und die Randwerte aus Termin 10 auf und dient damit zugleich der Klausurwiederholung. Das Selbststudium ist kürzer als bei den übrigen Terminen, weil in dieser Woche die Probeklausur und der Entwurf dazukommen. Anspruch und Zeiten sind Schätzungen und anhand tatsächlicher Bearbeitungen zu kalibrieren.
+:::

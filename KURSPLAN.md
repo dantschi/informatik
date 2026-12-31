@@ -74,9 +74,9 @@ Die Übungsaufgaben in der Vorlesung bereiten auf die Klausur (60 min, ohne Hilf
 | 8 | Structs & Zeiger Teil II | 10 | 10 | 63 | 47 | 5 | 135 |
 | 9 | Algorithmen | 10 | 10 | 61 | 49 | 5 | 135 |
 | 10 | Qualität & Hardwarenähe | 10 | 10 | 66 | 44 | 5 | 135 |
-| 11 | Ausblick OOP (C++) | 10 | 10 | 70 | 35 | 10 | 135 |
+| 11 | Ausblick OOP (C++) | 10 | 10 | 75 | 35 | 5 | 135 |
 | 12 | Wiederholung & Klausurvorbereitung | 10 | 10 | 25 | 80 | 10 | 135 |
-| | **Gesamt** | **125** | **120** | **694** | **586** | **95** | **1620** |
+| | **Gesamt** | **125** | **120** | **699** | **586** | **90** | **1620** |
 
 1620 min entsprechen 36 UE à 45 min. Die Übungsanteile sind bei den Terminen mit typischen Klausuraufgaben (Schleifen verfolgen, Zeiger, Suchen und Sortieren) höher, bei Termin 11 als Ausblick niedriger. Ab Termin 6 umfassen die Folien etwa 35 Inhaltsfolien mit Kurzfragen; dafür ist der Abschluss dort auf 5 min gekürzt und die Besprechung der Übungen etwas knapper.
 
@@ -391,26 +391,30 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 11 – Ausblick OOP (C++)
 
-- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 70 · Übungen 35 · Abschluss 10 min
+- **Materialien:** [Folien](vorlesungen/11_ausblick_cpp.qmd), [Übungsblatt](labs/uebungen/lab_11_ausblick_cpp.qmd), [Quiz](quizacademy/termin_11.csv)
+- **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Theorie 75 · Übungen 35 · Abschluss 5 min
 - **Inhalte:** Klassen und Structs; Kapselung; Ausblick auf Informatik II
-- **Projektbezug:** „Next Level“: Diskussion, wie man die Engine in C++ sicherer kapseln würde
+- **Projektbezug:** „Next Level“: Diskussion, wie man die Engine in C++ sicherer kapseln würde. Ausgangspunkt ist die Engine 2.0 selbst: Zustand als Kopie, begrenzte Stellwerte, `static`; die Lücke ist das beschreibbare Array `terrain[]`. Die Blackbox aus Labor 8 dient als Beispiel für eine Klasse mit Invariante.
 - **Lernziele:** Die Studierenden können
   - den Unterschied zwischen einer C-Struktur und einer C++-Klasse mit privaten Daten und öffentlichen Methoden erklären;
+  - eine kleine Struktur mit ihren Funktionen in eine Klasse übertragen;
   - an einem Beispiel begründen, wie Kapselung ungültige Zustände verhindert.
-- **Einstiegsfrage:** In Ihrem Lander-Programm kann jede Funktion `lander.fuel = -100;` schreiben. Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
-  - Auflösung: Durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention oder unvollständige Typen erreichbar.
-  - Typische Fehlvorstellung: `class` und `struct` seien in C++ grundsätzlich verschieden; tatsächlich unterscheiden sie sich nur im voreingestellten Zugriffsrecht.
+- **Einstiegsfrage:** In Ihrem Lander-Programm kann jede Funktion `sonde.fuel = -100;` schreiben. Wie ließe sich verhindern, dass der Treibstoff jemals negativ wird, und zwar durch die Sprache statt durch Disziplin?
+  - Auflösung: Durch Kapselung: Die Daten sind privat, Änderungen sind nur über öffentliche Methoden möglich, die die Bedingung „Treibstoff nicht negativ“ (Invariante) prüfen. C++-Klassen unterstützen dies mit `private` und `public`; in C ist es nur durch Konvention, `static` im Modul oder unvollständige Typen erreichbar.
+  - Typische Fehlvorstellungen: `class` und `struct` seien in C++ grundsätzlich verschieden; tatsächlich unterscheiden sie sich nur im voreingestellten Zugriffsrecht. Und: `unsigned int` löse das Problem; aus 50 minus 100 wird dann eine Zahl über vier Milliarden.
 - **Theorie mit eingestreuten Übungen:**
-  1. Grundidee der Objektorientierung, Klasse und Objekt, Methoden, `private` und `public`, Konstruktor; Auflösung der Einstiegsfrage (45 min) → Übung A: Struktur und Funktionen eines Tanks in eine C++-Klasse übertragen (Skizze auf Papier) und die Invariante festlegen (20 min)
-  2. Kapselung im Projekt, Ausblick auf Informatik II (25 min) → Übung B: Diskussion: Welche Teile der Engine sollten privat sein? (15 min)
-- **Fachliche Festlegungen:** C++-Standard für Beispiele angeben; Code als Skizze kennzeichnen, sofern er nicht übersetzt wird. Die Inhalte von Informatik II sind anhand des zugehörigen Modulhandbuchs zu ergänzen, das hier nicht vorliegt.
+  1. Von der Struktur zur Klasse: Klasse und Objekt, Attribute, Methoden (mit Lernweg 24 min)
+  2. Kapselung: `private` und `public`, `const`-Methoden, Konstruktor, Begründung der Invariante in drei Schritten (27 min) → Übung A: Struktur und Funktionen eines Tanks in eine C++-Klasse übertragen (Skizze auf Papier) und die Invariante begründen (20 min); danach Auflösung der Einstiegsfrage und Kapselung in C (6 min)
+  3. C++ im Projekt: Blackbox als Klasse, Kapselung in der Engine, `std::string` und `std::vector`, Vererbung als Begriff, Grenzen der Kapselung (18 min) → Übung B: Welche Teile der Engine sollten privat sein? (15 min)
+- **Fachliche Festlegungen:** C++17, übersetzt mit `g++ -std=c++17 -Wall -Wextra`; alle Beispiele sind mit GCC 13.3 und Clang 18 geprüft, die Klasse `Simulation` ist als Entwurfsskizze gekennzeichnet. Labore, Entwurf und die Programmieraufgaben der Klausur bleiben in C. Bevorzugte Begriffe: Attribut (C: Komponente), Methode, Konstruktor, Invariante ([Kursglossar](GLOSSAR.md)). Die Folien nennen keine Inhalte von Informatik II, weil dessen Modulbeschreibung hier nicht vorliegt; sie verweisen auf das Modulhandbuch.
+- **Übungsblatt:** Selbststudium mit Aufgabe 3 (Klasse für Winkel, Vorzeichen von `%`) und 4 (Aussagen begründen), etwa 40 min auf Papier und 10 min am Rechner; Vertiefung 5 (Kapselung in C und C++). Kürzer als sonst, weil die Probeklausur und der Entwurf dazukommen.
 - **Literatur (Gliederung):** Kap. 14 Grundlagen der OOP, Kap. 15 OOP mit C++ (Klassen & Objekte); ergänzend Stroustrup
 - **Prüfungsbezug:** Verständnisfrage zu Kapselung; geringes Gewicht in der Klausur (Annahme).
 
 ### Termin 12 – Wiederholung & Klausurvorbereitung (Ergänzung zur Gliederung)
 
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Wiederholung 25 · Besprechung der Probeklausur und Übungsaufgaben 80 · Abschluss 10 min
-- **Inhalte:** Zentrale Aufgabentypen der Termine 2–10; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
+- **Inhalte:** Zentrale Aufgabentypen der Termine 2–11; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
 - **Lernziele:** Die Studierenden können die Aufgabentypen der Klausur ohne Hilfestellung bearbeiten und ihre Lösungen anhand der Musterlösung selbst beurteilen.
 - **Einstiegsfrage:** Drei kurze Fehlerbilder: ein fehlendes Semikolon, ein Zugriff auf `a[10]` bei einem Array mit 10 Elementen, `if (x = 0)` statt `if (x == 0)`. Welcher Fehler wird beim Übersetzen gemeldet, welcher zeigt sich vielleicht erst zur Laufzeit, welcher womöglich gar nicht als Fehlermeldung?
   - Auflösung: Das fehlende Semikolon ist ein Syntaxfehler und verhindert das Übersetzen. Der Zugriff auf `a[10]` ist undefiniert und kann unbemerkt bleiben oder abstürzen. `if (x = 0)` übersetzt fehlerfrei (GCC warnt mit `-Wall`), die Bedingung ist stets falsch: ein Logikfehler. Nur Tests mit erwarteten Ergebnissen decken solche Fehler zuverlässig auf.
