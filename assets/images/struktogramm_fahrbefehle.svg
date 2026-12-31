@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="212" viewBox="0 0 490 212" font-family="Inter, Helvetica, Arial, sans-serif">
+<style>text { fill: #1D1D1F; font-size: 15px; } .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; } .klein { font-size: 13px; fill: #656D76; } .titel { font-size: 16px; font-weight: 600; } .rot { fill: #E2001A; font-weight: 600; }</style>
+<defs><marker id="spitze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#E2001A"/></marker><marker id="grau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#656D76"/></marker><marker id="erbt" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1 1 L 13 7 L 1 13 z" fill="#FFFFFF" stroke="#656D76" stroke-width="1.4"/></marker></defs>
+<rect width="490" height="212" fill="#FFFFFF"/>
+<text x="30" y="30" text-anchor="start">für i = 0, 1, …, solange befehle[i] nicht das Nullzeichen ist</text>
+<rect x="48" y="44" width="422" height="76" rx="0" fill="#FFFFFF" stroke="#656D76" stroke-width="2" />
+<path d="M 48 44 L 259 120" fill="none" stroke="#656D76" stroke-width="1.5"  />
+<path d="M 470 44 L 259 120" fill="none" stroke="#656D76" stroke-width="1.5"  />
+<text x="259" y="70" text-anchor="middle">befehle[i] == 'V' ?</text>
+<text x="58" y="112" text-anchor="start" class="">ja</text>
+<text x="460" y="112" text-anchor="end" class="">nein</text>
+<rect x="48" y="120" width="211" height="42" rx="0" fill="#FFFFFF" stroke="#656D76" stroke-width="2" />
+<text x="153" y="147" text-anchor="middle" class="">x = x + 2</text>
+<rect x="259" y="120" width="211" height="42" rx="0" fill="#FFFFFF" stroke="#656D76" stroke-width="2" />
+<text x="364" y="147" text-anchor="middle" class="">x = x - 1</text>
+<rect x="48" y="162" width="422" height="42" rx="0" fill="#FFFFFF" stroke="#656D76" stroke-width="2" />
+<text x="259" y="189" text-anchor="middle" class="">schritte = schritte + 1</text>
+<rect x="20" y="8" width="450" height="196" fill="none" stroke="#E2001A" stroke-width="2"/>
+</svg>

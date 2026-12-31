@@ -1,0 +1,818 @@
+---
+title: "Termin 12 · Wiederholung und Klausurvorbereitung"
+subtitle: "Informatik I · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/12_wiederholung_klausurvorbereitung.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/12_wiederholung_klausurvorbereitung.qmd
+#           --profile handout --to pdf
+# Probeklausur (vorab bearbeitet): labs/probeklausur.qmd
+# Übungsblatt: labs/uebungen/lab_12_wiederholung.qmd
+# Quiz zu Termin 11 (Beginn dieses Termins): quizacademy/termin_11.csv
+# Gemischtes Quiz zur Selbstkontrolle:       quizacademy/termin_12.csv
+# Labor:       labs/lab_12_testat.qmd
+format: revealjs
+---
+
+## Drei Fehler: Wer bemerkt sie?
+
+```c
+// A
+int h = 2700
+printf("%d\n", h);
+
+// B
+int a[10] = {0};
+a[10] = 7;
+printf("%d\n", a[0]);
+
+// C
+int x = 0;
+if (x = 0) { printf("leer\n"); }
+```
+
+- Welcher wird beim Übersetzen gemeldet? Welcher zeigt sich vielleicht erst beim Ausführen? Welcher womöglich gar nicht?
+
+::: notes
+*Ablauf:* Der Termin beginnt vor dieser Folie mit dem Wiederholungsquiz zu Termin 11 in QuizAcademy (10\ min, kurze Besprechung häufiger Fehler). Danach folgt diese Einstiegsfrage: zwei Minuten Einzelarbeit, dann Austausch mit der Nachbarin oder dem Nachbarn und eine Abstimmung je Fehler. Die Zahl der Stimmen je Antwort an der Tafel festhalten. Noch nicht auflösen; die Auflösung folgt im Abschnitt „Fehler finden“.
+
+Alle drei Ausschnitte stehen in einem sonst richtigen Programm. In A fehlt ein Semikolon. In B hat das Array zehn Elemente, beschrieben wird das Element mit dem Index 10. In C soll geprüft werden, ob `x` null ist. Fragen Sie nicht nur, *ob* ein Fehler auffällt, sondern *wem*: dem Compiler, dem Betriebssystem, einer Testperson oder niemandem.
+
+Erwartbar ist die Fehlvorstellung, dass richtig sei, was der Compiler ohne Meldung übersetzt. Der Vergleich der Stimmen nach der Auflösung zeigt, wie sicher die Gruppe Fehlerarten unterscheidet, und das ist eine der Fähigkeiten, die heute geübt werden.
+:::
+
+## Lernweg heute
+
+| Abschnitt | Aufgabe der Probeklausur | Übung |
+|------|-------|---|
+| Ausdrücke und Zahlen | 2 | |
+| Abläufe verfolgen | 3, 4 | |
+| Funktionen schreiben und testen | 5 | A |
+| Fehler finden | 7 | B |
+| Kurz geprüft | 1, 6, 8 | |
+
+Jeder Abschnitt: erst das Vorgehen, dann die Aufgabe, dann die typischen Fehler
+
+::: notes
+Heute gibt es keinen neuen Stoff. Sie haben die Probeklausur im Selbststudium bearbeitet, und wir gehen sie nach Aufgabentypen durch. In jedem Abschnitt wiederholen wir zuerst ein Vorgehen, das Sie auf jede Aufgabe dieses Typs anwenden können. Danach besprechen wir die Aufgabe und die Fehler, die dabei naheliegen. In den beiden größten Abschnitten folgt eine neue Aufgabe vom selben Typ, damit Sie sehen, ob das Vorgehen trägt.
+
+Nehmen Sie Ihre eigene Lösung zur Hand und korrigieren Sie mit. Tragen Sie die Punkte in die Tabelle zur Selbstauswertung auf der letzten Seite der Probeklausur ein. Wichtiger als die Summe ist, bei welchem Aufgabentyp Punkte fehlen.
+
+*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg mit Lernzielen und Umfrage 5, Ausdrücke und Zahlen 19, Abläufe verfolgen 19, Funktionen schreiben und testen 33 (davon Übung A 14), Fehler finden 22 (davon Übung B 10), Kurz geprüft 7, Abschluss 10\ min. Von den 100\ min der fünf Abschnitte entfallen etwa 20\ min auf das Vorgehen (mit Lernweg und Umfrage 25\ min) und 80\ min auf Besprechung und Übungen. *Zeitreserve:* Die drei Folien „Kurz geprüft“ lassen sich an die Musterlösung verweisen; von den Kurzfragen genügt eine. Kürzen Sie nicht die Übungen A und B.
+:::
+
+## Termin 12: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- typische Aufgabentypen mit einem festen Vorgehen und ohne Hilfsmittel bearbeiten,
+- Ihre eigene Lösung mit einer Musterlösung vergleichen und Fehler ihrer Ursache zuordnen,
+- aus Ihren Ergebnissen ableiten, was Sie bis zur Klausur noch üben.
+
+::: notes
+Das erste Lernziel ist das naheliegende: Ein festes Vorgehen hilft, wenn die Zeit knapp ist. Wer bei einem Ausdruck immer zuerst die Typen notiert, übersieht die Ganzzahldivision auch unter Druck seltener.
+
+Das zweite Lernziel ist schwieriger, als es klingt. Beim Vergleich mit einer Musterlösung ist die Versuchung groß, einen Fehler als Flüchtigkeit abzuhaken. Fragen Sie bei jedem Fehler nach der Ursache: Habe ich eine Regel nicht gekannt, sie gekannt und nicht angewendet, oder habe ich die Aufgabe falsch gelesen? Nur die erste Ursache behebt man durch Nachlesen, die zweite durch Üben, die dritte durch langsameres Lesen.
+
+Das dritte Lernziel führt über den heutigen Tag hinaus. Für die Klausurvorbereitung sind im Kursplan etwa 20 Stunden vorgesehen, die Probeklausur eingeschlossen. Am Ende dieses Termins sollen Sie wissen, wofür Sie die verbleibende Zeit verwenden.
+:::
+
+## Wo haben Sie gezögert?
+
+| Nr. | Aufgabe | Punkte |
+|:-:|---------|--:|
+| 1 | Vom Quelltext zum Programm | 4 |
+| 2 | Ausdrücke und Zahlen | 9 |
+| 3 | Einen Ablauf verfolgen | 6 |
+| 4 | Funktionen und Zeiger | 8 |
+| 5 | Eine Funktion schreiben und testen | 10 |
+| 6 | Suchen und Sortieren | 5 |
+| 7 | Fehler finden | 8 |
+| 8 | Strukturen und Klassen | 5 |
+
+::: notes
+*Umfrage (etwa 2\ min):* Lassen Sie je Aufgabe die Hände heben: „Bei welchen Aufgaben haben Sie gezögert oder nicht weitergewusst?“ Notieren Sie die Zahlen. Fragen Sie außerdem, bei wem die Zeit nicht gereicht hat und welche Aufgabe dann fehlte. Gewichten Sie die Besprechung danach. Wer die Probeklausur nicht bearbeitet hat, arbeitet heute mit der Studierendenfassung mit und holt sie im Selbststudium nach.
+
+Zur Einordnung: Die Klausur dauert 60\ min und wird ohne Hilfsmittel geschrieben; das steht fest. Aufgaben, Punkte und Themen der Probeklausur sind dagegen ein Beispiel. In der Klausur können andere Themen vorkommen und die Punkte anders verteilt sein. Aus der Probeklausur lässt sich nicht schließen, dass Strings, `switch` oder das Setzen von Bits nicht gefragt werden, nur weil sie dort fehlen. Übungsblatt 12 ergänzt diese drei Themen.
+:::
+
+## Ausdrücke und Zahlen
+
+**Bisher:** Regeln für Typen (Termin 2), Vergleiche (Termin 3) und Bits (Termin 10), jede für sich
+
+**Jetzt:** ein Vorgehen für jeden Ausdruck: klammern, Typ bestimmen, rechnen
+
+::: notes
+Die Regeln für Ausdrücke haben Sie in drei verschiedenen Terminen gelernt: Arithmetik und Umwandlungen in Termin 2, Vergleiche und logische Operatoren in Termin 3, Bitoperatoren in Termin 10. In einer Klausuraufgabe stehen sie nebeneinander. Dieser Abschnitt fasst sie zu einem einzigen Vorgehen zusammen und wiederholt danach die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754.
+:::
+
+## Erst der Typ, dann der Wert
+
+`c / d * x + c % d` mit `int c = 7, d = 2;` und `double x = 1.5;`
+
+1. Klammern setzen: `((c / d) * x) + (c % d)`
+2. Von innen nach außen zu jedem Teil **Typ und Wert** notieren:
+
+| Teil | Typ | Wert |
+|------|------|--:|
+| [`c / d`]{style="font-size:1.5em"} | [`int`]{style="font-size:1.5em"} | 3 |
+| [`(c / d) * x`]{style="font-size:1.5em"} | [`double`]{style="font-size:1.5em"} | 4.5 |
+| [`c % d`]{style="font-size:1.5em"} | [`int`]{style="font-size:1.5em"} | 1 |
+| Summe | [`double`]{style="font-size:1.5em"} | 5.5 |
+
+::: notes
+Das Vorgehen kennen Sie aus Termin 2, hier noch einmal in zwei Schritten. Zuerst setzen Sie gedanklich alle Klammern. Punkt vor Strich ergibt zwei Teile, die addiert werden; innerhalb des ersten Teils haben `/` und `*` denselben Vorrang und werden von links zusammengefasst.
+
+Danach gehen Sie von innen nach außen und schreiben zu jedem Teil den Typ *vor* den Wert. Der Typ entscheidet, wie gerechnet wird: `c / d` hat zwei `int`-Operanden, also ist es eine Ganzzahldivision mit dem Ergebnis 3. Dass danach mit einem `double` multipliziert wird, ändert daran nichts mehr. Erst im zweiten Schritt wird die 3 zu 3.0, das Ergebnis ist 4.5. Die Summe aus `double` und `int` ist wieder ein `double`.
+
+Diese kleine Tabelle kostet eine halbe Minute. Sie macht Ihren Weg sichtbar, auch wenn am Ende ein Rechenfehler passiert, und sie verhindert den häufigen Fehler, den Typ des ganzen Ausdrucks auf jeden Teil zu übertragen. Der Wert 5.5 ist mit GCC 13.3 nachgeprüft.
+:::
+
+## Wer bindet stärker?
+
+| Rang | Operatoren | Merkhilfe |
+|:-:|----------|------|
+| 1 | [`!`  `~`  `-x`  `*p`  `&x`  `(double)`]{style="font-size:1.4em"} | einstellig zuerst |
+| 2 | [`*`  `/`  `%`]{style="font-size:1.4em"} dann [`+`  `-`]{style="font-size:1.4em"} | Punkt vor Strich |
+| 3 | [`<<`  `>>`]{style="font-size:1.4em"} | schieben |
+| 4 | [`<`  `<=`  `>`  `>=`]{style="font-size:1.4em"} dann [`==`  `!=`]{style="font-size:1.4em"} | vergleichen |
+| 5 | [`&`]{style="font-size:1.4em"} dann [`^`]{style="font-size:1.4em"} dann [`|`]{style="font-size:1.4em"} | **schwächer** als [`==`]{style="font-size:1.4em"} |
+| 6 | [`&&`]{style="font-size:1.4em"} dann [`||`]{style="font-size:1.4em"} | verknüpfen |
+| 7 | [`=`  `+=`  `|=`  `&=`]{style="font-size:1.4em"} | zuweisen zuletzt |
+
+::: notes
+Die Tabelle fasst die Vorrangregeln aus den Terminen 2, 3 und 10 zusammen, vom stärksten zum schwächsten Rang. Noch vor Rang 1 stehen der Zugriff mit eckigen Klammern, der Punkt und der Pfeil sowie das nachgestellte `++`; `*p.wert` bedeutet deshalb nicht dasselbe wie `(*p).wert`. Steht in einer Zeile „dann“, binden die Operatoren davor stärker als die dahinter: `4 | 1 & 2` bedeutet `4 | (1 & 2)`. Gleich starke Operatoren werden von links nach rechts zusammengefasst; Ausnahmen sind Zeile 1 und Zeile 7, dort geht es von rechts nach links.
+
+Prägen Sie sich besonders Rang 5 ein. Dass `&` schwächer bindet als `==`, widerspricht der Erwartung, und eine Aufgabe der Probeklausur hängt genau daran. Die Stellung von `&` hat historische Gründe: In den ersten Versionen von C übernahm `&` auch die Rolle von `&&`.
+
+Hilfsmittel sind in der Klausur nicht erlaubt. Sie müssen die Tabelle aber nicht Zeile für Zeile auswendig lernen; es genügt die Reihenfolge „einstellig, rechnen, schieben, vergleichen, Bits, verknüpfen, zuweisen“. In eigenem Code setzen Sie im Zweifel Klammern; beim Lesen fremder Ausdrücke brauchen Sie die Reihenfolge.
+:::
+
+## Probeklausur 2 a: vier Ausdrücke
+
+`int a = 14, b = 4;` und `double x = 2.5;`
+
+| Ausdruck | Zwischenschritt | Typ | Wert |
+|---------|------|--|--:|
+| [`(double)(a / b)`]{style="font-size:1.4em"} | Klammer zuerst: 3 | [`double`]{style="font-size:1.4em"} | 3.0 |
+| [`a % b * x`]{style="font-size:1.4em"} | 2, dann 2 · 2.5 | [`double`]{style="font-size:1.4em"} | 5.0 |
+| [`a / b + a / x`]{style="font-size:1.4em"} | 3 + 5.6 | [`double`]{style="font-size:1.4em"} | 8.6 |
+| [`b != 0 && a / b == 3`]{style="font-size:1.4em"} | 1 und 1 | [`int`]{style="font-size:1.4em"} | 1 |
+
+- Weitergedacht: Welchen Wert hat `a > b > 1`?
+
+::: notes
+Vergleichen Sie zuerst Ihre Typen, dann die Werte. Für jede Zeile gibt es einen halben Punkt für den Typ und einen halben für den Wert.
+
+Zeile 1: Der Cast steht vor einer Klammer, also wird zuerst in der Klammer gerechnet. Die Nachkommastellen sind weg, bevor die Umwandlung sie retten könnte. Soll 3.5 herauskommen, muss ein Operand umgewandelt werden: `(double)a / b`. Zeile 2: `%` und `*` stehen auf demselben Rang; von links ergibt sich 2, dann 5.0. Wer zuerst `b * x` rechnet, erhält einen `double` als rechten Operanden von `%`, und das ist in C gar nicht erlaubt. Zeile 3 enthält zwei Divisionen, die verschieden ausgeführt werden: links ganzzahlig, rechts als Gleitkommadivision, weil `x` ein `double` ist.
+
+Zeile 4: Beide Seiten sind wahr. Die Reihenfolge ist Absicht, denn wäre `b` null, verhindert die Kurzschlussauswertung die Division.
+
+Die Zusatzfrage steht nicht in der Probeklausur. `a > b > 1` liest sich wie Mathematik, ist es aber nicht: `14 > 4` ergibt den `int`-Wert 1, danach steht dort `1 > 1`, und das ist falsch, also 0. GCC warnt davor mit `-Wall`. Gemeint war `a > b && b > 1`. Alle Werte sind mit GCC 13.3 nachgeprüft.
+:::
+
+## Kurzfrage: Was ergibt der Vergleich?
+
+`5 / 2 * 2.0 == 5.0`
+
+- A: `1`, denn 2.5 · 2.0 ist 5.0
+- B: `0`, denn 2 · 2.0 ist 4.0
+- C: `0`, denn `double`-Werte darf man nicht mit `==` vergleichen
+- D: Fehler beim Übersetzen, denn die Typen sind gemischt
+
+::: notes
+*Ablauf:* eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 3\ min).
+
+*Auflösung:* B. Vollständig geklammert lautet der Ausdruck `((5 / 2) * 2.0) == 5.0`. Die Division `5 / 2` ist ganzzahlig und ergibt 2, `2 * 2.0` ist 4.0, und 4.0 ist nicht 5.0. Das Ergebnis des Vergleichs ist der `int`-Wert 0.
+
+*Typische Fehlvorstellungen:* Antwort A überträgt den Typ des ganzen Ausdrucks auf die Division; die 2.0 kommt aber zu spät. Antwort C verwechselt eine Empfehlung mit einer Regel der Sprache. Der Vergleich ist erlaubt und hier sogar verlässlich, weil 4.0 und 5.0 exakt darstellbar sind; vermeiden soll man ihn bei gerundeten Ergebnissen. Antwort D übersieht, dass C gemischte Ausdrücke automatisch umwandelt. Stellt man um, `5 * 2.0 / 2 == 5.0`, wird von links zuerst 10.0 gerechnet, und der Vergleich ergibt 1. Beide Fassungen sind mit GCC 13.3 nachgeprüft.
+:::
+
+## Eine Dezimalzahl als `float`
+
+Beispiel: $-0{,}375$ im 32-Bit-Format
+
+| Schritt | Ergebnis |
+|----|---------|
+| 1. Betrag dual | $0{,}375 = 0{,}25 + 0{,}125 = 0{,}011_2$ |
+| 2. Normalisieren | $1{,}1_2 \cdot 2^{-2}$ |
+| 3. Felder | Vorzeichenbit [`1`]{style="font-size:1.4em"} |
+| | Exponentenfeld $-2 + 127 = 125 = 0111\,1101_2$ |
+| | Mantissenfeld [`1000…`]{style="font-size:1.4em"} |
+| 4. Hexadezimal | [`1011 1110 1100 0000 …`]{style="font-size:1.4em"} = **BEC0 0000** |
+
+- Komma nach rechts verschoben: Exponent negativ
+
+::: notes
+Die Umrechnung verläuft immer in denselben vier Schritten. Die Probeklausur fragt nach einer Zahl mit positivem Exponenten; dieses Beispiel zeigt den anderen Fall, den Sie auf Übungsblatt 12 selbst üben.
+
+Schritt 1: Den Betrag zerlegen Sie in Zweierpotenzen. Bei kleinen Nachkommateilen geht das schneller als das Multiplikationsverfahren aus Termin 2: 0,375 ist 0,25 plus 0,125, also stehen Einsen an der zweiten und dritten Stelle hinter dem Komma. Schritt 2: Verschieben Sie das Komma, bis genau eine 1 davorsteht. Hier wandert es zwei Stellen nach rechts, der Exponent ist −2.
+
+Schritt 3: Das Vorzeichenbit ist 1, weil die Zahl negativ ist. Zum Exponenten addieren Sie 127; 125 ist 127 minus 2, im Dualsystem also `0111 1111` ohne die Zwei: `0111 1101`. Ins Mantissenfeld kommen nur die Stellen hinter dem Komma, die führende 1 wird nicht gespeichert. Schritt 4: Schreiben Sie die Bits hintereinander und teilen Sie sie von links in Vierergruppen. Das Vorzeichenbit und die ersten drei Bits des Exponentenfelds bilden die erste Gruppe. Seien Sie bei diesem Schritt besonders sorgfältig, denn die Feldgrenzen liegen nicht auf Gruppengrenzen. Das Bitmuster `0xBEC00000` ist mit GCC 13.3 nachgeprüft.
+:::
+
+## Probeklausur 2 b und c
+
+$-20{,}25$ im 32-Bit-Format:
+
+- $10100{,}01_2 = 1{,}010001_2 \cdot 2^4$
+- Vorzeichenbit 1 · Exponentenfeld $4 + 127 = 131 = 1000\,0011_2$ · Mantissenfeld `010001000…`
+- `1100 0001 1010 0010 0000 …` = **C1A2 0000**
+
+`printf("|%6.1f|%03d|\n", x * a, b);` ergibt `|␣␣35.0|004|`
+
+::: notes
+In b) gibt es einen Punkt je Schritt: Dualzahl, Normalform mit Vorzeichenbit, die beiden Felder, Bitmuster mit Hexadezimalzahl. Prüfen Sie Ihre Lösung Zeile für Zeile. Wer sich in Schritt 1 verrechnet und danach richtig weiterarbeitet, verliert nur diesen einen Punkt. Schreiben Sie deshalb in der Klausur jeden Zwischenschritt auf, auch wenn Sie das Ergebnis im Kopf sehen.
+
+Typische Fehler sind: die Verschiebung 127 vergessen und `0000 0100` ins Exponentenfeld schreiben; die führende 1 ins Mantissenfeld übernehmen; von rechts in Vierergruppen teilen, obwohl die hinteren Nullen nicht ausgeschrieben sind; das Vorzeichenbit erst am Ende ergänzen und dadurch alle Gruppen verschieben.
+
+Teil c) prüft die Umwandlungsangaben. `x * a` ist 35.0. `%6.1f` verlangt eine Nachkommastelle und mindestens 6 Zeichen; „35.0“ hat vier, also kommen links zwei Leerzeichen dazu. `%03d` füllt auf drei Stellen mit Nullen auf. Kennzeichnen Sie Leerzeichen so, wie es die Aufgabe verlangt; sonst ist nicht zu erkennen, ob Sie sie gesehen haben.
+:::
+
+## Abläufe verfolgen
+
+**Bisher:** Wertetabelle für Schleifen (Termin 4), Stack-Frames (Termin 5), Speicherbilder mit Zeigern (Termin 7)
+
+**Jetzt:** alles von Hand, vollständig und so, dass andere es lesen können
+
+::: notes
+Ein Programm zu verfolgen, heißt, die Arbeit des Prozessors von Hand auszuführen. Wer das sicher kann, findet auch Fehler schneller, denn die Abweichung zwischen dem erwarteten und dem tatsächlichen Wert wird in der Tabelle sichtbar. Eine solche Aufgabe ist gut planbar: Sie verlangt keine Idee, sondern Sorgfalt. Wir wiederholen zuerst die Wertetabelle mit der Frage, warum eine Schleife endet, und danach das Speicherbild.
+:::
+
+## Eine Wertetabelle führen
+
+:::: {.columns}
+::: {.column width="52%"}
+```c
+int n = 20, k = 0;
+while (n > 2) {
+    n = n / 3;
+    k++;
+}
+```
+
+- Eine Spalte je Variable
+- Eine Zeile je Durchlauf, Werte **danach**
+- Startzeile und letzte Prüfung nicht vergessen
+:::
+::: {.column style="width:45%; padding-left:1.2em"}
+| Durchlauf | `n` | `k` |
+|---|--:|--:|
+| Start | 20 | 0 |
+| 1 | 6 | 1 |
+| 2 | 2 | 2 |
+| [`2 > 2`]{style="font-size:1.4em"} falsch | | |
+:::
+::::
+
+::: notes
+Drei Regeln machen aus einer Notiz eine nachvollziehbare Lösung. Erstens bekommt jede Variable eine eigene Spalte, auch Hilfsvariablen. Zweitens steht in jeder Zeile der Zustand *nach* einem Durchlauf. Das ist die Kurzform der Tabelle aus Termin 4: Die Werte vor der Prüfung stehen jeweils in der Zeile darüber, das Ergebnis der Prüfung notieren wir nur beim letzten Mal. Beide Formen sind richtig. Wichtig ist, dass jede Spalte immer denselben Zeitpunkt meint. Drittens beginnt die Tabelle mit den Startwerten und endet mit der Prüfung, die falsch ergibt. An dieser letzten Prüfung entscheidet sich, ob ein Durchlauf zu viel oder zu wenig gezählt wurde.
+
+Im Beispiel wird `n` ganzzahlig durch 3 geteilt: 20, 6, 2. Bei `n` gleich 2 ist `n > 2` falsch, und die Schleife endet nach zwei Durchläufen. Wer die Grenze als `n >= 2` liest, zählt drei. Führen Sie die Anweisungen eines Durchlaufs streng in der Reihenfolge des Programms aus; jede Anweisung sieht die Werte, die die vorige hinterlassen hat. Die Werte sind mit GCC 13.3 nachgeprüft.
+:::
+
+## Probeklausur 3: die Wertetabelle
+
+:::: {.columns}
+::: {.column width="50%"}
+```c
+int a = 84, b = 30;
+while (b != 0) {
+    int r = a % b;
+    a = b;
+    b = r;
+}
+printf("%d\n", a);
+```
+:::
+::: {.column style="width:47%; padding-left:1.2em"}
+| Durchlauf | `r` | `a` | `b` |
+|---|--:|--:|--:|
+| Start | – | 84 | 30 |
+| 1 | 24 | 30 | 24 |
+| 2 | 6 | 24 | 6 |
+| 3 | 0 | 6 | 0 |
+| [`0 != 0`]{style="font-size:1.4em"} falsch | | | |
+
+Ausgabe: `6`
+:::
+::::
+
+- Weitergedacht: Was erscheint für `a = 17` und `b = 0`?
+
+::: notes
+Je richtigem Durchlauf gibt es einen Punkt, für die Ausgabe einen weiteren. Entscheidend ist die Hilfsvariable `r`. Sie merkt sich den Rest, bevor `a` überschrieben wird. Wer in der dritten Anweisung noch einmal `a % b` rechnet, verwendet das schon geänderte `a` und erhält 0; die Tabelle endet dann nach einem Durchlauf mit der Ausgabe 30. Kommt Ihnen das Muster bekannt vor? Es ist dasselbe wie beim Vertauschen zweier Variablen.
+
+Die Zusatzfrage prüft, ob Sie die Schleife als kopfgesteuert erkennen. Mit `b` gleich 0 ist die Bedingung sofort falsch, der Rumpf wird nie ausgeführt, und ausgegeben wird 17. Eine Division durch 0 findet nicht statt, weil `a % b` im Rumpf steht.
+
+Der Ausschnitt berechnet den größten gemeinsamen Teiler nach dem Verfahren von Euklid, einem der ältesten bekannten Algorithmen: 84 und 30 haben den größten gemeinsamen Teiler 6. Für die Aufgabe müssen Sie das nicht wissen. Das ist typisch für Aufgaben zum Verfolgen: Es zählt, was dasteht, nicht, was Sie vermuten.
+:::
+
+## Probeklausur 3 b: Warum endet die Schleife?
+
+Drei Sätze genügen:
+
+1. Die abnehmende Größe ist `b`, eine ganze Zahl.
+2. Sie wird nie negativ, denn `a % b` ist hier mindestens 0.
+3. Sie sinkt in jedem Durchlauf, denn `a % b` ist kleiner als `b`.
+
+Also ist `b` nach endlich vielen Durchläufen 0.
+
+::: notes
+Die Begründung hat immer denselben Bau, den Sie aus Termin 4 kennen: eine ganzzahlige Größe nennen, zeigen, dass sie nach unten beschränkt ist, und zeigen, dass sie in jedem Durchlauf um mindestens 1 sinkt. Eine solche Größe kann nicht endlos sinken.
+
+Hier ist die Größe `b`. Das neue `b` ist der Rest der Division von `a` durch das alte `b`. Bei nicht negativen Zahlen ist ein Rest mindestens 0 und immer kleiner als der Teiler. Damit sind Satz 2 und Satz 3 gezeigt. Die Voraussetzung „nicht negativ“ steht in der Aufgabe und gehört in die Begründung, denn bei negativen Zahlen kann `%` ein negatives Ergebnis liefern (Termin 2).
+
+*Typische Fehler:* „Irgendwann wird `b` null“ wiederholt nur die Behauptung. „In der Tabelle ist es nach drei Durchläufen vorbei“ zeigt es für ein Beispiel, verlangt ist aber jeder Startwert. Und `a` als abnehmende Größe passt nicht: Für `a = 30` und `b = 84` *steigt* `a` im ersten Durchlauf auf 84.
+:::
+
+## Ein Speicherbild zeichnen
+
+1. Je aktivem Aufruf ein Kasten mit dem Namen der Funktion
+2. Parameter und lokale Variablen mit ihren Werten **in diesem Moment** eintragen; `?` für einen unbestimmten Wert
+3. Zeiger als Pfeil auf die Variable zeichnen, deren Adresse sie enthalten
+4. Globale und `static`-Variablen außerhalb der Funktionskästen
+
+Arbeiten Sie jede Anweisung am Bild ab: ändern, streichen, neu eintragen.
+
+::: notes
+Ein Speicherbild ist eine Momentaufnahme. Lesen Sie deshalb zuerst, welcher Moment verlangt ist: vor oder nach einer bestimmten Zeile, beim ersten oder beim zweiten Aufruf. Zeichnen Sie erst dann.
+
+Die Regeln fassen die Termine 5 und 7 zusammen. Jeder Aufruf hat einen eigenen Stack-Frame mit eigenen Variablen, auch wenn sie gleich heißen wie die des Aufrufers. Ist der Aufruf beendet, verschwindet sein Kasten. Eine lokale Variable ohne Startwert enthält einen unbestimmten Wert, den wir mit einem Fragezeichen kennzeichnen. Ein Zeiger enthält eine Adresse; weil die Zahl keine Rolle spielt, zeichnen wir einen Pfeil. Er endet an der Variablen, nicht an ihrem Wert und nicht am Kasten der Funktion.
+
+Praktisch bewährt sich ein Bild mit etwas Platz, an dem Sie jede Anweisung ausführen: Bei `*b = a - 1;` folgen Sie dem Pfeil, streichen den alten Wert der Zielvariablen und schreiben den neuen daneben. Für die Abgabe muss der letzte Wert eindeutig zu erkennen sein.
+:::
+
+## Probeklausur 4 a: die Ausgabe
+
+```c
+int mische(int a, int *b) {
+    aufrufe++;
+    a = a + *b;
+    *b = a - 1;
+    return a;
+}
+```
+
+| Aufruf | `a` | `b` zeigt auf | danach | Rückgabe |
+|---------|:--:|:-----:|-----|:----:|
+| [`mische(x, &y)`]{style="font-size:1.4em"} | 3 | `y` (5) | `y` = 7 | 8 |
+| [`mische(y, &x)`]{style="font-size:1.4em"} | 7 | `x` (3) | `x` = 9 | 10 |
+
+- Ausgabe: `3 7 8` und `9 7 10 2`
+
+::: notes
+In `main` stehen zu Beginn `x = 3` und `y = 5`. Beim ersten Aufruf erhält `a` eine Kopie von `x` und `b` die Adresse von `y`. `a` wird 3 + 5 = 8, danach wird über den Zeiger `y` auf 7 gesetzt, zurückgegeben wird 8. `x` ist unverändert 3. Die erste Zeile lautet `3 7 8`.
+
+Beim zweiten Aufruf sind die Rollen vertauscht: `a` ist eine Kopie von `y`, und `b` zeigt auf `x`. Hier liegt die Falle der Aufgabe. `y` ist nicht mehr 5, sondern 7, denn der erste Aufruf hat es verändert. `a` wird 7 + 3 = 10, `x` wird 9, zurückgegeben wird 10. Die globale Variable `aufrufe` hat zwei Aufrufe gezählt. Die zweite Zeile lautet `9 7 10 2`, mit GCC 13.3 nachgeprüft.
+
+*Typische Fehler:* im zweiten Aufruf mit dem alten Wert von `y` rechnen; annehmen, `a = a + *b` ändere auch `x`; die Anweisungen vertauschen und `*b` aus dem alten `a` berechnen. Eine kleine Tabelle wie auf der Folie schützt vor allen dreien.
+:::
+
+## Probeklausur 4 b: das Speicherbild
+
+![](../assets/images/speicherbild_mische.png){fig-alt="Speicherbild beim zweiten Aufruf vor der Rückkehr. Frame von mische: a enthält 10, b enthält einen Zeiger, dessen Pfeil auf x im Frame von main zeigt. Frame von main: x enthält 9, y enthält 7, s enthält 8. Die globale Variable aufrufe mit dem Wert 2 liegt außerhalb beider Frames." width=95%}
+
+Zweiter Aufruf, `return a;` erreicht, aber noch nicht ausgeführt
+
+::: notes
+Verlangt ist der Moment, in dem das Programm zum zweiten Mal die markierte Zeile erreicht. Die beiden Anweisungen davor sind ausgeführt: `a` ist 10, und `x` ist über den Zeiger schon auf 9 geändert. Die Rückgabe steht noch aus.
+
+Deshalb ist `s` in `main` noch 8, der Rückgabewert des ersten Aufrufs. Die 10 wird erst zugewiesen, wenn die Funktion zurückgekehrt ist. Hier ist Vorsicht nötig. Ebenso wichtig ist der Pfeil: Beim ersten Aufruf zeigte `b` auf `y`, beim zweiten auf `x`. Jeder Aufruf hat seinen eigenen Frame und damit seinen eigenen Zeiger.
+
+Die Punkte: einer für den Frame von `mische` mit `a` = 10, einer für den Pfeil auf `x`, einer für die drei Werte in `main`. Die globale Variable `aufrufe` ist nicht verlangt; in einem der Frames wäre sie falsch. Ob Sie die Frames neben- oder übereinander zeichnen, ist gleichgültig. Das Bild wurde mit dem Debugger `gdb` nachgeprüft.
+:::
+
+## Kurzfrage: Wert oder Adresse?
+
+```c
+void f(int *p, int q) {
+    *p = *p + q;
+    q = 0;
+}
+
+int a = 2, b = 3;       // in main
+f(&a, b);
+printf("%d %d\n", a, b);
+```
+
+- A: `2 3` · B: `5 0` · C: `5 3` · D: `2 0`
+
+::: notes
+*Ablauf:* eine Minute Einzelarbeit, Abstimmung per Handzeichen, Auflösung (zusammen etwa 2\ min). Die Frage überträgt Teil 4 c) der Probeklausur auf eine neue Funktion.
+
+*Auflösung:* C, `5 3` (mit GCC 13.3 nachgeprüft). Für `a` wird die Adresse übergeben; `*p` ist die Variable `a` selbst, und sie wird 2 + 3 = 5. Für `b` wird der Wert übergeben; `q` ist eine Kopie, und `q = 0` ändert nur diese Kopie.
+
+*Typische Fehlvorstellungen:* Antwort B nimmt an, dass Änderungen an einem Parameter immer beim Aufrufer ankommen. Antwort A nimmt an, dass sie nie ankommen. Antwort D vertauscht die Rollen. So begründen Sie es in der Klausur in zwei Sätzen: C übergibt Argumente immer als Wert, `q` ist also eine Kopie von `b`. Der Wert von `p` ist die Adresse von `a`, und über diese Adresse ändert die Funktion das Original.
+:::
+
+## Funktionen schreiben und testen
+
+**Bisher:** Schleifen, Arrays und Funktionen (Termine 4 bis 6), Suche mit Bedingung (Termin 9), Testfälle (Termin 10)
+
+**Jetzt:** aus einer Spezifikation Schritt für Schritt eine Funktion, ohne Compiler
+
+::: notes
+Eine Funktion auf Papier zu schreiben, ist ungewohnt: Kein Compiler findet das fehlende Zeichen, und kein Testlauf zeigt den Fehler. Dafür zählt in der Probeklausur der Aufbau und nicht jedes Semikolon. Dieser Abschnitt zeigt, wie Sie von einer Spezifikation zum Code kommen, ohne auf eine Eingebung zu warten. Danach besprechen wir Aufgabe 5, und Sie wenden das Vorgehen in Übung A auf eine neue Funktion an.
+:::
+
+## Von der Spezifikation zum Code
+
+1. Kopf abschreiben, Rückgabewert klären: Was, wenn nichts passt?
+2. Beispiel von Hand lösen: Was merke ich mir dabei?
+3. Muster wählen und Startwerte festlegen
+4. Schleife mit Grenzen schreiben, dann den Rumpf
+5. Prüfen: das Beispiel und einen Randfall durchspielen
+
+::: notes
+Der wichtigste Schritt ist der zweite; überspringen Sie ihn nicht. Lösen Sie das Beispiel aus der Aufgabe von Hand, und beobachten Sie sich dabei. Was müssen Sie sich merken, während Ihr Finger über die Werte wandert? Eine Summe? Den bisher größten Wert? Den Index des Vorgängers? Jede Größe, die Sie sich merken, wird eine Variable. Damit steht der halbe Code.
+
+Schritt 1 sichert die einfachen Punkte: Der Kopf steht meist in der Aufgabe, und die Spezifikation sagt, was die Funktion liefert, wenn nichts passt, etwa −1 oder 0. Mit diesem Wert beginnt oft schon die Variable für das Ergebnis. Schritt 3 greift auf Muster zurück, die Sie kennen; die nächste Folie stellt sie zusammen.
+
+Bei Schritt 4 schreiben Sie zuerst die Schleife mit ihren Grenzen und erst dann den Rumpf. Schritt 5 ersetzt den Testlauf: Führen Sie für das Beispiel eine kleine Wertetabelle und prüfen Sie einen Randfall, etwa das leere Array oder den Treffer im letzten Element. Das kostet eine Minute und deckt Grenzfehler auf. Bleiben Sie nicht stecken: In der Probeklausur bringt auch ein richtiger Kopf mit einer richtigen Schleife Punkte.
+:::
+
+## Fünf Muster für Arrays
+
+| Gesucht | Startwert | Im Rumpf |
+|------|------|---------------|
+| Anzahl, Summe | [`k = 0`]{style="font-size:1.4em"} | [`if (Bedingung) { k++; }`]{style="font-size:1.4em"} |
+| größte Anzahl | [`max = 0`]{style="font-size:1.4em"} | [`if (k > max) { max = k; }`]{style="font-size:1.4em"} |
+| bester Index | [`i_best = -1`]{style="font-size:1.4em"} | [`if (i_best == -1 || besser)`]{style="font-size:1.4em"} |
+| erster Treffer | – | [`if (Bedingung) { return i; }`]{style="font-size:1.4em"} |
+| Nachbarn | – | [`a[i + 1]`]{style="font-size:1.4em"} mit [`a[i]`]{style="font-size:1.4em"} vergleichen |
+
+- Kein Treffer: `return -1;` steht *hinter* der Schleife.
+- Nachbarn: Schleife nur bis `i < n - 1`
+
+::: notes
+Fast jede Funktion über ein Array, die Sie in diesem Kurs geschrieben haben, folgt einem dieser fünf Muster. Schwierigere Aufgaben verbinden zwei davon.
+
+Das erste stammt aus Termin 6: ein Zähler oder eine Summe, die mit 0 beginnt. Das zweite merkt sich eine größte Anzahl. Sie darf mit 0 beginnen, weil eine Anzahl nie negativ ist; bei Messwerten wäre 0 als Startwert falsch (Termin 6). Das dritte ist die Suche nach dem besten Element, mit −1 für „noch kein Kandidat“ (Termin 9). „Besser“ steht für den Vergleich mit dem bisherigen Kandidaten, etwa `a[i] > a[i_best]`. Dürfen nur manche Elemente gewinnen, kommt deren Bedingung mit `&&` davor, und der Teil mit `||` steht in Klammern: `if (gueltig && (i_best == -1 || besser))`. Ohne diese Klammern fasst C `gueltig && i_best == -1` zusammen, weil `&&` stärker bindet als `||`. Dann kann ein ungültiges Element gewinnen, oder das Programm liest `a[-1]`.
+
+Das vierte Muster ist die lineare Suche aus Termin 9: Beim ersten Treffer kehrt die Funktion zurück. Das `return -1;` steht hinter der Schleife; im `else`-Zweig beendet es die Suche nach dem ersten Element. Das fünfte vergleicht benachbarte Elemente wie beim steilsten Abschnitt in Termin 6. Weil `a[i + 1]` gelesen wird, endet die Schleife bei `i < n - 1`.
+
+Wer eines dieser Muster erkennt, muss nur noch die Bedingung einsetzen. Aufgabe 5 der Probeklausur verbindet die ersten beiden: Sie zählt die laufende Folge und merkt sich die größte Anzahl. Übung A verbindet zwei andere.
+:::
+
+## Probeklausur 5: Was merke ich mir?
+
+![](../assets/images/laengste_folge.png){fig-alt="Balkendiagramm der acht Messwerte 4,9, 5,2, 5,3, 5,0, 5,1, 5,4, 5,6 und 4,8 V mit einer gestrichelten Grenze bei 5,0 V. Die Werte über der Grenze sind rot. Darunter je Index der Wert von aktuell: 0, 1, 2, 0, 1, 2, 3, 0 und von laengste: 0, 1, 2, 2, 2, 2, 3, 3." width=95%}
+
+- `aktuell`: Länge der laufenden Folge · `laengste`: bisher längste
+
+::: notes
+Bevor wir Code schreiben, lösen wir das Beispiel von Hand. Gehen Sie die Messwerte von links nach rechts durch und zählen Sie laut mit. Sie merken sich zwei Dinge: wie lang die Folge ist, in der Sie sich gerade befinden, und wie lang die längste war, die Sie bisher gesehen haben. Daraus werden die Variablen `aktuell` und `laengste`.
+
+Die Zeile `aktuell` steigt bei jedem Wert über der Grenze um 1 und fällt bei jedem anderen auf 0. Der Wert 5,0 bei Index 3 liegt nicht über der Grenze, denn die Spezifikation verlangt „größer als“. Deshalb unterbricht er die Folge. Die Zeile `laengste` steigt nur, wenn `aktuell` einen neuen Höchststand erreicht, rot markiert bei den Indizes 1, 2 und 6. Sie sinkt nie.
+
+Beide Regeln lassen sich jetzt unmittelbar in C schreiben. Wer dieses Bild auch nur als zwei Zahlenreihen auf das Papier bringt, hat die schwierigste Stelle der Aufgabe gelöst und zeigt zugleich seinen Ansatz.
+:::
+
+## Probeklausur 5 a: der Code
+
+```c
+int laengste_folge(const double u[], int n, double grenze) {
+    int laengste = 0;
+    int aktuell = 0;             // laufende Folge
+    for (int i = 0; i < n; i++) {
+        if (u[i] > grenze) {
+            aktuell++;
+            if (aktuell > laengste) {
+                laengste = aktuell;
+            }
+        } else {
+            aktuell = 0;         // unterbrochen
+        }
+    }
+    return laengste;
+}
+```
+
+::: notes
+Der Code folgt dem Bild der vorigen Folie Zeile für Zeile. Die sieben Punkte verteilen sich so: Kopf und Rückgabe mit `return`, Schleife mit richtigen Grenzen, passende Startwerte, der Vergleich mit `>`, das Verlängern der Folge, das Zurücksetzen auf 0 und das Nachführen des Maximums. Jeder Punkt lässt sich einzeln erreichen.
+
+Vergleichen Sie Ihre Fassung nicht Zeichen für Zeichen, sondern Punkt für Punkt. Eine `while`-Schleife ist ebenso richtig. Auch wer das Maximum erst am Ende einer Folge nachführt, kann die volle Punktzahl erreichen, muss es dann aber nach der Schleife noch einmal tun. Warum, zeigt die nächste Folie.
+
+Prüfen Sie zum Schluss den Randfall `n` gleich 0: Die Schleife läuft nicht, die Funktion liefert 0. Genau das verlangt die Spezifikation. Wer mit `aktuell` oder `laengste` gleich 1 beginnt oder vor der Schleife `u[0]` liest, scheitert hier. Der Code ist mit GCC 13.3 nachgeprüft.
+:::
+
+## Fast richtig: Welcher Testfall findet den Fehler?
+
+```c
+for (int i = 0; i < n; i++) {
+    if (u[i] > grenze) {
+        aktuell++;
+    } else {
+        if (aktuell > laengste) {
+            laengste = aktuell;
+        }
+        aktuell = 0;
+    }
+}
+return laengste;
+```
+
+- Für das Beispiel der Aufgabe liefert die Schleife 3, also das richtige Ergebnis.
+
+::: notes
+*Ablauf:* zwei Minuten zu zweit: Finden Sie Messwerte, für die diese Fassung ein falsches Ergebnis liefert. Danach Sammeln der Vorschläge.
+
+*Auflösung:* Das Maximum wird nur im `else`-Zweig nachgeführt, also nur, wenn eine Folge unterbrochen wird. Endet die längste Folge mit dem letzten Messwert, wird sie nie berücksichtigt. Für 5,1 · 4,0 · 5,2 · 5,3 liefert die Fassung 1 statt 2, für lauter Werte über der Grenze sogar 0. Mit GCC 13.3 nachgeprüft.
+
+Das Beispiel aus der Aufgabe findet den Fehler nicht, weil es mit 4,8 endet und die Folge davor unterbrochen wird. Ein Beispiel ist eben kein vollständiger Test. Zwei Korrekturen sind möglich: das Nachführen in den `if`-Zweig verschieben, wie auf der vorigen Folie, oder nach der Schleife noch einmal vergleichen. Merken Sie sich die Frage, die den Fehler aufdeckt: „Was geschieht, wenn das Gesuchte ganz am Ende liegt?“ Sie passt auf fast jede Schleife über ein Array.
+:::
+
+## Probeklausur 5 b: Testfälle nach Fehlern wählen
+
+Grenze 5,0 V
+
+| Messwerte in V | erwartet | deckt auf |
+|------|:-:|------|
+| 5,1 · 4,0 · 5,2 · 5,3 | 2 | Folge am Ende vergessen |
+| 5,0 · 4,9 | 0 | [`>=`]{style="font-size:1.4em"} statt [`>`]{style="font-size:1.4em"} |
+| 5,1 · 5,2 · 4,0 · 5,3 | 2 | nur die letzte Folge gezählt |
+| keine, [`n = 0`]{style="font-size:1.4em"} | 0 | Zugriff auf [`u[0]`]{style="font-size:1.4em"}, falscher Startwert |
+
+- Verlangt sind drei: je Testfall Eingabe, erwartetes Ergebnis und Fehler
+
+::: notes
+Die Aufgabe verlangt drei Testfälle, von denen jeder einen anderen Fehler aufdeckt; die Folie zeigt vier zur Auswahl. Der bequeme Weg, drei zufällige Messreihen aufzuschreiben, bringt höchstens einen Teil der Punkte. Beginnen Sie bei den Fehlern: Was kann beim Schreiben dieser Funktion schiefgehen? Dann suchen Sie die kleinste Eingabe, bei der dieser Fehler ein anderes Ergebnis liefert als die richtige Fassung.
+
+Die vier Zeilen entsprechen vier Fragen, die auf fast jede Funktion über ein Array passen: Liegt das Gesuchte am Ende? Liegt ein Wert genau auf der Grenze? Kommt nach dem Gesuchten noch etwas, das es überschreibt? Was geschieht bei einem leeren Array? Die zweite Frage ist die Randwertanalyse aus Termin 10.
+
+Der erste Testfall deckt nebenbei noch einen weiteren Fehler auf: Wer alle Werte über der Grenze zählt, statt zusammenhängende, erhält 3. *Typische Fehler:* das erwartete Ergebnis weglassen; mehrere Fälle derselben Art angeben; Messreihen mit zehn Werten wählen, bei denen man das erwartete Ergebnis selbst nicht mehr sicher bestimmt.
+:::
+
+## Übung A: Ein Sprung in der Messreihe
+
+**Übungsblatt 12, Aufgabe 1** · Bearbeitung 9\ min · Besprechung 5\ min
+
+Gesucht: der erste Messwert, der sich von seinem Vorgänger um mehr als `delta` unterscheidet, nach oben oder unten
+
+a) Die Funktion `erster_sprung` nach Spezifikation schreiben
+b) Drei Testfälle angeben, jeder für einen anderen möglichen Fehler
+
+Ohne Unterlagen, wie in der Klausur. Beginnen Sie mit dem Beispiel.
+
+::: notes
+*Ablauf:* 9\ min Einzelarbeit auf Papier, mit Blick auf die Uhr. Wer nach zwei Minuten keinen Anfang hat, löst das Beispiel von Hand und notiert, was dabei zu merken ist. Die Besprechung (5\ min) beginnt mit dem Tausch der Blätter: Spielen Sie an der fremden Lösung den Testfall 5,0 · 3,0 mit `delta = 1.0` durch, erwartet wird 1 (2\ min). So prüfen Sie fremden Code, wie es Aufgabe 7 verlangt. Danach folgt die gemeinsame Auflösung (3\ min). Wird die Zeit knapp, entfällt der Tausch.
+
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. Die Aufgabe verbindet die Muster „Nachbarn“ und „erster Treffer“. Die Schleife beginnt bei `i = 1`, vergleicht `fabs(u[i] - u[i - 1]) > delta` und kehrt beim ersten Treffer mit `i` zurück. Hinter der Schleife steht `return -1;`. Für 0 und 1 Messwerte läuft die Schleife nicht, und das Ergebnis −1 ist richtig. Ebenso richtig ist die Schleife der Folie „Fünf Muster für Arrays“: ab 0 bis `i < n - 1` mit `u[i + 1]` und `u[i]`, dann aber mit `return i + 1;`, denn gefragt ist der hintere der beiden Messwerte.
+
+*Typische Fehler:* bei `i = 0` beginnen und `u[-1]` lesen; den Betrag vergessen und nur Sprünge nach oben finden; `return -1;` in die Schleife schreiben; das Muster der längsten Folge übertragen, obwohl hier nichts gezählt wird. Der letzte Fehler zeigt den Unterschied zwischen einer gelernten Lösung und einem gelernten Vorgehen.
+:::
+
+## Fehler finden
+
+**Bisher:** Fehlerarten und Eingrenzen am laufenden Programm (Termin 10)
+
+**Jetzt:** Fehler in fremdem Code allein durch Lesen finden
+
+::: notes
+Beim Debuggen in Termin 10 hatten Sie das Programm vor sich und konnten es ausführen. Auf Papier sehen Sie nur den Quelltext. Umso wichtiger ist eine feste Reihenfolge beim Lesen, denn wer den Code nur überfliegt, sieht, was dort stehen sollte, und nicht, was dasteht. Zuerst lösen wir die Einstiegsfrage auf und ordnen die Fehlerarten.
+:::
+
+## Auflösung der Einstiegsfrage
+
+| | Fehler | Beim Übersetzen | Beim Ausführen |
+|:-:|-------|-------|-------|
+| A | Semikolon fehlt | Fehler, kein Programm | – |
+| B | [`a[10]`]{style="font-size:1.4em"} bei 10 Elementen | GCC: keine Meldung | undefiniert: unbemerkt, falsch oder Absturz |
+| C | [`=`]{style="font-size:1.4em"} statt [`==`]{style="font-size:1.4em"} | Warnung mit [`-Wall`]{style="font-size:1.4em"} | Bedingung **immer falsch** |
+
+Ein Programm, das sich übersetzen lässt, ist deshalb noch nicht richtig.
+
+::: notes
+Fehler A ist ein Übersetzungsfehler. GCC 13.3 meldet `expected ',' or ';' before 'printf'`, und zwar für die *nächste* Zeile, denn erst dort bemerkt der Compiler, dass etwas fehlt. Es entsteht kein ausführbares Programm. Dieser Fehler ist der harmloseste, weil er sich nicht übersehen lässt.
+
+Fehler B greift hinter das Ende des Arrays. Das ist undefiniertes Verhalten: Der Standard macht keine Aussage darüber, was geschieht. Der Zugriff kann unbemerkt bleiben, eine andere Variable verändern oder das Programm abstürzen lassen. GCC 13.3 übersetzt den Ausschnitt mit `-Wall -Wextra` ohne Meldung; Clang 18 warnt, weil der Index hier als Zahl im Quelltext steht. Bei einem berechneten Index kann sich niemand darauf verlassen. Übersetzen Sie nur die ersten beiden Zeilen, meldet GCC zwar, dass `a` nie gelesen wird; mit dem falschen Index hat diese Warnung nichts zu tun.
+
+Fehler C ist gültiges C. Der Wert einer Zuweisung ist der zugewiesene Wert, hier 0, also falsch. Der Text „leer“ erscheint nie, auch dann nicht, wenn `x` vorher 0 war wie in unserem Ausschnitt. Mit `-Wall` weist GCC darauf hin: `suggest parentheses around assignment used as truth value`; ohne diese Option bleibt der Compiler stumm. Es ist ein Logikfehler, und einen Logikfehler deckt zuverlässig nur ein Testfall mit erwartetem Ergebnis auf.
+
+Vergleichen Sie mit den Stimmen vom Anfang. Wer dachte, ein übersetztes Programm sei richtig, hat jetzt zwei Gegenbeispiele. Alle Aussagen sind mit GCC 13.3 und Clang 18 nachgeprüft.
+:::
+
+## Fünf Fragen an fremden Code
+
+1. Startwerte: Wert vorhanden, bevor gelesen wird?
+2. Grenzen: Erster Index, letzter Index, einer zu viel?
+3. Bedingungen: `=` oder `==`, `&` oder `&&`, `<` oder `<=`, Klammern?
+4. Typen: Ganzzahldivision? `.` oder `->`? Umwandlungsangabe?
+5. Rückgabe: `return` vorhanden? Sonderfälle der Spezifikation?
+
+Vollständige Antwort: Zeile · Folge · Korrektur
+
+::: notes
+Die fünf Fragen richten sich auf Fehler, die Sie aus den Terminen 2 bis 10 kennen. Gehen Sie den Code fünfmal durch, jedes Mal mit einer einzigen Frage. Das klingt langsam, ist bei 15 Zeilen aber in zwei bis drei Minuten erledigt und zuverlässiger, als alles auf einmal zu prüfen.
+
+Die ersten vier Fragen beantworten Sie am Code. Die fünfte verlangt zusätzlich die Spezifikation: Was soll die Funktion liefern, wenn das Array leer ist oder nichts passt? Ein fehlender Sonderfall steht in keiner Zeile; Sie finden ihn nur, wenn Sie lesen, was die Funktion leisten soll, und dann vergeblich nach der passenden Stelle suchen.
+
+Eine Antwort hat drei Teile: wo der Fehler steht, was er bewirkt, wie die Zeile richtig lautet. „Zeile 10 ist falsch“ genügt nicht. Bei der Folge genügt ein Satz: „Es wird nie ein Messwert gezählt.“ Nennt die Aufgabe eine Anzahl von Fehlern, hören Sie danach auf zu suchen; wer zusätzlich richtige Stellen für falsch erklärt, verliert Zeit und womöglich Punkte.
+:::
+
+## Probeklausur 7: vier Fehler
+
+```{.c .numberLines}
+typedef struct {
+    double wert;            // in V, 0 bis 5
+    uint8_t status;         // Bit 3 gesetzt: ungültig
+} Messung;
+
+double mittelwert(const Messung m[], int n) {
+    double summe;
+    int anzahl = 0;
+    for (int i = 0; i <= n; i++) {
+        if (m[i].status & 0x08 == 0) {
+            summe = summe + m[i].wert;
+            anzahl++;
+        }
+    }
+    return summe / anzahl;
+}
+```
+
+::: notes
+*Ablauf:* Fundstellen im Plenum sammeln, zuerst nur die Zeilennummern; bei strittigen Zeilen abstimmen.
+
+Die Funktion soll den Mittelwert der gültigen Messwerte liefern und −1,0, wenn es keinen gibt. Gehen Sie mit Ihrer Lösung die fünf Fragen durch, bevor Sie weiterblättern.
+
+Zwei Stellen sehen verdächtig aus, sind aber richtig. Die erste betrifft Zeile 10 und 11: Müsste es nicht `->` heißen, weil `m` ein Array-Parameter und damit ein Zeiger ist? Nein, denn `m[i]` ist ein Element, also eine Struktur, und dafür gilt der Punkt. Die zweite betrifft Zeile 15: Ist `summe / anzahl` eine Ganzzahldivision? Nein, `summe` ist ein `double`, `anzahl` wird umgewandelt. Beide Fragen sind berechtigt; die Antwort lautet hier nur anders.
+:::
+
+## Probeklausur 7: Folge und Korrektur
+
+| Zeile | Folge | Korrektur |
+|:-:|-------|---------|
+| 7 | Summe beginnt mit unbestimmtem Wert | [`double summe = 0.0;`]{style="font-size:1.4em"} |
+| 9 | liest [`m[n]`]{style="font-size:1.4em"} hinter dem Array | [`i < n`]{style="font-size:1.4em"} |
+| 10 | [`0x08 == 0`]{style="font-size:1.4em"} zuerst: Es zählt nie ein Wert | [`(m[i].status & 0x08) == 0`]{style="font-size:1.4em"} |
+| 15 | Division durch 0 statt −1,0 | davor den Fall [`anzahl == 0`]{style="font-size:1.4em"} behandeln |
+
+- GCC warnt vor zwei der vier Fehler. Vor welchen?
+
+::: notes
+Zeile 7 beantwortet Frage 1: `summe` wird in Zeile 11 gelesen, bevor sie einen Wert hat. Zeile 9 beantwortet Frage 2: Bei `n` Elementen ist `n - 1` der letzte Index. Zeile 10 ist die Vorrangfalle aus Termin 10. `==` bindet stärker als `&`, der Ausdruck bedeutet `status & (0x08 == 0)`, also `status & 0`, und das ist immer 0. Die Bedingung ist nie erfüllt, kein Messwert wird gezählt. Zeile 15 beantwortet Frage 5: Die Spezifikation verlangt −1,0, wenn es keinen gültigen Messwert gibt, und dafür fehlt der Code: `if (anzahl == 0) { return -1.0; }` vor der Division.
+
+Beachten Sie, wie die Fehler zusammenwirken: Weil Zeile 10 nie zählt, bleibt `anzahl` immer 0, und in Zeile 15 wird jedes Mal durch 0 geteilt. Beheben Sie nur Zeile 15, liefert die Funktion immer −1,0. Ein Fehler kann einen anderen verdecken.
+
+GCC 13.3 warnt mit `-Wall` in Zeile 10 mit `suggest parentheses around comparison in operand of '&'` und wegen des fehlenden Startwerts mit `'summe' is used uninitialized`, gemeldet für Zeile 15. Beheben Sie nur Zeile 10, verschwindet auch die zweite Warnung, obwohl der Startwert weiter fehlt. Keine Warnung heißt also nicht, dass kein Fehler da ist. Die Grenze in Zeile 9 und der fehlende Sonderfall bleiben ohnehin ohne Meldung. Je Fehler gibt es einen halben Punkt für die Zeile, einen halben für die Folge und einen für die Korrektur.
+:::
+
+## Übung B: Komma wird Punkt
+
+**Übungsblatt 12, Aufgabe 2** · Bearbeitung 6\ min · Besprechung 4\ min
+
+Eine Funktion soll in einem String jedes Komma durch einen Punkt ersetzen und die Ersetzungen zählen. Sie enthält vier Fehler.
+
+a) Zeile, Folge und Korrektur zu jedem Fehler
+b) Wie sieht `"3,14"` nach dem Aufruf der **fehlerhaften** Funktion aus?
+
+Gehen Sie nach den fünf Fragen vor.
+
+::: notes
+*Ablauf:* Einzelarbeit auf Papier. Notieren Sie neben jedem Fund die Nummer der Frage, mit der Sie ihn entdeckt haben. In der Besprechung nennen Sie zuerst die Frage, dann den Fehler; so wird sichtbar, welche Frage welchen Fehler findet.
+
+*Musterlösung:* Die vollständige Lösung steht in der Musterlösung des Übungsblatts. `anzahl` hat keinen Startwert; in der Bedingung steht `=` statt `==`; in der Zuweisung steht `==` statt `=`; am Ende fehlt `return anzahl;`. In b) entsteht `",,,,"`: Die Bedingung weist jedem Zeichen ein Komma zu und ist immer wahr, die Zeile darunter hat keine Wirkung.
+
+*Typische Fehler:* die Schleifenbedingung `s[i] != '\0'` für einen Fehler halten, weil keine Länge übergeben wird; sie ist das übliche Muster für Strings aus Termin 6. Bei b) von der Einstiegsfrage auf „immer falsch“ schließen: Dort wurde 0 zugewiesen, hier das Zeichen `','`, dessen Code nicht 0 ist. Drei der vier Fehler meldet GCC mit `-Wall`. In der Klausur hilft das nicht, aber es ist ein guter Grund, im Labor jede Warnung zu lesen.
+:::
+
+## Kurz geprüft: Welches Werkzeug meldet sich?
+
+Probeklausur, Aufgabe 1
+
+| Beobachtung | Werkzeug | Ursache |
+|--------|---|-----|
+| [`filtre.h: No such file`]{style="font-size:1.4em"} | Präprozessor | Dateiname falsch geschrieben |
+| [`expected ',' or ';'`]{style="font-size:1.4em"} | Compiler | Semikolon *davor* vergessen |
+| [`undefined reference`]{style="font-size:1.4em"} | Linker | Datei oder Definition fehlt |
+| Mittelwert [`2.0`]{style="font-size:1.4em"} | keines | Ganzzahldivision |
+
+- Weitergedacht: Was ist neu zu übersetzen, wenn sich nur `filter.c` ändert?
+
+::: notes
+*Ablauf:* Besprochen wird nur, was in der Umfrage am Anfang genannt wurde.
+
+Diese und die beiden folgenden Folien fassen die übrigen Aufgaben kurz zusammen; ausführlich stehen sie in der Musterlösung.
+
+Die Zuordnung gelingt, wenn man weiß, was jedes Werkzeug sieht. Der Präprozessor fügt Dateien ein und scheitert, wenn er eine nicht findet. Der Compiler prüft eine einzelne Quelldatei auf gültiges C. Dass `filtern` irgendwo definiert ist, glaubt er dem Prototyp. Erst der Linker sucht die Definition in allen Objektdateien. Ein falsches Ergebnis meldet niemand, denn kein Werkzeug kennt das richtige.
+
+Zur Zusatzfrage: Ändert sich nur der Rumpf in `filter.c`, wird diese Datei neu übersetzt und danach neu gebunden. `main.c` muss nicht neu übersetzt werden: Es sieht nur `filter.h`, und die Schnittstelle ist gleich geblieben. Hätten Sie dagegen `filter.h` geändert, müssten beide Quelldateien neu übersetzt werden.
+:::
+
+## Kurz geprüft: Suchen und Sortieren
+
+Probeklausur, Aufgabe 6: Gesucht ist 33.
+
+| Schritt | `l` | `r` | `m` | `a[m]` | Folgerung |
+|:--:|--:|--:|--:|---:|----------|
+| 1 | 0 | 10 | 5 | 29 | rechts weiter, [`l = 6`]{style="font-size:1.4em"} |
+| 2 | 6 | 10 | 8 | 46 | links weiter, [`r = 7`]{style="font-size:1.4em"} |
+| 3 | 6 | 7 | 6 | 33 | gefunden, Index 6 |
+
+- Bubble Sort, 1. Durchlauf: `8 3 5 9 4` → `3 5 8 4 9`, drei Vertauschungen
+- Weitergedacht, 500 Werte: $2^8 \le 500 < 2^9$, höchstens $8 + 1 = 9$ Schritte
+
+::: notes
+Bei der binären Suche entscheiden zwei Kleinigkeiten. Die Mitte wird abgerundet, im dritten Schritt ist $(6 + 7) / 2$ also 6. Und die neue Grenze liegt *neben* der Mitte, denn `a[m]` ist schon geprüft. Wer mit `l = m` weiterrechnet, dreht sich bei zwei verbleibenden Elementen im Kreis.
+
+Wie viele Schritte höchstens nötig sind, lässt sich ohne Taschenrechner bestimmen, etwa für 500 Werte: Suchen Sie die größte Zweierpotenz, die nicht größer ist als die Anzahl der Elemente, hier $256 = 2^8$, und addieren Sie 1. Oder halbieren Sie von Hand und zählen Sie: 500, 250, 125, 62, 31, 15, 7, 3, 1 sind neun Zahlen.
+
+Bei Bubble Sort wird in jedem Schritt mit dem *aktuellen* Array weitergearbeitet. Die 8 wandert über 3 und 5, bleibt vor der 9 stehen, und die 9 tauscht mit der 4. Wer nur die Nachbarn im Ausgangsarray vergleicht, kommt auf zwei Vertauschungen. Nach dem ersten Durchlauf steht das größte Element an seinem Platz, der Rest ist noch unsortiert. Wer das fertig sortierte Array angibt, hat die Frage nach dem ersten Durchlauf überlesen.
+:::
+
+## Kurz geprüft: Struktur und Klasse
+
+```c
+typedef struct {
+    int kapazitaet;         // in mAh
+    int ladung;             // in mAh
+} Akku;
+Akku a = {.kapazitaet = 2000, .ladung = 500};
+```
+
+Warum setzt eine Klasse die Regel durch? (Aufgabe 8 b)
+
+- `private`: Niemand außerhalb ändert die Ladung direkt.
+- Konstruktor und Methoden prüfen jede Änderung.
+- Ohne diese Prüfung genügt `private` nicht.
+
+::: notes
+Teil a) ist eine Schreibübung. Achten Sie auf die Stellung des Namens: Bei `typedef struct { … } Akku;` steht er *hinter* der geschweiften Klammer. Einheiten gehören als Kommentar an die Komponenten.
+
+Teil b) ist die Verständnisfrage aus Termin 11. Eine gute Antwort besteht aus drei Gedanken, und jeder bringt einen Punkt. Der dritte wird leicht vergessen, obwohl die Aufgabe ausdrücklich danach fragt: Eine öffentliche Methode `laden(int menge)`, die ohne Prüfung addiert, verletzt die Regel genauso wie ein direkter Zugriff. `private` sorgt nur dafür, dass man nicht das ganze Programm absuchen muss, sondern allein die Klasse.
+
+Ein Satz mit „weil“ hilft, den Gedanken vollständig aufzuschreiben. „Die Daten sind gekapselt“ benennt den Begriff, erklärt aber nichts.
+:::
+
+## 60 Minuten einteilen
+
+- Zuerst 2\ min lesen: alle Aufgaben überfliegen, Reihenfolge festlegen
+- Mit einer Aufgabe beginnen, die Sie sicher können
+- Zeit nach Punkten einteilen; hängen Sie fest: Ansatz notieren, weitergehen
+- Zuletzt 3\ min prüfen: Grenzen, Startwerte, `return`, Einheiten
+
+Schreiben Sie auf, was Sie denken: Nur was auf dem Papier steht, kann Punkte bringen.
+
+::: notes
+Diese Hinweise sind Empfehlungen, keine Regeln. Probieren Sie sie an der Probeklausur oder an Übungsblatt 12 aus, nicht zum ersten Mal in der Klausur.
+
+Das Überfliegen am Anfang kostet zwei Minuten und verhindert, dass Sie die leichteste Aufgabe erst am Ende entdecken. Teilen Sie die Zeit nach Punkten ein. In der Probeklausur bleiben nach Lesen und Prüfen 55\ min für 55 Punkte, also eine Minute je Punkt; in der Klausur rechnen Sie es aus der angegebenen Gesamtpunktzahl aus. Wer an einer Teilaufgabe doppelt so lange sitzt wie geplant, notiert den Ansatz und geht weiter. So bleibt am Ende keine Aufgabe ohne einen ersten Ansatz.
+
+Beim Prüfen am Ende lohnt es sich, gezielt zu suchen, statt alles noch einmal zu lesen: Schleifengrenzen, Startwerte, ein fehlendes `return`, `=` und `==`, Typen und Einheiten. Es sind die fünf Fragen an fremden Code, diesmal an Ihren eigenen. Und schreiben Sie Zwischenschritte auf. Ein falsches Ergebnis ohne Rechenweg lässt nicht erkennen, was Sie richtig gemacht haben.
+:::
+
+## Zusammenfassung
+
+| Aufgabentyp | Ihr Vorgehen |
+|----|------|
+| Ausdruck auswerten | klammern, Typ, Wert |
+| Dezimalzahl als `float` | dual, normalisieren, Felder, hexadezimal |
+| Ablauf verfolgen | eine Zeile je Durchlauf, letzte Prüfung |
+| Speicherbild | Kasten je Aufruf, Pfeil je Zeiger |
+| Funktion schreiben | Beispiel von Hand: Was merke ich mir? |
+| Testfälle | vom Fehler zur kleinsten Eingabe |
+| Fehler finden | fünf Fragen · Zeile, Folge, Korrektur |
+
+::: notes
+Diese Folie ist die Zusammenfassung des Termins und zugleich eine Checkliste für die Vorbereitung. Decken Sie die rechte Spalte ab und schreiben Sie das Vorgehen aus dem Gedächtnis auf. Wo Sie zögern, lohnt sich die nächste Übung.
+
+Das Vorgehen ersetzt das Wissen nicht. Wer nicht weiß, dass `7 / 2` in C den Wert 3 hat, dem hilft auch die sauberste Tabelle nicht. Es sorgt aber dafür, dass vorhandenes Wissen unter Zeitdruck abrufbar bleibt und auf dem Papier sichtbar wird.
+
+Am Anfang des Termins standen drei Fehler. Der erste fiel dem Compiler auf, der zweite vielleicht niemandem, der dritte nur, wer Warnungen liest oder testet. Diese Unterscheidung nehmen Sie über die Klausur hinaus mit: Ein Programm ist nicht richtig, weil es sich übersetzen lässt, sondern weil Sie begründen und prüfen können, dass es tut, was es soll.
+:::
+
+## Selbststudium bis zur Klausur
+
+1. Selbstauswertung der Probeklausur abschließen: Welcher Aufgabentyp kostet Punkte?
+2. Die dort genannten Übungsaufgaben **neu bearbeiten**, ohne in die Lösung zu sehen
+3. Übungsblatt 12, Aufgaben 3 bis 5 (ca. 45\ min auf Papier)
+4. Quiz zu Termin 12 in QuizAcademy: sieben gemischte Fragen
+5. Probeklausur nach einigen Tagen noch einmal, mit Uhr
+
+Für Labor 12: Vorbereitung im Laborblatt
+
+::: notes
+Für die Klausurvorbereitung sind im Kursplan insgesamt etwa 20 Stunden vorgesehen; Probeklausur und Termin 12 sind der Anfang. Verteilen Sie die übrige Zeit auf mehrere Tage und auf die Aufgabentypen, bei denen Ihnen Punkte fehlen. Die Tabelle zur Selbstauswertung nennt zu jeder Aufgabe passende Übungsaufgaben.
+
+„Neu bearbeiten“ heißt: auf leerem Papier, ohne Blick in die Lösung. Eine Lösung zu lesen und zu nicken, fühlt sich nach Lernen an, prüft aber nichts. Roediger und Karpicke ließen Studierende Sachtexte entweder mehrfach lesen oder nach dem Lesen aus dem Gedächtnis wiedergeben. Fünf Minuten später schnitten die Lesenden besser ab. Nach zwei Tagen und nach einer Woche behielten diejenigen deutlich mehr, die sich selbst geprüft hatten (*Psychological Science* 17(3), 2006, S. 249–255). Untersucht wurden Texte, keine Programme. Der Gedanke, dass Abrufen mehr bringt als Wiederlesen, passt aber gut zu einer Klausur ohne Hilfsmittel.
+
+Übungsblatt 12 ergänzt Themen, die in der Probeklausur fehlen: `switch` und Struktogramm, Strings, das Setzen und Löschen von Bits und Funktionen mit Strukturen. Auch beide zusammen decken nicht den ganzen Stoff ab. Nicht vertreten sind zum Beispiel der Befehlszyklus (Termin 1), `scanf` (Termin 2), `enum` und Zustandsfolgen (Termin 8), ein Sortierverfahren als Code (Termin 9) und Makros (Termin 10). Dafür nehmen Sie die Übungsblätter dieser Termine. Das gemischte Quiz ersetzt keine offene Aufgabe, zeigt aber schnell, welche Begriffe noch wackeln. Nutzen Sie KI-Werkzeuge in dieser Phase nach den Kursregeln: erst selbst lösen, dann vergleichen. In der Klausur sind sie nicht erlaubt.
+:::
+
+## Ausblick
+
+- Labor 12 „The Final Countdown“: Ihre Steuerung fliegt, Sie erklären Ihren Code
+- Klausur: 60\ min, ohne Hilfsmittel
+- Informatik II: baut auf diesen Grundlagen auf
+
+**Architektur → Daten → Logik → Schleifen → Funktionen → Arrays → Zeiger → Strukturen → Algorithmen → Qualität → C++ → Wiederholung**
+
+::: notes
+In Labor 12 werden alle Steuerungen mit Startzuständen getestet, die Sie vorher nicht kennen, und Sie führen das Testatgespräch über Ihren Entwurf. Die Fähigkeiten von heute helfen auch dort: Eine Zeile Ihres Codes an einer Telemetriezeile zu erklären, ist nichts anderes als einen Ablauf zu verfolgen.
+
+Der rote Faden unten zeigt den ganzen Weg des Kurses. In Termin 1 haben Sie einen Modellrechner mit vier Befehlen von Hand ausgeführt. Heute lesen Sie fremden Code, finden darin Fehler und begründen, warum eine Schleife endet. Dazwischen liegt eine Sonde, die anfangs ungebremst abstürzte und jetzt selbst eine Landezone sucht.
+
+Offene Fragen, die heute keinen Platz hatten, sammeln wir jetzt. Fragen, die erst bei der Vorbereitung auftauchen, stellen Sie über den Weg, der zu Beginn der Lehrveranstaltung vereinbart wurde. Viel Erfolg in Testat und Klausur.
+:::

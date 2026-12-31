@@ -1,0 +1,11 @@
+{
+  "bezeichnung": "BEISPIEL: öffentliche Szenarien 0 bis 5, nicht die Startzustände des Testats",
+  "starts": [
+    {"name": "Szenario 0", "szenario": 0},
+    {"name": "Szenario 1", "szenario": 1},
+    {"name": "Szenario 2", "szenario": 2},
+    {"name": "Szenario 3", "szenario": 3},
+    {"name": "Szenario 4", "szenario": 4},
+    {"name": "Szenario 5", "szenario": 5}
+  ]
+}

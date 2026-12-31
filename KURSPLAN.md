@@ -1,6 +1,6 @@
 # Kursplan Informatik I (T4EIT1002)
 
-Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite fasst Kursrahmen, Lernziele und Terminfolge zusammen ([README.md](README.md#kursrahmen-und-lernziele)). Dieses Dokument enthält die Verteilung der Themen auf 36 UE Vorlesung mit Übungen und 24 UE Labor sowie Ablauf, Lernziele, Einstiegsfragen, Übungen, Literatur- und Prüfungsbezug je Termin.
+Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite zeigt die Terminfolge; die Lernziele stehen im Abschnitt „Prüfungsbezug“ ([README.md](README.md#kursübersicht)). Dieses Dokument enthält die Verteilung der Themen auf 36 UE Vorlesung mit Übungen und 24 UE Labor sowie Ablauf, Lernziele, Einstiegsfragen, Übungen, Literatur- und Prüfungsbezug je Termin.
 
 ## Grundlagen der Planung
 
@@ -415,12 +415,27 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
 
 ### Termin 12 – Wiederholung & Klausurvorbereitung (Ergänzung zur Gliederung)
 
+- **Materialien:** [Folien](vorlesungen/12_wiederholung_klausurvorbereitung.qmd) (40 Folien), [Probeklausur](labs/probeklausur.qmd) mit Musterlösung und Selbstauswertung, [Übungsblatt 12](labs/uebungen/lab_12_wiederholung.qmd), [Quiz zu Termin 12](quizacademy/termin_12.csv) (sieben gemischte Fragen zur Selbstkontrolle vor der Klausur, kein Einsatz im Termin); Abbildungen Speicherbild und längste Folge
 - **Ablauf:** Quiz 10 · Einstiegsfrage 10 · Wiederholung 25 · Besprechung der Probeklausur und Übungsaufgaben 80 · Abschluss 10 min
-- **Inhalte:** Zentrale Aufgabentypen der Termine 2–11; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
-- **Lernziele:** Die Studierenden können die Aufgabentypen der Klausur ohne Hilfestellung bearbeiten und ihre Lösungen anhand der Musterlösung selbst beurteilen.
+- **Inhalte:** Zentrale Aufgabentypen der Termine 1–11; Besprechung der vorab im Selbststudium bearbeiteten Probeklausur; Hinweise zur Klausur
+- **Lernziele:** Die Studierenden können
+  - typische Aufgabentypen mit einem festen Vorgehen und ohne Hilfsmittel bearbeiten;
+  - ihre eigene Lösung mit einer Musterlösung vergleichen und Fehler ihrer Ursache zuordnen;
+  - aus ihren Ergebnissen ableiten, was sie bis zur Klausur noch üben.
 - **Einstiegsfrage:** Drei kurze Fehlerbilder: ein fehlendes Semikolon, ein Zugriff auf `a[10]` bei einem Array mit 10 Elementen, `if (x = 0)` statt `if (x == 0)`. Welcher Fehler wird beim Übersetzen gemeldet, welcher zeigt sich vielleicht erst zur Laufzeit, welcher womöglich gar nicht als Fehlermeldung?
   - Auflösung: Das fehlende Semikolon ist ein Syntaxfehler und verhindert das Übersetzen. Der Zugriff auf `a[10]` ist undefiniert und kann unbemerkt bleiben oder abstürzen. `if (x = 0)` übersetzt fehlerfrei (GCC warnt mit `-Wall`), die Bedingung ist stets falsch: ein Logikfehler. Nur Tests mit erwarteten Ergebnissen decken solche Fehler zuverlässig auf.
   - Typische Fehlvorstellung: Was der Compiler übersetzt, sei korrekt.
+- **Aufbau:** Wiederholung und Besprechung wechseln sich ab. Jeder Abschnitt beginnt mit dem Vorgehen für einen Aufgabentyp (zusammen etwa 25 min mit Lernweg und Umfrage), danach folgen die Aufgabe der Probeklausur mit typischen Fehlern und, bei den beiden größten Abschnitten, eine neue Aufgabe (zusammen 80 min):
+  1. Ausdrücke und Zahlen: Typ vor Wert, Vorrang, IEEE 754 → Probeklausur 2, Kurzfrage (19 min)
+  2. Abläufe verfolgen: Wertetabelle, abnehmende Größe, Speicherbild → Probeklausur 3 und 4, Kurzfrage (19 min)
+  3. Funktionen schreiben und testen: von der Spezifikation zum Code, fünf Muster für Arrays → Probeklausur 5 → Übung A: ersten Sprung in einer Messreihe finden (33 min, davon Übung 14)
+  4. Fehler finden: Auflösung der Einstiegsfrage, fünf Fragen an fremden Code → Probeklausur 7 → Übung B: vier Fehler in einer String-Funktion (22 min, davon Übung 10)
+  5. Kurz geprüft: Probeklausur 1, 6 und 8 (7 min)
+- **Zeitreserve:** Die drei Folien „Kurz geprüft“ lassen sich an die Musterlösung verweisen; von den Kurzfragen genügt eine.
+- **Probeklausur:** 60 min, 55 Punkte, acht Aufgaben, ohne Hilfsmittel; auf 55 min geschätzt, damit 5 min zum Lesen und Prüfen bleiben. Die letzte Seite ist eine Selbstauswertung mit Fehlerursache und passenden Übungsaufgaben. Ausgabe spätestens eine Woche vor dem Termin. Vertreten sind die Lernziele 1 bis 7 und 9; der Zustandsautomat gehört zum Entwurf. Aufgabenauswahl, Punkte und Zeiten sind eine Planungsannahme und legen die Klausur nicht fest; das steht auch auf dem Deckblatt.
+- **Übungsblatt:** ergänzt Themen, die in der Probeklausur fehlen (Strings, `switch`, Struktogramm, Bits setzen, Funktionen mit Strukturen). Aufgaben 3 bis 5 im Selbststudium, etwa 45 min auf Papier.
+- **Bezug zu den Vorjahresfolien:** Übernommen sind nur die Aufgabentypen (Code verfolgen, Fehler finden, kleine Programme schreiben). Alle Aufgaben und Beispiele sind neu gegenüber den Vorjahresfolien; eine Klausur des Vorjahres liegt nicht vor.
+- **Selbststudium:** Selbstauswertung, gezielte Wiederholung der dort genannten Übungsaufgaben, Übungsblatt 12, Quiz zu Termin 12, Probeklausur nach einigen Tagen wiederholen
 - **Prüfungsbezug:** Unmittelbare Klausurvorbereitung.
 
 ## Durchgängiges Laborprojekt „Mars Lander“
@@ -687,10 +702,15 @@ Aufgaben und didaktische Ziele stammen aus den Blättern „Labor_mit_Testat“ 
 
 ### Labor 12 – Review & Testat (Woche 12, 2 UE)
 
+- **Materialien:** [Laborblatt](labs/lab_12_testat.qmd) mit Musterlösung, Hinweisen zum Testatgespräch und Protokollbogen; Werkzeug für den automatischen Testlauf in [tools/testat](tools/testat/README.md) (nur für Lehrende). Kein Startcode und kein eigenständiges Einstiegsprogramm (Ausnahme nach [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander)); die Studierenden arbeiten im Paket von Labor 11 weiter.
 - **Voraussetzung:** alle vorherigen Labortermine
 - **Aufgabe:** „The Final Countdown“: Alle Steuerungen werden nacheinander mit nicht veröffentlichten Startzuständen automatisch getestet (über die Optionen der Engine, ohne Eingriff in den Code); Vorführung, Code-Erklärung und Highscore-Jagd: Wer landet mit dem meisten Resttreibstoff? Die Blackbox liefert zu jedem Testflug die letzten 50 s; im Gespräch dient sie zur Analyse eines Fehlversuchs. Zum Entwurf gehört das KI-Protokoll nach den Kursregeln (Prompt, eigene Änderungen am KI-Code).
 - **Didaktisches Ziel:** Integrationstest und Code-Qualität; Funktioniert die Software unter allen Randbedingungen?
-- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 (70 min Bearbeitung abzüglich kurzer Rundgänge) stehen insgesamt rund 130 min zur Verfügung, bei 25 Studierenden rund 5 min je Person. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
+- **Vorbereitung zu Hause (ca. 2 h, zählt zum Selbststudium des Entwurfs):** Prüfliste vor der Abgabe; Übung 1: eigenen Code an drei Telemetriezeilen erklären; Übung 2: für drei kleine Änderungen Ort, erwartete Wirkung und neu zu startende Fälle nennen
+- **Ablauf:** Testlauf 15 min, Testatgespräche 65 min, Highscore und Abschluss 10 min. Während der Gespräche arbeiten alle anderen still auf Papier: Blackbox eines fremden Fehlversuchs auswerten und eine Funktion dazu schreiben (25 min), eigener Fall (15 min), schwächste Aufgabe der Probeklausur wiederholen (20 min).
+- **Startzustände:** Die Liste liegt außerhalb des öffentlichen Repositorys. Weder Laborblatt noch Werkzeug noch dieser Plan nennen Werte oder Bereiche; mitgeliefert ist nur eine Beispielliste mit den öffentlichen Szenarien 0 bis 5. In Labor 11 wird sie noch nicht verwendet.
+- **Testlauf-Werkzeug:** übersetzt je Person vier Dateien mit der unveränderten Engine, fliegt alle Starts mit Zeit- und Ausgabegrenze und schreibt Übersicht, Highscore, Telemetrie und Blackbox. Es vergibt weder Note noch Punkte. Es führt fremden Code aus; die Sicherheitshinweise in der Anleitung sind zu beachten. Geprüft unter Linux mit GCC 13.3 und Clang 18 (`tests/test_testat.py`), nicht unter Windows und macOS.
+- **Zeitbedarf:** Automatisierter Testlauf aller Steuerungen etwa 15 min; danach Testatgespräch je Person (Einzelleistung). Mit den Gesprächen aus Labor 11 (70 min Bearbeitung abzüglich kurzer Rundgänge) stehen insgesamt rund 125 min zur Verfügung, bei 25 Studierenden rund 5 min je Person einschließlich Wechsel. Für längere Gespräche (im Vorjahr 8 min Code-Review, ursprünglich 15–20 min geplant) reicht die Laborzeit nicht; siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen).
 
 ## Selbststudium (90 h)
 
@@ -711,7 +731,7 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 - **Entwurf (60 %, Einzelleistung):** Steuerung für das Projekt „Mars Lander“ (Labor 9–12) mit Testat in Labor 12. Bewertungskriterien: Funktion unter verschiedenen Startbedingungen, Struktur (Funktionen, Strukturen, Zustandsautomat), Tests und Codequalität, Code-Erklärung und kleine Änderung im Testatgespräch; KI-Nutzung nach den Kursregeln mit Protokoll.
 - **Klausur (40 %):** 60 min, ohne Hilfsmittel, schriftlich ohne Rechner. Offene Aufgaben überwiegen: Ausdrücke auswerten, Abläufe verfolgen, kurze Funktionen schreiben, Fehler finden.
 
-| Lernziel (README) | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
+| Lernziel | Vorlesung | Labor | Prüfungsteil | Aufgabentyp |
 |-------------------|-----------|-------|--------------|-------------|
 | 1 Rechneraufbau und Werkzeugkette | T1 | L1 | Klausur | Übersetzungsschritte und Fehlermeldungen zuordnen |
 | 2 Datentypen, Ausdrücke, Ein- und Ausgabe | T2 | L2 | Klausur | Typ und Wert von Ausdrücken bestimmen, Umwandlungsangaben, Dezimalzahl ins 32-Bit-Format nach IEEE 754 umrechnen |
@@ -723,7 +743,7 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 | 8 Steuerung als Zustandsautomat | T8 | L9–L12 | Entwurf | Projekt mit Code-Erklärung im Testat |
 | 9 Kapselung | T11 | — | Klausur | Verständnisfrage |
 
-Die Übungen in der Vorlesung und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Wiederholungsquiz dienen der Begriffssicherung und ersetzen diese Aufgaben nicht. Eine Probeklausur ist vorgesehen (Besprechung in Termin 12).
+Die Übungen in der Vorlesung und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Wiederholungsquiz dienen der Begriffssicherung und ersetzen diese Aufgaben nicht. Die [Probeklausur](labs/probeklausur.qmd) bildet diese Aufgabentypen ab und wird in Termin 12 besprochen; ihre Themenauswahl und Punkte sind ein Vorschlag.
 
 ## Kursspezifische Festlegungen
 
@@ -756,12 +776,13 @@ Am 01.12.2026 bestätigt und eingearbeitet: Laborplan nach „Labor_mit_Testat�
 Am 11.12.2026 entschieden und eingearbeitet: Jedes Labor mit neuen Sprachthemen beginnt mit einem neuen, einfachen, eigenständigen Programm (Teil A); erst die folgenden Teile wenden die Themen im Mars Lander an. Die Prüfprogramme (Selbsttests `pruefe_laborNN.c`) sind aus Laborblättern und Paketen der Labore 1–5 entfernt, weil sie die Studierenden eher verwirrten; erwartete Ausgaben im Blatt ersetzen sie. Die Regeln stehen in [Aufbau der Labore](#aufbau-der-labore-projekt-mars-lander).
 
 1. **Semester und Termine:** Semesterlage und konkrete Termine; Abgleich des Wochenrasters mit dem Stundenplan.
-2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 rund 5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen. Zu klären ist außerdem, welcher Stand der Steuerung für Personen gilt, deren Gespräch schon in Labor 11 liegt, denn der automatische Testlauf findet erst in Labor 12 statt, und ob das Testprotokoll abgegeben wird.
+2. **Testatgespräche:** Bei Einzelleistung und 25 Studierenden bleiben in Labor 11 und Labor 12 rund 5 min je Person. Für längere Gespräche zusätzliche Prüfungszeit außerhalb der Laborzeit vorsehen oder das Gespräch auf festgelegte Fragen begrenzen; Kursgröße ergänzen. Zu klären ist außerdem, welcher Stand der Steuerung für Personen gilt, deren Gespräch schon in Labor 11 liegt, denn der automatische Testlauf findet erst in Labor 12 statt, und ob das Testprotokoll abgegeben wird. Mit einem Takt von 5 min einschließlich Wechsel gehen 25 Gespräche ohne Reserve auf; mit 6 min fehlen fünf Personen, also rund 30 min zusätzliche Prüfungszeit. Außerdem festzulegen: Gewichtung der Kriterien, Form und Termin der Abgabe, Form des KI-Protokolls, Nachbesserung nach einem Übersetzungsfehler und Zählweise des Highscores (Vorschlag im Werkzeug: Summe des Resttreibstoffs aller gelandeten Starts).
 3. **Modulhandbuch:** Fassung bzw. Stand ergänzen.
 4. **Literatur:** Ausgaben von Kernighan/Ritchie und Stroustrup festlegen.
 5. **Engine 2.0:** Die Korrekturen gegenüber dem Vorjahr (Geländepunkte, Bodenkontakt, Treibstoffverbrauch, C17), das Windmodell und die Szenarienwerte durch den Lehrenden prüfen; die Korrekturen verändern das Flugverhalten gegenüber v1.1 (z. B. landet der Fallschirm-Regler aus Level 2 jetzt erfolgreich).
 6. **Startcode unter macOS:** Übersetzung mit MinGW-GCC 13 und Clang 18 (Linux) geprüft. Unter Windows (w64devkit, Terminal in VS Code) hat der Lehrende den Startcode von Labor 1 am 04.12.2026 ausgeführt; Engine 2.0 mit Startmeldung und Animation (bei großem Terminal stabil) läuft. Offen sind ein Lauf unter macOS (Clang der Command Line Tools) und, für spätere Labore, die Ausführung ihres jeweiligen Startcodes unter Windows.
 7. **Basis-Check nach Termin 4:** Form und Zeitpunkt (laut KI-Regeln ohne Note, ohne KI) festlegen.
 8. **Musterlösungen im Handout:** Die Lernnotizen und damit das Handout enthalten die Lösungen zu Übung A und B. Handout deshalb erst nach dem Termin veröffentlichen oder die Lösungen dort bewusst in Kauf nehmen.
-9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug, die zu Labor 11 dessen Verbesserungen und den Windausgleich. Beide sind auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
-10. **Veröffentlichung:** Das Repository ist öffentlich und GitHub Pages eingerichtet. Vor Kursbeginn prüfen, ob der Link zur Kurswebsite in der README funktioniert. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
+9. **Musterlösungen ab Labor 9 (bewerteter Entwurf):** Zeitpunkt der Veröffentlichung und Kennzeichnung übernommener Teile festlegen. Die Musterlösung zu Labor 10 enthält ein vollständiges Verfahren für den Reiseflug, die zu Labor 11 dessen Verbesserungen und den Windausgleich, die zu Labor 12 Antworten auf die Übungen für das Testatgespräch. Alle drei sind auf der Startseite deshalb noch nicht verlinkt; das genügt nicht als Schutz, weil der Build jede Musterlösung nach `_site/labs/` schreibt und das Repository öffentlich lesbar ist.
+10. **Probeklausur:** Themenauswahl, Punkte und Zeiten durch den Lehrenden prüfen und mit der tatsächlich geplanten Klausur abgleichen. Festlegen, ob die Musterlösung zusammen mit der Aufgabenstellung oder erst nach dem Bearbeitungstermin veröffentlicht wird; auf der Startseite sind derzeit beide verlinkt. Folien und Handout zu Termin 12 enthalten ebenfalls die Lösungen aller acht Aufgaben. Soll die Musterlösung erst später erscheinen, müssen auch sie bis dahin zurückgehalten werden. Wie bei Punkt 9 genügt es nicht, nur den Link zu entfernen.
+11. **Veröffentlichung:** Das Repository ist öffentlich und GitHub Pages eingerichtet. Vor Kursbeginn prüfen, ob der Link zur Kurswebsite in der README funktioniert. Laborblatt 1 mit der Installationsanleitung muss die Studierenden vor Labor 1 erreichen, notfalls über die Lernplattform.
