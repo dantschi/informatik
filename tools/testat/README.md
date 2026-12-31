@@ -15,19 +15,22 @@ Voraussetzungen: Python ab 3.9 (nur Standardbibliothek) und GCC oder Clang.
 ## Vorbereitung
 
 1. **Abgaben:** ein Ordner mit einem Unterordner je Person, außerhalb des
-   Repositorys. Der Ordnername ist die Kennung in allen Ausgaben; empfohlen
-   ist ein Pseudonym.
+   Repositorys. Der Ordnername ist die Kennung in allen Ausgaben. Verwenden
+   Sie Pseudonyme, zufällig vergeben und nicht nach Kursliste oder
+   Gesprächsreihenfolge; jede Person erfährt nur ihr eigenes.
 
    ```text
    abgaben/
-     P01/student_control.c  steuerung.h  lander_physik.c  lander_physik.h
-     P02/starter/student_control.c  ...
+     K47/student_control.c  steuerung.h  lander_physik.c  lander_physik.h
+     K12/starter/student_control.c  ...
    ```
 
    Die vier Dateien liegen direkt im Ordner der Person oder in `starter/`.
-   Alle anderen Dateien bleiben unberücksichtigt, auch eine mitgelieferte
-   Engine oder `mars_lander.h`; weicht eine davon vom Original ab, steht das
-   in den Hinweisen.
+   Liegen sie tiefer, werden sie nicht verwendet; das Ergebnis ist
+   `datei_fehlt`, und ein Hinweis nennt den Fundort. Alle anderen Dateien
+   bleiben unberücksichtigt, auch eine mitgelieferte Engine oder
+   `mars_lander.h`; weicht eine davon vom Original ab, steht das in den
+   Hinweisen.
 
 2. **Startliste:** eine JSON-Datei, ebenfalls außerhalb des Repositorys.
    Vorlage für das Format ist `startzustaende_beispiel.json`; sie enthält nur
@@ -48,20 +51,24 @@ Voraussetzungen: Python ab 3.9 (nur Standardbibliothek) und GCC oder Clang.
    Engine; Bedeutung und Wertebereiche stehen in
    [code/engine/README.md](../../code/engine/README.md#optionen). Eine Angabe
    zur Schwerkraft lehnt das Werkzeug ab, denn das Testat verwendet die
-   Marsschwerkraft. Vor der ersten Abgabe prüft ein Probelauf, ob die Engine
-   jeden Start annimmt.
+   Marsschwerkraft. Bevor die erste Steuerung fliegt, prüft ein Probelauf, ob
+   die Engine jeden Start annimmt.
 
-3. **Generalprobe:** das Werkzeug einige Tage vorher auf dem vorgesehenen
+3. **Generalprobe:** das Werkzeug etwa eine Woche vorher auf dem vorgesehenen
    Rechner mit der Beispielliste und einer eigenen Steuerung aufrufen.
 
 ## Aufruf
 
 ```bash
-python3 tools/testat/testlauf.py ~/testat/abgaben ~/testat/starts.json --ausgabe ~/testat/ergebnis_1
+python3 tools/testat/testlauf.py ~/testat/abgaben ~/testat/startzustaende_testat.json --ausgabe ~/testat/testat_ergebnis_1
 ```
 
-Unter Windows: `py tools\testat\testlauf.py …` in einem Terminal, in dem
-`gcc` gefunden wird.
+Behalten Sie den Ordnernamen `abgaben` und die Namensanfänge `startzustaende`
+und `testat_ergebnis` bei: Diese Namen schließt `.gitignore` überall aus.
+
+Unter Windows: `py tools\testat\testlauf.py …` mit denselben Angaben in einer
+Zeile, in einem Terminal, in dem `gcc` gefunden wird. Das Werkzeug ersetzt `~`
+selbst durch den Benutzerordner.
 
 | Option | Bedeutung | Standard |
 |---|---|---|
@@ -72,24 +79,29 @@ Unter Windows: `py tools\testat\testlauf.py …` in einem Terminal, in dem
 | `--ausgabegrenze MB` | höchste Ausgabemenge je Flug und Ausgabekanal | 5 |
 | `--prozesse N` | so viele Personen gleichzeitig | Kerne − 1, höchstens 4 |
 
-Rückgabewert 0: Der Testlauf ist vollständig, auch wenn Steuerungen
-scheitern. Rückgabewert 2: Aufruf, Startliste oder Compiler sind fehlerhaft.
+| Rückgabewert | Bedeutung |
+|---:|---|
+| 0 | Der Testlauf ist vollständig, auch wenn Steuerungen scheitern. |
+| 2 | Aufruf, Ordnername, Startliste oder Compiler sind fehlerhaft; die Meldung nennt den Grund. |
+| 130 | Mit Strg+C abgebrochen, spätestens nach einer Zeitgrenze; ein schon angelegter Ergebnisordner ist unvollständig. |
 
-**Laufzeit:** 25 Personen mit 12 Starts brauchten unter Linux mit GCC 13.3
-und 3 Prozessen rund 2 s, mit 5 Endlosschleifen darunter rund 2 min.
-Obergrenze der Flugzeit: Personen × Starts × Zeitgrenze / Prozesse, bei
-diesen Zahlen gut 8 min.
+**Laufzeit:** 25 Personen mit den sechs Starts der Beispielliste brauchten
+unter Linux mit GCC 13.3 und 3 Prozessen rund 2 s, mit 5 Endlosschleifen
+darunter rund 1 min. Obergrenze der Flugzeit: Personen × Starts × Zeitgrenze /
+Prozesse, bei diesen Zahlen gut 4 min. Mit `--zeitgrenze 1` dauerte der Lauf
+mit den Endlosschleifen rund 15 s. Erproben Sie eine kleinere Zeitgrenze
+vorher auf demselben Rechner.
 
 ## Ergebnisordner
 
 | Datei | Inhalt |
 |---|---|
-| `uebersicht.html` | Person × Start, Highscore, Hinweise, Startzustände; druckbar im Querformat. Nur für Lehrende |
-| `highscore.html` | nur die Highscore-Liste, ohne Startzustände und ohne Personen, die nie gelandet sind |
+| `uebersicht.html` | Person × Start, Highscore mit den Werten je Start, Hinweise, Startzustände; druckbar im Querformat. Nur für Lehrende |
+| `highscore.html` | nur Rang, Kennung und Summe der ersten fünf Plätze; ohne Startzustände und Fehlversuche |
 | `uebersicht.csv` | eine Zeile je Person und Start; Semikolon, Dezimalkomma, UTF-8 mit BOM |
 | `personen/<Kennung>/compiler.txt` | Befehl und Meldungen des Compilers |
 | `personen/<Kennung>/start_NN_telemetrie.txt` | Standardausgabe des Flugs |
-| `personen/<Kennung>/start_NN_blackbox.csv` | Standardfehlerausgabe des Flugs, nach Kursvorgabe die Blackbox |
+| `personen/<Kennung>/start_NN_blackbox.csv` | Standardfehlerausgabe des Flugs, nach Kursvorgabe die Blackbox; leer und in Übersicht und CSV ohne Verweis, wenn das Programm vorher endet |
 
 | Ergebnis | Bedeutung |
 |---|---|
@@ -133,27 +145,34 @@ Variable.
   Person. Sie können deren Dateien lesen und verändern und das Netz nutzen;
   die Grenzen des Werkzeugs fangen Fehler ab, keine Angriffe. Empfohlen ist
   eine virtuelle Maschine oder ein Container ohne Netz, mindestens ein eigenes
-  Benutzerkonto ohne Zugriff auf persönliche Daten, nie ein Administratorkonto.
+  Benutzerkonto ohne Zugriff auf persönliche Daten. Administratorrechte sind
+  nur in einer virtuellen Maschine oder einem Container ohne Netz vertretbar.
 - **Eingebaute Grenzen:** Zeit und Ausgabemenge auf allen Systemen; unter
-  Linux und macOS zusätzlich Speicher, Größe geschriebener Dateien und
-  Kindprozesse, soweit das System sie durchsetzt. Jeder Flug beginnt in einem
-  leeren temporären Ordner, ohne Tastatureingabe und ohne Shell.
+  Linux und macOS zusätzlich Rechenzeit, Speicher, Größe geschriebener Dateien
+  und Kindprozesse, soweit das System sie durchsetzt. Jeder Flug beginnt in
+  einem leeren temporären Ordner, ohne Tastatureingabe und ohne Shell.
+- **Abbruch:** Strg+C beendet alle Flüge und löscht die temporären Ordner,
+  ebenso unter Linux und macOS `kill` und ein geschlossenes Terminal. Wird das
+  Werkzeug hart beendet, etwa mit `kill -9`, bleibt im temporären Ordner des
+  Systems ein Ordner `testlauf_…` mit Kopien der Abgaben liegen; bitte löschen.
 - **Personendaten:** Pseudonyme als Ordnernamen verwenden und die Zuordnung
   getrennt aufbewahren. Namen können trotzdem in Kommentaren und Ausgaben
   stehen. Abgaben und Ergebnisse nach den Vorgaben der Hochschule aufbewahren
   und löschen.
 - **Öffentliches Repository:** Startliste, Abgaben und Ergebnisordner gehören
   nicht hinein. `.gitignore` schließt in diesem Ordner alles außer den drei
-  versionierten Dateien aus, dazu überall `startzustaende*.json` und
-  `testat_ergebnis*/`. Andere Namen an anderen Orten erfasst die Regel nicht.
-- **Highscore zeigen:** nur mit Pseudonymen oder mit Einverständnis der
-  Genannten, und nur `highscore.html`. Aus den Literangaben lässt sich auf den
-  Starttreibstoff schließen; das ist zu bedenken, wenn die Startzustände noch
-  einmal verwendet werden sollen.
+  versionierten Dateien aus, dazu überall `startzustaende*.json`, `abgaben/`
+  und `testat_ergebnis*/`. Andere Namen an anderen Orten erfasst die Regel
+  nicht.
+- **Highscore zeigen:** nur mit Pseudonymen und nur `highscore.html`. Die Seite
+  endet nach Rang 5; das Fehlen einer Kennung sagt damit nichts aus, solange
+  mindestens fünf Personen gelandet sind. Sind es weniger, verrät es, dass
+  diese Person nie gelandet ist.
 
 ## Prüfstand
 
 `tests/test_testat.py` prüft jedes Ergebnis der Tabelle mit kleinen
-Steuerungen. Ausgeführt ist das Werkzeug unter Linux mit Python 3.12,
-GCC 13.3 und Clang 18. Für Windows ist nur das eingebundene Hauptprogramm mit
-MinGW-GCC 13 übersetzt, nicht ausgeführt; macOS ist nicht geprüft.
+Steuerungen, die Störung nachgestellt. Ausgeführt ist das Werkzeug unter Linux
+mit Python 3.12, GCC 13.3 und Clang 18, die Tests auch mit Python 3.11 und
+3.13. Für Windows ist nur das eingebundene Hauptprogramm mit MinGW-GCC 13
+übersetzt, nicht ausgeführt; macOS ist nicht geprüft.

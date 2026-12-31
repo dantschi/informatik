@@ -89,9 +89,11 @@ labs/_output/
 # -------------------------------------------------------------------
 # Das Repository ist öffentlich. In tools/testat/ zählen nur die drei
 # genannten Dateien; alles andere dort bleibt unversioniert, ebenso
-# Startlisten und Ergebnisordner des Testlaufs an jeder anderen Stelle.
+# Startlisten, Abgaben und Ergebnisordner des Testlaufs an jeder anderen
+# Stelle.
 startzustaende*.json
 testat_ergebnis*/
+abgaben/
 /tools/testat/*
 !/tools/testat/testlauf.py
 !/tools/testat/README.md

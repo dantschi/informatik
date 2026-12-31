@@ -22,6 +22,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -49,6 +50,8 @@ QUELLDATEI_GRENZE = 10**6            # Byte
 WINDOWS = os.name == "nt"
 PROGRAMM = "lander.exe" if WINDOWS else "lander"
 SCHWERKRAFT_MARS = 3.711             # m/s^2, wie in mars_lander.h
+BESTENLISTE_PLAETZE = 5              # so viele Ränge zeigt highscore.html
+ABBRUCHSIGNALE = ("SIGINT", "SIGTERM", "SIGHUP")  # Strg+C, kill, geschlossenes Terminal
 
 # Schlüssel eines Startzustands und die zugehörige Option der Engine. Die
 # Schwerkraft fehlt absichtlich: Das Testat verwendet die Marsschwerkraft.
@@ -85,7 +88,7 @@ ERGEBNIS_FELDER = {"ergebnis", "code", "szenario", "zeit", "x", "y", "hs", "vs",
 # mars_lander_main (Option -D, der Quelltext bleibt unverändert). Erst wenn
 # es zurückgekehrt ist, folgt die Marke, eine Zufallszahl je Testlauf: Die
 # Zeile davor stammt dann von der Engine und nicht von der Steuerung. Unter
-# Linux und macOS begrenzt main außerdem Speicher, Dateigröße und
+# Linux und macOS begrenzt main außerdem Rechenzeit, Speicher, Dateigröße und
 # Kindprozesse und gibt jede Zeile sofort aus, damit die Telemetrie auch bei
 # einem Absturz des Programms bis zum letzten Schritt erhalten bleibt. Unter
 # Windows unterdrückt es das Fenster bei Abstürzen.
@@ -112,6 +115,7 @@ int main(int argc, char *argv[]) {
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
 #else
     begrenzen(RLIMIT_CORE, 0);
+    begrenzen(RLIMIT_CPU, @RECHENZEIT@);
     begrenzen(RLIMIT_FSIZE, 16UL << 20);
     begrenzen(RLIMIT_AS, 1UL << 30);
     begrenzen(RLIMIT_NPROC, 0);
@@ -179,7 +183,7 @@ class Flug:
     werte: dict = field(default_factory=dict)   # Ergebniszeile der Engine
     hinweise: list[str] = field(default_factory=list)
     telemetrie: str = ""     # Pfad relativ zum Ergebnisordner, "": kein Lauf
-    blackbox: str = ""
+    blackbox: str = ""       # ebenso, "": kein Lauf oder nichts aufgezeichnet
 
     @property
     def highscore(self) -> int:
@@ -265,6 +269,12 @@ def personen_finden(abgaben: Path, nur: list[str]) -> list[Path]:
         ordner = [p for p in ordner if p.name in nur]
     if not ordner:
         raise Bedienfehler(f"{abgaben} enthält keinen Unterordner je Person.")
+    for p in ordner:
+        try:
+            p.name.encode("utf-8")
+        except UnicodeEncodeError:
+            raise Bedienfehler(f"Ordnername {ascii(p.name)} ist kein gültiges UTF-8, etwa nach dem "
+                               "Entpacken einer ZIP-Datei; bitte umbenennen.") from None
     return ordner
 
 
@@ -281,6 +291,12 @@ def abgabe_suchen(ordner: Path) -> tuple[Path, list[str], list[str]]:
     if len(mit_steuerung) > 1:
         hinweise.append(f"{ABGABE_DATEIEN[0]} liegt mehrfach vor; verwendet wurde der Stand "
                         "direkt im Ordner der Person, nicht der in starter/")
+    if not mit_steuerung:
+        tiefer = [p for p in sorted(ordner.rglob(ABGABE_DATEIEN[0])) if p.is_file()]
+        if tiefer:
+            wo = str(tiefer[0].parent.relative_to(ordner)).encode("utf-8", "replace").decode("utf-8")
+            hinweise.append(f"{ABGABE_DATEIEN[0]} liegt in {wo}; die vier Dateien bitte in den "
+                            "Ordner der Person verschieben")
     maengel = []
     for name in ABGABE_DATEIEN:
         datei = ort / name
@@ -351,6 +367,9 @@ def starte_begrenzt(befehl: list[str], ordner: Path, zeitgrenze: float, ausgabeg
         zeit_abgelaufen = not zu_viel.is_set()
         beenden()
         prozess.wait()
+    except KeyboardInterrupt:            # Abbruch während der Vorbereitung
+        beenden()
+        raise
     for faden in leser:
         faden.join(timeout=2.0)
     if any(faden.is_alive() for faden in leser):
@@ -395,9 +414,10 @@ class Testlauf:
         self.ausgabegrenze = ausgabegrenze
         self.marke = f"TESTLAUF-ENDE {secrets.token_hex(16)}"
         self.engine = arbeit / "engine"
+        self.abbruch = threading.Event()  # gesetzt nach Strg+C: kein weiterer Flug
 
     def uebersetze(self, ordner: Path, *argumente: str) -> tuple[list[str], Lauf]:
-        befehl = ["gcc", *KURSOPTIONEN, *argumente]
+        befehl = [Path(self.compiler).name, *KURSOPTIONEN, *argumente]
         return befehl, starte_begrenzt([self.compiler, *befehl[1:]], ordner,
                                        UEBERSETZUNG_ZEITGRENZE, UEBERSETZUNG_AUSGABEGRENZE)
 
@@ -406,8 +426,11 @@ class Testlauf:
         self.engine.mkdir()
         for name in ENGINE_DATEIEN:
             shutil.copyfile(ENGINE_ORDNER / name, self.engine / name)
+        # 2 s mehr als die Zeitgrenze: wirkt nur, wenn das Werkzeug selbst beendet wurde
+        rechenzeit = str(math.ceil(self.zeitgrenze) + 2)
         (self.engine / "kontrolle.c").write_text(
-            KONTROLLE_C.replace("@MARKE@", self.marke), encoding="ascii")
+            KONTROLLE_C.replace("@MARKE@", self.marke).replace("@RECHENZEIT@", rechenzeit),
+            encoding="ascii")
         for argumente in (["-Dmain=mars_lander_main", "-c", ENGINE_DATEIEN[0]], ["-c", "kontrolle.c"]):
             _, lauf = self.uebersetze(self.engine, *argumente)
             if lauf.rueckgabe != 0:
@@ -490,6 +513,8 @@ class Testlauf:
         return person
 
     def _pruefe_flug(self, ordner: Path, ziel: Path, start: Start) -> Flug:
+        if self.abbruch.is_set():
+            raise concurrent.futures.CancelledError
         lauf = self.fliege(ordner, start)
         flug = werte_aus(lauf, start, self.marke)
         telemetrie = ziel / f"start_{start.nummer:02d}_telemetrie.txt"
@@ -497,7 +522,8 @@ class Testlauf:
         telemetrie.write_bytes(re.sub(re.escape(self.marke.encode()) + rb"\r?\n", b"", lauf.stdout))
         blackbox.write_bytes(lauf.stderr)
         flug.telemetrie = relativ(telemetrie, self.ausgabe)
-        flug.blackbox = relativ(blackbox, self.ausgabe)
+        if lauf.stderr:                  # leer etwa nach einem Programmabbruch
+            flug.blackbox = relativ(blackbox, self.ausgabe)
         return flug
 
 
@@ -611,7 +637,7 @@ table { border-collapse: collapse; } p { max-width: 60rem; }
 th, td { border: 1px solid #656D76; padding: .25rem .45rem; text-align: left; vertical-align: top; }
 th { background: #F5F5F7; } td.zahl { text-align: right; font-variant-numeric: tabular-nums; }
 .gut { background: #E3F3E6; } .flug { background: #FBE7E9; } .technik { background: #FFF3D0; }
-.klein { color: #56606A; font-size: .85em; } a { color: inherit; }
+.klein { color: #56606A; font-size: .85em; } a { color: inherit; } td a { white-space: nowrap; }
 @page { size: A4 landscape; margin: 10mm; }
 @media print {
   body { margin: 0; font-size: 8pt; } th, td { padding: 1mm; } a { text-decoration: none; }
@@ -642,7 +668,7 @@ def verweis(ziel: str, text: str) -> str:
 
 
 def html_highscore(personen: list[Person], starts: list[Start]) -> str:
-    """Highscore-Liste; nennt weder Startzustände noch fehlgeschlagene Flüge."""
+    """Highscore mit Landungen und Resttreibstoff je Start; nur für uebersicht.html."""
     beste = {s.nummer: max((p.fluege[i].highscore for p in personen
                             if p.fluege[i].ergebnis == "gelandet"), default=None)
              for i, s in enumerate(starts)}
@@ -665,6 +691,18 @@ def html_highscore(personen: list[Person], starts: list[Start]) -> str:
                   "Starts. Bei gleicher Summe ist der Rang gleich. Aufgeführt ist, wer mindestens "
                   "einmal gelandet ist. Der Highscore ist keine Bewertung.</p>")
     return erklaerung + (html_tabelle(kopf, zeilen) if zeilen else "<p>Keine Landung.</p>")
+
+
+def html_bestenliste(personen: list[Person]) -> str:
+    """Zeigbare Seite: nur die ersten Plätze, ohne Landungen und Werte je Start."""
+    zeilen = [[f'<td class="zahl">{rang}</td>', f'<th scope="row">{html.escape(person.kennung)}</th>',
+               f'<td class="zahl">{person.summe}</td>']
+              for rang, person in rangliste(personen) if rang <= BESTENLISTE_PLAETZE]
+    erklaerung = (f"<p>Die ersten {BESTENLISTE_PLAETZE} Plätze nach der Summe des Resttreibstoffs aller "
+                  "gelandeten Starts. Bei gleicher Summe ist der Rang gleich. Der Highscore ist keine "
+                  "Bewertung.</p>")
+    return erklaerung + (html_tabelle(["Rang", "Kennung", "Summe in l"], zeilen) if zeilen
+                         else "<p>Keine Landung.</p>")
 
 
 def html_uebersicht(personen: list[Person], starts: list[Start], angaben: list[tuple[str, str]]) -> str:
@@ -697,8 +735,10 @@ def html_uebersicht(personen: list[Person], starts: list[Start], angaben: list[t
         "Sie beschreibt Ergebnisse und bewertet sie nicht. Zum Zeigen im Kurs ist "
         '<a href="highscore.html">highscore.html</a> vorgesehen.</p>',
         "<h2>Ergebnis je Person und Start</h2>",
-        html_tabelle(["Kennung"] + [f"Start {s.nummer}" for s in starts], matrix),
-        '<p class="klein">Darunter steht bei einer Landung der Resttreibstoff, bei einem Absturz der Grund '
+        html_tabelle(["Kennung"] + [f'Start {s.nummer}<br><span class="klein">{html.escape(s.name)}</span>'
+                                    for s in starts], matrix),
+        '<p class="klein">Die zweite Zeile einer Zelle nennt bei einer Landung den Resttreibstoff, bei '
+        "einem Absturz den Grund "
         "(vs: Vertikal-, hs: Horizontalgeschwindigkeit). Der Verweis führt zur Telemetrie des Flugs.</p>",
         "<h2>Highscore</h2>", html_highscore(personen, starts),
         "<h2>Einzelheiten je Person</h2>",
@@ -713,13 +753,18 @@ def html_uebersicht(personen: list[Person], starts: list[Start], angaben: list[t
 
 # --- HAUPTPROGRAMM ---------------------------------------------------------
 
+def pfad_lesen(text: str) -> Path:
+    """Pfad mit aufgelöstem ~, das die Windows-Terminals nicht selbst ersetzen."""
+    return Path(os.path.expanduser(text))
+
+
 def argumente_lesen(argv: list[str] | None) -> argparse.Namespace:
     leser = argparse.ArgumentParser(
         description="Fliegt alle abgegebenen Steuerungen mit den Startzuständen einer Liste. "
                     "Führt fremden Code aus; bitte zuerst tools/testat/README.md lesen.")
-    leser.add_argument("abgaben", type=Path, help="Ordner mit einem Unterordner je Person")
-    leser.add_argument("startliste", type=Path, help="JSON-Datei mit den Startzuständen")
-    leser.add_argument("--ausgabe", type=Path, metavar="ORDNER",
+    leser.add_argument("abgaben", type=pfad_lesen, help="Ordner mit einem Unterordner je Person")
+    leser.add_argument("startliste", type=pfad_lesen, help="JSON-Datei mit den Startzuständen")
+    leser.add_argument("--ausgabe", type=pfad_lesen, metavar="ORDNER",
                        help="neuer Ergebnisordner (Standard: testat_ergebnis_<Zeitpunkt>)")
     leser.add_argument("--compiler", default="gcc", help="Compiler (Standard: gcc)")
     leser.add_argument("--nur", action="append", default=[], metavar="KENNUNG",
@@ -732,8 +777,9 @@ def argumente_lesen(argv: list[str] | None) -> argparse.Namespace:
                        default=min(4, max(1, (os.cpu_count() or 2) - 1)),
                        help="so viele Personen gleichzeitig (Standard: %(default)s)")
     argumente = leser.parse_args(argv)
-    if argumente.zeitgrenze <= 0 or argumente.ausgabegrenze <= 0 or argumente.prozesse < 1:
-        leser.error("Zeitgrenze, Ausgabegrenze und Prozesse müssen positiv sein.")
+    grenzen = (argumente.zeitgrenze, argumente.ausgabegrenze)
+    if not all(0 < grenze < math.inf for grenze in grenzen) or argumente.prozesse < 1:
+        leser.error("Zeitgrenze, Ausgabegrenze und Prozesse müssen positiv und endlich sein.")
     return argumente
 
 
@@ -779,13 +825,21 @@ def ausfuehren(argumente: argparse.Namespace) -> Path:
         version = starte_begrenzt([compiler, "--version"], arbeit, 10.0, 10**5).stdout
         version = version.decode("utf-8", "replace").splitlines()[0] if version else compiler
         ausgabe.mkdir(parents=True)
-        print(f"{version}\n{bezeichnung}: {len(starts)} Starts, {len(quellen)} Personen, "
-              f"davon {argumente.prozesse} gleichzeitig")
+        gleichzeitig = min(argumente.prozesse, len(quellen))
+        umfang = (f"{len(starts)} {'Start' if len(starts) == 1 else 'Starts'}, "
+                  f"{len(quellen)} {'Person' if len(quellen) == 1 else 'Personen'}")
+        if gleichzeitig > 1:
+            umfang += f", davon {gleichzeitig} gleichzeitig"
+        print(f"{version}\n{bezeichnung}: {umfang}", flush=True)
         personen = []
         with concurrent.futures.ThreadPoolExecutor(argumente.prozesse) as pool:
             try:
-                # map liefert in der Reihenfolge der Ordner, nicht der Fertigstellung
-                for person in pool.map(testlauf.pruefe_person, quellen):
+                auftraege = [pool.submit(testlauf.pruefe_person, quelle) for quelle in quellen]
+                for auftrag in auftraege:    # in der Reihenfolge der Ordner, nicht der Fertigstellung
+                    while not auftrag.done():
+                        # in kurzen Schritten warten, sonst kann ein Abbruch verzögert wirken
+                        concurrent.futures.wait([auftrag], timeout=0.2)
+                    person = auftrag.result()
                     personen.append(person)
                     stand = f"{person.landungen} von {len(starts)} gelandet"
                     if not any(flug.telemetrie for flug in person.fluege):
@@ -793,6 +847,7 @@ def ausfuehren(argumente: argparse.Namespace) -> Path:
                     print(f"{len(personen):3d}/{len(quellen)}  {person.kennung}: {stand}, "
                           f"Warnungen: {person.warnungen}", flush=True)
             except KeyboardInterrupt:
+                testlauf.abbruch.set()
                 pool.shutdown(wait=False, cancel_futures=True)
                 raise
     finally:
@@ -806,27 +861,45 @@ def ausfuehren(argumente: argparse.Namespace) -> Path:
                ("Grenzen je Flug", f"{zahl(argumente.zeitgrenze)} s, {zahl(argumente.ausgabegrenze)} MB "
                                    "je Ausgabekanal"),
                ("Schwerkraft", f"Mars, {zahl(SCHWERKRAFT_MARS)} m/s²"),
-               ("Dauer", f"{zahl(round(dauer, 1))} s bei {argumente.prozesse} Prozessen")]
+               ("Dauer", f"{zahl(round(dauer, 1))} s, Personen gleichzeitig: {gleichzeitig}")]
     csv_schreiben(ausgabe / "uebersicht.csv", personen)
     (ausgabe / "uebersicht.html").write_text(html_uebersicht(personen, starts, angaben), encoding="utf-8")
     (ausgabe / "highscore.html").write_text(
-        html_seite("Mars Lander: Highscore", [html_highscore(personen, starts)]), encoding="utf-8")
+        html_seite("Mars Lander: Highscore", [html_bestenliste(personen)]), encoding="utf-8")
     print(f"Fertig nach {zahl(round(dauer, 1))} s. Ergebnis: {ausgabe / 'uebersicht.html'}")
     return ausgabe
+
+
+def abbrechen(nummer: int, rahmen) -> None:
+    """Bricht wie Strg+C ab; weitere Signale stören das Aufräumen nicht."""
+    for name in ABBRUCHSIGNALE:
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), signal.SIG_IGN)
+    raise KeyboardInterrupt
 
 
 def main(argv: list[str] | None = None) -> int:
     for strom in (sys.stdout, sys.stderr):   # Umlaute auch in alten Konsolen
         if hasattr(strom, "reconfigure"):
             strom.reconfigure(errors="replace")
+    bisher = {}
+    for name in ABBRUCHSIGNALE:
+        nummer = getattr(signal, name, None)
+        # Ein schon ignoriertes Signal bleibt ignoriert, etwa SIGHUP unter nohup.
+        if nummer is not None and signal.getsignal(nummer) in (signal.SIG_DFL,
+                                                               signal.default_int_handler):
+            bisher[nummer] = signal.signal(nummer, abbrechen)
     try:
         ausfuehren(argumente_lesen(argv))
     except (Bedienfehler, OSError) as fehler:
         print(f"Fehler: {fehler}", file=sys.stderr)
         return 2
     except KeyboardInterrupt:
-        print("Abgebrochen; der Ergebnisordner ist unvollständig.", file=sys.stderr)
+        print("Abgebrochen; ein schon angelegter Ergebnisordner ist unvollständig.", file=sys.stderr)
         return 130
+    finally:
+        for nummer, behandlung in bisher.items():
+            signal.signal(nummer, behandlung)
     return 0
 
 
