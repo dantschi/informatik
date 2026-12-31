@@ -302,7 +302,7 @@ if (!buchen(&lager[2], -10)) {
 |:------:|:-----------:|:----------------------------------------|:---------------|
 | 1 | 5, 7 | Vergleich mit dem Vorgänger, Startindex begründen; Testfälle nach Fehlern wählen | 9 min + 5 min Besprechung |
 | 2 | 5, 7 | Wirkung von `=` und `==` an beiden Stellen durchdenken (b) | 6 min + 4 min Besprechung |
-| 3 | 2 | Auswertungsreihenfolge und Vorrang; negativer Exponent | 14 min |
+| 3 | 2, 3, 7 | Auswertungsreihenfolge und Vorrang; Masken selbst bilden; negativer Exponent | 14 min |
 | 4 | 3, 7 | erkennen, dass ein Testfall einen Fehler verdecken kann (b) | 13 min |
 | 5 | 5, 4 | Datenstruktur aus einer Beschreibung ableiten; „kein Treffer“ darstellen | 18 min |
 

@@ -27,7 +27,7 @@ Nach diesem Labor können Sie
 
 Das Testat gehört zum Entwurf und ist eine Einzelleistung. Bewertungskriterien und KI-Regeln stehen in Laborblatt\ 9, Abschnitt „Projektstart: der Entwurf“. Das Testat findet ohne KI statt. Gewichtung, Form und Termin der Abgabe, die Reihenfolge der Gespräche und den Umgang mit Übersetzungsfehlern gibt der Lehrende vorher bekannt.
 
-*Liegt Ihr Gespräch schon in Labor 11,* gelten Vorbereitung und Ablauf aus Teil B genauso. Erledigen Sie dafür Teil\ A aus Laborblatt\ 11 schon zu Hause: Starten Sie die Fälle 00 bis 09 und tragen Sie Übersicht und Urteile ein. An die Stelle des Testlaufs tritt Ihr Testprotokoll. Welcher Stand Ihrer Steuerung für Sie zählt und wie Sie die Ergebnisse Ihres Testlaufs erfahren, gibt der Lehrende bekannt.
+*Liegt Ihr Gespräch schon in Labor 11,* gelten Vorbereitung und Ablauf aus Teil B genauso. Erledigen Sie dafür Teil\ A aus Laborblatt\ 11 schon zu Hause: Starten Sie die Fälle 00 bis 09 und tragen Sie Übersicht und Urteile ein. An die Stelle des Testlaufs tritt Ihr Testprotokoll. Bringen Sie Ihre Dateien und das Protokoll zusätzlich auf einem anderen Datenträger mit. Welcher Stand Ihrer Steuerung für Sie zählt und wie Sie die Ergebnisse Ihres Testlaufs erfahren, gibt der Lehrende bekannt.
 
 Bringen Sie mit: Ihren Laptop mit genau dem abgegebenen Stand, übersetzt und startbereit; Ihr Testprotokoll aus Labor 11; Ihr KI-Protokoll, falls Sie KI eingesetzt haben; die Probeklausur mit Ihrer korrigierten Lösung; Papier und Stift. Schalten Sie KI-Erweiterungen in VS Code vorher aus. Einen Startcode gibt es diesmal nicht.
 
@@ -55,7 +55,7 @@ Rechnen Sie mit etwa 45\ min für die Prüfliste und 60 bis 75\ min für die Üb
    Damit ist die Engine sicher unverändert. Der Testlauf verwendet nur die vier Programmdateien und sonst nichts von Ihnen; das Protokoll brauchen Sie im Gespräch. Schreiben Sie die Dateinamen auch in den `#include`-Zeilen genau so, in Kleinbuchstaben: Windows und macOS unterscheiden `Steuerung.h` und `steuerung.h` meist nicht, der Rechner des Testlaufs vielleicht schon. Haben Sie weitere eigene Dateien angelegt, fragen Sie vor der Abgabe nach.
 5. *Alle Fälle neu.* Fügen Sie dort den Block aus Abschnitt 7 Ihres Testprotokolls ein, von `gcc` bis zum letzten Fall. `gcc` darf nichts melden, auch keine Warnung. Geben Sie die Übersicht aus (`grep ergebnis fall*.txt`, unter Windows `findstr ergebnis fall*.txt`). Sie muss mit der letzten Übersicht in Ihrem Protokoll übereinstimmen.
 6. *Keine offene Abweichung.* Jedes `Urteil` lautet `stimmt` oder hat eine Einordnung. Zu jeder `Grenze`, die stehen bleibt, gehört eine Rechnung.
-7. *Stand sichern.* Ändern Sie jetzt noch etwas am Code, beginnen Sie wieder bei Nr. 4. Lassen Sie den Ordner `abgabe` nach der Abgabe unverändert. Für alles Weitere, auch für Übung 2, arbeiten Sie in einer Kopie.
+7. *Stand sichern.* Ändern Sie Code und Protokoll weiter nur in Ihrem Arbeitsordner, sonst überschreibt Nr. 4 Ihre Änderung. Nach einer Änderung am Code löschen Sie `abgabe` und beginnen wieder bei Nr. 4. Lassen Sie den Ordner nach der Abgabe unverändert; für Übung 2 arbeiten Sie in einer Kopie.
 
 ### Übung 1: Den eigenen Code an einer Telemetriezeile erklären (ca. 25\ min)
 
@@ -500,7 +500,7 @@ Offen, vereinbart & & \\[1.0cm] \hline
 |:----------------|:--------------------------------------------------------------|
 | Übersetzungsfehler, Datei fehlt | Ursache in `personen/<Kennung>/compiler.txt`; häufig ein Fehler aus der letzten Änderung oder eine weitere eigene Quelldatei. Das Gespräch findet trotzdem statt, am Code und am Testprotokoll. Ob und bis wann nachgebessert werden darf, vorher für alle gleich festlegen; Wiederholung mit `--nur`. |
 | Programmabbruch, `kein_ergebnis` | Unter Linux und macOS reicht die Telemetrie bis zum letzten Schritt vor dem Abbruch. Läuft das Programm auf dem Laptop der Person durch, ist das ein Hinweis auf undefiniertes Verhalten; unter Linux oder macOS mit `-g -fsanitize=address,undefined` übersetzen, dann nennt das Programm die Zeile. |
-| Zeit- oder Ausgabegrenze | `zeitueberschreitung` oder `ausgabe_zu_gross`: meist eine Endlosschleife, im zweiten Fall mit `printf` darin, oder eine endlose Rekursion. Bei Zeitüberschreitung auf stark belastetem Rechner mit `--nur` und größerer `--zeitgrenze` wiederholen |
+| Zeit- oder Ausgabegrenze | `zeitueberschreitung` oder `ausgabe_zu_gross`: meist eine Endlosschleife, im zweiten Fall mit `printf` darin. Eine endlose Rekursion endet dagegen meist als `programmabbruch`, weil der Stack voll ist. Bei Zeitüberschreitung auf stark belastetem Rechner mit `--nur` und größerer `--zeitgrenze` wiederholen |
 | `nicht_geprueft` | Störung des Werkzeugs, nicht der Steuerung; wiederholen |
 | Steuerung gibt selbst eine Ergebniszeile aus | wird nicht gewertet, steht in den Hinweisen; im Gespräch nach dem Zweck fragen |
 | Krankheit | Ersatztermin nach den Regeln des Studiengangs. Testlauf mit `--nur` und einer anderen Liste vergleichbarer Schwierigkeit, weil die erste bekannt ist |

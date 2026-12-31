@@ -30,7 +30,7 @@ format: pdf
 
 **Annahmen für alle Aufgaben:** C17, übersetzt mit GCC und `-std=c17 -Wall -Wextra`. `int` hat 32 Bit, `double` ist eine Gleitkommazahl mit 64 Bit, `float` eine mit 32 Bit nach IEEE 754. Nötige Header wie `<stdio.h>` und `<stdint.h>` sind eingebunden, auch wenn sie nicht abgedruckt sind.
 
-*Zur Einordnung:* Die Probeklausur ist ein Beispiel. Fest stehen für die Klausur die Dauer von 60 Minuten und der Verzicht auf Hilfsmittel. Aufgabentypen, Themen, Anspruch und Punkteverteilung sind hier eine Annahme; die Klausur kann davon abweichen. Arbeiten Sie die Probeklausur einmal unter Klausurbedingungen durch, am Stück und mit Uhr. Notieren Sie dabei, an welchen Stellen Sie gezögert haben. Mit diesen Notizen beginnt die Besprechung in Termin 12. Die letzte Seite, die Selbstauswertung, brauchen Sie erst danach.
+*Zur Einordnung:* Die Probeklausur ist ein Beispiel. Fest stehen für die Klausur die Dauer von 60 Minuten und der Verzicht auf Hilfsmittel. Aufgabentypen, Themen, Anspruch und Punkteverteilung sind hier eine Annahme; die Klausur kann davon abweichen. Arbeiten Sie die Probeklausur einmal unter Klausurbedingungen durch, am Stück und mit Uhr. Notieren Sie dabei, an welchen Stellen Sie gezögert haben. Mit diesen Notizen beginnt die Besprechung in Termin 12. Die Selbstauswertung am Ende brauchen Sie erst nach der Bearbeitung.
 
 {{< pagebreak >}}
 
@@ -49,9 +49,9 @@ Ein Projekt besteht aus `main.c`, `filter.c` und dem Header `filter.h`, den beid
 Je Zeile ½ Punkt für das Werkzeug und ½ Punkt für die Ursache.
 
 | Nr. | Werkzeug | Mögliche Ursache |
-|:--:|:-------------|:--------------------------------------------|
+|:--:|:---------|:------------------------------------------------|
 | (1) | Präprozessor | Name der Header-Datei falsch geschrieben: `filtre.h` statt `filter.h` |
-| (2) | Compiler | Semikolon *davor* vergessen, hier am Ende einer Deklaration wie `int x = 3` |
+| (2) | Compiler | Semikolon *davor* vergessen, etwa nach der Deklaration `int x = 3` |
 | (3) | Linker | `filter.c` fehlt im Befehl, die Funktion ist nirgends definiert, oder ihr Name ist dort anders geschrieben |
 | (4) | keines | Logikfehler: Ganzzahldivision, `(2 + 3) / 2` statt `(2 + 3) / 2.0`; ebenso ein Rückgabetyp oder Zwischenergebnis `int` |
 
@@ -273,8 +273,8 @@ b) Je Testfall ½ Punkt für Messwerte mit richtigem Ergebnis und ½ Punkt für 
 |:---------------------|:--------:|:----------------------------------------------|
 | 5,1 · 4,0 · 5,2 · 5,3 | 2 | Folge am Ende vergessen (liefert 1) oder alle Werte über der Grenze gezählt (liefert 3) |
 | 5,0 · 4,9 | 0 | `>=` statt `>` (liefert 1) |
-| 5,1 · 5,2 · 4,0 · 5,3 | 2 | nur die letzte Folge zurückgegeben (liefert 1) |
-| keine, `n = 0` | 0 | Zugriff auf `u[0]` ohne Prüfung, Startwert falsch |
+| 5,1 · 5,2 · 4,0 · 5,3 | 2 | nur die letzte Folge zurückgegeben (liefert 1) oder `aktuell` beginnt mit 1 (liefert 3) |
+| keine, `n = 0` | 0 | Zugriff auf `u[0]` ohne Prüfung oder `laengste` beginnt mit 1 (liefert 1) |
 
 *Typische Fehler:* das Maximum nur bei einer Unterbrechung nachführen; `aktuell` nicht zurücksetzen; `i <= n`; das Ergebnis ausgeben statt zurückgeben. In b) mehrere Testfälle derselben Art angeben oder das erwartete Ergebnis weglassen.
 
@@ -391,10 +391,10 @@ Akku a = {.kapazitaet = 2000, .ladung = 500};
 
 Richtig sind auch `Akku a = {2000, 500};` in der Reihenfolge der Definition, zwei einzelne Zuweisungen mit dem Punktoperator und jeder andere passende Ganzzahltyp. Kommentare werden nicht bewertet.
 
-b) Je ein Punkt für einen der drei Gedanken:
+b) Ein Punkt für jeden der drei Gedanken:
 
 - `private` verhindert, dass Code außerhalb der Klasse die Ladung direkt ändert; ein solcher Zugriff ist ein Übersetzungsfehler.
-- Geändert wird sie nur über Methoden, die vorher prüfen, ob die Regel danach noch gilt (½ Punkt); der Konstruktor stellt den gültigen Anfangszustand her (½ Punkt).
+- Geändert wird sie nur über Methoden, die vorher prüfen, ob die Regel danach noch gilt (½\ Punkt); der Konstruktor stellt den gültigen Anfangszustand her (½\ Punkt).
 - `private` allein genügt nicht, weil auch eine eigene Methode einen falschen Wert eintragen kann, etwa `laden(int menge)` ohne Prüfung. Ebenso richtig: Ohne Konstruktor können die Startwerte unbestimmt sein und die Regel von Anfang an verletzen. Der Konstruktor zählt nur einmal, hier oder beim zweiten Gedanken.
 
 *Typische Fehler:* in a) den Typnamen vor die geschweifte Klammer setzen und das `typedef` damit wirkungslos machen; in b) nur „die Daten sind geschützt“ schreiben, ohne zu sagen, wovor und wodurch; `class` und `struct` für grundsätzlich verschieden halten.

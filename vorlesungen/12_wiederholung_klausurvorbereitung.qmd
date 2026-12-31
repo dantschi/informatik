@@ -58,7 +58,7 @@ Heute gibt es keinen neuen Stoff. Sie haben die Probeklausur im Selbststudium be
 
 Nehmen Sie Ihre eigene Lösung zur Hand und korrigieren Sie mit. Tragen Sie die Punkte in die Tabelle zur Selbstauswertung auf der letzten Seite der Probeklausur ein. Wichtiger als die Summe ist, bei welchem Aufgabentyp Punkte fehlen.
 
-*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg mit Lernzielen und Umfrage 5, Ausdrücke und Zahlen 19, Abläufe verfolgen 19, Funktionen schreiben und testen 33 (davon Übung A 14), Fehler finden 22 (davon Übung B 10), Kurz geprüft 7, Abschluss 10\ min. Von den 100\ min der fünf Abschnitte entfallen etwa 20\ min auf das Vorgehen (mit Lernweg und Umfrage 25\ min) und 80\ min auf Besprechung und Übungen. *Zeitreserve:* Die drei Folien „Kurz geprüft“ lassen sich an die Musterlösung verweisen; von den Kurzfragen genügt eine. Kürzen Sie nicht die Übungen A und B.
+*Zeitplan (135\ min):* Quiz 10, Einstiegsfrage 10, Lernweg mit Lernzielen und Umfrage 5, Ausdrücke und Zahlen 19, Abläufe verfolgen 19, Funktionen schreiben und testen 33 (davon Übung A 14), Fehler finden 22 (davon Übung B 10), Kurz geprüft 7, Abschluss 10\ min. Von den 100\ min der fünf Abschnitte entfallen etwa 20\ min auf das Vorgehen (mit Lernweg und Umfrage 25\ min) und 80\ min auf Besprechung und Übungen. *Zeitreserve:* Die drei Folien „Kurz geprüft“ können entfallen, dann genügt der Verweis auf die Musterlösung; von den Kurzfragen genügt eine. Kürzen Sie nicht die Übungen A und B.
 :::
 
 ## Termin 12: Lernziele
@@ -103,7 +103,7 @@ Zur Einordnung: Die Klausur dauert 60\ min und wird ohne Hilfsmittel geschrieben
 **Jetzt:** ein Vorgehen für jeden Ausdruck: klammern, Typ bestimmen, rechnen
 
 ::: notes
-Die Regeln für Ausdrücke haben Sie in drei verschiedenen Terminen gelernt: Arithmetik und Umwandlungen in Termin 2, Vergleiche und logische Operatoren in Termin 3, Bitoperatoren in Termin 10. In einer Klausuraufgabe stehen sie nebeneinander. Dieser Abschnitt fasst sie zu einem einzigen Vorgehen zusammen und wiederholt danach die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754.
+Die Regeln für Ausdrücke haben Sie in drei verschiedenen Terminen gelernt: Arithmetik und Umwandlungen in Termin 2, Vergleiche und logische Operatoren in Termin 3, Bitoperatoren in Termin 10. In einem einzigen Ausdruck können sie nebeneinander vorkommen, wie in Zeile 10 von Aufgabe 7 der Probeklausur. Dieser Abschnitt fasst sie zu einem einzigen Vorgehen zusammen und wiederholt danach die Umrechnung einer Dezimalzahl in das 32-Bit-Format nach IEEE 754.
 :::
 
 ## Erst der Typ, dann der Wert
@@ -494,7 +494,7 @@ Der Code folgt dem Bild der vorigen Folie Zeile für Zeile. Die sieben Punkte ve
 
 Vergleichen Sie Ihre Fassung nicht Zeichen für Zeichen, sondern Punkt für Punkt. Eine `while`-Schleife ist ebenso richtig. Auch wer das Maximum erst am Ende einer Folge nachführt, kann die volle Punktzahl erreichen, muss es dann aber nach der Schleife noch einmal tun. Warum, zeigt die nächste Folie.
 
-Prüfen Sie zum Schluss den Randfall `n` gleich 0: Die Schleife läuft nicht, die Funktion liefert 0. Genau das verlangt die Spezifikation. Wer mit `aktuell` oder `laengste` gleich 1 beginnt oder vor der Schleife `u[0]` liest, scheitert hier. Der Code ist mit GCC 13.3 nachgeprüft.
+Prüfen Sie zum Schluss den Randfall `n` gleich 0: Die Schleife läuft nicht, die Funktion liefert 0. Genau das verlangt die Spezifikation. Wer mit `laengste` gleich 1 beginnt oder vor der Schleife `u[0]` liest, scheitert hier. Ein falscher Startwert `aktuell = 1` fällt dagegen erst auf, wenn die längste Folge am Anfang steht: Für 5,1 · 5,2 · 4,0 · 5,3 ergibt sich dann 3 statt 2. Der Code ist mit GCC 13.3 nachgeprüft.
 :::
 
 ## Fast richtig: Welcher Testfall findet den Fehler?
@@ -532,7 +532,7 @@ Grenze 5,0 V
 | 5,1 · 4,0 · 5,2 · 5,3 | 2 | Folge am Ende vergessen |
 | 5,0 · 4,9 | 0 | [`>=`]{style="font-size:1.4em"} statt [`>`]{style="font-size:1.4em"} |
 | 5,1 · 5,2 · 4,0 · 5,3 | 2 | nur die letzte Folge gezählt |
-| keine, [`n = 0`]{style="font-size:1.4em"} | 0 | Zugriff auf [`u[0]`]{style="font-size:1.4em"}, falscher Startwert |
+| keine, [`n = 0`]{style="font-size:1.4em"} | 0 | Zugriff auf [`u[0]`]{style="font-size:1.4em"}, [`laengste`]{style="font-size:1.4em"} beginnt mit 1 |
 
 - Verlangt sind drei: je Testfall Eingabe, erwartetes Ergebnis und Fehler
 
@@ -643,7 +643,7 @@ Zwei Stellen sehen verdächtig aus, sind aber richtig. Die erste betrifft Zeile 
 ## Probeklausur 7: Folge und Korrektur
 
 | Zeile | Folge | Korrektur |
-|:-:|-------|---------|
+|:-:|------|---------|
 | 7 | Summe beginnt mit unbestimmtem Wert | [`double summe = 0.0;`]{style="font-size:1.4em"} |
 | 9 | liest [`m[n]`]{style="font-size:1.4em"} hinter dem Array | [`i < n`]{style="font-size:1.4em"} |
 | 10 | [`0x08 == 0`]{style="font-size:1.4em"} zuerst: Es zählt nie ein Wert | [`(m[i].status & 0x08) == 0`]{style="font-size:1.4em"} |
@@ -717,7 +717,7 @@ Probeklausur, Aufgabe 6: Gesucht ist 33.
 ::: notes
 Bei der binären Suche entscheiden zwei Kleinigkeiten. Die Mitte wird abgerundet, im dritten Schritt ist $(6 + 7) / 2$ also 6. Und die neue Grenze liegt *neben* der Mitte, denn `a[m]` ist schon geprüft. Wer mit `l = m` weiterrechnet, dreht sich bei zwei verbleibenden Elementen im Kreis.
 
-Wie viele Schritte höchstens nötig sind, lässt sich ohne Taschenrechner bestimmen, etwa für 500 Werte: Suchen Sie die größte Zweierpotenz, die nicht größer ist als die Anzahl der Elemente, hier $256 = 2^8$, und addieren Sie 1. Oder halbieren Sie von Hand und zählen Sie: 500, 250, 125, 62, 31, 15, 7, 3, 1 sind neun Zahlen.
+Wie viele Schritte höchstens nötig sind, lässt sich ohne Taschenrechner bestimmen, etwa für 500 Werte: Suchen Sie die größte Zweierpotenz, die nicht größer ist als die Anzahl der Elemente, hier $256 = 2^8$, und addieren Sie 1 zu ihrem Exponenten: $8 + 1 = 9$. Oder halbieren Sie von Hand und zählen Sie: 500, 250, 125, 62, 31, 15, 7, 3, 1 sind neun Zahlen.
 
 Bei Bubble Sort wird in jedem Schritt mit dem *aktuellen* Array weitergearbeitet. Die 8 wandert über 3 und 5, bleibt vor der 9 stehen, und die 9 tauscht mit der 4. Wer nur die Nachbarn im Ausgangsarray vergleicht, kommt auf zwei Vertauschungen. Nach dem ersten Durchlauf steht das größte Element an seinem Platz, der Rest ist noch unsortiert. Wer das fertig sortierte Array angibt, hat die Frage nach dem ersten Durchlauf überlesen.
 :::
@@ -732,7 +732,7 @@ typedef struct {
 Akku a = {.kapazitaet = 2000, .ladung = 500};
 ```
 
-Warum setzt eine Klasse die Regel durch? (Aufgabe 8 b)
+Wie setzt eine Klasse die Regel durch? (Aufgabe 8 b)
 
 - `private`: Niemand außerhalb ändert die Ladung direkt.
 - Konstruktor und Methoden prüfen jede Änderung.

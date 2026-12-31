@@ -140,11 +140,11 @@ class EingabeTests(TemporaererOrdner):
             testlauf.startliste_lesen(self.ordner / "fehlt.json")
 
     def test_start_list_becomes_engine_options(self):
-        liste = startliste_schreiben(self.ordner / "liste.json", {"name": "A", "szenario": 2, "start_hs": -30},
+        liste = startliste_schreiben(self.ordner / "liste.json", {"name": "A", "szenario": 2, "start_hs": -30.5},
                                      {}, bezeichnung="Probe")
         bezeichnung, starts = testlauf.startliste_lesen(liste)
         self.assertEqual(bezeichnung, "Probe")
-        self.assertEqual(starts[0].optionen, ["--szenario", "2", "--start-hs", "-30"])
+        self.assertEqual(starts[0].optionen, ["--szenario", "2", "--start-hs", "-30.5"])
         self.assertEqual((starts[1].name, starts[1].szenario, starts[1].optionen), ("Start 2", 0, []))
 
     def test_example_list_contains_only_public_scenarios(self):
@@ -204,6 +204,20 @@ class AbgabeTests(TemporaererOrdner):
         self.assertEqual(len(maengel), 4)
         self.assertIn(f"student_control.c liegt in {Path('lab_11', 'starter')}", hinweise[0])
 
+    @unittest.skipIf(os.name == "nt", "Verknüpfungen brauchen unter Windows besondere Rechte")
+    def test_links_are_not_followed(self):
+        abgabe_schreiben(self.ordner / "P", FREIER_FALL)
+        (self.ordner / "P" / "steuerung.h").unlink()
+        (self.ordner / "P" / "steuerung.h").symlink_to(self.ordner / "P" / "lander_physik.h")
+        self.assertEqual(testlauf.abgabe_suchen(self.ordner / "P")[1], ["steuerung.h ist nur eine Verknüpfung"])
+
+    def test_files_in_repository_cause_a_warning(self):
+        for liste, ausgabe, anzahl in ((ROOT / "liste.json", ROOT / "erg", 2),
+                                       (testlauf.BEISPIELLISTE, self.ordner / "erg", 0)):
+            with contextlib.redirect_stderr(io.StringIO()) as fehler:
+                testlauf.warnen(liste, ausgabe)
+            self.assertEqual(fehler.getvalue().count("im öffentlichen Repository"), anzahl)
+
     def test_changed_engine_is_reported(self):
         abgabe_schreiben(self.ordner / "P", FREIER_FALL)
         original = (testlauf.ENGINE_ORDNER / "mars_lander.h").read_bytes()
@@ -244,6 +258,9 @@ class AuswertungTests(TemporaererOrdner):
         self.assertNotIn("siebter", seite)
         self.assertNotIn("nie", seite)
         self.assertIn("Keine Landung.", testlauf.html_bestenliste([person("nie", None)]))
+        sechs = [person(f"P{rang}", 700 - 100 * rang) for rang in range(1, 7)]
+        self.assertEqual(re.findall(r'<th scope="row">(\w+)</th>', testlauf.html_bestenliste(sechs)),
+                         ["P1", "P2", "P3", "P4", "P5"])
 
     def test_html_is_escaped(self):
         boese = person("<script>P&1", 100, name="<b>Start")
@@ -504,6 +521,9 @@ class SignalTests(TemporaererOrdner):
         for name in ("P1", "P2"):
             abgabe_schreiben(self.ordner / "abgaben" / name, "while (1) { }")
         liste = startliste_schreiben(self.ordner / "liste.json", {}, {}, {})
+        for nummer in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            # Unter nohup oder im Hintergrund erbt das Werkzeug sonst ein ignoriertes Signal.
+            self.addCleanup(signal.signal, nummer, signal.signal(nummer, signal.default_int_handler))
         laeufe = {}
         for name in ("SIGINT", "SIGTERM", "SIGHUP", "SIGKILL"):
             temporaer = self.ordner / f"tmp_{name}"

@@ -1,6 +1,6 @@
 # Kursplan Informatik I (T4EIT1002)
 
-Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite zeigt die Terminfolge; die Lernziele stehen im Abschnitt „Prüfungsbezug“ ([README.md](README.md#kursübersicht)). Dieses Dokument enthält die Verteilung der Themen auf 36 UE Vorlesung mit Übungen und 24 UE Labor sowie Ablauf, Lernziele, Einstiegsfragen, Übungen, Literatur- und Prüfungsbezug je Termin.
+Planungsentwurf für Lehrende, Stand 01.12.2026. Die Kursstartseite ([README.md](README.md#kursübersicht)) zeigt die Terminfolge; die Lernziele stehen in diesem Dokument im Abschnitt [Prüfungsbezug](#prüfungsbezug). Dieses Dokument enthält die Verteilung der Themen auf 36 UE Vorlesung mit Übungen und 24 UE Labor sowie Ablauf, Lernziele, Einstiegsfragen, Übungen, Literatur- und Prüfungsbezug je Termin.
 
 ## Grundlagen der Planung
 
@@ -431,7 +431,7 @@ Themen, Inhalte, Projektbezug und Kapitelangaben stammen aus der Gliederung. Ler
   3. Funktionen schreiben und testen: von der Spezifikation zum Code, fünf Muster für Arrays → Probeklausur 5 → Übung A: ersten Sprung in einer Messreihe finden (33 min, davon Übung 14)
   4. Fehler finden: Auflösung der Einstiegsfrage, fünf Fragen an fremden Code → Probeklausur 7 → Übung B: vier Fehler in einer String-Funktion (22 min, davon Übung 10)
   5. Kurz geprüft: Probeklausur 1, 6 und 8 (7 min)
-- **Zeitreserve:** Die drei Folien „Kurz geprüft“ lassen sich an die Musterlösung verweisen; von den Kurzfragen genügt eine.
+- **Zeitreserve:** Die drei Folien „Kurz geprüft“ können entfallen, dann genügt der Verweis auf die Musterlösung; von den Kurzfragen genügt eine.
 - **Probeklausur:** 60 min, 55 Punkte, acht Aufgaben, ohne Hilfsmittel; auf 55 min geschätzt, damit 5 min zum Lesen und Prüfen bleiben. Die letzte Seite ist eine Selbstauswertung mit Fehlerursache und passenden Übungsaufgaben. Ausgabe spätestens eine Woche vor dem Termin. Vertreten sind die Lernziele 1 bis 7 und 9; der Zustandsautomat gehört zum Entwurf. Aufgabenauswahl, Punkte und Zeiten sind eine Planungsannahme und legen die Klausur nicht fest; das steht auch auf dem Deckblatt.
 - **Übungsblatt:** ergänzt Themen, die in der Probeklausur fehlen (Strings, `switch`, Struktogramm, Bits setzen, Funktionen mit Strukturen). Aufgaben 3 bis 5 im Selbststudium, etwa 45 min auf Papier.
 - **Bezug zu den Vorjahresfolien:** Übernommen sind nur die Aufgabentypen (Code verfolgen, Fehler finden, kleine Programme schreiben). Alle Aufgaben und Beispiele sind neu gegenüber den Vorjahresfolien; eine Klausur des Vorjahres liegt nicht vor.
@@ -743,7 +743,7 @@ Laut Modulhandbuch wird das Modul mit einer kombinierten Prüfung aus Entwurf (6
 | 8 Steuerung als Zustandsautomat | T8 | L9–L12 | Entwurf | Projekt mit Code-Erklärung im Testat |
 | 9 Kapselung | T11 | — | Klausur | Verständnisfrage |
 
-Die Übungen in der Vorlesung und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Wiederholungsquiz dienen der Begriffssicherung und ersetzen diese Aufgaben nicht. Die [Probeklausur](labs/probeklausur.qmd) bildet diese Aufgabentypen ab und wird in Termin 12 besprochen; ihre Themenauswahl und Punkte sind ein Vorschlag.
+Die Übungen in der Vorlesung und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Wiederholungsquiz dienen der Begriffssicherung und ersetzen diese Aufgaben nicht. Die [Probeklausur](labs/probeklausur.qmd) bildet die meisten dieser Aufgabentypen ab und wird in Termin 12 besprochen; nicht enthalten sind zum Beispiel das Zählen von Vergleichen und eine Such- oder Sortierfunktion. Themenauswahl und Punkte sind ein Vorschlag.
 
 ## Kursspezifische Festlegungen
 
